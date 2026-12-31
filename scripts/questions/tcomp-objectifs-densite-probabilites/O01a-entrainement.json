@@ -1,0 +1,258 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-308"
+	},
+	"title": "Loi à densité ou loi discrète : entrainement",
+	"description": "Une grandeur à la fois ; trois choix.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On choisit au hasard un appel reçu par un standard. $X$ est la durée de cet appel, en minutes.\n\nQuelle sorte de loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi à densité.\n- Une loi discrète, avec un nombre fini de valeurs.\n- Une loi discrète, avec une infinité de valeurs possibles.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mesure prise pour un comptage",
+							"message": "Une durée se mesure : toutes les valeurs d'un intervalle sont possibles, pas seulement des entiers."
+						},
+						{
+							"answer": "2",
+							"label": "Mesure prise pour un comptage",
+							"message": "Une durée se mesure : toutes les valeurs d'un intervalle sont possibles, pas seulement des entiers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une durée peut prendre toutes les valeurs d'un intervalle : $2$ minutes, $2{,}5$ minutes, $2{,}51$ minutes…",
+					"$X$ se modélise par une loi à densité."
+				]
+			},
+			"hint": "$X$ peut-elle prendre **toutes** les valeurs d'un intervalle, ou seulement des valeurs séparées, comme $0$, $1$, $2$ ?"
+		},
+		{
+			"statement": "Une classe compte $30$ élèves. $X$ est le nombre d'élèves absents un jour pris au hasard.\n\nQuelle sorte de loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi à densité.\n- Une loi discrète, avec un nombre fini de valeurs.\n- Une loi discrète, avec une infinité de valeurs possibles.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Comptage",
+							"message": "$X$ compte quelque chose : ses valeurs sont des entiers, elle ne prend pas toutes les valeurs d'un intervalle."
+						},
+						{
+							"answer": "2",
+							"label": "Infini à tort",
+							"message": "$X$ ne peut pas dépasser $30$ : elle prend un nombre fini de valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ compte des élèves : ses valeurs sont les entiers de $0$ à $30$.",
+					"C'est une loi discrète, avec un nombre fini de valeurs."
+				]
+			},
+			"hint": "$X$ peut-elle prendre **toutes** les valeurs d'un intervalle, ou seulement des valeurs séparées, comme $0$, $1$, $2$ ?"
+		},
+		{
+			"statement": "On lance un dé jusqu'à obtenir un « 6 ». $X$ est le nombre de lancers effectués.\n\nQuelle sorte de loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi à densité.\n- Une loi discrète, avec un nombre fini de valeurs.\n- Une loi discrète, avec une infinité de valeurs possibles.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Comptage",
+							"message": "$X$ compte quelque chose : ses valeurs sont des entiers, elle ne prend pas toutes les valeurs d'un intervalle."
+						},
+						{
+							"answer": "1",
+							"label": "Fini à tort",
+							"message": "Aucun nombre de lancers ne garantit un « 6 » : $X$ peut dépasser n'importe quel entier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ compte des lancers : ses valeurs sont $1$, $2$, $3$, et ainsi de suite, sans limite.",
+					"C'est une loi discrète, avec une infinité de valeurs possibles."
+				]
+			},
+			"hint": "$X$ peut-elle prendre **toutes** les valeurs d'un intervalle, ou seulement des valeurs séparées, comme $0$, $1$, $2$ ?"
+		},
+		{
+			"statement": "On choisit au hasard un nouveau-né dans une maternité. $X$ est sa masse, en kilogrammes.\n\nQuelle sorte de loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi à densité.\n- Une loi discrète, avec un nombre fini de valeurs.\n- Une loi discrète, avec une infinité de valeurs possibles.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mesure prise pour un comptage",
+							"message": "Une masse se mesure : toutes les valeurs d'un intervalle sont possibles, pas seulement des entiers."
+						},
+						{
+							"answer": "2",
+							"label": "Mesure prise pour un comptage",
+							"message": "Une masse se mesure : toutes les valeurs d'un intervalle sont possibles, pas seulement des entiers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une masse peut prendre toutes les valeurs d'un intervalle : $3{,}2$ kg, $3{,}21$ kg…",
+					"$X$ se modélise par une loi à densité."
+				]
+			},
+			"hint": "$X$ peut-elle prendre **toutes** les valeurs d'un intervalle, ou seulement des valeurs séparées, comme $0$, $1$, $2$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mesure prise pour un comptage",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une durée se mesure : toutes les valeurs d'un intervalle sont possibles, pas seulement des entiers."
+			}
+		},
+		{
+			"description": "Mesure prise pour un comptage",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une durée se mesure : toutes les valeurs d'un intervalle sont possibles, pas seulement des entiers."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comptage",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ compte quelque chose : ses valeurs sont des entiers, elle ne prend pas toutes les valeurs d'un intervalle."
+			}
+		},
+		{
+			"description": "Infini à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ ne peut pas dépasser $30$ : elle prend un nombre fini de valeurs."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comptage",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ compte quelque chose : ses valeurs sont des entiers, elle ne prend pas toutes les valeurs d'un intervalle."
+			}
+		},
+		{
+			"description": "Fini à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun nombre de lancers ne garantit un « 6 » : $X$ peut dépasser n'importe quel entier."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mesure prise pour un comptage",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une masse se mesure : toutes les valeurs d'un intervalle sont possibles, pas seulement des entiers."
+			}
+		},
+		{
+			"description": "Mesure prise pour un comptage",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une masse se mesure : toutes les valeurs d'un intervalle sont possibles, pas seulement des entiers."
+			}
+		}
+	]
+}

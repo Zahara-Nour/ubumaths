@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-314"
+	},
+	"title": "Trouver k pour avoir une densité : entrainement",
+	"description": "Fonctions kx et kx² sur [0 ; a].",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$f$ est la fonction définie sur $[0\\,;{{a}}]$ par $f(x)=kx$, avec $k>0$.\n\n$f$ est une densité de probabilité quand $k=?$. Donne la valeur exacte.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2/a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/a^2}}",
+							"label": "Oubli du 2",
+							"message": "Une primitive de $x$ est $\\dfrac{x^2}{2}$ : tu as oublié de diviser par $2$."
+						},
+						{
+							"answer": "{{eval:a^2/2}}",
+							"label": "Inverse",
+							"message": "Tu as donné l'inverse de $k$ : si $k$ fois un nombre vaut $1$, on divise $1$ par ce nombre."
+						},
+						{
+							"answer": "{{eval:1/a}}",
+							"label": "f(a) = 1",
+							"message": "C'est l'aire sous la courbe qui vaut $1$, pas la valeur de $f$ au bout de l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire doit valoir $1$ : $\\displaystyle\\int_{ 0 }^{ {{a}} }kx\\,\\mathrm{d}x=1$",
+					"$\\left[k\\dfrac{ x^2 }{ 2 }\\right]_0^{ {{a}} }={{eval:a^2/2}}k$",
+					"${{eval:a^2/2}}k=1$, donc $k={{eval:2/a^2}}$"
+				]
+			},
+			"hint": "Calcule l'intégrale de $f$ en gardant la lettre $k$, puis écris qu'elle vaut $1$."
+		},
+		{
+			"statement": "$f$ est la fonction définie sur $[0\\,;{{a}}]$ par $f(x)=kx^2$, avec $k>0$.\n\n$f$ est une densité de probabilité quand $k=?$. Donne la valeur exacte.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3/a^3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/a^3}}",
+							"label": "Oubli du 3",
+							"message": "Une primitive de $x^2$ est $\\dfrac{x^3}{3}$ : tu as oublié de diviser par $3$."
+						},
+						{
+							"answer": "{{eval:a^3/3}}",
+							"label": "Inverse",
+							"message": "Tu as donné l'inverse de $k$ : si $k$ fois un nombre vaut $1$, on divise $1$ par ce nombre."
+						},
+						{
+							"answer": "{{eval:1/a^2}}",
+							"label": "f(a) = 1",
+							"message": "C'est l'aire sous la courbe qui vaut $1$, pas la valeur de $f$ au bout de l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire doit valoir $1$ : $\\displaystyle\\int_{ 0 }^{ {{a}} }kx^2\\,\\mathrm{d}x=1$",
+					"$\\left[k\\dfrac{ x^3 }{ 3 }\\right]_0^{ {{a}} }={{eval:a^3/3}}k$",
+					"${{eval:a^3/3}}k=1$, donc $k={{eval:3/a^3}}$"
+				]
+			},
+			"hint": "Calcule l'intégrale de $f$ en gardant la lettre $k$, puis écris qu'elle vaut $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\frac{2}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oubli du 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\frac{1}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $x$ est $\\dfrac{x^2}{2}$ : tu as oublié de diviser par $2$."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\frac{25}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'inverse de $k$ : si $k$ fois un nombre vaut $1$, on divise $1$ par ce nombre."
+			}
+		},
+		{
+			"description": "f(a) = 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire sous la courbe qui vaut $1$, pas la valeur de $f$ au bout de l'intervalle."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{3}{64}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oubli du 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{1}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $x^2$ est $\\dfrac{x^3}{3}$ : tu as oublié de diviser par $3$."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{64}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'inverse de $k$ : si $k$ fois un nombre vaut $1$, on divise $1$ par ce nombre."
+			}
+		},
+		{
+			"description": "f(a) = 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{1}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire sous la courbe qui vaut $1$, pas la valeur de $f$ au bout de l'intervalle."
+			}
+		}
+	]
+}

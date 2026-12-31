@@ -1,0 +1,222 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-370"
+	},
+	"title": "Probabilité et aire sur un graphique : entrainement",
+	"description": "Rectangle, puis triangle ; l'aire est coloriée.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ prend ses valeurs dans $[0\\,;{{b}}]$. Sa densité $f$ est constante, égale à $\\dfrac{ 1 }{ {{b}} }$.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.05 ; {{eval:1/b+0.1;d}}\ngrille: 1 ; {{eval:1/b;d}}\nf(x) = 1/{{b}} sur [0 ; {{b}}]   bleu   nom=C_f\naire: f ; {{c}} ; {{t}}\ntaille: moyenne\ndescription: Droite horizontale à la hauteur 1/{{b}}, rectangle colorié entre {{c}} et {{t}}.\n```\n\nDonne la valeur exacte. $P({{c}}\\leqslant X\\leqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5|8|10"
+				},
+				{
+					"name": "c",
+					"expression": "1..2"
+				},
+				{
+					"name": "t",
+					"expression": "{{eval:c+2}}..{{eval:c+3}}"
+				}
+			],
+			"conditions": ["(t/b) != (1-(t-c)/b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(t-c)/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t-c}}",
+							"label": "Hauteur oubliée",
+							"message": "Tu as donné la largeur du rectangle : multiplie-la par sa hauteur."
+						},
+						{
+							"answer": "{{eval:t/b}}",
+							"label": "Depuis 0",
+							"message": "Tu as pris l'aire depuis $0$ : le rectangle colorié commence en ${{c}}$."
+						},
+						{
+							"answer": "{{eval:1-(t-c)/b}}",
+							"label": "Aire non coloriée",
+							"message": "C'est l'aire de la partie non coloriée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le domaine colorié est un rectangle de largeur ${{t}}-{{c}}={{eval:t-c}}$ et de hauteur $\\dfrac{ 1 }{ {{b}} }$",
+					"$P({{c}}\\leqslant X\\leqslant {{t}})={{eval:t-c}}\\times\\dfrac{ 1 }{ {{b}} }={{eval:(t-c)/b}}$"
+				]
+			},
+			"hint": "L'aire d'un rectangle est le produit de sa largeur par sa hauteur."
+		},
+		{
+			"statement": "$X$ prend ses valeurs dans $[0\\,;{{b}}]$. Sa densité est $f(x)=\\dfrac{ 2({{b}}-x) }{ {{eval:b^2}} }$.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.05 ; {{eval:2/b+0.1;d}}\ngrille: 1 ; {{eval:1/b;d}}\nf(x) = 2*({{b}}-x)/{{eval:b^2}} sur [0 ; {{b}}]   bleu   nom=C_f\naire: f ; {{t}} ; {{b}}\ntaille: moyenne\ndescription: Segment décroissant qui atteint 0 en {{b}}, triangle colorié entre {{t}} et {{b}}.\n```\n\nDonne la valeur exacte. $P(X\\geqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["(2*(b-t)^2/b^2) != (2*(b-t)/b^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b-t)^2/b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(b-t)^2/b^2}}",
+							"label": "Oubli du 2",
+							"message": "L'aire d'un triangle est la moitié du produit de la base par la hauteur."
+						},
+						{
+							"answer": "{{eval:2*(b-t)/b^2}}",
+							"label": "Hauteur seule",
+							"message": "Tu as donné $f({{t}})$, la hauteur du triangle : une probabilité est une aire."
+						},
+						{
+							"answer": "{{eval:1-(b-t)^2/b^2}}",
+							"label": "Aire non coloriée",
+							"message": "C'est l'aire de la partie non coloriée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le domaine colorié est un triangle de base ${{b}}-{{t}}={{eval:b-t}}$ et de hauteur $f({{t}})={{eval:2*(b-t)/b^2}}$",
+					"$P(X\\geqslant {{t}})=\\dfrac{1}{2}\\times{{eval:b-t}}\\times{{eval:2*(b-t)/b^2}}={{eval:(b-t)^2/b^2}}$"
+				]
+			},
+			"hint": "Le domaine colorié est un triangle : sa base se lit sur l'axe, sa hauteur est $f({{t}})$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"c": "1",
+				"t": "4"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hauteur oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"c": "1",
+				"t": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la largeur du rectangle : multiplie-la par sa hauteur."
+			}
+		},
+		{
+			"description": "Depuis 0",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"c": "1",
+				"t": "4"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'aire depuis $0$ : le rectangle colorié commence en $1$."
+			}
+		},
+		{
+			"description": "Aire non coloriée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"c": "1",
+				"t": "4"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire de la partie non coloriée."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"t": "2"
+			},
+			"answers": ["\\frac{9}{16}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oubli du 2",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"t": "2"
+			},
+			"answers": ["\\frac{9}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié du produit de la base par la hauteur."
+			}
+		},
+		{
+			"description": "Hauteur seule",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"t": "2"
+			},
+			"answers": ["\\frac{3}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $f\\left( 2 \\right)$, la hauteur du triangle : une probabilité est une aire."
+			}
+		},
+		{
+			"description": "Aire non coloriée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"t": "2"
+			},
+			"answers": ["\\frac{7}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire de la partie non coloriée."
+			}
+		}
+	]
+}

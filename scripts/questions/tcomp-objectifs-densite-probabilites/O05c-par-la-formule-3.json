@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-315"
+	},
+	"title": "Probabilité par la formule de la densité : cas 3",
+	"description": "Probabilité d'une seule valeur : 0, et non f(t).",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ 3x^2 }{ {{eval:b^3}} }$.\n\n$P(X={{t}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["t < b", "(3*t^2/b^3) != (t^3/b^3)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*t^2/b^3}}",
+							"label": "Valeur de la densité",
+							"message": "Tu as calculé $f({{t}})$ : ce n'est pas une probabilité, c'est la hauteur de la courbe."
+						},
+						{
+							"answer": "{{eval:t^3/b^3}}",
+							"label": "P(X ⩽ t)",
+							"message": "Tu as calculé la probabilité d'une valeur **au plus** égale à ${{t}}$."
+						},
+						{
+							"answer": "{{eval:1}}",
+							"label": "Certain",
+							"message": "Une probabilité égale à $1$ voudrait dire que $X$ vaut toujours ${{t}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au-dessus de la seule valeur ${{t}}$, le domaine a une largeur nulle : son aire est $0$",
+					"$P(X={{t}})=\\displaystyle\\int_{ {{t}} }^{ {{t}} }f(x)\\,\\mathrm{d}x=0$"
+				]
+			},
+			"hint": "Une probabilité est une aire. Quelle est la largeur du domaine au-dessus d'une seule valeur ?"
+		},
+		{
+			"statement": "$X$ est le temps d'attente à un guichet, en minutes. Elle a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ 2x }{ {{eval:b^2}} }$.\n\nLa probabilité que l'attente dure **exactement** ${{t}}$ minutes est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5|7|9"
+				},
+				{
+					"name": "t",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["t < b", "(2*t/b^2) != (t^2/b^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*t/b^2}}",
+							"label": "Valeur de la densité",
+							"message": "Tu as calculé $f({{t}})$ : ce n'est pas une probabilité, c'est la hauteur de la courbe."
+						},
+						{
+							"answer": "{{eval:t^2/b^2}}",
+							"label": "P(X ⩽ t)",
+							"message": "Tu as calculé la probabilité d'une valeur **au plus** égale à ${{t}}$."
+						},
+						{
+							"answer": "{{eval:1}}",
+							"label": "Certain",
+							"message": "Une probabilité égale à $1$ voudrait dire que $X$ vaut toujours ${{t}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au-dessus de la seule valeur ${{t}}$, le domaine a une largeur nulle : son aire est $0$",
+					"$P(X={{t}})=\\displaystyle\\int_{ {{t}} }^{ {{t}} }f(x)\\,\\mathrm{d}x=0$"
+				]
+			},
+			"hint": "Une probabilité est une aire. Quelle est la largeur du domaine au-dessus d'une seule valeur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de la densité",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["\\frac{3}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $f\\left( 1 \\right)$ : ce n'est pas une probabilité, c'est la hauteur de la courbe."
+			}
+		},
+		{
+			"description": "P(X ⩽ t)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["\\frac{1}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité d'une valeur **au plus** égale à $1$."
+			}
+		},
+		{
+			"description": "Certain",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité égale à $1$ voudrait dire que $X$ vaut toujours $1$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"t": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de la densité",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"t": "4"
+			},
+			"answers": ["\\frac{8}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $f\\left( 4 \\right)$ : ce n'est pas une probabilité, c'est la hauteur de la courbe."
+			}
+		},
+		{
+			"description": "P(X ⩽ t)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"t": "4"
+			},
+			"answers": ["\\frac{16}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité d'une valeur **au plus** égale à $4$."
+			}
+		},
+		{
+			"description": "Certain",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"t": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité égale à $1$ voudrait dire que $X$ vaut toujours $4$."
+			}
+		}
+	]
+}

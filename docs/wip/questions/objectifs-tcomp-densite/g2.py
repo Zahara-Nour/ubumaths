@@ -1,0 +1,72 @@
+# Groupe 2 « Fonction de répartition, espérance et variance » : O6 à O9
+from commun import *
+G='repartition'
+OFF=dict(form='off',products='off')
+rep=lambda f,a,b:r"La variable aléatoire $X$ suit une loi à densité. Sa fonction de répartition est donnée, pour $x$ dans $%s$, par $F(x)=%s$."%(r'[%s\,;%s]'%(a,b) if b!='inf' else r'[%s\,;+\infty['%a,f)
+GB="La courbe de sa fonction de répartition $F$ est tracée ci-dessous."
+sin=lambda b,desc,*l:courbe('-0.5 ; {{eval:%s+1}}'%b,'-0.1 ; 1.2','1 ; 0.25','F(x) = (sin(pi*x/{{eval:2*%s}}))^2 sur [0 ; {{%s}}]   bleu   nom=C_F'%(b,b),*l,desc=desc)
+H6="$F(x)=P(X\\leqslant x)$ : à quelle partie de l'axe correspond la probabilité cherchée ?"
+FT=lambda x:(x,'F(t) seul',"C'est $F({{t}})$, la probabilité d'être **au plus** égal à ${{t}}$ : prends l'évènement contraire.")
+LU=lambda x:(x,'Lecture sur l\'axe',"Lis la hauteur du point sur l'axe vertical : c'est $F({{t}})$.")
+PG=r"P(X>{{t}})=1-F({{t}})"
+M(G,'O06a-repartition-1',"Probabilité par la fonction de répartition : cas 1","P(X > t), F donnée par sa formule ou par sa courbe.",REP,'TCOMP-309',2,60,[
+ V(P(rep(fr('x^2','{{eval:b^2}}'),'0','{{b}}'),EXA+" $P(X>{{t}})=?$"),{'b':'5|7|9','t':'1..6'},X_('1-t^2/b^2',FT('t^2/b^2'),('1-t/b','Proportionnalité',"Remplace $x$ par ${{t}}$ dans la formule de $F$, carré compris."),('2*t/b^2','Densité',"Tu as dérivé $F$ : c'est la densité, pas une probabilité.")),["$"+PG+"$","$=1-"+fr('{{eval:t^2}}','{{eval:b^2}}')+"={{eval:1-t^2/b^2}}$"],H6,['t < b']),
+ V(P(rep('1-'+fr('1','x^2'),'1','inf'),EXA+" $P(X>{{t}})=?$"),{'t':'2..9'},X_('1/t^2',FT('1-1/t^2'),('1/t','Carré oublié',"Le dénominateur est $x^2$ : n'oublie pas le carré."),('2/t^3','Densité',"Tu as dérivé $F$ : c'est la densité, pas une probabilité.")),["$"+PG+"$",r"$=1-\left(1-"+fr('1','{{eval:t^2}}')+r"\right)={{eval:1/t^2}}$"],H6),
+ V(P(r"$X$ prend ses valeurs dans $[0\,;{{b}}]$. "+GB,sin('b',"Courbe croissante de 0 à 1, avec le point A d'abscisse {{t}}.",'points: A({{t}} ; '+T('r',['0.25','0.5','0.75'])+')'),"$P(X>{{t}})=?$"),{'r':'0..2','b':'6|9|12','t':'{{eval:b*(r+2)/6}}'},X_('(3-r)/4',FT('(r+1)/4'),('1-t/b','Proportionnalité',"Lis $F({{t}})$ sur la courbe : la probabilité n'est pas proportionnelle à la longueur."),('0','Au bout',"$P(X>{{b}})$ vaut $0$, mais on demande $P(X>{{t}})$.")),["On lit $F({{t}})={{eval:(r+1)/4;d}}$","$"+PG+"=1-{{eval:(r+1)/4;d}}={{eval:(3-r)/4;d}}$"],H6,['t != 0'])])
+SE=lambda x:(x,'F(t) seul',"C'est $F({{t}})$ : retranche $F({{s}})$, la probabilité d'être à gauche de ${{s}}$.")
+SO=lambda x:(x,'Somme',"On ne fait pas la somme : la probabilité est la différence $F({{t}})-F({{s}})$.")
+SG=lambda x:(x,'Ordre',"Une probabilité est positive : la plus grande valeur de $F$ moins la plus petite.")
+Q6=r"P({{s}}\leqslant X\leqslant {{t}})"
+M(G,'O06b-repartition-2',"Probabilité par la fonction de répartition : cas 2","P(s ≤ X ≤ t), F donnée par sa formule ou par sa courbe.",REP,'TCOMP-309',2,60,[
+ V(P(rep(fr('x^2','{{eval:b^2}}'),'0','{{b}}'),EXA+" $"+Q6+"=?$"),{'b':'5|7|9','s':'1..3','t':'2..6'},X_('(t^2-s^2)/b^2',SE('t^2/b^2'),SG('(s^2-t^2)/b^2'),('(t-s)^2/b^2',"Carré d'une différence","Calcule $F({{t}})$ et $F({{s}})$, puis leur différence : ce n'est pas $F({{eval:t-s}})$.")),["$"+Q6+"=F({{t}})-F({{s}})$","$="+fr('{{eval:t^2}}','{{eval:b^2}}')+"-"+fr('{{eval:s^2}}','{{eval:b^2}}')+"={{eval:(t^2-s^2)/b^2}}$"],H6,['s < t','t < b']),
+ V(P(rep('1-'+fr('1','x'),'1','inf'),EXA+" $"+Q6+"=?$"),{'s':'2..4','t':'3..8'},X_('1/s-1/t',SE('1-1/t'),SG('1/t-1/s'),SO('2-1/s-1/t')),["$"+Q6+"=F({{t}})-F({{s}})$",r"$=\left(1-"+fr('1','{{t}}')+r"\right)-\left(1-"+fr('1','{{s}}')+r"\right)={{eval:1/s-1/t}}$"],H6,['s < t']),
+ V(P(r"$X$ prend ses valeurs dans $[0\,;{{b}}]$. "+GB,sin('b',"Courbe croissante de 0 à 1, avec les points A et B d'abscisses {{s}} et {{t}}.",'points: A({{s}} ; '+T('r',['0.25','0.25','0.5'])+'), B({{t}} ; '+T('r',['0.5','0.75','0.75'])+')'),"$"+Q6+"=?$"),{'r':'0..2','b':'6|9|12','s':'{{eval:'+'b/3+b/6*floor(r/2)}}','t':'{{eval:b/2+b/6*min(r,1)}}'},X_('1/4+1/4*r*(2-r)',SE('1/2+1/4*min(r,1)'),SO('3/4+1/4*r'),SG('-1/4-1/4*r*(2-r)')),["On lit $F({{s}})={{eval:1/4+1/4*floor(r/2);d}}$ et $F({{t}})={{eval:1/2+1/4*min(r,1);d}}$","$"+Q6+"={{eval:1/2+1/4*min(r,1);d}}-{{eval:1/4+1/4*floor(r/2);d}}={{eval:1/4+1/4*r*(2-r);d}}$"],H6)])
+# --- O7 : expression de F
+H7="$F(x)$ est l'aire sous la densité entre le début de l'intervalle et $x$ : c'est la primitive de $f$ qui vaut $0$ au début de l'intervalle."
+def L7(f,a,b,vs,ans,errs,steps,conds=(),extra=()): return V(P(dens(f,a,b),r"On note $F$ sa fonction de répartition. Pour $x$ dans $[%s\,;%s]$, $F(x)=?$"%(a,b)),vs,B(ans,*errs),steps,H7,conds,extra)
+SAME=lambda f:(f,'Densité',"Tu as recopié la densité : $F$ en est une primitive.")
+DER=lambda x:(x,'Dérivée',"Tu as dérivé la densité : il faut en chercher une primitive.")
+M(G,'O07a-entrainement',"Trouver la fonction de répartition : entrainement","Primitive de la densité sur [0 ; b], nulle en 0.",REP,'TCOMP-309',3,90,[
+ L7(fr('2x','{{eval:b^2}}'),'0','{{b}}',{'b':'3|5|7'},fr('x^2','{{eval:b^2}}'),[SAME(fr('2x','{{eval:b^2}}')),DER(fr('2','{{eval:b^2}}')),(fr('2x^2','{{eval:b^2}}'),'Oubli du 2',"Une primitive de $2x$ est $x^2$, pas $2x^2$.")],["Une primitive de $f$ est $"+fr('x^2','{{eval:b^2}}')+"$ : elle vaut bien $0$ en $0$","$F(x)="+fr('x^2','{{eval:b^2}}')+"$, et $F({{b}})=1$"]),
+ L7(fr('3x^2','{{eval:b^3}}'),'0','{{b}}',{'b':'2|4|5'},fr('x^3','{{eval:b^3}}'),[SAME(fr('3x^2','{{eval:b^3}}')),DER(fr('6x','{{eval:b^3}}')),(fr('3x^3','{{eval:b^3}}'),'Oubli du 3',"Une primitive de $3x^2$ est $x^3$, pas $3x^3$.")],["Une primitive de $f$ est $"+fr('x^3','{{eval:b^3}}')+"$ : elle vaut bien $0$ en $0$","$F(x)="+fr('x^3','{{eval:b^3}}')+"$, et $F({{b}})=1$"])],**OFF)
+M(G,'O07b-trouver-la-repartition-1',"Trouver la fonction de répartition : cas 1","Densité définie sur [0 ; b].",REP,'TCOMP-309',3,90,[
+ L7('{{n}}x^{ {{eval:n-1}} }','0','1',{'n':'4..7'},'x^{ {{n}} }',[SAME('{{n}}x^{ {{eval:n-1}} }'),('{{n}}x^{ {{n}} }','Coefficient',"Quand l'exposant augmente de $1$, on divise par le nouvel exposant."),('1-x^{ {{n}} }','Contraire',"C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$.")],["Une primitive de $f$ est $x^{ {{n}} }$ : elle vaut bien $0$ en $0$","$F(x)=x^{ {{n}} }$, et $F(1)=1$"]),
+ L7('6x-6x^2','0','1',{},'3x^2-2x^3',[SAME('6x-6x^2'),('6x^2-6x^3','Coefficients',"Quand l'exposant augmente de $1$, on divise par le nouvel exposant."),('1-3x^2+2x^3','Contraire',"C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$.")],["Une primitive de $f$ est $3x^2-2x^3$ : elle vaut bien $0$ en $0$","$F(x)=3x^2-2x^3$, et $F(1)=3-2=1$"],(),[('forme factorisée',['x^2(3-2x)'],'correct')]),
+ L7(fr('{{eval:2*b}}-2x','{{eval:b^2}}'),'0','{{b}}',{'b':'3|5|7'},fr('{{eval:2*b}}x-x^2','{{eval:b^2}}'),[SAME(fr('{{eval:2*b}}-2x','{{eval:b^2}}')),(fr('{{eval:2*b}}x-2x^2','{{eval:b^2}}'),'Oubli du 2',"Une primitive de $2x$ est $x^2$, pas $2x^2$."),(fr('({{b}}-x)^2','{{eval:b^2}}'),'Contraire',"C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$, elle vaut $0$ en $0$.")],["Une primitive de $f$ est $"+fr('{{eval:2*b}}x-x^2','{{eval:b^2}}')+"$ : elle vaut bien $0$ en $0$","$F(x)="+fr('{{eval:2*b}}x-x^2','{{eval:b^2}}')+"$, et $F({{b}})=1$"])],**OFF)
+CO=lambda x,a:(x,'Constante oubliée',"Cette primitive ne vaut pas $0$ en $%s$ : retranche sa valeur en $%s$."%(a,a))
+M(G,'O07c-trouver-la-repartition-2',"Trouver la fonction de répartition : cas 2","Densité définie sur [a ; b], a non nul ; piège de la constante.",REP,'TCOMP-309',4,120,[
+ L7(fr('2x','{{eval:b^2-a^2}}'),'{{a}}','{{b}}',{'a':'1..4','b':'3..6'},fr('x^2-{{eval:a^2}}','{{eval:b^2-a^2}}'),[CO(fr('x^2','{{eval:b^2-a^2}}'),'{{a}}'),SAME(fr('2x','{{eval:b^2-a^2}}')),(fr('{{eval:b^2}}-x^2','{{eval:b^2-a^2}}'),'Contraire',"C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$.")],["Une primitive de $f$ est $"+fr('x^2','{{eval:b^2-a^2}}')+"$ : elle vaut $"+fr('{{eval:a^2}}','{{eval:b^2-a^2}}')+"$ en ${{a}}$","On retranche cette valeur : $F(x)="+fr('x^2-{{eval:a^2}}','{{eval:b^2-a^2}}')+"$"],['a < b-1']),
+ L7(fr('{{eval:a*(a+1)}}','x^2'),'{{a}}','{{eval:a+1}}',{'a':'1..5'},'{{eval:a+1}}-'+fr('{{eval:a*(a+1)}}','x'),[CO('-'+fr('{{eval:a*(a+1)}}','x'),'{{a}}'),SAME(fr('{{eval:a*(a+1)}}','x^2')),(fr('{{eval:a*(a+1)}}','x')+'-{{a}}','Contraire',"C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$.")],["Une primitive de $f$ est $-"+fr('{{eval:a*(a+1)}}','x')+"$ : elle vaut $-{{eval:a+1}}$ en ${{a}}$","On retranche cette valeur : $F(x)={{eval:a+1}}-"+fr('{{eval:a*(a+1)}}','x')+"$"])],**OFF)
+# --- O8 : écrire l'intégrale
+def L8(f,a,b,vs,qui,ans,errs,steps,hint,conds=(),extra=()):
+    avant=" Son espérance est $E(X)=%s$."%qui if qui else ''
+    nom='V' if qui else 'E'
+    return V(P(dens(f,a,b)+avant,"Complète, sans calculer l'intégrale : $%s(X)=\\displaystyle\\int_{ %s }^{ %s }\\,?\\,\\mathrm{d}x$"%(nom,a,b)),vs,B(ans,*errs),steps,hint,conds,extra)
+FS=lambda f:(f,'Densité seule',"L'intégrale de la densité seule vaut $1$ : dans l'espérance, on intègre $xf(x)$.")
+XS=('x','x seul',"Tu as oublié la densité : on intègre $xf(x)$.")
+H8="Pense à $E(X)=\\sum x_ip_i$ : la valeur $x$ est multipliée par $f(x)$."
+def esp8(f,xf,x2f,a,b,vs,conds=()): return L8(f,a,b,vs,None,xf,[FS(f),XS,(x2f,'x²',"C'est l'espérance de $X^2$ : multiplie la densité par $x$, une seule fois.")],["On intègre $xf(x)=x\\times%s$"%f,"$E(X)="+I(a,b,xf)+"$"],H8,conds)
+M(G,'O08a-ecrire-l-esperance',"Écrire l'espérance avec une intégrale","L'élève complète l'intégrale, sans la calculer.",ESP,'TCOMP-310',2,60,[
+ esp8(fr('3x^2','{{eval:b^3}}'),fr('3x^3','{{eval:b^3}}'),fr('3x^4','{{eval:b^3}}'),'0','{{b}}',{'b':'2|4|5'}),
+ esp8(fr('2x','{{eval:b^2-a^2}}'),fr('2x^2','{{eval:b^2-a^2}}'),fr('2x^3','{{eval:b^2-a^2}}'),'{{a}}','{{b}}',{'a':'1..4','b':'3..6'},['a < b-1']),
+ esp8(fr('{{eval:a*(a+1)}}','x^2'),fr('{{eval:a*(a+1)}}','x'),'{{eval:a*(a+1)}}','{{a}}','{{eval:a+1}}',{'a':'1..5'})],**OFF)
+def var8(f,g,a,b,vs,E_,conds=()):
+    return L8(f,a,b,vs,E_,r'\left(x-%s\right)^2\times %s'%(E_,g),[(r'\left(x-%s\right)\times %s'%(E_,g),'Carré oublié',"Il manque le carré : la variance mesure les écarts à l'espérance, élevés au carré."),(r'\left(x-%s\right)^2'%E_,'Densité oubliée',"Tu as oublié la densité : chaque écart au carré est multiplié par $f(x)$."),(r'x^2\times %s'%g,'Espérance oubliée',"C'est l'écart à l'espérance qu'on élève au carré, pas $x$.")],["La variance est la moyenne des écarts à l'espérance, au carré","On intègre $\\left(x-E(X)\\right)^2f(x)$",r"$V(X)="+I(a,b,r'\left(x-%s\right)^2\times %s'%(E_,g))+"$"],"Quel écart élève-t-on au carré ? Par quoi le multiplie-t-on ?",conds)
+M(G,'O08b-ecrire-la-variance',"Écrire la variance avec une intégrale","Espérance donnée ; l'élève complète l'intégrale, sans la calculer.",ESP,'TCOMP-371',3,90,[
+ var8(fr('3x^2','{{eval:b^3}}'),fr('3x^2','{{eval:b^3}}'),'0','{{b}}',{'b':'4|8'},'{{eval:3*b/4}}'),
+ var8('6x(1-x)','6x(1-x)','0','1',{},fr('1','2')),
+ var8(fr('{{b}}-x','{{eval:b^2/2}}'),fr('{{b}}-x','{{eval:b^2/2}}'),'0','{{b}}',{'b':'6|12'},'{{eval:b/3}}')],**OFF)
+# --- O9 : calculer l'espérance
+def L9(f,a,b,vs,ans,errs,steps,conds=(),hint="Écris $xf(x)$, simplifie, puis cherche une primitive."):
+    return V(P(dens(f,a,b),EXA+" $E(X)=?$"),vs,ans if isinstance(ans,dict) else X_(ans,*errs),steps,hint,conds)
+MI=lambda x:(x,'Milieu',"La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle.")
+UNF=('1','Intégrale de f',"Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $xf(x)$.")
+DIV=lambda x:(x,'Primitive',"Quand l'exposant augmente de $1$, on divise par le nouvel exposant.")
+crc=lambda p,a,b:r'\left[%s\right]_{ %s }^{ %s }'%(p,a,b)
+M(G,'O09a-entrainement',"Calculer l'espérance d'une loi à densité : entrainement","Intégrale de x f(x) sur [0 ; b].",ESP,'TCOMP-316',2,120,[
+ L9(fr('4x^3','{{eval:b^4}}'),'0','{{b}}',{'b':'2|3|4|6'},'4*b/5',[MI('b/2'),UNF,DIV('4*b')],["$xf(x)="+fr('4x^4','{{eval:b^4}}')+"$","$E(X)="+I('0','{{b}}',fr('4x^4','{{eval:b^4}}'))+"="+crc(fr('4x^5','{{eval:5*b^4}}'),'0','{{b}}')+"$","$E(X)={{eval:4*b/5}}$"]),
+ L9(fr('{{eval:2*b}}-2x','{{eval:b^2}}'),'0','{{b}}',{'b':'3|5|7'},'b/3',[MI('b/2'),UNF,('2*b/3','Densité croissante',"La densité est plus grande près de $0$ : l'espérance est plus proche de $0$ que de ${{b}}$.")],["$xf(x)="+fr('{{eval:2*b}}x-2x^2','{{eval:b^2}}')+"$","Une primitive est $G(x)="+fr('1','{{eval:b^2}}')+r"\left({{b}}x^2-"+fr('2x^3','3')+r"\right)$","$E(X)=G({{b}})-G(0)={{eval:b/3}}$"])])
+M(G,'O09b-calculer-l-esperance',"Calculer l'espérance d'une loi à densité","Formule non rappelée ; densité à deux termes ou intervalle qui ne part pas de 0.",ESP,'TCOMP-316',3,150,[
+ L9(fr('2x','{{eval:b^2-a^2}}'),'{{a}}','{{b}}',{'a':'1..2','b':'3..5'},'2*(b^3-a^3)/(3*(b^2-a^2))',[MI('(a+b)/2'),UNF,('2*b^3/(3*(b^2-a^2))','Borne du bas',"L'intervalle ne part pas de $0$ : retranche la valeur de la primitive en ${{a}}$.")],["$xf(x)="+fr('2x^2','{{eval:b^2-a^2}}')+"$, de primitive $G(x)="+fr('2x^3','{{eval:3*(b^2-a^2)}}')+"$","$G({{b}})={{eval:2*b^3/(3*(b^2-a^2))}}$ et $G({{a}})={{eval:2*a^3/(3*(b^2-a^2))}}$","$E(X)=G({{b}})-G({{a}})={{eval:2*(b^3-a^3)/(3*(b^2-a^2))}}$"],['a < b-1']),
+ L9(fr('3','{{eval:2*b^3}}')+r'\left({{eval:b^2}}-x^2\right)','0','{{b}}',{'b':'2..5'},'3*b/8',[MI('b/2'),UNF,('3*b/4','Primitive',"Une primitive de $x$ est $\\dfrac{x^2}{2}$ et une primitive de $x^3$ est $\\dfrac{x^4}{4}$.")],["$xf(x)="+fr('3','{{eval:2*b^3}}')+r"\left({{eval:b^2}}x-x^3\right)$","Une primitive est $G(x)="+fr('3','{{eval:2*b^3}}')+r"\left("+fr('{{eval:b^2}}x^2','2')+"-"+fr('x^4','4')+r"\right)$","$E(X)=G({{b}})-G(0)={{eval:3*b/8}}$"]),
+ L9(fr('{{eval:a*(a+1)}}','x^2'),'{{a}}','{{eval:a+1}}',{'a':'2..5'},B(r'{{eval:a*(a+1)}}\ln\left('+fr('{{eval:a+1}}','{{a}}')+r'\right)',('{{eval:(2*a+1)/2}}','Milieu',"La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."),('1','Intégrale de f',"Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $xf(x)$."),(r'{{eval:a*(a+1)}}\ln\left({{eval:a+1}}\right)','Borne du bas',"L'intervalle ne part pas de $1$ : retranche la valeur de la primitive en ${{a}}$.")),[],["$xf(x)="+fr('{{eval:a*(a+1)}}','x')+"$, de primitive ${{eval:a*(a+1)}}\\ln(x)$",r"$E(X)={{eval:a*(a+1)}}\left(\ln({{eval:a+1}})-\ln({{a}})\right)$",r"$E(X)={{eval:a*(a+1)}}\ln\left("+fr('{{eval:a+1}}','{{a}}')+r"\right)$"],(),"Écris $xf(x)$, simplifie, puis cherche une primitive : pense au logarithme.")],**OFF)

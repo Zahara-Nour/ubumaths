@@ -1,0 +1,216 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-314"
+	},
+	"title": "Trouver k pour avoir une densité",
+	"description": "Fonctions kx² et k/x² sur un intervalle qui ne part pas de 0.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$f$ est la fonction définie sur $[{{a}}\\,;{{b}}]$ par $f(x)=kx^2$, avec $k>0$.\n\n$f$ est une densité de probabilité quand $k=?$. Donne la valeur exacte.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..{{eval:a+2}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3/(b^3-a^3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3/b^3}}",
+							"label": "Borne du bas",
+							"message": "L'intervalle ne part pas de $0$ : retranche la valeur de la primitive à la borne du bas."
+						},
+						{
+							"answer": "{{eval:1/(b^3-a^3)}}",
+							"label": "Oubli du 3",
+							"message": "Une primitive de $x^2$ est $\\dfrac{x^3}{3}$ : tu as oublié de diviser par $3$."
+						},
+						{
+							"answer": "{{eval:(b^3-a^3)/3}}",
+							"label": "Inverse",
+							"message": "Tu as donné l'inverse de $k$ : si $k$ fois un nombre vaut $1$, on divise $1$ par ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire doit valoir $1$ : $\\displaystyle\\int_{ {{a}} }^{ {{b}} }kx^2\\,\\mathrm{d}x=1$",
+					"$k\\dfrac{ {{b}}^3-{{a}}^3 }{ 3 }={{eval:(b^3-a^3)/3}}k$",
+					"${{eval:(b^3-a^3)/3}}k=1$, donc $k={{eval:3/(b^3-a^3)}}$"
+				]
+			},
+			"hint": "Calcule l'intégrale de $f$ en gardant la lettre $k$. Attention à la borne du bas."
+		},
+		{
+			"statement": "$f$ est la fonction définie sur $[{{a}}\\,;{{b}}]$ par $f(x)=\\dfrac{ k }{ x^2 }$, avec $k>0$.\n\n$f$ est une densité de probabilité quand $k=?$. Donne la valeur exacte.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..{{eval:a+3}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/(b-a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*b/(b-a)}}",
+							"label": "Signe",
+							"message": "Une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$ : attention aux signes. Une densité est positive."
+						},
+						{
+							"answer": "{{eval:(b-a)/(a*b)}}",
+							"label": "Inverse",
+							"message": "Tu as donné l'inverse de $k$ : si $k$ fois un nombre vaut $1$, on divise $1$ par ce nombre."
+						},
+						{
+							"answer": "{{eval:1/(b-a)}}",
+							"label": "Longueur",
+							"message": "La fonction n'est pas constante : son aire n'est pas $k$ fois la longueur de l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $f$ est $F(x)=-\\dfrac{ k }{ x }$",
+					"L'aire vaut $F({{b}})-F({{a}})=-\\dfrac{ k }{ {{b}} }+\\dfrac{ k }{ {{a}} }={{eval:(b-a)/(a*b)}}k$",
+					"${{eval:(b-a)/(a*b)}}k=1$, donc $k={{eval:a*b/(b-a)}}$"
+				]
+			},
+			"hint": "Une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$. Écris ensuite que l'aire vaut $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\frac{3}{56}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne du bas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\frac{3}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle ne part pas de $0$ : retranche la valeur de la primitive à la borne du bas."
+			}
+		},
+		{
+			"description": "Oubli du 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\frac{1}{56}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $x^2$ est $\\dfrac{x^3}{3}$ : tu as oublié de diviser par $3$."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\frac{56}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'inverse de $k$ : si $k$ fois un nombre vaut $1$, on divise $1$ par ce nombre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-\\frac{15}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$ : attention aux signes. Une densité est positive."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{2}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'inverse de $k$ : si $k$ fois un nombre vaut $1$, on divise $1$ par ce nombre."
+			}
+		},
+		{
+			"description": "Longueur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction n'est pas constante : son aire n'est pas $k$ fois la longueur de l'intervalle."
+			}
+		}
+	]
+}
