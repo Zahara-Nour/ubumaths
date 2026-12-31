@@ -73,7 +73,7 @@ point, est dans le sommaire de la conformité. Ce que l'appli fait aujourd'hui p
   compte à un inconnu), puis « Mot de passe oublié ».
   Sur l'ordinateur de travail, ils ne partent pas : ils sont rangés dans un dossier, pour qu'un
   essai n'écrive jamais à un vrai parent.
-- **Les pages publiques** : politique de confidentialité (version 1.14 du 28 décembre 2026),
+- **Les pages publiques** : politique de confidentialité (version 1.15 du 31 décembre 2026),
   conditions d'utilisation et mentions légales, ouvertes par le bouton « ? » de l'accueil, et
   rappelées aux pages d'inscription et d'accord des parents.
 
@@ -951,8 +951,9 @@ annulée — rien n'a été effacé à moitié, la route rend 500 et l'audit gar
   modification par l'élève de sa maîtrise d'un exercice (`student_exercise_mastery`) entre les
   deux appels, que seul `record_id` rattache à lui, n'est pas vidée (la ligne part avec la
   cascade) ;
-- les copies hors de portée : sauvegardes de la base, courriels déjà envoyés (dit dans la
-  politique de confidentialité) ;
+- les copies hors de portée : sauvegardes chiffrées de la base, faites chaque nuit et gardées
+  30 jours ([sauvegarde-de-nuit.md](../../pratiques/sauvegarde-de-nuit.md)), courriels déjà envoyés
+  (dit dans la politique de confidentialité) ;
 - des identifiants orphelins, sans nom (audit du 2026-11-25, non recontrôlé depuis) :
   `srs_deck_assignments.assigned_to`, `game_combats.*_player_ids`, `message_drafts.recipient_ids`,
   `school_year_closures.class_member_ids` ;
