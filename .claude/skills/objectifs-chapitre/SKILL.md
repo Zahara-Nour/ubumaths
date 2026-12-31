@@ -161,6 +161,9 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
 - `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
+- Réponse exacte avec e ou ln, ou fraction qui a une écriture décimale (0,6 pour 3/5) : sans `options.constraints`
+  `form: off` et `spaces: off`, une autre écriture juste est refusée (`bad_form`), specs vertes. Sonder aussi les modèles publiés
+  repris dans « Me tester ».
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une

@@ -1,27 +1,27 @@
 ---
 title: Objectifs de « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 date: 2026-12-31
-status: en cours (étape 4, objectifs à écrire en prod)
+status: terminé le 2026-12-31
 ---
 
 # Objectifs du chapitre « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 4. Fichier des 23 objectifs mergé (#4936). Les 4 modèles neufs sont relus et validés par David, encore en
-  brouillon. V446 corrigé en prod et clos (#4934).
-- **Prochaine action** : une fois les 4 modèles publiés, depuis le dépôt principal : simuler `creer-objectifs-chapitre.ts --fichier
-scripts/objectifs/chapitres/T_COMP-integration.json` (0 refus attendu) et donner la commande `--publier` à David ; relire en
-  base ; puis étape 5, retrait des 9 séries en double, avec son accord ; puis étape 6.
-- **En attente de David** : publier les 4 modèles, `publier-lot.ts --dir scripts/questions/tcomp-objectifs-integration --publier`.
+- **État** : terminé le 2026-12-31. En prod : 4 modèles neufs publiés, 23 objectifs en quatre groupes dans « Les exercices »,
+  9 séries en double détachées du modèle de chapitre, 15 restent (relu en base). V446 corrigé sur 10 modèles publiés. PR 4930,
+  4933, 4934, 4936.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données ; coups de pouce et
+  messages d'erreur des modèles neufs non plus.
+- **En attente de David** : rien. V447 (2ln(e + 3) − 2ln 4 jugé faux) reste ouvert au registre des écarts.
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
-- **Worktree** : aucun, retiré au merge. La suite se fait depuis le dépôt principal (scripts lancés par David, doc).
+- **Worktree** : aucun.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé, à reprendre en partie :
-[objectifs-tspe-integrales](../archive/wip/objectifs-tspe-integrales-progress.md).
+[objectifs-tspe-integrales](objectifs-tspe-integrales-progress.md).
 
 ## Relevé en prod (2026-12-31)
 
@@ -194,7 +194,7 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
 ## Étape 3 : les 4 modèles neufs (2026-12-31)
 
 - `scripts/questions/tcomp-objectifs-integration/` : O6a (rectangles), O10c (2uu′), O21b (quantité finale), O23a (Gini). Un seul
-  dossier, puisqu'il n'y en a que quatre. Générateur : [gen.py](questions/objectifs-tcomp-integration/gen.py), par `tour.sh`.
+  dossier, puisqu'il n'y en a que quatre. Générateur : [gen.py](../../wip/questions/objectifs-tcomp-integration/gen.py), par `tour.sh`.
 - Specs vertes, 557 formules sans problème, 40 tirages par modèle. Vu à l'écran (largeur iPhone, un tirage par variation) :
   13 variations sur 13, énoncé et correction ; 32 mesures de largeur, aucune correction coupée. Coups de pouce et messages
   d'erreur non vus à l'écran, seulement dans les specs.
