@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 date: 2026-12-31
-status: étape 2, paquets des groupes 1 et 2 validés, groupe 3 proposé
+status: étape 2, paquets des groupes 1 à 3 validés, groupe 4 proposé
 ---
 
 # Objectifs du chapitre « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 
 ## Reprendre ici
 
-- **État** : liste de 16 objectifs et paquets des groupes 1 et 2 validés, paquets du groupe 3 proposés, rien d'écrit en prod.
-- **Prochaine action** : après la validation du groupe 3, proposer les paquets du groupe 4 (étape 2), puis écrire les modèles.
-- **En attente de David** : valider les paquets du groupe 3.
+- **État** : liste de 16 objectifs et paquets des groupes 1 à 3 validés, paquets du groupe 4 proposés, rien d'écrit en prod.
+- **Prochaine action** : après la validation du groupe 4, écrire les 35 modèles (étape 3), en commençant par le groupe 1.
+- **En attente de David** : valider les paquets du groupe 4, et l'ajout de `210bffdd` au n° 8.
 - **Pièges** : `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales`.
 
@@ -106,13 +106,14 @@ figure toujours donnée, résultats décimaux exacts, l'unité est déjà écrit
    - Me tester, à créer : O7a, triangles emboîtés, AB = AM + MB (piège : prendre MB) ; O7b, papillon, AB = BM − AM
      (piège : prendre BM, ou additionner).
 8. Calculer la longueur d'un morceau de côté
-   - M'entraîner et me tester, à créer (aucun modèle existant) : O8a, triangles emboîtés, MB ou NC par soustraction ;
+   - M'entraîner : `210bffdd` (ajout proposé le 2026-12-31 avec le groupe 4, à valider : deux de ses trois variations cherchent ND ou MB), O8a, O8b.
+   - Me tester, à créer : O8a, triangles emboîtés, MB ou NC par soustraction ;
      O8b, papillon, BM ou CN par addition (piège : s'arrêter à la longueur donnée par Thalès).
 
 `f55d07b0` mélange les deux configurations et les longueurs à calculer d'abord ; il sert à la série : pas découpé. Sa
 variation 7 (équation) n'a pas d'équivalent dans « Me tester ». Valeurs à arrondir : groupe 4.
 
-**Dire si deux droites sont parallèles : proposé le 2026-12-31, à valider.** 9 modèles à créer. Chaque modèle tire des cas où la
+**Dire si deux droites sont parallèles : validé par David le 2026-12-31.** 9 modèles à créer. Chaque modèle tire des cas où la
 réponse est oui et d'autres où elle est non.
 
 9. Dire si deux quotients de longueurs sont égaux
@@ -133,3 +134,22 @@ réponse est oui et d'autres où elle est non.
       veut savoir si des droites sont parallèles, l'élève compare les quotients pour choisir.
 
 Pas pris : `f1c78465` et `884c6865` (cours) ; `21c79ea0` et `f0171440` (4e, sans le niveau 3e).
+
+**Résoudre un problème avec Thalès : proposé le 2026-12-31, à valider.** 10 modèles à créer, dans des situations différentes de
+celles des modèles publiés. Figure toujours donnée.
+
+13. Calculer une hauteur ou une distance qu'on ne peut pas mesurer
+    - M'entraîner : `871db90b` (ombre), `11cadd9d` (rivière), O13a, O13b, O13c.
+    - Me tester, à créer : O13a, une hauteur, triangles emboîtés, une longueur entière à calculer d'abord ; O13b, une distance,
+      papillon ; O13c, résultat à arrondir au dixième.
+14. Calculer une longueur dans un objet qui a deux barres parallèles
+    - M'entraîner : `3482fda5` (charpente, toboggan), O14a, O14b.
+    - Me tester, à créer : O14a, triangles emboîtés (échelle double, étagère) ; O14b, pieds qui se croisent (table, tabouret).
+15. Vérifier que deux droites sont parallèles dans une situation concrète
+    - M'entraîner et me tester, à créer (aucun modèle existant), réponse oui / non, les deux possibles : O15a, triangles emboîtés ;
+      O15b, pieds qui se croisent.
+16. Résoudre un problème de Thalès en plusieurs étapes
+    - M'entraîner et me tester, à créer (aucun modèle existant), une seule réponse, la dernière : O16a, Pythagore puis Thalès ; O16b, Thalès
+      puis un périmètre ; O16c, prouver que les droites sont parallèles, puis calculer une longueur.
+
+Total des quatre groupes : 35 modèles à créer.
