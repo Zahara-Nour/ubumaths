@@ -475,10 +475,23 @@ inverse d'entier, racine d'entier ; coefficient entier ou fraction d'entiers). P
 contraintes : `\frac{2}{4}\ln 3` reste perfectible. Exclus, jugés comme avant : `\ln 6` /
 `\ln 2+\ln 3`, `\ln\frac{4}{3}` / `\ln 4-\ln 3`, `\frac{\ln 3}{2}`, `\ln e^{2}`, un produit
 explicite ; une forme imposée (`requiredForm`, ex. `{ "pattern": "u*ln(v)" }`) distingue toujours.
-Limite de VALEUR (hors périmètre, `simplify` non touché) : `areEquivalent` ne relie pas encore
-`\ln\sqrt{3}` et `\frac{1}{2}\ln 3` (« faux » avant comme après). Mesure : 25 111 verdicts sur
+La VALEUR de `\ln\sqrt{3}` et `\frac{1}{2}\ln 3` est reliée depuis V447 (ci-dessous). Mesure : 25 111 verdicts sur
 1 711 modèles (dépôt + prod du 2026-10-04 en lecture), 0 changement réel ; 20 changements, tous
 sur des modèles synthétiques `a\ln(n)` (bad_form → correct).
+
+**La valeur : un facteur numérique sort du logarithme** (V447, phase 0 validée par David le
+2026-12-31). Sur le chemin de `equivalenceForm` seul (drapeau `splitLogNumericFactors` de
+`normalize.ts`), `\ln(k·u)` devient `\ln k+\ln u` pour un nombre k > 0 en facteur : entier, fraction,
+racine écrite dans tous les termes, facteur commun d'une somme. Même chose pour `\log`. Deviennent
+justes : `2\ln\frac{e+3}{4} ≡ 2\ln(e+3)-2\ln 4`, `\ln(2e) ≡ 1+\ln 2`, `\ln\sqrt{2} ≡ \frac{1}{2}\ln 2`,
+`\ln(2x+2) ≡ \ln 2+\ln(x+1)`, `\log(100x) ≡ 2+\log x`. Le signe reste dans le logarithme :
+`\ln(-2x) ≡ \ln 2+\ln(-x)`, jamais `\ln 2+\ln x` ; `\ln(-2)` reste écrit. `\ln(3x^2)` est
+`\ln 3+2\ln|x|`, pas `\ln 3+2\ln x` (décision du 2026-10-08). Sous une valeur absolue aussi :
+`\ln|2x| ≡ \ln 2+\ln|x|`. Dans un exposant, le logarithme n'est pas découpé : `e^{\frac{1}{2}\ln(2x)}`
+deviendrait `\sqrt{2}x^{1/2}`, que rien ne relie à `\sqrt{2x}`. L'affichage n'en dépend pas : étendue
+à `normalize`, la règle écrivait `x\ln x+x\ln 2-x` pour une primitive de `\ln(2x)`. Non relié :
+`\ln(1+\sqrt{2})` et `-\ln(\sqrt{2}-1)`. Mesure : 29 613 verdicts sur les 379 modèles du dépôt qui
+contiennent un logarithme, 4 changements, tous des réponses justes refusées à tort.
 
 **La forme : `\frac{1}{e^a}` et `e^{-a}`** (décision de David, 2026-10-04). Dans une case
 ordinaire, l'inverse d'une exponentielle et l'exponentielle d'exposant négatif sont une seule

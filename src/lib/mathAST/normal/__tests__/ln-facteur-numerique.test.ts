@@ -69,6 +69,50 @@ describe('un facteur numérique positif sort du logarithme', () => {
 	});
 });
 
+describe('valeur absolue : le facteur sort aussi', () => {
+	it.each([
+		['\\ln\\left|2x\\right|', '\\ln 2+\\ln\\left|x\\right|'],
+		['\\ln\\left|2x+2\\right|', '\\ln 2+\\ln\\left|x+1\\right|'],
+		['\\ln\\left|\\frac{x}{2}\\right|', '\\ln\\left|x\\right|-\\ln 2'],
+		['\\ln\\left(2\\left|x\\right|\\right)', '\\ln\\left|2x\\right|'],
+		['\\ln\\left|-2x\\right|', '\\ln 2+\\ln\\left|x\\right|'],
+		['\\ln\\left((2x+2)^{2}\\right)', '2\\ln\\left|2x+2\\right|'],
+		['\\ln(4x^{2}+8x+4)', '2\\ln\\left|2x+2\\right|'],
+		['\\ln\\left(x^{2}+x+\\frac{1}{4}\\right)', '2\\ln\\left|x+\\frac{1}{2}\\right|'],
+		['\\log\\left((2x-6)^{2}\\right)', '2\\log\\left|2x-6\\right|']
+	])('%s ≡ %s', (a, b) => {
+		expect(eq(a, b)).toBe(true);
+	});
+
+	it('ln|2x| n’est pas ln 2 + ln x, ni ln|x| + 2', () => {
+		expect(eq('\\ln\\left|2x\\right|', '\\ln 2+\\ln x')).toBe(false);
+		expect(eq('\\ln\\left|2x\\right|', '\\ln\\left|x\\right|+2')).toBe(false);
+	});
+});
+
+// Revue de la PR : découpé dans un exposant, ½ ln(2x) donnait √2·x^{1/2}, que rien
+// ne reliait à √(2x) ; ces paires étaient égales avant V447.
+describe('dans un exposant, le logarithme n’est pas découpé', () => {
+	it.each([
+		['e^{\\frac{1}{2}\\ln(2x)}', '\\sqrt{2x}'],
+		['e^{-\\frac{1}{2}\\ln(2x)}', '\\frac{1}{\\sqrt{2x}}'],
+		['e^{\\frac{1}{2}\\ln(2x+2)}', '\\sqrt{2x+2}'],
+		['e^{\\frac{3}{2}\\ln(2x+2)}', '(2x+2)\\sqrt{2x+2}'],
+		['e^{\\ln(\\sqrt{2x})+x}', '\\sqrt{2x}e^{x}'],
+		['e^{2\\ln\\left(2\\left|x\\right|\\right)}', '\\left(2\\left|x\\right|\\right)^{2}'],
+		['e^{3\\ln(6\\sqrt{x+1})}', '(6\\sqrt{x+1})^{3}'],
+		['e^{\\ln(2x)+x}', '2xe^{x}'],
+		['e^{x+\\ln(\\ln(2x))}', '(\\ln 2+\\ln x)e^{x}'],
+		['\\ln(e^{x+\\ln(2x)})', 'x+\\ln 2+\\ln x']
+	])('%s ≡ %s', (a, b) => {
+		expect(eq(a, b)).toBe(true);
+	});
+
+	it('(2x+2)^{y+1/2} ≡ √(2x+2)·(2x+2)^y pour x > 0', () => {
+		expect(eq('(2x+2)^{y+\\frac{1}{2}}', '\\sqrt{2x+2}(2x+2)^{y}', { x: 'positive' })).toBe(true);
+	});
+});
+
 describe('signes et puissances paires', () => {
 	it('ln(−2x) = ln 2 + ln(−x), jamais ln 2 + ln x', () => {
 		expect(eq('\\ln(-2x)', '\\ln 2+\\ln(-x)')).toBe(true);
