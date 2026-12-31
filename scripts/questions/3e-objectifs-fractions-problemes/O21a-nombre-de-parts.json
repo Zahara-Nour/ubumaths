@@ -1,0 +1,186 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "3-003"
+	},
+	"title": "Trouver combien de parts on peut faire",
+	"description": "Quantité entière, puis quantité en fraction.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On verse ${{N}}$ litres de jus dans des bouteilles de $\\dfrac{ {{a}} }{ {{b}} }$ de litre.\n\nOn remplit exactement $?$ bouteilles.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..8"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*a"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "a < b", "(k*b) - (N*a/b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N*a/b}}",
+							"label": "Produit au lieu de la division",
+							"message": "Tu as multiplié : on cherche combien de fois une part tient dans la quantité, donc on divise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise : ${{N}}\\div\\dfrac{ {{a}} }{ {{b}} }={{N}}\\times\\dfrac{ {{b}} }{ {{a}} }$.",
+					"On obtient ${{eval:k*b}}$ bouteilles."
+				]
+			},
+			"hint": "Combien de fois une bouteille tient-elle dans ${{N}}$ litres ?"
+		},
+		{
+			"statement": "Une carafe contient $\\dfrac{ {{p}} }{ {{q}} }$ de litre de sirop. On remplit des verres de $\\dfrac{ {{c}} }{ {{d}} }$ de litre.\n\nOn remplit exactement $?$ verres.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3"
+				},
+				{
+					"name": "d",
+					"expression": "8|10|12|15|16|20|24"
+				},
+				{
+					"name": "m",
+					"expression": "3..12"
+				},
+				{
+					"name": "p",
+					"expression": "eval:m*c/gcd(m*c,d)"
+				},
+				{
+					"name": "q",
+					"expression": "eval:d/gcd(m*c,d)"
+				}
+			],
+			"conditions": ["gcd(c,d) == 1", "p < q", "q <= 10", "q != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*c/(q*d)}}",
+							"label": "Produit au lieu de la division",
+							"message": "Tu as multiplié : on cherche combien de fois une part tient dans la quantité, donc on divise."
+						},
+						{
+							"answer": "{{eval:1/m}}",
+							"label": "Division dans le mauvais sens",
+							"message": "Tu as divisé dans le mauvais sens : c'est la carafe que l'on partage en verres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise : $\\dfrac{ {{p}} }{ {{q}} }\\div\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{p}} }{ {{q}} }\\times\\dfrac{ {{d}} }{ {{c}} }$.",
+					"On obtient ${{m}}$ verres."
+				]
+			},
+			"hint": "Combien de fois un verre tient-il dans la carafe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2",
+				"N": "6"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu de la division",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2",
+				"N": "6"
+			},
+			"answers": ["\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : on cherche combien de fois une part tient dans la quantité, donc on divise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"d": "20",
+				"m": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu de la division",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"d": "20",
+				"m": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{9}{80}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : on cherche combien de fois une part tient dans la quantité, donc on divise."
+			}
+		},
+		{
+			"description": "Division dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"d": "20",
+				"m": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé dans le mauvais sens : c'est la carafe que l'on partage en verres."
+			}
+		}
+	]
+}
