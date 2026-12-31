@@ -36,31 +36,24 @@ stable
 security definer
 set search_path to 'public', 'pg_temp'
 as $$
-	select
-		p.id,
-		p.firstname,
-		case when v.entiere then p.lastname end,
-		case when v.entiere then p.full_name end,
-		case when v.entiere then p.avatar_url end,
-		p.role
+	select p.id, p.firstname, p.lastname, p.full_name, p.avatar_url, p.role
 	from public.profiles p
-	cross join lateral (
-		select
+	where p.id = any (p_user_ids)
+		and (
 			p.id = auth.uid()
 			or public.are_classmates(p.id)
 			or public.is_friend(p.id)
 			-- Sens unique : celui qui REÇOIT la demande lit la fiche du demandeur.
 			or public.has_pending_request_from(p.id)
+			-- Prénom ET nom, pour le reconnaître dans la recherche d'amis (David, 2026-12-31).
+			or public.shares_tournament(p.id)
 			or (p.role = 'student' and public.is_my_student(p.id))
-			or public.is_admin() as entiere
-	) v
-	where p.id = any (p_user_ids)
-		-- Co-participant d'un tournoi : le prénom seul.
-		and (v.entiere or public.shares_tournament(p.id));
+			or public.is_admin()
+		);
 $$;
 
 comment on function public.get_peer_profiles(uuid[]) is
-	'Fiche d''affichage (prénom, nom, avatar, rôle) de soi, d''un camarade actif, d''un ami ou d''un demandeur d''amitié ; co-participant de tournoi : prénom et rôle ; prof : ses élèves ; admin : tous.';
+	'Fiche d''affichage (prénom, nom, avatar, rôle) de soi, d''un camarade actif, d''un ami, d''un demandeur d''amitié ou d''un co-participant de tournoi ; prof : ses élèves ; admin : tous.';
 
 revoke execute on function public.get_peer_profiles(uuid[]) from public, anon;
 grant execute on function public.get_peer_profiles(uuid[]) to authenticated, service_role;
@@ -68,7 +61,6 @@ grant execute on function public.get_peer_profiles(uuid[]) to authenticated, ser
 -- -----------------------------------------------------------------------------
 -- 2. Recherche d'amis : même école ET même niveau, filtrés ici
 -- -----------------------------------------------------------------------------
--- Un co-participant de tournoi se trouve par son prénom, seul rendu avec son rôle.
 create or replace function public.search_peer_profiles(p_query text)
 returns table (
 	id uuid,
@@ -90,7 +82,6 @@ as $$
 		join public.profiles p on p.school_id = me.school_id and p.grade = me.grade and p.id <> me.id
 		where me.id = auth.uid()
 	)) f
-	-- Cherché dans ce qui est RENDU : un nom masqué ne se devine pas par la recherche.
 	where char_length(btrim(p_query)) between 2 and 100
 		and (
 			strpos(lower(f.full_name), lower(btrim(p_query))) > 0

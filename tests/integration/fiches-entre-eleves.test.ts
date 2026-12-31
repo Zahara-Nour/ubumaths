@@ -4,7 +4,7 @@
  *
  * Règle de David (2026-12-31) : un élève ne lit d'un autre que ce qu'un écran utilise.
  *   - camarade actif, ami, demandeur d'amitié : prénom, nom, avatar, rôle ;
- *   - co-participant d'un tournoi : prénom et rôle seulement ;
+ *   - co-participant d'un tournoi : prénom et nom (David, 2026-12-31) ;
  *   - recherche d'amis : même école ET même niveau, sans rendre ni l'un ni l'autre ;
  *   - échange en cours : les cartes que l'AUTRE a mises dans son offre, pas sa collection.
  *
@@ -214,16 +214,9 @@ describe('fiches entre élèves', () => {
 		});
 
 		/** Sa fiche est rendue quand même : sans elle, une demande envoyée disparaît de l'écran. */
-		it('d’un co-participant de tournoi, le prénom et le rôle seulement', async () => {
-			expect(await fiches(moi, [ids.rival])).toEqual([
-				{
-					id: ids.rival,
-					firstname: 'Zedrival',
-					lastname: null,
-					full_name: null,
-					avatar_url: null,
-					role: 'student'
-				}
+		it('d’un co-participant de tournoi, le prénom et le nom', async () => {
+			expect(await fiches(moi, [ids.rival])).toMatchObject([
+				{ id: ids.rival, firstname: 'Zedrival', lastname: 'Ficherival', role: 'student' }
 			]);
 		});
 
@@ -258,9 +251,9 @@ describe('fiches entre élèves', () => {
 			expect(Object.keys(fiche).sort()).toEqual(COLONNES);
 		});
 
-		it('un co-participant se trouve par son prénom, jamais par son nom', async () => {
+		it('un co-participant se trouve par son prénom et par son nom', async () => {
 			expect((await cherche(moi, 'zedrival')).map((f) => f.id)).toEqual([ids.rival]);
-			expect(await cherche(moi, 'ficherival')).toEqual([]);
+			expect((await cherche(moi, 'ficherival')).map((f) => f.id)).toEqual([ids.rival]);
 			expect((await cherche(moi, 'fichecamarade')).map((f) => f.id)).toEqual([ids.camarade]);
 		});
 

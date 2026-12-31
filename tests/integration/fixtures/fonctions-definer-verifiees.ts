@@ -631,8 +631,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'get_peer_profiles(p_user_ids uuid[])': {
 		categorie: 'predicat-rls',
-		justification:
-			'soi, camarade actif, ami, demandeur ; co-participant : prénom seul ; prof et admin'
+		justification: 'soi, camarade actif, ami, demandeur, co-participant de tournoi ; prof et admin'
 	},
 	'search_peer_profiles(p_query text)': {
 		categorie: 'auth-uid',
