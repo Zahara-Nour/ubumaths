@@ -1,4 +1,4 @@
-"""Écrit les 16 modèles neufs du chapitre « fractions » de 3e (paquets validés : docs/wip/objectifs-3e-fractions-progress.md).
+"""Écrit les 16 modèles neufs du chapitre « fractions » de 3e (paquets validés : docs/archive/wip/objectifs-3e-fractions-progress.md).
 
 Usage : python3 docs/wip/questions/objectifs-3e-fractions/lot.py scripts/questions
 Un dossier par groupe : 3e-objectifs-fractions-{premiers,simplifier,calculer,problemes}. Un `id` déjà écrit est gardé.
