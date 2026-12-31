@@ -10,10 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : 27 objectifs et paquets validés ; les 55 modèles neufs sont publiés (2026-12-31) ; fichier des objectifs écrit,
-  simulation verte (27 objectifs, 78 modèles, 0 refus).
-- **Prochaine action** : une fois les objectifs écrits, les vérifier en base ; merger la PR des séries ; puis étape 6 (finir).
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis `retirer-series-remplacees.ts --publier`.
+- **État** : les 27 objectifs sont écrits en prod et les 7 séries retirées (David, 2026-12-31) ; relus en base, conformes.
+- **Prochaine action** : merger la PR des séries, puis étape 6 : lot « fait » dans `objectifs-lots.md`, journal archivé.
+- **En attente de David** : rien.
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place. Une fois les `id` écrits,
   corriger le JSON à la main : `g*.py` et `tour.sh` les effaceraient.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite-series`, branche `chore/objectifs-tcomp-densite-series` (étape 5).
