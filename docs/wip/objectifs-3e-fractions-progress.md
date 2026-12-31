@@ -12,8 +12,9 @@ _Mis à jour le 2026-12-31._
 
 - **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets des quatre groupes validés (étape 2), 16 modèles neufs écrits
   (`docs/wip/questions/objectifs-3e-fractions/lot.py` → `scripts/questions/3e-objectifs-fractions-*`), simulation verte.
-- **Prochaine action** : une fois les ids écrits dans les fichiers, migration de rangement (nœud et point), puis relecture dans `/dev/modeles`.
-- **En attente de David** : créer les 16 brouillons en prod (`create-questions.ts --publier`, un dossier par groupe). Modèles mergés (#4948).
+- **Prochaine action** : revue `security-auditor` de la migration de rangement `20261231132010` (16 modèles ; test d'intégration vert, 6 sur 6), lancée le
+  2026-12-31, résultat pas encore noté ici : la relancer s'il manque. Puis PR, merge, `db:migrate` (lister avant), vérifier en prod, donner à David les adresses `/dev/modeles`.
+- **En attente de David** : rien. Brouillons créés le 2026-12-31, ids écrits dans les fichiers.
 - **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
   en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place. `create-questions.ts --mettre-a-jour` ignore la
   consigne d'exercice (`exercise_instruction`) : un brouillon dont la consigne change ne la reçoit pas.

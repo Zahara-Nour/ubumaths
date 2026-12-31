@@ -1,0 +1,151 @@
+{
+	"migration": "supabase/migrations/20261231132010_questions_3e_objectifs_fractions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "f5a8efa6-7531-4786-b4e8-9854d176e364",
+			"title": "Critères de divisibilité par 2, 3, 5 et 9",
+			"fichier": "3e-objectifs-fractions-premiers/O1a-cocher-criteres.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "critères de divisibilité",
+			"points": []
+		},
+		{
+			"id": "b9411e13-7805-43ef-bba0-869a90daabb2",
+			"title": "Ranger des fractions positives et négatives",
+			"fichier": "3e-objectifs-fractions-simplifier/O10a-ranger-avec-negatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": []
+		},
+		{
+			"id": "37b14dc2-d110-430b-96e0-c1e7f8e637df",
+			"title": "Écrire une fraction irréductible : cas 1",
+			"fichier": "3e-objectifs-fractions-simplifier/O7a-petits-nombres.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["3-001"]
+		},
+		{
+			"id": "88290914-f587-402a-a9a8-37d229422fb1",
+			"title": "Écrire une fraction irréductible : cas 2",
+			"fichier": "3e-objectifs-fractions-simplifier/O7b-signes-moins.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["3-001"]
+		},
+		{
+			"id": "d3f38a1c-5253-4c67-9276-e3d9e2bed87d",
+			"title": "Écrire deux fractions avec le plus petit dénominateur commun",
+			"fichier": "3e-objectifs-fractions-simplifier/O9a-plus-petit-denominateur-commun.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": []
+		},
+		{
+			"id": "7ecd6ebe-6638-4847-a270-6c6928b9ee0b",
+			"title": "Multiplier des fractions : cas 1",
+			"fichier": "3e-objectifs-fractions-calculer/O12a-signes-moins.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "multiplication",
+			"points": []
+		},
+		{
+			"id": "5235bf8a-8914-4916-8477-681dce3926d6",
+			"title": "Multiplier des fractions : cas 2",
+			"fichier": "3e-objectifs-fractions-calculer/O12b-entier-par-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "multiplication",
+			"points": []
+		},
+		{
+			"id": "079a0162-421f-470a-be62-882a161df6b5",
+			"title": "Choisir le calcul d'un problème de fractions : cas 1",
+			"fichier": "3e-objectifs-fractions-problemes/O16a-multiplier-ou-diviser.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		},
+		{
+			"id": "dbbd2a43-7409-4f97-bbc6-b3e1ef9309d9",
+			"title": "Choisir le calcul d'un problème de fractions : cas 2",
+			"fichier": "3e-objectifs-fractions-problemes/O16b-reste-ou-part-du-reste.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		},
+		{
+			"id": "996c8feb-4679-4097-abbb-a171aff23013",
+			"title": "Calculer une fraction d'une quantité ou d'une fraction : cas 1",
+			"fichier": "3e-objectifs-fractions-problemes/O17a-d-une-quantite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		},
+		{
+			"id": "c542e485-6068-4e89-abe5-17128b0a3df7",
+			"title": "Calculer une fraction d'une quantité ou d'une fraction : cas 2",
+			"fichier": "3e-objectifs-fractions-problemes/O17b-d-une-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		},
+		{
+			"id": "0ba0fb3e-bfac-48ab-8663-52c25c4f0a91",
+			"title": "Retrouver une quantité quand on en connaît une fraction : cas 1",
+			"fichier": "3e-objectifs-fractions-problemes/O20a-partie-connue.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		},
+		{
+			"id": "19f6f84c-acae-450d-8394-e96a04b565d6",
+			"title": "Retrouver une quantité quand on en connaît une fraction : cas 2",
+			"fichier": "3e-objectifs-fractions-problemes/O20b-reste-connu.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		},
+		{
+			"id": "74478dca-391f-4283-bb96-87ad30a3fd12",
+			"title": "Méthode : les étapes pour retrouver une quantité",
+			"fichier": "3e-objectifs-fractions-problemes/O20c-etapes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		},
+		{
+			"id": "01f5f300-149a-465e-bb0b-671d00b69125",
+			"title": "Trouver combien de parts on peut faire",
+			"fichier": "3e-objectifs-fractions-problemes/O21a-nombre-de-parts.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		},
+		{
+			"id": "91523a16-becf-429e-a638-792b350aa25a",
+			"title": "Écrire la division qui donne le nombre de parts",
+			"fichier": "3e-objectifs-fractions-problemes/O21b-ecrire-la-division.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
