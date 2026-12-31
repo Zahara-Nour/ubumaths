@@ -1,20 +1,14 @@
 ---
 title: Lot d'écarts formules-imbriquees (V438) — journal
 date: 2026-12-29
-status: en cours — corrigé, PR à merger
+status: terminé — #4851 mergée le 2026-12-29
 ---
 
 # Lot `formules-imbriquees` : V438
 
-## Reprendre ici
+## Terminé le 2026-12-29
 
-_Mis à jour le 2026-12-29, avant toute PR._
-
-- **État** : phase 0 acceptée par David le 2026-12-29 ; correctif amont repris dans le patch, tests verts.
-- **Prochaine action** : merger la PR, puis clore le lot (V438 barré au registre, `fait` dans `ecarts-lots.md`, journal archivé).
-- **En attente de David** : rien.
-- **Pièges en cours** : le patch corrige trois fichiers, dont deux minifiés ; mesurer la bonne forme (`{…{x}^2…}^2`), pas `x^{x^{…}}`, qui est rapide ; ne pas monter en 0.112.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-formules-imbriquees`, `fix/ecarts-formules-imbriquees`.
+- V438 corrigé et mergé (#4851), en prod. Rien ne reste.
 
 ## Mesures (2026-12-29, `mathlive/ssr` 0.111.4 avec notre patch)
 
