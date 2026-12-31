@@ -571,7 +571,11 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
 
 ### Admin : sauvegarde des exercices, réglages
 
-- Page `src/routes/(protected)/dashboard/admin/backup/+page.svelte`. Routes
+- Page `src/routes/(protected)/dashboard/admin/backup/+page.svelte` (« Sauvegarde des banques »,
+  entrée « Sauvegarde » du menu admin) : un titre et deux cartes de même forme, une par banque
+  (contenu de la sauvegarde, bouton « Télécharger la sauvegarde », restauration, bilan). Carte des
+  exercices : `src/lib/components/admin/ExerciseBankBackup.svelte` (archive .zip avec les images ;
+  JSON seul et SQL en « autres formats »). Aucun mot du lore sur cette page. Routes
   `src/routes/api/admin/exercises/backup/+server.ts` (GET : export JSON ou SQL ; POST : restauration)
   et `src/routes/api/admin/exercises/backup-stats/+server.ts`. Logique :
   `src/lib/server/admin/exercise-backup.ts` (`getBackupStats`, `exportBackupJSON`,
