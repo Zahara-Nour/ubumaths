@@ -12,13 +12,13 @@ _Mis à jour le 2026-12-31._
 
 - **État** : étapes 1 à 3 faites ; les 43 modèles neufs sont en brouillon en prod, rangés et tagués (PR #4950 mergée,
   migration `20261231132055` appliquée et vérifiée en base : 43 rangés, 37 tags).
-- **Prochaine action** : après la relecture, corriger, simuler `publier-lot.ts` sur les cinq dossiers, David publie. Puis
-  étape 4 : `python3 docs/wip/questions/objectifs-3e-calcul-litteral/objectifs.py scripts/objectifs/chapitres/3-calcul-litteral.json`
-  (déjà simulé : seul refus, « pas publié »).
-- **En attente de David** : la relecture des 43 brouillons (adresses au § Étape 3).
+- **Prochaine action** : une fois les modèles publiés et la PR du fichier d'objectifs mergée, simuler
+  `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/3-calcul-litteral.json` ; David le lance avec
+  `--publier`. Puis étape 5 : les 7 séries de `seriesRemplacees`, à soumettre à David avant tout retrait.
+- **En attente de David** : la publication des 43 modèles (relecture validée le 2026-12-31, simulation verte, 0 refus).
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
-- **Worktree** : aucun ; en refaire un depuis `main` pour les corrections et l'étape 4.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-calcul-litteral`, branche `feat/objectifs-3e-calcul-litteral-chapitre`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
