@@ -11,7 +11,7 @@ status: étape 2, paquets groupe par groupe
 - **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs **validée par David le 2026-12-31**.
 - **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), groupes 1 et 2
   validés, groupe suivant : « Courbes ».
-- **En attente de David** : rien.
+- **En attente de David** : paquets du groupe « Courbes » (proposés plus bas).
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
@@ -100,3 +100,20 @@ variations demande un calcul.
 
 Écartés : `d820232a` et `6ad254b4` mélangent formule, tableau et courbe ; ils restent dans la série Bilan. `e678f1d0`,
 `7be3e611` (4e) mélangent aussi. Énoncés O6a et O6b identiques. Tableaux à vérifier à l'écran sur téléphone.
+
+### Courbes — proposé le 2026-12-31, pas encore validé
+
+| Objectif | Modèle                                                                          | Paquets | État    |
+| -------- | ------------------------------------------------------------------------------- | ------- | ------- |
+| 9, 10    | `354e327c` Méthode : lire une image ou des antécédents sur une courbe (3e)      | E       | existe  |
+| 9        | `a399d3c0` Lire une image sur une courbe : cas 1 (2de)                          | E, T    | existe  |
+| 9        | `a03dec0a` Lire une image sur une courbe : cas 2 (2de)                          | E, T    | existe  |
+| 10       | `4b80957a` Lire les antécédents d'un nombre sur une courbe : cas 1 (2de)        | E, T    | existe  |
+| 10       | `c2882548` Lire les antécédents d'un nombre sur une courbe : cas 2 (2de)        | E, T    | existe  |
+| 11       | O11a : placer les points d'un tableau de valeurs déjà rempli                    | E       | à créer |
+| 11       | `4aaa75c0` Calculer des images puis placer les points de la courbe              | E, T    | existe  |
+| 12       | O12a : formule du premier degré, calculer f(2) puis dire si A(2 ; 5) est dessus | E       | à créer |
+| 12       | `b941b068` Repérer les points de la courbe d'une fonction : cas 1 (2de)         | E, T    | existe  |
+
+Écartés : `67bbbc20` (quotients), `effef972` (x³, position au-dessus ou en dessous), `7c07749c` (dit « fonction affine »,
+vue au ch. 10).
