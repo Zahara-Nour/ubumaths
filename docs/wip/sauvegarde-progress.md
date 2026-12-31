@@ -8,14 +8,14 @@ _Mis à jour le 2026-12-30, après la PR #4907 (lot A) mergée._
   images) et des modèles de questions (rangement, points, images), restauration comprise. Pas de
   migration. Pas encore en prod : la page servira après le prochain `deploy:prod`. Lot B (sauvegarde
   de nuit du Mac mini) : phase 0 pas validée, aucun code.
-- **Prochaine action** : lot B, question 4 (Time Machine), puis ouvrir le worktree.
-- **En attente de David** : lot B : (4) le Mac mini est-il sauvegardé (Time Machine) ? Tranché :
-  avertissement gardé (lot A), phase 0 du lot B validée, conservation 30 jours, mot de passe dans le
-  trousseau du Mac mini seul (copie ailleurs = futur chantier).
+- **Prochaine action** : lot B, tests d'abord puis code, dans le worktree `ubumaths-wt-sauvegarde-nuit`.
+- **En attente de David** : rien. Tout est tranché : avertissement gardé (lot A), phase 0 du lot B
+  validée, conservation 30 jours, mot de passe dans le trousseau du Mac mini seul, pas de Time Machine
+  (copie hors du Mac mini = futur chantier).
 - **Pièges en cours** : une restauration ne s'essaie que sur la base LOCALE, jamais en prod. Lot B :
   la procédure à trois fichiers de septembre ne suffit plus telle quelle ; la politique de
   confidentialité parle des sauvegardes (section « Recontrôlé le 2026-12-30 »).
-- **Worktree / branche** : aucun (retirés au merge).
+- **Worktree / branche** : `../ubumaths-wt-sauvegarde-nuit` · `feat/sauvegarde-nuit` (lot B).
 
 ## Pourquoi
 
@@ -123,7 +123,8 @@ David le jour même, journal créé à sa demande le 2026-12-24.
 3. ~~Mot de passe du chiffrement ?~~ **Trousseau du Mac mini seul, pour l'instant** (2026-12-31). La
    copie hors du Mac mini : autre chantier, inscrit dans [futurs-chantiers.md](futurs-chantiers.md).
    Limite à écrire dans la fiche de restauration : Mac mini perdu = sauvegardes illisibles.
-4. Le Mac mini est-il lui-même sauvegardé (Time Machine) ?
+4. ~~Le Mac mini est-il lui-même sauvegardé ?~~ **Non, pas de Time Machine pour l'instant**
+   (2026-12-31). Les sauvegardes de nuit n'existent donc qu'en un exemplaire : à écrire dans la fiche.
 
 ## Journal
 
@@ -144,3 +145,5 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   de passe du chiffrement et Time Machine.
 - 2026-12-31 — David : mot de passe dans le trousseau du Mac mini seul pour l'instant, la suite dans
   un autre chantier (inscrit aux futurs chantiers).
+- 2026-12-31 — David : pas de Time Machine sur le Mac mini. Les quatre questions du lot B sont
+  tranchées, worktree `ubumaths-wt-sauvegarde-nuit` ouvert.
