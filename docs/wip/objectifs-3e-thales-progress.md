@@ -13,13 +13,13 @@ status: étape 3, écriture des 35 modèles
   photographiées. Les 35 brouillons sont en prod (2026-12-31), leurs `id` sont dans les JSON : ne plus relancer `g1.py` à `g4.py`.
 - **Fait** : PR #4958 mergée, migration `20261231145347` appliquée (35 modèles rangés, en brouillon).
 - **Publiés** : les 35 modèles (2026-12-31).
-- **Prochaine action** : étape 4, merger la PR du fichier `scripts/objectifs/chapitres/3-thales.json` (simulation verte), David lance
-  `--publier`, vérifier en base ; étape 5, retrait de 4 séries (3 Applications, 1 Problèmes ; tous leurs modèles sont dans les objectifs).
+- **Prochaine action** : étape 4, David lance `creer-objectifs-chapitre.ts --publier` depuis le dépôt principal (PR #4964 mergée), vérifier en
+  base ; étape 5, `retirer-series-remplacees.ts --publier` (retrait des 4 séries validé par David le 2026-12-31) ; étape 6, finir.
 - **Outils** (`docs/wip/questions/objectifs-3e-thales/`) : `essai.sh g2 <dossier> <sortie>`, `photos.sh`, `clavier.ts` (saisie en
   majuscules au doigt), `../essai-du-lot.ts`.
-- **En attente de David** : lancer l'écriture des objectifs ; accord pour le retrait des 4 séries.
+- **En attente de David** : lancer l'écriture des objectifs, puis le retrait des séries.
 - **Pièges** : traits du bloc `associer` faux au verso des flash-cards (V448) → `geste: étiquettes` ; `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales-ecriture`.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales-series`.
 
 Démarche : skill `/objectifs-chapitre`.
 

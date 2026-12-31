@@ -40,31 +40,6 @@
 			]
 		},
 		{
-			"id": "34212f37-7f46-4b6d-b0bd-58497b288f20",
-			"title": "3e · Configurations de Thalès · Applications",
-			"series_type": "applications",
-			"notion": "calcul de longueurs",
-			"notion_node_id": "63e3a973-dd18-43a2-b3ad-52f6ba48e62f",
-			"group_name": "Configurations de Thalès",
-			"part_name": "Théorème de Thalès",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Reconnaître une configuration de Thalès",
-					"templateId": "16478dab-5fbe-4300-a8ad-f1895cc81102",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [2, 3, 4, 5]
-				},
-				{
-					"modele": "Écrire l'égalité de Thalès",
-					"templateId": "034e6b74-8881-488b-b621-af56414378cb",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "93c9f48d-6408-4def-b660-e7a12ab57797",
 			"title": "3e · Calculer une longueur · Méthodes",
 			"series_type": "methods",
@@ -96,60 +71,6 @@
 					"modele": "Méthode : ce qu'il faut savoir avant d'écrire l'égalité de Thalès",
 					"templateId": "f338e6ed-c7e4-4e66-a252-fb8e5aa11f80",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "0a1d2a4b-743f-42c2-a4b9-ba64a21c4571",
-			"title": "3e · Calculer une longueur · Applications",
-			"series_type": "applications",
-			"notion": "calcul de longueurs",
-			"notion_node_id": "63e3a973-dd18-43a2-b3ad-52f6ba48e62f",
-			"group_name": "Calculer une longueur",
-			"part_name": "Théorème de Thalès",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Calculer une longueur avec Thalès",
-					"templateId": "f55d07b0-9256-4cfd-817a-28b7be6bb8ea",
-					"quantity": 8,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "adabf252-625d-4366-800d-2ddeb791e4ae",
-			"title": "3e · Calculer une longueur · Problèmes",
-			"series_type": "problems",
-			"notion": "calcul de longueurs",
-			"notion_node_id": "63e3a973-dd18-43a2-b3ad-52f6ba48e62f",
-			"group_name": "Calculer une longueur",
-			"part_name": "Théorème de Thalès",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre un problème avec Thalès",
-					"templateId": "210bffdd-3584-494f-893d-2daa9ab51c34",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : mesurer une hauteur grâce à son ombre",
-					"templateId": "871db90b-e977-4182-b5e7-f6bba700eecb",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : mesurer la largeur d'une rivière avec Thalès",
-					"templateId": "11cadd9d-1b9c-4c0e-8cdd-e68c2be8d391",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : une barre parallèle, charpente et toboggan",
-					"templateId": "3482fda5-630f-4619-80fd-4afe49ee1e6f",
-					"quantity": 2,
 					"delay": 0
 				}
 			]
@@ -288,30 +209,6 @@
 				{
 					"modele": "Méthode : comparer deux rapports de longueurs",
 					"templateId": "9b3a18a0-9679-48a2-8c96-6e013d57d283",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "7ce28986-2655-474a-9e97-d3707e76c03b",
-			"title": "3e · Réciproque et contraposée · Applications",
-			"series_type": "applications",
-			"notion": "réciproque",
-			"notion_node_id": "216be680-7c1e-49a3-81da-b35407dab3d0",
-			"group_name": null,
-			"part_name": "Réciproque et contraposée",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Réciproque et contraposée de Thalès",
-					"templateId": "37c13d51-d85c-4315-846a-ae51562220e0",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Réciproque de Thalès : des rapports égaux, mais l'ordre des points",
-					"templateId": "de54d03a-64d3-49a7-b311-f484976bb408",
 					"quantity": 1,
 					"delay": 0
 				}
