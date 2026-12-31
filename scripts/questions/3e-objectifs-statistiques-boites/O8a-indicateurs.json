@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-030"
+	},
+	"title": "Construire la boîte à moustaches d'une série : cas 1",
+	"description": "Les cinq indicateurs sont donnés, dans le désordre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé la durée du trajet, en minutes, des élèves d'une classe :\n\n- la médiane est ${{me}}$ ;\n- le maximum est ${{hi}}$ ;\n- le premier quartile est ${{qa}}$ ;\n- le minimum est ${{lo}}$ ;\n- le troisième quartile est ${{qc}}$.\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 50, de 2 en 2\ntitre: Durée du trajet (min)\nTrajet = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Trajet\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..4"
+				},
+				{
+					"name": "g3",
+					"expression": "1..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:0+2*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+2*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+2*g2"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+2*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+2*g4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum.",
+					"De gauche à droite : ${{lo}}$, ${{qa}}$, ${{me}}$, ${{qc}}$ et ${{hi}}$."
+				]
+			},
+			"hint": "Place d'abord la plus petite et la plus grande valeur, puis la médiane et les deux quartiles."
+		},
+		{
+			"statement": "Voici un résumé des notes sur $20$ d'une classe :\n\n- le troisième quartile est ${{qc}}$ ;\n- le minimum est ${{lo}}$ ;\n- la médiane est ${{me}}$ ;\n- le premier quartile est ${{qa}}$ ;\n- le maximum est ${{hi}}$.\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Notes\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..4"
+				},
+				{
+					"name": "g3",
+					"expression": "1..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:0+1*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+1*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+1*g2"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+1*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+1*g4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum.",
+					"De gauche à droite : ${{lo}}$, ${{qa}}$, ${{me}}$, ${{qc}}$ et ${{hi}}$."
+				]
+			},
+			"hint": "Place d'abord la plus petite et la plus grande valeur, puis la médiane et les deux quartiles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1"
+			},
+			"answers": ["4", "10", "14", "22", "24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Q1 et Q3 échangés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1"
+			},
+			"answers": ["4", "22", "14", "10", "24"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moustaches oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1"
+			},
+			"answers": ["10", "10", "14", "22", "22"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1"
+			},
+			"answers": ["2", "5", "7", "11", "12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Q1 et Q3 échangés",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1"
+			},
+			"answers": ["2", "11", "7", "5", "12"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre de l'énoncé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1"
+			},
+			"answers": ["11", "2", "7", "5", "12"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,991 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-062"
+	},
+	"title": "Lire une boîte à moustaches : cas 1",
+	"description": "Médiane, premier et troisième quartiles.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La boîte à moustaches résume la durée du trajet, en minutes, des élèves d'une classe.\n\n```boite-a-moustaches\naxe: 0 à 50, de 2 en 2\ntitre: Durée du trajet (min)\nTrajet = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\ndescription: Boîte à moustaches, de gauche à droite : minimum, premier quartile, médiane, troisième quartile, maximum.\n```\n\nLa médiane est $?$. Le premier quartile est $Q_1=?$ et le troisième quartile est $Q_3=?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..4"
+				},
+				{
+					"name": "g3",
+					"expression": "1..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:0+2*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+2*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+2*g2"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+2*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+2*g4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{me}}",
+					"expectedErrors": [
+						{
+							"answer": "{{qa}}",
+							"label": "Premier quartile",
+							"message": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+						},
+						{
+							"answer": "{{qc}}",
+							"label": "Troisième quartile",
+							"message": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+						},
+						{
+							"answer": "{{lo}}",
+							"label": "Minimum",
+							"message": "C'est le bout d'une moustache : la médiane est le trait à l'intérieur de la boîte."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{qa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{lo}}",
+							"label": "Minimum",
+							"message": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+						},
+						{
+							"answer": "{{me}}",
+							"label": "Médiane",
+							"message": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+						},
+						{
+							"answer": "{{qc}}",
+							"label": "Quartiles échangés",
+							"message": "Tu as échangé les deux quartiles : le premier est le plus petit."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{qc}}",
+					"expectedErrors": [
+						{
+							"answer": "{{hi}}",
+							"label": "Maximum",
+							"message": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+						},
+						{
+							"answer": "{{me}}",
+							"label": "Médiane",
+							"message": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+						},
+						{
+							"answer": "{{qa}}",
+							"label": "Quartiles échangés",
+							"message": "Tu as échangé les deux quartiles : le premier est le plus petit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le trait à l'intérieur de la boîte donne la médiane : ${{me}}$.",
+					"Le bord gauche de la boîte donne $Q_1={{qa}}$, le bord droit donne $Q_3={{qc}}$."
+				]
+			},
+			"hint": "La boîte va d'un quartile à l'autre, et un trait la partage. Les moustaches vont jusqu'à la plus petite et la plus grande valeur."
+		},
+		{
+			"statement": "La boîte à moustaches résume les notes sur $20$ d'une classe à un contrôle.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\ndescription: Boîte à moustaches, de gauche à droite : minimum, premier quartile, médiane, troisième quartile, maximum.\n```\n\nLa médiane est $?$. Le premier quartile est $Q_1=?$ et le troisième quartile est $Q_3=?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..4"
+				},
+				{
+					"name": "g3",
+					"expression": "1..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:0+1*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+1*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+1*g2"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+1*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+1*g4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{me}}",
+					"expectedErrors": [
+						{
+							"answer": "{{qa}}",
+							"label": "Premier quartile",
+							"message": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+						},
+						{
+							"answer": "{{qc}}",
+							"label": "Troisième quartile",
+							"message": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+						},
+						{
+							"answer": "{{lo}}",
+							"label": "Minimum",
+							"message": "C'est le bout d'une moustache : la médiane est le trait à l'intérieur de la boîte."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{qa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{lo}}",
+							"label": "Minimum",
+							"message": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+						},
+						{
+							"answer": "{{me}}",
+							"label": "Médiane",
+							"message": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+						},
+						{
+							"answer": "{{qc}}",
+							"label": "Quartiles échangés",
+							"message": "Tu as échangé les deux quartiles : le premier est le plus petit."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{qc}}",
+					"expectedErrors": [
+						{
+							"answer": "{{hi}}",
+							"label": "Maximum",
+							"message": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+						},
+						{
+							"answer": "{{me}}",
+							"label": "Médiane",
+							"message": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+						},
+						{
+							"answer": "{{qa}}",
+							"label": "Quartiles échangés",
+							"message": "Tu as échangé les deux quartiles : le premier est le plus petit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le trait à l'intérieur de la boîte donne la médiane : ${{me}}$.",
+					"Le bord gauche de la boîte donne $Q_1={{qa}}$, le bord droit donne $Q_3={{qc}}$."
+				]
+			},
+			"hint": "La boîte va d'un quartile à l'autre, et un trait la partage. Les moustaches vont jusqu'à la plus petite et la plus grande valeur."
+		},
+		{
+			"statement": "La boîte à moustaches résume la taille, en centimètres, des élèves d'un collège.\n\n```boite-a-moustaches\naxe: 130 à 190, de 5 en 5\ntitre: Taille (cm)\nTailles = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\ndescription: Boîte à moustaches, de gauche à droite : minimum, premier quartile, médiane, troisième quartile, maximum.\n```\n\nLa médiane est $?$. Le premier quartile est $Q_1=?$ et le troisième quartile est $Q_3=?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0..2"
+				},
+				{
+					"name": "g1",
+					"expression": "1..2"
+				},
+				{
+					"name": "g2",
+					"expression": "1..2"
+				},
+				{
+					"name": "g3",
+					"expression": "1..2"
+				},
+				{
+					"name": "g4",
+					"expression": "1..2"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:130+5*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+5*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+5*g2"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+5*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+5*g4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{me}}",
+					"expectedErrors": [
+						{
+							"answer": "{{qa}}",
+							"label": "Premier quartile",
+							"message": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+						},
+						{
+							"answer": "{{qc}}",
+							"label": "Troisième quartile",
+							"message": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+						},
+						{
+							"answer": "{{lo}}",
+							"label": "Minimum",
+							"message": "C'est le bout d'une moustache : la médiane est le trait à l'intérieur de la boîte."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{qa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{lo}}",
+							"label": "Minimum",
+							"message": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+						},
+						{
+							"answer": "{{me}}",
+							"label": "Médiane",
+							"message": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+						},
+						{
+							"answer": "{{qc}}",
+							"label": "Quartiles échangés",
+							"message": "Tu as échangé les deux quartiles : le premier est le plus petit."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{qc}}",
+					"expectedErrors": [
+						{
+							"answer": "{{hi}}",
+							"label": "Maximum",
+							"message": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+						},
+						{
+							"answer": "{{me}}",
+							"label": "Médiane",
+							"message": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+						},
+						{
+							"answer": "{{qa}}",
+							"label": "Quartiles échangés",
+							"message": "Tu as échangé les deux quartiles : le premier est le plus petit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le trait à l'intérieur de la boîte donne la médiane : ${{me}}$.",
+					"Le bord gauche de la boîte donne $Q_1={{qa}}$, le bord droit donne $Q_3={{qc}}$."
+				]
+			},
+			"hint": "La boîte va d'un quartile à l'autre, et un trait la partage. Les moustaches vont jusqu'à la plus petite et la plus grande valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["14", "10", "22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier quartile",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["10", "10", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+			}
+		},
+		{
+			"description": "Troisième quartile",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["22", "10", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+			}
+		},
+		{
+			"description": "Minimum",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["4", "10", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bout d'une moustache : la médiane est le trait à l'intérieur de la boîte."
+			}
+		},
+		{
+			"description": "Minimum",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["14", "4", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["14", "14", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+			}
+		},
+		{
+			"description": "Quartiles échangés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["14", "22", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux quartiles : le premier est le plus petit."
+			}
+		},
+		{
+			"description": "Maximum",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["14", "10", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["14", "10", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+			}
+		},
+		{
+			"description": "Quartiles échangés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["14", "10", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux quartiles : le premier est le plus petit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["7", "5", "11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier quartile",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["5", "5", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+			}
+		},
+		{
+			"description": "Troisième quartile",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["11", "5", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+			}
+		},
+		{
+			"description": "Minimum",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["2", "5", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bout d'une moustache : la médiane est le trait à l'intérieur de la boîte."
+			}
+		},
+		{
+			"description": "Minimum",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["7", "2", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["7", "7", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+			}
+		},
+		{
+			"description": "Quartiles échangés",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["7", "11", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux quartiles : le premier est le plus petit."
+			}
+		},
+		{
+			"description": "Maximum",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["7", "5", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["7", "5", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+			}
+		},
+		{
+			"description": "Quartiles échangés",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["7", "5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux quartiles : le premier est le plus petit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2",
+				"lo": "135",
+				"qa": "145",
+				"me": "150",
+				"qc": "160",
+				"hi": "170"
+			},
+			"answers": ["150", "145", "160"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier quartile",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2",
+				"lo": "135",
+				"qa": "145",
+				"me": "150",
+				"qc": "160",
+				"hi": "170"
+			},
+			"answers": ["145", "145", "160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+			}
+		},
+		{
+			"description": "Troisième quartile",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2",
+				"lo": "135",
+				"qa": "145",
+				"me": "150",
+				"qc": "160",
+				"hi": "170"
+			},
+			"answers": ["160", "145", "160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un bord de la boîte, donc un quartile : la médiane est le trait à l'intérieur."
+			}
+		},
+		{
+			"description": "Minimum",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2",
+				"lo": "135",
+				"qa": "145",
+				"me": "150",
+				"qc": "160",
+				"hi": "170"
+			},
+			"answers": ["135", "145", "160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bout d'une moustache : la médiane est le trait à l'intérieur de la boîte."
+			}
+		},
+		{
+			"description": "Minimum",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2",
+				"lo": "135",
+				"qa": "145",
+				"me": "150",
+				"qc": "160",
+				"hi": "170"
+			},
+			"answers": ["150", "135", "160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2",
+				"lo": "135",
+				"qa": "145",
+				"me": "150",
+				"qc": "160",
+				"hi": "170"
+			},
+			"answers": ["150", "150", "160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+			}
+		},
+		{
+			"description": "Quartiles échangés",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2",
+				"lo": "135",
+				"qa": "145",
+				"me": "150",
+				"qc": "160",
+				"hi": "170"
+			},
+			"answers": ["150", "160", "160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux quartiles : le premier est le plus petit."
+			}
+		},
+		{
+			"description": "Maximum",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2",
+				"lo": "135",
+				"qa": "145",
+				"me": "150",
+				"qc": "160",
+				"hi": "170"
+			},
+			"answers": ["150", "145", "170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bout d'une moustache : le quartile est au bord de la boîte."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2",
+				"lo": "135",
+				"qa": "145",
+				"me": "150",
+				"qc": "160",
+				"hi": "170"
+			},
+			"answers": ["150", "145", "150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le trait à l'intérieur de la boîte, donc la médiane."
+			}
+		},
+		{
+			"description": "Quartiles échangés",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2",
+				"lo": "135",
+				"qa": "145",
+				"me": "150",
+				"qc": "160",
+				"hi": "170"
+			},
+			"answers": ["150", "145", "145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux quartiles : le premier est le plus petit."
+			}
+		}
+	]
+}

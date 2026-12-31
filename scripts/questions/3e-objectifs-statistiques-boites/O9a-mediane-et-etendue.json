@@ -1,0 +1,531 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-062"
+	},
+	"title": "Comparer deux séries avec leurs boîtes à moustaches : cas 1",
+	"description": "La plus grande médiane et la plus grande étendue.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Ces boîtes à moustaches résument les notes sur $20$ de deux classes au même contrôle.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\n3e A = {{alo}} ; {{aqa}} ; {{ame}} ; {{aqc}} ; {{ahi}}\n3e B = {{blo}} ; {{bqa}} ; {{bme}} ; {{bqc}} ; {{bhi}}\ndescription: Deux boîtes à moustaches, une pour chaque série.\n```\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- Plus grande médiane : la 3e A ; plus grande étendue : la 3e A\n- Plus grande médiane : la 3e A ; plus grande étendue : la 3e B\n- Plus grande médiane : la 3e B ; plus grande étendue : la 3e A\n- Plus grande médiane : la 3e B ; plus grande étendue : la 3e B\n```",
+			"variables": [
+				{
+					"name": "au",
+					"expression": "1..4"
+				},
+				{
+					"name": "ag1",
+					"expression": "1..4"
+				},
+				{
+					"name": "ag2",
+					"expression": "1..4"
+				},
+				{
+					"name": "ag3",
+					"expression": "1..4"
+				},
+				{
+					"name": "ag4",
+					"expression": "1..4"
+				},
+				{
+					"name": "alo",
+					"expression": "eval:0+1*au"
+				},
+				{
+					"name": "aqa",
+					"expression": "eval:alo+1*ag1"
+				},
+				{
+					"name": "ame",
+					"expression": "eval:aqa+1*ag2"
+				},
+				{
+					"name": "aqc",
+					"expression": "eval:ame+1*ag3"
+				},
+				{
+					"name": "ahi",
+					"expression": "eval:aqc+1*ag4"
+				},
+				{
+					"name": "bu",
+					"expression": "1..4"
+				},
+				{
+					"name": "bg1",
+					"expression": "1..4"
+				},
+				{
+					"name": "bg2",
+					"expression": "1..4"
+				},
+				{
+					"name": "bg3",
+					"expression": "1..4"
+				},
+				{
+					"name": "bg4",
+					"expression": "1..4"
+				},
+				{
+					"name": "blo",
+					"expression": "eval:0+1*bu"
+				},
+				{
+					"name": "bqa",
+					"expression": "eval:blo+1*bg1"
+				},
+				{
+					"name": "bme",
+					"expression": "eval:bqa+1*bg2"
+				},
+				{
+					"name": "bqc",
+					"expression": "eval:bme+1*bg3"
+				},
+				{
+					"name": "bhi",
+					"expression": "eval:bqc+1*bg4"
+				},
+				{
+					"name": "u",
+					"expression": "eval:min(max(bme-ame,0),1)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:min(max((bhi-blo)-(ahi-alo),0),1)"
+				}
+			],
+			"conditions": [
+				"ame != bme",
+				"ahi - alo != bhi - blo",
+				"((ahi-alo)-(bhi-blo))*((aqc-aqa)-(bqc-bqa)) <= 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*u+r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u+1-r}}",
+							"label": "Étendues échangées",
+							"message": "L'étendue va du bout d'une moustache au bout de l'autre : ne compare pas les longueurs des boîtes."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+r}}",
+							"label": "Médianes échangées",
+							"message": "Pour comparer les médianes, compare les traits à l'intérieur des boîtes."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+1-r}}",
+							"label": "Tout échangé",
+							"message": "Pour comparer les médianes, compare les traits à l'intérieur des boîtes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Médianes : ${{ame}}$ pour la 3e A et ${{bme}}$ pour la 3e B.",
+					"Étendues : ${{ahi}}-{{alo}}={{eval:ahi-alo}}$ pour la 3e A et ${{bhi}}-{{blo}}={{eval:bhi-blo}}$ pour la 3e B."
+				]
+			},
+			"hint": "La médiane est le trait dans la boîte. L'étendue se lit d'un bout à l'autre des moustaches."
+		},
+		{
+			"statement": "Ces boîtes à moustaches résument la durée du trajet, en minutes, des élèves de deux collèges.\n\n```boite-a-moustaches\naxe: 0 à 50, de 2 en 2\ntitre: Durée du trajet (min)\nCollège A = {{alo}} ; {{aqa}} ; {{ame}} ; {{aqc}} ; {{ahi}}\nCollège B = {{blo}} ; {{bqa}} ; {{bme}} ; {{bqc}} ; {{bhi}}\ndescription: Deux boîtes à moustaches, une pour chaque série.\n```\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- Plus grande médiane : le collège A ; plus grande étendue : le collège A\n- Plus grande médiane : le collège A ; plus grande étendue : le collège B\n- Plus grande médiane : le collège B ; plus grande étendue : le collège A\n- Plus grande médiane : le collège B ; plus grande étendue : le collège B\n```",
+			"variables": [
+				{
+					"name": "au",
+					"expression": "1..6"
+				},
+				{
+					"name": "ag1",
+					"expression": "1..4"
+				},
+				{
+					"name": "ag2",
+					"expression": "1..4"
+				},
+				{
+					"name": "ag3",
+					"expression": "1..4"
+				},
+				{
+					"name": "ag4",
+					"expression": "1..4"
+				},
+				{
+					"name": "alo",
+					"expression": "eval:0+2*au"
+				},
+				{
+					"name": "aqa",
+					"expression": "eval:alo+2*ag1"
+				},
+				{
+					"name": "ame",
+					"expression": "eval:aqa+2*ag2"
+				},
+				{
+					"name": "aqc",
+					"expression": "eval:ame+2*ag3"
+				},
+				{
+					"name": "ahi",
+					"expression": "eval:aqc+2*ag4"
+				},
+				{
+					"name": "bu",
+					"expression": "1..6"
+				},
+				{
+					"name": "bg1",
+					"expression": "1..4"
+				},
+				{
+					"name": "bg2",
+					"expression": "1..4"
+				},
+				{
+					"name": "bg3",
+					"expression": "1..4"
+				},
+				{
+					"name": "bg4",
+					"expression": "1..4"
+				},
+				{
+					"name": "blo",
+					"expression": "eval:0+2*bu"
+				},
+				{
+					"name": "bqa",
+					"expression": "eval:blo+2*bg1"
+				},
+				{
+					"name": "bme",
+					"expression": "eval:bqa+2*bg2"
+				},
+				{
+					"name": "bqc",
+					"expression": "eval:bme+2*bg3"
+				},
+				{
+					"name": "bhi",
+					"expression": "eval:bqc+2*bg4"
+				},
+				{
+					"name": "u",
+					"expression": "eval:min(max(bme-ame,0),1)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:min(max((bhi-blo)-(ahi-alo),0),1)"
+				}
+			],
+			"conditions": ["ame != bme", "ahi - alo != bhi - blo"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*u+r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u+1-r}}",
+							"label": "Étendues échangées",
+							"message": "L'étendue va du bout d'une moustache au bout de l'autre : ne compare pas les longueurs des boîtes."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+r}}",
+							"label": "Médianes échangées",
+							"message": "Pour comparer les médianes, compare les traits à l'intérieur des boîtes."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+1-r}}",
+							"label": "Tout échangé",
+							"message": "Pour comparer les médianes, compare les traits à l'intérieur des boîtes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Médianes : ${{ame}}$ pour le collège A et ${{bme}}$ pour le collège B.",
+					"Étendues : ${{ahi}}-{{alo}}={{eval:ahi-alo}}$ pour le collège A et ${{bhi}}-{{blo}}={{eval:bhi-blo}}$ pour le collège B."
+				]
+			},
+			"hint": "La médiane est le trait dans la boîte. L'étendue se lit d'un bout à l'autre des moustaches."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"au": "2",
+				"ag1": "4",
+				"ag2": "1",
+				"ag3": "1",
+				"ag4": "4",
+				"bu": "3",
+				"bg1": "1",
+				"bg2": "2",
+				"bg3": "3",
+				"bg4": "1",
+				"alo": "2",
+				"aqa": "6",
+				"ame": "7",
+				"aqc": "8",
+				"ahi": "12",
+				"blo": "3",
+				"bqa": "4",
+				"bme": "6",
+				"bqc": "9",
+				"bhi": "10",
+				"u": "0",
+				"r": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Étendues échangées",
+			"variationIndex": 0,
+			"variables": {
+				"au": "2",
+				"ag1": "4",
+				"ag2": "1",
+				"ag3": "1",
+				"ag4": "4",
+				"bu": "3",
+				"bg1": "1",
+				"bg2": "2",
+				"bg3": "3",
+				"bg4": "1",
+				"alo": "2",
+				"aqa": "6",
+				"ame": "7",
+				"aqc": "8",
+				"ahi": "12",
+				"blo": "3",
+				"bqa": "4",
+				"bme": "6",
+				"bqc": "9",
+				"bhi": "10",
+				"u": "0",
+				"r": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'étendue va du bout d'une moustache au bout de l'autre : ne compare pas les longueurs des boîtes."
+			}
+		},
+		{
+			"description": "Médianes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"au": "2",
+				"ag1": "4",
+				"ag2": "1",
+				"ag3": "1",
+				"ag4": "4",
+				"bu": "3",
+				"bg1": "1",
+				"bg2": "2",
+				"bg3": "3",
+				"bg4": "1",
+				"alo": "2",
+				"aqa": "6",
+				"ame": "7",
+				"aqc": "8",
+				"ahi": "12",
+				"blo": "3",
+				"bqa": "4",
+				"bme": "6",
+				"bqc": "9",
+				"bhi": "10",
+				"u": "0",
+				"r": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour comparer les médianes, compare les traits à l'intérieur des boîtes."
+			}
+		},
+		{
+			"description": "Tout échangé",
+			"variationIndex": 0,
+			"variables": {
+				"au": "2",
+				"ag1": "4",
+				"ag2": "1",
+				"ag3": "1",
+				"ag4": "4",
+				"bu": "3",
+				"bg1": "1",
+				"bg2": "2",
+				"bg3": "3",
+				"bg4": "1",
+				"alo": "2",
+				"aqa": "6",
+				"ame": "7",
+				"aqc": "8",
+				"ahi": "12",
+				"blo": "3",
+				"bqa": "4",
+				"bme": "6",
+				"bqc": "9",
+				"bhi": "10",
+				"u": "0",
+				"r": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour comparer les médianes, compare les traits à l'intérieur des boîtes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"au": "2",
+				"ag1": "4",
+				"ag2": "1",
+				"ag3": "1",
+				"ag4": "4",
+				"bu": "3",
+				"bg1": "1",
+				"bg2": "2",
+				"bg3": "3",
+				"bg4": "1",
+				"alo": "4",
+				"aqa": "12",
+				"ame": "14",
+				"aqc": "16",
+				"ahi": "24",
+				"blo": "6",
+				"bqa": "8",
+				"bme": "12",
+				"bqc": "18",
+				"bhi": "20",
+				"u": "0",
+				"r": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Étendues échangées",
+			"variationIndex": 1,
+			"variables": {
+				"au": "2",
+				"ag1": "4",
+				"ag2": "1",
+				"ag3": "1",
+				"ag4": "4",
+				"bu": "3",
+				"bg1": "1",
+				"bg2": "2",
+				"bg3": "3",
+				"bg4": "1",
+				"alo": "4",
+				"aqa": "12",
+				"ame": "14",
+				"aqc": "16",
+				"ahi": "24",
+				"blo": "6",
+				"bqa": "8",
+				"bme": "12",
+				"bqc": "18",
+				"bhi": "20",
+				"u": "0",
+				"r": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'étendue va du bout d'une moustache au bout de l'autre : ne compare pas les longueurs des boîtes."
+			}
+		},
+		{
+			"description": "Médianes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"au": "2",
+				"ag1": "4",
+				"ag2": "1",
+				"ag3": "1",
+				"ag4": "4",
+				"bu": "3",
+				"bg1": "1",
+				"bg2": "2",
+				"bg3": "3",
+				"bg4": "1",
+				"alo": "4",
+				"aqa": "12",
+				"ame": "14",
+				"aqc": "16",
+				"ahi": "24",
+				"blo": "6",
+				"bqa": "8",
+				"bme": "12",
+				"bqc": "18",
+				"bhi": "20",
+				"u": "0",
+				"r": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour comparer les médianes, compare les traits à l'intérieur des boîtes."
+			}
+		},
+		{
+			"description": "Tout échangé",
+			"variationIndex": 1,
+			"variables": {
+				"au": "2",
+				"ag1": "4",
+				"ag2": "1",
+				"ag3": "1",
+				"ag4": "4",
+				"bu": "3",
+				"bg1": "1",
+				"bg2": "2",
+				"bg3": "3",
+				"bg4": "1",
+				"alo": "4",
+				"aqa": "12",
+				"ame": "14",
+				"aqc": "16",
+				"ahi": "24",
+				"blo": "6",
+				"bqa": "8",
+				"bme": "12",
+				"bqc": "18",
+				"bhi": "20",
+				"u": "0",
+				"r": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour comparer les médianes, compare les traits à l'intérieur des boîtes."
+			}
+		}
+	]
+}
