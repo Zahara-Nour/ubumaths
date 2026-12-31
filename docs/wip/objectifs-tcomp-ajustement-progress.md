@@ -10,13 +10,12 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 18 modèles neufs publiés par David le 2026-12-31 ; `T_COMP-ajustement.json` généré (24 objectifs, 43 modèles),
-  simulation en prod sans refus.
-- **Prochaine action** : PR du fichier mergée → David écrit les objectifs en prod (`creer-objectifs-chapitre.ts --publier`, depuis
-  le dépôt principal) ; vérifier en base ; puis étape 5, retrait des séries en double (9 proposées).
-- **En attente de David** : l'écriture des objectifs, après le merge.
+- **État** : 24 objectifs écrits en prod par David le 2026-12-31 (#4928), « conformes » à la relecture.
+- **Prochaine action** : PR du fichier des séries mergée → David lance `retirer-series-remplacees.ts --publier`, vérifier (20
+  séries restent), puis étape 6 : `objectifs-lots.md`, journal archivé.
+- **En attente de David** : le retrait des 9 séries en prod, après le merge (accord donné le 2026-12-31).
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-fichier`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-retrait`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [ajustement affine, 1re générale](../archive/wip/objectifs-1gen-ajustement-progress.md).
@@ -197,3 +196,9 @@ Dans aucun paquet : `17f35a67` (mélange les n° 20 à 23), `50bf587d`, `68ee10e
 - Étape 5, à proposer : `gen-objectifs.mts` met dans `seriesRemplacees` les 9 séries Applications et Problèmes, sauf celles des
   déciles et du rapport interdécile (approfondissements sans objectif, elles restent).
 - Migrations `20261231000414` et `20261231000417` : données de contenu seulement, schéma et accès inchangés.
+
+## Étape 5 : séries retirées (validé par David le 2026-12-31)
+
+Les 9 séries Applications et Problèmes, rattachées à ce seul chapitre, sans classe ni évaluation. Neuf de leurs modèles ne sont
+dans aucun objectif, mais restent chacun dans un Bilan : `7461bb44`, `4f328c8c`, `43f1fd84`, `f88cc70d`, `a573d517`, `17f35a67`,
+`80850db7`, `68ee10e5`, `007822c5`.
