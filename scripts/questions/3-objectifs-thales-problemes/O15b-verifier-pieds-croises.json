@@ -1,0 +1,335 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Vérifier que deux droites sont parallèles dans un objet : cas 2",
+	"description": "Pieds croisés.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les pieds $[BM]$ et $[CN]$ d'une table pliante se croisent en $A$. Le plateau passe par $M$ et $N$, et les pieds touchent le sol en $B$ et $C$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3.3, etiquette=\"droite\")\nB = point(2.4, 0.9, etiquette=\"bas-gauche\")\nC = point(7.6, 0.9, etiquette=\"bas-droite\")\nM = point(5 - ({{p}}/{{g}})*(-2.6), 3.3 - ({{p}}/{{g}})*(-2.4), etiquette=\"haut-droite\")\nN = point(5 - ({{eval:r;d}}/{{eval:s;d}})*(2.6), 3.3 - ({{eval:r;d}}/{{eval:s;d}})*(-2.4), etiquette=\"haut-gauche\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{cm}$ et $AB={{g}}~\\unit{cm}$\n- $AN={{eval:r;d}}~\\unit{cm}$ et $AC={{eval:s;d}}~\\unit{cm}$\n\nLe plateau est-il parallèle au sol ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "g",
+					"expression": "50|60|70|80"
+				},
+				{
+					"name": "h",
+					"expression": "8|9|11|12"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/10"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non à tort",
+							"message": "Calcule les deux produits en croix : ils sont égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AM\\times AC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $AB\\times AN={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{AM}{AB}$ et $\\dfrac{AN}{AC}$ sont égaux.",
+					"Les points sont dans le même ordre sur les deux droites. D'après la réciproque du théorème de Thalès, les droites $(MN)$ et $(BC)$ sont parallèles."
+				]
+			},
+			"hint": "Il faut comparer deux quotients de longueurs, un sur chaque droite. Utilise les produits en croix."
+		},
+		{
+			"statement": "Les pieds $[BM]$ et $[CN]$ d'une table pliante se croisent en $A$. Le plateau passe par $M$ et $N$, et les pieds touchent le sol en $B$ et $C$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3.3, etiquette=\"droite\")\nB = point(2.4, 0.9, etiquette=\"bas-gauche\")\nC = point(7.6, 0.9, etiquette=\"bas-droite\")\nM = point(5 - ({{p}}/{{g}})*(-2.6), 3.3 - ({{p}}/{{g}})*(-2.4), etiquette=\"haut-droite\")\nN = point(5 - ({{eval:r;d}}/{{eval:s;d}})*(2.6), 3.3 - ({{eval:r;d}}/{{eval:s;d}})*(-2.4), etiquette=\"haut-gauche\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{cm}$ et $AB={{g}}~\\unit{cm}$\n- $AN={{eval:r;d}}~\\unit{cm}$ et $AC={{eval:s;d}}~\\unit{cm}$\n\nLe plateau est-il parallèle au sol ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "g",
+					"expression": "50|60|70|80"
+				},
+				{
+					"name": "h",
+					"expression": "8|9|11|12"
+				},
+				{
+					"name": "z",
+					"expression": "-3|-2|2|3"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/10+z"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8", "abs(p/g-r/s) >= 0.01", "abs(p/g-r/s) <= 0.06"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Oui à tort",
+							"message": "Cela se voit mal sur la figure : calcule les deux produits en croix, ils sont différents."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AM\\times AC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $AB\\times AN={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{AM}{AB}$ et $\\dfrac{AN}{AC}$ ne sont pas égaux.",
+					"Les points sont dans le même ordre sur les deux droites. D'après la contraposée du théorème de Thalès, les droites $(MN)$ et $(BC)$ ne sont pas parallèles."
+				]
+			},
+			"hint": "Il faut comparer deux quotients de longueurs, un sur chaque droite. Utilise les produits en croix."
+		},
+		{
+			"statement": "Les pieds $[AH]$ et $[CJ]$ d'un siège de camping se croisent en $D$. L'assise passe par $H$ et $J$, et les pieds touchent le sol en $A$ et $C$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (AH) et (CJ) sécantes en D, segments [AC] et [HJ].\n---\nD = point(5, 3.3, etiquette=\"droite\")\nA = point(2.4, 0.9, etiquette=\"bas-gauche\")\nC = point(7.6, 0.9, etiquette=\"bas-droite\")\nH = point(5 - ({{p}}/{{g}})*(-2.6), 3.3 - ({{p}}/{{g}})*(-2.4), etiquette=\"haut-droite\")\nJ = point(5 - ({{eval:r;d}}/{{eval:s;d}})*(2.6), 3.3 - ({{eval:r;d}}/{{eval:s;d}})*(-2.4), etiquette=\"haut-gauche\")\nsegment(A, H)\nsegment(C, J)\nsegment(A, C)\nsegment(H, J)\n```\n\nOn connaît ces longueurs :\n\n- $DH={{p}}~\\unit{cm}$ et $DA={{g}}~\\unit{cm}$\n- $DJ={{eval:r;d}}~\\unit{cm}$ et $DC={{eval:s;d}}~\\unit{cm}$\n\nL'assise est-elle parallèle au sol ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "g",
+					"expression": "50|60|70|80"
+				},
+				{
+					"name": "h",
+					"expression": "8|9|11|12"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/10"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non à tort",
+							"message": "Calcule les deux produits en croix : ils sont égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$DH\\times DC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $DA\\times DJ={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{DH}{DA}$ et $\\dfrac{DJ}{DC}$ sont égaux.",
+					"Les points sont dans le même ordre sur les deux droites. D'après la réciproque du théorème de Thalès, les droites $(HJ)$ et $(AC)$ sont parallèles."
+				]
+			},
+			"hint": "Il faut comparer deux quotients de longueurs, un sur chaque droite. Utilise les produits en croix."
+		},
+		{
+			"statement": "Les pieds $[AH]$ et $[CJ]$ d'un siège de camping se croisent en $D$. L'assise passe par $H$ et $J$, et les pieds touchent le sol en $A$ et $C$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (AH) et (CJ) sécantes en D, segments [AC] et [HJ].\n---\nD = point(5, 3.3, etiquette=\"droite\")\nA = point(2.4, 0.9, etiquette=\"bas-gauche\")\nC = point(7.6, 0.9, etiquette=\"bas-droite\")\nH = point(5 - ({{p}}/{{g}})*(-2.6), 3.3 - ({{p}}/{{g}})*(-2.4), etiquette=\"haut-droite\")\nJ = point(5 - ({{eval:r;d}}/{{eval:s;d}})*(2.6), 3.3 - ({{eval:r;d}}/{{eval:s;d}})*(-2.4), etiquette=\"haut-gauche\")\nsegment(A, H)\nsegment(C, J)\nsegment(A, C)\nsegment(H, J)\n```\n\nOn connaît ces longueurs :\n\n- $DH={{p}}~\\unit{cm}$ et $DA={{g}}~\\unit{cm}$\n- $DJ={{eval:r;d}}~\\unit{cm}$ et $DC={{eval:s;d}}~\\unit{cm}$\n\nL'assise est-elle parallèle au sol ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "g",
+					"expression": "50|60|70|80"
+				},
+				{
+					"name": "h",
+					"expression": "8|9|11|12"
+				},
+				{
+					"name": "z",
+					"expression": "-3|-2|2|3"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/10+z"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8", "abs(p/g-r/s) >= 0.01", "abs(p/g-r/s) <= 0.06"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Oui à tort",
+							"message": "Cela se voit mal sur la figure : calcule les deux produits en croix, ils sont différents."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$DH\\times DC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $DA\\times DJ={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{DH}{DA}$ et $\\dfrac{DJ}{DC}$ ne sont pas égaux.",
+					"Les points sont dans le même ordre sur les deux droites. D'après la contraposée du théorème de Thalès, les droites $(HJ)$ et $(AC)$ ne sont pas parallèles."
+				]
+			},
+			"hint": "Il faut comparer deux quotients de longueurs, un sur chaque droite. Utilise les produits en croix."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "40",
+				"g": "60",
+				"h": "9",
+				"r": "36",
+				"s": "54"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non à tort",
+			"variationIndex": 0,
+			"variables": {
+				"p": "40",
+				"g": "60",
+				"h": "9",
+				"r": "36",
+				"s": "54"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les deux produits en croix : ils sont égaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50",
+				"g": "70",
+				"h": "11",
+				"z": "3",
+				"r": "55",
+				"s": "80"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oui à tort",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50",
+				"g": "70",
+				"h": "11",
+				"z": "3",
+				"r": "55",
+				"s": "80"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela se voit mal sur la figure : calcule les deux produits en croix, ils sont différents."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "30",
+				"g": "50",
+				"h": "12",
+				"r": "36",
+				"s": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non à tort",
+			"variationIndex": 2,
+			"variables": {
+				"p": "30",
+				"g": "50",
+				"h": "12",
+				"r": "36",
+				"s": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les deux produits en croix : ils sont égaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "40",
+				"g": "80",
+				"h": "9",
+				"z": "-2",
+				"r": "36",
+				"s": "70"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oui à tort",
+			"variationIndex": 3,
+			"variables": {
+				"p": "40",
+				"g": "80",
+				"h": "9",
+				"z": "-2",
+				"r": "36",
+				"s": "70"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela se voit mal sur la figure : calcule les deux produits en croix, ils sont différents."
+			}
+		}
+	]
+}

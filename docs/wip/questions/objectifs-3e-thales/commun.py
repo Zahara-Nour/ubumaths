@@ -83,10 +83,10 @@ def vert(x):
     return f'\\textcolor{{{{{{color:primary.2}}}}}}{{{x}}}'
 
 
-def cm(nom, valeur):
-    return f'${nom}={valeur}~\\unit{{cm}}$'
+def cm(nom, valeur, unite='cm'):
+    return f'${nom}={valeur}~\\unit{{{unite}}}$'
 
 
-def donnees(*l):
+def donnees(*l, unite='cm'):
     """Longueurs par deux, en liste : une virgule collée à une formule passe seule à la ligne sur téléphone (V443)."""
-    return 'On connaît ces longueurs :\n\n' + '\n'.join('- ' + ' et '.join(cm(*x) for x in l[i:i + 2]) for i in range(0, len(l), 2))
+    return 'On connaît ces longueurs :\n\n' + '\n'.join('- ' + ' et '.join(cm(*x, unite) for x in l[i:i + 2]) for i in range(0, len(l), 2))

@@ -1,0 +1,205 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Calculer une hauteur ou une distance avec Thalès : cas 3",
+	"description": "Résultat à arrondir au dixième.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un projecteur posé au sol en $A$ éclaire une pancarte verticale $[MN]$. L'ombre de la pancarte sur le mur vertical est $[BC]$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1, etiquette=\"bas-droite\")\nC = point(9, 5.6, etiquette=\"haut-droite\")\nM = point(1 + ({{p}}/{{g}})*(8), 1 + ({{p}}/{{g}})*(0), etiquette=\"bas\")\nN = point(1 + ({{p}}/{{g}})*(8), 1 + ({{p}}/{{g}})*(4.6), etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\nangle(A, B, C, marque=\"carre\")\nangle(A, M, N, marque=\"carre\")\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{m}$ et $AB={{g}}~\\unit{m}$\n- $MN={{eval:h/10;d}}~\\unit{m}$\n\nCalcule la hauteur de l'ombre, arrondie au dixième.\n\n$BC=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "g",
+					"expression": "8..16"
+				},
+				{
+					"name": "h",
+					"expression": "11..19"
+				}
+			],
+			"conditions": [
+				"round(100*(h*g/(10*p))) != 100*(h*g/(10*p))",
+				"mod(floor(100*(h*g/(10*p))),10) >= 6",
+				"p/g >= 0.3",
+				"p/g <= 0.75",
+				"abs((round(10*(h*g/(10*p)))/10)-(floor(10*(h*g/(10*p)))/10)) > 0.02",
+				"abs((round(10*(h*g/(10*p)))/10)-(round(10*(h*p/(10*g)))/10)) > 0.02",
+				"abs((floor(10*(h*g/(10*p)))/10)-(round(10*(h*p/(10*g)))/10)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(h*g/(10*p)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(floor(10*(h*g/(10*p)))/10))/100;d}}",
+							"label": "Arrondi oublié",
+							"message": "Tu as gardé le premier chiffre après la virgule sans regarder le suivant : s'il vaut 5 ou plus, on arrondit au-dessus."
+						},
+						{
+							"answer": "{{eval:round(100*(round(10*(h*p/(10*g)))/10))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites verticales sont parallèles.",
+					"Les droites $(MN)$ et $(BC)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$ dans cette figure.",
+					"$BC=\\dfrac{{{eval:h/10;d}}\\times{{g}}}{{{p}}}$ : la calculatrice affiche environ ${{eval:round(1000*(h*g/(10*p)))/1000;d}}~\\unit{m}$.",
+					"Au dixième près, $BC\\approx {{eval:round(10*(h*g/(10*p)))/10;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Écris l'égalité de Thalès et fais le produit en croix. Arrondis seulement à la fin, en regardant le chiffre des centièmes."
+		},
+		{
+			"statement": "Une bougie $[KL]$ est placée devant une boîte percée d'un petit trou $O$. Son image renversée $[FG]$ se forme au fond de la boîte. La bougie et son image sont verticales. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (KF) et (LG) sécantes en O, segments [KL] et [FG].\n---\nO = point(5.4, 2.4, etiquette=\"haut\")\nK = point(9.2, 2.4, etiquette=\"droite\")\nL = point(9.2, 5.8, etiquette=\"haut-droite\")\nF = point(5.4 - ({{p}}/{{g}})*(3.8), 2.4 - ({{p}}/{{g}})*(0.0), etiquette=\"gauche\")\nG = point(5.4 - ({{p}}/{{g}})*(3.8), 2.4 - ({{p}}/{{g}})*(3.4), etiquette=\"bas-gauche\")\nsegment(K, F)\nsegment(L, G)\nsegment(K, L)\nsegment(F, G)\nangle(O, K, L, marque=\"carre\")\nangle(O, F, G, marque=\"carre\")\n```\n\nOn connaît ces longueurs :\n\n- $OF={{p}}~\\unit{cm}$ et $OK={{g}}~\\unit{cm}$\n- $KL={{s}}~\\unit{cm}$\n\nCalcule la hauteur de l'image, arrondie au dixième.\n\n$FG=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11..20"
+				},
+				{
+					"name": "g",
+					"expression": "27|33|36|39|42"
+				},
+				{
+					"name": "s",
+					"expression": "14..25"
+				}
+			],
+			"conditions": [
+				"round(100*(s*p/g)) != 100*(s*p/g)",
+				"mod(floor(100*(s*p/g)),10) >= 6",
+				"p/g >= 0.3",
+				"p/g <= 0.6",
+				"abs((round(10*(s*p/g))/10)-(floor(10*(s*p/g))/10)) > 0.02",
+				"abs((round(10*(s*p/g))/10)-(round(10*(s*g/p))/10)) > 0.02",
+				"abs((floor(10*(s*p/g))/10)-(round(10*(s*g/p))/10)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(s*p/g))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(floor(10*(s*p/g))/10))/100;d}}",
+							"label": "Arrondi oublié",
+							"message": "Tu as gardé le premier chiffre après la virgule sans regarder le suivant : s'il vaut 5 ou plus, on arrondit au-dessus."
+						},
+						{
+							"answer": "{{eval:round(100*(round(10*(s*g/p))/10))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites verticales sont parallèles.",
+					"Les droites $(FG)$ et $(KL)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{OF}{OK} = \\dfrac{FG}{KL}$ dans cette figure.",
+					"$FG=\\dfrac{{{p}}\\times{{s}}}{{{g}}}$ : la calculatrice affiche environ ${{eval:round(1000*(s*p/g))/1000;d}}~\\unit{cm}$.",
+					"Au dixième près, $FG\\approx {{eval:round(10*(s*p/g))/10;d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Écris l'égalité de Thalès et fais le produit en croix. Arrondis seulement à la fin, en regardant le chiffre des centièmes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"g": "13",
+				"h": "16"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"g": "13",
+				"h": "16"
+			},
+			"answers": ["2.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le premier chiffre après la virgule sans regarder le suivant : s'il vaut 5 ou plus, on arrondit au-dessus."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"g": "13",
+				"h": "16"
+			},
+			"answers": ["0.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "17",
+				"g": "36",
+				"s": "19"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "17",
+				"g": "36",
+				"s": "19"
+			},
+			"answers": ["8.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le premier chiffre après la virgule sans regarder le suivant : s'il vaut 5 ou plus, on arrondit au-dessus."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 1,
+			"variables": {
+				"p": "17",
+				"g": "36",
+				"s": "19"
+			},
+			"answers": ["40.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+			}
+		}
+	]
+}

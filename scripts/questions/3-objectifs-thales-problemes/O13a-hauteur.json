@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Calculer une hauteur ou une distance avec Thalès : cas 1",
+	"description": "Une hauteur, avec une longueur entière à calculer d'abord.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un câble est tendu entre le sommet $C$ d'un mât et un point $A$ du sol. Un piquet $[MN]$ touche le câble en $N$ et tient droit. Le mât et le piquet sont verticaux. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1, etiquette=\"bas-droite\")\nC = point(9, 5.6, etiquette=\"haut-droite\")\nM = point(1 + ({{p}}/({{p}}+{{t}}))*(8), 1 + ({{p}}/({{p}}+{{t}}))*(0), etiquette=\"bas\")\nN = point(1 + ({{p}}/({{p}}+{{t}}))*(8), 1 + ({{p}}/({{p}}+{{t}}))*(4.6), etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\nangle(A, B, C, marque=\"carre\")\nangle(A, M, N, marque=\"carre\")\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{m}$ et $MB={{t}}~\\unit{m}$\n- $MN={{eval:h/10;d}}~\\unit{m}$\n\nCalcule la hauteur du mât.\n\n$BC=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "4..18"
+				},
+				{
+					"name": "h",
+					"expression": "12|14|15|16|18|20|24"
+				}
+			],
+			"conditions": [
+				"round(100*(h*(p+t)/(10*p))) == 100*(h*(p+t)/(10*p))",
+				"h*(p+t)/(10*p) >= 4",
+				"h*(p+t)/(10*p) <= 18",
+				"p/(p+t) >= 0.2",
+				"p/(p+t) <= 0.6",
+				"abs((h*(p+t)/(10*p))-(h*t/(10*p))) > 0.02",
+				"abs((h*(p+t)/(10*p))-(h*p/(10*(p+t)))) > 0.02",
+				"abs((h*(p+t)/(10*p))-(h/10+t)) > 0.02",
+				"abs((h*t/(10*p))-(h*p/(10*(p+t)))) > 0.02",
+				"abs((h*t/(10*p))-(h/10+t)) > 0.02",
+				"abs((h*p/(10*(p+t)))-(h/10+t)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h*(p+t)/(10*p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(h*t/(10*p)))/100;d}}",
+							"label": "Morceau pris pour un côté",
+							"message": "MB n'est pas un côté du triangle ABC : calcule d'abord AB."
+						},
+						{
+							"answer": "{{eval:round(100*(h*p/(10*(p+t))))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+						},
+						{
+							"answer": "{{eval:round(100*(h/10+t))/100;d}}",
+							"label": "Différence au lieu d'un quotient",
+							"message": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB=AM+MB={{p}}+{{t}}={{eval:p+t}}~\\unit{m}$.",
+					"Deux droites verticales sont parallèles.",
+					"Les droites $(MN)$ et $(BC)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$ dans cette figure.",
+					"$BC=\\dfrac{{{eval:h/10;d}}\\times{{eval:p+t}}}{{{p}}}={{eval:h*(p+t)/(10*p);d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Repère les deux triangles et leur sommet commun. La longueur du grand côté posé au sol n'est pas donnée : calcule-la d'abord."
+		},
+		{
+			"statement": "Allongé sur le sol en $R$, Nino voit le haut $V$ d'un panneau exactement devant le haut $T$ d'un phare. Le panneau $[UV]$ et le phare $[ST]$ sont verticaux. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle RST, U sur [RS], V sur [RT], segment [UV].\n---\nR = point(1, 1, etiquette=\"gauche\")\nS = point(9, 1, etiquette=\"bas-droite\")\nT = point(9, 5.6, etiquette=\"haut-droite\")\nU = point(1 + ({{p}}/({{p}}+{{t}}))*(8), 1 + ({{p}}/({{p}}+{{t}}))*(0), etiquette=\"bas\")\nV = point(1 + ({{p}}/({{p}}+{{t}}))*(8), 1 + ({{p}}/({{p}}+{{t}}))*(4.6), etiquette=\"haut-gauche\")\nsegment(R, S)\nsegment(R, T)\nsegment(S, T)\nsegment(U, V)\nangle(R, S, T, marque=\"carre\")\nangle(R, U, V, marque=\"carre\")\n```\n\nOn connaît ces longueurs :\n\n- $RU={{p}}~\\unit{m}$ et $US={{t}}~\\unit{m}$\n- $UV={{eval:h/10;d}}~\\unit{m}$\n\nCalcule la hauteur du phare.\n\n$ST=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "4..18"
+				},
+				{
+					"name": "h",
+					"expression": "12|14|15|16|18|20|24"
+				}
+			],
+			"conditions": [
+				"round(100*(h*(p+t)/(10*p))) == 100*(h*(p+t)/(10*p))",
+				"h*(p+t)/(10*p) >= 4",
+				"h*(p+t)/(10*p) <= 18",
+				"p/(p+t) >= 0.2",
+				"p/(p+t) <= 0.6",
+				"abs((h*(p+t)/(10*p))-(h*t/(10*p))) > 0.02",
+				"abs((h*(p+t)/(10*p))-(h*p/(10*(p+t)))) > 0.02",
+				"abs((h*(p+t)/(10*p))-(h/10+t)) > 0.02",
+				"abs((h*t/(10*p))-(h*p/(10*(p+t)))) > 0.02",
+				"abs((h*t/(10*p))-(h/10+t)) > 0.02",
+				"abs((h*p/(10*(p+t)))-(h/10+t)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h*(p+t)/(10*p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(h*t/(10*p)))/100;d}}",
+							"label": "Morceau pris pour un côté",
+							"message": "US n'est pas un côté du triangle RST : calcule d'abord RS."
+						},
+						{
+							"answer": "{{eval:round(100*(h*p/(10*(p+t))))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+						},
+						{
+							"answer": "{{eval:round(100*(h/10+t))/100;d}}",
+							"label": "Différence au lieu d'un quotient",
+							"message": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$RS=RU+US={{p}}+{{t}}={{eval:p+t}}~\\unit{m}$.",
+					"Deux droites verticales sont parallèles.",
+					"Les droites $(UV)$ et $(ST)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{RU}{RS} = \\dfrac{UV}{ST}$ dans cette figure.",
+					"$ST=\\dfrac{{{eval:h/10;d}}\\times{{eval:p+t}}}{{{p}}}={{eval:h*(p+t)/(10*p);d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Repère les deux triangles et leur sommet commun. La longueur du grand côté posé au sol n'est pas donnée : calcule-la d'abord."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"t": "9",
+				"h": "15"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"t": "9",
+				"h": "15"
+			},
+			"answers": ["4.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "MB n'est pas un côté du triangle ABC : calcule d'abord AB."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"t": "9",
+				"h": "15"
+			},
+			"answers": ["0.38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+			}
+		},
+		{
+			"description": "Différence au lieu d'un quotient",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"t": "9",
+				"h": "15"
+			},
+			"answers": ["10.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "12",
+				"h": "18"
+			},
+			"answers": ["7.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "12",
+				"h": "18"
+			},
+			"answers": ["5.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "US n'est pas un côté du triangle RST : calcule d'abord RS."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "12",
+				"h": "18"
+			},
+			"answers": ["0.45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+			}
+		},
+		{
+			"description": "Différence au lieu d'un quotient",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "12",
+				"h": "18"
+			},
+			"answers": ["13.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+			}
+		}
+	]
+}
