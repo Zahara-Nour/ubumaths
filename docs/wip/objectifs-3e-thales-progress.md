@@ -1,16 +1,17 @@
 ---
 title: Objectifs de « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 date: 2026-12-31
-status: étape 2, paquets des groupes 1 à 3 validés, groupe 4 proposé
+status: étape 3, écriture des 35 modèles
 ---
 
 # Objectifs du chapitre « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 
 ## Reprendre ici
 
-- **État** : liste de 16 objectifs et paquets des groupes 1 à 3 validés, paquets du groupe 4 proposés, rien d'écrit en prod.
-- **Prochaine action** : après la validation du groupe 4, écrire les 35 modèles (étape 3), en commençant par le groupe 1.
-- **En attente de David** : valider les paquets du groupe 4, et l'ajout de `210bffdd` au n° 8.
+- **État** : étapes 1 et 2 validées en entier (16 objectifs, 4 groupes de paquets). Étape 3 en cours : 35 modèles à créer, aucun
+  écrit. Rien d'écrit en prod.
+- **Prochaine action** : écrire le groupe 1 (O1a à O4b), en éprouvant d'abord O3a (« AB » écrit dans une case, BA, tactile).
+- **En attente de David** : rien.
 - **Pièges** : `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales`.
 
@@ -106,7 +107,7 @@ figure toujours donnée, résultats décimaux exacts, l'unité est déjà écrit
    - Me tester, à créer : O7a, triangles emboîtés, AB = AM + MB (piège : prendre MB) ; O7b, papillon, AB = BM − AM
      (piège : prendre BM, ou additionner).
 8. Calculer la longueur d'un morceau de côté
-   - M'entraîner : `210bffdd` (ajout proposé le 2026-12-31 avec le groupe 4, à valider : deux de ses trois variations cherchent ND ou MB), O8a, O8b.
+   - M'entraîner : `210bffdd` (ajout validé par David le 2026-12-31 : deux de ses trois variations cherchent ND ou MB), O8a, O8b.
    - Me tester, à créer : O8a, triangles emboîtés, MB ou NC par soustraction ;
      O8b, papillon, BM ou CN par addition (piège : s'arrêter à la longueur donnée par Thalès).
 
@@ -135,7 +136,7 @@ réponse est oui et d'autres où elle est non.
 
 Pas pris : `f1c78465` et `884c6865` (cours) ; `21c79ea0` et `f0171440` (4e, sans le niveau 3e).
 
-**Résoudre un problème avec Thalès : proposé le 2026-12-31, à valider.** 10 modèles à créer, dans des situations différentes de
+**Résoudre un problème avec Thalès : validé par David le 2026-12-31.** 10 modèles à créer, dans des situations différentes de
 celles des modèles publiés. Figure toujours donnée.
 
 13. Calculer une hauteur ou une distance qu'on ne peut pas mesurer
