@@ -12,10 +12,11 @@ _Mis à jour le 2026-12-31._
 
 - **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets des quatre groupes validés (étape 2), 16 modèles neufs écrits
   (`docs/wip/questions/objectifs-3e-fractions/lot.py` → `scripts/questions/3e-objectifs-fractions-*`), simulation verte.
-- **Prochaine action** : essai des 16 modèles en base locale et à l'écran, puis PR ; David crée ensuite les brouillons en prod.
+- **Prochaine action** : merger la PR des 16 modèles (joués en base locale et vus à l'écran, 39 variations sur 39), puis David crée les brouillons en prod.
 - **En attente de David** : rien.
 - **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
-  en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place.
+  en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place. `create-questions.ts --mettre-a-jour` ignore la
+  consigne d'exercice (`exercise_instruction`) : un brouillon dont la consigne change ne la reçoit pas.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fractions`, branche `feat/objectifs-3e-fractions`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).

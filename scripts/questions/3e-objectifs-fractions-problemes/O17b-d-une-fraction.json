@@ -12,9 +12,10 @@
 	"shared": {
 		"cleanCoefficients": true
 	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
 	"variations": [
 		{
-			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ d'un terrain sont cultivés. Les $\\dfrac{ {{c}} }{ {{d}} }$ de la partie cultivée sont plantés de pommes de terre.\n\nLa fraction du terrain plantée de pommes de terre est $?$ (fraction irréductible).",
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ d'un terrain sont cultivés.\n\nLes $\\dfrac{ {{c}} }{ {{d}} }$ de la partie cultivée sont plantés de pommes de terre.\n\nLa fraction du terrain plantée de pommes de terre est $?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -78,7 +79,7 @@
 			"hint": "La seconde fraction est une part de quoi ?"
 		},
 		{
-			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ des livres d'une médiathèque sont des romans. Les $\\dfrac{ {{c}} }{ {{d}} }$ de ces romans sont des romans policiers.\n\nLa fraction des livres de la médiathèque qui sont des romans policiers est $?$ (fraction irréductible).",
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ des livres d'une médiathèque sont des romans.\n\nLes $\\dfrac{ {{c}} }{ {{d}} }$ de ces romans sont des romans policiers.\n\nLa fraction des livres de la médiathèque qui sont des romans policiers est $?$.",
 			"variables": [
 				{
 					"name": "a",

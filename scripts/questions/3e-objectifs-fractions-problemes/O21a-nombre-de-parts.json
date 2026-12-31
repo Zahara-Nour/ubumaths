@@ -59,7 +59,7 @@
 			"variables": [
 				{
 					"name": "c",
-					"expression": "1..3"
+					"expression": "2|3"
 				},
 				{
 					"name": "d",

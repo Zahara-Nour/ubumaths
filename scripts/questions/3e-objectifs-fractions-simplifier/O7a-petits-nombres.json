@@ -66,7 +66,7 @@
 			],
 			"correction": {
 				"steps": [
-					"${{g}}$ divise ${{eval:g*p}}$ et ${{eval:g*q}}$ : ${{eval:g*p}}={{g}}\\times{{p}}$ et ${{eval:g*q}}={{g}}\\times{{q}}$.",
+					"${{g}}$ divise les deux nombres, car ${{eval:g*p}}={{g}}\\times{{p}}$ et ${{eval:g*q}}={{g}}\\times{{q}}$.",
 					"$\\dfrac{ {{eval:g*p}} }{ {{eval:g*q}} }=\\dfrac{ {{p}} }{ {{q}} }$."
 				]
 			},
@@ -124,7 +124,7 @@
 			],
 			"correction": {
 				"steps": [
-					"${{g}}$ divise ${{eval:g*p}}$ et ${{eval:g*q}}$ : ${{eval:g*p}}={{g}}\\times{{p}}$ et ${{eval:g*q}}={{g}}\\times{{q}}$.",
+					"${{g}}$ divise les deux nombres, car ${{eval:g*p}}={{g}}\\times{{p}}$ et ${{eval:g*q}}={{g}}\\times{{q}}$.",
 					"$\\dfrac{ {{eval:g*p}} }{ {{eval:g*q}} }=\\dfrac{ {{p}} }{ {{q}} }$."
 				]
 			},

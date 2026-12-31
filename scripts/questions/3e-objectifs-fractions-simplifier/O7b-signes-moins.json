@@ -59,7 +59,7 @@
 			"correction": {
 				"steps": [
 					"Un seul signe moins : le quotient est négatif.",
-					"On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$ : $\\dfrac{ -{{eval:g*p}} }{ {{eval:g*q}} }=-\\dfrac{ {{p}} }{ {{q}} }$."
+					"On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$, ce qui donne $\\dfrac{ -{{eval:g*p}} }{ {{eval:g*q}} }=-\\dfrac{ {{p}} }{ {{q}} }$."
 				]
 			},
 			"hint": "Trouve d'abord le signe du quotient, puis simplifie."
@@ -109,7 +109,7 @@
 			"correction": {
 				"steps": [
 					"Un seul signe moins : le quotient est négatif.",
-					"On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$ : $\\dfrac{ {{eval:g*p}} }{ -{{eval:g*q}} }=-\\dfrac{ {{p}} }{ {{q}} }$."
+					"On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$, ce qui donne $\\dfrac{ {{eval:g*p}} }{ -{{eval:g*q}} }=-\\dfrac{ {{p}} }{ {{q}} }$."
 				]
 			},
 			"hint": "Trouve d'abord le signe du quotient, puis simplifie."
@@ -159,7 +159,7 @@
 			"correction": {
 				"steps": [
 					"Deux signes moins : le quotient est positif.",
-					"On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$ : $\\dfrac{ -{{eval:g*p}} }{ -{{eval:g*q}} }=\\dfrac{ {{p}} }{ {{q}} }$."
+					"On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$, ce qui donne $\\dfrac{ -{{eval:g*p}} }{ -{{eval:g*q}} }=\\dfrac{ {{p}} }{ {{q}} }$."
 				]
 			},
 			"hint": "Trouve d'abord le signe du quotient, puis simplifie."

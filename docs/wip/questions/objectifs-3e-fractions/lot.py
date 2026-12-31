@@ -74,7 +74,7 @@ def simplifier(facteurs):
     r = 'p/q'
     faux = ['q/p', 'p/(g*q)', 'g*p/q']
     return calcul(fe('g*p', 'g*q'), ev(r), [(ev(f), *e) for f, e in zip(faux, (RENV, NUMSEUL, DENSEUL))], [var('g', facteurs), var('p', '2..9'), var('q', '2..9')],
-                  ['${{g}}$ divise ${{eval:g*p}}$ et ${{eval:g*q}}$ : ${{eval:g*p}}={{g}}\\times{{p}}$ et ${{eval:g*q}}={{g}}\\times{{q}}$.', '$%s=%s$.' % (fe('g*p', 'g*q'), fr('p', 'q'))],
+                  ['${{g}}$ divise les deux nombres, car ${{eval:g*p}}={{g}}\\times{{p}}$ et ${{eval:g*q}}={{g}}\\times{{q}}$.', '$%s=%s$.' % (fe('g*p', 'g*q'), fr('p', 'q'))],
                   H7, ['gcd(p,q) == 1', 'g*p <= 99', 'g*q <= 99'] + distinctes(r, *faux), F)
 
 
@@ -90,7 +90,7 @@ def signes(haut, bas, moins):
     regle = 'Un seul signe moins : le quotient est négatif.' if moins else 'Deux signes moins : le quotient est positif.'
     enonce = '\\dfrac{ %s }{ %s }' % (haut, bas)
     return calcul(enonce, ev(r), [(ev(f), *e) for f, e in zip(faux, (SIGNE, RENV))], [var('g', '3..9'), var('p', '2..9'), var('q', '2..9')],
-                  [regle, 'On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$ : $%s=%s%s$.' % (enonce, '-' if moins else '', fr('p', 'q'))],
+                  [regle, 'On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$, ce qui donne $%s=%s%s$.' % (enonce, '-' if moins else '', fr('p', 'q'))],
                   'Trouve d\'abord le signe du quotient, puis simplifie.', ['gcd(p,q) == 1', 'g*p <= 72', 'g*q <= 72'] + distinctes(r, *faux), F)
 
 
@@ -129,7 +129,7 @@ def ranger(D, valeurs):
     termes = ['-' + simple('x'), '-' + simple('y'), simple('z'), simple('w')]
     return variation('Range ces nombres dans l\'ordre croissant.\n\n```ranger\nsigne: <\n' + ''.join('- $%s$\n' % t for t in termes) + '```',
                      [var('D', str(D))] + [var(n, valeurs) for n in 'xyzw'], [],
-                     ['Avec le dénominateur ${{D}}$, les numérateurs sont, dans l\'ordre, $-{{x}}$, $-{{y}}$, ${{z}}$ et ${{w}}$.',
+                     ['On écrit tout avec le dénominateur ${{D}}$, puis on compare les numérateurs : $-{{x}} < -{{y}} < {{z}} < {{w}}$.',
                       'Entre deux nombres négatifs, le plus petit est celui qui est le plus loin de zéro.',
                       '$%s$.' % ' < '.join(termes[:2]), '$%s$.' % ' < '.join(termes[2:])],
                      'Les nombres négatifs sont les plus petits. Compare ensuite les fractions deux par deux, avec le même dénominateur.',
@@ -259,16 +259,16 @@ modele('O17a-d-une-quantite', T17 % 1, 'Fraction d\'une quantité.', P3,
 
 def fraction(texte, fin):
     r = 'a*c/(b*d)'
-    return variation((texte % (AB, CD)) + '\n\n' + fin + ' est $?$ (fraction irréductible).', QUATRE,
+    return variation((texte % (AB, CD)) + '\n\n' + fin + ' est $?$.', QUATRE,
                      [case(ev(r), [err(ev('a/b+c/d'), 'Somme des fractions', 'La seconde fraction est une part de la première : on multiplie, on n\'ajoute pas.'), err(ev('(1-a/b)*c/d'), 'Part du reste', 'La seconde fraction est une part de la première partie, pas de ce qui reste.'),
                                    err(ev('a*d/(b*c)'), 'Division', 'Prendre une fraction d\'une fraction, c\'est multiplier, pas diviser.')], F)],
                      ['On prend les $%s$ de $%s$ : on multiplie.' % (CD, AB), '$%s\\times%s=%s$.' % (CD, AB, ev(r))], 'La seconde fraction est une part de quoi ?', CQUATRE + distinctes(r, 'a/b+c/d', '(1-a/b)*c/d', 'a*d/(b*c)'))
 
 
 modele('O17b-d-une-fraction', T17 % 2, 'Fraction d\'une fraction.', P3,
-       [fraction('Les $%s$ d\'un terrain sont cultivés. Les $%s$ de la partie cultivée sont plantés de pommes de terre.', 'La fraction du terrain plantée de pommes de terre'),
-        fraction('Les $%s$ des livres d\'une médiathèque sont des romans. Les $%s$ de ces romans sont des romans policiers.', 'La fraction des livres de la médiathèque qui sont des romans policiers')],
-       [{'a': 2, 'b': 3, 'c': 3, 'd': 5}, {'a': 3, 'b': 4, 'c': 2, 'd': 5}], delay=75)
+       [fraction('Les $%s$ d\'un terrain sont cultivés.\n\nLes $%s$ de la partie cultivée sont plantés de pommes de terre.', 'La fraction du terrain plantée de pommes de terre'),
+        fraction('Les $%s$ des livres d\'une médiathèque sont des romans.\n\nLes $%s$ de ces romans sont des romans policiers.', 'La fraction des livres de la médiathèque qui sont des romans policiers')],
+       [{'a': 2, 'b': 3, 'c': 3, 'd': 5}, {'a': 3, 'b': 4, 'c': 2, 'd': 5}], consigne=IRREDUCTIBLE, delay=75)
 
 # --- Objectif 20 ----------------------------------------------------------------------------------------------------------
 T20 = 'Retrouver une quantité quand on en connaît une fraction : cas %d'
@@ -312,7 +312,7 @@ modele('O21a-nombre-de-parts', 'Trouver combien de parts on peut faire', 'Quanti
        [variation('On verse ${{N}}$ litres de jus dans des bouteilles de $%s$ de litre.\n\nOn remplit exactement $?$ bouteilles.' % AB, PART + [var('k', '2..8'), var('N', 'eval:k*a')], [case(ev('k*b'), [err(ev('N*a/b'), *PRODUIT)])],
                   ['On divise : ${{N}}\\div%s={{N}}\\times%s$.' % (AB, fr('b', 'a')), 'On obtient $%s$ bouteilles.' % ev('k*b')], 'Combien de fois une bouteille tient-elle dans ${{N}}$ litres ?', CPART + distinctes('k*b', 'N*a/b')),
         variation('Une carafe contient $%s$ de litre de sirop. On remplit des verres de $%s$ de litre.\n\nOn remplit exactement $?$ verres.' % (fr('p', 'q'), CD),
-                  [var('c', '1..3'), var('d', '8|10|12|15|16|20|24'), var('m', '3..12'), var('p', 'eval:m*c/gcd(m*c,d)'), var('q', 'eval:d/gcd(m*c,d)')], [case('{{m}}', [err(ev('p*c/(q*d)'), *PRODUIT), err(ev('1/m'), 'Division dans le mauvais sens', 'Tu as divisé dans le mauvais sens : c\'est la carafe que l\'on partage en verres.')])],
+                  [var('c', '2|3'), var('d', '8|10|12|15|16|20|24'), var('m', '3..12'), var('p', 'eval:m*c/gcd(m*c,d)'), var('q', 'eval:d/gcd(m*c,d)')], [case('{{m}}', [err(ev('p*c/(q*d)'), *PRODUIT), err(ev('1/m'), 'Division dans le mauvais sens', 'Tu as divisé dans le mauvais sens : c\'est la carafe que l\'on partage en verres.')])],
                   ['On divise : $%s\\div%s=%s\\times%s$.' % (fr('p', 'q'), CD, fr('p', 'q'), fr('d', 'c')), 'On obtient ${{m}}$ verres.'], 'Combien de fois un verre tient-il dans la carafe ?', ['gcd(c,d) == 1', 'p < q', 'q <= 10', 'q != d'])],
        [{'a': 3, 'b': 4, 'k': 2}, {'c': 3, 'd': 20, 'm': 5}], delay=75)
 

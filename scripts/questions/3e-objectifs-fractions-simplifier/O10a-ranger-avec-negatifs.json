@@ -49,7 +49,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Avec le dénominateur ${{D}}$, les numérateurs sont, dans l'ordre, $-{{x}}$, $-{{y}}$, ${{z}}$ et ${{w}}$.",
+					"On écrit tout avec le dénominateur ${{D}}$, puis on compare les numérateurs : $-{{x}} < -{{y}} < {{z}} < {{w}}$.",
 					"Entre deux nombres négatifs, le plus petit est celui qui est le plus loin de zéro.",
 					"$-\\dfrac{ {{eval:x/gcd(x,D)}} }{ {{eval:D/gcd(x,D)}} } < -\\dfrac{ {{eval:y/gcd(y,D)}} }{ {{eval:D/gcd(y,D)}} }$.",
 					"$\\dfrac{ {{eval:z/gcd(z,D)}} }{ {{eval:D/gcd(z,D)}} } < \\dfrac{ {{eval:w/gcd(w,D)}} }{ {{eval:D/gcd(w,D)}} }$."
@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Avec le dénominateur ${{D}}$, les numérateurs sont, dans l'ordre, $-{{x}}$, $-{{y}}$, ${{z}}$ et ${{w}}$.",
+					"On écrit tout avec le dénominateur ${{D}}$, puis on compare les numérateurs : $-{{x}} < -{{y}} < {{z}} < {{w}}$.",
 					"Entre deux nombres négatifs, le plus petit est celui qui est le plus loin de zéro.",
 					"$-\\dfrac{ {{eval:x/gcd(x,D)}} }{ {{eval:D/gcd(x,D)}} } < -\\dfrac{ {{eval:y/gcd(y,D)}} }{ {{eval:D/gcd(y,D)}} }$.",
 					"$\\dfrac{ {{eval:z/gcd(z,D)}} }{ {{eval:D/gcd(z,D)}} } < \\dfrac{ {{eval:w/gcd(w,D)}} }{ {{eval:D/gcd(w,D)}} }$."
