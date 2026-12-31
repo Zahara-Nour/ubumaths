@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
+		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
 		"point": "3-052"
 	},
 	"title": "Diviser des puissances d'un même nombre : cas 2",
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On soustrait les exposants : ${{m}}-(-{{n}})={{m}}+{{n}}={{eval:m+n}}$.",
+					"On soustrait les exposants : ${{m}}-(-{{n}})={{m}}+{{n}}={{eval:m+n}}$.",
 					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ -{{n}} } }={{a}}^{ {{eval:m+n}} }$."
 				]
 			},
@@ -112,7 +112,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On soustrait les exposants : $-{{m}}-(-{{n}})=-{{m}}+{{n}}={{eval:n-m}}$.",
+					"On soustrait les exposants : $-{{m}}-(-{{n}})=-{{m}}+{{n}}={{eval:n-m}}$.",
 					"$\\dfrac{ {{a}}^{ -{{m}} } }{ {{a}}^{ -{{n}} } }={{a}}^{ {{eval:n-m}} }$."
 				]
 			},

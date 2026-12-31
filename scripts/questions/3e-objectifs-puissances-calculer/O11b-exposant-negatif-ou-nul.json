@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs",
+		"noeud": "Nombres et calculs > Puissances : calculs",
 		"point": "3-005"
 	},
 	"title": "Calculer une expression avec des puissances et d'autres opérations : cas 2",
@@ -96,12 +96,12 @@
 						{
 							"answer": "{{eval:c+k*b^4}}",
 							"label": "Signe de l'exposant oublié",
-							"message": "L'exposant est négatif : on multiplie par l'inverse du carré, donc on divise."
+							"message": "L'exposant est négatif : on multiplie par l'inverse du carré, donc on divise."
 						},
 						{
 							"answer": "{{eval:c-2*k*b^3}}",
 							"label": "Produit par l'exposant",
-							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 						}
 					]
 				}
@@ -254,7 +254,7 @@
 			"answers": ["250"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'exposant est négatif : on multiplie par l'inverse du carré, donc on divise."
+				"expectedErrorMessage": "L'exposant est négatif : on multiplie par l'inverse du carré, donc on divise."
 			}
 		},
 		{
@@ -268,7 +268,7 @@
 			"answers": ["-155"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		},
 		{

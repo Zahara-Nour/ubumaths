@@ -48,11 +48,11 @@ ABC = [var('a', '1..9'), var('b', '0..9'), var('c', '1..9'), var('M', 'eval:100*
 GROUPE = '{{if:p==3|{{a}}\\,{{b}}{{c}}0|{{if:p==4|{{a}}{{b}}\\,{{c}}00|{{if:p==5|{{a}}{{b}}{{c}}\\,000|{{if:p==6|{{a}}\\,{{b}}{{c}}0\\,000|{{a}}{{b}}\\,{{c}}00\\,000}}}}}}}}'
 modele('O13a-grand-nombre', T13 % 1, 'Grand nombre.', P6,
        [notation(GROUPE, ev('M/100', 'd'), 'p', [('-p', 'Signe de l\'exposant', 'Le nombre est plus grand que dix : l\'exposant est positif.'), ('p+1', 'Un rang de trop', RANGS), ('p-1', 'Un rang de moins', RANGS), ('p-2', 'Zéros comptés', 'On compte les rangs de la virgule, pas les zéros.')],
-                 ABC + [var('p', '3..7')], ['Le nombre devant est $%s$, entre $1$ et $10$.' % ev('M/100', 'd'), 'La virgule se déplace de ${{p}}$ rangs vers la gauche : l\'exposant est ${{p}}$.'], H13)],
+                 ABC + [var('p', '3..7')], ['On prend $%s$ comme nombre devant.' % ev('M/100', 'd'), 'La virgule se déplace de ${{p}}$ rangs vers la gauche : l\'exposant est ${{p}}$.'], H13)],
        [[{'a': 4, 'b': 5, 'c': 2, 'p': 4}, {'a': 7, 'b': 0, 'c': 3, 'p': 6}]], options=OFF, delay=45)
 modele('O13b-petit-nombre', T13 % 2, 'Nombre plus petit que 1.', P6,
        [notation(ev('N*10^(-p-1)', 'd'), ev('N/10', 'd'), '-p', [('p', 'Signe de l\'exposant', 'Le nombre est plus petit que un : l\'exposant est négatif.'), ('-p-1', 'Un rang de trop', RANGS), ('1-p', 'Un rang de moins', RANGS)],
-                 [var('N', '11..99!m(10)'), var('p', '2..6')], ['Le nombre devant est $%s$, entre $1$ et $10$.' % ev('N/10', 'd'), 'La virgule se déplace de ${{p}}$ rangs vers la droite : l\'exposant est $-{{p}}$.'], H13)],
+                 [var('N', '11..99!m(10)'), var('p', '2..6')], ['On prend $%s$ comme nombre devant.' % ev('N/10', 'd'), 'La virgule se déplace de ${{p}}$ rangs vers la droite : l\'exposant est $-{{p}}$.'], H13)],
        [[{'N': 32, 'p': 4}, {'N': 58, 'p': 2}]], options=OFF, delay=45)
 
 # --- Objectif 14 : notation scientifique → écriture décimale ------------------------------------------------------------

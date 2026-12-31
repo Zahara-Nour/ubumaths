@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
 		"point": "3-004"
 	},
 	"title": "Cocher les puissances qui sont des nombres négatifs",
@@ -41,20 +41,20 @@
 						{
 							"answer": "2",
 							"label": "Exposant négatif",
-							"message": "Un exposant négatif donne l'inverse : il ne change pas le signe."
+							"message": "Un exposant négatif donne l'inverse : il ne change pas le signe."
 						},
 						{
 							"answer": "3",
 							"label": "Exposant pair",
-							"message": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
+							"message": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"$(-{{a}})^{ -{{q}} }$ est l'inverse de $(-{{a}})^{ {{q}} }$, qui a un nombre impair de facteurs négatifs : il est négatif.",
-					"$-{{b}}^{ {{p}} }$ est l'opposé d'un nombre positif : il est négatif.",
+					"$(-{{a}})^{ -{{q}} }$ est l'inverse de $(-{{a}})^{ {{q}} }$, qui a un nombre impair de facteurs négatifs : il est négatif.",
+					"$-{{b}}^{ {{p}} }$ est l'opposé d'un nombre positif : il est négatif.",
 					"Les deux autres nombres sont positifs."
 				]
 			},
@@ -88,20 +88,20 @@
 						{
 							"answer": "2",
 							"label": "Exposant négatif",
-							"message": "Un exposant négatif donne l'inverse : il ne change pas le signe."
+							"message": "Un exposant négatif donne l'inverse : il ne change pas le signe."
 						},
 						{
 							"answer": "3",
 							"label": "Exposant pair",
-							"message": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
+							"message": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"$-{{a}}^{ -{{p}} }$ est l'opposé de ${{a}}^{ -{{p}} }$, qui est positif : il est négatif.",
-					"$(-{{b}})^{ {{q}} }$ a un nombre impair de facteurs négatifs : il est négatif.",
+					"$-{{a}}^{ -{{p}} }$ est l'opposé de ${{a}}^{ -{{p}} }$, qui est positif : il est négatif.",
+					"$(-{{b}})^{ {{q}} }$ a un nombre impair de facteurs négatifs : il est négatif.",
 					"Les deux autres nombres sont positifs."
 				]
 			},
@@ -135,7 +135,7 @@
 			"answers": ["0;1;2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Un exposant négatif donne l'inverse : il ne change pas le signe."
+				"expectedErrorMessage": "Un exposant négatif donne l'inverse : il ne change pas le signe."
 			}
 		},
 		{
@@ -150,7 +150,7 @@
 			"answers": ["0;1;3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
+				"expectedErrorMessage": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
 			}
 		},
 		{
@@ -179,7 +179,7 @@
 			"answers": ["0;1;2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Un exposant négatif donne l'inverse : il ne change pas le signe."
+				"expectedErrorMessage": "Un exposant négatif donne l'inverse : il ne change pas le signe."
 			}
 		},
 		{
@@ -194,7 +194,7 @@
 			"answers": ["0;1;3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
+				"expectedErrorMessage": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
 			}
 		}
 	]

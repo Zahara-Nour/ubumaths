@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
 		"point": "3-005"
 	},
 	"title": "Multiplier des puissances de même exposant : cas 2",
@@ -35,12 +35,12 @@
 						{
 							"answer": "{{eval:10^(2*n)}}",
 							"label": "Exposants ajoutés",
-							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
 						},
 						{
 							"answer": "{{eval:10*n}}",
 							"label": "Produit au lieu de puissance",
-							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 						},
 						{
 							"answer": "{{eval:7^n}}",
@@ -56,7 +56,7 @@
 					"$2^{ {{n}} }\\times5^{ {{n}} }={{if:n==3|1\\,000|{{if:n==4|10\\,000|{{if:n==5|100\\,000|1\\,000\\,000}}}}}}$."
 				]
 			},
-			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
+			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
 		},
 		{
 			"statement": "Écris le résultat sans puissance.\n\n$$4^{ {{n}} }\\times25^{ {{n}} }=?$$",
@@ -74,12 +74,12 @@
 						{
 							"answer": "{{eval:100^(2*n)}}",
 							"label": "Exposants ajoutés",
-							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
 						},
 						{
 							"answer": "{{eval:100*n}}",
 							"label": "Produit au lieu de puissance",
-							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 						},
 						{
 							"answer": "{{eval:29^n}}",
@@ -95,7 +95,7 @@
 					"$4^{ {{n}} }\\times25^{ {{n}} }={{if:n==2|10\\,000|1\\,000\\,000}}$."
 				]
 			},
-			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
+			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
 		},
 		{
 			"statement": "Écris le résultat sans puissance.\n\n$$20^{ {{n}} }\\times5^{ {{n}} }=?$$",
@@ -113,12 +113,12 @@
 						{
 							"answer": "{{eval:100^(2*n)}}",
 							"label": "Exposants ajoutés",
-							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
 						},
 						{
 							"answer": "{{eval:100*n}}",
 							"label": "Produit au lieu de puissance",
-							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 						},
 						{
 							"answer": "{{eval:25^n}}",
@@ -134,7 +134,7 @@
 					"$20^{ {{n}} }\\times5^{ {{n}} }={{if:n==2|10\\,000|1\\,000\\,000}}$."
 				]
 			},
-			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
+			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
 		},
 		{
 			"statement": "Écris le résultat sans puissance.\n\n$$8^{ {{n}} }\\times125^{ {{n}} }=?$$",
@@ -152,12 +152,12 @@
 						{
 							"answer": "{{eval:1000^(2*n)}}",
 							"label": "Exposants ajoutés",
-							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
 						},
 						{
 							"answer": "{{eval:1000*n}}",
 							"label": "Produit au lieu de puissance",
-							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 						},
 						{
 							"answer": "{{eval:133^n}}",
@@ -173,7 +173,7 @@
 					"$8^{ {{n}} }\\times125^{ {{n}} }=1\\,000\\,000$."
 				]
 			},
-			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
+			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
 		}
 	],
 	"testSpecs": [
@@ -197,7 +197,7 @@
 			"answers": ["100000000"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
 			}
 		},
 		{
@@ -209,7 +209,7 @@
 			"answers": ["40"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		},
 		{
@@ -244,7 +244,7 @@
 			"answers": ["1000000000000"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
 			}
 		},
 		{
@@ -256,7 +256,7 @@
 			"answers": ["300"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		},
 		{
@@ -291,7 +291,7 @@
 			"answers": ["100000000"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
 			}
 		},
 		{
@@ -303,7 +303,7 @@
 			"answers": ["200"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		},
 		{
@@ -338,7 +338,7 @@
 			"answers": ["1000000000000"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
 			}
 		},
 		{
@@ -350,7 +350,7 @@
 			"answers": ["2000"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		},
 		{

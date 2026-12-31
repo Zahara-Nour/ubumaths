@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
+		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
 		"point": "3-052"
 	},
 	"title": "Écrire un calcul plus long sous la forme d'une seule puissance : cas 2",
@@ -52,7 +52,7 @@
 						{
 							"answer": "{{a}}^{ {{eval:m+1-p}} }",
 							"label": "Exposant un pour le nombre calculé",
-							"message": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+							"message": "Le nombre sans exposant est lui-même une puissance : décompose-le."
 						},
 						{
 							"answer": "{{a}}^{ {{eval:m+k+p}} }",
@@ -65,7 +65,7 @@
 			"correction": {
 				"steps": [
 					"${{eval:a^k}}={{a}}^{ {{k}} }$.",
-					"Au numérateur : ${{m}}+{{k}}={{eval:m+k}}$. On soustrait : ${{eval:m+k}}-{{p}}={{eval:m+k-p}}$.",
+					"Au numérateur : ${{m}}+{{k}}={{eval:m+k}}$. On soustrait : ${{eval:m+k}}-{{p}}={{eval:m+k-p}}$.",
 					"$\\dfrac{ {{a}}^{ {{m}} }\\times{{eval:a^k}} }{ {{a}}^{ {{p}} } }={{a}}^{ {{eval:m+k-p}} }$."
 				]
 			},
@@ -106,7 +106,7 @@
 						{
 							"answer": "{{a}}^{ {{eval:m-1}} }",
 							"label": "Exposant un pour le nombre calculé",
-							"message": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+							"message": "Le nombre sans exposant est lui-même une puissance : décompose-le."
 						},
 						{
 							"answer": "{{a}}^{ {{eval:m+k}} }",
@@ -119,7 +119,7 @@
 			"correction": {
 				"steps": [
 					"${{eval:a^k}}={{a}}^{ {{k}} }$.",
-					"On soustrait les exposants : ${{m}}-{{k}}={{eval:m-k}}$.",
+					"On soustrait les exposants : ${{m}}-{{k}}={{eval:m-k}}$.",
 					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{eval:a^k}} }={{a}}^{ {{eval:m-k}} }$."
 				]
 			},
@@ -160,7 +160,7 @@
 						{
 							"answer": "{{a}}^{ {{eval:1-m}} }",
 							"label": "Exposant un pour le nombre calculé",
-							"message": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+							"message": "Le nombre sans exposant est lui-même une puissance : décompose-le."
 						},
 						{
 							"answer": "{{a}}^{ {{eval:k+m}} }",
@@ -173,7 +173,7 @@
 			"correction": {
 				"steps": [
 					"${{eval:a^k}}={{a}}^{ {{k}} }$.",
-					"On ajoute les exposants : ${{k}}+(-{{m}})={{eval:k-m}}$.",
+					"On ajoute les exposants : ${{k}}+(-{{m}})={{eval:k-m}}$.",
 					"${{eval:a^k}}\\times{{a}}^{ -{{m}} }={{a}}^{ {{eval:k-m}} }$."
 				]
 			},
@@ -207,7 +207,7 @@
 			"answers": ["2^{ 2 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+				"expectedErrorMessage": "Le nombre sans exposant est lui-même une puissance : décompose-le."
 			}
 		},
 		{
@@ -249,7 +249,7 @@
 			"answers": ["3^{ 5 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+				"expectedErrorMessage": "Le nombre sans exposant est lui-même une puissance : décompose-le."
 			}
 		},
 		{
@@ -290,7 +290,7 @@
 			"answers": ["5^{ -5 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+				"expectedErrorMessage": "Le nombre sans exposant est lui-même une puissance : décompose-le."
 			}
 		},
 		{

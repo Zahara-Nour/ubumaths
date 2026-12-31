@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-006"
 	},
 	"title": "Écrire un nombre en notation scientifique : cas 1",
@@ -61,13 +61,13 @@
 					"expectedAnswer": "{{eval:M/100;d}}\\times10^{ {{eval:p}} }",
 					"requiredForm": {
 						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
-						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
 					},
 					"expectedErrors": [
 						{
 							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:-p}} }",
 							"label": "Signe de l'exposant",
-							"message": "Le nombre est plus grand que dix : l'exposant est positif."
+							"message": "Le nombre est plus grand que dix : l'exposant est positif."
 						},
 						{
 							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:p+1}} }",
@@ -89,8 +89,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Le nombre devant est ${{eval:M/100;d}}$, entre $1$ et $10$.",
-					"La virgule se déplace de ${{p}}$ rangs vers la gauche : l'exposant est ${{p}}$.",
+					"On prend ${{eval:M/100;d}}$ comme nombre devant.",
+					"La virgule se déplace de ${{p}}$ rangs vers la gauche : l'exposant est ${{p}}$.",
 					"La notation scientifique est ${{eval:M/100;d}}\\times10^{ {{eval:p}} }$."
 				]
 			},
@@ -126,7 +126,7 @@
 			"answers": ["4.52\\times10^{ -4 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre est plus grand que dix : l'exposant est positif."
+				"expectedErrorMessage": "Le nombre est plus grand que dix : l'exposant est positif."
 			}
 		},
 		{
@@ -205,7 +205,7 @@
 			"answers": ["7.03\\times10^{ -6 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre est plus grand que dix : l'exposant est positif."
+				"expectedErrorMessage": "Le nombre est plus grand que dix : l'exposant est positif."
 			}
 		},
 		{

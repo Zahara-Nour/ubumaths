@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-007"
 	},
 	"title": "Choisir l'opération d'un problème avec des puissances de 10 : cas 1",
@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un sac contient $A={{a}}\\times10^{ {{p}} }$ grains de sable. Un grain a une masse de $B={{b}}\\times10^{ {{eval:-8+q}} }~\\unit{kg}$.\n\nLa masse du sable, en kilogrammes, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"statement": "Un sac contient $A={{a}}\\times10^{ {{p}} }$ grains de sable. Un grain a une masse de $B={{b}}\\times10^{ {{eval:-8+q}} }~\\unit{kg}$.\n\nLa masse du sable, en kilogrammes, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -41,28 +41,28 @@
 						{
 							"answer": "1",
 							"label": "Quotient de A par B",
-							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
 						},
 						{
 							"answer": "2",
 							"label": "Quotient de B par A",
-							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
 						},
 						{
 							"answer": "3",
 							"label": "Somme",
-							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
 						}
 					]
 				}
 			],
 			"correction": {
-				"steps": ["La masse d'un grain est répétée $A$ fois : la masse du sable est $A\\times B$."]
+				"steps": ["La masse d'un grain est répétée $A$ fois : la masse du sable est $A\\times B$."]
 			},
-			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
 		},
 		{
-			"statement": "Un signal parcourt $A=3\\times10^5~\\unit{km}$ par seconde. Il voyage pendant $B={{b}}\\times10^{ {{eval:p-3}} }~\\unit{s}$.\n\nLa distance parcourue, en kilomètres, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"statement": "Un signal parcourt $A=3\\times10^5~\\unit{km}$ par seconde. Il voyage pendant $B={{b}}\\times10^{ {{eval:p-3}} }~\\unit{s}$.\n\nLa distance parcourue, en kilomètres, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -99,20 +99,20 @@
 						{
 							"answer": "3",
 							"label": "Somme",
-							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"La même distance est parcourue à chaque seconde, $B$ fois : la distance est $A\\times B$."
+					"La même distance est parcourue à chaque seconde, $B$ fois : la distance est $A\\times B$."
 				]
 			},
-			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
 		},
 		{
-			"statement": "Une feuille a une épaisseur de $A={{a}}\\times10^{-5}~\\unit{m}$. On empile $B={{b}}\\times10^{ {{eval:p-3}} }$ feuilles.\n\nLa hauteur de la pile, en mètres, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"statement": "Une feuille a une épaisseur de $A={{a}}\\times10^{-5}~\\unit{m}$. On empile $B={{b}}\\times10^{ {{eval:p-3}} }$ feuilles.\n\nLa hauteur de la pile, en mètres, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -139,25 +139,25 @@
 						{
 							"answer": "1",
 							"label": "Quotient de A par B",
-							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
 						},
 						{
 							"answer": "2",
 							"label": "Quotient de B par A",
-							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
 						},
 						{
 							"answer": "3",
 							"label": "Somme",
-							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
 						}
 					]
 				}
 			],
 			"correction": {
-				"steps": ["L'épaisseur d'une feuille est répétée $B$ fois : la hauteur est $A\\times B$."]
+				"steps": ["L'épaisseur d'une feuille est répétée $B$ fois : la hauteur est $A\\times B$."]
 			},
-			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
 		}
 	],
 	"testSpecs": [
@@ -187,7 +187,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
 			}
 		},
 		{
@@ -202,7 +202,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
 			}
 		},
 		{
@@ -217,7 +217,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
 			}
 		},
 		{
@@ -276,7 +276,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
 			}
 		},
 		{
@@ -305,7 +305,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
 			}
 		},
 		{
@@ -320,7 +320,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
 			}
 		},
 		{
@@ -335,7 +335,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
 			}
 		}
 	]

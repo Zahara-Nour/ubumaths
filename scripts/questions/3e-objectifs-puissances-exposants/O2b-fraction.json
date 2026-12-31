@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
 		"point": "3-004"
 	},
 	"title": "Calculer une puissance d'exposant −1 : cas 2",
@@ -39,7 +39,7 @@
 						{
 							"answer": "\\frac{ {{p}} }{ {{q}} }",
 							"label": "Exposant ignoré",
-							"message": "L'exposant est négatif : il faut prendre l'inverse."
+							"message": "L'exposant est négatif : il faut prendre l'inverse."
 						},
 						{
 							"answer": "-\\frac{ {{q}} }{ {{p}} }",
@@ -56,7 +56,7 @@
 					"$\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^{ -1 }=\\dfrac{ {{q}} }{ {{p}} }$."
 				]
 			},
-			"hint": "Un nombre à la puissance $-1$ est son inverse : par quoi le multiplier pour obtenir $1$ ?"
+			"hint": "Un nombre à la puissance $-1$ est son inverse : par quoi le multiplier pour obtenir $1$ ?"
 		},
 		{
 			"statement": "$$\\left(\\dfrac{ 1 }{ {{q}} }\\right)^{ -1 }=?$$",
@@ -79,7 +79,7 @@
 						{
 							"answer": "\\frac{ 1 }{ {{q}} }",
 							"label": "Exposant ignoré",
-							"message": "L'exposant est négatif : il faut prendre l'inverse."
+							"message": "L'exposant est négatif : il faut prendre l'inverse."
 						},
 						{
 							"answer": "-{{q}}",
@@ -95,7 +95,7 @@
 					"$\\left(\\dfrac{ 1 }{ {{q}} }\\right)^{ -1 }={{q}}$."
 				]
 			},
-			"hint": "Un nombre à la puissance $-1$ est son inverse : par quoi le multiplier pour obtenir $1$ ?"
+			"hint": "Un nombre à la puissance $-1$ est son inverse : par quoi le multiplier pour obtenir $1$ ?"
 		}
 	],
 	"testSpecs": [
@@ -134,7 +134,7 @@
 			"answers": ["\\frac{ 2 }{ 3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'exposant est négatif : il faut prendre l'inverse."
+				"expectedErrorMessage": "L'exposant est négatif : il faut prendre l'inverse."
 			}
 		},
 		{
@@ -182,7 +182,7 @@
 			"answers": ["\\frac{ 1 }{ 4 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'exposant est négatif : il faut prendre l'inverse."
+				"expectedErrorMessage": "L'exposant est négatif : il faut prendre l'inverse."
 			}
 		},
 		{

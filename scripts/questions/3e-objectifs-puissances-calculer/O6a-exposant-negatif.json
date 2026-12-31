@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
 		"point": "3-005"
 	},
 	"title": "Multiplier des puissances d'un même nombre : cas 1",
@@ -60,14 +60,14 @@
 						{
 							"answer": "{{eval:a^2}}^{ {{eval:m-n}} }",
 							"label": "Nombres multipliés",
-							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
+							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On ajoute les exposants : ${{m}}+(-{{n}})={{eval:m-n}}$.",
+					"On ajoute les exposants : ${{m}}+(-{{n}})={{eval:m-n}}$.",
 					"${{a}}^{ {{m}} }\\times{{a}}^{ -{{n}} }={{a}}^{ {{eval:m-n}} }$."
 				]
 			},
@@ -119,14 +119,14 @@
 						{
 							"answer": "{{eval:a^2}}^{ {{eval:n-m}} }",
 							"label": "Nombres multipliés",
-							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
+							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On ajoute les exposants : $-{{m}}+{{n}}={{eval:n-m}}$.",
+					"On ajoute les exposants : $-{{m}}+{{n}}={{eval:n-m}}$.",
 					"${{a}}^{ -{{m}} }\\times{{a}}^{ {{n}} }={{a}}^{ {{eval:n-m}} }$."
 				]
 			},
@@ -177,14 +177,14 @@
 						{
 							"answer": "{{eval:a^2}}^{ {{eval:-m-n}} }",
 							"label": "Nombres multipliés",
-							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
+							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On ajoute les exposants : $-{{m}}+(-{{n}})={{eval:-m-n}}$.",
+					"On ajoute les exposants : $-{{m}}+(-{{n}})={{eval:-m-n}}$.",
 					"${{a}}^{ -{{m}} }\\times{{a}}^{ -{{n}} }={{a}}^{ {{eval:-m-n}} }$."
 				]
 			},
@@ -244,7 +244,7 @@
 			"answers": ["9^{ 3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
+				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
 			}
 		},
 		{
@@ -299,7 +299,7 @@
 			"answers": ["25^{ -4 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
+				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
 			}
 		},
 		{
@@ -354,7 +354,7 @@
 			"answers": ["4^{ -7 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
+				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
 			}
 		}
 	]

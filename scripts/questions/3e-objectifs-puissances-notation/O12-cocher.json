@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-006"
 	},
 	"title": "Cocher les nombres écrits en notation scientifique",
@@ -71,7 +71,7 @@
 					"${{c}}^{ {{m}} }$ n'est pas une puissance de $10$."
 				]
 			},
-			"hint": "Deux conditions : un nombre devant compris entre $1$ et $10$ ($10$ exclu), et une puissance de $10$."
+			"hint": "Deux conditions : un nombre devant compris entre $1$ et $10$ ($10$ exclu), et une puissance de $10$."
 		},
 		{
 			"statement": "Coche les nombres écrits en notation scientifique.\n\n```choix\nplusieurs: oui\n- ${{eval:a/10;d}}\\times10^{ {{n}} }$\n- ${{c}}\\times10^{ -{{m}} }$\n- $10\\times10^{ {{n}} }$\n- ${{eval:d/100;d}}\\times10^{ -{{n}} }$\n- ${{eval:d/10;d}}\\times{{k}}^{ {{n}} }$\n```",
@@ -131,7 +131,7 @@
 					"${{k}}^{ {{n}} }$ n'est pas une puissance de $10$."
 				]
 			},
-			"hint": "Deux conditions : un nombre devant compris entre $1$ et $10$ ($10$ exclu), et une puissance de $10$."
+			"hint": "Deux conditions : un nombre devant compris entre $1$ et $10$ ($10$ exclu), et une puissance de $10$."
 		}
 	],
 	"testSpecs": [

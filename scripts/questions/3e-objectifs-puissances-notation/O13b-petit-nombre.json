@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-006"
 	},
 	"title": "Écrire un nombre en notation scientifique : cas 2",
@@ -45,13 +45,13 @@
 					"expectedAnswer": "{{eval:N/10;d}}\\times10^{ {{eval:-p}} }",
 					"requiredForm": {
 						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
-						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
 					},
 					"expectedErrors": [
 						{
 							"answer": "{{eval:N/10;d}}\\times10^{ {{eval:p}} }",
 							"label": "Signe de l'exposant",
-							"message": "Le nombre est plus petit que un : l'exposant est négatif."
+							"message": "Le nombre est plus petit que un : l'exposant est négatif."
 						},
 						{
 							"answer": "{{eval:N/10;d}}\\times10^{ {{eval:-p-1}} }",
@@ -68,8 +68,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Le nombre devant est ${{eval:N/10;d}}$, entre $1$ et $10$.",
-					"La virgule se déplace de ${{p}}$ rangs vers la droite : l'exposant est $-{{p}}$.",
+					"On prend ${{eval:N/10;d}}$ comme nombre devant.",
+					"La virgule se déplace de ${{p}}$ rangs vers la droite : l'exposant est $-{{p}}$.",
 					"La notation scientifique est ${{eval:N/10;d}}\\times10^{ {{eval:-p}} }$."
 				]
 			},
@@ -99,7 +99,7 @@
 			"answers": ["3.2\\times10^{ 4 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre est plus petit que un : l'exposant est négatif."
+				"expectedErrorMessage": "Le nombre est plus petit que un : l'exposant est négatif."
 			}
 		},
 		{
@@ -150,7 +150,7 @@
 			"answers": ["5.8\\times10^{ 2 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre est plus petit que un : l'exposant est négatif."
+				"expectedErrorMessage": "Le nombre est plus petit que un : l'exposant est négatif."
 			}
 		},
 		{

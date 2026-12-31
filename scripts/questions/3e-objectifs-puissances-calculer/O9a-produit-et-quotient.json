@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
+		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
 		"point": "3-052"
 	},
 	"title": "Écrire un calcul plus long sous la forme d'une seule puissance : cas 1",
@@ -65,8 +65,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Au numérateur, on ajoute les exposants : ${{m}}+(-{{n}})={{eval:m-n}}$.",
-					"On soustrait l'exposant du dénominateur : ${{eval:m-n}}-{{p}}={{eval:m-n-p}}$.",
+					"Au numérateur, on ajoute les exposants : ${{m}}+(-{{n}})={{eval:m-n}}$.",
+					"On soustrait l'exposant du dénominateur : ${{eval:m-n}}-{{p}}={{eval:m-n-p}}$.",
 					"$\\dfrac{ {{a}}^{ {{m}} }\\times{{a}}^{ -{{n}} } }{ {{a}}^{ {{p}} } }={{a}}^{ {{eval:m-n-p}} }$."
 				]
 			},
@@ -97,7 +97,10 @@
 				"(m-n-p) != 1",
 				"(m-n-p) - (m-n+p) != 0",
 				"(m-n-p) - (m+n+p) != 0",
-				"(m-n+p) - (m+n+p) != 0"
+				"(m-n+p) - (m+n+p) != 0",
+				"m != n",
+				"n != p",
+				"m != p"
 			],
 			"blanks": [
 				{
@@ -110,7 +113,7 @@
 						{
 							"answer": "{{a}}^{ {{eval:m-n+p}} }",
 							"label": "Un seul exposant soustrait",
-							"message": "Tout le dénominateur se soustrait : calcule d'abord son exposant."
+							"message": "Tout le dénominateur se soustrait : calcule d'abord son exposant."
 						},
 						{
 							"answer": "{{a}}^{ {{eval:m+n+p}} }",
@@ -122,8 +125,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Au dénominateur, on ajoute les exposants : ${{n}}+{{p}}={{eval:n+p}}$.",
-					"On soustrait : ${{m}}-{{eval:n+p}}={{eval:m-n-p}}$.",
+					"Au dénominateur, on ajoute les exposants : ${{n}}+{{p}}={{eval:n+p}}$.",
+					"On soustrait : ${{m}}-{{eval:n+p}}={{eval:m-n-p}}$.",
 					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{n}} }\\times{{a}}^{ {{p}} } }={{a}}^{ {{eval:m-n-p}} }$."
 				]
 			},
@@ -201,7 +204,7 @@
 			"answers": ["2^{ 7 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tout le dénominateur se soustrait : calcule d'abord son exposant."
+				"expectedErrorMessage": "Tout le dénominateur se soustrait : calcule d'abord son exposant."
 			}
 		},
 		{

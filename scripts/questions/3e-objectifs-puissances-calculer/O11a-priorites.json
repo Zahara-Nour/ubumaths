@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs",
+		"noeud": "Nombres et calculs > Puissances : calculs",
 		"point": "3-005"
 	},
 	"title": "Calculer une expression avec des puissances et d'autres opérations : cas 1",
@@ -96,7 +96,8 @@
 				"(b*c^3-a) - (b*(c^3-a)) != 0",
 				"((b*c)^3-a) - (b*3*c-a) != 0",
 				"((b*c)^3-a) - (b*(c^3-a)) != 0",
-				"(b*3*c-a) - (b*(c^3-a)) != 0"
+				"(b*3*c-a) - (b*(c^3-a)) != 0",
+				"b != c"
 			],
 			"blanks": [
 				{
@@ -110,7 +111,7 @@
 						{
 							"answer": "{{eval:b*3*c-a}}",
 							"label": "Produit au lieu de puissance",
-							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 						},
 						{
 							"answer": "{{eval:b*(c^3-a)}}",
@@ -151,7 +152,8 @@
 				"(a-b*c^2) - (a-2*c*b) != 0",
 				"((a-c^2)*b) - ((a-c)^2*b) != 0",
 				"((a-c^2)*b) - (a-2*c*b) != 0",
-				"((a-c)^2*b) - (a-2*c*b) != 0"
+				"((a-c)^2*b) - (a-2*c*b) != 0",
+				"a != c"
 			],
 			"blanks": [
 				{
@@ -165,12 +167,12 @@
 						{
 							"answer": "{{eval:(a-c)^2*b}}",
 							"label": "Soustraction trop tôt",
-							"message": "L'exposant ne porte que sur un nombre : la puissance se calcule d'abord."
+							"message": "L'exposant ne porte que sur un nombre : la puissance se calcule d'abord."
 						},
 						{
 							"answer": "{{eval:a-2*c*b}}",
 							"label": "Produit au lieu de puissance",
-							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 						}
 					]
 				}
@@ -279,7 +281,7 @@
 			"answers": ["23"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		},
 		{
@@ -334,7 +336,7 @@
 			"answers": ["50"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'exposant ne porte que sur un nombre : la puissance se calcule d'abord."
+				"expectedErrorMessage": "L'exposant ne porte que sur un nombre : la puissance se calcule d'abord."
 			}
 		},
 		{
@@ -348,7 +350,7 @@
 			"answers": ["-4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		}
 	]

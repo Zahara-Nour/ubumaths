@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
+		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
 		"point": "3-052"
 	},
 	"title": "Diviser des puissances d'un même nombre : cas 1",
@@ -59,14 +59,14 @@
 						{
 							"answer": "{{eval:m-n}}",
 							"label": "Exposant donné seul",
-							"message": "Tu as calculé l'exposant : écris la puissance entière."
+							"message": "Tu as calculé l'exposant : écris la puissance entière."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On soustrait les exposants : ${{m}}-{{n}}={{eval:m-n}}$.",
+					"On soustrait les exposants : ${{m}}-{{n}}={{eval:m-n}}$.",
 					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{n}} } }={{a}}^{ {{eval:m-n}} }$."
 				]
 			},
@@ -117,14 +117,14 @@
 						{
 							"answer": "{{eval:m-n}}",
 							"label": "Exposant donné seul",
-							"message": "Tu as calculé l'exposant : écris la puissance entière."
+							"message": "Tu as calculé l'exposant : écris la puissance entière."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On soustrait les exposants : ${{m}}-{{n}}={{eval:m-n}}$.",
+					"On soustrait les exposants : ${{m}}-{{n}}={{eval:m-n}}$.",
 					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{n}} } }={{a}}^{ {{eval:m-n}} }$."
 				]
 			},
@@ -184,7 +184,7 @@
 			"answers": ["-4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as calculé l'exposant : écris la puissance entière."
+				"expectedErrorMessage": "Tu as calculé l'exposant : écris la puissance entière."
 			}
 		},
 		{
@@ -239,7 +239,7 @@
 			"answers": ["5"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as calculé l'exposant : écris la puissance entière."
+				"expectedErrorMessage": "Tu as calculé l'exposant : écris la puissance entière."
 			}
 		}
 	]

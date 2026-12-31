@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-007"
 	},
 	"title": "Calculer un produit ou un quotient en notation scientifique : cas 2",
@@ -58,18 +58,18 @@
 					"expectedAnswer": "{{c}}\\times10^{ {{eval:m-n-1}} }",
 					"requiredForm": {
 						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
-						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
 					},
 					"expectedErrors": [
 						{
 							"answer": "{{c}}\\times10^{ {{eval:m-n}} }",
 							"label": "Exposant pas corrigé",
-							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
 						},
 						{
 							"answer": "{{c}}\\times10^{ {{eval:m-n+1}} }",
 							"label": "Exposant corrigé dans le mauvais sens",
-							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
 						},
 						{
 							"answer": "{{c}}\\times10^{ {{eval:m+n-1}} }",
@@ -128,18 +128,18 @@
 					"expectedAnswer": "{{c}}\\times10^{ {{eval:m-n-1}} }",
 					"requiredForm": {
 						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
-						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
 					},
 					"expectedErrors": [
 						{
 							"answer": "{{c}}\\times10^{ {{eval:m-n}} }",
 							"label": "Exposant pas corrigé",
-							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
 						},
 						{
 							"answer": "{{c}}\\times10^{ {{eval:m-n+1}} }",
 							"label": "Exposant corrigé dans le mauvais sens",
-							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
 						},
 						{
 							"answer": "{{c}}\\times10^{ {{eval:m+n-1}} }",
@@ -188,7 +188,7 @@
 			"answers": ["5\\times10^{ -3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
 			}
 		},
 		{
@@ -204,7 +204,7 @@
 			"answers": ["5\\times10^{ -2 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
 			}
 		},
 		{
@@ -251,7 +251,7 @@
 			"answers": ["3\\times10^{ 7 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
 			}
 		},
 		{
@@ -267,7 +267,7 @@
 			"answers": ["3\\times10^{ 8 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
 			}
 		},
 		{

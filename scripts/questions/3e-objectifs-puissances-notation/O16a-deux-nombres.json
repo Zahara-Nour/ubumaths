@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-006"
 	},
 	"title": "Comparer deux nombres en notation scientifique",
@@ -37,19 +37,19 @@
 						{
 							"answer": "1",
 							"label": "Nombres devant comparés",
-							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
 						},
 						{
 							"answer": "2",
 							"label": "Égaux",
-							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On compare les exposants : ${{eval:-n}}>{{eval:-n-1}}$.",
+					"On compare les exposants : ${{eval:-n}}>{{eval:-n-1}}$.",
 					"Le plus grand nombre est ${{eval:a/10;d}}\\times10^{ {{eval:-n}} }$."
 				]
 			},
@@ -79,19 +79,19 @@
 						{
 							"answer": "0",
 							"label": "Nombres devant comparés",
-							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
 						},
 						{
 							"answer": "2",
 							"label": "Égaux",
-							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On compare les exposants : ${{eval:n+1}}>{{eval:n}}$.",
+					"On compare les exposants : ${{eval:n+1}}>{{eval:n}}$.",
 					"Le plus grand nombre est ${{eval:a/10;d}}\\times10^{ {{eval:n+1}} }$."
 				]
 			},
@@ -121,19 +121,19 @@
 						{
 							"answer": "0",
 							"label": "Nombres devant comparés",
-							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
 						},
 						{
 							"answer": "2",
 							"label": "Égaux",
-							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On compare les exposants : ${{eval:-n}}>{{eval:-n-1}}$.",
+					"On compare les exposants : ${{eval:-n}}>{{eval:-n-1}}$.",
 					"Le plus grand nombre est ${{eval:a/10;d}}\\times10^{ {{eval:-n}} }$."
 				]
 			},
@@ -163,19 +163,19 @@
 						{
 							"answer": "1",
 							"label": "Nombres devant comparés",
-							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
 						},
 						{
 							"answer": "2",
 							"label": "Égaux",
-							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On compare les exposants : ${{eval:n+1}}>{{eval:n}}$.",
+					"On compare les exposants : ${{eval:n+1}}>{{eval:n}}$.",
 					"Le plus grand nombre est ${{eval:a/10;d}}\\times10^{ {{eval:n+1}} }$."
 				]
 			},
@@ -207,7 +207,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
 			}
 		},
 		{
@@ -221,7 +221,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
 			}
 		},
 		{
@@ -248,7 +248,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
 			}
 		},
 		{
@@ -262,7 +262,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
 			}
 		},
 		{
@@ -289,7 +289,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
 			}
 		},
 		{
@@ -303,7 +303,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
 			}
 		},
 		{
@@ -330,7 +330,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
 			}
 		},
 		{
@@ -344,7 +344,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
 			}
 		}
 	]

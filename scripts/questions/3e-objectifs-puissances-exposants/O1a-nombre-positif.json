@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
 		"point": "3-004"
 	},
 	"title": "Calculer une puissance d'exposant négatif ou nul : cas 1",
@@ -34,22 +34,22 @@
 						{
 							"answer": "{{eval:-a^n}}",
 							"label": "Opposé au lieu d'inverse",
-							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
 						},
 						{
 							"answer": "{{eval:-a*n}}",
 							"label": "Produit par l'exposant",
-							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 						},
 						{
 							"answer": "\\frac{ 1 }{ {{eval:a*n}} }",
 							"label": "Produit au lieu de puissance",
-							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 						},
 						{
 							"answer": "{{eval:a^n}}",
 							"label": "Signe de l'exposant oublié",
-							"message": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+							"message": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
 						}
 					],
 					"acceptDecimal": true
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"${{a}}^{ -{{n}} }$ est l'inverse de ${{a}}^{ {{n}} }$ : ${{a}}^{ -{{n}} }=\\dfrac{1}{ {{a}}^{ {{n}} } }$.",
+					"${{a}}^{ -{{n}} }$ est l'inverse de ${{a}}^{ {{n}} }$ : ${{a}}^{ -{{n}} }=\\dfrac{1}{ {{a}}^{ {{n}} } }$.",
 					"${{a}}^{ {{n}} }={{eval:a^n}}$, donc ${{a}}^{ -{{n}} }=\\dfrac{1}{ {{eval:a^n}} }$."
 				]
 			},
@@ -87,7 +87,7 @@
 			"answers": ["-8"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
 			}
 		},
 		{
@@ -100,7 +100,7 @@
 			"answers": ["-6"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		},
 		{
@@ -113,7 +113,7 @@
 			"answers": ["\\frac{ 1 }{ 6 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		},
 		{
@@ -126,7 +126,7 @@
 			"answers": ["8"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+				"expectedErrorMessage": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
 			}
 		},
 		{
@@ -151,7 +151,7 @@
 			"answers": ["-49"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
 			}
 		},
 		{
@@ -164,7 +164,7 @@
 			"answers": ["-14"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		},
 		{
@@ -177,7 +177,7 @@
 			"answers": ["\\frac{ 1 }{ 14 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
 			}
 		},
 		{
@@ -190,7 +190,7 @@
 			"answers": ["49"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+				"expectedErrorMessage": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
 			}
 		}
 	]

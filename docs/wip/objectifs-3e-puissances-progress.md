@@ -8,10 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (21 objectifs) ; étape 2 validée (les quatre groupes) ; étape 3 commencée.
-- **Prochaine action** : étape 3, écrire les 41 modèles neufs (10, 11, 11, 9), groupe par groupe, dans
-  `scripts/questions/3e-objectifs-puissances-<groupe>/`.
-- **En attente de David** : rien pour l'instant.
+- **État** : étapes 1 et 2 validées ; étape 3 : les 41 modèles neufs sont écrits et essayés en base locale, dans
+  `scripts/questions/3e-objectifs-puissances-{exposants,calculer,notation,problemes}/` (10, 11, 11, 9).
+- **Prochaine action** : PR des modèles, puis David crée les brouillons en prod (`create-questions.ts --dir … --publier`,
+  un dossier à la fois), puis migration de rangement et relecture dans `/dev/modeles`.
+- **En attente de David** : rien avant le merge.
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances`.
@@ -189,3 +190,11 @@ Sans `3` dans leurs niveaux : `9530b38d`, `c3f8e006` (2de).
 Écartés : `35f82aad` (mêle 18 et 21 ; reste dans le Bilan) ; `204ac445` (2de, va jusqu'à téra) ; `0fe6015f` (4e, point de 4e).
 
 **Total : 41 modèles à créer.**
+
+## Étape 3 : les modèles neufs
+
+- Scripts : `docs/wip/questions/objectifs-3e-puissances/g1.py` à `g4.py`. Une fois les `id` écrits dans les JSON,
+  corriger le JSON, ne plus relancer les scripts.
+- Espace insécable devant « : » partout (fonction `insecable` de `commun.py`) : sinon il passe seul à la ligne sur téléphone.
+- La forme demandée est dite quand elle est exigée (« Écris le résultat sans puissance », « (nombre entier) »,
+  « en notation scientifique »). Une forme différente mais égale est signalée comme telle, pas comptée fausse.

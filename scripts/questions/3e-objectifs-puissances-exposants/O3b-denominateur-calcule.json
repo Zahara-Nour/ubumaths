@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
 		"point": "3-004"
 	},
 	"title": "Écrire une fraction comme une puissance d'exposant négatif : cas 2",
@@ -34,12 +34,12 @@
 						{
 							"answer": "{{n}}",
 							"label": "Signe moins oublié",
-							"message": "La puissance est au dénominateur : l'exposant est négatif."
+							"message": "La puissance est au dénominateur : l'exposant est négatif."
 						},
 						{
 							"answer": "{{eval:-a^(n-1)}}",
 							"label": "Division par le nombre",
-							"message": "L'exposant compte les facteurs du dénominateur : ne divise pas, décompose en produit."
+							"message": "L'exposant compte les facteurs du dénominateur : ne divise pas, décompose en produit."
 						}
 					]
 				}
@@ -76,7 +76,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
+				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
 			}
 		},
 		{
@@ -89,7 +89,7 @@
 			"answers": ["-4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'exposant compte les facteurs du dénominateur : ne divise pas, décompose en produit."
+				"expectedErrorMessage": "L'exposant compte les facteurs du dénominateur : ne divise pas, décompose en produit."
 			}
 		},
 		{
@@ -114,7 +114,7 @@
 			"answers": ["4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
+				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
 			}
 		},
 		{
@@ -127,7 +127,7 @@
 			"answers": ["-27"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'exposant compte les facteurs du dénominateur : ne divise pas, décompose en produit."
+				"expectedErrorMessage": "L'exposant compte les facteurs du dénominateur : ne divise pas, décompose en produit."
 			}
 		}
 	]

@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
 		"point": "3-004"
 	},
 	"title": "Écrire une fraction comme une puissance d'exposant négatif : cas 1",
@@ -38,19 +38,19 @@
 						{
 							"answer": "{{a}}^{ {{n}} }",
 							"label": "Signe moins oublié",
-							"message": "La puissance est au dénominateur : l'exposant est négatif."
+							"message": "La puissance est au dénominateur : l'exposant est négatif."
 						},
 						{
 							"answer": "-{{a}}^{ {{n}} }",
 							"label": "Moins devant la puissance",
-							"message": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+							"message": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"C'est l'inverse de ${{a}}^{ {{n}} }$ : on change le signe de l'exposant.",
+					"C'est l'inverse de ${{a}}^{ {{n}} }$ : on change le signe de l'exposant.",
 					"$\\dfrac{ 1 }{ {{a}}^{ {{n}} } }={{a}}^{ -{{n}} }$."
 				]
 			},
@@ -76,19 +76,19 @@
 						{
 							"answer": "{{a}}^{ 3 }",
 							"label": "Signe moins oublié",
-							"message": "La puissance est au dénominateur : l'exposant est négatif."
+							"message": "La puissance est au dénominateur : l'exposant est négatif."
 						},
 						{
 							"answer": "-{{a}}^{ 3 }",
 							"label": "Moins devant la puissance",
-							"message": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+							"message": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"Le dénominateur a trois facteurs égaux : c'est ${{a}}^3$.",
+					"Le dénominateur a trois facteurs égaux : c'est ${{a}}^3$.",
 					"$\\dfrac{ 1 }{ {{a}}\\times{{a}}\\times{{a}} }={{a}}^{ -3 }$."
 				]
 			},
@@ -114,19 +114,19 @@
 						{
 							"answer": "{{a}}^{ 4 }",
 							"label": "Signe moins oublié",
-							"message": "La puissance est au dénominateur : l'exposant est négatif."
+							"message": "La puissance est au dénominateur : l'exposant est négatif."
 						},
 						{
 							"answer": "-{{a}}^{ 4 }",
 							"label": "Moins devant la puissance",
-							"message": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+							"message": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"Le dénominateur a quatre facteurs égaux : c'est ${{a}}^4$.",
+					"Le dénominateur a quatre facteurs égaux : c'est ${{a}}^4$.",
 					"$\\dfrac{ 1 }{ {{a}}\\times{{a}}\\times{{a}}\\times{{a}} }={{a}}^{ -4 }$."
 				]
 			},
@@ -156,7 +156,7 @@
 			"answers": ["5^{ 3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
+				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
 			}
 		},
 		{
@@ -169,7 +169,7 @@
 			"answers": ["-5^{ 3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+				"expectedErrorMessage": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
 			}
 		},
 		{
@@ -192,7 +192,7 @@
 			"answers": ["5^{ 3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
+				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
 			}
 		},
 		{
@@ -204,7 +204,7 @@
 			"answers": ["-5^{ 3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+				"expectedErrorMessage": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
 			}
 		},
 		{
@@ -227,7 +227,7 @@
 			"answers": ["2^{ 4 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
+				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
 			}
 		},
 		{
@@ -239,7 +239,7 @@
 			"answers": ["-2^{ 4 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+				"expectedErrorMessage": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
 			}
 		}
 	]

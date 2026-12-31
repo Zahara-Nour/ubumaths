@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-006"
 	},
 	"title": "Mettre en notation scientifique un nombre écrit avec une puissance de 10 : cas 1",
@@ -42,18 +42,18 @@
 					"expectedAnswer": "{{eval:N/10;d}}\\times10^{ {{eval:p+1}} }",
 					"requiredForm": {
 						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
-						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
 					},
 					"expectedErrors": [
 						{
 							"answer": "{{eval:N/10;d}}\\times10^{ {{eval:p}} }",
 							"label": "Exposant gardé",
-							"message": "Tu as changé le nombre devant : l'exposant change aussi."
+							"message": "Tu as changé le nombre devant : l'exposant change aussi."
 						},
 						{
 							"answer": "{{eval:N/10;d}}\\times10^{ {{eval:p-1}} }",
 							"label": "Exposant corrigé dans le mauvais sens",
-							"message": "Le nombre devant diminue : l'exposant augmente."
+							"message": "Le nombre devant diminue : l'exposant augmente."
 						}
 					]
 				}
@@ -61,7 +61,7 @@
 			"correction": {
 				"steps": [
 					"${{N}}={{eval:N/10;d}}\\times10^{ 1 }$.",
-					"On ajoute les exposants : $1{{p;+}}={{eval:p+1}}$.",
+					"On ajoute les exposants : $1{{p;+}}={{eval:p+1}}$.",
 					"La notation scientifique est ${{eval:N/10;d}}\\times10^{ {{eval:p+1}} }$."
 				]
 			},
@@ -91,18 +91,18 @@
 					"expectedAnswer": "{{eval:N/100;d}}\\times10^{ {{eval:p+2}} }",
 					"requiredForm": {
 						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
-						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
 					},
 					"expectedErrors": [
 						{
 							"answer": "{{eval:N/100;d}}\\times10^{ {{eval:p}} }",
 							"label": "Exposant gardé",
-							"message": "Tu as changé le nombre devant : l'exposant change aussi."
+							"message": "Tu as changé le nombre devant : l'exposant change aussi."
 						},
 						{
 							"answer": "{{eval:N/100;d}}\\times10^{ {{eval:p-2}} }",
 							"label": "Exposant corrigé dans le mauvais sens",
-							"message": "Le nombre devant diminue : l'exposant augmente."
+							"message": "Le nombre devant diminue : l'exposant augmente."
 						}
 					]
 				}
@@ -110,7 +110,7 @@
 			"correction": {
 				"steps": [
 					"${{N}}={{eval:N/100;d}}\\times10^{ 2 }$.",
-					"On ajoute les exposants : $2{{p;+}}={{eval:p+2}}$.",
+					"On ajoute les exposants : $2{{p;+}}={{eval:p+2}}$.",
 					"La notation scientifique est ${{eval:N/100;d}}\\times10^{ {{eval:p+2}} }$."
 				]
 			},
@@ -140,7 +140,7 @@
 			"answers": ["4.5\\times10^{ 3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as changé le nombre devant : l'exposant change aussi."
+				"expectedErrorMessage": "Tu as changé le nombre devant : l'exposant change aussi."
 			}
 		},
 		{
@@ -153,7 +153,7 @@
 			"answers": ["4.5\\times10^{ 2 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant diminue : l'exposant augmente."
+				"expectedErrorMessage": "Le nombre devant diminue : l'exposant augmente."
 			}
 		},
 		{
@@ -178,7 +178,7 @@
 			"answers": ["3.72\\times10^{ -5 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as changé le nombre devant : l'exposant change aussi."
+				"expectedErrorMessage": "Tu as changé le nombre devant : l'exposant change aussi."
 			}
 		},
 		{
@@ -191,7 +191,7 @@
 			"answers": ["3.72\\times10^{ -7 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant diminue : l'exposant augmente."
+				"expectedErrorMessage": "Le nombre devant diminue : l'exposant augmente."
 			}
 		}
 	]

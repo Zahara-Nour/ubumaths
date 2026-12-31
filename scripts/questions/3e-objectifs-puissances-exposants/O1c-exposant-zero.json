@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
 		"point": "3-004"
 	},
 	"title": "Calculer une puissance d'exposant négatif ou nul : cas 3",
@@ -43,7 +43,7 @@
 			"correction": {
 				"steps": ["Tout nombre non nul à la puissance zéro vaut $1$.", "${{a}}^0=1$."]
 			},
-			"hint": "Calcule de deux façons le quotient d'une puissance par elle-même : en simplifiant, puis en soustrayant les exposants."
+			"hint": "Calcule de deux façons le quotient d'une puissance par elle-même : en simplifiant, puis en soustrayant les exposants."
 		},
 		{
 			"statement": "$$(-{{a}})^0=?$$",
@@ -71,7 +71,7 @@
 						{
 							"answer": "-1",
 							"label": "Erreur de signe",
-							"message": "Le signe moins est entre parenthèses : l'exposant porte aussi sur lui."
+							"message": "Le signe moins est entre parenthèses : l'exposant porte aussi sur lui."
 						}
 					]
 				}
@@ -82,7 +82,7 @@
 					"$(-{{a}})^0=1$."
 				]
 			},
-			"hint": "Calcule de deux façons le quotient d'une puissance par elle-même : en simplifiant, puis en soustrayant les exposants."
+			"hint": "Calcule de deux façons le quotient d'une puissance par elle-même : en simplifiant, puis en soustrayant les exposants."
 		}
 	],
 	"testSpecs": [
@@ -165,7 +165,7 @@
 			"answers": ["-1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le signe moins est entre parenthèses : l'exposant porte aussi sur lui."
+				"expectedErrorMessage": "Le signe moins est entre parenthèses : l'exposant porte aussi sur lui."
 			}
 		}
 	]

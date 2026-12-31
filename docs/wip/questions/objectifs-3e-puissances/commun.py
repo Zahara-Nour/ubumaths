@@ -29,8 +29,26 @@ INVERSE = 'Un exposant négatif ne rend pas le nombre négatif : il donne l\'inv
 FINIE = {'pattern': 'b:integer^n:integer', 'message': 'C\'est égal, mais on demande une seule puissance, avec le nombre et l\'exposant calculés.'}
 
 
+def insecable(x):
+    """Espace insécable devant « : », sinon il passe seul à la ligne sur téléphone."""
+    if isinstance(x, str):
+        return x.replace(' :', '\u00a0:')
+    if isinstance(x, list):
+        return [insecable(y) for y in x]
+    return {k: insecable(v) for k, v in x.items()} if isinstance(x, dict) else x
+
+
 def groupe(chemin, noeud):
-    return c2.groupe(chemin, noeud, ('3',))
+    ecrire = c2.groupe(chemin, noeud, ('3',))
+
+    def modele(nom, *args, **kw):
+        ecrire(nom, *args, **kw)
+        f = os.path.join(chemin, nom + '.json')
+        m = json.load(open(f, encoding='utf-8'))
+        with open(f, 'w', encoding='utf-8') as s:
+            json.dump({k: v if k == 'title' else insecable(v) for k, v in m.items()}, s, ensure_ascii=False, indent='\t')
+            s.write('\n')
+    return modele
 
 
 def calcul(formule, attendu, erreurs, variables, etapes, hint, conditions=None, forme=None, avant='', decimal=False):

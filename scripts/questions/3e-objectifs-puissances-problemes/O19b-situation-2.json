@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-007"
 	},
 	"title": "Choisir l'opération d'un problème avec des puissances de 10 : cas 2",
@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une planète est à $A={{a}}\\times10^{ {{eval:p+2}} }~\\unit{km}$ de son étoile. La lumière parcourt $B=3\\times10^5~\\unit{km}$ par seconde.\n\nLe temps que met la lumière de l'étoile pour l'atteindre, en secondes, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"statement": "Une planète est à $A={{a}}\\times10^{ {{eval:p+2}} }~\\unit{km}$ de son étoile. La lumière parcourt $B=3\\times10^5~\\unit{km}$ par seconde.\n\nLe temps que met la lumière de l'étoile pour l'atteindre, en secondes, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -41,30 +41,30 @@
 						{
 							"answer": "0",
 							"label": "Produit",
-							"message": "Multiplier donnerait un nombre encore plus grand : ici on cherche combien de fois l'un contient l'autre."
+							"message": "Multiplier donnerait un nombre encore plus grand : ici on cherche combien de fois l'un contient l'autre."
 						},
 						{
 							"answer": "2",
 							"label": "Quotient de B par A",
-							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
 						},
 						{
 							"answer": "3",
 							"label": "Somme",
-							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On cherche combien de fois la distance d'une seconde tient dans $A$ : c'est $A\\div B$."
+					"On cherche combien de fois la distance d'une seconde tient dans $A$ : c'est $A\\div B$."
 				]
 			},
-			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
 		},
 		{
-			"statement": "Une bactérie a une longueur de $A={{a}}\\times10^{-6}~\\unit{m}$. On en aligne sur une longueur de $B={{b}}\\times10^{-2}~\\unit{m}$.\n\nLe nombre de bactéries alignées est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"statement": "Une bactérie a une longueur de $A={{a}}\\times10^{-6}~\\unit{m}$. On en aligne sur une longueur de $B={{b}}\\times10^{-2}~\\unit{m}$.\n\nLe nombre de bactéries alignées est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -96,7 +96,7 @@
 						{
 							"answer": "1",
 							"label": "Quotient de A par B",
-							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
 						},
 						{
 							"answer": "3",
@@ -108,13 +108,13 @@
 			],
 			"correction": {
 				"steps": [
-					"On cherche combien de fois la longueur d'une bactérie tient dans $B$ : c'est $B\\div A$."
+					"On cherche combien de fois la longueur d'une bactérie tient dans $B$ : c'est $B\\div A$."
 				]
 			},
-			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
 		},
 		{
-			"statement": "Un atome a une masse de $A={{a}}\\times10^{-26}~\\unit{kg}$. Un grain de métal a une masse de $B={{b}}\\times10^{ {{eval:-8+q}} }~\\unit{kg}$.\n\nLe nombre d'atomes dans ce grain est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"statement": "Un atome a une masse de $A={{a}}\\times10^{-26}~\\unit{kg}$. Un grain de métal a une masse de $B={{b}}\\times10^{ {{eval:-8+q}} }~\\unit{kg}$.\n\nLe nombre d'atomes dans ce grain est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -146,7 +146,7 @@
 						{
 							"answer": "1",
 							"label": "Quotient de A par B",
-							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
 						},
 						{
 							"answer": "3",
@@ -158,13 +158,13 @@
 			],
 			"correction": {
 				"steps": [
-					"On cherche combien de fois la masse d'un atome tient dans $B$ : c'est $B\\div A$."
+					"On cherche combien de fois la masse d'un atome tient dans $B$ : c'est $B\\div A$."
 				]
 			},
-			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
 		},
 		{
-			"statement": "Une bouteille contient $A={{eval:3*b}}\\times10^{-1}~\\unit{kg}$ d'eau, soit $B={{b}}\\times10^{25}$ molécules.\n\nLa masse d'une molécule, en kilogrammes, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"statement": "Une bouteille contient $A={{eval:3*b}}\\times10^{-1}~\\unit{kg}$ d'eau, soit $B={{b}}\\times10^{25}$ molécules.\n\nLa masse d'une molécule, en kilogrammes, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -184,20 +184,20 @@
 						{
 							"answer": "2",
 							"label": "Quotient de B par A",
-							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
 						},
 						{
 							"answer": "3",
 							"label": "Somme",
-							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
 						}
 					]
 				}
 			],
 			"correction": {
-				"steps": ["On partage la masse de l'eau entre les $B$ molécules : c'est $A\\div B$."]
+				"steps": ["On partage la masse de l'eau entre les $B$ molécules : c'est $A\\div B$."]
 			},
-			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
 		}
 	],
 	"testSpecs": [
@@ -227,7 +227,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Multiplier donnerait un nombre encore plus grand : ici on cherche combien de fois l'un contient l'autre."
+				"expectedErrorMessage": "Multiplier donnerait un nombre encore plus grand : ici on cherche combien de fois l'un contient l'autre."
 			}
 		},
 		{
@@ -242,7 +242,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
 			}
 		},
 		{
@@ -257,7 +257,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
 			}
 		},
 		{
@@ -301,7 +301,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
 			}
 		},
 		{
@@ -360,7 +360,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
 			}
 		},
 		{
@@ -410,7 +410,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
 			}
 		},
 		{
@@ -422,7 +422,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
 			}
 		}
 	]

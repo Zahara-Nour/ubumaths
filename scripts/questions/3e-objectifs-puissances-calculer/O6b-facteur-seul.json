@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
 		"point": "3-005"
 	},
 	"title": "Multiplier des puissances d'un même nombre : cas 2",
@@ -45,7 +45,7 @@
 						{
 							"answer": "{{a}}^{ {{eval:-n}} }",
 							"label": "Facteur seul oublié",
-							"message": "Le nombre écrit seul compte pour un facteur : son exposant est un."
+							"message": "Le nombre écrit seul compte pour un facteur : son exposant est un."
 						},
 						{
 							"answer": "{{a}}^{ {{eval:n+1}} }",
@@ -55,14 +55,14 @@
 						{
 							"answer": "{{eval:a^2}}^{ -{{n}} }",
 							"label": "Nombres multipliés",
-							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
+							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"${{a}}={{a}}^1$, donc on ajoute $1$ à l'exposant : $1+(-{{n}})={{eval:1-n}}$.",
+					"${{a}}={{a}}^1$, donc on ajoute $1$ à l'exposant : $1+(-{{n}})={{eval:1-n}}$.",
 					"${{a}}\\times{{a}}^{ -{{n}} }={{a}}^{ {{eval:1-n}} }$."
 				]
 			},
@@ -98,24 +98,24 @@
 						{
 							"answer": "{{a}}^{ {{eval:-n}} }",
 							"label": "Facteur seul oublié",
-							"message": "Le nombre écrit seul compte pour un facteur : son exposant est un."
+							"message": "Le nombre écrit seul compte pour un facteur : son exposant est un."
 						},
 						{
 							"answer": "{{a}}^{ {{eval:-n-1}} }",
 							"label": "Exposant diminué",
-							"message": "On ajoute un à l'exposant : il augmente."
+							"message": "On ajoute un à l'exposant : il augmente."
 						},
 						{
 							"answer": "{{eval:a^2}}^{ -{{n}} }",
 							"label": "Nombres multipliés",
-							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
+							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"${{a}}={{a}}^1$, donc on ajoute $1$ à l'exposant : $-{{n}}+1={{eval:1-n}}$.",
+					"${{a}}={{a}}^1$, donc on ajoute $1$ à l'exposant : $-{{n}}+1={{eval:1-n}}$.",
 					"${{a}}^{ -{{n}} }\\times{{a}}={{a}}^{ {{eval:1-n}} }$."
 				]
 			},
@@ -145,7 +145,7 @@
 			"answers": ["5^{ -3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre écrit seul compte pour un facteur : son exposant est un."
+				"expectedErrorMessage": "Le nombre écrit seul compte pour un facteur : son exposant est un."
 			}
 		},
 		{
@@ -171,7 +171,7 @@
 			"answers": ["25^{ -3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
+				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
 			}
 		},
 		{
@@ -196,7 +196,7 @@
 			"answers": ["2^{ -6 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre écrit seul compte pour un facteur : son exposant est un."
+				"expectedErrorMessage": "Le nombre écrit seul compte pour un facteur : son exposant est un."
 			}
 		},
 		{
@@ -209,7 +209,7 @@
 			"answers": ["2^{ -7 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "On ajoute un à l'exposant : il augmente."
+				"expectedErrorMessage": "On ajoute un à l'exposant : il augmente."
 			}
 		},
 		{
@@ -222,7 +222,7 @@
 			"answers": ["4^{ -6 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
+				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
 			}
 		}
 	]

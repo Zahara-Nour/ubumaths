@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
 		"point": "3-004"
 	},
 	"title": "Puissance de 10 d'exposant négatif et écriture décimale : cas 2",
@@ -30,17 +30,17 @@
 						{
 							"answer": "{{n}}",
 							"label": "Signe moins oublié",
-							"message": "Ce nombre est plus petit que un : l'exposant est négatif."
+							"message": "Ce nombre est plus petit que un : l'exposant est négatif."
 						},
 						{
 							"answer": "{{eval:-n-1}}",
 							"label": "Un rang de trop",
-							"message": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+							"message": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
 						},
 						{
 							"answer": "{{eval:1-n}}",
 							"label": "Un rang de moins",
-							"message": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+							"message": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
 						}
 					]
 				}
@@ -75,7 +75,7 @@
 			"answers": ["4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce nombre est plus petit que un : l'exposant est négatif."
+				"expectedErrorMessage": "Ce nombre est plus petit que un : l'exposant est négatif."
 			}
 		},
 		{
@@ -87,7 +87,7 @@
 			"answers": ["-5"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
 			}
 		},
 		{
@@ -99,7 +99,7 @@
 			"answers": ["-3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
 			}
 		},
 		{
@@ -122,7 +122,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce nombre est plus petit que un : l'exposant est négatif."
+				"expectedErrorMessage": "Ce nombre est plus petit que un : l'exposant est négatif."
 			}
 		},
 		{
@@ -134,7 +134,7 @@
 			"answers": ["-4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
 			}
 		},
 		{
@@ -146,7 +146,7 @@
 			"answers": ["-2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
 			}
 		}
 	]

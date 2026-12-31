@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs",
+		"noeud": "Nombres et calculs > Puissances : calculs",
 		"point": "3-005"
 	},
 	"title": "Associer chaque calcul de puissances à sa règle",
@@ -36,9 +36,9 @@
 			"conditions": ["a != b", "m != n"],
 			"correction": {
 				"steps": [
-					"Même nombre : pour un produit on ajoute les exposants, pour un quotient on les soustrait.",
-					"Même exposant : pour un produit, on multiplie les nombres et on garde l'exposant.",
-					"Pour une somme, il n'y a aucune règle : on calcule chaque puissance."
+					"Même nombre : pour un produit on ajoute les exposants, pour un quotient on les soustrait.",
+					"Même exposant : pour un produit, on multiplie les nombres et on garde l'exposant.",
+					"Pour une somme, il n'y a aucune règle : on calcule chaque puissance."
 				]
 			},
 			"hint": "Regarde d'abord l'opération, puis si le nombre est le même ou si l'exposant est le même."
@@ -66,9 +66,9 @@
 			"conditions": ["a != b", "m != n"],
 			"correction": {
 				"steps": [
-					"${{a}}\\times{{a}}^{ {{m}} }$ : c'est le même nombre, on ajoute les exposants.",
-					"${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }$ : c'est le même exposant, on multiplie les nombres.",
-					"${{a}}^{ {{m}} }\\times{{b}}^{ {{n}} }$ : ni le même nombre, ni le même exposant, donc aucune règle. Pour une somme non plus."
+					"${{a}}\\times{{a}}^{ {{m}} }$ : c'est le même nombre, on ajoute les exposants.",
+					"${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }$ : c'est le même exposant, on multiplie les nombres.",
+					"${{a}}^{ {{m}} }\\times{{b}}^{ {{n}} }$ : ni le même nombre, ni le même exposant, donc aucune règle. Pour une somme non plus."
 				]
 			},
 			"hint": "Regarde d'abord l'opération, puis si le nombre est le même ou si l'exposant est le même."
@@ -96,9 +96,9 @@
 			"conditions": ["a != b", "m != n"],
 			"correction": {
 				"steps": [
-					"Même nombre : pour un produit on ajoute les exposants, pour un quotient on les soustrait.",
-					"${{a}}^{ {{m}} }\\times{{b}}^{ {{n}} }$ : ni le même nombre, ni le même exposant, donc aucune règle.",
-					"Pour une différence, il n'y a aucune règle : on calcule chaque puissance."
+					"Même nombre : pour un produit on ajoute les exposants, pour un quotient on les soustrait.",
+					"${{a}}^{ {{m}} }\\times{{b}}^{ {{n}} }$ : ni le même nombre, ni le même exposant, donc aucune règle.",
+					"Pour une différence, il n'y a aucune règle : on calcule chaque puissance."
 				]
 			},
 			"hint": "Regarde d'abord l'opération, puis si le nombre est le même ou si l'exposant est le même."

@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-007"
 	},
 	"title": "Résoudre un problème avec de très grands ou de très petits nombres : cas 3",
@@ -49,18 +49,18 @@
 					"expectedAnswer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n-5}} }",
 					"requiredForm": {
 						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
-						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
 					},
 					"expectedErrors": [
 						{
 							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n+1}} }",
 							"label": "Unité pas convertie",
-							"message": "La longueur de la bactérie est en micromètres : convertis-la en mètres."
+							"message": "La longueur de la bactérie est en micromètres : convertis-la en mètres."
 						},
 						{
 							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n-6}} }",
 							"label": "Exposant pas corrigé",
-							"message": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
+							"message": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
 						},
 						{
 							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n-2}} }",
@@ -72,13 +72,13 @@
 			],
 			"correction": {
 				"steps": [
-					"En mètres : ${{a}}~\\unit{μm}={{a}}\\times10^{-6}~\\unit{m}$.",
+					"En mètres : ${{a}}~\\unit{μm}={{a}}\\times10^{-6}~\\unit{m}$.",
 					"${{a}}\\times{{b}}={{eval:a*b}}$ et $10^{-6}\\times10^{ {{n}} }=10^{ {{eval:n-6}} }$.",
 					"${{eval:a*b}}={{eval:a*b/10;d}}\\times10^1$, donc l'exposant augmente de $1$.",
 					"Le résultat est ${{eval:a*b/10;d}}\\times10^{ {{eval:n-5}} }$."
 				]
 			},
-			"hint": "Regarde les unités avant de calculer : écris tout dans la même unité."
+			"hint": "Regarde les unités avant de calculer : écris tout dans la même unité."
 		},
 		{
 			"statement": "Une sonde spatiale est à ${{eval:3*c/10;d}}\\times10^{ {{n}} }~\\unit{km}$ de la Terre. Un signal parcourt $3\\times10^8~\\unit{m}$ par seconde.\n\nLe signal met $?~\\unit{s}$ pour aller de la Terre à la sonde (en notation scientifique).",
@@ -105,36 +105,36 @@
 					"expectedAnswer": "{{c}}\\times10^{ {{eval:n-6}} }",
 					"requiredForm": {
 						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
-						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
 					},
 					"expectedErrors": [
 						{
 							"answer": "{{c}}\\times10^{ {{eval:n-9}} }",
 							"label": "Unité pas convertie",
-							"message": "La distance est en kilomètres et la vitesse en mètres par seconde : convertis d'abord."
+							"message": "La distance est en kilomètres et la vitesse en mètres par seconde : convertis d'abord."
 						},
 						{
 							"answer": "{{c}}\\times10^{ {{eval:n-5}} }",
 							"label": "Exposant pas corrigé",
-							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
 						},
 						{
 							"answer": "{{c}}\\times10^{ {{eval:n-12}} }",
 							"label": "Conversion à l'envers",
-							"message": "Un kilomètre vaut mille mètres : l'exposant augmente de trois."
+							"message": "Un kilomètre vaut mille mètres : l'exposant augmente de trois."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"En mètres : la distance est ${{eval:3*c/10;d}}\\times10^{ {{eval:n+3}} }~\\unit{m}$.",
+					"En mètres : la distance est ${{eval:3*c/10;d}}\\times10^{ {{eval:n+3}} }~\\unit{m}$.",
 					"$\\dfrac{ {{eval:3*c/10;d}} }{ 3 }={{eval:c/10;d}}$ et $\\dfrac{ 10^{ {{eval:n+3}} } }{ 10^8 }=10^{ {{eval:n-5}} }$.",
 					"${{eval:c/10;d}}={{c}}\\times10^{ -1 }$, donc l'exposant diminue de $1$.",
 					"Le résultat est ${{c}}\\times10^{ {{eval:n-6}} }$."
 				]
 			},
-			"hint": "Regarde les unités avant de calculer : écris tout dans la même unité."
+			"hint": "Regarde les unités avant de calculer : écris tout dans la même unité."
 		}
 	],
 	"testSpecs": [
@@ -162,7 +162,7 @@
 			"answers": ["2.4\\times10^{ 9 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La longueur de la bactérie est en micromètres : convertis-la en mètres."
+				"expectedErrorMessage": "La longueur de la bactérie est en micromètres : convertis-la en mètres."
 			}
 		},
 		{
@@ -176,7 +176,7 @@
 			"answers": ["2.4\\times10^{ 2 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
+				"expectedErrorMessage": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
 			}
 		},
 		{
@@ -215,7 +215,7 @@
 			"answers": ["5\\times10^{ 0 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La distance est en kilomètres et la vitesse en mètres par seconde : convertis d'abord."
+				"expectedErrorMessage": "La distance est en kilomètres et la vitesse en mètres par seconde : convertis d'abord."
 			}
 		},
 		{
@@ -228,7 +228,7 @@
 			"answers": ["5\\times10^{ 4 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
 			}
 		},
 		{
@@ -241,7 +241,7 @@
 			"answers": ["5\\times10^{ -3 }"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Un kilomètre vaut mille mètres : l'exposant augmente de trois."
+				"expectedErrorMessage": "Un kilomètre vaut mille mètres : l'exposant augmente de trois."
 			}
 		}
 	]

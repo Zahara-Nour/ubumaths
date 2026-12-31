@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-007"
 	},
 	"title": "Calculer combien de fois une grandeur est plus grande : cas 2",
@@ -38,7 +38,7 @@
 						{
 							"answer": "{{eval:h/(100*v);d}}",
 							"label": "Unités pas converties",
-							"message": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
+							"message": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
 						},
 						{
 							"answer": "{{eval:h*10/v;d}}",
@@ -50,7 +50,7 @@
 			],
 			"correction": {
 				"steps": [
-					"En mètres : ${{eval:h/100;d}}~\\unit{mm}={{h}}\\times10^{-5}~\\unit{m}$ et ${{v}}~\\unit{nm}={{v}}\\times10^{-9}~\\unit{m}$.",
+					"En mètres : ${{eval:h/100;d}}~\\unit{mm}={{h}}\\times10^{-5}~\\unit{m}$ et ${{v}}~\\unit{nm}={{v}}\\times10^{-9}~\\unit{m}$.",
 					"$\\dfrac{ {{h}}\\times10^{-5} }{ {{v}}\\times10^{-9} }=\\dfrac{ {{h}} }{ {{v}} }\\times10^4={{eval:h*10000/v}}$."
 				]
 			},
@@ -76,7 +76,7 @@
 						{
 							"answer": "{{eval:c/v;d}}",
 							"label": "Unités pas converties",
-							"message": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
+							"message": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
 						},
 						{
 							"answer": "{{eval:c*10^6/v;d}}",
@@ -88,7 +88,7 @@
 			],
 			"correction": {
 				"steps": [
-					"En mètres : ${{c}}~\\unit{μm}={{c}}\\times10^{-6}~\\unit{m}$ et ${{v}}~\\unit{nm}={{v}}\\times10^{-9}~\\unit{m}$.",
+					"En mètres : ${{c}}~\\unit{μm}={{c}}\\times10^{-6}~\\unit{m}$ et ${{v}}~\\unit{nm}={{v}}\\times10^{-9}~\\unit{m}$.",
 					"$\\dfrac{ {{c}}\\times10^{-6} }{ {{v}}\\times10^{-9} }=\\dfrac{ {{c}} }{ {{v}} }\\times10^3={{eval:c/v}}\\,000$."
 				]
 			},
@@ -114,7 +114,7 @@
 						{
 							"answer": "{{eval:g/t;d}}",
 							"label": "Unités pas converties",
-							"message": "Les deux tailles ne sont pas dans la même unité : convertis d'abord."
+							"message": "Les deux tailles ne sont pas dans la même unité : convertis d'abord."
 						},
 						{
 							"answer": "{{eval:g*10^3/t;d}}",
@@ -126,7 +126,7 @@
 			],
 			"correction": {
 				"steps": [
-					"En octets : ${{g}}~\\text{Go}={{g}}\\times10^9$ et ${{t}}~\\text{ko}={{t}}\\times10^3$.",
+					"En octets : ${{g}}~\\text{Go}={{g}}\\times10^9$ et ${{t}}~\\text{ko}={{t}}\\times10^3$.",
 					"$\\dfrac{ {{g}}\\times10^9 }{ {{t}}\\times10^3 }=\\dfrac{ {{g}} }{ {{t}} }\\times10^6={{eval:g*1000/t}}\\,000$."
 				]
 			},
@@ -156,7 +156,7 @@
 			"answers": ["0.0003"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
 			}
 		},
 		{
@@ -194,7 +194,7 @@
 			"answers": ["6"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
 			}
 		},
 		{
@@ -232,7 +232,7 @@
 			"answers": ["0.08"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les deux tailles ne sont pas dans la même unité : convertis d'abord."
+				"expectedErrorMessage": "Les deux tailles ne sont pas dans la même unité : convertis d'abord."
 			}
 		},
 		{

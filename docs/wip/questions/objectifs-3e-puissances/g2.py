@@ -90,7 +90,7 @@ H9 = 'Calcule d\'abord l\'exposant du numérateur et celui du dénominateur, pui
 P = var('p', '2..6')
 modele('O9a-produit-et-quotient', T9 % 1, 'Produit et quotient de puissances d\'un même nombre.', DIV,
        [une(frac('{{a}}^{ {{m}} }\\times{{a}}^{ -{{n}} }', '{{a}}^{ {{p}} }', True), 'm-n-p', [('m-n+p', 'Exposant du dénominateur ajouté', SOUSTRAIT), ('m+n-p', 'Signe oublié', SIGNE)], [A, M, N, P], ['Au numérateur, on ajoute les exposants : ${{m}}+(-{{n}})=%s$.' % ev('m-n'), 'On soustrait l\'exposant du dénominateur : $%s-{{p}}=%s$.' % (ev('m-n'), ev('m-n-p'))], H9, ['m != n']),
-        une(frac('{{a}}^{ {{m}} }', '{{a}}^{ {{n}} }\\times{{a}}^{ {{p}} }', True), 'm-n-p', [('m-n+p', 'Un seul exposant soustrait', 'Tout le dénominateur se soustrait : calcule d\'abord son exposant.'), ('m+n+p', 'Exposants ajoutés', SOUSTRAIT)], [A, var('m', '2..9'), var('n', '2..6'), P], ['Au dénominateur, on ajoute les exposants : ${{n}}+{{p}}=%s$.' % ev('n+p'), 'On soustrait : ${{m}}-%s=%s$.' % (ev('n+p'), ev('m-n-p'))], H9)],
+        une(frac('{{a}}^{ {{m}} }', '{{a}}^{ {{n}} }\\times{{a}}^{ {{p}} }', True), 'm-n-p', [('m-n+p', 'Un seul exposant soustrait', 'Tout le dénominateur se soustrait : calcule d\'abord son exposant.'), ('m+n+p', 'Exposants ajoutés', SOUSTRAIT)], [A, var('m', '2..9'), var('n', '2..6'), P], ['Au dénominateur, on ajoute les exposants : ${{n}}+{{p}}=%s$.' % ev('n+p'), 'On soustrait : ${{m}}-%s=%s$.' % (ev('n+p'), ev('m-n-p'))], H9, ['m != n', 'n != p', 'm != p'])],
        [{'a': 3, 'm': 5, 'n': 2, 'p': 4}, {'a': 2, 'm': 8, 'n': 3, 'p': 2}], consigne=SEULE, delay=60, noeud=QUOTIENT)
 
 H9B = 'Écris d\'abord $%s$ comme une puissance de ${{a}}$.' % ev('a^k')
@@ -139,9 +139,9 @@ modele('O11a-priorites', T11 % 1, 'Priorités, exposants positifs.', MUL,
        [calcul('{{a}}+{{b}}\\times(-{{c}})^2', ev('a+b*c^2'), [(ev('a+(b*c)^2'), 'Exposant porté sur le produit', PORTE), (ev('(a+b)*c^2'), 'Calcul de gauche à droite', GAUCHE), (ev('a-b*c^2'), 'Erreur de signe', 'Le carré d\'un nombre négatif est positif.')],
                [var('a', '2..9'), var('b', '2..5'), var('c', '2..5')], ['$(-{{c}})^2=%s$.' % ev('c^2'), '${{b}}\\times%s=%s$.' % (ev('c^2'), ev('b*c^2')), '${{a}}+%s=%s$.' % (ev('b*c^2'), ev('a+b*c^2'))], H11, distinctes('a+b*c^2', 'a+(b*c)^2', '(a+b)*c^2', 'a-b*c^2')),
         calcul('{{b}}\\times{{c}}^3-{{a}}', ev('b*c^3-a'), [(ev('(b*c)^3-a'), 'Exposant porté sur le produit', PORTE), (ev('b*3*c-a'), 'Produit au lieu de puissance', FOIS), (ev('b*(c^3-a)'), 'Soustraction trop tôt', GAUCHE)],
-               [var('a', '2..9'), var('b', '2..5'), var('c', '2..4')], ['${{c}}^3=%s$.' % ev('c^3'), '${{b}}\\times%s=%s$.' % (ev('c^3'), ev('b*c^3')), '$%s-{{a}}=%s$.' % (ev('b*c^3'), ev('b*c^3-a'))], H11, distinctes('b*c^3-a', '(b*c)^3-a', 'b*3*c-a', 'b*(c^3-a)')),
+               [var('a', '2..9'), var('b', '2..5'), var('c', '2..4')], ['${{c}}^3=%s$.' % ev('c^3'), '${{b}}\\times%s=%s$.' % (ev('c^3'), ev('b*c^3')), '$%s-{{a}}=%s$.' % (ev('b*c^3'), ev('b*c^3-a'))], H11, distinctes('b*c^3-a', '(b*c)^3-a', 'b*3*c-a', 'b*(c^3-a)') + ['b != c']),
         calcul('{{a}}-{{c}}^2\\times{{b}}', ev('a-b*c^2'), [(ev('(a-c^2)*b'), 'Calcul de gauche à droite', GAUCHE), (ev('(a-c)^2*b'), 'Soustraction trop tôt', 'L\'exposant ne porte que sur un nombre : la puissance se calcule d\'abord.'), (ev('a-2*c*b'), 'Produit au lieu de puissance', FOIS)],
-               [var('a', '2..9'), var('b', '2..5'), var('c', '3..5')], ['${{c}}^2=%s$.' % ev('c^2'), '$%s\\times{{b}}=%s$.' % (ev('c^2'), ev('b*c^2')), '${{a}}-%s=%s$.' % (ev('b*c^2'), ev('a-b*c^2'))], H11, distinctes('a-b*c^2', '(a-c^2)*b', '(a-c)^2*b', 'a-2*c*b'))],
+               [var('a', '2..9'), var('b', '2..5'), var('c', '3..5')], ['${{c}}^2=%s$.' % ev('c^2'), '$%s\\times{{b}}=%s$.' % (ev('c^2'), ev('b*c^2')), '${{a}}-%s=%s$.' % (ev('b*c^2'), ev('a-b*c^2'))], H11, distinctes('a-b*c^2', '(a-c^2)*b', '(a-c)^2*b', 'a-2*c*b') + ['a != c'])],
        [{'a': 3, 'b': 2, 'c': 3}, {'a': 7, 'b': 5, 'c': 2}, {'a': 8, 'b': 2, 'c': 3}], consigne=CALCULE, options=OFF, delay=60, noeud=CALCULS)
 
 H11B = 'Remplace d\'abord chaque puissance d\'exposant négatif ou nul par sa valeur.'

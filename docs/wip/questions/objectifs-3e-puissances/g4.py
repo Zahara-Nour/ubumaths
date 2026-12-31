@@ -29,7 +29,7 @@ D10 = ev('N/10', 'd')
 
 def vers_unite(nom, s, x, u):
     r = lambda n: sci(D10, str(n))  # noqa: E731
-    return pb('Convertis (en notation scientifique).\n\n$${{N}}~\\unit{%s%s}=?~\\unit{%s}$$' % (s, u, u), r(x + 1),
+    return pb('Donne le résultat en notation scientifique.\n\n$${{N}}~\\unit{%s%s}=?~\\unit{%s}$$' % (s, u, u), r(x + 1),
               [(r(x), 'Exposant pas corrigé', 'Tu as divisé le nombre devant par dix : l\'exposant augmente de un.'), (r(x - 1), 'Exposant corrigé dans le mauvais sens', 'Le nombre devant diminue : l\'exposant augmente.'), (r(1 - x), 'Signe de l\'exposant', 'Le préfixe %s %s l\'unité : regarde le signe de l\'exposant.' % (nom, 'agrandit' if x > 0 else 'rapetisse'))],
               [var('N', '11..99!m(10)')], ['Le préfixe %s correspond à $10^{ %d }$ : ${{N}}~\\unit{%s%s}={{N}}\\times10^{ %d }~\\unit{%s}$.' % (nom, x, s, u, x, u), '${{N}}=%s\\times10^1$, donc le résultat est $%s~\\unit{%s}$.' % (D10, r(x + 1), u)], H18, forme=FORME)
 
@@ -41,7 +41,7 @@ def vers_prefixe(nom, s, x, u):
               [var('N', '11..99!m(10)'), var('r', '1..2')], ['Le préfixe %s correspond à $10^{ %d }$.' % (nom, x), '$10^{ %s }=10^{ {{r}} }\\times10^{ %d }$ et $%s\\times10^{ {{r}} }=%s$, donc le résultat est $%s~\\unit{%s%s}$.' % (ev('%d+r' % x), x, D10, juste, juste, s, u)], H18)
 
 
-modele('O18a-vers-l-unite', T18 % 1, 'Du préfixe à l\'unité de base.', P, [vers_unite(*p) for p in PREFIXES], [{'N': 45}] * 6, options=OFF, delay=45)
+modele('O18a-vers-l-unite', T18 % 1, 'Du préfixe à l\'unité de base.', P, [vers_unite(*p) for p in PREFIXES], [{'N': 45}] * 6, consigne='Convertis.', options=OFF, delay=45)
 modele('O18b-vers-le-prefixe', T18 % 2, 'De l\'unité de base au préfixe.', P, [vers_prefixe(*p) for p in PREFIXES], [{'N': 32, 'r': 1}] * 5 + [{'N': 32, 'r': 2}], consigne='Convertis.', options=OFF, delay=45)
 
 # --- Objectif 19 : choisir l'opération -------------------------------------------------------------------------------------

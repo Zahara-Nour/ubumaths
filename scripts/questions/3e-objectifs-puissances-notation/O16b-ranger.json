@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-006"
 	},
 	"title": "Ranger quatre nombres en notation scientifique",
@@ -36,8 +36,8 @@
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"On range d'abord les exposants : ${{eval:-n-1}}<-{{n}}<{{eval:n-1}}$.",
-					"Deux nombres ont l'exposant $-{{n}}$ : on compare les nombres devant, ${{eval:a/10;d}}<{{eval:b/10;d}}$."
+					"On range d'abord les exposants : ${{eval:-n-1}}<-{{n}}<{{eval:n-1}}$.",
+					"Deux nombres ont l'exposant $-{{n}}$ : on compare les nombres devant, ${{eval:a/10;d}}<{{eval:b/10;d}}$."
 				]
 			},
 			"hint": "Compare d'abord les exposants de $10$. Les nombres devant ne servent que si les exposants sont égaux."
@@ -65,8 +65,8 @@
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"On range d'abord les exposants : $-{{n}}<{{eval:n-1}}<{{n}}$.",
-					"Deux nombres ont l'exposant ${{n}}$ : on compare les nombres devant, ${{eval:a/10;d}}<{{eval:b/10;d}}$."
+					"On range d'abord les exposants : $-{{n}}<{{eval:n-1}}<{{n}}$.",
+					"Deux nombres ont l'exposant ${{n}}$ : on compare les nombres devant, ${{eval:a/10;d}}<{{eval:b/10;d}}$."
 				]
 			},
 			"hint": "Compare d'abord les exposants de $10$. Les nombres devant ne servent que si les exposants sont égaux."

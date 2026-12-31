@@ -1,6 +1,6 @@
 {
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
 		"point": "3-007"
 	},
 	"title": "Calculer combien de fois une grandeur est plus grande : cas 1",
@@ -39,7 +39,7 @@
 						{
 							"answer": "{{eval:k*10^(-2);d}}",
 							"label": "Exposants soustraits dans le mauvais sens",
-							"message": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
+							"message": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
 						},
 						{
 							"answer": "{{eval:k*10^(2+1)}}",
@@ -90,7 +90,7 @@
 						{
 							"answer": "{{eval:k*10^(-j);d}}",
 							"label": "Exposants soustraits dans le mauvais sens",
-							"message": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
+							"message": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
 						},
 						{
 							"answer": "{{eval:k*10^(j+1)}}",
@@ -142,7 +142,7 @@
 			"answers": ["0.03"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
+				"expectedErrorMessage": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
 			}
 		},
 		{
@@ -198,7 +198,7 @@
 			"answers": ["0.03"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
+				"expectedErrorMessage": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
 			}
 		},
 		{
