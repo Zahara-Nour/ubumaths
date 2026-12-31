@@ -254,7 +254,7 @@ def quantite(texte, fin):
 modele('O17a-d-une-quantite', T17 % 1, 'Fraction d\'une quantité.', P3,
        [quantite('Un collège compte ${{N}}$ élèves de troisième. Les $%s$ d\'entre eux viennent à vélo.', 'Le nombre d\'élèves de troisième qui viennent à vélo est $?$.'),
         quantite('Un film dure ${{N}}$ minutes. Awa en a déjà regardé les $%s$.', 'Awa a déjà regardé $?$ minutes du film.')],
-       [{'a': 2, 'b': 5, 'k': 12}, {'a': 3, 'b': 8, 'k': 15}], delay=60)
+       [{'a': 2, 'b': 5, 'k': 12}, {'a': 3, 'b': 8, 'k': 15}], delay=60, noeud=CALCULS + ' > fraction d\'une quantité')
 
 
 def fraction(texte, fin):
@@ -268,7 +268,7 @@ def fraction(texte, fin):
 modele('O17b-d-une-fraction', T17 % 2, 'Fraction d\'une fraction.', P3,
        [fraction('Les $%s$ d\'un terrain sont cultivés.\n\nLes $%s$ de la partie cultivée sont plantés de pommes de terre.', 'La fraction du terrain plantée de pommes de terre'),
         fraction('Les $%s$ des livres d\'une médiathèque sont des romans.\n\nLes $%s$ de ces romans sont des romans policiers.', 'La fraction des livres de la médiathèque qui sont des romans policiers')],
-       [{'a': 2, 'b': 3, 'c': 3, 'd': 5}, {'a': 3, 'b': 4, 'c': 2, 'd': 5}], consigne=IRREDUCTIBLE, delay=75)
+       [{'a': 2, 'b': 3, 'c': 3, 'd': 5}, {'a': 3, 'b': 4, 'c': 2, 'd': 5}], consigne=IRREDUCTIBLE, delay=75, noeud=CALCULS + ' > fraction d\'une quantité')
 
 # --- Objectif 20 ----------------------------------------------------------------------------------------------------------
 T20 = 'Retrouver une quantité quand on en connaît une fraction : cas %d'

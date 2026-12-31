@@ -1,0 +1,231 @@
+{
+	"id": "afbcb7aa-7a53-4f89-ab8e-54c87d65b707",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "3-012"
+	},
+	"title": "Simplifier un quotient avec des lettres : cas 3 (3e)",
+	"description": "Une parenthèse en facteur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Simplifie le plus possible (écris un seul quotient, sans développer).\n\n$$\\dfrac{ {{p}}(x+{{a}}) }{ {{q}} }=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				},
+				{
+					"name": "p",
+					"expression": "eval:g*m"
+				},
+				{
+					"name": "q",
+					"expression": "eval:g*n"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(m,n) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{m}}(x+{{a}}) }{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{m}}x+{{a}} }{ {{n}} }",
+							"label": "Parenthèses oubliées",
+							"message": "La parenthèse entière est un facteur : garde-la."
+						},
+						{
+							"answer": "\\frac{ {{n}}(x+{{a}}) }{ {{m}} }",
+							"label": "Quotient inversé",
+							"message": "Le quotient est inversé : ce qui est au dénominateur y reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur est le produit de ${{p}}$ par $(x+{{a}})$.",
+					"$\\dfrac{ {{p}} }{ {{q}} }=\\dfrac{ {{g}}\\times{{m}} }{ {{g}}\\times{{n}} }$ : on simplifie par ${{g}}$.",
+					"Le résultat est $\\dfrac{ {{m}}(x+{{a}}) }{ {{n}} }$."
+				]
+			},
+			"hint": "Écris le numérateur et le dénominateur comme des produits, puis cherche les facteurs communs."
+		},
+		{
+			"statement": "Simplifie le plus possible ($x$ ne vaut pas $-{{a}}$).\n\n$$\\dfrac{ {{p}}(x+{{a}}) }{ {{q}}(x+{{a}}) }=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				},
+				{
+					"name": "p",
+					"expression": "eval:g*m"
+				},
+				{
+					"name": "q",
+					"expression": "eval:g*n"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(m,n) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{m}} }{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{m}}(x+{{a}}) }{ {{n}} }",
+							"label": "Parenthèse non simplifiée en bas",
+							"message": "La parenthèse est un facteur commun au numérateur et au dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{n}} }{ {{m}} }",
+							"label": "Quotient inversé",
+							"message": "Le quotient est inversé : ce qui est au dénominateur y reste."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La parenthèse $(x+{{a}})$ est un facteur commun : on simplifie.",
+					"$\\dfrac{ {{p}} }{ {{q}} }=\\dfrac{ {{g}}\\times{{m}} }{ {{g}}\\times{{n}} }$ : on simplifie par ${{g}}$.",
+					"Le résultat est $\\dfrac{ {{m}} }{ {{n}} }$."
+				]
+			},
+			"hint": "Écris le numérateur et le dénominateur comme des produits, puis cherche les facteurs communs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "3",
+				"m": "2",
+				"n": "3",
+				"a": "2",
+				"p": "6",
+				"q": "9"
+			},
+			"answers": ["\\frac{ 2(x+2) }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"g": "3",
+				"m": "2",
+				"n": "3",
+				"a": "2",
+				"p": "6",
+				"q": "9"
+			},
+			"answers": ["\\frac{ 2x+2 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse entière est un facteur : garde-la."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "3",
+				"m": "2",
+				"n": "3",
+				"a": "2",
+				"p": "6",
+				"q": "9"
+			},
+			"answers": ["\\frac{ 3(x+2) }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est inversé : ce qui est au dénominateur y reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"m": "2",
+				"n": "3",
+				"a": "2",
+				"p": "6",
+				"q": "9"
+			},
+			"answers": ["\\frac{ 2 }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèse non simplifiée en bas",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"m": "2",
+				"n": "3",
+				"a": "2",
+				"p": "6",
+				"q": "9"
+			},
+			"answers": ["\\frac{ 2(x+2) }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse est un facteur commun au numérateur et au dénominateur."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"m": "2",
+				"n": "3",
+				"a": "2",
+				"p": "6",
+				"q": "9"
+			},
+			"answers": ["\\frac{ 3 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est inversé : ce qui est au dénominateur y reste."
+			}
+		}
+	]
+}

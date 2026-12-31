@@ -1,0 +1,215 @@
+{
+	"id": "4c95b27a-a163-4462-92a4-3d76fa9496a5",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "3-039"
+	},
+	"title": "Problème : aire d'un rectangle lue sur sa courbe",
+	"description": "Trouver toutes les longueurs possibles, puis la plus grande aire.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On forme des rectangles de périmètre ${{eval:2*s}}~\\unit{cm}$. La courbe donne leur aire $A(x)$, en $\\unit{cm^2}$, en fonction de la longueur $x$ d'un côté, en $\\unit{cm}$.\n\n```courbe\nx: -1 ; {{eval:s+1}}\ny: -2 ; {{eval:s*s/4+2}}\ngrille: 1 ; 2\naxes: x = Côté (cm) ; y = Aire (cm²)\nf(x) = x*({{s}}-x) sur [0 ; {{s}}]   bleu\ntaille: grande\ndescription: Courbe en forme d'arche : l'aire augmente, puis diminue.\n```\n\nL'ensemble des valeurs de $x$ pour lesquelles l'aire est de ${{v}}~\\unit{cm^2}$ est $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6|8|10"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				},
+				{
+					"name": "v",
+					"expression": "eval:p*(s-p)"
+				}
+			],
+			"conditions": ["p < s/2", "mod(v,2) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{p}} ; {{eval:s-p}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{p}} \\}",
+							"label": "Une seule valeur",
+							"message": "La courbe passe deux fois à cette hauteur : il manque une valeur."
+						},
+						{
+							"answer": "\\{ {{eval:s-p}} \\}",
+							"label": "Une seule valeur",
+							"message": "La courbe passe deux fois à cette hauteur : il manque une valeur."
+						},
+						{
+							"answer": "\\{ {{eval:s/2}} \\}",
+							"label": "Sommet de la courbe",
+							"message": "Tu as lu le côté qui donne la plus grande aire, pas l'aire demandée."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les points de la courbe à la hauteur ${{v}}$ : il y en a deux.",
+					"```courbe\nx: -1 ; {{eval:s+1}}\ny: -2 ; {{eval:s*s/4+2}}\ngrille: 1 ; 2\naxes: x = Côté (cm) ; y = Aire (cm²)\nf(x) = x*({{s}}-x) sur [0 ; {{s}}]   bleu\ng(x) = {{v}}   rouge   pointillé\npoints: B({{p}} ; {{v}}), C({{eval:s-p}} ; {{v}})\ntaille: grande\ndescription: Courbe de l'aire et droite horizontale à la hauteur {{v}}.\n```",
+					"L'aire est de ${{v}}~\\unit{cm^2}$ pour $x={{p}}$ et pour $x={{eval:s-p}}$."
+				]
+			},
+			"hint": "Repère ${{v}}$ sur l'axe des aires : quels points de la courbe sont à cette hauteur ?"
+		},
+		{
+			"statement": "On forme des rectangles de périmètre ${{eval:2*s}}~\\unit{cm}$. La courbe donne leur aire $A(x)$, en $\\unit{cm^2}$, en fonction de la longueur $x$ d'un côté, en $\\unit{cm}$.\n\n```courbe\nx: -1 ; {{eval:s+1}}\ny: -2 ; {{eval:s*s/4+2}}\ngrille: 1 ; 2\naxes: x = Côté (cm) ; y = Aire (cm²)\nf(x) = x*({{s}}-x) sur [0 ; {{s}}]   bleu\ntaille: grande\ndescription: Courbe en forme d'arche : l'aire augmente, puis diminue.\n```\n\nL'aire la plus grande est obtenue pour $x=?~\\unit{cm}$. Elle est de $?~\\unit{cm^2}$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "4|8|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s*s/4}}",
+							"label": "Aire au lieu du côté",
+							"message": "Tu as donné l'aire : ici, on attend la longueur $x$, lue sur l'axe horizontal."
+						},
+						{
+							"answer": "{{s}}",
+							"label": "Bout de la courbe",
+							"message": "Au bout de la courbe, l'aire est nulle : cherche le point le plus haut."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:s*s/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s/2}}",
+							"label": "Côté au lieu de l'aire",
+							"message": "Tu as donné la longueur $x$ : ici, on attend l'aire, lue sur l'axe vertical."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point le plus haut de la courbe a pour abscisse ${{eval:s/2}}$ et pour ordonnée ${{eval:s*s/4}}$.",
+					"La plus grande aire est de ${{eval:s*s/4}}~\\unit{cm^2}$, pour $x={{eval:s/2}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Cherche le point le plus haut de la courbe, puis lis ses deux coordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"p": "2",
+				"v": "16"
+			},
+			"answers": ["\\{ 2 ; 8 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule valeur",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"p": "2",
+				"v": "16"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe passe deux fois à cette hauteur : il manque une valeur."
+			}
+		},
+		{
+			"description": "Une seule valeur",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"p": "2",
+				"v": "16"
+			},
+			"answers": ["\\{ 8 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe passe deux fois à cette hauteur : il manque une valeur."
+			}
+		},
+		{
+			"description": "Sommet de la courbe",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"p": "2",
+				"v": "16"
+			},
+			"answers": ["\\{ 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le côté qui donne la plus grande aire, pas l'aire demandée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "8"
+			},
+			"answers": ["4", "16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire au lieu du côté",
+			"variationIndex": 1,
+			"variables": {
+				"s": "8"
+			},
+			"answers": ["16", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'aire : ici, on attend la longueur $x$, lue sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Bout de la courbe",
+			"variationIndex": 1,
+			"variables": {
+				"s": "8"
+			},
+			"answers": ["8", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout de la courbe, l'aire est nulle : cherche le point le plus haut."
+			}
+		},
+		{
+			"description": "Côté au lieu de l'aire",
+			"variationIndex": 1,
+			"variables": {
+				"s": "8"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur $x$ : ici, on attend l'aire, lue sur l'axe vertical."
+			}
+		}
+	]
+}

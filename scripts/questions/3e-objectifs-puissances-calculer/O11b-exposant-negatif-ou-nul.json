@@ -1,7 +1,8 @@
 {
+	"id": "2d6f4524-7d82-4141-b815-128bb00b206f",
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs",
-		"point": "3-005"
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": null
 	},
 	"title": "Calculer une expression avec des puissances et d'autres opérations : cas 2",
 	"description": "Exposants négatifs et nuls.",

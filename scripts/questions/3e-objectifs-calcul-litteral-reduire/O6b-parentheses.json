@@ -1,0 +1,139 @@
+{
+	"id": "ba108b48-e395-49c5-922e-550eef36c567",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > opposé d'une expression",
+		"point": "3-011"
+	},
+	"title": "Supprimer les parenthèses, puis réduire : cas 2 (3e)",
+	"description": "Un signe plus et un signe moins à la suite.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Supprime les parenthèses, puis réduis.\n\n$$A={{a}}x+({{b}}-{{c}}x)-({{d}}x-{{g}})$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "g",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["abs(a-c-d) > 1", "abs(a-c+d) > 1", "abs(a+c-d) > 1", "b != g"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-c-d}}x+{{eval:b+g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-c-d}}x{{eval:b-g;+}}",
+							"label": "Un seul signe changé derrière le moins",
+							"message": "Le signe moins change le signe de chaque terme de la seconde parenthèse."
+						},
+						{
+							"answer": "{{eval:a-c+d}}x{{eval:b-g;+}}",
+							"label": "Aucun signe changé derrière le moins",
+							"message": "Le signe moins change le signe de chaque terme de la seconde parenthèse."
+						},
+						{
+							"answer": "{{eval:a+c-d}}x{{eval:g-b;+}}",
+							"label": "Signes changés derrière le plus",
+							"message": "Un signe plus devant une parenthèse ne change aucun signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après le signe plus, rien ne change ; après le signe moins, tous les signes changent.",
+					"$A={{a}}x+{{b}}-{{c}}x-{{d}}x+{{g}}$.",
+					"On réduit : $A={{eval:a-c-d}}x+{{eval:b+g}}$."
+				]
+			},
+			"hint": "Regarde le signe placé devant chaque parenthèse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "3",
+				"d": "5",
+				"g": "6"
+			},
+			"answers": ["-4x+8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul signe changé derrière le moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "3",
+				"d": "5",
+				"g": "6"
+			},
+			"answers": ["-4x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins change le signe de chaque terme de la seconde parenthèse."
+			}
+		},
+		{
+			"description": "Aucun signe changé derrière le moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "3",
+				"d": "5",
+				"g": "6"
+			},
+			"answers": ["6x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins change le signe de chaque terme de la seconde parenthèse."
+			}
+		},
+		{
+			"description": "Signes changés derrière le plus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "3",
+				"d": "5",
+				"g": "6"
+			},
+			"answers": ["2x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe plus devant une parenthèse ne change aucun signe."
+			}
+		}
+	]
+}

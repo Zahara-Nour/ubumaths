@@ -1,0 +1,123 @@
+{
+	"id": "44379a34-bfb6-4f86-870d-50a6599881d1",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "3-047"
+	},
+	"title": "Trouver la valeur d'une variable à la fin d'un programme : cas 2 (3e)",
+	"description": "Une boucle modifie deux variables.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nmettre [a v] à ({{n}})\nmettre [b v] à (0)\nrépéter (3) fois\najouter ({{p}}) à [a v]\najouter (a) à [b v]\nfin\n```\n\nÀ la fin du programme, $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..6"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+3*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+p}}",
+							"label": "Boucle faite une fois",
+							"message": "Les instructions de la boucle sont répétées trois fois."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3*n+6*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+p}}",
+							"label": "Boucle faite une fois",
+							"message": "Les instructions de la boucle sont répétées trois fois."
+						},
+						{
+							"answer": "{{eval:3*n+3*p}}",
+							"label": "Ancienne valeur de a",
+							"message": "À chaque tour, $a$ change d'abord, puis sa nouvelle valeur est ajoutée à $b$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tour 1 : $a={{eval:n+p}}$, puis $b={{eval:n+p}}$.",
+					"Tour 2 : $a={{eval:n+2*p}}$, puis $b={{eval:2*n+3*p}}$.",
+					"Tour 3 : $a={{eval:n+3*p}}$, puis $b={{eval:3*n+6*p}}$."
+				]
+			},
+			"hint": "Suis le programme ligne par ligne, et note la valeur de chaque variable après chaque instruction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"p": "2"
+			},
+			"answers": ["7", "15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boucle faite une fois",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"p": "2"
+			},
+			"answers": ["3", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les instructions de la boucle sont répétées trois fois."
+			}
+		},
+		{
+			"description": "Boucle faite une fois",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"p": "2"
+			},
+			"answers": ["7", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les instructions de la boucle sont répétées trois fois."
+			}
+		},
+		{
+			"description": "Ancienne valeur de a",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"p": "2"
+			},
+			"answers": ["7", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque tour, $a$ change d'abord, puis sa nouvelle valeur est ajoutée à $b$."
+			}
+		}
+	]
+}

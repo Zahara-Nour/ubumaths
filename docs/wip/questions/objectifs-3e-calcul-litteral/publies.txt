@@ -1,0 +1,46 @@
+01109f75-71fd-4d1f-b093-844c896f1984|Utiliser une variable
+152d379c-a007-455b-99f7-5f76b1059724|Méthode : un signe moins devant un produit, par quoi commencer
+15dd2a0f-2dc0-45af-974e-e58af07f468a|Programme de calcul et lettre
+1703620c-ceb3-48ec-bc08-de90d54086a1|Développer un double produit
+18e2afca-3e36-4dfc-b92b-38c9a6f4bb1a|Développer (a + b)² et (a − b)²
+1ea30a49-f068-42fd-b34b-ed556cc691ea|Méthode : facteur commun ou identité remarquable pour factoriser
+20cb9b55-7ce1-4872-87e9-f2f82904b41b|Manipuler une variable
+2120ce5f-57f3-45cb-bd76-dcf8f8b41e52|Factoriser
+32cf5766-85eb-46c0-8885-4b6a00ee8a97|Développer $(a+b)(a-b)$
+36952adc-24a5-4a5d-bc82-3774f74e71e7|Choisir la méthode pour factoriser : cas 4
+378f7535-ea7f-44ef-98ea-bb7d9c3c105f|Réduire une somme
+39f4bee0-450f-4811-ac3c-e1ff04ec8053|Méthode : somme ou produit ?
+3db7c66c-3861-457c-9c1a-f9175aa1de07|Choisir la méthode pour factoriser : cas 1
+449c5001-e5d8-42f0-88e2-ead1c94eb656|Choisir la méthode pour factoriser : cas 2
+47c6c1b7-b418-46af-b428-a7fc53b388c1|Méthode : développer et réduire, étape par étape
+50b73c29-9542-459c-a655-d039837e6f73|Méthode : factoriser par un facteur commun, étape par étape
+50c173cb-c8f5-4715-955c-97196e506276|Comparer deux programmes de calcul : cas 1
+60720d45-ea02-4399-aaa3-743fa051c542|Méthode : vérifier le double produit avant de factoriser
+62528060-640b-4ca5-90fc-7f5ccebe08d9|Développer avec un tableau
+66de03a6-eb4f-4fb4-9de1-e287eb18f17e|Méthode : quelle identité remarquable pour développer
+70b88da1-d65a-4d84-bb99-8c86a62b2a54|Méthode : quelle identité remarquable pour factoriser
+77b82211-31f1-43c2-a2f4-04a55efb066e|Réduire une somme
+793d322e-3feb-40a3-b409-1a5facfd875f|Programme Scratch : la valeur d'une variable comme expression de x
+843c3186-afc6-4ccd-83f7-beab64d3e420|Déterminer l'opposé d'une expression
+8c291e87-ce64-48e6-aae6-2405b1e17de2|Développer et réduire une expression
+8def23f0-2a6a-4d23-b444-f5f44f3be26f|Problème : de combien l'aire d'un carré change-t-elle ?
+9282919f-5f38-4978-b3a5-cd60025fbf50|Simplifier un quotient d'expressions littérales
+93a5f7a9-61f2-4553-a529-6f89c37b569c|Réduire un produit
+9fefb94c-283f-44aa-9adf-203221a2edc0|Développer un double produit
+a0b27395-9cd5-4b02-8118-d0c124f68e5d|Deux variables (tortue)
+a6a6c491-be89-4a81-8a9d-6412c2396f2d|Développer $(a+b)(a-b)$
+aeb86af9-7bf1-440a-be17-735a41b5ce46|Déterminer l'opposé d'une expression
+b3df9a4b-9cd5-4744-b830-a3553e97ad79|Problème : l'aire d'une allée autour d'une pelouse
+b3f6aaf8-12f5-4c10-a5ac-7d546963a073|Calculer mentalement avec une identité remarquable
+bfbd40fc-0d37-4af1-9c4f-4fe5c793a74c|Programmes de calcul équivalents
+c32ebff9-7e10-400e-bc06-c376f6991ea8|Enlever les parenthèses
+c86f2b5e-30aa-46e3-88fa-ce11e2b68e74|Méthode : repérer le facteur commun
+d8ff76a3-3735-49da-8e73-f1dcacf2bc1e|Choisir la méthode pour factoriser : cas 3
+dbab36af-697d-4734-ae52-468cca749db2|Plusieurs variables en blocs
+dcaabf69-d84c-4498-a0d3-4584d5972cd4|Factoriser avec un facteur commun
+e86789c7-ee24-4a7c-bad1-01c278d8b480|Comparer deux programmes de calcul : cas 2
+ea76da91-df3e-400f-939c-172556169e87|Calculer astucieusement avec une identité remarquable
+ee9256c0-476f-47e9-a217-8e58821ea6ec|Somme ou produit ?
+eef988e6-95ca-4336-8b9c-2ea1afa18054|Factoriser a² + 2ab + b² et a² − 2ab + b²
+ff8082bd-fe4d-4747-bddc-19eced72839f|Factoriser $a^2-b^2$
+ff9bb2fb-9104-43af-98a8-344df090f716|Factoriser $a^2-b^2$
