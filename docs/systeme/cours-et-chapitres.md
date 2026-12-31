@@ -15,6 +15,7 @@ couvre:
   - 'src/lib/components/{ClassScheduleGrid,ScheduleEntryModal}.svelte'
   - 'src/lib/types/{chapter*,chapters,journal}.ts'
   - 'src/lib/utils/{academic-period,chapter-check-block,objective-progress,class-sessions,schedule,timetable,week-config,timeMatching,programme-tree,programme-map,template-select-items}.ts'
+  - src/lib/utils/current-lesson.ts
   - 'src/routes/api/teacher/{chapter-templates,curriculum,periods,template-options}/**'
   - 'src/routes/api/teacher/journal/**'
   - src/routes/api/teacher/chapters/+server.ts
@@ -553,7 +554,7 @@ _Vérifié le 2026-12-09._
   (tableau de bord prof, tiroir du tableau blanc, envoi vers Classroom). Le cours particulier qui a
   lieu maintenant passe d'abord, week-end compris ; sinon l'emploi du temps. Annulé ou sauté, un
   cours ne compte pas ; lecture en panne : rien n'est proposé. `GET /api/teacher/current-lesson` (`loadCurrentLesson`,
-  `src/lib/server/class-lessons.ts`) le lit à l'heure de Paris. _Vérifié le 2026-12-31._
+  `src/lib/server/class-lessons.ts`) le lit à l'heure de Paris, par `src/lib/utils/current-lesson.ts`. _Vérifié le 2026-12-31._
 - `src/lib/utils/academic-period.ts` : `findCurrentPeriod`, `getPeriodName` (trimestres, tables
   `school_years`, `academic_periods`) ; `api/teacher/periods` les sert au tableau de bord.
 - `src/lib/server/validation/academic.ts` : schémas de l'organisation d'une école (années,
