@@ -1,0 +1,134 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Écrire une fraction comme une puissance d'exposant négatif : cas 2",
+	"description": "Dénominateur calculé, exposant à trouver.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ 1 }{ {{eval:a^n}} }={{a}}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|5|10"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a^n <= 125", "a^(n-1) != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Signe moins oublié",
+							"message": "La puissance est au dénominateur : l'exposant est négatif."
+						},
+						{
+							"answer": "{{eval:-a^(n-1)}}",
+							"label": "Division par le nombre",
+							"message": "L'exposant compte les facteurs du dénominateur : ne divise pas, décompose en produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^n}}={{a}}^{ {{n}} }$.",
+					"$\\dfrac{ 1 }{ {{eval:a^n}} }=\\dfrac{ 1 }{ {{a}}^{ {{n}} } }={{a}}^{ -{{n}} }$."
+				]
+			},
+			"hint": "Multiplie ${{a}}$ par lui-même jusqu'à trouver ${{eval:a^n}}$, et compte les facteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
+			}
+		},
+		{
+			"description": "Division par le nombre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "3"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant compte les facteurs du dénominateur : ne divise pas, décompose en produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
+			}
+		},
+		{
+			"description": "Division par le nombre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["-27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant compte les facteurs du dénominateur : ne divise pas, décompose en produit."
+			}
+		}
+	]
+}

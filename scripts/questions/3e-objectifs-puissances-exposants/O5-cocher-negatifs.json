@@ -1,0 +1,201 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Cocher les puissances qui sont des nombres négatifs",
+	"description": "Quatre puissances, exposants positifs et négatifs.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les nombres négatifs.\n\n```choix\nplusieurs: oui\n- $(-{{a}})^{ -{{q}} }$\n- $-{{b}}^{ {{p}} }$\n- ${{b}}^{ -{{q}} }$\n- $(-{{a}})^{ -{{p}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "2|4|6"
+				},
+				{
+					"name": "q",
+					"expression": "3|5|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Exposant négatif",
+							"message": "Un exposant négatif donne l'inverse : il ne change pas le signe."
+						},
+						{
+							"answer": "3",
+							"label": "Exposant pair",
+							"message": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-{{a}})^{ -{{q}} }$ est l'inverse de $(-{{a}})^{ {{q}} }$, qui a un nombre impair de facteurs négatifs : il est négatif.",
+					"$-{{b}}^{ {{p}} }$ est l'opposé d'un nombre positif : il est négatif.",
+					"Les deux autres nombres sont positifs."
+				]
+			},
+			"hint": "Un exposant négatif donne l'inverse, qui a le même signe que le nombre. Regarde ensuite sur quoi porte l'exposant et s'il est pair."
+		},
+		{
+			"statement": "Coche les nombres négatifs.\n\n```choix\nplusieurs: oui\n- $-{{a}}^{ -{{p}} }$\n- $(-{{b}})^{ {{q}} }$\n- ${{a}}^{ -{{p}} }$\n- $(-{{b}})^{ {{p}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "2|4|6"
+				},
+				{
+					"name": "q",
+					"expression": "3|5|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Exposant négatif",
+							"message": "Un exposant négatif donne l'inverse : il ne change pas le signe."
+						},
+						{
+							"answer": "3",
+							"label": "Exposant pair",
+							"message": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{a}}^{ -{{p}} }$ est l'opposé de ${{a}}^{ -{{p}} }$, qui est positif : il est négatif.",
+					"$(-{{b}})^{ {{q}} }$ a un nombre impair de facteurs négatifs : il est négatif.",
+					"Les deux autres nombres sont positifs."
+				]
+			},
+			"hint": "Un exposant négatif donne l'inverse, qui a le même signe que le nombre. Regarde ensuite sur quoi porte l'exposant et s'il est pair."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif donne l'inverse : il ne change pas le signe."
+			}
+		},
+		{
+			"description": "Exposant pair",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant négatif",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif donne l'inverse : il ne change pas le signe."
+			}
+		},
+		{
+			"description": "Exposant pair",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est pair et porte sur le nombre négatif : le résultat est positif."
+			}
+		}
+	]
+}
