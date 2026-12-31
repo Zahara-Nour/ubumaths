@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résoudre quand l'inconnue est en exposant » (Tle complémentaires)
 date: 2026-12-30
-status: en cours, étape 3
+status: en cours, étape 3 (relecture)
 ---
 
 # Objectifs du chapitre « Résoudre quand l'inconnue est en exposant : le logarithme » (Tle complémentaires)
@@ -10,14 +10,14 @@ status: en cours, étape 3
 
 _Mis à jour le 2026-12-31._
 
-- **État** : les 6 modèles neufs sont en prod, en brouillon ; leurs `id` et la migration de rangement
-  (`20261231000419`) sont dans la même PR.
-- **Prochaine action** : une fois la PR mergée, `db:migrate` depuis le dépôt principal (lister avant ce qui attend), puis donner à David
-  les adresses de relecture dans `/dev/modeles`, simuler `publier-lot.ts`. Ensuite l'étape 4.
-- **En attente de David** : rien avant la relecture.
+- **État** : les 6 modèles neufs sont en prod, en brouillon et rangés (#4922 mergée, migration appliquée). Publication simulée : verte.
+- **Prochaine action** : après la relecture, corriger ce que David signale ; il publie (`publier-lot.ts --dir … --publier`, dossiers
+  `scripts/questions/tcomp-objectifs-logarithme-{seuils,limites,etudier}`). Ensuite l'étape 4 : le fichier des objectifs.
+- **En attente de David** : relire les 6 brouillons, `https://www.chiph.re/dev/modeles?statut=draft&titre=avec+ln` (5) et
+  `https://www.chiph.re/dev/modeles?statut=draft&titre=nombre+d%27essais` (1).
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
+- **Worktree** : retiré au merge ; en refaire un pour l'étape 4 (branche `feat/objectifs-tcomp-logarithme-fichier`).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Voisins : [Tle spé, logarithme](../archive/wip/objectifs-tspe-logarithme-progress.md),
