@@ -9,10 +9,8 @@ status: en cours (étape 3, modèles à créer)
 ## Reprendre ici
 
 - **État** : étape 3. Les 13 modèles neufs sont en brouillon en prod, rangés et tagués (#4924, appliquée le 2026-12-31).
-- **Prochaine action** : corriger ce que la relecture relève, puis simuler `publier-lot.ts` sur les trois lots ; David publie ;
-  ensuite étape 4 (fichier des objectifs).
-- **En attente de David** : relire les 13 brouillons :
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~aa4502ec-8825-4779-aaad-9911829c204f`
+- **Prochaine action** : une fois les trois lots publiés, étape 4 (générer `scripts/objectifs/chapitres/T_COMP-equa-diff.json`).
+- **En attente de David** : publier les trois lots (`publier-lot.ts --publier`). Relecture validée le 2026-12-31.
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
 - **Worktree** : aucun (retiré au merge) ; en refaire un pour l'étape 4.
