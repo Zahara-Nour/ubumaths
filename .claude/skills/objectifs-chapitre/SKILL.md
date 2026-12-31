@@ -149,7 +149,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Variable `i` réservée aussi (nombre complexe) : un tableau de cas `{{if:i==0|…}}` tombe toujours sur le dernier.
 - Bloc `barres` à lire à l'unité : `valeurs: oui`, sinon la hauteur est illisible ; au plus 7 bâtons, la dernière étiquette est coupée au-delà.
 - Escalier à construire (`construire 3`) : u₁, u₂, u₃ doivent rester bien séparés à l'écran (pente de 2/3 et u₀ loin du point
-  fixe). `docs/wip/questions/essai-du-lot.ts` joue ce geste au clavier, et le bloc `associer`.
+  fixe). `docs/wip/questions/essai-du-lot.ts` joue ce geste au clavier, le bloc `associer`, et les
+  signes et flèches d'un tableau de variations.
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.
 - Formule suivie de « . », « , » ou « : » en bout de ligne : la ponctuation passe seule à la ligne sur téléphone (V443) ; finir la phrase
   par un mot. Deux fractions dans une même colonne de coordonnées se chevauchent : une seule par vecteur.

@@ -1,28 +1,18 @@
 ---
 title: Objectifs de « Résoudre quand l'inconnue est en exposant » (Tle complémentaires)
 date: 2026-12-30
-status: en cours, étape 5
+status: terminé (2026-12-31)
 ---
 
 # Objectifs du chapitre « Résoudre quand l'inconnue est en exposant : le logarithme » (Tle complémentaires)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31._
+Chantier fini le 2026-12-31 : 23 objectifs et 18 séries dans le modèle de chapitre `4d366932` (#4922, #4926, #4931).
 
-- **État** : les 6 modèles neufs sont publiés, les 23 objectifs écrits en base et relus (2026-12-31). Retrait des 12 séries
-  Applications et Problèmes validé par David ; fichier des séries à jour.
-- **Prochaine action** : après les deux commandes de David, vérifier en base (18 séries, Bilan limité), puis étape 6.
-- **En attente de David** : `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_COMP-logarithme.json --publier`, puis
-  `creer-series-chapitre.ts --fichier scripts/series/chapitres/T_COMP-logarithme.json --retoucher
-8b1f4e69-f44c-4333-aa94-060084b7ac66 --publier`.
-- **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
-  Tle spé : ne pas les modifier sur place.
-- **Worktree** : retiré au merge.
-
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
-Voisins : [Tle spé, logarithme](../archive/wip/objectifs-tspe-logarithme-progress.md),
-[Tle complémentaires, continuité](../archive/wip/objectifs-tcomp-continuite-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
+Voisins : [Tle spé, logarithme](objectifs-tspe-logarithme-progress.md),
+[Tle complémentaires, continuité](objectifs-tcomp-continuite-progress.md).
 
 ## Relevé en prod (2026-12-30)
 
