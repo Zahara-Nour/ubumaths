@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 date: 2026-12-31
-status: étape 1, liste proposée, pas encore validée
+status: étape 2, paquets du groupe 1 à proposer
 ---
 
 # Objectifs du chapitre « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 16 objectifs proposée (étape 1), rien d'écrit en prod.
-- **Prochaine action** : après la validation de la liste, les paquets du premier groupe (étape 2).
-- **En attente de David** : valider la liste des objectifs.
+- **État** : liste de 16 objectifs validée (étape 1), rien d'écrit en prod.
+- **Prochaine action** : les paquets, groupe par groupe (étape 2), en commençant par « Reconnaître une situation de Thalès ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales`.
 
@@ -23,7 +23,7 @@ Démarche : skill `/objectifs-chapitre`.
 - 4 points du programme, tous attendus : 3-022, 3-055, 3-059, 3-060.
 - 19 modèles de questions publiés reliés à ces points, tous de 3e.
 
-## Étape 1 : la liste (proposée le 2026-12-31, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-31, telle quelle)
 
 **Reconnaître une situation de Thalès**
 
