@@ -313,7 +313,8 @@ repli numérique (`evaluate` en mode décimal) si la normalisation échoue. Sens
    `10 24`, est toujours une faute — `digit-grouping.ts`), `removeSpaces`, `normalizeDecimalComma` ;
 2. `parseLatexSafe` ;
 3. arbre, dans cet ordre (`buildASTPipeline`) : unifications de notation sans contrainte
-   (segments ; `e` : forme unique `euler()`, `\exp(u)` lu `e^{u}` ; `∞`, angles en π, complexes, fractions de monômes — `√` d'un nombre y compte comme une lettre, `(−3√2)/2` = `−3√2/2` —, `|x|` sous hypothèse) →
+   (segments ; puissance d'une fonction, `\sin^3(x)` = `(\sin x)^3`,
+   [convention](convention-equivalence.md#puissance-dune-fonction--trois-écritures-une-réponse) ; `e` : forme unique `euler()`, `\exp(u)` lu `e^{u}` ; `∞`, angles en π, complexes, fractions de monômes — `√` d'un nombre y compte comme une lettre, `(−3√2)/2` = `−3√2/2` —, `|x|` sous hypothèse) →
    les règles de superflu, dans l'ordre de leur registre (`superflu/rules.ts`, transformations
    dans `superflu/transforms.ts`) : `reduceRadicalsAST` (`reducedRadicals`, extraction des
    carrés par `extractPerfectPower`, comme `tidy`) → `reduceFractionsAST` (`reducedFractions` ;
