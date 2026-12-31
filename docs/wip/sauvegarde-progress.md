@@ -9,12 +9,9 @@ _Mis à jour le 2026-12-31, lot B1 mergé (#4940)._
   Lot B2 pas commencé. Pas encore vu : une vraie nuit lancée par launchd.
 - **Prochaine action** : lot B2, la commande de restauration réelle et la fiche « piratage »
   (phase 0 validée). Il faut un second projet Supabase vide, que David seul peut créer.
-- **En attente de David** : (1) trois essais de la nuit du 2026-12-31 ont restauré les vraies
-  données dans la base de test avant qu'elle soit fermée au réseau : l'inscrire ou non comme
-  incident (critères : `docs/systeme/conformite/violation-de-donnees.md`). (2) Ranger le mot de
-  passe dans le trousseau, sinon la nuit signale une panne :
-  `security add-generic-password -a chiphre -s chiphre-sauvegarde -w` (16 caractères au moins).
-  (3) Créer le second projet Supabase vide pour B2.
+- **En attente de David** : (1) ranger le mot de passe dans le trousseau, sinon la nuit signale
+  une panne : `security add-generic-password -a chiphre -s chiphre-sauvegarde -w` (16 caractères
+  au moins). (2) Créer le second projet Supabase vide pour B2.
 - **Pièges en cours** : `--essai` lit la base locale ; `--essai --prod` lit les vraies données,
   seulement pour une raison dite à David. La politique v1.15 n'est en ligne qu'au prochain
   `deploy:prod`. La prod a un Supabase plus récent que la pile locale (`auth.one_time_tokens`).
@@ -175,3 +172,5 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   local par défaut. Reste la question des 30 jours, posée à David.
 - 2026-12-31 — David tranche : **ménage strict à 30 jours**, quoi qu'il arrive (avant la sauvegarde,
   et seul quand elle est coupée). La politique garde « gardées 30 jours ».
+- 2026-12-31 — Essais de la nuit qui ont restauré les vraies données dans la base de test avant sa
+  fermeture au réseau : David tranche, **rien à déclarer**. Question close.
