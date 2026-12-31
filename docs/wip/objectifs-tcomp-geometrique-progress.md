@@ -10,13 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste et paquets validés ; 34 modèles neufs créés en brouillon en prod (`id` dans les fichiers), migration de rangement
-  `20261230194538` écrite et testée.
-- **Prochaine action** : PR mergée puis `db:migrate`, relecture dans `/dev/modeles`, publication, puis étape 4 (fichier des objectifs).
-- **En attente de David** : relire les 34 modèles (après `db:migrate`).
+- **État** : 34 modèles neufs publiés (2026-12-31) ; fichier des 18 objectifs généré, simulation à 0 refus.
+- **Prochaine action** : écriture des objectifs vérifiée en base, puis étape 5 (retrait des 6 séries, `retirer-series-remplacees.ts`).
+- **En attente de David** : écrire les objectifs, depuis le dépôt principal à jour :
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-geometrique.json --publier`.
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
   la loi binomiale : ne pas les modifier sur place. Ne plus relancer `g1.py` à `g4.py` une fois les `id` écrits sans vérifier qu'ils restent.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [loi binomiale, Tle complémentaire](../archive/wip/objectifs-tcomp-binomiale-progress.md).
@@ -172,3 +172,18 @@ Création des brouillons, par David, depuis ce worktree :
 ```bash
 cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-geometrique && for d in reconnaitre calculer esperance memoire; do pnpm tsx scripts/create-questions.ts --dir scripts/questions/tcomp-objectifs-geometrique-$d --publier; done
 ```
+
+Brouillons créés par David le 2026-12-30 (12 + 8 + 6 + 8). Migration de rangement : test rouge sans elle, vert avec ; audit de
+sécurité non bloquant ; appliquée en prod, 34 nœuds et 34 tags relus en base.
+
+## Relecture des 34 brouillons (validée par David le 2026-12-31)
+
+`https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd` (Probabilités). Simulation de
+publication verte : 12 + 8 + 6 + 8.
+
+## Étape 4 : le fichier des objectifs
+
+[`gen-objectifs.mts`](questions/objectifs-tcomp-geometrique/gen-objectifs.mts) `<racine> <sortie>` écrit
+`scripts/objectifs/chapitres/T_COMP-geometrique.json` : 18 objectifs, 34 modèles neufs tous utilisés, 18 déjà publiés. Il met
+d'office les 6 séries Applications et Problèmes dans `seriesRemplacees` : une proposition, à trancher avec David à l'étape 5.
+Un seul de leurs modèles n'est dans aucun objectif, `fea56448` ; le Bilan le garde.
