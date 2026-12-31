@@ -1,0 +1,320 @@
+{
+	"id": "c7187aa9-c868-47e5-a532-b4fd73dc39d4",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-370"
+	},
+	"title": "Probabilité et aire sur un graphique",
+	"description": "L'élève repère lui-même l'aire : à droite, entre deux valeurs, densité en deux segments.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ prend ses valeurs dans $[0\\,;{{b}}]$. Sa densité est $f(x)=\\dfrac{ 2x }{ {{eval:b^2}} }$.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.05 ; {{eval:2/b+0.1;d}}\ngrille: 1 ; {{eval:1/b;d}}\nf(x) = 2*x/{{eval:b^2}} sur [0 ; {{b}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Segment qui part de l'origine et monte jusqu'en {{b}}.\n```\n\nDonne la valeur exacte. $P(X\\geqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "t",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["t < b", "(t^2/b^2) != (2*t/b^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t^2/b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t^2/b^2}}",
+							"label": "Aire à gauche",
+							"message": "C'est $P(X\\leqslant {{t}})$, l'aire à gauche de ${{t}}$. On cherche l'aire à droite."
+						},
+						{
+							"answer": "{{eval:(b-t)/b}}",
+							"label": "Proportionnalité",
+							"message": "La densité n'est pas constante : la probabilité n'est pas proportionnelle à la longueur."
+						},
+						{
+							"answer": "{{eval:2*t/b^2}}",
+							"label": "Hauteur",
+							"message": "Tu as donné $f({{t}})$, une hauteur : une probabilité est une aire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche de ${{t}}$, l'aire est celle d'un triangle de base ${{t}}$ et de hauteur $f({{t}})={{eval:2*t/b^2}}$",
+					"$P(X\\leqslant {{t}})=\\dfrac{1}{2}\\times{{t}}\\times{{eval:2*t/b^2}}={{eval:t^2/b^2}}$",
+					"$P(X\\geqslant {{t}})=1-{{eval:t^2/b^2}}={{eval:1-t^2/b^2}}$"
+				]
+			},
+			"hint": "Repère d'abord, sur le graphique, le domaine dont l'aire est la probabilité cherchée."
+		},
+		{
+			"statement": "$X$ prend ses valeurs dans $[0\\,;{{b}}]$. Sa densité est $f(x)=\\dfrac{ 2x }{ {{eval:b^2}} }$.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.05 ; {{eval:2/b+0.1;d}}\ngrille: 1 ; {{eval:1/b;d}}\nf(x) = 2*x/{{eval:b^2}} sur [0 ; {{b}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Segment qui part de l'origine et monte jusqu'en {{b}}.\n```\n\nDonne la valeur exacte. $P({{s}}\\leqslant X\\leqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "s",
+					"expression": "1..2"
+				},
+				{
+					"name": "t",
+					"expression": "3..4"
+				}
+			],
+			"conditions": ["t < b", "(t^2/b^2) != ((t-s)/b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(t^2-s^2)/b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t^2/b^2}}",
+							"label": "Aire depuis 0",
+							"message": "Tu as pris l'aire depuis $0$ : retranche celle qui est à gauche de ${{s}}$."
+						},
+						{
+							"answer": "{{eval:(t-s)/b}}",
+							"label": "Proportionnalité",
+							"message": "La densité n'est pas constante : la probabilité n'est pas proportionnelle à la longueur."
+						},
+						{
+							"answer": "{{eval:(t-s)^2/b^2}}",
+							"label": "Triangle déplacé",
+							"message": "Entre ${{s}}$ et ${{t}}$, le domaine est un trapèze, pas un triangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche de ${{t}}$, l'aire du triangle vaut $\\dfrac{ {{t}}^2 }{ {{eval:b^2}} }$",
+					"À gauche de ${{s}}$, elle vaut $\\dfrac{ {{s}}^2 }{ {{eval:b^2}} }$",
+					"$P({{s}}\\leqslant X\\leqslant {{t}})=\\dfrac{ {{eval:t^2}}-{{eval:s^2}} }{ {{eval:b^2}} }={{eval:(t^2-s^2)/b^2}}$"
+				]
+			},
+			"hint": "Repère d'abord, sur le graphique, le domaine dont l'aire est la probabilité cherchée."
+		},
+		{
+			"statement": "$X$ prend ses valeurs dans $[0\\,;{{eval:2*c}}]$. Sa densité $f$ est formée de deux segments, et son maximum est $f({{c}})=\\dfrac{ 1 }{ {{c}} }$.\n\n```courbe\nx: -0.5 ; {{eval:2*c+1}}\ny: -0.05 ; {{eval:1/c+0.1;d}}\ngrille: 1 ; {{eval:1/c^2;d}}\nf(x) = x/{{eval:c^2}} sur [0 ; {{c}}]   bleu   nom=C_f\ng(x) = ({{eval:2*c}}-x)/{{eval:c^2}} sur [{{c}} ; {{eval:2*c}}]   bleu\ntaille: moyenne\ndescription: Densité en forme de toit, de sommet ({{c}} ; 1/{{c}}).\n```\n\nDonne la valeur exacte. $P(X\\geqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["t < c", "((2*c-t)/(2*c)) != (1-t^2/c^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t^2/(2*c^2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t^2/(2*c^2)}}",
+							"label": "Aire à gauche",
+							"message": "C'est $P(X\\leqslant {{t}})$, l'aire à gauche de ${{t}}$. On cherche l'aire à droite."
+						},
+						{
+							"answer": "{{eval:(2*c-t)/(2*c)}}",
+							"label": "Proportionnalité",
+							"message": "La densité n'est pas constante : la probabilité n'est pas proportionnelle à la longueur."
+						},
+						{
+							"answer": "{{eval:1-t^2/c^2}}",
+							"label": "Oubli du 2",
+							"message": "L'aire d'un triangle est la moitié du produit de la base par la hauteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le segment de gauche part de $0$ : $f({{t}})={{t}}\\times\\dfrac{ 1 }{ {{eval:c^2}} }={{eval:t/c^2}}$",
+					"$P(X\\leqslant {{t}})=\\dfrac{1}{2}\\times{{t}}\\times{{eval:t/c^2}}={{eval:t^2/(2*c^2)}}$",
+					"$P(X\\geqslant {{t}})=1-{{eval:t^2/(2*c^2)}}={{eval:1-t^2/(2*c^2)}}$"
+				]
+			},
+			"hint": "Repère d'abord, sur le graphique, le domaine dont l'aire est la probabilité cherchée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8",
+				"t": "1"
+			},
+			"answers": ["\\frac{63}{64}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire à gauche",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8",
+				"t": "1"
+			},
+			"answers": ["\\frac{1}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P(X\\leqslant 1)$, l'aire à gauche de $1$. On cherche l'aire à droite."
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8",
+				"t": "1"
+			},
+			"answers": ["\\frac{7}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La densité n'est pas constante : la probabilité n'est pas proportionnelle à la longueur."
+			}
+		},
+		{
+			"description": "Hauteur",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8",
+				"t": "1"
+			},
+			"answers": ["\\frac{1}{32}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $f\\left( 1 \\right)$, une hauteur : une probabilité est une aire."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"s": "1",
+				"t": "4"
+			},
+			"answers": ["\\frac{15}{64}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire depuis 0",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"s": "1",
+				"t": "4"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'aire depuis $0$ : retranche celle qui est à gauche de $1$."
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"s": "1",
+				"t": "4"
+			},
+			"answers": ["\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La densité n'est pas constante : la probabilité n'est pas proportionnelle à la longueur."
+			}
+		},
+		{
+			"description": "Triangle déplacé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"s": "1",
+				"t": "4"
+			},
+			"answers": ["\\frac{9}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $1$ et $4$, le domaine est un trapèze, pas un triangle."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"t": "3"
+			},
+			"answers": ["\\frac{41}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire à gauche",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"t": "3"
+			},
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P(X\\leqslant 3)$, l'aire à gauche de $3$. On cherche l'aire à droite."
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"t": "3"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La densité n'est pas constante : la probabilité n'est pas proportionnelle à la longueur."
+			}
+		},
+		{
+			"description": "Oubli du 2",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"t": "3"
+			},
+			"answers": ["\\frac{16}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié du produit de la base par la hauteur."
+			}
+		}
+	]
+}

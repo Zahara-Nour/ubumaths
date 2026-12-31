@@ -50,7 +50,8 @@
 							"label": "F(0) oublié",
 							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -94,7 +95,8 @@
 							"label": "F(0) oublié",
 							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -146,7 +148,8 @@
 							"label": "F(0) oublié",
 							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -323,6 +326,31 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"n": "3"
+			},
+			"answers": ["24{,}375"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "3"
+			},
+			"answers": ["0{,}125"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

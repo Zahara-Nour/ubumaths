@@ -159,8 +159,13 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Essai local refait après correction : `create-questions.ts --mettre-a-jour --publier`, sinon l'écran montre l'ancien texte.
 - Deux nombres autour de « : » dans une correction (« Exactement 4 : 3 échecs ») se lisent comme un rapport : écrire une phrase.
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
+- Correction qui réduit une fraction : `= …` seulement si `gcd(n,d)>1`, sinon l'élève lit « 7/11 = 7/11 ». Heure « 7 h 30 » : espaces
+  insécables. Graduation `1/n` d'un graphique : éviter n = 3, 6, 7, 9 (l'axe affiche 0,111111).
 - `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
+- Une réponse juste écrite autrement est refusée par défaut (`bad_form`), specs vertes. Énoncé sans forme imposée → `acceptDecimal`
+  sur la case (0,5 pour 1/2 ; David, 2026-12-31) ; réponse avec e, ln ou √ → `form: off` et `spaces: off`. Contrôler le lot et les
+  modèles repris : `pnpm tsx scripts/questions/sonde-ecritures.ts --dir <lot>`, puis `--chapitre <fichier>`.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une

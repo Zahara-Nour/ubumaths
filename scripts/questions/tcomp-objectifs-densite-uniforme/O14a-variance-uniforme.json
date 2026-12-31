@@ -1,0 +1,215 @@
+{
+	"id": "dd390ae9-6048-4404-9364-7d1aaf0093a8",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-374"
+	},
+	"title": "Calculer la variance d'une loi uniforme",
+	"description": "Valeur exacte, sur [a ; b].",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi uniforme sur $[{{a}}\\,;{{eval:a+l}}]$.\n\nDonne la valeur exacte. $V(X)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "l",
+					"expression": "3..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:l^2/12}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l/12}}",
+							"label": "Carré oublié",
+							"message": "Il manque le carré : $V(X)=\\dfrac{(b-a)^2}{12}$."
+						},
+						{
+							"answer": "{{eval:a+l/2}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance, le milieu de l'intervalle : on demande la variance."
+						},
+						{
+							"answer": "{{eval:(a+l)^2/12}}",
+							"label": "Borne seule",
+							"message": "La formule utilise la longueur de l'intervalle, pas la borne de droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur de l'intervalle est ${{l}}$",
+					"$V(X)=\\dfrac{ {{l}}^2 }{ 12 }={{eval:l^2/12}}$"
+				]
+			},
+			"hint": "La variance d'une loi uniforme ne dépend que de la longueur de l'intervalle."
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[-{{n}}\\,;{{m}}]$.\n\nDonne la valeur exacte. $V(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["m != n", "((n+m)/12) != ((m-n)^2/12)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+m)^2/12}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+m)/12}}",
+							"label": "Carré oublié",
+							"message": "Il manque le carré : $V(X)=\\dfrac{(b-a)^2}{12}$."
+						},
+						{
+							"answer": "{{eval:(m-n)^2/12}}",
+							"label": "Signe",
+							"message": "La longueur est ${{m}}-(-{{n}})$ : soustraire $-{{n}}$, c'est ajouter ${{n}}$."
+						},
+						{
+							"answer": "{{eval:(m-n)/2}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance, le milieu de l'intervalle : on demande la variance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur de l'intervalle est ${{m}}-(-{{n}})={{eval:n+m}}$",
+					"$V(X)=\\dfrac{ {{eval:n+m}}^2 }{ 12 }={{eval:(n+m)^2/12}}$"
+				]
+			},
+			"hint": "La variance d'une loi uniforme ne dépend que de la longueur de l'intervalle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"l": "9"
+			},
+			"answers": ["\\frac{27}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"l": "9"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le carré : $V(X)=\\dfrac{(b-a)^2}{12}$."
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"l": "9"
+			},
+			"answers": ["\\frac{17}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance, le milieu de l'intervalle : on demande la variance."
+			}
+		},
+		{
+			"description": "Borne seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"l": "9"
+			},
+			"answers": ["\\frac{169}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule utilise la longueur de l'intervalle, pas la borne de droite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "3"
+			},
+			"answers": ["\\frac{16}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "3"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le carré : $V(X)=\\dfrac{(b-a)^2}{12}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "3"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur est $3 - \\left( -5 \\right)$ : soustraire $-5$, c'est ajouter $5$."
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance, le milieu de l'intervalle : on demande la variance."
+			}
+		}
+	]
+}

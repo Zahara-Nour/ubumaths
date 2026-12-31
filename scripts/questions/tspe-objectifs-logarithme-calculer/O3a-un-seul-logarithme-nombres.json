@@ -58,7 +58,8 @@
 							"label": "Division oubliée",
 							"message": "Il reste à diviser par ${{c}}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -105,7 +106,8 @@
 							"label": "Produit",
 							"message": "Une différence de logarithmes est le logarithme d'un quotient."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -148,7 +150,8 @@
 							"label": "Moitié",
 							"message": "$\\dfrac{1}{2}\\ln A$ est le logarithme de $\\sqrt{A}$, pas de la moitié de $A$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -328,6 +331,19 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "$\\dfrac{1}{2}\\ln A$ est le logarithme de $\\sqrt{A}$, pas de la moitié de $A$."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["0{,}875"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

@@ -42,7 +42,8 @@
 							"label": "Sinus à la place",
 							"message": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:v*({{if:t==1|4/5|{{if:t==2|3/5|{{if:t==3|12/13|{{if:t==4|5/13|{{if:t==5|15/17|24/25}}}}}}}}}})}}",
@@ -57,7 +58,8 @@
 							"label": "Cosinus à la place",
 							"message": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -100,7 +102,8 @@
 							"label": "Sinus à la place",
 							"message": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:v*{{if:t==1|0.8|{{if:t==2|0.6|{{if:t==3|0.96|0.28}}}}}};d}}",
@@ -115,7 +118,8 @@
 							"label": "Cosinus à la place",
 							"message": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -265,6 +269,19 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"u": "-1",
+				"v": "-1"
+			},
+			"answers": ["0{,}6", "-\\dfrac{4}{5}"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

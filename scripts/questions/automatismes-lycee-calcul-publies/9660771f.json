@@ -31,10 +31,12 @@
 							"answer": "{{eval:((p)-(r))/((q)*(s))}}",
 							"message": "Avec le dénominateur commun, il faut aussi multiplier chaque numérateur."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
-					"expectedAnswer": "{{t}}"
+					"expectedAnswer": "{{t}}",
+					"acceptDecimal": true
 				}
 			],
 			"statement": "On veut comparer $a=\\dfrac{ {{p}} }{ {{q}} }$ et $b=\\dfrac{ {{r}} }{ {{s}} }$ en calculant leur différence.\n\n$$a-b=?$$\n\nOn en déduit :\n\n```choix\nmelanger: non\n- $a<b$\n- $a>b$\n- $a=b$\n```",
@@ -97,10 +99,12 @@
 							"answer": "-{{k}}",
 							"message": "Revois le signe : dans $A - B$, le terme du milieu est négatif."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
-					"expectedAnswer": "0"
+					"expectedAnswer": "0",
+					"acceptDecimal": true
 				}
 			],
 			"statement": "Pour tout réel $x$, on pose $A=x^2+{{eval:(k)^2}}$ et $B={{eval:2*(k)}}x$.\n\nComplète :\n\n$$A-B=(x-?)^2$$\n\nOn en déduit que, pour tout réel $x$ :\n\n```choix\nmelanger: non\n- $A\\geqslant B$\n- $A\\leqslant B$\n- cela dépend de $x$\n```",
@@ -134,10 +138,12 @@
 							"answer": "{{eval:(p)+(q)}}-2\\sqrt{ {{n}} }",
 							"message": "Un signe moins devant une parenthèse change le signe de chaque terme, le nombre aussi."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
-					"expectedAnswer": "{{t}}"
+					"expectedAnswer": "{{t}}",
+					"acceptDecimal": true
 				}
 			],
 			"statement": "On veut comparer $a={{p}}-\\sqrt{ {{n}} }$ et $b={{q}}+\\sqrt{ {{n}} }$ en calculant leur différence.\n\n$$a-b=?$$\n\nOn en déduit :\n\n```choix\nmelanger: non\n- $a<b$\n- $a>b$\n- $a=b$\n```",
@@ -203,7 +209,8 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{t}}"
+					"expectedAnswer": "{{t}}",
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -579,6 +586,20 @@
 				"status": "incorrect"
 			},
 			"answers": ["2"]
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"q": "8",
+				"p": "5",
+				"s": "5",
+				"r": "4"
+			},
+			"answers": ["-0{,}175", "0"],
+			"expected": {
+				"status": "correct"
+			}
 		}
 	]
 }

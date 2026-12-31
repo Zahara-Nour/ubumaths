@@ -13,6 +13,7 @@
 	"shared": {
 		"cleanCoefficients": true
 	},
+	"options": {},
 	"variations": [
 		{
 			"statement": "Soient $f$ et $g$ les fonctions définies par $f(x)=x^2{{r;+}}$ et $g(x)={{if:c==1||{{if:c==-1|-|{{c}}}}}}x{{r;+}}$. On considère le domaine compris entre les deux courbes et les droites d'équations $x=0$ et $x={{b}}$.\n\nAire du domaine (en unités d'aire, valeur exacte) : $?$",
@@ -50,7 +51,8 @@
 							"label": "Un seul morceau",
 							"message": "C'est l'aire d'un seul des deux morceaux : les courbes se croisent dans l'intervalle."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -98,7 +100,8 @@
 							"label": "Un seul morceau",
 							"message": "C'est l'aire d'un seul des deux morceaux : les courbes se croisent dans l'intervalle."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -235,11 +238,5 @@
 				"status": "correct"
 			}
 		}
-	],
-	"options": {
-		"constraints": {
-			"form": "off",
-			"spaces": "off"
-		}
-	}
+	]
 }

@@ -44,7 +44,8 @@
 							"label": "Termes ajoutés",
 							"message": "Développe : $x$ est multiplié seulement par le nombre placé devant la parenthèse."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{p}}",
@@ -59,7 +60,8 @@
 							"label": "Terme oublié",
 							"message": "En développant, un autre terme sans $x$ apparaît."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -100,7 +102,8 @@
 							"label": "Division oubliée",
 							"message": "Tout le numérateur est divisé : le terme en $x$ aussi."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{q}}",
@@ -110,7 +113,8 @@
 							"label": "Division oubliée",
 							"message": "Tout le numérateur est divisé : le terme sans $x$ aussi."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -159,7 +163,8 @@
 							"label": "Termes ajoutés",
 							"message": "Il y a un signe « moins » devant la parenthèse."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{p}}",
@@ -169,7 +174,8 @@
 							"label": "Signe dans la parenthèse",
 							"message": "Le signe « moins » change le signe de tous les termes de la parenthèse."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -333,6 +339,19 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Le signe « moins » change le signe de tous les termes de la parenthèse."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-9",
+				"d": "4",
+				"q": "5"
+			},
+			"answers": ["-2{,}25", "5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

@@ -51,36 +51,6 @@
 			]
 		},
 		{
-			"id": "021f08ec-eaa9-47da-9146-edb784042284",
-			"title": "Term Comp · Densité et probabilité · Applications",
-			"series_type": "applications",
-			"notion": "densité et aire",
-			"notion_node_id": "dffd548b-4a55-4631-b468-8d2c3f5286b6",
-			"group_name": "Densité et probabilité",
-			"part_name": "Lois à densité",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Loi à densité : constante de normalisation",
-					"templateId": "3cfcc718-445a-42f5-8d5e-fe4d8339f4bf",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Loi à densité : probabilité = aire sous la courbe",
-					"templateId": "6b26aba3-ed27-43e3-97b9-3c6716b09975",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Loi à densité : une probabilité par une intégrale",
-					"templateId": "720d9824-67cd-4cbe-8d18-8f7ad1bd6d56",
-					"quantity": 4,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "153e6b44-fa62-4461-8598-c548e916569c",
 			"title": "Term Comp · Fonction de répartition · Cours",
 			"series_type": "course",
@@ -102,25 +72,6 @@
 					"templateId": "f5635e02-6e69-40b8-a00e-235ca68e066e",
 					"quantity": 1,
 					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "b15f3eb3-9398-43ea-97e2-4e72472e40c5",
-			"title": "Term Comp · Fonction de répartition · Applications",
-			"series_type": "applications",
-			"notion": "fonction de répartition",
-			"notion_node_id": "c9e0c49a-85f8-4534-b0dc-d7d81f44f6fe",
-			"group_name": "Fonction de répartition",
-			"part_name": "Lois à densité",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "La fonction de répartition F(x) = P(X ⩽ x)",
-					"templateId": "402235c3-5517-4375-ba79-3e6a792629ab",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [1, 2, 3]
 				}
 			]
 		},
@@ -150,24 +101,6 @@
 					"modele": "Cours : espérance et variance d'une loi à densité (carte)",
 					"templateId": "e79af423-a711-4328-9481-94bdedaace17",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "df0385da-5b58-4f56-8ace-a8934d110cf0",
-			"title": "Term Comp · Espérance et variance · Applications",
-			"series_type": "applications",
-			"notion": "espérance et variance",
-			"notion_node_id": "d3759728-d642-4de7-b01a-7c794281feed",
-			"group_name": "Espérance et variance",
-			"part_name": "Lois à densité",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Espérance d'une loi à densité par une intégrale",
-					"templateId": "df88eea9-eb08-427a-9d19-6037a481ad40",
-					"quantity": 3,
 					"delay": 0
 				}
 			]
@@ -275,68 +208,6 @@
 					"modele": "Cours : la loi uniforme sur [a ; b] (choix)",
 					"templateId": "46865530-787a-4fb4-8b43-9acd1e06d01b",
 					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "4a43182f-e86b-40d7-8bed-999832b20d16",
-			"title": "Term Comp · Loi uniforme sur [a ; b] · Applications",
-			"series_type": "applications",
-			"notion": "loi uniforme continue",
-			"notion_node_id": "81dc08e8-71fe-4efa-a421-dc1d75fbd611",
-			"group_name": "Loi uniforme sur [a ; b]",
-			"part_name": "Loi uniforme sur [a ; b]",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "La densité de la loi uniforme",
-					"templateId": "dcb2ce9c-0fcf-4b5c-9794-6ec4e11a182b",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 2]
-				},
-				{
-					"modele": "Loi uniforme sur [a ; b] : probabilités",
-					"templateId": "89e16891-1301-4b1c-af75-a8f03ba0dcdb",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Loi uniforme sur [0 ; b] : fonction de répartition",
-					"templateId": "d9ac0141-321b-47a0-abf4-8be4f710b0e1",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "La variance de la loi uniforme",
-					"templateId": "7e7533e9-9c12-4626-8310-c6061ab6d907",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [1, 2, 3]
-				}
-			]
-		},
-		{
-			"id": "e386cec0-820d-4fc7-a4ca-0d735f303d79",
-			"title": "Term Comp · Loi uniforme sur [a ; b] · Problèmes",
-			"series_type": "problems",
-			"notion": "loi uniforme continue",
-			"notion_node_id": "81dc08e8-71fe-4efa-a421-dc1d75fbd611",
-			"group_name": "Loi uniforme sur [a ; b]",
-			"part_name": "Loi uniforme sur [a ; b]",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Loi uniforme sur [a ; b] : temps d'attente moyen",
-					"templateId": "441d7ed2-54b2-4100-a26c-25ff1913fc33",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : temps d'attente et loi uniforme",
-					"templateId": "3d3327df-4f2c-4fca-869b-e7514705b61d",
-					"quantity": 4,
 					"delay": 0
 				}
 			]
@@ -479,68 +350,6 @@
 					"modele": "Cours : la loi exponentielle (choix)",
 					"templateId": "b49baba0-ba41-4982-b385-39fdb75626e0",
 					"quantity": 4,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "ac506bea-2c5b-4df7-bf39-ae660c64caba",
-			"title": "Term Comp · Loi exponentielle · Applications",
-			"series_type": "applications",
-			"notion": "loi exponentielle",
-			"notion_node_id": "a91e2bf0-3a85-497e-9b85-08ca2f92f3a8",
-			"group_name": "Loi exponentielle",
-			"part_name": "Loi exponentielle",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "La densité de la loi exponentielle",
-					"templateId": "ee932813-f9e4-470e-b950-43807b92cfdc",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [1, 2, 3]
-				},
-				{
-					"modele": "La fonction de répartition de la loi exponentielle",
-					"templateId": "970c2469-e0d4-4da5-84f4-a4f9fc547cdf",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [1, 2, 3, 4]
-				},
-				{
-					"modele": "Loi exponentielle : probabilités",
-					"templateId": "c6b5894c-c753-4dc4-b92b-18702b1f1f81",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "03f48395-8d0b-450e-aa12-4cfbf0e99922",
-			"title": "Term Comp · Loi exponentielle · Problèmes",
-			"series_type": "problems",
-			"notion": "loi exponentielle",
-			"notion_node_id": "a91e2bf0-3a85-497e-9b85-08ca2f92f3a8",
-			"group_name": "Loi exponentielle",
-			"part_name": "Loi exponentielle",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Loi exponentielle : durée moyenne",
-					"templateId": "63ee5d66-5623-4020-9be4-babbe6df97e6",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Loi exponentielle : absence de mémoire",
-					"templateId": "88202a40-9bce-48f8-8c2c-6e1266e92a26",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : durée de vie et loi exponentielle",
-					"templateId": "01a856f8-fd5d-4354-a2e9-5d80d74ece45",
-					"quantity": 5,
 					"delay": 0
 				}
 			]

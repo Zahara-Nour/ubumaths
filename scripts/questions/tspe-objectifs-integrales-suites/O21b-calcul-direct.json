@@ -42,7 +42,8 @@
 							"label": "Signe",
 							"message": "Une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$, et la valeur en $1$ se retranche."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -85,7 +86,8 @@
 							"label": "Facteur oublié",
 							"message": "Dérive ta primitive de $\\mathrm{e}^{ -{{a}}x }$ : le facteur n'est pas le bon."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -119,7 +121,8 @@
 							"label": "Limite finie",
 							"message": "Une primitive de $\\dfrac{1}{x}$ est $\\ln$ : que vaut la limite de $\\ln n$ ?"
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -263,6 +266,18 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Une primitive de $\\dfrac{1}{x}$ est $\\ln$ : que vaut la limite de $\\ln n$ ?"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "4"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

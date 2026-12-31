@@ -1,0 +1,196 @@
+{
+	"id": "9d117523-81a8-4bad-a69b-3f891d94ce77",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-376"
+	},
+	"title": "Paramètre et durée moyenne d'une loi exponentielle : entrainement",
+	"description": "Du paramètre à l'espérance, puis de l'espérance au paramètre.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi exponentielle de paramètre $\\lambda={{eval:k/100;d}}$.\n\nDonne la valeur exacte. $E(X)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|4|5|8|10|20|25|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100/k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/100}}",
+							"label": "λ = E(X)",
+							"message": "Tu as recopié le paramètre : l'espérance en est l'inverse."
+						},
+						{
+							"answer": "{{eval:10/k}}",
+							"label": "Virgule",
+							"message": "Vérifie la place de la virgule : le paramètre fois l'espérance vaut $1$."
+						},
+						{
+							"answer": "{{eval:10000/k^2}}",
+							"label": "Carré",
+							"message": "Il n'y a pas de carré dans l'espérance d'une loi exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$E(X)=\\dfrac{ 1 }{ \\lambda }=\\dfrac{ 1 }{ {{eval:k/100;d}} }={{eval:100/k}}$"]
+			},
+			"hint": "Pour une loi exponentielle, $E(X)=\\dfrac{1}{\\lambda}$."
+		},
+		{
+			"statement": "$X$ suit une loi exponentielle. Son espérance est $E(X)={{m}}$.\n\nDonne la valeur exacte. $\\lambda=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|4|5|8|10|20|25|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/m;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m}}",
+							"label": "λ = E(X)",
+							"message": "Tu as confondu le paramètre et la durée moyenne : l'un est l'inverse de l'autre."
+						},
+						{
+							"answer": "{{eval:10/m}}",
+							"label": "Virgule",
+							"message": "Vérifie la place de la virgule : le paramètre fois la durée moyenne vaut $1$."
+						},
+						{
+							"answer": "{{eval:round(1000000*ln(2)/m)/1000000}}",
+							"label": "Durée médiane",
+							"message": "Le facteur $\\ln(2)$ sert pour la durée médiane, pas pour la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=\\dfrac{ 1 }{ \\lambda }={{m}}$",
+					"$\\lambda=\\dfrac{ 1 }{ {{m}} }={{eval:1/m;d}}$"
+				]
+			},
+			"hint": "Pour une loi exponentielle, $E(X)=\\dfrac{1}{\\lambda}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "λ = E(X)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le paramètre : l'espérance en est l'inverse."
+			}
+		},
+		{
+			"description": "Virgule",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la place de la virgule : le paramètre fois l'espérance vaut $1$."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de carré dans l'espérance d'une loi exponentielle."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20"
+			},
+			"answers": ["0{,}05"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "λ = E(X)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu le paramètre et la durée moyenne : l'un est l'inverse de l'autre."
+			}
+		},
+		{
+			"description": "Virgule",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la place de la virgule : le paramètre fois la durée moyenne vaut $1$."
+			}
+		},
+		{
+			"description": "Durée médiane",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20"
+			},
+			"answers": ["\\frac{34657}{1000000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $\\ln(2)$ sert pour la durée médiane, pas pour la moyenne."
+			}
+		}
+	]
+}

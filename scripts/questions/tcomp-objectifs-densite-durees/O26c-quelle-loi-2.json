@@ -1,0 +1,201 @@
+{
+	"id": "7865c410-d481-434b-8673-564c0de9c0ae",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-312"
+	},
+	"title": "Uniforme, exponentielle ou aucune des deux ? Cas 2",
+	"description": "Même question et mêmes choix : uniforme, exponentielle, ni l'une ni l'autre.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un atome radioactif ne vieillit pas : ses chances de se désintégrer dans l'heure qui vient ne dépendent pas de son âge. $X$ est sa durée de vie, en heures.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Uniforme à tort",
+							"message": "$X$ n'a pas de valeur maximale : elle ne peut pas suivre une loi uniforme sur un intervalle."
+						},
+						{
+							"answer": "2",
+							"label": "Exponentielle non vue",
+							"message": "La durée déjà écoulée ne change rien à la suite : c'est l'absence de mémoire, donc une loi exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'âge de l'atome ne change pas ses chances de durer encore.",
+					"C'est une durée sans mémoire : $X$ suit une loi exponentielle."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		},
+		{
+			"statement": "Dans un standard, le temps déjà passé à attendre ne change pas les chances de recevoir un appel dans la minute qui suit. $X$ est la durée, en minutes, entre deux appels.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Uniforme à tort",
+							"message": "$X$ n'a pas de valeur maximale : elle ne peut pas suivre une loi uniforme sur un intervalle."
+						},
+						{
+							"answer": "2",
+							"label": "Exponentielle non vue",
+							"message": "La durée déjà écoulée ne change rien à la suite : c'est l'absence de mémoire, donc une loi exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'attente déjà écoulée ne change pas les chances pour la suite.",
+					"C'est une durée sans mémoire : $X$ suit une loi exponentielle."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		},
+		{
+			"statement": "Un capteur tombe en panne seulement à cause de chocs imprévisibles : un capteur ancien a autant de chances de durer encore un an qu'un neuf. $X$ est sa durée de vie, en années.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Uniforme à tort",
+							"message": "$X$ n'a pas de valeur maximale : elle ne peut pas suivre une loi uniforme sur un intervalle."
+						},
+						{
+							"answer": "2",
+							"label": "Exponentielle non vue",
+							"message": "La durée déjà écoulée ne change rien à la suite : c'est l'absence de mémoire, donc une loi exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un capteur ancien se comporte comme un neuf.",
+					"C'est une durée sans mémoire : $X$ suit une loi exponentielle."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Uniforme à tort",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ n'a pas de valeur maximale : elle ne peut pas suivre une loi uniforme sur un intervalle."
+			}
+		},
+		{
+			"description": "Exponentielle non vue",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée déjà écoulée ne change rien à la suite : c'est l'absence de mémoire, donc une loi exponentielle."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Uniforme à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ n'a pas de valeur maximale : elle ne peut pas suivre une loi uniforme sur un intervalle."
+			}
+		},
+		{
+			"description": "Exponentielle non vue",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée déjà écoulée ne change rien à la suite : c'est l'absence de mémoire, donc une loi exponentielle."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Uniforme à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ n'a pas de valeur maximale : elle ne peut pas suivre une loi uniforme sur un intervalle."
+			}
+		},
+		{
+			"description": "Exponentielle non vue",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée déjà écoulée ne change rien à la suite : c'est l'absence de mémoire, donc une loi exponentielle."
+			}
+		}
+	]
+}

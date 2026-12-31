@@ -1,0 +1,502 @@
+{
+	"migration": "supabase/migrations/20261231011308_questions_tcomp_objectifs_densite_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "6d303f71-9059-4b34-97e4-dd47e427502d",
+			"title": "Loi à densité ou loi discrète : entrainement",
+			"fichier": "tcomp-objectifs-densite-probabilites/O01a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-308"]
+		},
+		{
+			"id": "82f8966b-14bf-4d47-994e-02353c7564e7",
+			"title": "Quelles grandeurs suivent une loi à densité ?",
+			"fichier": "tcomp-objectifs-densite-probabilites/O01b-cocher-les-lois-a-densite.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-308"]
+		},
+		{
+			"id": "5efa8a6e-d3a7-4b95-964a-16aa1dc50484",
+			"title": "Est-ce une densité ? Entrainement",
+			"fichier": "tcomp-objectifs-densite-probabilites/O02a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-314"]
+		},
+		{
+			"id": "1d6eee02-b0a1-41b0-aafe-d20b81146022",
+			"title": "Est-ce une densité ? Cas 1",
+			"fichier": "tcomp-objectifs-densite-probabilites/O02b-densite-ou-non-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-314"]
+		},
+		{
+			"id": "71165d22-11d0-4f2a-bc4d-cc458624fc5b",
+			"title": "Est-ce une densité ? Cas 2",
+			"fichier": "tcomp-objectifs-densite-probabilites/O02c-densite-ou-non-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-314"]
+		},
+		{
+			"id": "6db97f46-71e2-4c19-a7bc-a5e8b7e21eb2",
+			"title": "Est-ce une densité ? Cas 3",
+			"fichier": "tcomp-objectifs-densite-probabilites/O02d-densite-ou-non-3.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-314"]
+		},
+		{
+			"id": "2b02d9e5-e4ae-4746-990a-88eefe131065",
+			"title": "Trouver k pour avoir une densité : entrainement",
+			"fichier": "tcomp-objectifs-densite-probabilites/O03a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-314"]
+		},
+		{
+			"id": "08d9a47c-d0d6-4ca1-9ceb-84ccd1e40925",
+			"title": "Trouver k pour avoir une densité",
+			"fichier": "tcomp-objectifs-densite-probabilites/O03b-trouver-k.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-314"]
+		},
+		{
+			"id": "504d3c41-94e7-4d1e-9fef-457e0bd8b107",
+			"title": "Probabilité et aire sur un graphique : entrainement",
+			"fichier": "tcomp-objectifs-densite-probabilites/O04a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-370"]
+		},
+		{
+			"id": "c7187aa9-c868-47e5-a532-b4fd73dc39d4",
+			"title": "Probabilité et aire sur un graphique",
+			"fichier": "tcomp-objectifs-densite-probabilites/O04b-aire-a-reperer.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-370"]
+		},
+		{
+			"id": "16f66c86-28c9-493f-88ba-b47f1b6c1b59",
+			"title": "Probabilité par la formule de la densité : cas 1",
+			"fichier": "tcomp-objectifs-densite-probabilites/O05a-par-la-formule-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-315"]
+		},
+		{
+			"id": "5563f0af-349e-4059-bff4-1ee0e9f02123",
+			"title": "Probabilité par la formule de la densité : cas 2",
+			"fichier": "tcomp-objectifs-densite-probabilites/O05b-par-la-formule-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-315"]
+		},
+		{
+			"id": "db688514-272d-4fa2-8c44-40cc58e1e7bb",
+			"title": "Probabilité par la formule de la densité : cas 3",
+			"fichier": "tcomp-objectifs-densite-probabilites/O05c-par-la-formule-3.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-315"]
+		},
+		{
+			"id": "fb23c4ba-cfad-4a90-bad0-2fd0986006cd",
+			"title": "Probabilité par la fonction de répartition : cas 1",
+			"fichier": "tcomp-objectifs-densite-repartition/O06a-repartition-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "fonction de répartition",
+			"points": ["TCOMP-309"]
+		},
+		{
+			"id": "c512393f-7a32-47a6-bc26-5667aa7744a3",
+			"title": "Probabilité par la fonction de répartition : cas 2",
+			"fichier": "tcomp-objectifs-densite-repartition/O06b-repartition-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "fonction de répartition",
+			"points": ["TCOMP-309"]
+		},
+		{
+			"id": "46d3254e-8291-4414-85cf-f14449e74b64",
+			"title": "Trouver la fonction de répartition : entrainement",
+			"fichier": "tcomp-objectifs-densite-repartition/O07a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "fonction de répartition",
+			"points": ["TCOMP-309"]
+		},
+		{
+			"id": "464b0fd7-ec88-48a3-bd96-fc28f0aedde2",
+			"title": "Trouver la fonction de répartition : cas 1",
+			"fichier": "tcomp-objectifs-densite-repartition/O07b-trouver-la-repartition-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "fonction de répartition",
+			"points": ["TCOMP-309"]
+		},
+		{
+			"id": "f9696fca-8c69-41ae-8a5b-6f0a1bbcfb18",
+			"title": "Trouver la fonction de répartition : cas 2",
+			"fichier": "tcomp-objectifs-densite-repartition/O07c-trouver-la-repartition-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "fonction de répartition",
+			"points": ["TCOMP-309"]
+		},
+		{
+			"id": "4d1e3328-aa4e-401d-bac8-2f78c31143ba",
+			"title": "Écrire l'espérance avec une intégrale",
+			"fichier": "tcomp-objectifs-densite-repartition/O08a-ecrire-l-esperance.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "espérance et variance",
+			"points": ["TCOMP-310"]
+		},
+		{
+			"id": "ed2410c1-5802-4fb9-87d7-11c5444e6533",
+			"title": "Écrire la variance avec une intégrale",
+			"fichier": "tcomp-objectifs-densite-repartition/O08b-ecrire-la-variance.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "espérance et variance",
+			"points": ["TCOMP-371"]
+		},
+		{
+			"id": "7c13904a-d64b-46c6-9e2c-45748ae7bff7",
+			"title": "Calculer l'espérance d'une loi à densité : entrainement",
+			"fichier": "tcomp-objectifs-densite-repartition/O09a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "espérance et variance",
+			"points": ["TCOMP-316"]
+		},
+		{
+			"id": "28f31dad-d9e8-4a51-8ec0-c6c912d56357",
+			"title": "Calculer l'espérance d'une loi à densité",
+			"fichier": "tcomp-objectifs-densite-repartition/O09b-calculer-l-esperance.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "espérance et variance",
+			"points": ["TCOMP-316"]
+		},
+		{
+			"id": "53c841a8-c77c-4075-9ade-0381174d0972",
+			"title": "Donner la densité d'une loi uniforme",
+			"fichier": "tcomp-objectifs-densite-uniforme/O10-densite-uniforme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-311"]
+		},
+		{
+			"id": "805bb1f1-af6a-4541-89a1-4e4347df97a2",
+			"title": "Fonction de répartition d'une loi uniforme : entrainement",
+			"fichier": "tcomp-objectifs-densite-uniforme/O11a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-372"]
+		},
+		{
+			"id": "03f04cbc-b559-4e0a-9a23-f77a5f7e4d32",
+			"title": "Donner la fonction de répartition d'une loi uniforme",
+			"fichier": "tcomp-objectifs-densite-uniforme/O11b-repartition-uniforme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-372"]
+		},
+		{
+			"id": "df57a5da-c99f-472f-98d5-11ecefb6811b",
+			"title": "Probabilité avec une loi uniforme sur [a ; b] : cas 1",
+			"fichier": "tcomp-objectifs-densite-uniforme/O12a-probabilite-uniforme-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-372"]
+		},
+		{
+			"id": "17af6860-4541-440e-ab5a-6a7e7e3a624d",
+			"title": "Probabilité avec une loi uniforme sur [a ; b] : cas 2",
+			"fichier": "tcomp-objectifs-densite-uniforme/O12b-probabilite-uniforme-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-372"]
+		},
+		{
+			"id": "6388f183-1c3e-4c49-a7f9-808e0fcd39d8",
+			"title": "Espérance d'une loi uniforme sur [a ; b] : entrainement",
+			"fichier": "tcomp-objectifs-densite-uniforme/O13a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-373"]
+		},
+		{
+			"id": "dd390ae9-6048-4404-9364-7d1aaf0093a8",
+			"title": "Calculer la variance d'une loi uniforme",
+			"fichier": "tcomp-objectifs-densite-uniforme/O14a-variance-uniforme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-374"]
+		},
+		{
+			"id": "456d5ec2-9e4d-46c6-8300-1cf42221e615",
+			"title": "Calculer l'écart type d'une loi uniforme",
+			"fichier": "tcomp-objectifs-densite-uniforme/O14b-ecart-type-uniforme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-374"]
+		},
+		{
+			"id": "1fbe4e46-7dbb-44fa-bd20-654a7f8d86d6",
+			"title": "Problème de temps d'attente et loi uniforme : cas 1",
+			"fichier": "tcomp-objectifs-densite-uniforme/O15a-probleme-uniforme-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-372"]
+		},
+		{
+			"id": "83250667-8ebd-49c7-9da7-2bba30522152",
+			"title": "Problème de temps d'attente et loi uniforme : cas 2",
+			"fichier": "tcomp-objectifs-densite-uniforme/O15b-probleme-uniforme-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-372"]
+		},
+		{
+			"id": "f7f4bd9d-8b12-4889-8f09-ed1bf28bd2d3",
+			"title": "Trouver le paramètre d'une loi exponentielle : cas 1",
+			"fichier": "tcomp-objectifs-densite-exponentielle/O16a-parametre-par-la-formule.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		},
+		{
+			"id": "cb72c461-66d0-4537-bc4a-2bd4d638bd4a",
+			"title": "Trouver le paramètre d'une loi exponentielle : cas 2",
+			"fichier": "tcomp-objectifs-densite-exponentielle/O16b-parametre-par-la-courbe.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		},
+		{
+			"id": "aa4b76b4-aa09-40f4-bd9a-867e8d63320c",
+			"title": "Écrire la densité d'une loi exponentielle",
+			"fichier": "tcomp-objectifs-densite-exponentielle/O17a-ecrire-la-densite.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		},
+		{
+			"id": "19199937-edc0-46ea-b7a6-e8e71bcc1029",
+			"title": "Écrire la fonction de répartition d'une loi exponentielle",
+			"fichier": "tcomp-objectifs-densite-exponentielle/O17b-ecrire-la-repartition.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		},
+		{
+			"id": "e215cab9-3eb9-4146-87bd-4451b3a1d038",
+			"title": "Loi exponentielle : avant une date donnée",
+			"fichier": "tcomp-objectifs-densite-exponentielle/O18-au-plus-t.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		},
+		{
+			"id": "39782ac9-f158-4ba9-98f7-0f11dae93b95",
+			"title": "Loi exponentielle : après une date donnée",
+			"fichier": "tcomp-objectifs-densite-exponentielle/O19-plus-de-t.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		},
+		{
+			"id": "43878348-088b-43c4-9d01-16ba67951647",
+			"title": "Loi exponentielle, entre deux dates : entrainement",
+			"fichier": "tcomp-objectifs-densite-exponentielle/O20a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		},
+		{
+			"id": "81e85e5f-28d2-4a90-9017-f09d1bdd24a6",
+			"title": "Loi exponentielle : entre deux dates",
+			"fichier": "tcomp-objectifs-densite-exponentielle/O20b-entre-s-et-t.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		},
+		{
+			"id": "9d117523-81a8-4bad-a69b-3f891d94ce77",
+			"title": "Paramètre et durée moyenne d'une loi exponentielle : entrainement",
+			"fichier": "tcomp-objectifs-densite-exponentielle/O21a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-376"]
+		},
+		{
+			"id": "907f31e6-e758-4d03-a00d-1d5dbc9feffe",
+			"title": "Retrouver le paramètre à partir de la durée moyenne",
+			"fichier": "tcomp-objectifs-densite-exponentielle/O22-retrouver-le-parametre.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-376"]
+		},
+		{
+			"id": "7f591d72-ecd2-4d7a-80d2-5685ab514dde",
+			"title": "Trouver le paramètre à partir d'une probabilité : cas 1",
+			"fichier": "tcomp-objectifs-densite-durees/O23a-parametre-par-probabilite-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		},
+		{
+			"id": "ae5d0e22-5803-47f1-866a-04db878357e6",
+			"title": "Trouver le paramètre à partir d'une probabilité : cas 2",
+			"fichier": "tcomp-objectifs-densite-durees/O23b-parametre-par-probabilite-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		},
+		{
+			"id": "23d8b16f-8b23-4d20-897f-5e0e997477db",
+			"title": "Trouver une durée à partir d'une probabilité : entrainement",
+			"fichier": "tcomp-objectifs-densite-durees/O24a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		},
+		{
+			"id": "78667565-82dc-4c15-ba85-0fdcc40a1d20",
+			"title": "Trouver une durée à partir d'une probabilité : cas 1",
+			"fichier": "tcomp-objectifs-densite-durees/O24b-duree-mediane.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		},
+		{
+			"id": "dcf18bf2-755c-4b97-a6df-437df7b8f065",
+			"title": "Trouver une durée à partir d'une probabilité : cas 2",
+			"fichier": "tcomp-objectifs-densite-durees/O24c-autre-probabilite.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		},
+		{
+			"id": "d9c8ea3e-34a8-4e33-9a63-c8ca0fe99c51",
+			"title": "Durer encore, sachant la durée déjà écoulée : entrainement",
+			"fichier": "tcomp-objectifs-densite-durees/O25a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-313"]
+		},
+		{
+			"id": "730c1b40-faa0-412a-8f23-fc894e1da164",
+			"title": "Durer encore, sachant la durée déjà écoulée",
+			"fichier": "tcomp-objectifs-densite-durees/O25b-durer-encore.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-313"]
+		},
+		{
+			"id": "a0e6d56c-a421-46b7-92e4-d72b080593c3",
+			"title": "Uniforme, exponentielle ou aucune des deux : entrainement",
+			"fichier": "tcomp-objectifs-densite-durees/O26a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		},
+		{
+			"id": "778b68bb-c406-477f-952f-e59a207ad85d",
+			"title": "Uniforme, exponentielle ou aucune des deux ? Cas 1",
+			"fichier": "tcomp-objectifs-densite-durees/O26b-quelle-loi-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-311"]
+		},
+		{
+			"id": "7865c410-d481-434b-8673-564c0de9c0ae",
+			"title": "Uniforme, exponentielle ou aucune des deux ? Cas 2",
+			"fichier": "tcomp-objectifs-densite-durees/O26c-quelle-loi-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		},
+		{
+			"id": "1f592cb2-4f19-4aad-bfbc-2a585a05f41a",
+			"title": "Uniforme, exponentielle ou aucune des deux ? Cas 3",
+			"fichier": "tcomp-objectifs-densite-durees/O26d-quelle-loi-3.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		},
+		{
+			"id": "40d5ed48-65da-490d-803d-0f565e02431d",
+			"title": "Problème de durée de vie : cas 1",
+			"fichier": "tcomp-objectifs-densite-durees/O27a-probleme-garantie.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		},
+		{
+			"id": "ffb7bbce-9db7-49a9-bc9d-6778475a9b98",
+			"title": "Problème de durée de vie : cas 2",
+			"fichier": "tcomp-objectifs-densite-durees/O27b-probleme-autre-probabilite.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
