@@ -64,7 +64,7 @@ describe('ExerciseBankBackup', () => {
 	});
 
 	it('dit ce que contient la sauvegarde, en français courant, sans mot du lore', async () => {
-		render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
+		await render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
 
 		await expect
 			.element(page.getByTestId('exercise-bank-counts'))
@@ -78,7 +78,7 @@ describe('ExerciseBankBackup', () => {
 	});
 
 	it('un bouton principal, les autres formats en retrait', async () => {
-		render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
+		await render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
 
 		await expect
 			.element(page.getByRole('button', { name: 'Télécharger la sauvegarde' }))
@@ -89,7 +89,7 @@ describe('ExerciseBankBackup', () => {
 	});
 
 	it('images illisibles : la carte le dit au lieu d’un nombre', async () => {
-		render(ExerciseBankBackup, { stats: STATS, imageCount: null });
+		await render(ExerciseBankBackup, { stats: STATS, imageCount: null });
 
 		await expect
 			.element(page.getByTestId('exercise-bank-counts'))
@@ -117,7 +117,7 @@ describe('ExerciseBankBackup', () => {
 				{ headers: { 'Content-Type': 'application/json' } }
 			);
 		});
-		render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
+		await render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
 
 		const fichier = new File(
 			[JSON.stringify({ data: { exercises: [] } })],
@@ -145,7 +145,7 @@ describe('ExerciseBankBackup', () => {
 		fetchMock.mockImplementation(async (url: string) =>
 			url.includes('backup-stats') ? json(STATS) : json(bilan(true, tableStats(1, 0, 0, 0)))
 		);
-		render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
+		await render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
 
 		await restaurer();
 		await expect.element(page.getByTestId('exercise-restore-result')).toBeVisible();
@@ -164,7 +164,7 @@ describe('ExerciseBankBackup', () => {
 	it('refus du serveur (500) : pas de bilan, la boîte reste ouverte', async () => {
 		fetchMock.mockImplementation(async () => json({ message: 'Base injoignable' }, 500));
 		const erreur = vi.spyOn(toaster, 'error');
-		render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
+		await render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
 
 		await restaurer();
 
@@ -188,7 +188,7 @@ describe('ExerciseBankBackup', () => {
 						207
 					)
 		);
-		render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
+		await render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
 
 		await restaurer();
 
@@ -199,7 +199,7 @@ describe('ExerciseBankBackup', () => {
 	});
 
 	it('un fichier qui n’est ni .zip ni .json est refusé avant tout', async () => {
-		render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
+		await render(ExerciseBankBackup, { stats: STATS, imageCount: 95 });
 
 		await page
 			.getByTestId('exercise-backup-input')
