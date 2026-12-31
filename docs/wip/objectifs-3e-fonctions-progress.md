@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (3e)
 date: 2026-12-31
-status: étape 2, paquets groupe par groupe
+status: étape 3, écriture des 19 modèles
 ---
 
 # Objectifs de `3e-fonctions`
@@ -9,9 +9,9 @@ status: étape 2, paquets groupe par groupe
 ## Reprendre ici
 
 - **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs **validée par David le 2026-12-31**.
-- **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), groupes 1 à 4
-  validés ; après le groupe 5, écrire les modèles à créer (étape 3).
-- **En attente de David** : paquets du groupe « Blocs personnalisés en Scratch » (proposés plus bas).
+- **Prochaine action** : étape 3, écrire les 19 modèles à créer (O1a à O18b des tableaux ci-dessous), un dossier par groupe
+  `scripts/questions/3e-objectifs-fonctions-<groupe>/`. Les cinq groupes de paquets sont validés.
+- **En attente de David** : rien.
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
@@ -141,7 +141,7 @@ vue au ch. 10).
 Écartés : `aea05f77`, `2067e731` (réponses en intervalles, notation de Seconde), `1250978f` (dit « fonction affine », vue au
 ch. 10), `1101af87` (trois questions, doublon des cas 1 et 2 de l'objectif 15).
 
-### Blocs personnalisés en Scratch — proposé le 2026-12-31, pas encore validé
+### Blocs personnalisés en Scratch — validé par David (2026-12-31)
 
 | Objectif | Modèle                                                                          | Paquets | État    |
 | -------- | ------------------------------------------------------------------------------- | ------- | ------- |
