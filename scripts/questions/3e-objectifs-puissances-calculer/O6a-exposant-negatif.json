@@ -1,0 +1,361 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"point": "3-005"
+	},
+	"title": "Multiplier des puissances d'un même nombre : cas 1",
+	"description": "Produit avec un ou deux exposants négatifs.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$${{a}}^{ {{m}} }\\times{{a}}^{ -{{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [
+				"(m-n) != 0",
+				"(m-n) != 1",
+				"(m-n) - (m+n) != 0",
+				"(m-n) - (-m*n) != 0",
+				"(m+n) - (-m*n) != 0",
+				"2*(m-n) != -m*n",
+				"2*(m-n) != m+n"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m-n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m+n}} }",
+							"label": "Signe oublié",
+							"message": "Attention au signe de l'exposant négatif."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:-m*n}} }",
+							"label": "Exposants multipliés",
+							"message": "Pour un produit de puissances d'un même nombre, on ajoute les exposants."
+						},
+						{
+							"answer": "{{eval:a^2}}^{ {{eval:m-n}} }",
+							"label": "Nombres multipliés",
+							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les exposants : ${{m}}+(-{{n}})={{eval:m-n}}$.",
+					"${{a}}^{ {{m}} }\\times{{a}}^{ -{{n}} }={{a}}^{ {{eval:m-n}} }$."
+				]
+			},
+			"hint": "Pour un produit, on ajoute les exposants, avec leur signe."
+		},
+		{
+			"statement": "$${{a}}^{ -{{m}} }\\times{{a}}^{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [
+				"(n-m) != 0",
+				"(n-m) != 1",
+				"(n-m) - (m+n) != 0",
+				"(n-m) - (-m*n) != 0",
+				"(m+n) - (-m*n) != 0",
+				"2*(n-m) != -m*n",
+				"2*(n-m) != m+n"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:n-m}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m+n}} }",
+							"label": "Signe oublié",
+							"message": "Attention au signe de l'exposant négatif."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:-m*n}} }",
+							"label": "Exposants multipliés",
+							"message": "Pour un produit de puissances d'un même nombre, on ajoute les exposants."
+						},
+						{
+							"answer": "{{eval:a^2}}^{ {{eval:n-m}} }",
+							"label": "Nombres multipliés",
+							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les exposants : $-{{m}}+{{n}}={{eval:n-m}}$.",
+					"${{a}}^{ -{{m}} }\\times{{a}}^{ {{n}} }={{a}}^{ {{eval:n-m}} }$."
+				]
+			},
+			"hint": "Pour un produit, on ajoute les exposants, avec leur signe."
+		},
+		{
+			"statement": "$${{a}}^{ -{{m}} }\\times{{a}}^{ -{{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(-m-n) != 0",
+				"(-m-n) != 1",
+				"(-m-n) - (m+n) != 0",
+				"(-m-n) - (m*n) != 0",
+				"(m+n) - (m*n) != 0",
+				"m+n != m*n"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:-m-n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m+n}} }",
+							"label": "Signe oublié",
+							"message": "Attention au signe de l'exposant négatif."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m*n}} }",
+							"label": "Exposants multipliés",
+							"message": "Pour un produit de puissances d'un même nombre, on ajoute les exposants."
+						},
+						{
+							"answer": "{{eval:a^2}}^{ {{eval:-m-n}} }",
+							"label": "Nombres multipliés",
+							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les exposants : $-{{m}}+(-{{n}})={{eval:-m-n}}$.",
+					"${{a}}^{ -{{m}} }\\times{{a}}^{ -{{n}} }={{a}}^{ {{eval:-m-n}} }$."
+				]
+			},
+			"hint": "Pour un produit, on ajoute les exposants, avec leur signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["3^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["3^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de l'exposant négatif."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["3^{ -10 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de puissances d'un même nombre, on ajoute les exposants."
+			}
+		},
+		{
+			"description": "Nombres multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["9^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "6",
+				"n": "2"
+			},
+			"answers": ["5^{ -4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "6",
+				"n": "2"
+			},
+			"answers": ["5^{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de l'exposant négatif."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "6",
+				"n": "2"
+			},
+			"answers": ["5^{ -12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de puissances d'un même nombre, on ajoute les exposants."
+			}
+		},
+		{
+			"description": "Nombres multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "6",
+				"n": "2"
+			},
+			"answers": ["25^{ -4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "4"
+			},
+			"answers": ["2^{ -7 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "4"
+			},
+			"answers": ["2^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de l'exposant négatif."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "4"
+			},
+			"answers": ["2^{ 12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de puissances d'un même nombre, on ajoute les exposants."
+			}
+		},
+		{
+			"description": "Nombres multipliés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "4"
+			},
+			"answers": ["4^{ -7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
+			}
+		}
+	]
+}
