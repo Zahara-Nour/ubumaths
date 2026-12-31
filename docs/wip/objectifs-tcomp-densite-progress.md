@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : liste de 27 objectifs validée ; paquets du groupe 1 validés, ceux du groupe 2 (objectifs 6 à 9) proposés.
-- **Prochaine action** : étape 2, paquets du groupe 3 (objectifs 10 à 15), une fois le groupe 2 validé.
-- **En attente de David** : valider les paquets du groupe 2 (étape 2).
+- **État** : liste de 27 objectifs validée ; paquets des groupes 1 et 2 validés, ceux du groupe 3 (objectifs 10 à 15) proposés.
+- **Prochaine action** : étape 2, paquets du groupe 4 (objectifs 16 à 22), une fois le groupe 3 validé.
+- **En attente de David** : valider les paquets du groupe 3 (étape 2).
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite`.
 
@@ -123,7 +123,7 @@ vN = variation N du modèle publié, comptée à partir de 1.
    - M'entraîner : `720d9824`, `2e344d57`.
    - Me tester, **3 à créer**, sans indice : P(X ≤ c) ou P(X ≥ c) ; P(a ≤ X ≤ b), piège de la borne a ; P(X = c), piège de f(c).
 
-**Fonction de répartition, espérance et variance : proposé le 2026-12-31, à valider.** 9 modèles neufs.
+**Fonction de répartition, espérance et variance : validé par David le 2026-12-31.** 9 modèles neufs.
 
 6. Calculer une probabilité à partir de la fonction de répartition
    - M'entraîner : `402235c3`.
@@ -140,3 +140,25 @@ vN = variation N du modèle publié, comptée à partir de 1.
    - M'entraîner : `df88eea9` (sans indice) ; un calcul avec coup de pouce (**à créer**).
    - Me tester, **1 à créer** : formule non rappelée, densité à deux termes ou intervalle qui ne part pas de 0 ; pièges du milieu
      de l'intervalle et de l'intégrale de f seule.
+
+**Loi uniforme : proposé le 2026-12-31, à valider.** 10 modèles neufs.
+
+10. Donner la densité d'une loi uniforme sur [a ; b]
+    - M'entraîner : `dcb2ce9c`.
+    - Me tester, **1 à créer**, sans indice, a parfois négatif ; pièges de 1/b et de b − a.
+11. Donner la fonction de répartition d'une loi uniforme sur [a ; b]
+    - M'entraîner : `46865530`, `d9ac0141` ; écrire F(x) sur un intervalle donné, avec coup de pouce (**à créer**).
+    - Me tester, **1 à créer** : écrire F(x) avec a non nul, piège de x/(b − a).
+12. Calculer une probabilité avec une loi uniforme sur [a ; b]
+    - M'entraîner : `46865530`, `89e16891` (trois types de question mêlés, donc pas dans « Me tester »).
+    - Me tester, **2 à créer** : P(c ≤ X ≤ d) ; P(X ≤ c) ou P(X ≥ c), piège de l'évènement contraire.
+13. Calculer l'espérance d'une loi uniforme sur [a ; b]
+    - M'entraîner : `46865530` ; un calcul avec coup de pouce (**à créer**).
+    - Me tester, rien à créer : `441d7ed2` (temps d'attente moyen, nombres tirés au hasard, aucun indice).
+14. Calculer la variance et l'écart type d'une loi uniforme sur [a ; b]
+    - M'entraîner : `7e7533e9`.
+    - Me tester, **2 à créer** : la variance, piège du carré oublié ; l'écart type, piège de la variance donnée à sa place.
+15. Résoudre un problème concret avec une loi uniforme
+    - M'entraîner : `3d3327df`.
+    - Me tester, **2 à créer**, loi non donnée, sans indice : arrivée au hasard et plusieurs passages de bus (réunion de deux
+      intervalles) ; l'attente moyenne est donnée, l'élève retrouve l'intervalle puis calcule une probabilité.
