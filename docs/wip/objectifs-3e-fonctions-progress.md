@@ -1,16 +1,17 @@
 ---
 title: Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (3e)
 date: 2026-12-31
-status: étape 1, liste proposée, en attente de validation
+status: étape 2, paquets groupe par groupe
 ---
 
 # Objectifs de `3e-fonctions`
 
 ## Reprendre ici
 
-- **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs proposée à David (2026-12-31).
-- **Prochaine action** : après sa réponse, les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : validation de la liste ci-dessous.
+- **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs **validée par David le 2026-12-31**.
+- **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), en commençant par
+  « Images et antécédents ».
+- **En attente de David** : rien.
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
@@ -24,7 +25,7 @@ status: étape 1, liste proposée, en attente de validation
 - Séries : `scripts/series/chapitres/3-fonctions.json`.
 - Ailleurs dans l'année : fonctions linéaires (ch. 7), affines (ch. 10), fonction carré (ch. 12).
 
-## Liste proposée (validation 1, pas encore validée)
+## Liste validée par David (2026-12-31)
 
 **Images et antécédents**
 
