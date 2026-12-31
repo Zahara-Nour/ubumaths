@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résumer une série : médiane et quartiles » (3e)
 date: 2026-12-31
-status: étape 1 validée, étape 2 (paquets) en cours
+status: étapes 1 et 2 validées, étape 3 (26 modèles) en cours
 ---
 
 # Objectifs du chapitre « Résumer une série : médiane et quartiles » (3e)
@@ -11,8 +11,8 @@ status: étape 1 validée, étape 2 (paquets) en cours
 _Mis à jour le 2026-12-31._
 
 - **État** : relevé en prod fait, liste de 11 objectifs validée par David le 2026-12-31.
-- **Prochaine action** : étape 2 (paquets), groupe par groupe : 1 et 2 validés (12 et 9 modèles à créer), le 3 « Avec le tableur » est proposé (5) ; ensuite étape 3, écrire les modèles.
-- **En attente de David** : la validation des paquets du groupe 3 (étape 2).
+- **Prochaine action** : étape 3, écrire les 26 modèles (12, 9 et 5), essai local, puis brouillons par David.
+- **En attente de David** : rien.
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
 - **Worktree** : `../ubumaths-wt-objectifs-3e-statistiques`, branche `feat/objectifs-3e-statistiques`.
@@ -110,7 +110,7 @@ contexte de lycée) ; `82ba1365` (2de, sans contexte).
 Écartés : `1bd7378d` (mêle 6, 7, 9 et l'écart interquartile ; reste dans le Bilan, sa variation 5 est à en ôter à l'étape 5) ;
 `ed230d35` (cours) ; `b73677c8`, `adfcb8ae`, `7703f666` (2de ; les deux premiers demandent l'écart interquartile).
 
-**Avec le tableur : proposé le 2026-12-31, à valider.** 5 modèles à créer.
+**Avec le tableur : validé par David le 2026-12-31.** 5 modèles à créer.
 
 10. Choisir la formule
     - Me tester, à créer : O10a moyenne ou médiane ; O10b étendue (MAX − MIN). Erreurs : `;` au lieu de `:`, fonction
