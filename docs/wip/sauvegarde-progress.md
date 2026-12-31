@@ -2,20 +2,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, après la PR #4907 (lot A) mergée._
+_Mis à jour le 2026-12-31, lot B1 codé et essayé sur la prod, avant sa PR._
 
-- **État** : lot A mergé (#4907) : sur la page admin, sauvegarde complète des exercices (avec
-  images) et des modèles de questions (rangement, points, images), restauration comprise. Pas de
-  migration. Pas encore en prod : la page servira après le prochain `deploy:prod`. Lot B (sauvegarde
-  de nuit du Mac mini) : phase 0 pas validée, aucun code.
-- **Prochaine action** : lot B, tests d'abord puis code, dans le worktree `ubumaths-wt-sauvegarde-nuit`.
-- **En attente de David** : rien. Tout est tranché : avertissement gardé (lot A), phase 0 du lot B
-  validée, conservation 30 jours, mot de passe dans le trousseau du Mac mini seul, pas de Time Machine
-  (copie hors du Mac mini = futur chantier).
-- **Pièges en cours** : une restauration ne s'essaie que sur la base LOCALE, jamais en prod. Lot B :
-  la procédure à trois fichiers de septembre ne suffit plus telle quelle ; la politique de
-  confidentialité parle des sauvegardes (section « Recontrôlé le 2026-12-30 »).
-- **Worktree / branche** : `../ubumaths-wt-sauvegarde-nuit` · `feat/sauvegarde-nuit` (lot B).
+- **État** : lot A mergé (#4907). Lot B1 (sauvegarde de nuit + répétition hebdomadaire) codé dans le
+  worktree, essai complet réussi sur la prod en lecture seule (2 min 38, 313 tables identiques).
+  Reste de B1 : revues, PR, merge. Lot B2 pas commencé : commande de restauration réelle et fiche
+  « piratage ».
+- **Prochaine action** : finir B1 (revues `code-reviewer` + `security-auditor`, PR, `pnpm pr:merger`).
+  Puis B2, phase 0 déjà validée (section « Phase 0 du lot B »).
+- **En attente de David** : après le merge de B1, ranger le mot de passe dans le trousseau du Mac
+  mini (`security add-generic-password -a chiphre -s chiphre-sauvegarde -w`, 16 caractères au
+  moins) : sans lui la nuit signale une panne. La politique de confidentialité (v1.15, « 30 jours »)
+  n'est en ligne qu'au prochain `deploy:prod`.
+- **Pièges en cours** : une restauration ne s'essaie que dans la pile de TEST, jamais en prod. Un
+  essai sans `SAUVEGARDE_SOURCE=local` lit la prod. La prod a un Supabase plus récent que la pile
+  locale (`auth.one_time_tokens` pas rejouée).
+- **Worktree / branche** : `../ubumaths-wt-sauvegarde-nuit` · `feat/sauvegarde-nuit` (lot B1).
 
 ## Pourquoi
 
@@ -115,6 +117,24 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   vérification, réouverture, déclaration à la CNIL sous 72 h si fuite) ; la commande qui écrit en prod
   est lancée par David, répétée d'abord sur un second projet Supabase gratuit vide.
 
+## Lot B1 : sauvegarde de nuit et répétition (2026-12-31)
+
+- **Tranché par David le 2026-12-31** : répétition dans la **pile de test existante** (pas de
+  troisième base).
+- **Découpage** (le mien, à dire à David) : B1 = sauvegarde de nuit, contrôle, ménage, répétition,
+  docs et registres ; B2 = commande de restauration réelle (vers un projet Supabase) et fiche pas à
+  pas « piratage ». B2 ne peut pas se prouver sans un second projet Supabase vide, que David crée.
+- **Fait** : `pnpm sauvegarde` (`scripts/sauvegarde/`), étape 0 de `pnpm nuit`, doc
+  [sauvegarde-de-nuit.md](../pratiques/sauvegarde-de-nuit.md), politique v1.15 (§ 7 : 30 jours),
+  trois registres.
+- **Trouvé à l'essai** (détail dans la doc) : la procédure de septembre ne se rejoue plus telle
+  quelle (`COPY` sans ligne refusé sur `storage.buckets_vectors`, noms courts dans les définitions
+  des déclencheurs, tables hors `public` plus nombreuses) ; la prod a une colonne de Supabase que
+  la pile locale n'a pas (`auth.one_time_tokens.link_token_hash`).
+- **Mesuré le 2026-12-31 sur la prod** (lecture seule, essai effacé) : 99 comptes, 314 tables,
+  104 104 lignes, 409 fichiers, 64,2 Mo chiffrés, 2 min 38 répétition comprise.
+- **Non vérifié** : le lancement par launchd d'une vraie nuit (trousseau, `gpg`).
+
 ## Questions ouvertes (à reposer, une par une)
 
 1. ~~Valides-tu ces comportements ?~~ **Oui** (2026-12-30).
@@ -147,3 +167,5 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   un autre chantier (inscrit aux futurs chantiers).
 - 2026-12-31 — David : pas de Time Machine sur le Mac mini. Les quatre questions du lot B sont
   tranchées, worktree `ubumaths-wt-sauvegarde-nuit` ouvert.
+- 2026-12-31 — David : répétition dans la pile de test existante. Lot B1 codé, essai complet réussi
+  sur la base locale puis sur la prod en lecture seule.

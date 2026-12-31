@@ -9,6 +9,7 @@
 
 import { formatReport, type ReverifyLine } from '../docs-a-reverifier-ligne.ts';
 import { commandeDeSessionClaude } from '../lots/commandes.ts';
+import { estUnResultat } from '../sauvegarde/regles.ts';
 
 // ============================================================================
 // Types
@@ -18,7 +19,7 @@ import { commandeDeSessionClaude } from '../lots/commandes.ts';
 export type TestStatus = 'green' | 'red' | 'flaky' | 'skipped';
 
 /** Une panne qui peut durer : une étape qui ne tourne pas, ou le registre barré pas poussé. */
-export type OutageKey = 'proofs' | 'verifs' | 'guards' | 'push' | 'failles';
+export type OutageKey = 'proofs' | 'verifs' | 'guards' | 'push' | 'failles' | 'sauvegarde';
 
 /** Une étape a tourné (`data`) ou non (`failure` : pourquoi). */
 export type Step<T> = { ok: true; data: T } | { ok: false; failure: string };
@@ -127,6 +128,11 @@ export interface Advisory {
 	installed: string[];
 }
 
+/** La sauvegarde de la base (`pnpm sauvegarde --lancer`) : les lignes de son bilan, sans donnée. */
+export interface SauvegardeData {
+	lines: string[];
+}
+
 export interface Night {
 	/** Jour du lancement, AAAA-MM-JJ. */
 	date: string;
@@ -137,6 +143,11 @@ export interface Night {
 	guards: Step<Guard[]>;
 	/** 4e étape (absente des bilans d'avant le 2026-12-05). */
 	failles?: Step<FaillesData>;
+	/**
+	 * Sauvegarde de la base, jouée en premier (absente des bilans d'avant le 2026-12-31, des
+	 * essais et des tests du script).
+	 */
+	sauvegarde?: Step<SauvegardeData>;
 	/** 5e étape (absente des bilans d'avant le 2026-12-13). */
 	reverifier?: Step<ReverifyData>;
 	/** Rouges nouveaux dont la notification n'est pas partie : repris la nuit suivante. */
@@ -188,7 +199,7 @@ const DAY_MS = 86_400_000;
 const REMINDER_DAYS = 7;
 /** Une nuit dure moins que cela : un verrou plus vieux est celui d'une nuit morte. */
 const LOCK_MAX_MS = 8 * 3_600_000;
-const OUTAGE_KEYS: OutageKey[] = ['proofs', 'verifs', 'guards', 'push', 'failles'];
+const OUTAGE_KEYS: OutageKey[] = ['sauvegarde', 'proofs', 'verifs', 'guards', 'push', 'failles'];
 const TEST_STATUSES: TestStatus[] = ['green', 'red', 'flaky', 'skipped'];
 /** Préfixe d'un fichier de test qui ne se charge pas (rouge sans test à rejouer). */
 export const LOAD_ERROR = 'erreur de chargement ›';
@@ -210,6 +221,7 @@ const STEP_NAMES = {
 	verifs: 'vérifications à l’écran pas jouées',
 	guards: 'gardes de doc pas jouées',
 	failles: 'failles pas relevées',
+	sauvegarde: 'sauvegarde de la base en échec',
 	reverifier: 'pas relevées'
 } as const;
 
@@ -360,6 +372,10 @@ function isDependenciesData(data: unknown): boolean {
 	);
 }
 
+function isSauvegardeData(data: unknown): boolean {
+	return isRecord(data) && isStringArray(data.lines);
+}
+
 function isFaillesData(data: unknown): boolean {
 	if (!isRecord(data)) return false;
 	const pr = data.pr;
@@ -431,6 +447,7 @@ export function isNight(value: unknown): value is Night {
 		isStep(value.verifs, isVerifsData) &&
 		isStep(value.guards, isGuards) &&
 		(value.failles === undefined || isStep(value.failles, isFaillesData)) &&
+		(value.sauvegarde === undefined || isStep(value.sauvegarde, isSauvegardeData)) &&
 		(value.reverifier === undefined || isStep(value.reverifier, isReverifyData)) &&
 		(value.pending === undefined || isStringArray(value.pending)) &&
 		(value.died === undefined || typeof value.died === 'string') &&
@@ -505,7 +522,10 @@ export function newReds(previous: Night[], current: Night): string[] {
  * coupe pas une panne qui dure, elle est sautée.
  */
 function outageIn(night: Night, key: OutageKey): boolean | null {
-	if (key === 'failles') return night.failles === undefined ? null : !night.failles.ok;
+	if (key === 'failles' || key === 'sauvegarde') {
+		const step = night[key];
+		return step === undefined ? null : !step.ok;
+	}
 	if (key !== 'push') return !night[key].ok;
 	if (!night.proofs.ok || night.proofs.data.struck.length === 0) return null;
 	return night.proofs.data.pushFailure !== null;
@@ -516,8 +536,8 @@ function outageLine(current: Night, key: OutageKey): string {
 		const { pushFailure, struck } = current.proofs.data;
 		return `lignes barrées mais pas poussées sur main (${pushFailure}) : ${struck.join(', ')}`;
 	}
-	const step = key === 'failles' ? current.failles : current[key as StepKey];
-	return `${STEP_NAMES[key as StepKey | 'failles']} : ${step === undefined || step.ok ? '' : step.failure}`;
+	const step = current[key as StepKey | 'failles' | 'sauvegarde'];
+	return `${STEP_NAMES[key as StepKey | 'failles' | 'sauvegarde']} : ${step === undefined || step.ok ? '' : step.failure}`;
 }
 
 function daysBetween(from: string, to: string): number {
@@ -806,6 +826,30 @@ export function faillesLine(data: FaillesData): string {
 	return `Failles : ${counts} · PR des failles : ${state}`;
 }
 
+function sauvegardeBlock(current: Night): string | null {
+	const step = current.sauvegarde;
+	if (step === undefined) return null;
+	if (!step.ok) return `Sauvegarde de la base : ⚠️ ${STEP_NAMES.sauvegarde} : ${step.failure}`;
+	const [first, ...others] = step.data.lines;
+	return [`Sauvegarde de la base : ${first ?? 'faite'}`, ...others.map((l) => `  ${l}`)].join('\n');
+}
+
+/**
+ * Le résultat de `pnpm sauvegarde --lancer --json=…`, relu par la nuit. `status` : le code de
+ * sortie, `null` au délai. Sans résultat lisible et cohérent avec le code : une panne.
+ */
+export function readSauvegarde(value: unknown, status: number | null): Step<SauvegardeData> {
+	if (estUnResultat(value) && value.ok === (status === 0)) {
+		return value.ok
+			? { ok: true, data: { lines: value.lignes } }
+			: { ok: false, failure: value.echec ?? 'échec sans cause' };
+	}
+	return {
+		ok: false,
+		failure: `aucun résultat (${status === null ? 'arrêtée au délai' : `code ${status}`})`
+	};
+}
+
 function faillesBlock(current: Night): string | null {
 	const step = current.failles;
 	if (step === undefined) return null;
@@ -877,6 +921,7 @@ export function formatSummary(current: Night, previous: Night[]): string {
 		`Nuit du ${current.date} (main ${current.commit})`,
 		...died,
 		head,
+		sauvegardeBlock(current),
 		proofsBlock(current, previous),
 		verifsBlock(current),
 		guardsBlock(current),

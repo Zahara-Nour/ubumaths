@@ -1,0 +1,237 @@
+---
+rubrique: claude
+couvre:
+  - 'scripts/sauvegarde/**'
+verifie: 2026-12-31
+---
+
+# La sauvegarde de nuit de la base
+
+> Demandée par David le 2026-12-08, avant d'inscrire ses classes entières : de quoi retrouver la
+> base après un piratage ou une erreur. Décisions : une sauvegarde **par nuit**, **sur le Mac mini
+> seulement**, gardée **30 jours**, chiffrée par un mot de passe du **trousseau** ; une **répétition
+> de restauration par semaine**, dans la base de test. L'offre gratuite de Supabase n'a aucune
+> sauvegarde : celle-ci est le seul filet.
+
+```bash
+pnpm sauvegarde                     # l'état : sauvegardes gardées, dernière répétition
+pnpm sauvegarde --lancer            # la sauvegarde du jour (ce que la tâche de nuit lance)
+pnpm sauvegarde --lancer --essai    # tout le parcours, dans un dossier d'essai effacé à la fin
+pnpm sauvegarde repeter             # rejoue la répétition sur la dernière sauvegarde
+```
+
+## En clair
+
+### Ce que ça fait
+
+Chaque nuit à 2 h, avant tout le reste de la [tâche de nuit](tache-de-nuit.md), le Mac mini fait une
+copie complète de la base du site et la range, chiffrée, dans un dossier daté :
+`~/Sauvegardes/chiphre/2026-12-31/`. La copie contient :
+
+- la structure de la base et toutes ses données, comptes compris ;
+- les réglages posés en dehors des tables du site (celui qui crée le profil d'un élève à son
+  inscription, les règles d'accès aux fichiers) ;
+- la liste des tâches automatiques de la base et celle des migrations déjà jouées ;
+- tous les fichiers déposés (images des questions et des exercices, documents de chapitre…).
+
+Elle ne fait que **lire** le site en ligne, jamais écrire. Rien n'est écrit en clair sur le disque :
+tout est chiffré au fil de la lecture.
+
+Avant d'être gardée, la sauvegarde est **contrôlée** : elle doit contenir des comptes et des
+profils, et ne pas avoir fondu depuis la veille. Les sauvegardes de plus de 30 jours sont ensuite
+supprimées.
+
+Une fois par semaine, la nuit fait en plus une **répétition** : elle remet la sauvegarde dans la
+base de test du Mac mini, compte les lignes de chaque table, les compare à celles de la sauvegarde,
+puis reconstruit la base de test de zéro. Une sauvegarde qu'on n'a jamais restaurée ne prouve rien.
+
+Exemple : l'essai du 2026-12-31 sur les vraies données a pris 2 min 38. 99 comptes, 314 tables,
+104 104 lignes et 409 fichiers ont été sauvegardés (64 Mo chiffrés), puis 313 tables ont été
+retrouvées à l'identique dans la base de test. La 314ᵉ, une table technique de Supabase, n'a pas pu
+être rejouée, et le bilan l'a nommée.
+
+### Comment s'en servir
+
+**David** :
+
+- range une fois le mot de passe du chiffrement dans le trousseau du Mac mini (§ Installation) ;
+  sans lui, aucune sauvegarde n'est faite et la nuit le signale ;
+- est prévenu sur son téléphone quand une sauvegarde échoue, paraît vide ou amputée, ou quand la
+  répétition ne retrouve pas les mêmes nombres ; un rappel suit tous les 7 jours tant que ça dure ;
+- lit l'état par `pnpm sauvegarde`, ou la ligne « Sauvegarde de la base » de `pnpm nuit` ;
+- lance lui-même toute restauration sur le site en ligne. Claude ne le fait jamais.
+
+**Claude** :
+
+- ne lit jamais le contenu d'une sauvegarde et ne recopie aucun fichier hors de son dossier : ce
+  sont les données d'élèves mineurs ;
+- essaie un changement par `SAUVEGARDE_SOURCE=local pnpm sauvegarde --lancer --essai`, qui
+  sauvegarde la base locale de dev, jamais par une vraie sauvegarde ;
+- ne touche pas au dossier `~/Sauvegardes/chiphre/`.
+
+### Les décisions et pourquoi
+
+- **Une sauvegarde par nuit** (David, 2026-12-08) : la perte acceptable est d'une journée.
+- **Sur le Mac mini seulement** (2026-12-08), mot de passe **dans son trousseau seul** et **pas de
+  Time Machine** (2026-12-31) : plus simple pour commencer. La copie hors de la machine est un
+  chantier à part, noté dans [futurs-chantiers.md](../wip/futurs-chantiers.md).
+- **30 jours de conservation** (2026-12-31) : assez pour remarquer un piratage discret, assez court
+  pour qu'un compte supprimé ne traîne pas. C'est un engagement publié dans la
+  [politique de confidentialité](<../../src/routes/(public)/legal/confidentialite/+page.svelte>) (§ 7).
+- **La sauvegarde en premier dans la nuit** : les tests à l'écran durent des heures et ont déjà tué
+  des nuits ; une nuit qui meurt ensuite a quand même sa sauvegarde.
+- **Le ménage seulement après une sauvegarde saine** : tant que la sauvegarde échoue ou paraît
+  vide, les anciennes restent, même au-delà de 30 jours. Ce sont peut-être les seules bonnes.
+- **Une sauvegarde suspecte est gardée, pas jetée** : après un effacement voulu (purge de fin
+  d'année), c'est elle qui devient la référence de la nuit suivante, sans geste de plus.
+- **La répétition dans la base de test existante** (David, 2026-12-31) : aucun service de plus sur
+  une machine déjà chargée la nuit. Les données réelles y passent quelques minutes, puis la base est
+  reconstruite de zéro.
+
+### Ce qu'on pourrait améliorer
+
+- **Une seule copie, sur une seule machine** : Mac mini volé ou en panne, les sauvegardes et leur mot
+  de passe sont perdus ensemble.
+- **La restauration sur le site en ligne n'a pas encore sa commande** ni sa fiche pas à pas
+  (maintenance, changement de toutes les clés, restauration, vérification, déclaration à la CNIL) :
+  suite du chantier. La répétition prouve que la sauvegarde se restaure dans une base locale, pas
+  encore dans un projet Supabase.
+- **Les fichiers déposés ne sont pas remis** pendant la répétition : elle vérifie que l'archive se
+  déchiffre et contient le bon nombre de fichiers par compartiment.
+- **Une table technique de Supabase n'est pas rejouée** (`auth.one_time_tokens`) : la prod a une
+  version de Supabase plus récente que la base de test. La liste peut s'allonger d'ici une montée de
+  version de la CLI.
+- **Hors de la base, donc hors sauvegarde** : les réglages du projet Supabase (connexion, e-mails,
+  secrets) et les notes de cours, qui vivent dans le Drive du prof.
+
+## Installation
+
+À faire une fois par David, sur le Mac mini. La commande demande le mot de passe sans l'afficher,
+puis sa confirmation ; il doit faire **16 caractères au moins** :
+
+```bash
+security add-generic-password -a chiphre -s chiphre-sauvegarde -w
+```
+
+Ensuite `pnpm sauvegarde` ne dit plus « Mot de passe absent du trousseau ». Rien d'autre à
+installer : la tâche de nuit (`pnpm surveillance:installer`) lance la sauvegarde d'elle-même.
+
+⚠️ **Changer ce mot de passe ne rechiffre pas les sauvegardes déjà faites** : elles restent lisibles
+avec l'ancien seulement. Le noter avant de le changer.
+
+Besoins de la machine : `gpg` (Homebrew), Docker démarré, la CLI Supabase connectée et le dépôt
+principal lié au projet (`pnpm exec supabase login`, `pnpm db:link`), le `.env` du dépôt principal.
+
+## Ce que contient une sauvegarde
+
+`~/Sauvegardes/chiphre/AAAA-MM-JJ/` (dossier et fichiers lisibles par David seul) :
+
+| Fichier               | Contenu                                                                                                                                                                   | D'où                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `structure.sql.gpg`   | tables, fonctions, règles et droits de `public`                                                                                                                           | `supabase db dump --linked --keep-comments`        |
+| `donnees.sql.gpg`     | les lignes de `public`, `auth`, `storage`, au format `COPY`, et les séquences                                                                                             | `supabase db dump --linked --data-only --use-copy` |
+| `hors-public.sql.gpg` | déclencheurs du projet sur `auth` et `storage`, règles d'accès de `storage`                                                                                               | `SQL_HORS_PUBLIC`                                  |
+| `taches.sql.gpg`      | une ligne `select cron.schedule(…)` par tâche `pg_cron`                                                                                                                   | `SQL_TACHES`                                       |
+| `migrations.txt.gpg`  | l'historique des migrations jouées                                                                                                                                        | `SQL_MIGRATIONS`                                   |
+| `fichiers.zip.gpg`    | tous les fichiers déposés, `<compartiment>/<chemin>`                                                                                                                      | API de stockage, clé de service du `.env`          |
+| `manifeste.json`      | en clair : des **nombres** seulement (lignes par table, fichiers par compartiment, taille et empreinte de chaque fichier chiffré), et les noms des tables et des colonnes | calculé pendant la lecture                         |
+
+À la racine, `repetitions.json` garde les 30 dernières répétitions.
+
+- **Chiffrement** : `gpg --symmetric`, AES-256. Le mot de passe est lu dans le trousseau
+  (`security find-generic-password -s chiphre-sauvegarde -w`) et passé à `gpg` par un descripteur à
+  part, jamais dans les arguments ni dans l'environnement. Un fichier se relit à la main par
+  `gpg --decrypt <fichier>`.
+- **Au fil de l'eau** : la sortie de `supabase db dump` va droit dans `gpg`. Les lignes de chaque
+  table sont comptées au passage (`CompteurDeLignes`) : les nombres du manifeste sont ceux de
+  l'instant du dump, pas ceux de la prod un peu plus tard.
+- **Un dump coupé n'est jamais une sauvegarde** : sans la ligne de fin de `pg_dump`, ou avec un code
+  de sortie non nul, tout le dossier en cours est effacé et la nuit est en panne.
+- **Dossier en cours** : `AAAA-MM-JJ.en-cours`, renommé à la fin. Un reste d'une sauvegarde tuée en
+  route est effacé au lancement suivant.
+- **Projet lu** : la base est celle du projet lié au dépôt principal ; les fichiers viennent de
+  l'adresse du `.env`, qui doit être celle de ce même projet, sinon la sauvegarde s'arrête.
+
+## Le contrôle
+
+`controler` (`scripts/sauvegarde/regles.ts`) compare la sauvegarde à celle d'avant :
+
+| Constat                                                       | Suite                   |
+| ------------------------------------------------------------- | ----------------------- |
+| aucun compte, ou aucun profil                                 | suspecte                |
+| moins de 80 % des comptes, des lignes ou des fichiers d'avant | suspecte                |
+| une table de 100 lignes au moins retrouvée vide               | suspecte                |
+| une table disparue (retirée par une migration)                | rien                    |
+| première sauvegarde                                           | seuls les deux premiers |
+
+Une sauvegarde **suspecte** est gardée telle quelle, son manifeste dit pourquoi (`suspect`), le
+ménage n'est pas fait, la répétition non plus, et la nuit est en panne.
+
+## Le ménage
+
+Après une sauvegarde saine, les dossiers datés de **30 jours et plus** sont supprimés
+(`dossiersPerimes`) : avec une sauvegarde par nuit, il en reste 30. Rien d'autre n'est touché dans
+le dossier.
+
+## La répétition de restauration
+
+Due quand la dernière réussie a 7 jours (`repetitionDue`), jouée juste après la sauvegarde :
+
+1. `scripts/pile-de-test.sh lancer …` prend le verrou `supabase-test` et prépare la pile de test.
+   Verrou pris par une autre session : la répétition est **reportée** à la nuit suivante ; au bout
+   de 14 jours sans répétition, c'est une panne.
+2. L'empreinte de la pile est effacée **d'abord** : même si la commande est tuée ensuite, la pile
+   sera reconstruite de zéro à son prochain usage.
+3. Les empreintes des fichiers chiffrés sont comparées au manifeste.
+4. Dans un seul `psql` (`ON_ERROR_STOP`, rôle `postgres`, comme en prod) : `public` remis à nu, la
+   structure, les objets hors `public`, les tables hors `public` vidées, puis les données.
+5. Les lignes de chaque table sont comptées et comparées (`ecarts`), ainsi que le nombre de
+   déclencheurs et de règles d'accès, de fichiers par compartiment, de tâches et de migrations.
+6. La pile de test est **reconstruite de zéro** (`pile-de-test.sh reset`, six essais). Si elle ne
+   l'est pas, le bilan le dit : elle contient encore les données restaurées, `pnpm db:test:reset`.
+
+Deux adaptations, trouvées à l'essai sur la base d'aujourd'hui :
+
+- **Les tables vides ne sont pas rejouées** (`FiltreDeTables`) : un `COPY` sans ligne demande quand
+  même le droit d'écrire, que `postgres` n'a pas sur certaines tables de Supabase.
+- **Une table de Supabase que la base de test ne peut pas recevoir n'est pas rejouée**
+  (`tablesIncompatibles` : table absente, ou colonne de la prod inconnue ici) ; le bilan la nomme.
+  Sauf `auth.users` et `auth.identities` : sans les comptes, la répétition est un échec.
+
+Les messages d'erreur de `psql` ne gardent que leur ligne `ERROR` : les lignes `DETAIL` et `CONTEXT`
+citent les données de la ligne fautive.
+
+## Dans la tâche de nuit
+
+La nuit lance `pnpm sauvegarde --lancer --json=…` depuis le dépôt principal, avant de préparer son
+worktree, avec un délai de 90 minutes, et relit le résultat (`readSauvegarde`,
+`scripts/nuit/logique.ts`). Le bilan :
+
+```
+Sauvegarde de la base : 2026-12-31 : 99 comptes, 314 tables, 104104 lignes, 409 fichiers déposés, 64,2 Mo chiffrés
+  répétition de restauration : sauvegarde du 2026-12-31 restaurée, 313 tables identiques ; pas rejouées (…) : auth.one_time_tokens
+```
+
+Un échec est une **panne** de la nuit (clé `sauvegarde`) : notifiée la première fois, rappelée tous
+les 7 jours. Le message dit combien de rouges, jamais quoi. La sauvegarde n'est jouée ni en
+`--essai`, ni quand `NUIT_ETAT` est posé (tests du script), ni avec `NUIT_SAUVEGARDE=non`.
+
+## Essayer
+
+```bash
+SAUVEGARDE_SOURCE=local SAUVEGARDE_DOSSIER=/chemin/d/essai pnpm sauvegarde --lancer --essai
+```
+
+`--essai` : mot de passe tiré au hasard et jamais écrit, dossier `essai-…` effacé à la fin,
+répétition toujours jouée, ni ménage ni trace dans `repetitions.json`. `SAUVEGARDE_SOURCE=local` :
+la base locale de dev et son stockage (`.env.local`) à la place de la prod. `SAUVEGARDE_DOSSIER` : un
+autre dossier que `~/Sauvegardes/chiphre`. Sans `SAUVEGARDE_SOURCE`, un essai lit la prod : c'est
+l'essai du 2026-12-31.
+
+Code : `scripts/sauvegarde/` (`regles.ts` décide, `index.ts` lit, chiffre et écrit ; lus par le
+typecheck), tests `scripts/__tests__/sauvegarde.test.ts` (règles) et `scripts/__tests__/nuit.test.ts`
+(étape de la nuit).
+
+_Vérifié le 2026-12-31 contre `scripts/sauvegarde/` et `scripts/nuit/`, par un essai complet sur la
+base locale puis sur la prod en lecture seule. Non vérifié : le lancement par launchd (trousseau et
+`gpg` hors d'une session de terminal), et une vraie nuit._

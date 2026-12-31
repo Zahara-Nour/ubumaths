@@ -66,6 +66,7 @@
 		"deploy:prod": "bash scripts/deploy-prod.sh",
 		"durees": "tsx scripts/durees/index.ts",
 		"nuit": "tsx scripts/nuit/index.ts",
+		"sauvegarde": "tsx scripts/sauvegarde/index.ts",
 		"outils": "tsx scripts/outils/index.ts",
 		"classiques": "tsx scripts/classiques/index.ts",
 		"objectifs": "tsx scripts/objectifs/index.ts",
