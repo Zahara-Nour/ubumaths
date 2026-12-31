@@ -25,6 +25,8 @@
  * @module questions/rounding
  */
 
+import type { PrecisionType } from './types';
+
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -174,4 +176,18 @@ export function judgeRounding(
 export function sameRoundedValue(a: number, b: number): boolean {
 	const scale = Math.max(Math.abs(a), Math.abs(b));
 	return a === b || Math.abs(a - b) <= SAME_ROUNDED_VALUE * scale;
+}
+
+/** Précision qui demande UN arrondi (ni ordre de grandeur, ni tolérance) */
+export function isRounding(precision: PrecisionType): precision is RoundingPrecision {
+	return precision.type === 'decimal' || precision.type === 'significant';
+}
+
+/** Écriture de l'arrondi à montrer, zéros finaux compris (`1.40` au centième) */
+export function roundedWriting(value: number, precision: RoundingPrecision): string {
+	const rounded = roundToPrecision(value, precision);
+	if (precision.type === 'decimal')
+		return precision.digits >= 0 ? rounded.toFixed(precision.digits) : String(rounded);
+	const text = rounded.toPrecision(precision.digits);
+	return text.includes('e') ? String(rounded) : text;
 }

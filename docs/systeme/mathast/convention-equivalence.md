@@ -175,6 +175,16 @@ virgule nue entre délimiteurs. Aucun des 640 modèles n'était concerné au 202
 
 _Vérifié le 2026-12-08._
 
+## Puissance d'une fonction : trois écritures, une réponse
+
+`\sin^3(x)`, `(\sin x)^3` et `\sin(x)^3` sont la même écriture pour `checkForm`
+(`unifyFunctionPowerNotationAST`, sans pénalité), qu'on attende l'une ou l'autre ; de même pour
+`cos`, `tan`, `ln`, `log`, `exp` (David, 2026-12-31, V437). Les parenthèses de `(\sin x)^3` ne sont
+donc pas « inutiles » : sans elles, on lirait sin(x³). Restent jugés à part : l'exposant −1
+(`\sin^{-1}` peut dire arcsin), les parenthèses en double (`((\sin x))^3`, signalées), une fonction
+de l'énoncé (`(f(x))^2`). Pas besoin de `constraints.brackets: "off"` dans une carte. Garde :
+`notations-puissance-de-fonction.test.ts`.
+
 ## Signes superflus : le `+` devant l'infini n'en est pas un
 
 La contrainte `signs` (`removeSignsAST`, pipeline de `checkForm`) signale un `+` unaire : `+3`,

@@ -137,7 +137,13 @@ describe('V7 — illisible : faux, jamais d’exception', () => {
 	});
 
 	it('message « écris un vecteur » sur une écriture qui n’en est pas un', () => {
-		expect(judgeVectorAnswer('5', U).feedback).toBe(VECTOR_FEEDBACK.notVector);
+		expect(judgeVectorAnswer('5', U).feedback).toBe(VECTOR_FEEDBACK.notVector(2));
+	});
+
+	it('message : autant de coordonnées que le vecteur attendu (V436)', () => {
+		expect(judgeVectorAnswer('5', '(1;2)').feedback).toContain('(a ; b), séparées');
+		expect(judgeVectorAnswer('5', '(1;2;3)').feedback).toContain('(a ; b ; c), séparées');
+		expect(judgeVectorAnswer('abc', '(1;2;3)', 'colineaire').feedback).toContain('(a ; b ; c)');
 	});
 
 	it('rien d’écrit : empty', () => {

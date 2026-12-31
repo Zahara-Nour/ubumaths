@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts questions-reponses-arrondi-vecteur (V435, V436, V437) — journal
 date: 2026-12-30
-status: en cours — phase 0 posée à David
+status: en cours — corrigé, revue puis PR
 ---
 
 # Lot `questions-reponses-arrondi-vecteur` : V435, V436, V437
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, avant toute PR._
+_Mis à jour le 2026-12-31, avant toute PR._
 
-- **État** : les trois écarts sont confirmés (V435 et V437 reproduits, V436 lu dans le code) ; aucun code écrit.
-- **Prochaine action** : après la réponse de David, tests rouges puis correctifs, une seule PR.
-- **En attente de David** : valider la phase 0 ci-dessous (posée le 2026-12-30).
+- **État** : phase 0 validée par David le 2026-12-31 ; les trois écarts corrigés, tests et doc écrits.
+- **Prochaine action** : revue `code-reviewer` (opus), PR, merge, puis clore le lot (registre, `ecarts-lots.md`, journal archivé).
+- **En attente de David** : rien.
 - **Pièges en cours** : V437 est dans mathAST (`transforms.ts`) : pas en même temps qu'un autre lot mathAST (aucun en cours le 2026-12-30). Revue `code-reviewer` en `opus` (correction des réponses, mathAST).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-questions-reponses-arrondi-vecteur`, `fix/ecarts-questions-reponses-arrondi-vecteur`.
 
@@ -32,8 +32,16 @@ _Mis à jour le 2026-12-30, avant toute PR._
 
 Même constat pour cos et tan (comme sin), log et exp (comme ln).
 
-## Phase 0 (à valider)
+## Phase 0 (validée par David le 2026-12-31)
 
 - **V435** : case à arrondir (décimales ou chiffres significatifs) → la bonne réponse montrée est l'arrondi, zéros utiles compris (3,50 au centième), à l'écran et dans le PDF. Ordre de grandeur, tolérance ou valeur que le juge refuserait : inchangé. La note ne change pas.
 - **V436** : dans l'espace, le message dit « (a ; b ; c) » ; dans le plan, inchangé.
 - **V437** : `(\sin x)^3`, `\sin(x)^3` et `\sin^3(x)` sont trois écritures de la même réponse, toutes justes, sans remarque ; de même pour les autres fonctions. Exclu : l'exposant −1 (`\sin^{-1}`), jugé comme avant. Des parenthèses en double, `((\sin x))^3`, restent signalées.
+
+## Fait (2026-12-31)
+
+- V435 : `withShownRoundedAnswers` à la fin de `generateInstance` ; un seul endroit, lu par tous les affichages.
+- V436 : `VECTOR_FEEDBACK.notVector(count)`.
+- V437 : `unifyFunctionPowerNotationAST`, première étape du pipeline de forme. `stripUnnecessaryBrackets` n'a pas changé (l'Atelier non plus).
+- Limite : un attendu exact écrit avec son unité ou en % reste montré tel quel.
+- Le contournement `brackets: off` du modèle O9a « u′uⁿ » n'est plus nécessaire ; il ne gêne pas.
