@@ -197,3 +197,4 @@ Dans aucun paquet : `17f35a67` (mélange les n° 20 à 23), `50bf587d`, `68ee10e
   (`coups-de-pouce.py`). Pas encore appliqué en prod.
 - Étape 5, à proposer : `gen-objectifs.mts` met dans `seriesRemplacees` les 9 séries Applications et Problèmes, sauf celles des
   déciles et du rapport interdécile (approfondissements sans objectif, elles restent).
+- Migrations `20261231000414` et `20261231000417` : données de contenu seulement, schéma et accès inchangés.
