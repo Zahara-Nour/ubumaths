@@ -2,16 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, PR de M85._
+_Mis à jour le 2027-01-01, après #4970._
 
-- **État** : V434 mergé (#4967). M85 codé, revu (code et sécurité), PR à merger
-- **Prochaine action** : après le merge, clore le lot (registre, `ecarts-lots.md`, archiver ce journal)
-- **En attente de David** : rien
-- **Pièges** : la base locale contient des classes au nom de prénoms ; classe d'essai « Essai M85 »
-  (code `ESSAIM85`) à effacer de la base locale à la fin ; Google est coupé
-  (`GOOGLE_CLASSROOM_ENABLED`), le tiroir du tableau blanc ne s'essaie pas à l'écran
-- **Worktree / branche** : `../ubumaths-wt-ecarts-cours-ecrans-m85`, `fix/ecarts-cours-ecrans-m85`,
-  port 5177
+- **État** : lot **clos**. V434 (#4881, #4967) et M85 (#4970) mergés, M85 essayé par David sur son
+  téléphone. Le durable est dans `docs/systeme/cours-et-chapitres.md` (`findCurrentClass`)
+- **En attente de David** : `pnpm deploy:prod`, à sa demande
+- **Worktree / branche** : aucun
 
 ## Constats (2026-12-30)
 
@@ -56,3 +52,5 @@ cours particulier passe d'abord.
   l'emploi du temps (`findCurrentClass`). Classe absente de la liste de l'écran, ou lecture en panne :
   rien n'est proposé (relevé par les deux revues : la classe du lycée serait la mauvaise). Essai à
   l'écran un samedi simulé : `e2e/verifs/classe-en-cours-particulier.spec.ts`.
+- 2027-01-01 : #4970 bloquée deux fois par un test d'intégration rouge au hasard (L289, sans rapport) ;
+  corrigé dans la même PR, texte repris de `feat/fiches-entre-eleves`. Lot clos.
