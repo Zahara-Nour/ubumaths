@@ -156,6 +156,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Guillemet « » » seul en début de ligne sur téléphone : lier les guillemets à leur mot par une espace insécable
   (`docs/wip/questions/objectifs-2de-tableaux-croises/commun.py`).
 - Essai local refait après correction : `create-questions.ts --mettre-a-jour --publier`, sinon l'écran montre l'ancien texte.
+- Deux nombres autour de « : » dans une correction (« Exactement 4 : 3 échecs ») se lisent comme un rapport : écrire une phrase.
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
 - `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
