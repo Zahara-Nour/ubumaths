@@ -77,7 +77,7 @@ def zeros(r):
 def astuce(p, q, r, nn, n):
     f = '%d^{ {{n}} }\\times%d^{ {{n}} }' % (p, q)
     return calcul(f, ev('%d^n' % r), [(ev('%d^(2*n)' % r), *ZEROS), (ev('%d*n' % r), 'Produit au lieu de puissance', FOIS), (ev('%d^n' % (p + q)), 'Nombres ajoutés', 'Pour un produit, on multiplie les nombres, on ne les ajoute pas.')],
-                  [var('n', nn)], ['$%s=(%d\\times%d)^{ {{n}} }=%d^{ {{n}} }$.' % (f, p, q, r), '$%s=%s$.' % (f, zeros(r))], H8)
+                  [var('n', nn)], ['$%s=(%d\\times%d)^{ {{n}} }=%d^{ {{n}} }$.' % (f, p, q, r), '$%s=%s$.' % (f, zeros(r))], H8, avant='Écris le résultat sans puissance.\n\n')
 
 
 modele('O8b-sans-calculatrice', T8 % 2, 'Produit qui donne une puissance de 10, de 100 ou de 1 000.', MUL,

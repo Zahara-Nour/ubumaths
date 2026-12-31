@@ -20,7 +20,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$$2^{ {{n}} }\\times5^{ {{n}} }=?$$",
+			"statement": "Écris le résultat sans puissance.\n\n$$2^{ {{n}} }\\times5^{ {{n}} }=?$$",
 			"variables": [
 				{
 					"name": "n",
@@ -59,7 +59,7 @@
 			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
 		},
 		{
-			"statement": "$$4^{ {{n}} }\\times25^{ {{n}} }=?$$",
+			"statement": "Écris le résultat sans puissance.\n\n$$4^{ {{n}} }\\times25^{ {{n}} }=?$$",
 			"variables": [
 				{
 					"name": "n",
@@ -98,7 +98,7 @@
 			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
 		},
 		{
-			"statement": "$$20^{ {{n}} }\\times5^{ {{n}} }=?$$",
+			"statement": "Écris le résultat sans puissance.\n\n$$20^{ {{n}} }\\times5^{ {{n}} }=?$$",
 			"variables": [
 				{
 					"name": "n",
@@ -137,7 +137,7 @@
 			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
 		},
 		{
-			"statement": "$$8^{ {{n}} }\\times125^{ {{n}} }=?$$",
+			"statement": "Écris le résultat sans puissance.\n\n$$8^{ {{n}} }\\times125^{ {{n}} }=?$$",
 			"variables": [
 				{
 					"name": "n",

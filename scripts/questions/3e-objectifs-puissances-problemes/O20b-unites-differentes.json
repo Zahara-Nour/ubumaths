@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un cheveu a une épaisseur de ${{eval:h/100;d}}~\\unit{mm}$ et un virus de ${{v}}~\\unit{nm}$.\n\nLe cheveu est $?$ fois plus épais que le virus.",
+			"statement": "Un cheveu a une épaisseur de ${{eval:h/100;d}}~\\unit{mm}$ et un virus de ${{v}}~\\unit{nm}$.\n\nLe cheveu est $?$ fois plus épais que le virus (nombre entier).",
 			"variables": [
 				{
 					"name": "h",
@@ -57,7 +57,7 @@
 			"hint": "Écris d'abord les deux grandeurs dans la même unité, avec des puissances de $10$, puis divise."
 		},
 		{
-			"statement": "Une cellule a un diamètre de ${{c}}~\\unit{μm}$ et une molécule de ${{v}}~\\unit{nm}$.\n\nLe diamètre de la cellule est $?$ fois plus grand que celui de la molécule.",
+			"statement": "Une cellule a un diamètre de ${{c}}~\\unit{μm}$ et une molécule de ${{v}}~\\unit{nm}$.\n\nLe diamètre de la cellule est $?$ fois plus grand que celui de la molécule (nombre entier).",
 			"variables": [
 				{
 					"name": "c",
@@ -95,7 +95,7 @@
 			"hint": "Écris d'abord les deux grandeurs dans la même unité, avec des puissances de $10$, puis divise."
 		},
 		{
-			"statement": "Une vidéo occupe ${{g}}~\\text{Go}$ et un texte ${{t}}~\\text{ko}$. On rappelle que $1~\\text{Go}=10^9$ octets et $1~\\text{ko}=10^3$ octets.\n\nLa vidéo occupe $?$ fois plus de place que le texte.",
+			"statement": "Une vidéo occupe ${{g}}~\\text{Go}$ et un texte ${{t}}~\\text{ko}$. On rappelle que $1~\\text{Go}=10^9$ octets et $1~\\text{ko}=10^3$ octets.\n\nLa vidéo occupe $?$ fois plus de place que le texte (nombre entier).",
 			"variables": [
 				{
 					"name": "g",

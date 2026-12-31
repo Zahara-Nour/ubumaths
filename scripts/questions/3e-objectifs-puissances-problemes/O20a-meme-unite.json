@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un cheveu a une épaisseur de ${{eval:2*k}}\\times10^{-5}~\\unit{m}$ et un virus de $2\\times10^{-7}~\\unit{m}$.\n\nLe cheveu est $?$ fois plus épais que le virus.",
+			"statement": "Un cheveu a une épaisseur de ${{eval:2*k}}\\times10^{-5}~\\unit{m}$ et un virus de $2\\times10^{-7}~\\unit{m}$.\n\nLe cheveu est $?$ fois plus épais que le virus (nombre entier).",
 			"variables": [
 				{
 					"name": "k",
@@ -58,7 +58,7 @@
 			"hint": "Divise la plus grande grandeur par la plus petite, écrites dans la même unité."
 		},
 		{
-			"statement": "L'étoile $A$ est à ${{a}}\\times10^{ {{f}} }~\\unit{km}$ de la Terre et l'étoile $B$ à ${{eval:a*k}}\\times10^{ {{eval:f+j}} }~\\unit{km}$.\n\nL'étoile $B$ est $?$ fois plus loin que l'étoile $A$.",
+			"statement": "L'étoile $A$ est à ${{a}}\\times10^{ {{f}} }~\\unit{km}$ de la Terre et l'étoile $B$ à ${{eval:a*k}}\\times10^{ {{eval:f+j}} }~\\unit{km}$.\n\nL'étoile $B$ est $?$ fois plus loin que l'étoile $A$ (nombre entier).",
 			"variables": [
 				{
 					"name": "a",
