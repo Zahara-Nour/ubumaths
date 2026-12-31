@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 date: 2026-12-31
-status: étape 2, paquets du groupe 1 validés, groupe 2 proposé
+status: étape 2, paquets des groupes 1 et 2 validés, groupe 3 proposé
 ---
 
 # Objectifs du chapitre « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 
 ## Reprendre ici
 
-- **État** : liste de 16 objectifs et paquets du groupe 1 validés, paquets du groupe 2 proposés, rien d'écrit en prod.
-- **Prochaine action** : après la validation du groupe 2, proposer les paquets des groupes 3 et 4 (étape 2), puis écrire les modèles.
-- **En attente de David** : valider les paquets du groupe 2.
+- **État** : liste de 16 objectifs et paquets des groupes 1 et 2 validés, paquets du groupe 3 proposés, rien d'écrit en prod.
+- **Prochaine action** : après la validation du groupe 3, proposer les paquets du groupe 4 (étape 2), puis écrire les modèles.
+- **En attente de David** : valider les paquets du groupe 3.
 - **Pièges** : `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales`.
 
@@ -92,7 +92,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 
 Pas pris : `7fc56218` (carte de cours), `c646fc38` (vrai ou faux de cours) : ils restent dans leur série.
 
-**Calculer une longueur : proposé le 2026-12-31, à valider.** 8 modèles à créer. Même énoncé partout (« Calcule … »),
+**Calculer une longueur : validé par David le 2026-12-31.** 8 modèles à créer. Même énoncé partout (« Calcule … »),
 figure toujours donnée, résultats décimaux exacts, l'unité est déjà écrite après la case, comme dans `f55d07b0`.
 
 5. Calculer une longueur avec des triangles emboîtés
@@ -111,3 +111,25 @@ figure toujours donnée, résultats décimaux exacts, l'unité est déjà écrit
 
 `f55d07b0` mélange les deux configurations et les longueurs à calculer d'abord ; il sert à la série : pas découpé. Sa
 variation 7 (équation) n'a pas d'équivalent dans « Me tester ». Valeurs à arrondir : groupe 4.
+
+**Dire si deux droites sont parallèles : proposé le 2026-12-31, à valider.** 9 modèles à créer. Chaque modèle tire des cas où la
+réponse est oui et d'autres où elle est non.
+
+9. Dire si deux quotients de longueurs sont égaux
+   - M'entraîner : `9b3a18a0` (comment comparer), O9a, O9b.
+   - Me tester, à créer, même énoncé, choix oui / non : O9a, quotients simples à calculer ; O9b, quotients proches (piège :
+     comparer des valeurs arrondies).
+10. Dire si deux droites sont parallèles avec des triangles emboîtés
+    - M'entraîner : `4bcfff83` (étapes à ranger), `37c13d51`, O10a, O10b.
+    - Me tester, à créer, choix communs aux n° 10 et 11 (oui, réciproque ; non, contraposée ; non, les points ne sont pas dans
+      le même ordre) : O10a, les quatre longueurs utiles sont données ; O10b, un côté entier est à calculer d'abord.
+11. Dire si deux droites sont parallèles avec un papillon
+    - M'entraîner : `37c13d51`, `de54d03a` (ordre des points), O11a, O11b, O11c.
+    - Me tester, à créer : O11a, longueurs utiles données ; O11b, un côté entier à calculer ; O11c, figure proche d'un papillon
+      où un seul des deux points est de l'autre côté de A (quotients égaux, droites non parallèles).
+12. Choisir entre le théorème de Thalès, sa réciproque et sa contraposée
+    - M'entraîner : `7a05fbcd`, O12a, O12b.
+    - Me tester, à créer, mêmes quatre choix (avec Pythagore) : O12a, on cherche une longueur, avec Thalès ou Pythagore ; O12b, on
+      veut savoir si des droites sont parallèles, l'élève compare les quotients pour choisir.
+
+Pas pris : `f1c78465` et `884c6865` (cours) ; `21c79ea0` et `f0171440` (4e, sans le niveau 3e).
