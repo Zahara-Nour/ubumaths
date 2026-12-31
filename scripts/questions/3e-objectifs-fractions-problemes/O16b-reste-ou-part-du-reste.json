@@ -1,0 +1,349 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "3-003"
+	},
+	"title": "Choisir le calcul d'un problème de fractions : cas 2",
+	"description": "Ce qui reste, une fraction du reste ou une fraction d'une partie.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un champ, les $\\dfrac{ {{a}} }{ {{b}} }$ de la surface sont en blé et les $\\dfrac{ {{c}} }{ {{d}} }$ de la surface sont en maïs. Le reste est en herbe.\n\nQuel calcul donne la fraction du champ qui est en herbe ?\n\n```choix\n- $1-\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{d}} }$\n- $\\left(1-\\dfrac{ {{a}} }{ {{b}} }\\right)\\times\\dfrac{ {{c}} }{ {{d}} }$\n- $\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }$\n- $1-\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{c}} }{ {{d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "gcd(c,d) == 1", "a < b", "c < d", "b != d", "a/b+c/d < 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Part du reste",
+							"message": "Les deux fractions sont des parts du champ entier : la seconde n'est pas une part du reste."
+						},
+						{
+							"answer": "2",
+							"label": "Somme",
+							"message": "Cette somme donne la part en blé ou en maïs, pas celle en herbe."
+						},
+						{
+							"answer": "3",
+							"label": "Produit des deux parts",
+							"message": "Les deux parts sont prises sur le même champ : on les soustrait toutes les deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux fractions sont des parts du même champ, qui vaut $1$.",
+					"On enlève les deux parts : $1-\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{d}} }$."
+				]
+			},
+			"hint": "De quoi chaque fraction est-elle une part ?"
+		},
+		{
+			"statement": "Malik dépense les $\\dfrac{ {{a}} }{ {{b}} }$ de son argent pour un jeu, puis les $\\dfrac{ {{c}} }{ {{d}} }$ de ce qui lui reste pour un livre.\n\nQuel calcul donne la fraction de son argent dépensée pour le livre ?\n\n```choix\n- $\\left(1-\\dfrac{ {{a}} }{ {{b}} }\\right)\\times\\dfrac{ {{c}} }{ {{d}} }$\n- $\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{c}} }{ {{d}} }$\n- $1-\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{d}} }$\n- $\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "gcd(c,d) == 1", "a < b", "c < d", "b != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Part de la première dépense",
+							"message": "Le livre est payé avec ce qui reste, pas avec l'argent du jeu."
+						},
+						{
+							"answer": "2",
+							"label": "Ce qui reste, avec deux parts du tout",
+							"message": "La seconde fraction est une part de ce qui reste, et on cherche le prix du livre, pas le reste."
+						},
+						{
+							"answer": "3",
+							"label": "Part du tout au lieu du reste",
+							"message": "La seconde fraction est une part de ce qui reste, pas du tout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après le jeu, il reste $1-\\dfrac{ {{a}} }{ {{b}} }$ de son argent.",
+					"On prend les $\\dfrac{ {{c}} }{ {{d}} }$ de ce reste : $\\left(1-\\dfrac{ {{a}} }{ {{b}} }\\right)\\times\\dfrac{ {{c}} }{ {{d}} }$."
+				]
+			},
+			"hint": "Quelle fraction de son argent lui reste-t-il après le jeu ?"
+		},
+		{
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ des élèves d'un collège mangent à la cantine. Parmi eux, les $\\dfrac{ {{c}} }{ {{d}} }$ prennent un dessert.\n\nQuel calcul donne la fraction des élèves du collège qui mangent à la cantine et prennent un dessert ?\n\n```choix\n- $\\dfrac{ {{c}} }{ {{d}} }\\times\\dfrac{ {{a}} }{ {{b}} }$\n- $\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }$\n- $\\left(1-\\dfrac{ {{a}} }{ {{b}} }\\right)\\times\\dfrac{ {{c}} }{ {{d}} }$\n- $\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "gcd(c,d) == 1", "a < b", "c < d", "b != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Somme",
+							"message": "La seconde fraction est une part de la première : on n'ajoute pas."
+						},
+						{
+							"answer": "2",
+							"label": "Part du reste",
+							"message": "Les élèves cherchés mangent à la cantine : ils ne sont pas dans le reste."
+						},
+						{
+							"answer": "3",
+							"label": "Différence",
+							"message": "La seconde fraction est une part de la première : on ne soustrait pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La seconde fraction est une part de ceux qui mangent à la cantine.",
+					"Prendre les $\\dfrac{ {{c}} }{ {{d}} }$ de $\\dfrac{ {{a}} }{ {{b}} }$, c'est multiplier : $\\dfrac{ {{c}} }{ {{d}} }\\times\\dfrac{ {{a}} }{ {{b}} }$."
+				]
+			},
+			"hint": "La seconde fraction est une part de quoi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "2",
+				"d": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part du reste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "2",
+				"d": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux fractions sont des parts du champ entier : la seconde n'est pas une part du reste."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "2",
+				"d": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette somme donne la part en blé ou en maïs, pas celle en herbe."
+			}
+		},
+		{
+			"description": "Produit des deux parts",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "2",
+				"d": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux parts sont prises sur le même champ : on les soustrait toutes les deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part de la première dépense",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le livre est payé avec ce qui reste, pas avec l'argent du jeu."
+			}
+		},
+		{
+			"description": "Ce qui reste, avec deux parts du tout",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde fraction est une part de ce qui reste, et on cherche le prix du livre, pas le reste."
+			}
+		},
+		{
+			"description": "Part du tout au lieu du reste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde fraction est une part de ce qui reste, pas du tout."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde fraction est une part de la première : on n'ajoute pas."
+			}
+		},
+		{
+			"description": "Part du reste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les élèves cherchés mangent à la cantine : ils ne sont pas dans le reste."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde fraction est une part de la première : on ne soustrait pas."
+			}
+		}
+	]
+}

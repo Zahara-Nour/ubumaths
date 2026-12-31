@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "3-003"
+	},
+	"title": "Méthode : les étapes pour retrouver une quantité",
+	"description": "Une part, puis le tout ; ou la fraction qui reste, puis le tout.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ d'un trajet mesurent ${{N}}$ kilomètres.\n\nUne seule part, soit $\\dfrac{1}{ {{b}} }$ du trajet, mesure $?$ kilomètres.\n\nLe trajet entier mesure $?$ kilomètres.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*a"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "a < b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/b}}",
+							"label": "Division par le dénominateur",
+							"message": "Les ${{N}}$ kilomètres représentent ${{a}}$ parts, pas ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N*b}}",
+							"label": "Toutes les parts comptées comme le tout",
+							"message": "C'est une seule part qu'il faut multiplier par ${{b}}$, pas les ${{N}}$ kilomètres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ parts mesurent ${{N}}$ kilomètres : une part mesure ${{N}}\\div{{a}}={{k}}$ kilomètres.",
+					"Le trajet entier compte ${{b}}$ parts : ${{b}}\\times{{k}}={{eval:k*b}}$ kilomètres."
+				]
+			},
+			"hint": "Combien de parts les ${{N}}$ kilomètres représentent-ils ?"
+		},
+		{
+			"statement": "Zoé a lu les $\\dfrac{ {{a}} }{ {{b}} }$ d'un livre. Il lui reste ${{R}}$ pages à lire.\n\nLa fraction du livre qui lui reste à lire est $?$.\n\nLe livre entier compte $?$ pages.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "5..20"
+				},
+				{
+					"name": "q",
+					"expression": "eval:b-a"
+				},
+				{
+					"name": "R",
+					"expression": "eval:k*q"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "a < b", "q >= 2", "q != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{q}} }{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{a}} }{ {{b}} }",
+							"label": "Fraction déjà lue",
+							"message": "C'est la fraction déjà lue : on cherche celle qui reste."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*b/a}}",
+							"label": "Partie confondue avec le reste",
+							"message": "Les ${{R}}$ pages sont celles qui restent, pas celles déjà lues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste $1-\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{q}} }{ {{b}} }$ du livre.",
+					"${{q}}$ parts font ${{R}}$ pages : une part fait ${{R}}\\div{{q}}={{k}}$ pages.",
+					"Le livre entier compte ${{b}}$ parts : ${{b}}\\times{{k}}={{eval:k*b}}$ pages."
+				]
+			},
+			"hint": "Le livre entier vaut $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "6",
+				"N": "12"
+			},
+			"answers": ["6", "30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par le dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "6",
+				"N": "12"
+			},
+			"answers": ["\\frac{12}{5}", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $12$ kilomètres représentent $2$ parts, pas $5$."
+			}
+		},
+		{
+			"description": "Toutes les parts comptées comme le tout",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "6",
+				"N": "12"
+			},
+			"answers": ["6", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une seule part qu'il faut multiplier par $5$, pas les $12$ kilomètres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "15",
+				"q": "3",
+				"R": "45"
+			},
+			"answers": ["\\frac{ 3 }{ 5 }", "75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction déjà lue",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "15",
+				"q": "3",
+				"R": "45"
+			},
+			"answers": ["\\frac{ 2 }{ 5 }", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fraction déjà lue : on cherche celle qui reste."
+			}
+		},
+		{
+			"description": "Partie confondue avec le reste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "15",
+				"q": "3",
+				"R": "45"
+			},
+			"answers": ["\\frac{ 3 }{ 5 }", "\\frac{225}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $45$ pages sont celles qui restent, pas celles déjà lues."
+			}
+		}
+	]
+}

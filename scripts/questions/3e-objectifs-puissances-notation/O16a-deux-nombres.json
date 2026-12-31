@@ -1,0 +1,351 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Comparer deux nombres en notation scientifique",
+	"description": "Le nombre devant trompe.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Compare ${{eval:a/10;d}}\\times10^{ {{eval:-n}} }$ et ${{eval:b/10;d}}\\times10^{ {{eval:-n-1}} }$.\n\n```choix\nmelanger: non\n- ${{eval:a/10;d}}\\times10^{ {{eval:-n}} }$ est le plus grand\n- ${{eval:b/10;d}}\\times10^{ {{eval:-n-1}} }$ est le plus grand\n- Ils sont égaux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..49!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "51..99!m(10)"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombres devant comparés",
+							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+						},
+						{
+							"answer": "2",
+							"label": "Égaux",
+							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les exposants : ${{eval:-n}}>{{eval:-n-1}}$.",
+					"Le plus grand nombre est ${{eval:a/10;d}}\\times10^{ {{eval:-n}} }$."
+				]
+			},
+			"hint": "Compare d'abord les exposants de $10$. Les nombres devant ne servent que si les exposants sont égaux."
+		},
+		{
+			"statement": "Compare ${{eval:b/10;d}}\\times10^{ {{eval:n}} }$ et ${{eval:a/10;d}}\\times10^{ {{eval:n+1}} }$.\n\n```choix\nmelanger: non\n- ${{eval:b/10;d}}\\times10^{ {{eval:n}} }$ est le plus grand\n- ${{eval:a/10;d}}\\times10^{ {{eval:n+1}} }$ est le plus grand\n- Ils sont égaux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..49!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "51..99!m(10)"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nombres devant comparés",
+							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+						},
+						{
+							"answer": "2",
+							"label": "Égaux",
+							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les exposants : ${{eval:n+1}}>{{eval:n}}$.",
+					"Le plus grand nombre est ${{eval:a/10;d}}\\times10^{ {{eval:n+1}} }$."
+				]
+			},
+			"hint": "Compare d'abord les exposants de $10$. Les nombres devant ne servent que si les exposants sont égaux."
+		},
+		{
+			"statement": "Compare ${{eval:b/10;d}}\\times10^{ {{eval:-n-1}} }$ et ${{eval:a/10;d}}\\times10^{ {{eval:-n}} }$.\n\n```choix\nmelanger: non\n- ${{eval:b/10;d}}\\times10^{ {{eval:-n-1}} }$ est le plus grand\n- ${{eval:a/10;d}}\\times10^{ {{eval:-n}} }$ est le plus grand\n- Ils sont égaux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..49!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "51..99!m(10)"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nombres devant comparés",
+							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+						},
+						{
+							"answer": "2",
+							"label": "Égaux",
+							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les exposants : ${{eval:-n}}>{{eval:-n-1}}$.",
+					"Le plus grand nombre est ${{eval:a/10;d}}\\times10^{ {{eval:-n}} }$."
+				]
+			},
+			"hint": "Compare d'abord les exposants de $10$. Les nombres devant ne servent que si les exposants sont égaux."
+		},
+		{
+			"statement": "Compare ${{eval:a/10;d}}\\times10^{ {{eval:n+1}} }$ et ${{eval:b/10;d}}\\times10^{ {{eval:n}} }$.\n\n```choix\nmelanger: non\n- ${{eval:a/10;d}}\\times10^{ {{eval:n+1}} }$ est le plus grand\n- ${{eval:b/10;d}}\\times10^{ {{eval:n}} }$ est le plus grand\n- Ils sont égaux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..49!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "51..99!m(10)"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombres devant comparés",
+							"message": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+						},
+						{
+							"answer": "2",
+							"label": "Égaux",
+							"message": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les exposants : ${{eval:n+1}}>{{eval:n}}$.",
+					"Le plus grand nombre est ${{eval:a/10;d}}\\times10^{ {{eval:n+1}} }$."
+				]
+			},
+			"hint": "Compare d'abord les exposants de $10$. Les nombres devant ne servent que si les exposants sont égaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"b": "98",
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres devant comparés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"b": "98",
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+			}
+		},
+		{
+			"description": "Égaux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"b": "98",
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "98",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres devant comparés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "98",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+			}
+		},
+		{
+			"description": "Égaux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "98",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "15",
+				"b": "87",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres devant comparés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "15",
+				"b": "87",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+			}
+		},
+		{
+			"description": "Égaux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "15",
+				"b": "87",
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "15",
+				"b": "87",
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres devant comparés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "15",
+				"b": "87",
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant ne suffit pas : c'est l'exposant de dix qui compte d'abord."
+			}
+		},
+		{
+			"description": "Égaux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "15",
+				"b": "87",
+				"n": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants sont différents, et les nombres devant sont entre un et dix : les deux nombres sont différents."
+			}
+		}
+	]
+}

@@ -40,6 +40,7 @@ import {
 	LogOut,
 	LibraryBig,
 	Shapes,
+	DatabaseBackup,
 	DatabaseCheck,
 	Cat,
 	NotebookText,
@@ -219,6 +220,9 @@ export function getNavLinks(
 				label: 'Intégrité des données',
 				icon: DatabaseCheck
 			},
+			// Sauvegarde et restauration des banques d'exercices et de modèles de questions :
+			// la page existait sans entrée au menu, on n'y arrivait qu'en tapant l'adresse.
+			{ href: '/dashboard/admin/backup', label: 'Sauvegarde', icon: DatabaseBackup },
 			// Espace des pages de dev, hors du tableau de bord (chantier demo-debug).
 			{ href: '/dev', label: 'Débogage', icon: Settings },
 			{ href: '/dashboard/admin/settings', label: 'Réglages', icon: Settings },

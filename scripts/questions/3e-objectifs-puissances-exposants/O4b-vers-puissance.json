@@ -1,0 +1,153 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Puissance de 10 d'exposant négatif et écriture décimale : cas 2",
+	"description": "De l'écriture décimale à la puissance de 10.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"variations": [
+		{
+			"statement": "$${{eval:10^(-n);d}}=10^{?}$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Signe moins oublié",
+							"message": "Ce nombre est plus petit que un : l'exposant est négatif."
+						},
+						{
+							"answer": "{{eval:-n-1}}",
+							"label": "Un rang de trop",
+							"message": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+						},
+						{
+							"answer": "{{eval:1-n}}",
+							"label": "Un rang de moins",
+							"message": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre $1$ est à la ${{n}}$ᵉ place après la virgule.",
+					"${{eval:10^(-n);d}}=\\dfrac{ 1 }{ 10^{ {{n}} } }=10^{ -{{n}} }$."
+				]
+			},
+			"hint": "À quelle place après la virgule se trouve le chiffre $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est plus petit que un : l'exposant est négatif."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est plus petit que un : l'exposant est négatif."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+			}
+		}
+	]
+}
