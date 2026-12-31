@@ -1,0 +1,436 @@
+{
+	"id": "a480c9f6-91f7-4c88-bfb7-e73c71a0fb62",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-040"
+	},
+	"title": "Image ou antécédent dans une situation : cas 1",
+	"description": "Choisir le calcul qui répond à la question.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le prix d'une course en taxi de $d$ kilomètres est $P(d)={{a}}d+{{b}}$, en euros.\n\nOn cherche le prix d'une course de ${{k}}$ kilomètres. Il faut :\n\n```choix\nmelanger: non\n- calculer $P({{k}})$\n- résoudre $P(d)={{k}}$\n- calculer $P(0)$\n- résoudre $P(d)=0$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "k",
+					"expression": "9..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Départ pris pour le résultat",
+							"message": "${{k}}$ est ici le nombre de départ : il remplace la lettre entre les parenthèses."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro",
+							"message": "Le nombre donné par la question est ${{k}}$ : c'est lui qu'il faut utiliser."
+						},
+						{
+							"answer": "3",
+							"label": "Zéro",
+							"message": "Le nombre donné par la question est ${{k}}$ : c'est lui qu'il faut utiliser."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît la distance, ${{k}}$ kilomètres : c'est la valeur de $d$.",
+					"On calcule $P({{k}})$ : c'est une image."
+				]
+			},
+			"hint": "Le nombre ${{k}}$ remplace-t-il la lettre entre les parenthèses, ou est-il le résultat ?"
+		},
+		{
+			"statement": "Une cuve se vide. Au bout de $t$ minutes, elle contient $V(t)={{v}}-{{r}}t$ litres d'eau.\n\nOn cherche le volume d'eau au bout de ${{k}}$ minutes. Il faut :\n\n```choix\nmelanger: non\n- calculer $V({{k}})$\n- résoudre $V(t)={{k}}$\n- calculer $V(0)$\n- résoudre $V(t)=0$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "20..40"
+				},
+				{
+					"name": "v",
+					"expression": "eval:r*m"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Départ pris pour le résultat",
+							"message": "${{k}}$ est ici le nombre de départ : il remplace la lettre entre les parenthèses."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro",
+							"message": "Le nombre donné par la question est ${{k}}$ : c'est lui qu'il faut utiliser."
+						},
+						{
+							"answer": "3",
+							"label": "Zéro",
+							"message": "Le nombre donné par la question est ${{k}}$ : c'est lui qu'il faut utiliser."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît la durée, ${{k}}$ minutes : c'est la valeur de $t$.",
+					"On calcule $V({{k}})$ : c'est une image."
+				]
+			},
+			"hint": "Le nombre ${{k}}$ remplace-t-il la lettre entre les parenthèses, ou est-il le résultat ?"
+		},
+		{
+			"statement": "Pour $n$ places de cinéma réservées en ligne, on paie $C(n)={{a}}n+{{b}}$ euros.\n\nOn cherche le prix à payer pour ${{k}}$ places. Il faut :\n\n```choix\nmelanger: non\n- calculer $C({{k}})$\n- résoudre $C(n)={{k}}$\n- calculer $C(0)$\n- résoudre $C(n)=0$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "7..12"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Départ pris pour le résultat",
+							"message": "${{k}}$ est ici le nombre de départ : il remplace la lettre entre les parenthèses."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro",
+							"message": "Le nombre donné par la question est ${{k}}$ : c'est lui qu'il faut utiliser."
+						},
+						{
+							"answer": "3",
+							"label": "Zéro",
+							"message": "Le nombre donné par la question est ${{k}}$ : c'est lui qu'il faut utiliser."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît le nombre de places, ${{k}}$ : c'est la valeur de $n$.",
+					"On calcule $C({{k}})$ : c'est une image."
+				]
+			},
+			"hint": "Le nombre ${{k}}$ remplace-t-il la lettre entre les parenthèses, ou est-il le résultat ?"
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x+{{b}}$.\n\nOn cherche le nombre dont ${{k}}$ est un antécédent par $f$. Il faut :\n\n```choix\nmelanger: non\n- calculer $f({{k}})$\n- résoudre $f(x)={{k}}$\n- calculer $f(0)$\n- résoudre $f(x)=0$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Départ pris pour le résultat",
+							"message": "${{k}}$ est ici le nombre de départ : il remplace la lettre entre les parenthèses."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro",
+							"message": "Le nombre donné par la question est ${{k}}$ : c'est lui qu'il faut utiliser."
+						},
+						{
+							"answer": "3",
+							"label": "Zéro",
+							"message": "Le nombre donné par la question est ${{k}}$ : c'est lui qu'il faut utiliser."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}$ est l'antécédent : c'est la valeur de $x$, et on cherche son image.",
+					"On calcule $f({{k}})$ : c'est une image."
+				]
+			},
+			"hint": "Le nombre ${{k}}$ remplace-t-il la lettre entre les parenthèses, ou est-il le résultat ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Départ pris pour le résultat",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$12$ est ici le nombre de départ : il remplace la lettre entre les parenthèses."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre donné par la question est $12$ : c'est lui qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre donné par la question est $12$ : c'est lui qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"m": "25",
+				"k": "10",
+				"v": "100"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Départ pris pour le résultat",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"m": "25",
+				"k": "10",
+				"v": "100"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$10$ est ici le nombre de départ : il remplace la lettre entre les parenthèses."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"m": "25",
+				"k": "10",
+				"v": "100"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre donné par la question est $10$ : c'est lui qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"m": "25",
+				"k": "10",
+				"v": "100"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre donné par la question est $10$ : c'est lui qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Départ pris pour le résultat",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$4$ est ici le nombre de départ : il remplace la lettre entre les parenthèses."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre donné par la question est $4$ : c'est lui qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre donné par la question est $4$ : c'est lui qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Départ pris pour le résultat",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5$ est ici le nombre de départ : il remplace la lettre entre les parenthèses."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre donné par la question est $5$ : c'est lui qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre donné par la question est $5$ : c'est lui qu'il faut utiliser."
+			}
+		}
+	]
+}

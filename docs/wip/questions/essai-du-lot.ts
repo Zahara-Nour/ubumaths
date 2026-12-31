@@ -1,7 +1,8 @@
 /**
  * Joue chaque modèle d'un lot créé en base LOCALE : une réponse juste puis une fausse, dans la carte
  * « Contrôle blanc » de l'aperçu admin (la même que l'élève). Choix, cases à remplir, flèche à tracer, étapes à
- * ranger, signes et flèches d'un tableau, étiquettes à associer, boîte à moustaches à construire et termes à placer sur un escalier.
+ * ranger, signes et flèches d'un tableau, étiquettes à associer, boîte à moustaches à construire, termes à placer
+ * sur un escalier et points à placer dans un repère.
  *
  *   pnpm exec tsx docs/wip/questions/essai-du-lot.ts <dossier avec ids locaux> <sortie> <port> [filtre]
  */
@@ -83,6 +84,19 @@ async function repondre(page: Page, cases: Case[], juste: boolean): Promise<void
 		}
 		if (c.construire === 'courbe') {
 			const repere = cadre.locator('[role="slider"]');
+			const point = c.expectedAnswer.match(/^(-?\d+);(-?\d+)$/);
+			if (point) {
+				// Points à placer (repère gradué de 1 en 1) ; faux : le premier reste à l'origine
+				await cadre.locator('[aria-label="Point à déplacer"] button').nth(i).click();
+				await repere.focus();
+				await repere.press('Home');
+				if (!juste && !i) continue;
+				const [x, y] = point.slice(1).map(Number);
+				for (let n = 0; n < Math.abs(x); n++)
+					await repere.press(x > 0 ? 'ArrowRight' : 'ArrowLeft');
+				for (let n = 0; n < Math.abs(y); n++) await repere.press(y > 0 ? 'ArrowUp' : 'ArrowDown');
+				continue;
+			}
 			await cadre.locator('[aria-label="Terme à placer"] button').nth(i).click();
 			await repere.focus();
 			// La première flèche pose le terme sur le précédent ; faux : il y reste

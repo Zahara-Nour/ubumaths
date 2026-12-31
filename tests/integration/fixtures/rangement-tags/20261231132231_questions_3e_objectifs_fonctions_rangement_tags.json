@@ -1,0 +1,178 @@
+{
+	"migration": "supabase/migrations/20261231132231_questions_3e_objectifs_fonctions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "f8da5e5a-9f98-40a4-b92e-9175708072ab",
+			"title": "Compléter une phrase avec image et antécédent",
+			"fichier": "3e-objectifs-fonctions-images/O1a-image-antecedent-phrase.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-040"]
+		},
+		{
+			"id": "3a5e4e20-e12b-45e7-921f-20459e2f8ca4",
+			"title": "Calculer une image : formule du premier degré",
+			"fichier": "3e-objectifs-fonctions-images/O2a-image-premier-degre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-040"]
+		},
+		{
+			"id": "d675cb66-e1be-44bb-aee4-00c6468b86d6",
+			"title": "Calculer une image : formule avec deux parenthèses",
+			"fichier": "3e-objectifs-fonctions-images/O2b-image-parentheses.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-040"]
+		},
+		{
+			"id": "a480c9f6-91f7-4c88-bfb7-e73c71a0fb62",
+			"title": "Image ou antécédent dans une situation : cas 1",
+			"fichier": "3e-objectifs-fonctions-images/O4a-situation-image.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-040"]
+		},
+		{
+			"id": "f7ad41a4-7e8b-494b-8218-89627ac4cab4",
+			"title": "Image ou antécédent dans une situation : cas 2",
+			"fichier": "3e-objectifs-fonctions-images/O4b-situation-antecedent.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-040"]
+		},
+		{
+			"id": "7b33526d-d766-46a0-a637-a01121182394",
+			"title": "Lire une image dans un tableau de valeurs",
+			"fichier": "3e-objectifs-fonctions-tableaux/O5a-image-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-039"]
+		},
+		{
+			"id": "e349bbd4-0413-4bd0-908e-31f26c3d30f9",
+			"title": "Trouver des antécédents dans un tableau de valeurs : cas 1",
+			"fichier": "3e-objectifs-fonctions-tableaux/O6a-antecedents-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-039"]
+		},
+		{
+			"id": "8b6f984a-1717-4684-a43d-73e4a5fe44bf",
+			"title": "Trouver des antécédents dans un tableau de valeurs : cas 2",
+			"fichier": "3e-objectifs-fonctions-tableaux/O6b-antecedents-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-039"]
+		},
+		{
+			"id": "a9193f89-36f2-43fa-9c01-aa3adcdced58",
+			"title": "Compléter un tableau de valeurs avec une formule : cas 1",
+			"fichier": "3e-objectifs-fonctions-tableaux/O7a-completer-premier-degre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-039"]
+		},
+		{
+			"id": "6ea06a7f-7196-4a59-bbd8-308672e67c2d",
+			"title": "Compléter un tableau de valeurs avec une formule : cas 2",
+			"fichier": "3e-objectifs-fonctions-tableaux/O7b-completer-carre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-039"]
+		},
+		{
+			"id": "3dc34ac7-f605-4ab2-9283-25ac80043336",
+			"title": "Trouver la formule d'un tableau de valeurs : cas 1",
+			"fichier": "3e-objectifs-fonctions-tableaux/O8a-formule-premier-degre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-039"]
+		},
+		{
+			"id": "4a40502c-bc15-46bf-9477-a9235fa91aea",
+			"title": "Trouver la formule d'un tableau de valeurs : cas 2",
+			"fichier": "3e-objectifs-fonctions-tableaux/O8b-formule-carre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-039"]
+		},
+		{
+			"id": "b66aef33-ebe4-4722-9b4f-149c6db18ebb",
+			"title": "Placer les points d'un tableau de valeurs",
+			"fichier": "3e-objectifs-fonctions-courbes/O11a-placer-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["3-039"]
+		},
+		{
+			"id": "7c66b3fa-ae52-401d-a69d-3c694ec820ba",
+			"title": "Un point est-il sur la courbe ? Formule du premier degré",
+			"fichier": "3e-objectifs-fonctions-courbes/O12a-point-premier-degre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "appartenance à une courbe",
+			"points": ["3-039"]
+		},
+		{
+			"id": "4c95b27a-a163-4462-92a4-3d76fa9496a5",
+			"title": "Problème : aire d'un rectangle lue sur sa courbe",
+			"fichier": "3e-objectifs-fonctions-grandeurs/O16a-aire-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["3-039"]
+		},
+		{
+			"id": "6f45ef5a-86c5-4ee6-9078-f2e472461b86",
+			"title": "Prévoir ce que fait un bloc personnalisé : cas 1",
+			"fichier": "3e-objectifs-fonctions-blocs/O17a-bloc-calcule.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "blocs personnalisés",
+			"points": ["3-050"]
+		},
+		{
+			"id": "fa562b9b-0b2f-4a74-b83f-a1c044e3389d",
+			"title": "Prévoir ce que fait un bloc personnalisé : cas 2",
+			"fichier": "3e-objectifs-fonctions-blocs/O17b-bloc-dessine.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "blocs personnalisés",
+			"points": ["3-050"]
+		},
+		{
+			"id": "6cbfe26c-be7c-435e-b378-1cdaf7d188af",
+			"title": "Compléter un bloc personnalisé : cas 1",
+			"fichier": "3e-objectifs-fonctions-blocs/O18a-completer-bloc-calcul.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "blocs personnalisés",
+			"points": ["3-050"]
+		},
+		{
+			"id": "df6e6cba-8a22-4813-8de3-5ce0f7beca14",
+			"title": "Compléter un bloc personnalisé : cas 2",
+			"fichier": "3e-objectifs-fonctions-blocs/O18b-completer-bloc-polygone.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "blocs personnalisés",
+			"points": ["3-050"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
