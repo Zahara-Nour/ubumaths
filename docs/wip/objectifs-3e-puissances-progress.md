@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (21 objectifs) ; étape 2 : paquets des groupes 1 et 2 sur 4 validés.
-- **Prochaine action** : étape 2, les paquets de « Notation scientifique », puis ceux de « Problèmes ».
-- **En attente de David** : la validation des paquets « Notation scientifique ».
+- **État** : étape 1 validée (21 objectifs) ; étape 2 : paquets des groupes 1 à 3 sur 4 validés.
+- **Prochaine action** : après l'accord sur « Problèmes », étape 3, écrire les 41 modèles neufs (10, 11, 11, 9), groupe par groupe.
+- **En attente de David** : la validation des paquets « Problèmes ».
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances`.
@@ -136,7 +136,7 @@ Sans `3` dans leurs niveaux : `27d0361f`, `2e9b26b0` (4e), `9d9b2301` (5e), `fbb
 Écartés : `1db08bdc` (fait double emploi avec `743c0809`) ; `d27844d5`, `bfcb17aa`, `634b55b8` (2de ; les modèles neufs
 couvrent ces cas). Valeur d'une expression littérale : laissée au chapitre de calcul littéral.
 
-**Notation scientifique : proposé le 2026-12-31, à valider.** 11 modèles à créer.
+**Notation scientifique : validé par David le 2026-12-31.** 11 modèles à créer.
 
 12. Reconnaître une notation scientifique
     - M'entraîner : `dfc9a8af`, et le modèle neuf.
@@ -165,5 +165,26 @@ Sans `3` dans leurs niveaux : `73bf119c`, `37adfa34` (2de).
 Écartés : `a80f1a52` (2de, mêle 13 et 14) ; `41ede90b` (2de, fait double emploi avec 13) ; `0369c9ac` (2de, mêle tout) ;
 `8a868817` (carte de cours).
 
-Repéré pour « Problèmes » : `35f82aad`, `9530b38d`, `c3f8e006`, `204ac445` (préfixes) ; `1d09df98`, `36de0e53`,
-`f0ad3ff0`, `3a27da01`, `d95b5eff`, `65d05984`.
+**Problèmes : proposé le 2026-12-31, à valider.** 9 modèles à créer.
+
+18. Convertir avec les préfixes, de nano à giga
+    - M'entraîner : `9530b38d`, `c3f8e006`, et les deux modèles neufs.
+    - Me tester, à créer : vers l'unité de base, en notation scientifique (45 MW = 4,5 × 10⁷ W) ; de l'unité de base vers
+      le préfixe (3,2 × 10⁻⁸ m = 32 nm).
+19. Choisir l'opération
+    - M'entraîner : `1d09df98`, `36de0e53`, et les deux modèles neufs.
+    - Me tester, à créer, choix entre A × B, A ÷ B, B ÷ A et A + B : une situation de produit ; une situation de quotient
+      (erreur : diviser dans le mauvais sens).
+20. Combien de fois plus grand
+    - M'entraîner : `f0ad3ff0`, et les deux modèles neufs.
+    - Me tester, à créer : même unité (6 × 10⁻⁵ m et 2 × 10⁻⁷ m) ; unités différentes (0,1 mm et 100 nm).
+21. Résoudre un problème
+    - M'entraîner : `3a27da01`, `d95b5eff`, `65d05984`, et les trois modèles neufs.
+    - Me tester, à créer : un total (produit) ; un nombre d'objets ou une durée (quotient) ; un problème où il faut d'abord
+      mettre les grandeurs dans la même unité.
+
+Sans `3` dans leurs niveaux : `9530b38d`, `c3f8e006` (2de).
+
+Écartés : `35f82aad` (mêle 18 et 21 ; reste dans le Bilan) ; `204ac445` (2de, va jusqu'à téra) ; `0fe6015f` (4e, point de 4e).
+
+**Total : 41 modèles à créer.**
