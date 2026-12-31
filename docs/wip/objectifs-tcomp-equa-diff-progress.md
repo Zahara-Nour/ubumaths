@@ -8,9 +8,9 @@ status: en cours (étape 3, modèles à créer)
 
 ## Reprendre ici
 
-- **État** : étape 3. Les 13 modèles neufs sont en brouillon en prod, rangés et tagués (#4924, appliquée le 2026-12-31).
-- **Prochaine action** : une fois les trois lots publiés, étape 4 (générer `scripts/objectifs/chapitres/T_COMP-equa-diff.json`).
-- **En attente de David** : publier les trois lots (`publier-lot.ts --publier`). Relecture validée le 2026-12-31.
+- **État** : étape 4. Les 13 modèles neufs sont publiés ; fichier des 23 objectifs écrit, simulation en prod sans refus.
+- **Prochaine action** : fichier mergé → David lance l'écriture ; vérifier en base ; étape 5 (retrait des séries en double).
+- **En attente de David** : écrire les objectifs en prod (`creer-objectifs-chapitre.ts --publier`, dépôt principal à jour).
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
 - **Worktree** : aucun (retiré au merge) ; en refaire un pour l'étape 4.
@@ -193,3 +193,10 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
   neutralisé, revue de sécurité sans rien de bloquant. Question d'accès tranchée par David : personne ne gagne d'accès.
 - Appliquée avec `pnpm db:migrate --include-all` (une migration plus récente du logarithme était passée avant), après une
   simulation qui ne listait qu'elle. Vérifié en base : 13 brouillons, un nœud et un point chacun, `T_COMP` seulement.
+- Relecture validée puis publication par David le 2026-12-31 (4 + 5 + 4).
+
+## Étape 4 : le fichier des objectifs (2026-12-31)
+
+[`gen-objectifs.mts`](questions/objectifs-tcomp-equa-diff/gen-objectifs.mts) `<racine> <sortie>` écrit
+`scripts/objectifs/chapitres/T_COMP-equa-diff.json` : 23 objectifs, 76 modèles, les 13 neufs tous utilisés. `seriesRemplacees` :
+les 8 séries Applications et Problèmes, dont tous les modèles sont dans un objectif. À trancher avec David à l'étape 5.
