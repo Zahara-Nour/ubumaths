@@ -11,7 +11,7 @@ status: étape 2, paquets groupe par groupe
 - **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs **validée par David le 2026-12-31**.
 - **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), groupes 1 à 3
   validés, groupe suivant : « Une grandeur en fonction d'une autre ».
-- **En attente de David** : rien.
+- **En attente de David** : paquets du groupe « Une grandeur en fonction d'une autre » (proposés plus bas).
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
@@ -117,3 +117,26 @@ variations demande un calcul.
 
 Écartés : `67bbbc20` (quotients), `effef972` (x³, position au-dessus ou en dessous), `7c07749c` (dit « fonction affine »,
 vue au ch. 10).
+
+### Une grandeur en fonction d'une autre — proposé le 2026-12-31, pas encore validé
+
+| Objectif | Modèle                                                                    | Paquets | État    |
+| -------- | ------------------------------------------------------------------------- | ------- | ------- |
+| 13       | `2c7c2bc1` Méthode : écrire une formule à partir d'une situation (4e)     | E       | existe  |
+| 13       | `cb545bd7` Produire une formule (4e)                                      | E       | existe  |
+| 13       | `0b8bc905` Exprimer une grandeur en fonction d'une autre : cas 1 (2de)    | E, T    | existe  |
+| 13       | `8b0c4cbd` Exprimer une grandeur en fonction d'une autre : cas 2 (2de)    | E       | existe  |
+| 13       | `cf57d03f` Exprimer une grandeur en fonction d'une autre : cas 3 (2de)    | E, T    | existe  |
+| 14       | `e75e03f3` Méthode : traduire un programme de calcul (4e)                 | E       | existe  |
+| 14       | `15dd2a0f` Programme de calcul et lettre (4e)                             | E       | existe  |
+| 14       | `7948c26b` Traduire un programme de calcul par une fonction : cas 1 (2de) | E, T    | existe  |
+| 14       | `5d405174` Traduire un programme de calcul par une fonction : cas 2 (2de) | E, T    | existe  |
+| 15       | `4e2defd2` Problème : hauteur d'une balle lue sur sa courbe (3e)          | E       | existe  |
+| 15       | `d7283f95` Interpréter la courbe d'une situation : cas 1 (2de)            | E, T    | existe  |
+| 15       | `ee6c678b` Interpréter la courbe d'une situation : cas 2 (2de)            | E, T    | existe  |
+| 16       | `f287422e` Problème : aire d'un rectangle de périmètre fixé (3e)          | E       | existe  |
+| 16       | `4bada881` Résoudre un problème avec une fonction : cas 1 (2de)           | E, T    | existe  |
+| 16       | O16a : aire d'un rectangle lue sur sa courbe, trouver toutes les largeurs | E, T    | à créer |
+
+Écartés : `aea05f77`, `2067e731` (réponses en intervalles, notation de Seconde), `1250978f` (dit « fonction affine », vue au
+ch. 10), `1101af87` (trois questions, doublon des cas 1 et 2 de l'objectif 15).
