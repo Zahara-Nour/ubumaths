@@ -10,14 +10,14 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs mergés (#4919) et
-  créés en brouillon en prod par David. Migrations `20261231000414` (coups de pouce de deux publiés) et `20261231000417`
-  (rangement des 18) écrites, revue de sécurité sans rien de bloquant.
-- **Prochaine action** : tests d’intégration verts (13) ; PR, merge, `db:migrate` ; puis relecture de David dans
-  `/dev/modeles`, publication, et étape 4 (`gen-objectifs.mts <racine> <sortie>`, déjà essayé : 24 objectifs, 18 neufs).
-- **En attente de David** : rien.
+- **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs en brouillon en prod,
+  rangés et reliés à leur point ; coups de pouce des deux publiés en ligne (#4919, #4925, migrations appliquées le 2026-12-31).
+- **Prochaine action** : après la relecture, David publie (3 dossiers, `publier-lot.ts`, simulation verte), puis étape 4 :
+  `gen-objectifs.mts <racine> <sortie>`, déjà essayé (24 objectifs, 18 neufs).
+- **En attente de David** : relecture des 18 brouillons,
+  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~492d0ee4-d488-4a34-877d-6c569bbd881d` (aucun autre brouillon mêlé).
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-rangement`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [ajustement affine, 1re générale](../archive/wip/objectifs-1gen-ajustement-progress.md).
