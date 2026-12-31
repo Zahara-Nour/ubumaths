@@ -8,9 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (21 objectifs) ; étape 2 : paquets des groupes 1 à 3 sur 4 validés.
-- **Prochaine action** : après l'accord sur « Problèmes », étape 3, écrire les 41 modèles neufs (10, 11, 11, 9), groupe par groupe.
-- **En attente de David** : la validation des paquets « Problèmes ».
+- **État** : étape 1 validée (21 objectifs) ; étape 2 validée (les quatre groupes) ; étape 3 commencée.
+- **Prochaine action** : étape 3, écrire les 41 modèles neufs (10, 11, 11, 9), groupe par groupe, dans
+  `scripts/questions/3e-objectifs-puissances-<groupe>/`.
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances`.
@@ -165,7 +166,7 @@ Sans `3` dans leurs niveaux : `73bf119c`, `37adfa34` (2de).
 Écartés : `a80f1a52` (2de, mêle 13 et 14) ; `41ede90b` (2de, fait double emploi avec 13) ; `0369c9ac` (2de, mêle tout) ;
 `8a868817` (carte de cours).
 
-**Problèmes : proposé le 2026-12-31, à valider.** 9 modèles à créer.
+**Problèmes : validé par David le 2026-12-31.** 9 modèles à créer.
 
 18. Convertir avec les préfixes, de nano à giga
     - M'entraîner : `9530b38d`, `c3f8e006`, et les deux modèles neufs.
