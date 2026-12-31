@@ -196,9 +196,18 @@ function isPlainMathBlank(blank: InstanceBlank | undefined): blank is InstanceBl
 	);
 }
 
-/** Le type d'une case fausse, `null` si non reconnu (ou si un moteur lève) */
+/**
+ * Le type d'une case fausse, `null` si non reconnu. Case à arrondir : cherché sur
+ * l'arrondi (× 10, signe), puis sur la valeur exacte (carré, inverse, double…)
+ */
 function guessOf(answer: string, blank: InstanceBlank): ErrorGuess | null {
-	const expected = blank.expectedAnswerLatex ?? '';
+	const onShown = guessAgainst(answer, blank.expectedAnswerLatex ?? '');
+	if (onShown || blank.exactAnswerLatex === undefined) return onShown;
+	return guessAgainst(answer, blank.exactAnswerLatex);
+}
+
+/** Le type d'erreur face à cette réponse attendue, `null` si non reconnu (ou si un moteur lève) */
+function guessAgainst(answer: string, expected: string): ErrorGuess | null {
 	try {
 		// Nombre d'abord ; les deux moteurs s'excluent (attendu sans lettre / avec lettre)
 		const onNumber = answer.length <= MAX_GUESSED_LENGTH ? guessErrorKind(answer, expected) : null;

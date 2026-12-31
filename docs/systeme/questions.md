@@ -2406,6 +2406,14 @@ sans regarder la case (`questions/meaningful-zeros.ts`, option `meaningfulTraili
 - **bonne réponse montrée** par le message d'une valeur fausse (« La réponse arrondie à 1 décimale
   est 3,0 », « … avec 2 chiffres significatifs est 3,0 ») : écrite avec les mêmes zéros utiles,
   virgule française (`writtenRoundedValue`) ;
+- **bonne réponse d'une case à arrondir** montrée par la correction et le corrigé PDF : l'arrondi
+  demandé, zéros utiles compris (`0.311`, `3.50`), jamais la valeur exacte de l'attendu
+  (`\dfrac{972}{3125}`), que le juge refuserait à l'élève (David, 2026-12-31, V435). Posée par le
+  générateur dans `expectedAnswerLatex` (`withShownRoundedAnswers`, `shown-rounded-answer.ts`) ;
+  `expectedAnswer`, que lit le juge, reste exact, et `exactAnswerLatex` garde la valeur exacte pour
+  deviner le type d'erreur (sur l'arrondi, puis sur elle). L'arrondi ne remplace l'attendu que s'il est mieux
+  jugé (une forme exigée reste) ; pourcentage, unité, ordre de grandeur, tolérance : inchangés.
+  Garde : `shown-rounded-answer.test.ts` ;
 - **grandeur en euros** (unité tapée `€`, `euro(s)`, `EUR`) : exactement deux décimales (`3,70 €`)
   est juste, sans violation `zeros` ; `3,7 €` reste juste ; `3,700 €` suit la règle `zeros`. Avec
   un arrondi au centième en plus, `3,7 €` est perfectible (règle de l'arrondi) ;
@@ -2638,7 +2646,8 @@ tableau à compléter compte aussi (`withSingleCellShown`) : le tableau devient 
 `\ldots` à sa hauteur, le bloc ``choix le suit ; deux cases cachées : pas de QCM. Case à arrondir (décimales, chiffres significatifs) : l'attendu du modèle est la
 valeur exacte, la bonne réponse montrée est son arrondi (`roundToPrecision`, zéros finaux gardés :
 `1.40`), seulement si le juge de la case le trouve juste ; une erreur prévue égale à cet arrondi est
-retirée (choix de David, 2026-11-22).
+retirée (choix de David, 2026-11-22). Même règle hors QCM, plus bas (« Bonne réponse d'une case à
+arrondir »).
 La case devient une case choix : bonne réponse à l'indice d'origine 0, puis jusqu'à **trois**
 erreurs prévues, dans l'ordre de l'auteur, sans doublon de valeur (même juge que l'erreur prévue,
 l'erreur lue sous son LaTeX puis sous sa forme interne : `1.5 km` vaut `1500 m`) ni d'écriture,
