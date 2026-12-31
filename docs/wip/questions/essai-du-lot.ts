@@ -1,8 +1,8 @@
 /**
  * Joue chaque modèle d'un lot créé en base LOCALE : une réponse juste puis une fausse, dans la carte
  * « Contrôle blanc » de l'aperçu admin (la même que l'élève). Choix, cases à remplir, flèche à tracer, étapes à
- * ranger, signes et flèches d'un tableau, étiquettes à associer, termes à placer sur un escalier et points à
- * placer dans un repère.
+ * ranger, signes et flèches d'un tableau, étiquettes à associer, boîte à moustaches à construire, termes à placer
+ * sur un escalier et points à placer dans un repère.
  *
  *   pnpm exec tsx docs/wip/questions/essai-du-lot.ts <dossier avec ids locaux> <sortie> <port> [filtre]
  */
@@ -119,6 +119,18 @@ async function repondre(page: Page, cases: Case[], juste: boolean): Promise<void
 				if ((suivant - but) * (x - but) <= 0) break;
 				x = suivant;
 			}
+			continue;
+		}
+		if (c.construire === 'boite-a-moustaches') {
+			// Une case par trait (minimum, Q1, médiane, Q3, maximum) ; faux : le premier trait une graduation trop loin
+			await cadre.locator('[aria-label="Trait à placer"] button').nth(i).click();
+			const axe = cadre.locator('[role="slider"]');
+			await axe.focus();
+			await axe.press('Home');
+			const but = Number(c.expectedAnswer);
+			for (let n = 0; n < 60 && Number(await axe.getAttribute('aria-valuenow')) < but; n++)
+				await axe.press('ArrowRight');
+			if (!juste && !i) await axe.press('ArrowRight');
 			continue;
 		}
 		if (c.construire) throw new Error(`geste ${c.construire}`);

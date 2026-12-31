@@ -1,0 +1,194 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"point": "3-005"
+	},
+	"title": "Multiplier des puissances de même exposant : cas 1",
+	"description": "Nombres différents, même exposant.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$${{p}}^{ {{n}} }\\times{{q}}^{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["p != q", "p*q != p+q", "gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*q}}^{ {{n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*q}}^{ {{eval:2*n}} }",
+							"label": "Exposants ajoutés",
+							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+						},
+						{
+							"answer": "{{eval:p+q}}^{ {{n}} }",
+							"label": "Nombres ajoutés",
+							"message": "Pour un produit, on multiplie les nombres, on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les exposants sont les mêmes : on multiplie les nombres, ${{p}}\\times{{q}}={{eval:p*q}}$.",
+					"${{p}}^{ {{n}} }\\times{{q}}^{ {{n}} }={{eval:p*q}}^{ {{n}} }$."
+				]
+			},
+			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
+		},
+		{
+			"statement": "$${{p}}^{ -{{n}} }\\times{{q}}^{ -{{n}} }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["p != q", "p*q != p+q", "gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*q}}^{ -{{n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*q}}^{ {{eval:-2*n}} }",
+							"label": "Exposants ajoutés",
+							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+						},
+						{
+							"answer": "{{eval:p+q}}^{ -{{n}} }",
+							"label": "Nombres ajoutés",
+							"message": "Pour un produit, on multiplie les nombres, on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les exposants sont les mêmes : on multiplie les nombres, ${{p}}\\times{{q}}={{eval:p*q}}$.",
+					"${{p}}^{ -{{n}} }\\times{{q}}^{ -{{n}} }={{eval:p*q}}^{ -{{n}} }$."
+				]
+			},
+			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : regroupe les facteurs deux par deux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"n": "5"
+			},
+			"answers": ["6^{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"n": "5"
+			},
+			"answers": ["6^{ 10 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+			}
+		},
+		{
+			"description": "Nombres ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"n": "5"
+			},
+			"answers": ["5^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit, on multiplie les nombres, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"n": "3"
+			},
+			"answers": ["10^{ -3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"n": "3"
+			},
+			"answers": ["10^{ -6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+			}
+		},
+		{
+			"description": "Nombres ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"n": "3"
+			},
+			"answers": ["7^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit, on multiplie les nombres, on ne les ajoute pas."
+			}
+		}
+	]
+}

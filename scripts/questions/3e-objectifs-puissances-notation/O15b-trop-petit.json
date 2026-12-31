@@ -1,0 +1,198 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Mettre en notation scientifique un nombre écrit avec une puissance de 10 : cas 2",
+	"description": "Nombre devant plus petit que 1.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 50,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Écris ce nombre en notation scientifique.\n\n$${{eval:N/10;d}}\\times10^{ {{eval:p}} }=?$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "-6|-5|-4|-3|-2|4|5|6"
+				}
+			],
+			"conditions": [
+				"(p-1) - (p) != 0",
+				"(p-1) - (p+1) != 0",
+				"(p) - (p+1) != 0",
+				"(p-1) != 0",
+				"(p-1) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}\\times10^{ {{eval:p-1}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{N}}\\times10^{ {{eval:p}} }",
+							"label": "Exposant gardé",
+							"message": "Tu as changé le nombre devant : l'exposant change aussi."
+						},
+						{
+							"answer": "{{N}}\\times10^{ {{eval:p+1}} }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant augmente : l'exposant diminue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:N/10;d}}={{N}}\\times10^{ -1 }$.",
+					"On ajoute les exposants : $-1{{p;+}}={{eval:p-1}}$.",
+					"La notation scientifique est ${{N}}\\times10^{ {{eval:p-1}} }$."
+				]
+			},
+			"hint": "Écris d'abord le nombre devant en notation scientifique, puis ajoute les exposants de $10$."
+		},
+		{
+			"statement": "Écris ce nombre en notation scientifique.\n\n$${{eval:N/1000;d}}\\times10^{ {{eval:p}} }=?$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "p",
+					"expression": "-6|-5|-4|-3|-2|4|5|6"
+				}
+			],
+			"conditions": [
+				"(p-2) - (p) != 0",
+				"(p-2) - (p+2) != 0",
+				"(p) - (p+2) != 0",
+				"(p-2) != 0",
+				"(p-2) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N/10;d}}\\times10^{ {{eval:p-2}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ {{eval:p}} }",
+							"label": "Exposant gardé",
+							"message": "Tu as changé le nombre devant : l'exposant change aussi."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ {{eval:p+2}} }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant augmente : l'exposant diminue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:N/1000;d}}={{eval:N/10;d}}\\times10^{ -2 }$.",
+					"On ajoute les exposants : $-2{{p;+}}={{eval:p-2}}$.",
+					"La notation scientifique est ${{eval:N/10;d}}\\times10^{ {{eval:p-2}} }$."
+				]
+			},
+			"hint": "Écris d'abord le nombre devant en notation scientifique, puis ajoute les exposants de $10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "6",
+				"p": "-2"
+			},
+			"answers": ["6\\times10^{ -3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant gardé",
+			"variationIndex": 0,
+			"variables": {
+				"N": "6",
+				"p": "-2"
+			},
+			"answers": ["6\\times10^{ -2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le nombre devant : l'exposant change aussi."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"N": "6",
+				"p": "-2"
+			},
+			"answers": ["6\\times10^{ -1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant augmente : l'exposant diminue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "36",
+				"p": "5"
+			},
+			"answers": ["3.6\\times10^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant gardé",
+			"variationIndex": 1,
+			"variables": {
+				"N": "36",
+				"p": "5"
+			},
+			"answers": ["3.6\\times10^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le nombre devant : l'exposant change aussi."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"N": "36",
+				"p": "5"
+			},
+			"answers": ["3.6\\times10^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant augmente : l'exposant diminue."
+			}
+		}
+	]
+}

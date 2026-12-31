@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "3-005"
+	},
+	"title": "Associer chaque calcul de puissances à sa règle",
+	"description": "Quatre calculs, dont des calculs sans règle.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Associe chaque calcul à la règle qui permet de l'écrire sous la forme d'une seule puissance.\n\n```associer\ngeste: étiquettes\n- ${{a}}^{ {{m}} }\\times{{a}}^{ -{{n}} }$ -> ajouter les exposants\n- ${{b}}^{ {{m}} }\\div{{b}}^{ {{n}} }$ -> soustraire les exposants\n- ${{a}}^{ {{n}} }\\times{{b}}^{ {{n}} }$ -> multiplier les nombres, garder l'exposant\n- ${{a}}^{ {{m}} }+{{a}}^{ {{n}} }$ -> aucune règle\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["a != b", "m != n"],
+			"correction": {
+				"steps": [
+					"Même nombre : pour un produit on ajoute les exposants, pour un quotient on les soustrait.",
+					"Même exposant : pour un produit, on multiplie les nombres et on garde l'exposant.",
+					"Pour une somme, il n'y a aucune règle : on calcule chaque puissance."
+				]
+			},
+			"hint": "Regarde d'abord l'opération, puis si le nombre est le même ou si l'exposant est le même."
+		},
+		{
+			"statement": "Associe chaque calcul à la règle qui permet de l'écrire sous la forme d'une seule puissance.\n\n```associer\ngeste: étiquettes\n- ${{a}}^{ {{m}} }\\times{{b}}^{ {{n}} }$ -> aucune règle\n- ${{a}}\\times{{a}}^{ {{m}} }$ -> ajouter les exposants\n- ${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }$ -> multiplier les nombres, garder l'exposant\n- ${{b}}^{ {{m}} }+{{b}}^{ {{n}} }$ -> aucune règle\n- -> soustraire les exposants\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["a != b", "m != n"],
+			"correction": {
+				"steps": [
+					"${{a}}\\times{{a}}^{ {{m}} }$ : c'est le même nombre, on ajoute les exposants.",
+					"${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }$ : c'est le même exposant, on multiplie les nombres.",
+					"${{a}}^{ {{m}} }\\times{{b}}^{ {{n}} }$ : ni le même nombre, ni le même exposant, donc aucune règle. Pour une somme non plus."
+				]
+			},
+			"hint": "Regarde d'abord l'opération, puis si le nombre est le même ou si l'exposant est le même."
+		},
+		{
+			"statement": "Associe chaque calcul à la règle qui permet de l'écrire sous la forme d'une seule puissance.\n\n```associer\ngeste: étiquettes\n- ${{a}}^{ {{m}} }\\div{{a}}^{ -{{n}} }$ -> soustraire les exposants\n- ${{a}}^{ {{m}} }\\times{{b}}^{ {{n}} }$ -> aucune règle\n- ${{b}}^{ -{{m}} }\\times{{b}}^{ {{n}} }$ -> ajouter les exposants\n- ${{b}}^{ {{m}} }-{{b}}^{ {{n}} }$ -> aucune règle\n- -> multiplier les nombres, garder l'exposant\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["a != b", "m != n"],
+			"correction": {
+				"steps": [
+					"Même nombre : pour un produit on ajoute les exposants, pour un quotient on les soustrait.",
+					"${{a}}^{ {{m}} }\\times{{b}}^{ {{n}} }$ : ni le même nombre, ni le même exposant, donc aucune règle.",
+					"Pour une différence, il n'y a aucune règle : on calcule chaque puissance."
+				]
+			},
+			"hint": "Regarde d'abord l'opération, puis si le nombre est le même ou si l'exposant est le même."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "5",
+				"n": "4"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux calculs échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "5",
+				"n": "4"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "5",
+				"n": "4"
+			},
+			"answers": ["3", "0", "1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux calculs échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "5",
+				"n": "4"
+			},
+			"answers": ["0", "3", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "5",
+				"n": "4"
+			},
+			"answers": ["3", "0", "1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux calculs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "5",
+				"n": "4"
+			},
+			"answers": ["0", "3", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
