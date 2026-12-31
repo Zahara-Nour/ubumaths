@@ -12,10 +12,9 @@ _Mis à jour le 2026-12-31._
 
 - **État** : 27 objectifs et paquets validés ; 55 modèles neufs en prod, en brouillon, rangés et tagués (PR 4935, migration
   `20261231011308` appliquée, relue en base : 55 nœuds, 55 tags).
-- **Prochaine action** : après la relecture, David publie (`publier-lot.ts`) ; puis étape 4, générer
-  `scripts/objectifs/chapitres/T_COMP-densite.json` (modèle : `docs/wip/questions/objectifs-tcomp-geometrique/gen-objectifs.mts`).
-- **En attente de David** : relire les 55 brouillons :
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd`.
+- **Prochaine action** : après la publication, simuler `creer-objectifs-chapitre.ts` sur `T_COMP-densite.json` (0 refus
+  attendu), PR, merge, puis David lance `--publier` ; ensuite étape 5, le retrait des séries.
+- **En attente de David** : publier les 55 modèles (commande en fin d'étape 3).
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place. Une fois les `id` écrits,
   corriger le JSON à la main : `g*.py` et `tour.sh` les effaceraient.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite-objectifs` (étape 4).
@@ -242,3 +241,14 @@ O12 et O15 portent donc TCOMP-372 et les O27 TCOMP-375, comme les problèmes dé
 
 Migration `20261231011308` : test d'intégration vert avec elle, rouge (2 échecs) quand on lui ôte ses écritures. Audit de sécurité :
 aucun point bloquant, aucun accès ouvert ni retiré.
+
+Relecture des 55 brouillons validée par David le 2026-12-31. Simulation de publication verte (13 + 9 + 10 + 10 + 13). Publication, par David :
+
+```bash
+cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-densite && for d in probabilites repartition uniforme exponentielle durees; do pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tcomp-objectifs-densite-$d --publier || break; done
+```
+
+## Étape 4 : le fichier des objectifs
+
+[`gen-objectifs.mts`](questions/objectifs-tcomp-densite/gen-objectifs.mts) `<racine> <sortie>` écrit
+`scripts/objectifs/chapitres/T_COMP-densite.json` : 27 objectifs, les 55 modèles neufs tous utilisés.
