@@ -149,13 +149,15 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Variable `i` réservée aussi (nombre complexe) : un tableau de cas `{{if:i==0|…}}` tombe toujours sur le dernier.
 - Bloc `barres` à lire à l'unité : `valeurs: oui`, sinon la hauteur est illisible ; au plus 7 bâtons, la dernière étiquette est coupée au-delà.
 - Escalier à construire (`construire 3`) : u₁, u₂, u₃ doivent rester bien séparés à l'écran (pente de 2/3 et u₀ loin du point
-  fixe). `docs/wip/questions/essai-du-lot.ts` joue ce geste au clavier, et le bloc `associer`.
+  fixe). `docs/wip/questions/essai-du-lot.ts` joue ce geste au clavier, le bloc `associer`, et les
+  signes et flèches d'un tableau de variations.
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.
 - Formule suivie de « . », « , » ou « : » en bout de ligne : la ponctuation passe seule à la ligne sur téléphone (V443) ; finir la phrase
   par un mot. Deux fractions dans une même colonne de coordonnées se chevauchent : une seule par vecteur.
 - Guillemet « » » seul en début de ligne sur téléphone : lier les guillemets à leur mot par une espace insécable
   (`docs/wip/questions/objectifs-2de-tableaux-croises/commun.py`).
 - Essai local refait après correction : `create-questions.ts --mettre-a-jour --publier`, sinon l'écran montre l'ancien texte.
+- Deux nombres autour de « : » dans une correction (« Exactement 4 : 3 échecs ») se lisent comme un rapport : écrire une phrase.
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
 - `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
@@ -163,6 +165,12 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une
   plus récente → horodatage neuf (fichier et fixture), pour rester dans l'ordre.
+- Titre déjà pris à la même difficulté, même pour une autre année (modèle voisin de Tle spé) : `create-questions.ts` refuse tout
+  le lot ; choisir un autre titre dès l'écriture.
+- `db:migrate` refusé (« inserted before the last migration ») : `pnpm db:migrate --dry-run --include-all`, vérifier que seule la
+  nôtre est listée, puis `pnpm db:migrate --include-all`.
+- PR de migration : le pre-push réclame `base-de-donnees.md` ; mettre dans un commit `Doc-inchangée: migrations de contenu, ni schéma
+  ni accès modifiés`, sur une seule ligne d'au plus 100 caractères.
 - David publie, lot par lot (`publier-lot.ts --publier`), après ma simulation de chacun.
   « Modification non enregistrée » peut être faux (L287) : seule compte la ligne « n/n publiés (statut relu en base) ».
 

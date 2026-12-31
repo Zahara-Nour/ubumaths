@@ -1,22 +1,22 @@
 ---
 title: Objectifs de « Primitives et équations différentielles » (Tle complémentaires)
 date: 2026-12-30
-status: en cours (étape 3, modèles à créer)
+status: terminé le 2026-12-31
 ---
 
 # Objectifs du chapitre « Trouver une fonction à partir de sa vitesse de variation : primitives et équations différentielles » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 3. Les 13 modèles neufs sont en brouillon en prod, rangés et tagués (#4924, appliquée le 2026-12-31).
-- **Prochaine action** : une fois les trois lots publiés, étape 4 (générer `scripts/objectifs/chapitres/T_COMP-equa-diff.json`).
-- **En attente de David** : publier les trois lots (`publier-lot.ts --publier`). Relecture validée le 2026-12-31.
+- **État** : terminé le 2026-12-31. En prod : 13 modèles neufs publiés, 23 objectifs en quatre groupes dans « Les exercices »,
+  8 séries en double détachées du modèle de chapitre, 14 restent (vérifié en base). PR 4918, 4924, 4929.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
-- **Worktree** : aucun (retiré au merge) ; en refaire un pour l'étape 4.
+- **Worktree** : aucun.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
-Chapitre voisin de Tle spé : [objectifs-tspe-equa-diff](../archive/wip/objectifs-tspe-equa-diff-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
+Chapitre voisin de Tle spé : [objectifs-tspe-equa-diff](objectifs-tspe-equa-diff-progress.md).
 
 ## Relevé en prod (2026-12-30)
 
@@ -183,7 +183,7 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
 
 ## Étape 3 : les 13 modèles neufs (2026-12-30)
 
-- Générateur : [gen.py](questions/objectifs-tcomp-equa-diff/gen.py), relancé par `tour.sh` (il garde les `id` déjà écrits).
+- Générateur : [gen.py](../../wip/questions/objectifs-tcomp-equa-diff/gen.py), relancé par `tour.sh` (il garde les `id` déjà écrits).
 - Primitives : O1a, O1b, O2a, O7a. Fonctions composées : O8a, O8b, O9a, O9b, O11a. Équations : O13a, O18a, O18b, O18c.
 - `create-questions.ts` refuse un titre déjà pris à la même difficulté, même si l'année diffère : O2a, O7a, O11a et O13a ont
   donc un autre titre que leur modèle voisin de Tle spé.
@@ -193,3 +193,16 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
   neutralisé, revue de sécurité sans rien de bloquant. Question d'accès tranchée par David : personne ne gagne d'accès.
 - Appliquée avec `pnpm db:migrate --include-all` (une migration plus récente du logarithme était passée avant), après une
   simulation qui ne listait qu'elle. Vérifié en base : 13 brouillons, un nœud et un point chacun, `T_COMP` seulement.
+- Relecture validée puis publication par David le 2026-12-31 (4 + 5 + 4).
+
+## Étape 4 : le fichier des objectifs (2026-12-31)
+
+[`gen-objectifs.mts`](../../wip/questions/objectifs-tcomp-equa-diff/gen-objectifs.mts) `<racine> <sortie>` écrit
+`scripts/objectifs/chapitres/T_COMP-equa-diff.json` : 23 objectifs, 76 modèles, les 13 neufs tous utilisés. `seriesRemplacees` :
+les 8 séries Applications et Problèmes, dont tous les modèles sont dans un objectif. À trancher avec David à l'étape 5.
+Écrits en prod par David le 2026-12-31, relus conformes au fichier.
+
+## Étape 5 : séries retirées (par David, 2026-12-31)
+
+Les 8 séries Applications et Problèmes, rattachées à ce seul chapitre, sans classe, devoir ni évaluation. Tous leurs modèles
+sont dans un objectif. Elles existent toujours, seulement détachées.

@@ -1,27 +1,18 @@
 ---
 title: Objectifs de « Résoudre quand l'inconnue est en exposant » (Tle complémentaires)
 date: 2026-12-30
-status: en cours, étape 3 (relecture)
+status: terminé (2026-12-31)
 ---
 
 # Objectifs du chapitre « Résoudre quand l'inconnue est en exposant : le logarithme » (Tle complémentaires)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31._
+Chantier fini le 2026-12-31 : 23 objectifs et 18 séries dans le modèle de chapitre `4d366932` (#4922, #4926, #4931).
 
-- **État** : les 6 modèles neufs sont en prod, en brouillon et rangés (#4922 mergée, migration appliquée). Publication simulée : verte.
-- **Prochaine action** : après la relecture, corriger ce que David signale ; il publie (`publier-lot.ts --dir … --publier`, dossiers
-  `scripts/questions/tcomp-objectifs-logarithme-{seuils,limites,etudier}`). Ensuite l'étape 4 : le fichier des objectifs.
-- **En attente de David** : relire les 6 brouillons, `https://www.chiph.re/dev/modeles?statut=draft&titre=avec+ln` (5) et
-  `https://www.chiph.re/dev/modeles?statut=draft&titre=nombre+d%27essais` (1).
-- **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
-  Tle spé : ne pas les modifier sur place.
-- **Worktree** : retiré au merge ; en refaire un pour l'étape 4 (branche `feat/objectifs-tcomp-logarithme-fichier`).
-
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
-Voisins : [Tle spé, logarithme](../archive/wip/objectifs-tspe-logarithme-progress.md),
-[Tle complémentaires, continuité](../archive/wip/objectifs-tcomp-continuite-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
+Voisins : [Tle spé, logarithme](objectifs-tspe-logarithme-progress.md),
+[Tle complémentaires, continuité](objectifs-tcomp-continuite-progress.md).
 
 ## Relevé en prod (2026-12-30)
 
@@ -213,3 +204,16 @@ factoriser), ni `056f5460`, `4711d0ab`, `7f3df268`, `f0d26ea3`, `10d80473` (croi
   O22c `b44b6d6b`, O22d `b9ece38d`.
 - Migration de rangement : question d'accès sans objet nouveau (ni règle, ni statut ne changent, un brouillon reste invisible des
   élèves).
+
+## Étape 4 : le fichier des objectifs (2026-12-31)
+
+`docs/wip/questions/objectifs-tcomp-logarithme/gen-objectifs.mts <racine> <sortie>` écrit
+`scripts/objectifs/chapitres/T_COMP-logarithme.json` : 23 objectifs, 81 modèles, les 6 neufs tous utilisés. Il met d'office les séries
+Applications et Problèmes dans `seriesRemplacees` : proposition validée à l'étape 5.
+
+## Étape 5 : séries retirées (validé par David le 2026-12-31)
+
+Les 12 séries Applications (9) et Problèmes (3), rattachées à ce seul chapitre, sans évaluation, devoir, séance ni jeu. Restent 18
+séries. Trois de leurs modèles ne sont dans aucun objectif, mais restent dans un Bilan : `04f3fc54` (allure des courbes de
+référence), `50feeefd` (dérivées de eᵘ, ln u, u²), `7f13ca89`. Ce dernier admet dans sa v4 la limite de (ln x)/x, hors programme ici :
+le Bilan « Dériver et étudier » (`8b1f4e69`) est limité à ses variations 0 à 3.

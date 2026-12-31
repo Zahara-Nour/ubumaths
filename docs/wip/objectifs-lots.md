@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 46 faits
+status: 111 chapitres, 50 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -51,11 +51,11 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `tcomp-suites`                      | T_COMP | Suivre une évolution jusqu'à l'équilibre : les suites                                              | fait (#4912, 2026-12-30)                 | `T_COMP-suites` · `86b908f8`                          |
 | `tcomp-continuite`                  | T_COMP | Résoudre f(x) = k sans formule : continuité et variations                                          | fait (#4915, 2026-12-30)                 | `T_COMP-continuite` · `d6391a1e`                      |
 | `tcomp-binomiale`                   | T_COMP | Prévoir le nombre de succès sur plusieurs essais : la loi binomiale                                | fait (#4916, 2026-12-30)                 | `T_COMP-binomiale` · `3d30a181`                       |
-| `tcomp-logarithme`                  | T_COMP | Résoudre quand l'inconnue est en exposant : le logarithme                                          | objectifs-tcomp-logarithme (2026-12-30)  | `T_COMP-logarithme` · `4d366932`                      |
-| `tcomp-ajustement`                  | T_COMP | Chercher une loi dans un nuage de points : l'ajustement                                            | objectifs-tcomp-ajustement (2026-12-30)  | `T_COMP-ajustement` · `032b7a56`                      |
+| `tcomp-logarithme`                  | T_COMP | Résoudre quand l'inconnue est en exposant : le logarithme                                          | fait (#4931, 2026-12-31)                 | `T_COMP-logarithme` · `4d366932`                      |
+| `tcomp-ajustement`                  | T_COMP | Chercher une loi dans un nuage de points : l'ajustement                                            | fait (#4932, 2026-12-31)                 | `T_COMP-ajustement` · `032b7a56`                      |
 | `tcomp-convexite`                   | T_COMP | Décrire la courbure d'une courbe : la convexité                                                    | fait (#4920, 2026-12-30)                 | `T_COMP-convexite` · `303246f0`                       |
-| `tcomp-geometrique`                 | T_COMP | Prévoir l'attente du premier succès : la loi géométrique                                           | objectifs-tcomp-geometrique (2026-12-30) | `T_COMP-geometrique` · `d9e62784`                     |
-| `tcomp-equa-diff`                   | T_COMP | Trouver une fonction à partir de sa vitesse de variation : primitives et équations différentielles | objectifs-tcomp-equa-diff (2026-12-30)   | `T_COMP-equa-diff` · `2032997d`                       |
+| `tcomp-geometrique`                 | T_COMP | Prévoir l'attente du premier succès : la loi géométrique                                           | fait (#4923, 2026-12-31)                 | `T_COMP-geometrique` · `d9e62784`                     |
+| `tcomp-equa-diff`                   | T_COMP | Trouver une fonction à partir de sa vitesse de variation : primitives et équations différentielles | fait (#4929, 2026-12-31)                 | `T_COMP-equa-diff` · `2032997d`                       |
 | `tcomp-integration`                 | T_COMP | Calculer une aire, une moyenne : l'intégration                                                     | objectifs-tcomp-integration (2026-12-31) | `T_COMP-integration` · `9fc8063d`                     |
 | `tcomp-densite`                     | T_COMP | Modéliser une durée aléatoire : les lois à densité                                                 | objectifs-tcomp-densite (2026-12-31)     | `T_COMP-densite` · `f8f6c2af`                         |
 | `1gen-variation-lineaire`           | 1_GEN  | Ajouter la même quantité : la variation linéaire                                                   | fait (#4841, 2026-12-29)                 | `1_GEN-variation-lineaire` · `33488b06`               |

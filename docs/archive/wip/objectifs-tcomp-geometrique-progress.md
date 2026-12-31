@@ -1,32 +1,31 @@
 ---
 title: Objectifs de « Prévoir l'attente du premier succès : la loi géométrique » (Tle complémentaire)
 date: 2026-12-30
-status: en cours
+status: terminé le 2026-12-31
 ---
 
 # Objectifs du chapitre « Prévoir l'attente du premier succès : la loi géométrique » (Tle complémentaire)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30._
+_Mis à jour le 2026-12-31._
 
-- **État** : 34 modèles neufs publiés (2026-12-31) ; fichier des 18 objectifs généré, simulation à 0 refus.
-- **Prochaine action** : écriture des objectifs vérifiée en base, puis étape 5 (retrait des 6 séries, `retirer-series-remplacees.ts`).
-- **En attente de David** : écrire les objectifs, depuis le dépôt principal à jour :
-  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-geometrique.json --publier`.
+- **État** : terminé le 2026-12-31. En prod : 34 modèles neufs publiés, 18 objectifs en quatre groupes dans « Les exercices »,
+  6 séries en double détachées du modèle de chapitre, 7 restent (vérifié en base). PR 4921, 4923, 4927.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
-  la loi binomiale : ne pas les modifier sur place. Ne plus relancer `g1.py` à `g4.py` une fois les `id` écrits sans vérifier qu'ils restent.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique-suite`.
+  la loi binomiale : ne pas les modifier sur place.
+- **Worktree** : aucun.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
-[loi binomiale, Tle complémentaire](../archive/wip/objectifs-tcomp-binomiale-progress.md).
+[loi binomiale, Tle complémentaire](objectifs-tcomp-binomiale-progress.md).
 
 ## Relevé en prod (2026-12-30, lecture seule)
 
 - Un seul modèle de chapitre sur ce sujet, d'après les titres : `d9e62784-857e-4fb6-b455-2aed529e2000`, en brouillon, aucune classe
   liée, aucun document.
 - 9 points du programme : 8 attendus, 1 approfondissement (démonstration TCOMP-307).
-- 13 séries : [`T_COMP-geometrique.json`](../../scripts/series/chapitres/T_COMP-geometrique.json).
+- 13 séries : [`T_COMP-geometrique.json`](../../../scripts/series/chapitres/T_COMP-geometrique.json).
 
 ## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
@@ -160,7 +159,7 @@ donnée, sans indice.
 ## Étape 3 : les modèles neufs (2026-12-30)
 
 Dossiers `scripts/questions/tcomp-objectifs-geometrique-reconnaitre/` (12 : n° 1 à 5), `…-calculer/` (8 : n° 6 à 10), `…-esperance/`
-(6 : n° 12 à 14) et `…-memoire/` (8 : n° 15 à 18), écrits par `g1.py` à `g4.py` ([dossier](questions/objectifs-tcomp-geometrique/)).
+(6 : n° 12 à 14) et `…-memoire/` (8 : n° 15 à 18), écrits par `g1.py` à `g4.py` ([dossier](../../wip/questions/objectifs-tcomp-geometrique/)).
 
 - Specs vertes ; simulation de création en prod : 34 à créer, 0 refus.
 - Essai en base locale : les 87 variations vues au format iPhone, énoncé et correction ; 272 mesures de largeur, aucune correction
@@ -183,7 +182,13 @@ publication verte : 12 + 8 + 6 + 8.
 
 ## Étape 4 : le fichier des objectifs
 
-[`gen-objectifs.mts`](questions/objectifs-tcomp-geometrique/gen-objectifs.mts) `<racine> <sortie>` écrit
+[`gen-objectifs.mts`](../../wip/questions/objectifs-tcomp-geometrique/gen-objectifs.mts) `<racine> <sortie>` écrit
 `scripts/objectifs/chapitres/T_COMP-geometrique.json` : 18 objectifs, 34 modèles neufs tous utilisés, 18 déjà publiés. Il met
 d'office les 6 séries Applications et Problèmes dans `seriesRemplacees` : une proposition, à trancher avec David à l'étape 5.
 Un seul de leurs modèles n'est dans aucun objectif, `fea56448` ; le Bilan le garde.
+
+## Étape 5 : séries retirées (validé par David le 2026-12-31)
+
+Les 5 séries Applications et la série Problèmes, rattachées à ce seul chapitre, sans évaluation, devoir ni jeu. Elles sont aussi
+ôtées de `scripts/series/chapitres/T_COMP-geometrique.json`. Restent 7 séries : Préparation, 2 Cours, Méthodes, Démonstrations,
+Algorithmes et Bilan. `fea56448`, dans aucun objectif, reste dans le Bilan.
