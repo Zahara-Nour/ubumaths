@@ -10,7 +10,7 @@ status: étape 2, paquets du groupe 1 à proposer
 
 - **État** : liste de 16 objectifs validée (étape 1), rien d'écrit en prod.
 - **Prochaine action** : les paquets, groupe par groupe (étape 2), en commençant par « Reconnaître une situation de Thalès ».
-- **En attente de David** : rien pour l'instant.
+- **En attente de David** : valider les paquets du groupe 1.
 - **Pièges** : `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales`.
 
@@ -65,3 +65,29 @@ Démarche : skill `/objectifs-chapitre`.
 
 - Les 4 points sont couverts. 3-037 (graphique de proportionnalité et Thalès) n'est pas relié à ce chapitre.
 - Homothéties, triangles semblables, agrandissements : des modèles de 3e existent, sans point du programme de 3e ; pas d'objectif.
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
+
+**Reconnaître une situation de Thalès : proposé le 2026-12-31, à valider.** 8 modèles à créer.
+
+1. Dire si on peut utiliser le théorème de Thalès dans une figure
+   - M'entraîner : `f338e6ed`, `16478dab`, O1a, O1b.
+   - Me tester, à créer, même énoncé et mêmes choix (oui ; non, rien ne dit que les droites sont parallèles ; non, les
+     droites ne sont pas parallèles) : O1a, le parallélisme est donné ou manque ; O1b, il se déduit ou non de deux angles droits.
+2. Trouver les côtés qui se correspondent dans les deux triangles
+   - M'entraîner : O2a, O2b.
+   - Me tester, à créer, étiquettes à associer (intrus : MB, NC) : O2a, triangles emboîtés ; O2b, papillon.
+3. Écrire l'égalité de Thalès avec des triangles emboîtés
+   - M'entraîner : `034e6b74` (mélange les deux configurations), O3a, O3b.
+   - Me tester, à créer, même énoncé (« Complète l'égalité ») : O3a, trois longueurs à écrire dans les quotients ; O3b,
+     « coche toutes les égalités justes » (pièges : MB pour AB, un quotient retourné, AB et AC échangés).
+4. Écrire l'égalité de Thalès avec un papillon
+   - M'entraîner : `034e6b74`, O4a, O4b.
+   - Me tester, à créer, mêmes énoncés : O4a, trois longueurs à écrire ; O4b, « coche toutes les égalités justes » (pièges :
+     BM pour AB, AM en face de AC, un quotient retourné).
+
+`AB` se lit comme une longueur dans une case (`capitalPairs`, questions.md § 3) : BA et le tactile sont à éprouver sur O3a d'abord.
+
+Pas pris : `7fc56218` (carte de cours), `c646fc38` (vrai ou faux de cours) : ils restent dans leur série.
