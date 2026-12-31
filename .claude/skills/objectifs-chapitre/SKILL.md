@@ -164,6 +164,10 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une
   plus récente → horodatage neuf (fichier et fixture), pour rester dans l'ordre.
+- Titre déjà pris à la même difficulté, même pour une autre année (modèle voisin de Tle spé) : `create-questions.ts` refuse tout
+  le lot ; choisir un autre titre dès l'écriture.
+- `db:migrate` refusé (« inserted before the last migration ») : `pnpm db:migrate --dry-run --include-all`, vérifier que seule la
+  nôtre est listée, puis `pnpm db:migrate --include-all`.
 - David publie, lot par lot (`publier-lot.ts --publier`), après ma simulation de chacun.
   « Modification non enregistrée » peut être faux (L287) : seule compte la ligne « n/n publiés (statut relu en base) ».
 
