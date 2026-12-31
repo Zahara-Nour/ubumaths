@@ -9,6 +9,7 @@ couvre:
   - 'src/lib/components/{AddFriend,FriendRequests,FriendsList,OnlineStatus}.svelte'
   - 'src/lib/stores/{privateMessages,notifications,hashtags}.svelte.ts'
   - 'src/lib/server/{notifications,auto-notifications,warnings,student-inbox,student-today}.ts'
+  - src/lib/utils/peer-profiles.ts
   - src/lib/utils/student-today.ts
   - src/lib/utils/daily-automatismes.ts
   - 'src/lib/server/validation/{messages,moderation,notifications,warnings}.ts'
