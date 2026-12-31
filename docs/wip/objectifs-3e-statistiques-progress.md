@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résumer une série : médiane et quartiles » (3e)
 date: 2026-12-31
-status: étapes 1 et 2 validées, étape 3 — 26 modèles relus, publication à lancer
+status: étapes 1 et 2 validées, étape 3 — 26 modèles publiés, objectifs à écrire
 ---
 
 # Objectifs du chapitre « Résumer une série : médiane et quartiles » (3e)
@@ -10,15 +10,16 @@ status: étapes 1 et 2 validées, étape 3 — 26 modèles relus, publication à
 
 _Mis à jour le 2026-12-31._
 
-- **État** : 11 objectifs et paquets validés. Les 26 modèles sont en prod, en brouillon, rangés sur leur nœud et leur point
+- **État** : 11 objectifs et paquets validés. Les 26 modèles sont en prod, rangés sur leur nœud et leur point
   (#4952, #4955, migration `20261231134931` appliquée et vérifiée en base le 2026-12-31).
-- **Relecture** : les 26 modèles validés par David le 2026-12-31 ; simulation de publication verte (12 + 9 + 5).
-- **Prochaine action** : vérifier la publication en base, puis étape 4 (`scripts/objectifs/chapitres/3-statistiques.json`,
-  section « Les exercices »).
-- **En attente de David** : `publier-lot.ts --publier` sur les trois dossiers.
+- **Publication** : les 26 modèles relus et publiés par David le 2026-12-31.
+- **Étape 4** : `scripts/objectifs/chapitres/3-statistiques.json` écrit (11 objectifs, 35 modèles), simulation verte.
+- **Prochaine action** : merger sa PR, David lance `creer-objectifs-chapitre.ts --publier`, vérifier en base ; puis étape 5,
+  retrait des 5 séries Applications et de « Comparer deux séries · Problèmes », à faire valider.
+- **En attente de David** : rien avant le merge.
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
-- **Worktree** : aucun (retiré au merge) ; en ouvrir un pour l'étape 4.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-statistiques`, branche `feat/objectifs-3e-statistiques-fichier` (retiré au merge).
 
 Démarche : skill `/objectifs-chapitre`. Voisin : [statistiques de 2de](../archive/wip/objectifs-2de-statistiques-progress.md).
 

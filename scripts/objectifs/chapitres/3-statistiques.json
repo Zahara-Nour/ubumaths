@@ -1,0 +1,342 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Résumer une série : médiane et quartiles",
+		"id": "927de39e-4f5e-49e4-b068-3fa9a315002d"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [],
+	"objectifs": [
+		{
+			"content": "Calculer des effectifs cumulés croissants",
+			"group_name": "Effectifs cumulés, médiane et quartiles",
+			"entrainer": [
+				{
+					"templateId": "345fabe8-569f-4f34-aaa7-3f37e0d15fc0",
+					"modele": "Calculer des effectifs cumulés croissants : cas 1"
+				},
+				{
+					"templateId": "ecd34700-53e9-4182-81e2-65e29a9f8b1d",
+					"modele": "Calculer des effectifs cumulés croissants : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "345fabe8-569f-4f34-aaa7-3f37e0d15fc0",
+					"modele": "Calculer des effectifs cumulés croissants : cas 1"
+				},
+				{
+					"templateId": "ecd34700-53e9-4182-81e2-65e29a9f8b1d",
+					"modele": "Calculer des effectifs cumulés croissants : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire combien de valeurs sont plus petites ou plus grandes qu'un nombre donné",
+			"group_name": "Effectifs cumulés, médiane et quartiles",
+			"entrainer": [
+				{
+					"templateId": "44bd6f77-b18b-4894-b67a-247a89777bbc",
+					"modele": "Dire combien de valeurs sont plus petites ou plus grandes : cas 1"
+				},
+				{
+					"templateId": "be209517-62f6-4f93-99e5-7233e3a7e4b2",
+					"modele": "Dire combien de valeurs sont plus petites ou plus grandes : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "44bd6f77-b18b-4894-b67a-247a89777bbc",
+					"modele": "Dire combien de valeurs sont plus petites ou plus grandes : cas 1"
+				},
+				{
+					"templateId": "be209517-62f6-4f93-99e5-7233e3a7e4b2",
+					"modele": "Dire combien de valeurs sont plus petites ou plus grandes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la médiane d'une série donnée par un tableau d'effectifs ou un diagramme en barres",
+			"group_name": "Effectifs cumulés, médiane et quartiles",
+			"entrainer": [
+				{
+					"templateId": "96992ea8-a78f-433d-90e4-5824ed7afb45",
+					"modele": "Médiane d'une série à effectifs"
+				},
+				{
+					"templateId": "f51430d2-e6b6-4d38-9d8f-af8638c86243",
+					"modele": "Méthode : le rang de la médiane"
+				},
+				{
+					"templateId": "2461c13c-bf06-4cbe-9b3c-ab5b49b3033b",
+					"modele": "Problème : la note médiane de deux classes"
+				},
+				{
+					"templateId": "71293bea-ee7e-4f5d-a3a5-9b8bc36a606c",
+					"modele": "Trouver la médiane d'une série : cas 1"
+				},
+				{
+					"templateId": "34daa4d6-d07c-4eca-b7ab-f4d3487cb6e8",
+					"modele": "Trouver la médiane d'une série : cas 2"
+				},
+				{
+					"templateId": "24beb9c9-8edb-41c7-a01d-5c68c776d11c",
+					"modele": "Trouver la médiane d'une série : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "71293bea-ee7e-4f5d-a3a5-9b8bc36a606c",
+					"modele": "Trouver la médiane d'une série : cas 1"
+				},
+				{
+					"templateId": "34daa4d6-d07c-4eca-b7ab-f4d3487cb6e8",
+					"modele": "Trouver la médiane d'une série : cas 2"
+				},
+				{
+					"templateId": "24beb9c9-8edb-41c7-a01d-5c68c776d11c",
+					"modele": "Trouver la médiane d'une série : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver les quartiles d'une série donnée par un tableau d'effectifs ou un diagramme en barres",
+			"group_name": "Effectifs cumulés, médiane et quartiles",
+			"entrainer": [
+				{
+					"templateId": "acaa7317-3003-4b1a-bde4-ac95bcd3016c",
+					"modele": "Quartiles d'une série à effectifs"
+				},
+				{
+					"templateId": "fd34227a-d4af-4dcb-8c35-a76efff3b3a9",
+					"modele": "Méthode : le rang d'un quartile"
+				},
+				{
+					"templateId": "3fdde881-25e4-4779-b025-c46ad058bb28",
+					"modele": "Trouver les quartiles d'une série : cas 1"
+				},
+				{
+					"templateId": "9cd0b087-8e29-47eb-95d5-1d486804379c",
+					"modele": "Trouver les quartiles d'une série : cas 2"
+				},
+				{
+					"templateId": "ed53320d-99e6-4d58-8fe3-9667f1c4e33c",
+					"modele": "Trouver les quartiles d'une série : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3fdde881-25e4-4779-b025-c46ad058bb28",
+					"modele": "Trouver les quartiles d'une série : cas 1"
+				},
+				{
+					"templateId": "9cd0b087-8e29-47eb-95d5-1d486804379c",
+					"modele": "Trouver les quartiles d'une série : cas 2"
+				},
+				{
+					"templateId": "ed53320d-99e6-4d58-8fe3-9667f1c4e33c",
+					"modele": "Trouver les quartiles d'une série : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire ce que signifient la médiane et les quartiles d'une série",
+			"group_name": "Effectifs cumulés, médiane et quartiles",
+			"entrainer": [
+				{
+					"templateId": "e8990535-33cf-43c2-ae54-c72a94136afb",
+					"modele": "Interpréter la médiane"
+				},
+				{
+					"templateId": "699c94a2-11e7-47ca-aabc-64fafce1d5d2",
+					"modele": "Dire ce que signifient la médiane et les quartiles : cas 1"
+				},
+				{
+					"templateId": "06dab913-0e67-4def-8561-defa2185ffa3",
+					"modele": "Dire ce que signifient la médiane et les quartiles : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "699c94a2-11e7-47ca-aabc-64fafce1d5d2",
+					"modele": "Dire ce que signifient la médiane et les quartiles : cas 1"
+				},
+				{
+					"templateId": "06dab913-0e67-4def-8561-defa2185ffa3",
+					"modele": "Dire ce que signifient la médiane et les quartiles : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire la médiane, les quartiles et l'étendue sur une boîte à moustaches",
+			"group_name": "Boîtes à moustaches",
+			"entrainer": [
+				{
+					"templateId": "acbc1b9a-53f6-4ff1-9564-4b9eacf819a4",
+					"modele": "Lire une boîte à moustaches : cas 1"
+				},
+				{
+					"templateId": "ddee6b8f-5e5d-4ec1-ab46-a76b3574dac2",
+					"modele": "Lire une boîte à moustaches : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "acbc1b9a-53f6-4ff1-9564-4b9eacf819a4",
+					"modele": "Lire une boîte à moustaches : cas 1"
+				},
+				{
+					"templateId": "ddee6b8f-5e5d-4ec1-ab46-a76b3574dac2",
+					"modele": "Lire une boîte à moustaches : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire quelle part des valeurs se trouve entre deux repères d'une boîte à moustaches",
+			"group_name": "Boîtes à moustaches",
+			"entrainer": [
+				{
+					"templateId": "8d89ae4e-f411-4e72-8b1c-7f2bb7eb95b7",
+					"modele": "Problème : une sélection par le premier quartile"
+				},
+				{
+					"templateId": "f86f025d-6b59-48d8-9641-49ce7d2b0205",
+					"modele": "Dire quelle part des valeurs est entre deux repères : cas 1"
+				},
+				{
+					"templateId": "02c531f8-e1cb-4e3a-8560-1a2ae4076efa",
+					"modele": "Dire quelle part des valeurs est entre deux repères : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f86f025d-6b59-48d8-9641-49ce7d2b0205",
+					"modele": "Dire quelle part des valeurs est entre deux repères : cas 1"
+				},
+				{
+					"templateId": "02c531f8-e1cb-4e3a-8560-1a2ae4076efa",
+					"modele": "Dire quelle part des valeurs est entre deux repères : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Construire la boîte à moustaches d'une série",
+			"group_name": "Boîtes à moustaches",
+			"entrainer": [
+				{
+					"templateId": "9a9026fc-8baf-4d1f-b1ff-0d6758de63fe",
+					"modele": "Construire une boîte à moustaches"
+				},
+				{
+					"templateId": "c2dec3b3-1150-40fe-8b78-f598a8c1f77f",
+					"modele": "Méthode : construire une boîte à moustaches, les étapes"
+				},
+				{
+					"templateId": "a54e817b-4c39-4afe-9df8-da3ea52bb633",
+					"modele": "Construire la boîte à moustaches d'une série : cas 1"
+				},
+				{
+					"templateId": "49999713-efb1-4030-bcfc-74e594402f2b",
+					"modele": "Construire la boîte à moustaches d'une série : cas 2"
+				},
+				{
+					"templateId": "edeb61ee-cda0-4350-9c3d-14c82f54a91b",
+					"modele": "Construire la boîte à moustaches d'une série : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a54e817b-4c39-4afe-9df8-da3ea52bb633",
+					"modele": "Construire la boîte à moustaches d'une série : cas 1"
+				},
+				{
+					"templateId": "49999713-efb1-4030-bcfc-74e594402f2b",
+					"modele": "Construire la boîte à moustaches d'une série : cas 2"
+				},
+				{
+					"templateId": "edeb61ee-cda0-4350-9c3d-14c82f54a91b",
+					"modele": "Construire la boîte à moustaches d'une série : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux séries avec leurs boîtes à moustaches",
+			"group_name": "Boîtes à moustaches",
+			"entrainer": [
+				{
+					"templateId": "13211c81-832a-429f-985f-8ed217f72b88",
+					"modele": "Comparer deux séries avec leurs boîtes à moustaches : cas 1"
+				},
+				{
+					"templateId": "6adc9883-07f2-4c14-b6e3-8c0e0ee9fef6",
+					"modele": "Comparer deux séries avec leurs boîtes à moustaches : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "13211c81-832a-429f-985f-8ed217f72b88",
+					"modele": "Comparer deux séries avec leurs boîtes à moustaches : cas 1"
+				},
+				{
+					"templateId": "6adc9883-07f2-4c14-b6e3-8c0e0ee9fef6",
+					"modele": "Comparer deux séries avec leurs boîtes à moustaches : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la formule de tableur qui calcule une moyenne, une médiane ou une étendue",
+			"group_name": "Avec le tableur",
+			"entrainer": [
+				{
+					"templateId": "9a3d99a3-3e2d-44b5-b3f5-449c9a9b3c00",
+					"modele": "Choisir la formule de tableur d'un indicateur : cas 1"
+				},
+				{
+					"templateId": "3b021dbc-7cb6-4e0f-b722-0a98d2662dc3",
+					"modele": "Choisir la formule de tableur d'un indicateur : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9a3d99a3-3e2d-44b5-b3f5-449c9a9b3c00",
+					"modele": "Choisir la formule de tableur d'un indicateur : cas 1"
+				},
+				{
+					"templateId": "3b021dbc-7cb6-4e0f-b722-0a98d2662dc3",
+					"modele": "Choisir la formule de tableur d'un indicateur : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le nombre affiché par une formule de tableur",
+			"group_name": "Avec le tableur",
+			"entrainer": [
+				{
+					"templateId": "4cc2da62-e495-4c15-97a4-af4e82eae58b",
+					"modele": "Trouver le nombre affiché par une formule de tableur : cas 1"
+				},
+				{
+					"templateId": "b96588e8-5009-4f91-b67b-179cf7aaeb25",
+					"modele": "Trouver le nombre affiché par une formule de tableur : cas 2"
+				},
+				{
+					"templateId": "532618ff-3d69-43bf-8288-cc9b9f0876fd",
+					"modele": "Trouver le nombre affiché par une formule de tableur : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4cc2da62-e495-4c15-97a4-af4e82eae58b",
+					"modele": "Trouver le nombre affiché par une formule de tableur : cas 1"
+				},
+				{
+					"templateId": "b96588e8-5009-4f91-b67b-179cf7aaeb25",
+					"modele": "Trouver le nombre affiché par une formule de tableur : cas 2"
+				},
+				{
+					"templateId": "532618ff-3d69-43bf-8288-cc9b9f0876fd",
+					"modele": "Trouver le nombre affiché par une formule de tableur : cas 3"
+				}
+			]
+		}
+	]
+}
