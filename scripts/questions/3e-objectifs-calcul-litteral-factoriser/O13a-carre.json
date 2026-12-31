@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-058"
+	},
+	"title": "Factoriser avec le carré d'une somme ou d'une différence (3e)",
+	"description": "Somme avec un coefficient, ou différence.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise le plus possible.\n\n$${{eval:k^2}}x^2+{{eval:2*k*a}}x+{{eval:a^2}}=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(k,a) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{k}}x+{{a}})^2",
+					"requiredForm": {
+						"pattern": "u^2",
+						"acceptable": "u*v"
+					},
+					"expectedErrors": [
+						{
+							"answer": "({{k}}x-{{a}})^2",
+							"label": "Erreur de signe",
+							"message": "Regarde le signe du double produit."
+						},
+						{
+							"answer": "({{k}}x-{{a}})({{k}}x+{{a}})",
+							"label": "Différence de deux carrés",
+							"message": "Il y a un double produit : c'est le carré d'une somme ou d'une différence."
+						},
+						{
+							"answer": "({{eval:k^2}}x+{{a}})^2",
+							"label": "Coefficient non réduit",
+							"message": "Le premier terme est le carré de quelle expression ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:k^2}}x^2=({{k}}x)^2$ et ${{eval:a^2}}={{a}}^2$.",
+					"Le double produit est $2\\times{{k}}x\\times{{a}}={{eval:2*k*a}}x$ : c'est bien le terme du milieu.",
+					"Le résultat est $({{k}}x+{{a}})^2$."
+				]
+			},
+			"hint": "Repère les deux carrés, puis vérifie le double produit."
+		},
+		{
+			"statement": "Factorise le plus possible.\n\n$$x^2-{{eval:2*a}}x+{{eval:a^2}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-{{a}})^2",
+					"requiredForm": {
+						"pattern": "u^2",
+						"acceptable": "u*v"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x+{{a}})^2",
+							"label": "Erreur de signe",
+							"message": "Regarde le signe du double produit."
+						},
+						{
+							"answer": "(x-{{a}})(x+{{a}})",
+							"label": "Différence de deux carrés",
+							"message": "Il y a un double produit : c'est le carré d'une somme ou d'une différence."
+						},
+						{
+							"answer": "(x-{{eval:2*a}})^2",
+							"label": "Coefficient de x repris",
+							"message": "Le coefficient de $x$ vaut deux fois le nombre cherché."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^2}}={{a}}^2$ et ${{eval:2*a}}x=2\\times x\\times{{a}}$ : on reconnaît un carré.",
+					"Le résultat est $(x-{{a}})^2$."
+				]
+			},
+			"hint": "Repère les deux carrés, puis vérifie le double produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2"
+			},
+			"answers": ["(3x+2)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2"
+			},
+			"answers": ["(3x-2)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du double produit."
+			}
+		},
+		{
+			"description": "Différence de deux carrés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2"
+			},
+			"answers": ["(3x-2)(3x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un double produit : c'est le carré d'une somme ou d'une différence."
+			}
+		},
+		{
+			"description": "Coefficient non réduit",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2"
+			},
+			"answers": ["(9x+2)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est le carré de quelle expression ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(x-5)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(x+5)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du double produit."
+			}
+		},
+		{
+			"description": "Différence de deux carrés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(x-5)(x+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un double produit : c'est le carré d'une somme ou d'une différence."
+			}
+		},
+		{
+			"description": "Coefficient de x repris",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(x-10)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $x$ vaut deux fois le nombre cherché."
+			}
+		}
+	]
+}

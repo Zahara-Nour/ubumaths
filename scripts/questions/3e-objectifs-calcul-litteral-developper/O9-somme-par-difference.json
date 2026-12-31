@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-016"
+	},
+	"title": "Développer le produit d'une somme par une différence (3e)",
+	"description": "Différence de deux carrés, dans les deux ordres.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$({{a}}x+{{b}})({{a}}x-{{b}})=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}x^2-{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}x^2-{{eval:b^2}}",
+							"label": "Coefficient non élevé au carré",
+							"message": "Le carré porte aussi sur le nombre devant la lettre."
+						},
+						{
+							"answer": "{{eval:a^2}}x^2+{{eval:b^2}}",
+							"label": "Erreur de signe",
+							"message": "Le produit des deux nombres seuls est négatif."
+						},
+						{
+							"answer": "{{eval:a^2}}x^2-{{eval:2*a*b}}x+{{eval:b^2}}",
+							"label": "Pris pour un carré",
+							"message": "Les deux parenthèses sont différentes : ce n'est pas un carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît le produit d'une somme par une différence : le résultat est la différence des deux carrés.",
+					"$({{a}}x)^2={{eval:a^2}}x^2$ et ${{b}}^2={{eval:b^2}}$.",
+					"Le résultat est ${{eval:a^2}}x^2-{{eval:b^2}}$."
+				]
+			},
+			"hint": "Les deux parenthèses ne diffèrent que par un signe : quelle identité remarquable reconnais-tu ?"
+		},
+		{
+			"statement": "$$({{b}}-{{a}}x)({{b}}+{{a}}x)=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b^2}}-{{eval:a^2}}x^2",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2}}-{{a}}x^2",
+							"label": "Coefficient non élevé au carré",
+							"message": "Le carré porte aussi sur le nombre devant la lettre."
+						},
+						{
+							"answer": "{{eval:a^2}}x^2-{{eval:b^2}}",
+							"label": "Ordre inversé",
+							"message": "Regarde quel terme est précédé d'un signe moins dans la première parenthèse."
+						},
+						{
+							"answer": "{{eval:b^2}}+{{eval:a^2}}x^2",
+							"label": "Erreur de signe",
+							"message": "Le produit des deux termes en $x$ est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît le produit d'une somme par une différence : le résultat est la différence des deux carrés.",
+					"${{b}}^2={{eval:b^2}}$ et $({{a}}x)^2={{eval:a^2}}x^2$.",
+					"Le résultat est ${{eval:b^2}}-{{eval:a^2}}x^2$."
+				]
+			},
+			"hint": "Les deux parenthèses ne diffèrent que par un signe : quelle identité remarquable reconnais-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["9x^2-25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient non élevé au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3x^2-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte aussi sur le nombre devant la lettre."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["9x^2+25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des deux nombres seuls est négatif."
+			}
+		},
+		{
+			"description": "Pris pour un carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["9x^2-30x+25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux parenthèses sont différentes : ce n'est pas un carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["25-9x^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient non élevé au carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["25-3x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte aussi sur le nombre devant la lettre."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["9x^2-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde quel terme est précédé d'un signe moins dans la première parenthèse."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["25+9x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des deux termes en $x$ est négatif."
+			}
+		}
+	]
+}

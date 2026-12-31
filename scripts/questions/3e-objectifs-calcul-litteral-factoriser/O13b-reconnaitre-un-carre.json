@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-058"
+	},
+	"title": "Reconnaître le carré d'une somme ou d'une différence (3e)",
+	"description": "Parmi quatre expressions développées.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les expressions qui sont le carré d'une somme ou d'une différence.\n\n```choix\nplusieurs: oui\n- $x^2+{{eval:2*a}}x+{{eval:a^2}}$\n- ${{eval:k^2}}x^2-{{eval:2*k*b}}x+{{eval:b^2}}$\n- $x^2+{{eval:2*c}}x+{{eval:d^2}}$\n- $x^2-{{eval:c^2}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["a != c", "a != d", "c != d", "gcd(k,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Double produit faux",
+							"message": "Les carrés sont là, mais le terme du milieu n'est pas le bon double produit."
+						},
+						{
+							"answer": "3",
+							"label": "Différence de deux carrés",
+							"message": "Il n'y a pas de double produit : c'est une différence de deux carrés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche deux carrés et leur double produit.",
+					"$x^2+{{eval:2*a}}x+{{eval:a^2}}=(x+{{a}})^2$ et ${{eval:k^2}}x^2-{{eval:2*k*b}}x+{{eval:b^2}}=({{k}}x-{{b}})^2$.",
+					"Dans $x^2+{{eval:2*c}}x+{{eval:d^2}}$, le double produit devrait être ${{eval:2*d}}x$. Dans $x^2-{{eval:c^2}}$, il n'y a pas de double produit."
+				]
+			},
+			"hint": "Repère les deux carrés, puis vérifie le double produit."
+		},
+		{
+			"statement": "Coche les expressions qui sont le carré d'une somme ou d'une différence.\n\n```choix\nplusieurs: oui\n- $x^2-{{eval:2*a}}x+{{eval:a^2}}$\n- ${{eval:k^2}}x^2+{{eval:2*k*b}}x+{{eval:b^2}}$\n- $x^2-{{eval:2*c}}x+{{eval:d^2}}$\n- $x^2-{{eval:c^2}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["a != c", "a != d", "c != d", "gcd(k,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Double produit faux",
+							"message": "Les carrés sont là, mais le terme du milieu n'est pas le bon double produit."
+						},
+						{
+							"answer": "3",
+							"label": "Différence de deux carrés",
+							"message": "Il n'y a pas de double produit : c'est une différence de deux carrés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche deux carrés et leur double produit.",
+					"$x^2-{{eval:2*a}}x+{{eval:a^2}}=(x-{{a}})^2$ et ${{eval:k^2}}x^2+{{eval:2*k*b}}x+{{eval:b^2}}=({{k}}x+{{b}})^2$.",
+					"Dans $x^2-{{eval:2*c}}x+{{eval:d^2}}$, le double produit devrait être ${{eval:2*d}}x$. Dans $x^2-{{eval:c^2}}$, il n'y a pas de double produit."
+				]
+			},
+			"hint": "Repère les deux carrés, puis vérifie le double produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "3",
+				"d": "2",
+				"k": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "3",
+				"d": "2",
+				"k": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les carrés sont là, mais le terme du milieu n'est pas le bon double produit."
+			}
+		},
+		{
+			"description": "Différence de deux carrés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "3",
+				"d": "2",
+				"k": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de double produit : c'est une différence de deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "3",
+				"d": "2",
+				"k": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "3",
+				"d": "2",
+				"k": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les carrés sont là, mais le terme du milieu n'est pas le bon double produit."
+			}
+		},
+		{
+			"description": "Différence de deux carrés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "3",
+				"d": "2",
+				"k": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de double produit : c'est une différence de deux carrés."
+			}
+		}
+	]
+}

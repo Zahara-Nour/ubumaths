@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "3-054"
+	},
+	"title": "Factoriser avec un facteur commun : cas 3 (3e)",
+	"description": "Une parenthèse, différence.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise le plus possible.\n\n$$A=({{a}}x-{{b}})({{d}}x-{{g}})-({{a}}x-{{b}})(x+{{c}})$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "3..6"
+				},
+				{
+					"name": "g",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(abs(d-1),abs(-g-c)) == 1", "(-g-c) != 0", "gcd(a,b) == 1", "c != g"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}x-{{b}})({{eval:d-1}}x{{eval:-g-c;+}})",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}x-{{b}})({{eval:d-1}}x{{eval:c-g;+}})",
+							"label": "Parenthèses oubliées",
+							"message": "Le signe moins porte sur toute la parenthèse qui le suit : garde des parenthèses dans les crochets."
+						},
+						{
+							"answer": "({{a}}x-{{b}})^2({{eval:d-1}}x{{eval:-g-c;+}})",
+							"label": "Facteur commun répété",
+							"message": "Le facteur commun ne s'écrit qu'une fois devant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur commun est ${{a}}x-{{b}}$ : il reste $({{d}}x-{{g}})-(x+{{c}})$.",
+					"$({{d}}x-{{g}})-(x+{{c}})={{d}}x-{{g}}-x-{{c}}={{eval:d-1}}x{{eval:-g-c;+}}$.",
+					"Le résultat est $A=({{a}}x-{{b}})({{eval:d-1}}x{{eval:-g-c;+}})$."
+				]
+			},
+			"hint": "Cherche un facteur présent dans chaque terme, et mets-le devant une parenthèse."
+		},
+		{
+			"statement": "Factorise le plus possible.\n\n$$A=({{a}}x-{{b}})(x+{{c}})-({{a}}x-{{b}})({{d}}x-{{g}})$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "3..6"
+				},
+				{
+					"name": "g",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(abs(1-d),abs(c+g)) == 1", "(c+g) != 0", "gcd(a,b) == 1", "c != g"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}x-{{b}})({{eval:1-d}}x{{eval:c+g;+}})",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}x-{{b}})({{eval:1-d}}x{{eval:c-g;+}})",
+							"label": "Parenthèses oubliées",
+							"message": "Le signe moins porte sur toute la parenthèse qui le suit : garde des parenthèses dans les crochets."
+						},
+						{
+							"answer": "({{a}}x-{{b}})^2({{eval:1-d}}x{{eval:c+g;+}})",
+							"label": "Facteur commun répété",
+							"message": "Le facteur commun ne s'écrit qu'une fois devant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur commun est ${{a}}x-{{b}}$ : il reste $(x+{{c}})-({{d}}x-{{g}})$.",
+					"$(x+{{c}})-({{d}}x-{{g}})=x+{{c}}-{{d}}x+{{g}}={{eval:1-d}}x+{{eval:c+g}}$.",
+					"Le résultat est $A=({{a}}x-{{b}})({{eval:1-d}}x{{eval:c+g;+}})$."
+				]
+			},
+			"hint": "Cherche un facteur présent dans chaque terme, et mets-le devant une parenthèse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "4",
+				"d": "3",
+				"g": "1"
+			},
+			"answers": ["(2x-1)(2x-5)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "4",
+				"d": "3",
+				"g": "1"
+			},
+			"answers": ["(2x-1)(2x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur toute la parenthèse qui le suit : garde des parenthèses dans les crochets."
+			}
+		},
+		{
+			"description": "Facteur commun répété",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "4",
+				"d": "3",
+				"g": "1"
+			},
+			"answers": ["(2x-1)^2(2x-5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur commun ne s'écrit qu'une fois devant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "4",
+				"d": "3",
+				"g": "1"
+			},
+			"answers": ["(2x-1)(-2x+5)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "4",
+				"d": "3",
+				"g": "1"
+			},
+			"answers": ["(2x-1)(-2x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur toute la parenthèse qui le suit : garde des parenthèses dans les crochets."
+			}
+		},
+		{
+			"description": "Facteur commun répété",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "4",
+				"d": "3",
+				"g": "1"
+			},
+			"answers": ["(2x-1)^2(-2x+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur commun ne s'écrit qu'une fois devant."
+			}
+		}
+	]
+}

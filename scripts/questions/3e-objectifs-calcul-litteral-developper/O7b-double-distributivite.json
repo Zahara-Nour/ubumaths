@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "3-013"
+	},
+	"title": "Développer un produit de deux parenthèses : cas 2 (3e)",
+	"description": "Des signes moins, termes dans un autre ordre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$({{a}}x-{{b}})({{c}}-x)=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["abs(a*c+b) > 1", "(-b*c) != 0", "abs(a*c-b) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a}}x^2{{eval:a*c+b;+}}x{{eval:-b*c;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}x^2{{eval:a*c-b;+}}x{{eval:-b*c;+}}",
+							"label": "Signe d'un produit de deux négatifs",
+							"message": "Le produit de deux nombres négatifs est positif : revois le produit des deux termes précédés d'un signe moins."
+						},
+						{
+							"answer": "{{eval:-a}}x^2{{eval:a*c+b;+}}x{{eval:b*c;+}}",
+							"label": "Signe du nombre seul",
+							"message": "Le nombre seul vient d'un produit de signes contraires."
+						},
+						{
+							"answer": "{{eval:a}}x^2{{eval:a*c+b;+}}x{{eval:-b*c;+}}",
+							"label": "Signe du terme en x²",
+							"message": "Dans la seconde parenthèse, $x$ est précédé d'un signe moins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quatre produits : $({{a}}x-{{b}})({{c}}-x)={{eval:a*c}}x-{{a}}x^2-{{eval:b*c}}+{{b}}x$.",
+					"On regroupe les termes en $x$ : ${{eval:a*c}}+{{b}}={{eval:a*c+b}}$.",
+					"Le résultat est ${{eval:-a}}x^2{{eval:a*c+b;+}}x{{eval:-b*c;+}}$."
+				]
+			},
+			"hint": "Multiplie chaque terme de la première parenthèse par chaque terme de la seconde."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["-3x^2+14x-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe d'un produit de deux négatifs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["-3x^2+10x-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit de deux nombres négatifs est positif : revois le produit des deux termes précédés d'un signe moins."
+			}
+		},
+		{
+			"description": "Signe du nombre seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["-3x^2+14x+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre seul vient d'un produit de signes contraires."
+			}
+		},
+		{
+			"description": "Signe du terme en x²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["3x^2+14x-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la seconde parenthèse, $x$ est précédé d'un signe moins."
+			}
+		}
+	]
+}

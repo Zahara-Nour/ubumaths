@@ -1,0 +1,181 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": null
+	},
+	"title": "Choisir l'écriture la plus pratique : cas 2 (3e)",
+	"description": "Pour une valeur qui annule un facteur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On donne deux écritures de la même expression $A$.\n\n- Forme factorisée : $A=(x-{{p}})(x+{{q}})$\n- Forme développée : $A=x^2{{eval:q-p;+}}x-{{eval:p*q}}$\n\nPour calculer $A$ sans calculatrice quand $x={{p}}$, l'écriture la plus pratique est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée\n```\n\nPour $x={{p}}$, $A=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["abs(q-p) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Écriture moins pratique",
+							"message": "Dans la forme factorisée, l'un des facteurs vaut $0$ : il n'y a presque rien à calculer."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+q}}",
+							"label": "Facteur nul oublié",
+							"message": "Un produit dont un facteur est $0$ vaut $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{p}}$, le facteur $x-{{p}}$ vaut $0$.",
+					"Un produit dont un facteur est nul vaut $0$ : $A=0$."
+				]
+			},
+			"hint": "Imagine le calcul avec chaque écriture : laquelle demande le moins d'opérations ?"
+		},
+		{
+			"statement": "On donne deux écritures de la même expression $A$.\n\n- Forme factorisée : $A=(x-{{p}})(x+{{q}})$\n- Forme développée : $A=x^2{{eval:q-p;+}}x-{{eval:p*q}}$\n\nPour calculer $A$ sans calculatrice quand $x=-{{q}}$, l'écriture la plus pratique est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée\n```\n\nPour $x=-{{q}}$, $A=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["abs(q-p) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Écriture moins pratique",
+							"message": "Dans la forme factorisée, l'un des facteurs vaut $0$ : il n'y a presque rien à calculer."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-q-p}}",
+							"label": "Facteur nul oublié",
+							"message": "Un produit dont un facteur est $0$ vaut $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x=-{{q}}$, le facteur $x+{{q}}$ vaut $0$.",
+					"Un produit dont un facteur est nul vaut $0$ : $A=0$."
+				]
+			},
+			"hint": "Imagine le calcul avec chaque écriture : laquelle demande le moins d'opérations ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écriture moins pratique",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la forme factorisée, l'un des facteurs vaut $0$ : il n'y a presque rien à calculer."
+			}
+		},
+		{
+			"description": "Facteur nul oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["0", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit dont un facteur est $0$ vaut $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écriture moins pratique",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la forme factorisée, l'un des facteurs vaut $0$ : il n'y a presque rien à calculer."
+			}
+		},
+		{
+			"description": "Facteur nul oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["0", "-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit dont un facteur est $0$ vaut $0$."
+			}
+		}
+	]
+}

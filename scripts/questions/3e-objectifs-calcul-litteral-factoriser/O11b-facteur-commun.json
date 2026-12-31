@@ -1,0 +1,110 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "3-054"
+	},
+	"title": "Factoriser avec un facteur commun : cas 2 (3e)",
+	"description": "Une parenthèse, somme.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise le plus possible.\n\n$$A=(x+{{a}})({{b}}x-{{c}})+(x+{{a}})(x+{{d}})$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(abs(b+1),abs(d-c)) == 1", "(d-c) != 0", "a != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+{{a}})({{eval:b+1}}x{{eval:d-c;+}})",
+					"expectedErrors": [
+						{
+							"answer": "(x+{{a}})({{eval:b+1}}x{{eval:d+c;+}})",
+							"label": "Erreur de signe",
+							"message": "Attention au signe dans la première parenthèse."
+						},
+						{
+							"answer": "(x+{{a}})^2({{eval:b+1}}x{{eval:d-c;+}})",
+							"label": "Facteur commun répété",
+							"message": "Le facteur commun ne s'écrit qu'une fois devant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur commun est $x+{{a}}$ : $A=(x+{{a}})\\left[({{b}}x-{{c}})+(x+{{d}})\\right]$.",
+					"On réduit dans les crochets : $({{b}}x-{{c}})+(x+{{d}})={{eval:b+1}}x{{eval:d-c;+}}$.",
+					"Le résultat est $A=(x+{{a}})({{eval:b+1}}x{{eval:d-c;+}})$."
+				]
+			},
+			"hint": "Cherche un facteur présent dans chaque terme, et mets-le devant une parenthèse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1",
+				"d": "5"
+			},
+			"answers": ["(x+3)(3x+4)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1",
+				"d": "5"
+			},
+			"answers": ["(x+3)(3x+6)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe dans la première parenthèse."
+			}
+		},
+		{
+			"description": "Facteur commun répété",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1",
+				"d": "5"
+			},
+			"answers": ["(x+3)^2(3x+4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur commun ne s'écrit qu'une fois devant."
+			}
+		}
+	]
+}

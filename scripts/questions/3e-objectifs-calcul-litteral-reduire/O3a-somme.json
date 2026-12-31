@@ -1,0 +1,138 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": null
+	},
+	"title": "Réduire une somme : cas 1 (3e)",
+	"description": "Termes semblables à regrouper.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Réduis l'expression ; si ce n'est pas possible, recopie-la.\n\n$$A={{a}}x^2-{{b}}x+{{c}}-{{d}}x^2+{{g}}x$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "g",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["abs(a-d) > 1", "abs(g-b) > 1", "abs(a-d+g-b) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-d}}x^2{{eval:g-b;+}}x+{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-d+g-b}}x^3+{{c}}",
+							"label": "Termes en x² et en x regroupés",
+							"message": "Un terme en $x^2$ et un terme en $x$ ne s'additionnent pas."
+						},
+						{
+							"answer": "{{eval:a+d}}x^2{{eval:g-b;+}}x+{{c}}",
+							"label": "Signe du second terme en x²",
+							"message": "Garde le signe écrit devant chaque terme quand tu les regroupes."
+						},
+						{
+							"answer": "{{eval:a-d}}x^2+{{eval:g+b}}x+{{c}}",
+							"label": "Signe du premier terme en x",
+							"message": "Garde le signe écrit devant chaque terme quand tu les regroupes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les termes en $x^2$ : ${{a}}x^2-{{d}}x^2={{eval:a-d}}x^2$.",
+					"Les termes en $x$ : $-{{b}}x+{{g}}x={{eval:g-b}}x$.",
+					"Le résultat est ${{eval:a-d}}x^2{{eval:g-b;+}}x+{{c}}$."
+				]
+			},
+			"hint": "On regroupe seulement les termes semblables : ceux qui ont la même partie littérale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "2",
+				"d": "2",
+				"g": "7"
+			},
+			"answers": ["3x^2+4x+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes en x² et en x regroupés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "2",
+				"d": "2",
+				"g": "7"
+			},
+			"answers": ["7x^3+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme en $x^2$ et un terme en $x$ ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "Signe du second terme en x²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "2",
+				"d": "2",
+				"g": "7"
+			},
+			"answers": ["7x^2+4x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe écrit devant chaque terme quand tu les regroupes."
+			}
+		},
+		{
+			"description": "Signe du premier terme en x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "2",
+				"d": "2",
+				"g": "7"
+			},
+			"answers": ["3x^2+10x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe écrit devant chaque terme quand tu les regroupes."
+			}
+		}
+	]
+}

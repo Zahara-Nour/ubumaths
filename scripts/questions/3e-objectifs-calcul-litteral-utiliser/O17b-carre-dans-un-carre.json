@@ -1,0 +1,161 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-058"
+	},
+	"title": "Exprimer une aire en fonction de x : cas 2 (3e)",
+	"description": "Carré dont on retire un carré.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un carré de $x$ cm de côté, on découpe un carré de ${{a}}$ cm de côté, avec $x>{{a}}$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Carré dans lequel on a découpé un carré plus petit.\n---\nP0 = point(2.4, 1.1, visible=faux)\nP1 = point(7.6, 1.1, visible=faux)\nP2 = point(7.6, 6.3, visible=faux)\nP3 = point(2.4, 6.3, visible=faux)\npolygone(P0, P1, P2, P3, couleur=\"noir\", remplissage=\"bleu\", opacite_fond=0.3)\nQ0 = point(4, 2.7, visible=faux)\nQ1 = point(6, 2.7, visible=faux)\nQ2 = point(6, 4.7, visible=faux)\nQ3 = point(4, 4.7, visible=faux)\npolygone(Q0, Q1, Q2, Q3, couleur=\"noir\", remplissage=\"blanc\", opacite_fond=1)\ntexte(5, 0.5, \"x\")\ntexte(5, 2.2, \"{{a}}\")\n```\n\nL'aire de la partie colorée, écrite sous la forme d'un produit, est $?~\\unit{cm^2}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-{{a}})(x+{{a}})",
+					"requiredForm": "product",
+					"expectedErrors": [
+						{
+							"answer": "(x-{{a}})^2",
+							"label": "Carré de la différence",
+							"message": "Une différence de deux carrés n'est pas le carré de la différence."
+						},
+						{
+							"answer": "(x+{{a}})^2",
+							"label": "Carré de la somme",
+							"message": "On retire une aire : pars d'une différence de deux carrés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire du grand carré est $x^2$, celle du petit est ${{a}}^2$.",
+					"L'aire colorée est $x^2-{{a}}^2$ : une différence de deux carrés.",
+					"Le résultat est $(x-{{a}})(x+{{a}})$."
+				]
+			},
+			"hint": "Écris d'abord l'aire comme une différence, puis factorise."
+		},
+		{
+			"statement": "Dans un carré de ${{a}}$ cm de côté, on découpe un carré de $x$ cm de côté, avec $x<{{a}}$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Carré dans lequel on a découpé un carré plus petit.\n---\nP0 = point(2.4, 1.1, visible=faux)\nP1 = point(7.6, 1.1, visible=faux)\nP2 = point(7.6, 6.3, visible=faux)\nP3 = point(2.4, 6.3, visible=faux)\npolygone(P0, P1, P2, P3, couleur=\"noir\", remplissage=\"bleu\", opacite_fond=0.3)\nQ0 = point(4, 2.7, visible=faux)\nQ1 = point(6, 2.7, visible=faux)\nQ2 = point(6, 4.7, visible=faux)\nQ3 = point(4, 4.7, visible=faux)\npolygone(Q0, Q1, Q2, Q3, couleur=\"noir\", remplissage=\"blanc\", opacite_fond=1)\ntexte(5, 0.5, \"{{a}}\")\ntexte(5, 2.2, \"x\")\n```\n\nL'aire de la partie colorée, écrite sous la forme d'un produit, est $?~\\unit{cm^2}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}-x)({{a}}+x)",
+					"requiredForm": "product",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}-x)^2",
+							"label": "Carré de la différence",
+							"message": "Une différence de deux carrés n'est pas le carré de la différence."
+						},
+						{
+							"answer": "({{a}}+x)^2",
+							"label": "Carré de la somme",
+							"message": "On retire une aire : pars d'une différence de deux carrés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire du grand carré est ${{a}}^2$, celle du petit est $x^2$.",
+					"L'aire colorée est ${{a}}^2-x^2$ : une différence de deux carrés.",
+					"Le résultat est $({{a}}-x)({{a}}+x)$."
+				]
+			},
+			"hint": "Écris d'abord l'aire comme une différence, puis factorise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(x-3)(x+3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré de la différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(x-3)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de deux carrés n'est pas le carré de la différence."
+			}
+		},
+		{
+			"description": "Carré de la somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(x+3)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retire une aire : pars d'une différence de deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(3-x)(3+x)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré de la différence",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(3-x)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de deux carrés n'est pas le carré de la différence."
+			}
+		},
+		{
+			"description": "Carré de la somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(3+x)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retire une aire : pars d'une différence de deux carrés."
+			}
+		}
+	]
+}

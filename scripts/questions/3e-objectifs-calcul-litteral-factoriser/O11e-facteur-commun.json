@@ -1,0 +1,122 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "3-054"
+	},
+	"title": "Factoriser avec un facteur commun : cas 5 (3e)",
+	"description": "Le facteur commun seul dans un terme.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise le plus possible.\n\n$$A=(x+{{a}})({{b}}x+{{c}})+(x+{{a}})$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(abs(b),abs(c+1)) == 1", "(c+1) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+{{a}})({{eval:b}}x{{eval:c+1;+}})",
+					"expectedErrors": [
+						{
+							"answer": "(x+{{a}})({{eval:b}}x{{eval:c;+}})",
+							"label": "Le 1 oublié",
+							"message": "Le second terme est le facteur commun multiplié par $1$ : il reste quelque chose."
+						},
+						{
+							"answer": "(x+{{a}})({{eval:b+1}}x{{eval:c+a;+}})",
+							"label": "Facteur commun recopié dans le reste",
+							"message": "Quand on met le facteur commun devant, il ne reste que $1$ dans le second terme."
+						},
+						{
+							"answer": "(x+{{a}})^2({{eval:b}}x{{eval:c+1;+}})",
+							"label": "Facteur commun répété",
+							"message": "Le facteur commun ne s'écrit qu'une fois devant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+{{a}})=(x+{{a}})\\times1$ : le facteur commun est $x+{{a}}$.",
+					"Il reste $({{b}}x+{{c}})+1={{b}}x+{{eval:c+1}}$.",
+					"Le résultat est $A=(x+{{a}})({{eval:b}}x{{eval:c+1;+}})$."
+				]
+			},
+			"hint": "Cherche un facteur présent dans chaque terme, et mets-le devant une parenthèse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["(x+3)(2x+5)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le 1 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["(x+3)(2x+4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second terme est le facteur commun multiplié par $1$ : il reste quelque chose."
+			}
+		},
+		{
+			"description": "Facteur commun recopié dans le reste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["(x+3)(3x+7)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on met le facteur commun devant, il ne reste que $1$ dans le second terme."
+			}
+		},
+		{
+			"description": "Facteur commun répété",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["(x+3)^2(2x+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur commun ne s'écrit qu'une fois devant."
+			}
+		}
+	]
+}

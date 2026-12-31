@@ -1,0 +1,102 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > opposé d'une expression",
+		"point": "3-011"
+	},
+	"title": "Supprimer les parenthèses, puis réduire : cas 1 (3e)",
+	"description": "Un signe moins devant la parenthèse.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Supprime les parenthèses, puis réduis.\n\n$$A={{a}}x-({{b}}x-{{c}})$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["abs(a-b) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-b}}x+{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-b}}x-{{c}}",
+							"label": "Un seul signe changé",
+							"message": "Seul le premier terme a changé de signe : tous doivent changer."
+						},
+						{
+							"answer": "{{eval:a+b}}x-{{c}}",
+							"label": "Aucun signe changé",
+							"message": "Le signe moins devant la parenthèse change le signe de chaque terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le signe moins change les signes : $A={{a}}x-{{b}}x+{{c}}$.",
+					"On réduit : $A={{eval:a-b}}x+{{c}}$."
+				]
+			},
+			"hint": "Le signe moins devant la parenthèse change le signe de chaque terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["3x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["3x-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul le premier terme a changé de signe : tous doivent changer."
+			}
+		},
+		{
+			"description": "Aucun signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["7x-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins devant la parenthèse change le signe de chaque terme."
+			}
+		}
+	]
+}

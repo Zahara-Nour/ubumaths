@@ -1,0 +1,91 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "3-047"
+	},
+	"title": "Écrire un programme avec deux variables : cas 1 (3e)",
+	"description": "Produit de deux variables calculées.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Écris un programme qui crée deux variables. La variable **a** vaut le nombre choisi plus ${{p}}$. La variable **b** vaut le nombre choisi multiplié par ${{q}}$. Le programme affiche ensuite le produit de a et de b.\n\n```calcul\nniveau: 3e\nattendu: mettre a à nombre + {{p}} ; mettre b à nombre × {{q}} ; afficher a × b\nessais: 0 ; 1 ; 4 ; 10\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On crée les deux variables : mettre a à nombre $+$ ${{p}}$, puis mettre b à nombre $\\times$ ${{q}}$.",
+					"On affiche a $\\times$ b. Pour le nombre $1$, a vaut ${{eval:1+p}}$, b vaut ${{q}}$ et le programme affiche ${{eval:q*(1+p)}}$."
+				]
+			},
+			"hint": "Commence par donner une valeur à chaque variable avec le bloc « mettre ». Affiche le résultat à la fin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["mettre a à nombre + 3 ; mettre b à nombre × 2 ; afficher a × b"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste, b d'abord",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["mettre b à nombre × 2 ; mettre a à nombre + 3 ; afficher b × a"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["mettre a à nombre + 3 ; mettre b à nombre × 2 ; afficher a + b"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "b calculé à partir de a",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["mettre a à nombre + 3 ; mettre b à a × 2 ; afficher a × b"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

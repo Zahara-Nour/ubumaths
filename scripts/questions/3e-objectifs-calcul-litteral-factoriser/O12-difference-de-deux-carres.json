@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-058"
+	},
+	"title": "Factoriser une différence de deux carrés (3e)",
+	"description": "Dans les deux ordres.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise le plus possible.\n\n$${{eval:a^2}}x^2-{{eval:b^2}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}x-{{b}})({{a}}x+{{b}})",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}x-{{b}})^2",
+							"label": "Carré d'une différence",
+							"message": "Développe ta réponse : il y aurait un terme en $x$."
+						},
+						{
+							"answer": "({{eval:a^2}}x-{{b}})({{eval:a^2}}x+{{b}})",
+							"label": "Coefficient non réduit",
+							"message": "Le premier terme est le carré de quelle expression ?"
+						},
+						{
+							"answer": "({{a}}x-{{eval:b^2}})({{a}}x+{{eval:b^2}})",
+							"label": "Nombre resté au carré",
+							"message": "Le second terme est le carré de quel nombre ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^2}}x^2-{{eval:b^2}}=({{a}}x)^2-{{b}}^2$ : c'est une différence de deux carrés.",
+					"Le résultat est $({{a}}x-{{b}})({{a}}x+{{b}})$."
+				]
+			},
+			"hint": "Écris chaque terme comme un carré."
+		},
+		{
+			"statement": "Factorise le plus possible.\n\n$${{eval:b^2}}-{{eval:a^2}}x^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{b}}-{{a}}x)({{b}}+{{a}}x)",
+					"expectedErrors": [
+						{
+							"answer": "({{b}}-{{a}}x)^2",
+							"label": "Carré d'une différence",
+							"message": "Développe ta réponse : il y aurait un terme en $x$."
+						},
+						{
+							"answer": "({{b}}-{{eval:a^2}}x)({{b}}+{{eval:a^2}}x)",
+							"label": "Coefficient non réduit",
+							"message": "Le second terme est le carré de quelle expression ?"
+						},
+						{
+							"answer": "({{a}}x-{{b}})({{a}}x+{{b}})",
+							"label": "Ordre inversé",
+							"message": "Regarde quel carré est soustrait."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:b^2}}-{{eval:a^2}}x^2={{b}}^2-({{a}}x)^2$ : c'est une différence de deux carrés.",
+					"Le résultat est $({{b}}-{{a}}x)({{b}}+{{a}}x)$."
+				]
+			},
+			"hint": "Écris chaque terme comme un carré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["(3x-5)(3x+5)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'une différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["(3x-5)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe ta réponse : il y aurait un terme en $x$."
+			}
+		},
+		{
+			"description": "Coefficient non réduit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["(9x-5)(9x+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est le carré de quelle expression ?"
+			}
+		},
+		{
+			"description": "Nombre resté au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["(3x-25)(3x+25)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second terme est le carré de quel nombre ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["(4-3x)(4+3x)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'une différence",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["(4-3x)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe ta réponse : il y aurait un terme en $x$."
+			}
+		},
+		{
+			"description": "Coefficient non réduit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["(4-9x)(4+9x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second terme est le carré de quelle expression ?"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["(3x-4)(3x+4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde quel carré est soustrait."
+			}
+		}
+	]
+}

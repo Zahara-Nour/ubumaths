@@ -1,0 +1,103 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "3-054"
+	},
+	"title": "Factoriser avec un facteur commun : cas 4 (3e)",
+	"description": "Un carré.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise le plus possible.\n\n$$A=(x+{{a}})^2+(x+{{a}})({{b}}x-{{c}})$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(abs(b+1),abs(a-c)) == 1", "(a-c) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+{{a}})({{eval:b+1}}x{{eval:a-c;+}})",
+					"expectedErrors": [
+						{
+							"answer": "(x+{{a}})({{eval:b}}x{{eval:1-c;+}})",
+							"label": "Le carré laisse 1",
+							"message": "Le carré est un produit de deux parenthèses égales : après avoir pris l'une en facteur, il reste l'autre."
+						},
+						{
+							"answer": "(x+{{a}})^2({{eval:b+1}}x{{eval:a-c;+}})",
+							"label": "Facteur commun répété",
+							"message": "Le facteur commun ne s'écrit qu'une fois devant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+{{a}})^2=(x+{{a}})(x+{{a}})$ : le facteur commun est $x+{{a}}$.",
+					"Il reste $(x+{{a}})+({{b}}x-{{c}})={{eval:b+1}}x{{eval:a-c;+}}$.",
+					"Le résultat est $A=(x+{{a}})({{eval:b+1}}x{{eval:a-c;+}})$."
+				]
+			},
+			"hint": "Cherche un facteur présent dans chaque terme, et mets-le devant une parenthèse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["(x+2)(4x+1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le carré laisse 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["(x+2)(3x+0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré est un produit de deux parenthèses égales : après avoir pris l'une en facteur, il reste l'autre."
+			}
+		},
+		{
+			"description": "Facteur commun répété",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["(x+2)^2(4x+1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur commun ne s'écrit qu'une fois devant."
+			}
+		}
+	]
+}

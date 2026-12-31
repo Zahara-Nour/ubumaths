@@ -1,0 +1,128 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "3-047"
+	},
+	"title": "Écrire un programme avec deux variables : cas 2 (3e)",
+	"description": "Deux variables qui évoluent dans une boucle.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Le nombre choisi est la somme, en euros, dans la tirelire d'Ana. Celle de Tom contient ${{t}}$ €. Chaque semaine, Ana ajoute ${{p}}$ € dans la sienne et Tom retire ${{r}}$ € de la sienne.\n\nÉcris un programme avec deux variables, **a** pour Ana et **t** pour Tom. Il affiche la somme d'Ana, puis celle de Tom, au bout de ${{n}}$ semaines.\n\n```calcul\nniveau: 3e\nattendu: mettre a à nombre ; mettre t à {{t}} ; répéter {{n}} [ mettre a à a + {{p}} ; mettre t à t − {{r}} ] ; afficher a ; afficher t\nessais: 0 ; 5 ; 20\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "50|60|80"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "4..8"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Avant la boucle : mettre a au nombre choisi, et mettre t à ${{t}}$.",
+					"Dans la boucle, répétée ${{n}}$ fois : on ajoute ${{p}}$ à a et on retire ${{r}}$ à t.",
+					"Après la boucle, on affiche a, puis t. Pour le nombre $5$, on lit ${{eval:5+n*p}}$, puis ${{eval:t-n*r}}$."
+				]
+			},
+			"hint": "Donne les valeurs du départ avant la boucle, et affiche les résultats après la boucle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "50",
+				"p": "4",
+				"r": "3",
+				"n": "6"
+			},
+			"answers": [
+				"mettre a à nombre ; mettre t à 50 ; répéter 6 [ mettre a à a + 4 ; mettre t à t − 3 ] ; afficher a ; afficher t"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste, sans boucle",
+			"variationIndex": 0,
+			"variables": {
+				"t": "50",
+				"p": "4",
+				"r": "3",
+				"n": "6"
+			},
+			"answers": ["mettre a à nombre + 24 ; mettre t à 50 − 18 ; afficher a ; afficher t"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Affichage dans la boucle",
+			"variationIndex": 0,
+			"variables": {
+				"t": "50",
+				"p": "4",
+				"r": "3",
+				"n": "6"
+			},
+			"answers": [
+				"mettre a à nombre ; mettre t à 50 ; répéter 6 [ mettre a à a + 4 ; mettre t à t − 3 ; afficher a ; afficher t ]"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"t": "50",
+				"p": "4",
+				"r": "3",
+				"n": "6"
+			},
+			"answers": [
+				"mettre a à nombre ; mettre t à 50 ; répéter 6 [ mettre a à a + 4 ; mettre t à t − 3 ] ; afficher t ; afficher a"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Boucle oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "50",
+				"p": "4",
+				"r": "3",
+				"n": "6"
+			},
+			"answers": ["mettre a à nombre + 4 ; mettre t à 50 − 3 ; afficher a ; afficher t"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

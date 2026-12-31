@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-058"
+	},
+	"title": "Calculer sans calculatrice avec une identité remarquable : cas 3 (3e)",
+	"description": "Différence de deux carrés.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Calcule sans calculatrice, avec une identité remarquable.\n\n$${{n}}^2-{{m}}^2=?$$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "3..12"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				},
+				{
+					"name": "n",
+					"expression": "eval:5*t+h"
+				},
+				{
+					"name": "m",
+					"expression": "eval:5*t-h"
+				}
+			],
+			"conditions": [
+				"(20*t*h) - (4*h^2) != 0",
+				"(20*t*h) - (2*h) != 0",
+				"(20*t*h) - (10*t) != 0",
+				"(4*h^2) - (2*h) != 0",
+				"(4*h^2) - (10*t) != 0",
+				"(2*h) - (10*t) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:20*t*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*h^2}}",
+							"label": "Carré de la différence",
+							"message": "Une différence de deux carrés n'est pas le carré de la différence."
+						},
+						{
+							"answer": "{{eval:2*h}}",
+							"label": "Carrés oubliés",
+							"message": "Il reste à multiplier par la somme des deux nombres."
+						},
+						{
+							"answer": "{{eval:10*t}}",
+							"label": "Différence oubliée",
+							"message": "Il reste à multiplier par la différence des deux nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}^2-{{m}}^2=({{n}}-{{m}})({{n}}+{{m}})$.",
+					"${{n}}-{{m}}={{eval:2*h}}$ et ${{n}}+{{m}}={{eval:10*t}}$.",
+					"Le résultat est ${{eval:2*h}}\\times{{eval:10*t}}={{eval:20*t*h}}$."
+				]
+			},
+			"hint": "Factorise d'abord la différence de deux carrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"h": "2",
+				"n": "27",
+				"m": "23"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré de la différence",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"h": "2",
+				"n": "27",
+				"m": "23"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de deux carrés n'est pas le carré de la différence."
+			}
+		},
+		{
+			"description": "Carrés oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"h": "2",
+				"n": "27",
+				"m": "23"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à multiplier par la somme des deux nombres."
+			}
+		},
+		{
+			"description": "Différence oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"h": "2",
+				"n": "27",
+				"m": "23"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à multiplier par la différence des deux nombres."
+			}
+		}
+	]
+}

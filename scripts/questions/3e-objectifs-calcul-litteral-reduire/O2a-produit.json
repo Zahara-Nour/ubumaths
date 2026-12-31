@@ -1,0 +1,115 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "3-012"
+	},
+	"title": "Réduire un produit : cas 1 (3e)",
+	"description": "Un signe moins et des puissances de x.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Réduis.",
+	"variations": [
+		{
+			"statement": "$${{a}}x^2\\times(-{{b}}x)=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["abs(a-b) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{eval:a*b}}x^3",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:a*b}}x^2",
+							"label": "Puissances de x mal multipliées",
+							"message": "Compte les facteurs : il y a deux fois $x$ dans le premier terme et une fois dans le second."
+						},
+						{
+							"answer": "{{eval:a*b}}x^3",
+							"label": "Erreur de signe",
+							"message": "Compte les facteurs négatifs pour trouver le signe du produit."
+						},
+						{
+							"answer": "{{eval:a-b}}x^3",
+							"label": "Coefficients additionnés",
+							"message": "Dans un produit, les nombres se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres : ${{a}}\\times(-{{b}})=-{{eval:a*b}}$.",
+					"Les lettres : $x^2\\times x=x^3$.",
+					"Le résultat est $-{{eval:a*b}}x^3$."
+				]
+			},
+			"hint": "Dans un produit, multiplie les nombres entre eux, puis les lettres entre elles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-15x^3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissances de x mal multipliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-15x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les facteurs : il y a deux fois $x$ dans le premier terme et une fois dans le second."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["15x^3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les facteurs négatifs pour trouver le signe du produit."
+			}
+		},
+		{
+			"description": "Coefficients additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-2x^3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un produit, les nombres se multiplient."
+			}
+		}
+	]
+}

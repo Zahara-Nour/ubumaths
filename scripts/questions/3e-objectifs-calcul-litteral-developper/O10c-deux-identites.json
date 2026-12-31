@@ -1,0 +1,97 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-016"
+	},
+	"title": "Développer et réduire une expression : cas 3 (3e)",
+	"description": "Deux identités remarquables.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$A=(x+{{a}})^2-(x-{{b}})(x+{{b}})$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}x+{{eval:a^2+b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}x{{eval:a^2-b^2;+}}",
+							"label": "Signe du second carré",
+							"message": "Le signe moins porte sur toute la différence de deux carrés."
+						},
+						{
+							"answer": "{{eval:a^2+b^2}}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+{{a}})^2=x^2+{{eval:2*a}}x+{{eval:a^2}}$ et $(x-{{b}})(x+{{b}})=x^2-{{eval:b^2}}$.",
+					"$A=x^2+{{eval:2*a}}x+{{eval:a^2}}-x^2+{{eval:b^2}}$.",
+					"Le résultat est $A={{eval:2*a}}x+{{eval:a^2+b^2}}$."
+				]
+			},
+			"hint": "Reconnais deux identités remarquables. Garde des parenthèses après le signe moins."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["8x+20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du second carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["8x+12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur toute la différence de deux carrés."
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit."
+			}
+		}
+	]
+}
