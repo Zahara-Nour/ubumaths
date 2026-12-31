@@ -1,20 +1,19 @@
 ---
 title: Lot d'écarts mathast-ln-facteur (V447) — journal
 date: 2026-12-31
-status: en cours — PR ouverte
+status: terminé le 2026-12-31
 ---
 
 # Lot `mathast-ln-facteur` : V447
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, à l'ouverture de la PR._
+_Clos le 2026-12-31._
 
-- **État** : phase 0 validée par David (six points) ; correctif, tests, doc et revue faits ; PR ouverte depuis `fix/ecarts-mathast-ln-facteur`.
-- **Prochaine action** : CI verte → `pnpm pr:merger <n>` ; puis barrer V447 au registre, `fait (#PR, date)` dans `ecarts-lots.md`, archiver ce journal.
-- **En attente de David** : rien. Effet pour les élèves au prochain `deploy:prod`.
-- **Pièges** : la règle vit derrière `splitLogNumericFactors`, posé par la comparaison seule ; dans `normalize` elle alourdit les primitives de l'Atelier. V437 (lot `questions-reponses-arrondi-vecteur`) touche aussi mathAST : la seconde PR reprend `main`.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-ln-facteur`, `fix/ecarts-mathast-ln-facteur`.
+- **État** : lot fini, V447 corrigé (#4945, mergée). Effet pour les élèves au prochain `deploy:prod`.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Worktree** : aucun.
 
 ## Constats (sonde du 2026-12-31, `areEquivalent`)
 
@@ -58,5 +57,6 @@ Jugés **différents** aujourd'hui, à tort :
 
 ## Connus, non corrigés (déjà là avant, sans cas réel d'élève)
 
-- `sin(ln(2x))` et `sin(ln 2 + ln x)` ; `ln((x+1)/(2−2x))` et `ln(x+1) − ln 2 − ln(1−x)` ; `ln((2x+2)³)` et `3 ln(2x+2)` ; `ln(2+√2)` et `½ ln 2 + ln(1+√2)`.
+- `ln((2x+2)³)` et `3 ln(2x+2)` : le cube est développé avant la lecture du logarithme, et seul le carré développé est reconnu (`tryFactorPerfectSquareTrinomial`). Piste : sortir l'exposant de `ln(uⁿ)` avant de développer.
+- `sin(ln(2x))` et `sin(ln 2 + ln x)` ; `ln((x+1)/(2−2x))` et `ln(x+1) − ln 2 − ln(1−x)` ; `ln(2+√2)` et `½ ln 2 + ln(1+√2)`.
 - `e^{½ ln 2 + ½ ln x}` et `√(2x)`.
