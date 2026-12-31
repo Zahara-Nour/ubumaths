@@ -11,7 +11,7 @@ status: étape 3, écriture des 35 modèles
 - **État** : étapes 1 et 2 validées (16 objectifs, 4 groupes de paquets). Étape 3 : les 35 modèles sont écrits
   (`scripts/questions/3-objectifs-thales-*`), specs vertes, chacun joué juste et faux dans le navigateur, toutes les variations
   photographiées. Les 35 brouillons sont en prod (2026-12-31), leurs `id` sont dans les JSON : ne plus relancer `g1.py` à `g4.py`.
-- **Prochaine action** : merger la PR (modèles et migration de rangement `20261231132048`), `db:migrate`, puis donner les adresses
+- **Prochaine action** : merger la PR (modèles et migration de rangement `20261231145347`), `db:migrate`, puis donner les adresses
   `/dev/modeles` à David.
 - **Outils** (`docs/wip/questions/objectifs-3e-thales/`) : `essai.sh g2 <dossier> <sortie>`, `photos.sh`, `clavier.ts` (saisie en
   majuscules au doigt), `../essai-du-lot.ts`.
