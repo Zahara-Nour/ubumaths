@@ -10,11 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : 27 objectifs et paquets validés ; 55 modèles neufs en prod, en brouillon, rangés et tagués (PR 4935, migration
-  `20261231011308` appliquée, relue en base : 55 nœuds, 55 tags).
-- **Prochaine action** : après la publication, simuler `creer-objectifs-chapitre.ts` sur `T_COMP-densite.json` (0 refus
-  attendu), PR, merge, puis David lance `--publier` ; ensuite étape 5, le retrait des séries.
-- **En attente de David** : publier les 55 modèles (commande en fin d'étape 3).
+- **État** : 27 objectifs et paquets validés ; les 55 modèles neufs sont publiés (2026-12-31) ; fichier des objectifs écrit,
+  simulation verte (27 objectifs, 78 modèles, 0 refus).
+- **Prochaine action** : merger la PR du fichier ; David lance `creer-objectifs-chapitre.ts --publier` ; vérifier en base ; étape 5 : ôter
+  les séries retirées de `scripts/series/chapitres/T_COMP-densite.json`, puis David lance `retirer-series-remplacees.ts --publier`.
+- **En attente de David** : écrire les objectifs en prod, après le merge ; accord sur le retrait des 7 séries (étape 5).
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place. Une fois les `id` écrits,
   corriger le JSON à la main : `g*.py` et `tour.sh` les effaceraient.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite-objectifs` (étape 4).
@@ -252,3 +252,10 @@ cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-densite && for d in probab
 
 [`gen-objectifs.mts`](questions/objectifs-tcomp-densite/gen-objectifs.mts) `<racine> <sortie>` écrit
 `scripts/objectifs/chapitres/T_COMP-densite.json` : 27 objectifs, les 55 modèles neufs tous utilisés.
+
+Simulation du 2026-12-31, après publication : 27 objectifs, 78 modèles, 0 refus.
+
+## Étape 5 : séries à retirer (proposition, à valider par David)
+
+Les 5 séries Applications et les 2 séries Problèmes : tous leurs modèles sont dans un objectif. Resteraient 13 séries : Préparation,
+5 Cours, Méthodes, 3 Algorithmes et 3 Bilans.
