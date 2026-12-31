@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résumer une série : médiane et quartiles » (3e)
 date: 2026-12-31
-status: étapes 1 et 2 validées, étape 3 — 26 modèles écrits et essayés en local, brouillons à créer
+status: étapes 1 et 2 validées, étape 3 — 26 modèles mergés, brouillons à créer
 ---
 
 # Objectifs du chapitre « Résumer une série : médiane et quartiles » (3e)
@@ -10,14 +10,15 @@ status: étapes 1 et 2 validées, étape 3 — 26 modèles écrits et essayés e
 
 _Mis à jour le 2026-12-31._
 
-- **État** : 11 objectifs et paquets validés (2026-12-31). Les 26 modèles sont écrits, specs vertes, joués juste et faux
-  en local à l'écran (26/26), corrections relues, aucun débordement sur téléphone. Un seul tirage vu par passage, pas
-  chaque variation.
-- **Prochaine action** : après les brouillons, commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : la création des 26 brouillons en prod (`create-questions.ts --publier`, trois dossiers).
+- **État** : 11 objectifs et paquets validés. Les 26 modèles sont mergés (#4952), rien en prod. Essayés en local : 26/26
+  jugés juste, 65 variations sur 68 vues à l'écran (les 3 autres ont le même habillage), aucun débordement.
+- **Prochaine action** : après les brouillons, commiter les ids écrits dans les JSON, migration de rangement, relecture
+  dans `/dev/modeles`, puis étape 4 (fichier des objectifs).
+- **En attente de David** : la création des 26 brouillons en prod (`create-questions.ts --publier`, trois dossiers, depuis
+  le worktree ci-dessous ; simulation verte).
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
-- **Worktree** : `../ubumaths-wt-objectifs-3e-statistiques`, branche `feat/objectifs-3e-statistiques`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-statistiques`, branche `feat/objectifs-3e-statistiques-brouillons`.
 
 Démarche : skill `/objectifs-chapitre`. Voisin : [statistiques de 2de](../archive/wip/objectifs-2de-statistiques-progress.md).
 
