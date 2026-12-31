@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets des groupes « Nombres premiers » et « Simplifier et comparer » validés (étape 2).
-- **Prochaine action** : après sa validation, les paquets du groupe « Problèmes avec des fractions ».
-- **En attente de David** : valider les paquets du groupe « Calculer avec des fractions » (étape 2).
+- **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets des trois premiers groupes validés (étape 2).
+- **Prochaine action** : après sa validation, écrire les 16 modèles neufs (étape 3).
+- **En attente de David** : valider les paquets du groupe « Problèmes avec des fractions » (étape 2).
 - **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
   en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fractions`, branche `feat/objectifs-3e-fractions`.
@@ -112,7 +112,7 @@ Un modèle neuf. Les modèles classés en 5e ou en 2de sont repris tels quels, s
 
 Quatre modèles neufs. Relevé des modèles de calcul et de problèmes fait en même temps (groupes 3 et 4 à proposer).
 
-### Calculer avec des fractions (proposés le 2026-12-31, à valider)
+### Calculer avec des fractions (validés par David le 2026-12-31, reprises d'autres niveaux comprises)
 
 11. Additionner et soustraire
     - M'entraîner : `9db94233` (première étape), `5156d89b` (additionner), `bd7c6362` (soustraire), de 5e.
@@ -133,3 +133,28 @@ Quatre modèles neufs. Relevé des modèles de calcul et de problèmes fait en m
 
 Deux modèles neufs. Écartés : `2e15f34f` (2de, fractions à étages dans une expression), `c8b439d7` (3e, mélange somme,
 produit et quotient dans un seul modèle).
+
+### Problèmes avec des fractions (proposés le 2026-12-31, à valider)
+
+16. Choisir le calcul
+    - M'entraîner : `13c81b90` (3e), `077c297a` (4e), `74a3e618` (5e), `c848b5a4` (6e).
+    - Me tester : **O16a à créer** (multiplier ou diviser : on cherche la partie, ou le tout), **O16b à créer** (1 − … − …
+      ou une fraction du reste).
+17. Fraction d'une quantité ou d'une fraction
+    - M'entraîner : `a635df43` (4e), `eede19fb` (3e).
+    - Me tester : **O17a à créer** (d'une quantité), **O17b à créer** (d'une fraction).
+18. Fraction qui reste
+    - M'entraîner : `92d75bb7`, `ac63bdae` (3e), `5e29a5ed` (5e, trois parts).
+    - Me tester : `5b4e87ce` (2de).
+19. Fraction du reste
+    - M'entraîner : `845e4c44`, `1764d709` (3e), `46b95c39` (2de).
+    - Me tester : `1764d709` (3e, la seconde part), `ee2d3659` (2de, ce qui reste à la fin).
+20. Retrouver la quantité
+    - M'entraîner : `13c81b90` (3e), **O20c à créer** (les étapes : une part, puis le tout), O20a, O20b.
+    - Me tester : **O20a à créer** (on connaît la partie), **O20b à créer** (on connaît ce qui reste).
+21. Nombre de parts
+    - M'entraîner : **O21b à créer** (écrire la division, puis la calculer), O21a.
+    - Me tester : **O21a à créer** (quantité entière ou en fraction).
+
+Neuf modèles neufs, soit 16 pour le chapitre : O1a, O7a, O7b, O9a, O10a, O12a, O12b, O16a, O16b, O17a, O17b, O20a,
+O20b, O20c, O21a, O21b. Écartés : `93998734` (3e) et `05818fa0` (4e), qui mélangent plusieurs objectifs.
