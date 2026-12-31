@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (21 objectifs) ; étape 2 : paquets du groupe 1 sur 4 validés.
-- **Prochaine action** : étape 2, après l’accord de David, les paquets de « Notation scientifique » ; à valider, ceux du groupe « Calculer avec des puissances ».
-- **En attente de David** : la validation des paquets « Calculer avec des puissances ».
+- **État** : étape 1 validée (21 objectifs) ; étape 2 : paquets des groupes 1 et 2 sur 4 validés.
+- **Prochaine action** : étape 2, les paquets de « Notation scientifique », puis ceux de « Problèmes ».
+- **En attente de David** : la validation des paquets « Notation scientifique ».
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances`.
@@ -104,7 +104,7 @@ Sans `3` dans leurs niveaux : `2d8e7948` (4e), `f6d63dfa` (2de).
 Écartés : `15368b02` (mêle 1 et 3, et sert en 2de ; reste dans les Bilans) ; `747d5773` (2de, mêle entiers, décimaux et
 fractions).
 
-**Calculer avec des puissances : proposé le 2026-12-31, à valider.** 11 modèles à créer.
+**Calculer avec des puissances : validé par David le 2026-12-31.** 11 modèles à créer.
 
 6. Multiplier des puissances d'un même nombre
    - M'entraîner : `27d0361f` (exposants positifs), `5b627bb7`, `bb9cff7b`, et les deux modèles neufs.
