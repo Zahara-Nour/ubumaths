@@ -74,3 +74,32 @@ Démarche : skill `/objectifs-chapitre`.
 | 18 à 21   | 007                                                            |
 
 Laissés de côté, car ils sont des points de 2de : puissance d'une puissance (2-260), ordre de grandeur (2-502).
+
+## Étape 2 : les deux paquets
+
+Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
+
+**Exposants négatifs : proposé le 2026-12-31, à valider.** 10 modèles à créer.
+
+1. Calculer une puissance d'exposant négatif ou nul
+   - M'entraîner : `62ffdd2e`, et les trois modèles neufs.
+   - Me tester, à créer : nombre positif (2⁻³ ; erreurs : −8, −6, 1/6) ; nombre négatif ((−2)⁻³, (−3)⁻² ; erreur de
+     signe) ; exposant 0 (7⁰, (−7)⁰ ; erreurs : 0, 7).
+2. Inverse d'un nombre écrit avec l'exposant −1
+   - M'entraîner : `65110463`, et les deux modèles neufs.
+   - Me tester, à créer : nombre entier (5⁻¹ ; erreur : −5) ; fraction ((2/3)⁻¹, (1/4)⁻¹ ; erreur : −2/3).
+3. Écrire une fraction comme une puissance d'exposant négatif
+   - M'entraîner : les deux modèles neufs.
+   - Me tester, à créer : le dénominateur est une puissance ou un produit (1/5³, 1/(5 × 5 × 5)) ; le dénominateur est
+     calculé, base donnée (1/8 = 2 puissance ?).
+4. Puissance de 10 et écriture décimale
+   - M'entraîner : `9fd3475d`, `2d8e7948` (exposants positifs), et les deux modèles neufs.
+   - Me tester, à créer : 10⁻⁴ → écriture décimale ; 0,0001 → puissance de 10 (erreur : un zéro de trop ou de moins).
+5. Signe d'une puissance
+   - M'entraîner : `f6d63dfa`, et le modèle neuf.
+   - Me tester, à créer : parmi quatre puissances, cocher les nombres négatifs (3⁻², (−3)⁻², (−3)⁻³, −3²).
+
+Sans `3` dans leurs niveaux : `2d8e7948` (4e), `f6d63dfa` (2de).
+
+Écartés : `15368b02` (mêle 1 et 3, et sert en 2de ; reste dans les Bilans) ; `747d5773` (2de, mêle entiers, décimaux et
+fractions).
