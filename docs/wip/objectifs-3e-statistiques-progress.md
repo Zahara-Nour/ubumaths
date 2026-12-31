@@ -11,7 +11,7 @@ status: étapes 1 et 2 validées, étape 3 — 26 brouillons en prod, rangement 
 _Mis à jour le 2026-12-31._
 
 - **État** : 11 objectifs et paquets validés. Les 26 brouillons sont en prod (2026-12-31), ids dans les JSON. Migration de
-  rangement `20261231132054` écrite : 5 tests verts, 4 rouges sans elle, `security-auditor` sans finding.
+  rangement `20261231134931` écrite : 5 tests verts, 4 rouges sans elle, `security-auditor` sans finding.
 - **Prochaine action** : merger la PR de la migration, `pnpm db:migrate`, puis relecture par David dans `/dev/modeles`.
   Ensuite publication (David), puis étape 4 (fichier des objectifs).
 - **En attente de David** : rien tant que la migration n'est pas appliquée.
