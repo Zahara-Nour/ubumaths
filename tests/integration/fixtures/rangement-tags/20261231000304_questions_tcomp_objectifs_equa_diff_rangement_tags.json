@@ -1,0 +1,124 @@
+{
+	"migration": "supabase/migrations/20261231000304_questions_tcomp_objectifs_equa_diff_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "1d6485d0-f329-4983-a02d-7d4e0e9c3abe",
+			"title": "Vérifier si une fonction est une primitive d'une autre : cas 1",
+			"fichier": "tcomp-objectifs-equa-diff-primitives/O1a-primitive-produit.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TCOMP-246"]
+		},
+		{
+			"id": "883292a1-b0f1-475e-b26b-6309fcd59b23",
+			"title": "Vérifier si une fonction est une primitive d'une autre : cas 2",
+			"fichier": "tcomp-objectifs-equa-diff-primitives/O1b-primitive-composee.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TCOMP-246"]
+		},
+		{
+			"id": "1738372e-11d0-468d-8214-0f7aee199e2b",
+			"title": "Trouver une autre primitive d'une fonction",
+			"fichier": "tcomp-objectifs-equa-diff-primitives/O2a-d-une-primitive-a-une-autre.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TCOMP-247"]
+		},
+		{
+			"id": "f0f9a8dc-1e97-42f3-ba2b-d6a60aa8ef1f",
+			"title": "Trouver la primitive qui vérifie une condition : cas 3",
+			"fichier": "tcomp-objectifs-equa-diff-primitives/O7a-condition-avec-exponentielle.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TCOMP-251"]
+		},
+		{
+			"id": "ced82ce6-b150-4661-a415-55d43228e2f6",
+			"title": "Reconnaître u′eᵘ pour trouver une primitive : cas 2",
+			"fichier": "tcomp-objectifs-equa-diff-composees/O11a-exponentielle-d-une-autre-fonction.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TCOMP-350"]
+		},
+		{
+			"id": "089a816b-faf8-4b2d-b93c-4dc2578d2a87",
+			"title": "Choisir entre les formes 2uu′, u′/u et u′eᵘ : cas 1",
+			"fichier": "tcomp-objectifs-equa-diff-composees/O8a-quelle-forme-quotient.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TCOMP-351"]
+		},
+		{
+			"id": "66c1fe21-7147-47ab-aeaf-24fd4d66a362",
+			"title": "Choisir entre les formes 2uu′, u′/u et u′eᵘ : cas 2",
+			"fichier": "tcomp-objectifs-equa-diff-composees/O8b-quelle-forme-produit.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TCOMP-252"]
+		},
+		{
+			"id": "28c44cba-bd42-4c98-9d19-2124ed8ede4c",
+			"title": "Trouver une primitive de la forme 2uu′ : cas 1",
+			"fichier": "tcomp-objectifs-equa-diff-composees/O9a-u-polynome.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TCOMP-252"]
+		},
+		{
+			"id": "930876e1-303a-486b-aaa8-4cc469397951",
+			"title": "Trouver une primitive de la forme 2uu′ : cas 2",
+			"fichier": "tcomp-objectifs-equa-diff-composees/O9b-u-avec-ln-ou-exponentielle.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TCOMP-252"]
+		},
+		{
+			"id": "d4eda373-b259-4e29-b213-c3d84060d64c",
+			"title": "Trouver toutes les solutions de y′ = f : cas 1",
+			"fichier": "tcomp-objectifs-equa-diff-resoudre/O13a-y-prime-egal-f.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TCOMP-246"]
+		},
+		{
+			"id": "35036212-b853-4b70-8174-c12c6962b848",
+			"title": "Choisir la démarche pour y′ = f, y′ = ay ou y′ = ay + b : cas 1",
+			"fichier": "tcomp-objectifs-equa-diff-resoudre/O18a-equation-y-prime-egal-f.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TCOMP-246"]
+		},
+		{
+			"id": "d55a20b5-c3ba-445d-8f21-17c0c9dec9c9",
+			"title": "Choisir la démarche pour y′ = f, y′ = ay ou y′ = ay + b : cas 2",
+			"fichier": "tcomp-objectifs-equa-diff-resoudre/O18b-equation-y-prime-egal-ay.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay",
+			"sousNotion": null,
+			"points": ["TCOMP-253"]
+		},
+		{
+			"id": "4e1630ac-5aab-49c4-a09e-3bf443da9fdc",
+			"title": "Choisir la démarche pour y′ = f, y′ = ay ou y′ = ay + b : cas 3",
+			"fichier": "tcomp-objectifs-equa-diff-resoudre/O18c-equation-y-prime-egal-ay-plus-b.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TCOMP-248"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
