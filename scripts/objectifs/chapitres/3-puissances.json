@@ -1,0 +1,675 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Écrire l'infiniment grand et petit : les puissances",
+		"id": "b2604d73-b9ca-4269-9411-52d42af5529d"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "54ce45ab-588f-4cd3-a8b3-b94e0e1ab77e",
+			"titre": "3e · Exposants négatifs · Applications"
+		},
+		{
+			"id": "b28ddbc9-246a-4a00-9fec-619f3ad6cffb",
+			"titre": "3e · Calculer avec des puissances · Applications"
+		},
+		{
+			"id": "86f5c28e-5854-432f-bd39-99a1753d9cfb",
+			"titre": "3e · Puissances de 10 · Applications"
+		},
+		{
+			"id": "0433605d-f813-489c-b3ed-c6f2fd21f7de",
+			"titre": "3e · Notation scientifique · Applications"
+		},
+		{
+			"id": "745007ca-04ce-41df-8b1e-c50b66966c42",
+			"titre": "3e · Problèmes et notation scientifique · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer une puissance d'exposant négatif ou nul",
+			"group_name": "Exposants négatifs",
+			"entrainer": [
+				{
+					"templateId": "62ffdd2e-dfa7-4f02-83bc-ce88ad743771",
+					"modele": "Cours : la valeur d'une puissance d'exposant négatif"
+				},
+				{
+					"templateId": "2cd11e1f-7b60-4b2f-a9ba-81914a103c30",
+					"modele": "Calculer une puissance d'exposant négatif ou nul : cas 1"
+				},
+				{
+					"templateId": "2b788652-f623-4f7b-a7e6-c3099f55bd4e",
+					"modele": "Calculer une puissance d'exposant négatif ou nul : cas 2"
+				},
+				{
+					"templateId": "460d5da0-c089-4938-b851-89a802d75672",
+					"modele": "Calculer une puissance d'exposant négatif ou nul : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2cd11e1f-7b60-4b2f-a9ba-81914a103c30",
+					"modele": "Calculer une puissance d'exposant négatif ou nul : cas 1"
+				},
+				{
+					"templateId": "2b788652-f623-4f7b-a7e6-c3099f55bd4e",
+					"modele": "Calculer une puissance d'exposant négatif ou nul : cas 2"
+				},
+				{
+					"templateId": "460d5da0-c089-4938-b851-89a802d75672",
+					"modele": "Calculer une puissance d'exposant négatif ou nul : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'inverse d'un nombre écrit avec l'exposant −1",
+			"group_name": "Exposants négatifs",
+			"entrainer": [
+				{
+					"templateId": "65110463-afc0-4dfd-91b3-977fd7402de7",
+					"modele": "Calculer l'inverse d'un nombre"
+				},
+				{
+					"templateId": "dbfc60b3-acc8-4855-9627-1a65446e1b3a",
+					"modele": "Calculer une puissance d'exposant −1 : cas 1"
+				},
+				{
+					"templateId": "ad42082e-9c06-49be-9f0e-ba99b78a462b",
+					"modele": "Calculer une puissance d'exposant −1 : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "dbfc60b3-acc8-4855-9627-1a65446e1b3a",
+					"modele": "Calculer une puissance d'exposant −1 : cas 1"
+				},
+				{
+					"templateId": "ad42082e-9c06-49be-9f0e-ba99b78a462b",
+					"modele": "Calculer une puissance d'exposant −1 : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une fraction sous la forme d'une puissance d'exposant négatif",
+			"group_name": "Exposants négatifs",
+			"entrainer": [
+				{
+					"templateId": "81aa4777-9ade-419b-93f3-fc2ab75cce91",
+					"modele": "Écrire une fraction comme une puissance d'exposant négatif : cas 1"
+				},
+				{
+					"templateId": "01fd3330-33d2-424d-974d-ff08beca45a2",
+					"modele": "Écrire une fraction comme une puissance d'exposant négatif : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "81aa4777-9ade-419b-93f3-fc2ab75cce91",
+					"modele": "Écrire une fraction comme une puissance d'exposant négatif : cas 1"
+				},
+				{
+					"templateId": "01fd3330-33d2-424d-974d-ff08beca45a2",
+					"modele": "Écrire une fraction comme une puissance d'exposant négatif : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Passer d'une puissance de 10 à l'écriture décimale, et inversement",
+			"group_name": "Exposants négatifs",
+			"entrainer": [
+				{
+					"templateId": "9fd3475d-e275-4a79-a497-3f663cd1591f",
+					"modele": "Puissances de 10 d'exposant négatif et écriture décimale"
+				},
+				{
+					"templateId": "2d8e7948-bec8-4520-8d3d-4d6ac6d3d34c",
+					"modele": "Puissances de 10"
+				},
+				{
+					"templateId": "9959abbc-c6ef-49a5-89ec-1a86b3fa9e78",
+					"modele": "Puissance de 10 d'exposant négatif et écriture décimale : cas 1"
+				},
+				{
+					"templateId": "9b828384-b5bf-4e94-8b9d-4563b14618b7",
+					"modele": "Puissance de 10 d'exposant négatif et écriture décimale : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9959abbc-c6ef-49a5-89ec-1a86b3fa9e78",
+					"modele": "Puissance de 10 d'exposant négatif et écriture décimale : cas 1"
+				},
+				{
+					"templateId": "9b828384-b5bf-4e94-8b9d-4563b14618b7",
+					"modele": "Puissance de 10 d'exposant négatif et écriture décimale : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une puissance est un nombre positif ou négatif",
+			"group_name": "Exposants négatifs",
+			"entrainer": [
+				{
+					"templateId": "f6d63dfa-94a6-4be7-b19e-367405c574b6",
+					"modele": "Signe d'une puissance"
+				},
+				{
+					"templateId": "0693b3bc-7dde-4560-a9bf-f7bcb37c0e1d",
+					"modele": "Cocher les puissances qui sont des nombres négatifs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0693b3bc-7dde-4560-a9bf-f7bcb37c0e1d",
+					"modele": "Cocher les puissances qui sont des nombres négatifs"
+				}
+			]
+		},
+		{
+			"content": "Multiplier des puissances d'un même nombre",
+			"group_name": "Calculer avec des puissances",
+			"entrainer": [
+				{
+					"templateId": "27d0361f-e935-4443-b631-f69d523928ea",
+					"modele": "Multiplier $2$ puissances d'un même nombre."
+				},
+				{
+					"templateId": "5b627bb7-201f-4482-91e7-58b98604a4f9",
+					"modele": "Multiplier $2$ puissances de $10$"
+				},
+				{
+					"templateId": "bb9cff7b-f2c7-40ce-af3c-249970ad0a9e",
+					"modele": "Multiplier $2$ puissances d'un même nombre."
+				},
+				{
+					"templateId": "be8655ba-1c4f-477b-9461-1b1ea63ecca3",
+					"modele": "Multiplier des puissances d'un même nombre : cas 1"
+				},
+				{
+					"templateId": "a31ead21-05cb-4e03-abc8-114ff041bbc1",
+					"modele": "Multiplier des puissances d'un même nombre : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "be8655ba-1c4f-477b-9461-1b1ea63ecca3",
+					"modele": "Multiplier des puissances d'un même nombre : cas 1"
+				},
+				{
+					"templateId": "a31ead21-05cb-4e03-abc8-114ff041bbc1",
+					"modele": "Multiplier des puissances d'un même nombre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Diviser des puissances d'un même nombre",
+			"group_name": "Calculer avec des puissances",
+			"entrainer": [
+				{
+					"templateId": "8b213d74-4ffa-4a6e-88c4-cb6bf3bed88a",
+					"modele": "Diviser $2$ puissances d'un même nombre."
+				},
+				{
+					"templateId": "743c0809-885f-4536-bad4-267cffbb1ae7",
+					"modele": "Diviser $2$ puissances de $10$."
+				},
+				{
+					"templateId": "18761148-ca6b-4c7f-ae72-506819de30bb",
+					"modele": "Diviser $2$ puissances d'un même nombre."
+				},
+				{
+					"templateId": "59a7a54a-f55c-48d4-9cce-34a81db3e277",
+					"modele": "Diviser des puissances d'un même nombre : cas 1"
+				},
+				{
+					"templateId": "9f27ead8-ba80-4b07-987a-9af2bb9217ac",
+					"modele": "Diviser des puissances d'un même nombre : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "59a7a54a-f55c-48d4-9cce-34a81db3e277",
+					"modele": "Diviser des puissances d'un même nombre : cas 1"
+				},
+				{
+					"templateId": "9f27ead8-ba80-4b07-987a-9af2bb9217ac",
+					"modele": "Diviser des puissances d'un même nombre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Multiplier des puissances qui ont le même exposant",
+			"group_name": "Calculer avec des puissances",
+			"entrainer": [
+				{
+					"templateId": "2e9b26b0-a75f-4531-bb59-49fd2171b2ef",
+					"modele": "Puissance d'un produit"
+				},
+				{
+					"templateId": "58e55361-f06b-441f-9372-2a4b4ea03483",
+					"modele": "Méthode : calculer un produit de puissances de même exposant sans calculatrice"
+				},
+				{
+					"templateId": "6208778c-186a-49ed-91b2-a66b56265ff7",
+					"modele": "Multiplier des puissances de même exposant : cas 1"
+				},
+				{
+					"templateId": "2c20ebca-6b46-4a65-a8e4-85a400c9a3e9",
+					"modele": "Multiplier des puissances de même exposant : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6208778c-186a-49ed-91b2-a66b56265ff7",
+					"modele": "Multiplier des puissances de même exposant : cas 1"
+				},
+				{
+					"templateId": "2c20ebca-6b46-4a65-a8e4-85a400c9a3e9",
+					"modele": "Multiplier des puissances de même exposant : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire un calcul plus long sous la forme d'une seule puissance",
+			"group_name": "Calculer avec des puissances",
+			"entrainer": [
+				{
+					"templateId": "69b33e85-7007-4b80-babd-2dd5178c73ca",
+					"modele": "Méthode : écrire un calcul de puissances sous une seule puissance, étape par étape"
+				},
+				{
+					"templateId": "8ac99be4-a6be-4c89-90c8-c7d8974313f4",
+					"modele": "Multiplier et diviser des puissances de $10$."
+				},
+				{
+					"templateId": "dc68386c-1490-40e4-a1ac-4b2a12928324",
+					"modele": "Puissances : bases cachées"
+				},
+				{
+					"templateId": "d7e99658-d425-479c-8fe8-a016162808d6",
+					"modele": "Écrire un calcul plus long sous la forme d'une seule puissance : cas 1"
+				},
+				{
+					"templateId": "1e5460f3-ced5-431c-902e-865f09b509f9",
+					"modele": "Écrire un calcul plus long sous la forme d'une seule puissance : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d7e99658-d425-479c-8fe8-a016162808d6",
+					"modele": "Écrire un calcul plus long sous la forme d'une seule puissance : cas 1"
+				},
+				{
+					"templateId": "1e5460f3-ced5-431c-902e-865f09b509f9",
+					"modele": "Écrire un calcul plus long sous la forme d'une seule puissance : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la règle de calcul qui convient, ou dire qu'il n'y en a pas",
+			"group_name": "Calculer avec des puissances",
+			"entrainer": [
+				{
+					"templateId": "78029184-b834-443c-b7ad-21ea8f095816",
+					"modele": "Méthode : quelle règle de calcul utiliser"
+				},
+				{
+					"templateId": "31f959ed-0147-4aea-be5b-979e81d9214a",
+					"modele": "Cours : vrai ou faux sur les règles de calcul des puissances"
+				},
+				{
+					"templateId": "00920461-2893-4360-8357-9baf64bd7e5c",
+					"modele": "Associer chaque calcul de puissances à sa règle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "00920461-2893-4360-8357-9baf64bd7e5c",
+					"modele": "Associer chaque calcul de puissances à sa règle"
+				}
+			]
+		},
+		{
+			"content": "Calculer une expression qui mélange des puissances et d'autres opérations",
+			"group_name": "Calculer avec des puissances",
+			"entrainer": [
+				{
+					"templateId": "9d9b2301-700d-4613-bba3-5c62017fb193",
+					"modele": "Calculer avec des carrés et des cubes"
+				},
+				{
+					"templateId": "fbb2d0da-e126-41ec-b8d1-f0e97bf4f974",
+					"modele": "Priorités avec des puissances"
+				},
+				{
+					"templateId": "1ad83f64-9adc-4337-895f-aa5da79e4416",
+					"modele": "Calculer une expression avec des puissances et d'autres opérations : cas 1"
+				},
+				{
+					"templateId": "2d6f4524-7d82-4141-b815-128bb00b206f",
+					"modele": "Calculer une expression avec des puissances et d'autres opérations : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1ad83f64-9adc-4337-895f-aa5da79e4416",
+					"modele": "Calculer une expression avec des puissances et d'autres opérations : cas 1"
+				},
+				{
+					"templateId": "2d6f4524-7d82-4141-b815-128bb00b206f",
+					"modele": "Calculer une expression avec des puissances et d'autres opérations : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître un nombre écrit en notation scientifique",
+			"group_name": "Notation scientifique",
+			"entrainer": [
+				{
+					"templateId": "dfc9a8af-d398-49b2-83ad-603638b5ab6a",
+					"modele": "Cours : reconnaître une notation scientifique"
+				},
+				{
+					"templateId": "ae432351-f647-4f13-b67e-832e71d262be",
+					"modele": "Cocher les nombres écrits en notation scientifique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ae432351-f647-4f13-b67e-832e71d262be",
+					"modele": "Cocher les nombres écrits en notation scientifique"
+				}
+			]
+		},
+		{
+			"content": "Écrire un nombre décimal en notation scientifique",
+			"group_name": "Notation scientifique",
+			"entrainer": [
+				{
+					"templateId": "cbae3564-db07-4326-8585-ec575fd9fa82",
+					"modele": "Cours : le signe de l'exposant en notation scientifique"
+				},
+				{
+					"templateId": "953574d4-e345-4a5d-9435-7faecc3ff7ac",
+					"modele": "Écrire un nombre décimal à l'aide de la notation scientifique"
+				},
+				{
+					"templateId": "59d714e6-1b77-4345-80c4-aa593334f701",
+					"modele": "Écrire un nombre en notation scientifique : cas 1"
+				},
+				{
+					"templateId": "5f742e1e-c697-47a2-bb29-51a1b78e3171",
+					"modele": "Écrire un nombre en notation scientifique : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "59d714e6-1b77-4345-80c4-aa593334f701",
+					"modele": "Écrire un nombre en notation scientifique : cas 1"
+				},
+				{
+					"templateId": "5f742e1e-c697-47a2-bb29-51a1b78e3171",
+					"modele": "Écrire un nombre en notation scientifique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner l'écriture décimale d'un nombre écrit en notation scientifique",
+			"group_name": "Notation scientifique",
+			"entrainer": [
+				{
+					"templateId": "4c42d3e4-3b1e-4048-8490-09661ffeb7f0",
+					"modele": "Donner l'écriture décimale d'un nombre en notation scientifique : cas 1"
+				},
+				{
+					"templateId": "174ac41a-a035-49bd-94ee-bb3a111c45d9",
+					"modele": "Donner l'écriture décimale d'un nombre en notation scientifique : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4c42d3e4-3b1e-4048-8490-09661ffeb7f0",
+					"modele": "Donner l'écriture décimale d'un nombre en notation scientifique : cas 1"
+				},
+				{
+					"templateId": "174ac41a-a035-49bd-94ee-bb3a111c45d9",
+					"modele": "Donner l'écriture décimale d'un nombre en notation scientifique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Mettre en notation scientifique un nombre déjà écrit avec une puissance de 10",
+			"group_name": "Notation scientifique",
+			"entrainer": [
+				{
+					"templateId": "70a2f308-ed90-45eb-8179-e53fae6d3ca3",
+					"modele": "Méthode : mettre en notation scientifique un nombre déjà écrit avec une puissance de 10"
+				},
+				{
+					"templateId": "75d8ec92-4f34-480b-85ce-163d5f7e6eae",
+					"modele": "Méthode : écrire 0,036 × 10⁵ en notation scientifique, étape par étape"
+				},
+				{
+					"templateId": "9f380957-48db-4b31-9f28-61fc4bfb5420",
+					"modele": "Écrire un nombre écrit avec une puissance de $10$ à l'aide de la notation scientifique"
+				},
+				{
+					"templateId": "beafb3e8-3091-4d5b-851b-84130b85a371",
+					"modele": "Mettre en notation scientifique un nombre écrit avec une puissance de 10 : cas 1"
+				},
+				{
+					"templateId": "85d8b545-dabe-444c-9909-7448368768fc",
+					"modele": "Mettre en notation scientifique un nombre écrit avec une puissance de 10 : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "beafb3e8-3091-4d5b-851b-84130b85a371",
+					"modele": "Mettre en notation scientifique un nombre écrit avec une puissance de 10 : cas 1"
+				},
+				{
+					"templateId": "85d8b545-dabe-444c-9909-7448368768fc",
+					"modele": "Mettre en notation scientifique un nombre écrit avec une puissance de 10 : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Comparer des nombres écrits en notation scientifique",
+			"group_name": "Notation scientifique",
+			"entrainer": [
+				{
+					"templateId": "35e876ec-95db-44a8-890e-28759bdfec1f",
+					"modele": "Méthode : comparer deux nombres en notation scientifique"
+				},
+				{
+					"templateId": "8b349841-049f-424d-a1ce-df5c6bb620f1",
+					"modele": "Comparer deux nombres en notation scientifique"
+				},
+				{
+					"templateId": "a2d4e061-9b86-44f8-a755-3e910f8ded7d",
+					"modele": "Ranger quatre nombres en notation scientifique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8b349841-049f-424d-a1ce-df5c6bb620f1",
+					"modele": "Comparer deux nombres en notation scientifique"
+				},
+				{
+					"templateId": "a2d4e061-9b86-44f8-a755-3e910f8ded7d",
+					"modele": "Ranger quatre nombres en notation scientifique"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit ou un quotient de nombres en notation scientifique",
+			"group_name": "Notation scientifique",
+			"entrainer": [
+				{
+					"templateId": "73bf119c-d215-4e15-91cb-9780c5d5b737",
+					"modele": "Donner un résultat en écriture scientifique : cas 2"
+				},
+				{
+					"templateId": "37adfa34-b688-4e30-a1c0-0468656ec442",
+					"modele": "Donner un résultat en écriture scientifique : cas 3"
+				},
+				{
+					"templateId": "21e97990-29d7-4573-9c4f-a4ca87a67700",
+					"modele": "Calculer un produit ou un quotient en notation scientifique : cas 1"
+				},
+				{
+					"templateId": "905f5043-0eec-441d-95d3-fa9c980003aa",
+					"modele": "Calculer un produit ou un quotient en notation scientifique : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "21e97990-29d7-4573-9c4f-a4ca87a67700",
+					"modele": "Calculer un produit ou un quotient en notation scientifique : cas 1"
+				},
+				{
+					"templateId": "905f5043-0eec-441d-95d3-fa9c980003aa",
+					"modele": "Calculer un produit ou un quotient en notation scientifique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Convertir une grandeur avec les préfixes, de nano à giga",
+			"group_name": "Problèmes",
+			"entrainer": [
+				{
+					"templateId": "9530b38d-a02d-44bc-be1b-e35026fb4d82",
+					"modele": "Traduire un préfixe par une puissance de 10 : cas 1"
+				},
+				{
+					"templateId": "c3f8e006-acfb-48e8-b862-ec68bf75466f",
+					"modele": "Traduire un préfixe par une puissance de 10 : cas 2"
+				},
+				{
+					"templateId": "22daa7a6-34f5-478f-bf19-c8d74c025508",
+					"modele": "Convertir une grandeur avec un préfixe : cas 1"
+				},
+				{
+					"templateId": "8c32d8cb-2eae-4418-909f-c2698c6b4825",
+					"modele": "Convertir une grandeur avec un préfixe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "22daa7a6-34f5-478f-bf19-c8d74c025508",
+					"modele": "Convertir une grandeur avec un préfixe : cas 1"
+				},
+				{
+					"templateId": "8c32d8cb-2eae-4418-909f-c2698c6b4825",
+					"modele": "Convertir une grandeur avec un préfixe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir l'opération qui résout un problème avec des puissances de 10",
+			"group_name": "Problèmes",
+			"entrainer": [
+				{
+					"templateId": "1d09df98-cddd-4898-88a1-4b4dce626dcc",
+					"modele": "Méthode : quelle opération pour un problème en notation scientifique"
+				},
+				{
+					"templateId": "36de0e53-df3d-4462-ac77-bddf11099af0",
+					"modele": "Méthode : la même unité avant de calculer"
+				},
+				{
+					"templateId": "51e98ede-e8a6-4355-849d-832bc07fc3b2",
+					"modele": "Choisir l'opération d'un problème avec des puissances de 10 : cas 1"
+				},
+				{
+					"templateId": "6ec746c9-af7d-42e1-bba3-78009b5c90da",
+					"modele": "Choisir l'opération d'un problème avec des puissances de 10 : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "51e98ede-e8a6-4355-849d-832bc07fc3b2",
+					"modele": "Choisir l'opération d'un problème avec des puissances de 10 : cas 1"
+				},
+				{
+					"templateId": "6ec746c9-af7d-42e1-bba3-78009b5c90da",
+					"modele": "Choisir l'opération d'un problème avec des puissances de 10 : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer combien de fois une grandeur est plus grande qu'une autre",
+			"group_name": "Problèmes",
+			"entrainer": [
+				{
+					"templateId": "f0ad3ff0-3785-4521-921d-ab43a71ca407",
+					"modele": "Comparer de très petites masses"
+				},
+				{
+					"templateId": "ade31e0b-ce90-4d16-8dca-0c31659a110c",
+					"modele": "Calculer combien de fois une grandeur est plus grande : cas 1"
+				},
+				{
+					"templateId": "f17ae1c6-f803-4e2e-9023-a8ee6a52d7ce",
+					"modele": "Calculer combien de fois une grandeur est plus grande : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ade31e0b-ce90-4d16-8dca-0c31659a110c",
+					"modele": "Calculer combien de fois une grandeur est plus grande : cas 1"
+				},
+				{
+					"templateId": "f17ae1c6-f803-4e2e-9023-a8ee6a52d7ce",
+					"modele": "Calculer combien de fois une grandeur est plus grande : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème avec de très grands ou de très petits nombres",
+			"group_name": "Problèmes",
+			"entrainer": [
+				{
+					"templateId": "3a27da01-651a-41ff-b45a-4ba51963ec2a",
+					"modele": "Beaucoup de très petits"
+				},
+				{
+					"templateId": "d95b5eff-201d-40e6-bb0a-570710330c57",
+					"modele": "Le trajet de la lumière"
+				},
+				{
+					"templateId": "65d05984-666d-4749-9851-d4f60f83512f",
+					"modele": "Méga, giga : clés USB et téléchargements"
+				},
+				{
+					"templateId": "3099e278-1bee-4208-b237-3d5f88d2d722",
+					"modele": "Résoudre un problème avec de très grands ou de très petits nombres : cas 1"
+				},
+				{
+					"templateId": "9074f668-d2d2-4898-bbbc-be509102e9bc",
+					"modele": "Résoudre un problème avec de très grands ou de très petits nombres : cas 2"
+				},
+				{
+					"templateId": "d0b4b6ea-bb04-4efd-b0d4-4f9480fca6b9",
+					"modele": "Résoudre un problème avec de très grands ou de très petits nombres : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3099e278-1bee-4208-b237-3d5f88d2d722",
+					"modele": "Résoudre un problème avec de très grands ou de très petits nombres : cas 1"
+				},
+				{
+					"templateId": "9074f668-d2d2-4898-bbbc-be509102e9bc",
+					"modele": "Résoudre un problème avec de très grands ou de très petits nombres : cas 2"
+				},
+				{
+					"templateId": "d0b4b6ea-bb04-4efd-b0d4-4f9480fca6b9",
+					"modele": "Résoudre un problème avec de très grands ou de très petits nombres : cas 3"
+				}
+			]
+		}
+	]
+}

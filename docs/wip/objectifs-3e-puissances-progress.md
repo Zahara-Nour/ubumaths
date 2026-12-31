@@ -8,11 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 : les 41 modèles neufs sont rangés en prod (#4951, #4954) et validés par David le 2026-12-31 (en
-  bloc, sans remarque). Simulation de publication verte sur les quatre dossiers (10, 11, 11, 9).
-- **Prochaine action** : étape 4, générer `scripts/objectifs/chapitres/3-puissances.json` depuis les paquets ci-dessous.
-- **En attente de David** : publier les quatre dossiers `scripts/questions/3e-objectifs-puissances-*`
-  (`publier-lot.ts --publier`).
+- **État** : 41 modèles neufs publiés (2026-12-31). Étape 4 : `scripts/objectifs/chapitres/3-puissances.json` écrit (21 objectifs,
+  78 modèles, section « Les exercices »), simulation verte ; les 5 séries remplacées (4 Applications, 1 Problèmes) sont
+  ôtées de `scripts/series/chapitres/3-puissances.json`, mais encore rattachées en prod.
+- **Prochaine action** : PR mergée, David écrit les objectifs, contrôle en base ; puis étape 5 (retrait des 5 séries,
+  avec son accord) et étape 6.
+- **En attente de David** : lancer, depuis le dépôt principal à jour,
+  `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/3-puissances.json --publier`.
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances-chapitre`.
