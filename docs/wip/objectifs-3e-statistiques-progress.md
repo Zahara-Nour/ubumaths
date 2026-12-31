@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résumer une série : médiane et quartiles » (3e)
 date: 2026-12-31
-status: étape 1, liste proposée à David
+status: étape 1 validée, étape 2 (paquets) en cours
 ---
 
 # Objectifs du chapitre « Résumer une série : médiane et quartiles » (3e)
@@ -10,9 +10,9 @@ status: étape 1, liste proposée à David
 
 _Mis à jour le 2026-12-31._
 
-- **État** : relevé en prod fait, liste de 11 objectifs proposée, pas encore validée.
-- **Prochaine action** : après validation, étape 2 (paquets), groupe par groupe.
-- **En attente de David** : la validation de la liste (étape 1).
+- **État** : relevé en prod fait, liste de 11 objectifs validée par David le 2026-12-31.
+- **Prochaine action** : étape 2 (paquets), groupe par groupe, en commençant par « Effectifs cumulés, médiane et quartiles ».
+- **En attente de David** : la validation des paquets du premier groupe (étape 2).
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
 - **Worktree** : `../ubumaths-wt-objectifs-3e-statistiques`, branche `feat/objectifs-3e-statistiques`.
@@ -26,7 +26,7 @@ Démarche : skill `/objectifs-chapitre`. Voisin : [statistiques de 2de](../archi
 - 6 points du programme (3-028, 029, 030, 032, 056, 062), tous attendus, aucun approfondissement.
 - Séries : [`3-statistiques.json`](../../scripts/series/chapitres/3-statistiques.json).
 
-## Étape 1 : la liste (proposée le 2026-12-31, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-31, telle quelle)
 
 **Effectifs cumulés, médiane et quartiles**
 
@@ -62,3 +62,30 @@ Démarche : skill `/objectifs-chapitre`. Voisin : [statistiques de 2de](../archi
 
 Les 6 points sont couverts. Hors de la liste : moyenne pondérée, médiane d'une petite série, étendue d'une liste, valeur
 extrême (4e, dans « Préparation ») ; écart interquartile (2de).
+
+## Étape 2 : les deux paquets
+
+Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
+
+**Effectifs cumulés, médiane et quartiles : proposé le 2026-12-31, à valider.** 12 modèles à créer.
+
+1. Effectifs cumulés croissants
+   - Me tester, à créer : O1a depuis un tableau, plusieurs cumuls à donner ; O1b depuis un diagramme en barres. Erreurs :
+     effectif seul recopié, cumul arrêté une valeur trop tôt.
+2. Combien de valeurs plus petites ou plus grandes
+   - Me tester, à créer : O2a « k ou moins » / « moins de k » ; O2b « k ou plus » / « plus de k ». Erreurs : k compté à tort
+     ou oublié, mauvais côté.
+3. Médiane
+   - M'entraîner : `96992ea8` (5 variations, toutes sur l'objectif), `f51430d2` (le rang), `2461c13c` (deux classes).
+   - Me tester, à créer : O3a tableau, une valeur centrale ou deux égales ; O3b tableau, deux valeurs centrales différentes
+     (absent de `96992ea8`, qui écarte ce cas) ; O3c diagramme en barres.
+4. Quartiles
+   - M'entraîner : `acaa7317` (4 variations, dont une liste de valeurs), `fd34227a` (le rang).
+   - Me tester, à créer, Q1 et Q3 demandés ensemble : O4a tableau, effectif total multiple de 4 ; O4b tableau, effectif total
+     non multiple de 4 ; O4c diagramme en barres.
+5. Signification de la médiane et des quartiles
+   - M'entraîner : `e8990535` (modèle de 4e, la médiane).
+   - Me tester, à créer : O5a choisir la phrase juste (médiane, Q1 ou Q3) ; O5b « au moins combien d'élèves… ».
+
+Écartés : `6acde723` (mêle 1 et 2 ; reste dans le Bilan) ; `7de4ad1d` et `80a36c86` (quartiles seulement, écrits pour la 2de,
+contexte de lycée) ; `82ba1365` (2de, sans contexte).
