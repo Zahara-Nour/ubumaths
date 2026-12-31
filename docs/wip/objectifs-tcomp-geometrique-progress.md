@@ -10,13 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 34 modèles neufs publiés (2026-12-31) ; fichier des 18 objectifs généré, simulation à 0 refus.
-- **Prochaine action** : écriture des objectifs vérifiée en base, puis étape 5 (retrait des 6 séries, `retirer-series-remplacees.ts`).
-- **En attente de David** : écrire les objectifs, depuis le dépôt principal à jour :
-  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-geometrique.json --publier`.
+- **État** : 18 objectifs écrits en prod et relus (2026-12-31) ; retrait des 6 séries Applications et Problèmes validé par David.
+- **Prochaine action** : retrait vérifié en base, puis étape 6 (tableau des lots, journal archivé).
+- **En attente de David** : lancer le retrait :
+  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_COMP-geometrique.json --publier`.
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
   la loi binomiale : ne pas les modifier sur place. Ne plus relancer `g1.py` à `g4.py` une fois les `id` écrits sans vérifier qu'ils restent.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique-suite`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `chore/series-tcomp-geometrique`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [loi binomiale, Tle complémentaire](../archive/wip/objectifs-tcomp-binomiale-progress.md).
@@ -187,3 +187,9 @@ publication verte : 12 + 8 + 6 + 8.
 `scripts/objectifs/chapitres/T_COMP-geometrique.json` : 18 objectifs, 34 modèles neufs tous utilisés, 18 déjà publiés. Il met
 d'office les 6 séries Applications et Problèmes dans `seriesRemplacees` : une proposition, à trancher avec David à l'étape 5.
 Un seul de leurs modèles n'est dans aucun objectif, `fea56448` ; le Bilan le garde.
+
+## Étape 5 : séries retirées (validé par David le 2026-12-31)
+
+Les 5 séries Applications et la série Problèmes, rattachées à ce seul chapitre, sans évaluation, devoir ni jeu. Elles sont aussi
+ôtées de `scripts/series/chapitres/T_COMP-geometrique.json`. Restent 7 séries : Préparation, 2 Cours, Méthodes, Démonstrations,
+Algorithmes et Bilan. `fea56448`, dans aucun objectif, reste dans le Bilan.
