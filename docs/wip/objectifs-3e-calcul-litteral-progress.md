@@ -11,7 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-31._
 
 - **État** : étapes 1 et 2 finies ; les 43 modèles neufs sont écrits, vérifiés et essayés en base locale. Aucun n'est en prod.
-- **Prochaine action** : David crée les brouillons en prod (commande au § Étape 3), puis migration de rangement.
+- **Prochaine action** : David crée les brouillons en prod (commande au § Étape 3), puis je commite les `id`, migration de
+  rangement, et merge de la PR #4950.
 - **En attente de David** : la création des brouillons.
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
@@ -191,5 +192,6 @@ Choix de rédaction :
   sans développer ».
 - O21 : le site ne juge que ce que le programme affiche ; un programme sans variable reste accepté.
 
-Création des brouillons, par David, depuis le dépôt principal à jour, un dossier après l'autre :
-`pnpm tsx scripts/create-questions.ts --dir scripts/questions/3e-objectifs-calcul-litteral-<groupe> --publier`
+Création des brouillons, par David, **depuis ce worktree et avant le merge de la PR #4950** (les `id` s'écrivent dans les
+fichiers, à commiter sur la branche) : `pnpm tsx scripts/create-questions.ts --dir <dossier> --publier`, pour les cinq
+dossiers.
