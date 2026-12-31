@@ -156,6 +156,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.
 - Formule suivie de « . », « , » ou « : » en bout de ligne : la ponctuation passe seule à la ligne sur téléphone (V443) ; finir la phrase
   par un mot. Deux fractions dans une même colonne de coordonnées se chevauchent : une seule par vecteur.
+- « : » seul en début de ligne sur téléphone : espace insécable devant, posée par script sur les textes, jamais sur `title` ni
+  `rangement` (chemin du nœud introuvable, lot refusé) : `insecable`, `docs/wip/questions/objectifs-3e-puissances/commun.py`.
 - Guillemet « » » seul en début de ligne sur téléphone : lier les guillemets à leur mot par une espace insécable
   (`docs/wip/questions/objectifs-2de-tableaux-croises/commun.py`).
 - Après une formule, l'espace insécable ne retient ni « € » ni « km » : écrire l'unité en lettres (« euros »).

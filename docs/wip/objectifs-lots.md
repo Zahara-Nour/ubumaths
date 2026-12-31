@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 54 faits
+status: 111 chapitres, 55 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -79,7 +79,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `2de-tableaux-croises`              | 2      | Croiser deux caractères : les tableaux croisés                                                     | fait (#4898, 2026-12-30)               | `2-tableaux-croises` · `2bd7ed41`                     |
 | `2de-probabilites`                  | 2      | Ne pas se laisser piéger par un test : les probabilités conditionnelles                            | fait (#4911, 2026-12-30)               | `2-probabilites` · `bdd185ce`                         |
 | `3e-fractions`                      | 3      | Simplifier pour mieux calculer : les fractions                                                     | objectifs-3e-fractions (2026-12-31)    | `3-fractions` · `87b2f192`                            |
-| `3e-puissances`                     | 3      | Écrire l'infiniment grand et petit : les puissances                                                | objectifs-3e-puissances (2026-12-31)   | `3-puissances` · `b2604d73`                           |
+| `3e-puissances`                     | 3      | Écrire l'infiniment grand et petit : les puissances                                                | fait (#4960, 2026-12-31)               | `3-puissances` · `b2604d73`                           |
 | `3e-thales`                         | 3      | Calculer une longueur inaccessible : le théorème de Thalès                                         | objectifs-3e-thales (2026-12-31)       | `3-thales` · `983853af`                               |
 | `3e-calcul-litteral`                | 3      | Choisir la bonne écriture : développer et factoriser                                               | fait (#4959, 2026-12-31)               | `3-calcul-litteral` · `c2d943de`                      |
 | `3e-fonctions`                      | 3      | Décrire une dépendance : la notion de fonction                                                     | fait (#4961, 2026-12-31)               | `3-fonctions` · `c6382096`                            |
