@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 date: 2026-12-31
-status: en cours (étape 3, relecture des 4 modèles neufs)
+status: en cours (étape 4, objectifs à écrire en prod)
 ---
 
 # Objectifs du chapitre « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
@@ -11,10 +11,10 @@ status: en cours (étape 3, relecture des 4 modèles neufs)
 - **État** : étape 3. Listes et paquets validés. Les 4 modèles neufs sont en prod, en brouillon et rangés (#4930, #4933, migration
   appliquée et relue en base le 2026-12-31).
 - **Prochaine action** : (1) V446 : une fois #4934 mergée, appliquer sa migration `20261231010620` (accord de David donné le
-  2026-12-31), relire en base, clore V446 au registre ; (2) après la relecture, simuler `publier-lot.ts` ; (3) étape 4, le fichier
-  des objectifs, une fois les 4 modèles publiés.
-- **En attente de David** : lancer la mise à jour des brouillons O6a et O23a (`create-questions.ts … --mettre-a-jour --publier`),
-  relire les 4 modèles, puis les publier.
+  2026-12-31), relire en base, clore V446 au registre ; (2) une fois les 4 modèles publiés, simuler
+  `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-integration.json` (0 refus attendu), donner la commande
+  à David ; (3) étape 5, retrait des 9 séries en double, avec son accord.
+- **En attente de David** : publier les 4 modèles (relus et validés le 2026-12-31), par `publier-lot.ts --publier`.
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
@@ -217,3 +217,10 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
     `54554fef` (v0) ;
   - rien à corriger d'après la sonde : `82cc2740`, `577feaad`, `7f325b8d`, `a54f0df0` (seules des écritures inhabituelles y sont refusées) ;
   - une fraction non simplifiée (42/4) reste signalée « à simplifier » dans tous les cas.
+
+## Étape 4 : le fichier des objectifs (2026-12-31)
+
+- `scripts/objectifs/chapitres/T_COMP-integration.json`, généré depuis la liste et les paquets ci-dessus : 23 objectifs, 60 modèles,
+  les 4 neufs utilisés. Simulation : 4 refus, les 4 modèles neufs encore en brouillon.
+- Séries à retirer à l'étape 5 (accord de David à demander) : les 8 « Applications » et « Interpréter en contexte · Problèmes »,
+  déjà ôtées de `scripts/series/chapitres/T_COMP-integration.json`. Restent 15 séries.
