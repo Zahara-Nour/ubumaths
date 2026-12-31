@@ -58,13 +58,24 @@ export function positionSomme(latex: string): number {
 	return -1;
 }
 
+/** Les accolades et parenthèses s'ouvrent et se ferment dans le texte lui-même */
+function equilibre(latex: string): boolean {
+	let profondeur = 0;
+	for (const c of latex) {
+		if (c === '{' || c === '(') profondeur++;
+		else if ((c === '}' || c === ')') && --profondeur < 0) return false;
+	}
+	return profondeur === 0;
+}
+
 function decimal(latex: string): string | null {
-	const m = /^(-?)\\[dt]?frac\{\s*(\d+)\s*\}\{\s*(\d+)\s*\}$/.exec(latex);
+	const m = /^(-?)\\[dt]?frac\{\s*(-?)(\d+)\s*\}\{\s*(\d+)\s*\}$/.exec(latex);
 	if (!m) return null;
-	const milliemes = (Number(m[2]) * PLUS_GRAND_DENOMINATEUR_DECIMAL) / Number(m[3]);
+	const milliemes = (Number(m[3]) * PLUS_GRAND_DENOMINATEUR_DECIMAL) / Number(m[4]);
 	if (!Number.isInteger(milliemes) || milliemes % PLUS_GRAND_DENOMINATEUR_DECIMAL === 0)
 		return null;
-	return m[1] + String(milliemes / PLUS_GRAND_DENOMINATEUR_DECIMAL).replace('.', '{,}');
+	const signe = m[1] === m[2] ? '' : '-';
+	return signe + String(milliemes / PLUS_GRAND_DENOMINATEUR_DECIMAL).replace('.', '{,}');
 }
 
 function fractionSeparee(latex: string): string | null {
@@ -100,7 +111,9 @@ function autreOrdre(latex: string): string | null {
 
 function lnSepare(latex: string): string | null {
 	const m = /^(\d*)\\ln\s*\(\s*\\[dt]?frac\{(.*)\}\{(.*)\}\s*\)$/.exec(latex);
-	return m && `${m[1]}\\ln(${m[2]})-${m[1]}\\ln(${m[3]})`;
+	// `\ln(\frac{a}{b})+\ln(\frac{c}{d})` : deux logarithmes, la découpe casserait les accolades
+	if (!m || !equilibre(m[2]) || !equilibre(m[3])) return null;
+	return `${m[1]}\\ln(${m[2]})-${m[1]}\\ln(${m[3]})`;
 }
 
 /** Les autres écritures de la même valeur que l'élève peut donner (au plus une par genre) */
@@ -119,4 +132,19 @@ export function autresEcritures(attendue: string): AutreEcriture[] {
 /** L'énoncé parle-t-il de la forme de la réponse ? Alors le refus est peut-être voulu : à lire */
 export function parleDeForme(...textes: (string | null | undefined)[]): boolean {
 	return textes.some((texte) => MOTS_DE_FORME.test(texte ?? ''));
+}
+
+/** Remplace chaque lettre variable par un nombre, pour comparer deux expressions en ce point */
+export function enUnPoint(latex: string, valeur: string): string {
+	return latex
+		.replace(/\\mathrm\{\s*e\s*\}/g, '\\E')
+		.replace(/(?<![a-zA-Z\\])[a-zA-Z](?![a-zA-Z])/g, `(${valeur})`)
+		.replace(/\\E(?![a-zA-Z])/g, '\\mathrm{e}');
+}
+
+/** `2/4` → la deuxième de quatre parts ; `null` si ce n'en est pas une */
+export function lirePart(texte: string): { part: number; parts: number } | null {
+	const m = /^(\d+)\/(\d+)$/.exec(texte);
+	const [part, parts] = m ? [Number(m[1]), Number(m[2])] : [0, 0];
+	return part >= 1 && part <= parts ? { part, parts } : null;
 }

@@ -24,11 +24,19 @@ import { evaluateNodeToApproximatedNumber } from '#lib/mathAST/eval/evaluate.ts'
 import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
 import { validateAnswer } from '#lib/utils/answer-validator.ts';
 import type { QuestionTemplate } from '#lib/questions/types.ts';
-import { autresEcritures, nettoyer, parleDeForme } from '../lib/autres-ecritures';
+import {
+	autresEcritures,
+	enUnPoint,
+	lirePart,
+	nettoyer,
+	parleDeForme
+} from '../lib/autres-ecritures';
 import { valeurArgument } from '../lib/lot-questions';
 
 const TIRAGES = 12;
 const ECART_MAX = 1e-9;
+/** Valeurs données aux variables : positives, pour que ln et √ existent */
+const POINTS = ['1.37', '2.61'];
 
 interface Refus {
 	id: string;
@@ -79,37 +87,59 @@ function idsDesChapitres(motif: string): Set<string> {
 	return ids;
 }
 
-function memeValeur(a: string, b: string): boolean {
+/** Même valeur, en deux points si la réponse a une variable ; `null` : impossible à calculer */
+function memeValeur(a: string, b: string): boolean | null {
 	try {
-		const [x, y] = [a, b].map((l) => evaluateNodeToApproximatedNumber(parseLatex(l)));
-		return Math.abs(x - y) < ECART_MAX;
+		return POINTS.every((point) => {
+			const [x, y] = [a, b].map((l) =>
+				evaluateNodeToApproximatedNumber(parseLatex(enUnPoint(l, point)))
+			);
+			if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error('valeur non calculable');
+			return Math.abs(x - y) <= ECART_MAX * Math.max(1, Math.abs(x));
+		});
 	} catch {
-		return false;
+		return null;
 	}
 }
 
-function sonder(id: string, fichier: string, modele: Modele): { refus: Refus[]; essais: number } {
+interface Bilan {
+	refus: Refus[];
+	essais: number;
+	/** Ce que la sonde n'a pas pu juger : jamais tu */
+	nonVerifies: Set<string>;
+}
+
+function sonder(id: string, fichier: string, modele: Modele): Bilan {
 	const refus = new Map<string, Refus>();
+	const nonVerifies = new Set<string>();
 	let essais = 0;
 	modele.variations.forEach((variation, v) => {
 		for (let graine = 1; graine <= TIRAGES; graine++) {
 			const tirage = generateInstance({ ...modele, variations: [variation] }, graine);
-			if (!tirage.success) continue;
+			if (!tirage.success) {
+				nonVerifies.add(`${id.slice(0, 8)} v${v} : tirage en échec`);
+				continue;
+			}
 			const cases = tirage.instance.blanks ?? [];
 			const justes = cases.map((c) => c.expectedAnswer);
 			cases.forEach((c, i) => {
 				// Case à lecture propre (intervalles, vecteur…) ou à forme imposée : hors sujet
 				if (c.answerKind !== undefined || c.requiredForm !== undefined) return;
 				for (const { genre, latex } of autresEcritures(c.expectedAnswer)) {
-					if (refus.has(`${v}|${genre}`) || !memeValeur(latex, nettoyer(c.expectedAnswer)))
-						continue;
+					if (refus.has(`${v}|${genre}`)) continue;
+					const meme = memeValeur(latex, nettoyer(c.expectedAnswer));
+					if (meme === null) nonVerifies.add(`${id.slice(0, 8)} v${v} ${genre} : ${latex}`);
+					if (!meme) continue;
 					const reponses = justes.map((juste, j) => (j === i ? latex : juste));
 					essais++;
 					const verdict = validateAnswer(reponses, tirage.instance, reponses);
 					const statut = verdict.status ?? (verdict.isCorrect ? 'correct' : 'incorrect');
 					if (statut === 'correct') continue;
 					// Ce n'est l'écriture qui est refusée que si la réponse attendue, elle, passe
-					if (!validateAnswer(justes, tirage.instance, justes).isCorrect) continue;
+					if (!validateAnswer(justes, tirage.instance, justes).isCorrect) {
+						nonVerifies.add(`${id.slice(0, 8)} v${v} : la réponse attendue est refusée`);
+						continue;
+					}
 					refus.set(`${v}|${genre}`, {
 						id: id.slice(0, 8),
 						titre: modele.title,
@@ -130,7 +160,7 @@ function sonder(id: string, fichier: string, modele: Modele): { refus: Refus[]; 
 			});
 		}
 	});
-	return { refus: [...refus.values()], essais };
+	return { refus: [...refus.values()], essais, nonVerifies };
 }
 
 function main(): number {
@@ -145,31 +175,44 @@ function main(): number {
 	const ids = dossier
 		? [...modeles.keys()]
 		: [...idsDesChapitres(chapitre ?? 'scripts/objectifs/chapitres/*.json')];
-	const [part, parts] = (valeurArgument(args, '--part') ?? '1/1').split('/').map(Number);
+	const lue = lirePart(valeurArgument(args, '--part') ?? '1/1');
+	if (!lue) {
+		console.error('--part attend une fraction comme 1/4');
+		return 2;
+	}
+	if (ids.length === 0) {
+		console.error('Aucun modèle trouvé : chemin mal écrit ?');
+		return 2;
+	}
+	const { part, parts } = lue;
 	const miens = ids.sort().filter((_, i) => i % parts === part - 1);
 	const refus: Refus[] = [];
 	let essais = 0;
-	let absents = 0;
+	const absents: string[] = [];
+	const nonVerifies: string[] = [];
 	for (const id of miens) {
 		const trouve = modeles.get(id);
 		if (!trouve) {
-			absents++;
+			absents.push(id.slice(0, 8));
 			continue;
 		}
 		const r = sonder(id, trouve.fichier, trouve.modele);
 		refus.push(...r.refus);
 		essais += r.essais;
+		nonVerifies.push(...r.nonVerifies);
 	}
 	for (const r of refus) {
 		console.log(
 			`${r.id} v${r.variation} ${r.genre} ${r.statut}${r.formeALire ? ' (énoncé à lire)' : ''} : ${r.ecrite} pour ${r.attendue}`
 		);
 	}
+	if (absents.length > 0) console.log(`\nSans fichier dans le dépôt : ${absents.join(', ')}`);
+	if (nonVerifies.length > 0) console.log(`\nNon vérifiés :\n  ${nonVerifies.join('\n  ')}`);
 	const json = valeurArgument(args, '--json');
 	if (json) writeFileSync(json, JSON.stringify(refus, null, '\t'));
 	const touches = new Set(refus.map((r) => r.id)).size;
 	console.log(
-		`\n${miens.length} modèles, ${absents} sans fichier dans le dépôt ; ${essais} écritures essayées, ${refus.length} refusées (${touches} modèles)`
+		`\n${miens.length} modèles, ${absents.length} sans fichier ; ${essais} écritures essayées, ${nonVerifies.length} non vérifiées, ${refus.length} refusées (${touches} modèles)`
 	);
 	return refus.length > 0 ? 1 : 0;
 }
