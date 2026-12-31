@@ -1,0 +1,525 @@
+{
+	"id": "d3101300-896f-4dee-b3c7-56e09c4fd58b",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-451"
+	},
+	"title": "Résoudre une inéquation quotient : cas 2",
+	"description": "La solution est une réunion de deux intervalles.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}}x{{eval:-a*(p);+}} }{ x{{eval:-(q);+}} }>0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}[\\cup ]{{q}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{p}};{{q}}[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}]\\cup ]{{q}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:-(q)}}[\\cup ]{{eval:-(p)}};+\\infty[",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{eval:-a*(p);+}}=0$ pour $x={{p}}$.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
+					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{a}}x{{eval:-a*(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: ||\n  {{q}},+inf: +\n```",
+					"On lit où $f(x)$ est positif : $S=\\left]-\\infty\\,;{{p}}\\right[\\cup \\left]{{q}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Dresse le tableau de signes du quotient. Sous la valeur interdite, une double barre : ce crochet est toujours ouvert."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}}x{{eval:-a*(q);+}} }{ x{{eval:-(p);+}} }\\geqslant 0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}[\\cup [{{q}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{p}};{{q}}]",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[\\cup ]{{q}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						},
+						{
+							"answer": "]-\\infty;{{p}}]\\cup [{{q}};+\\infty[",
+							"label": "Valeur interdite",
+							"message": "Une valeur interdite n'est jamais solution : le crochet y est toujours ouvert."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-(q)}}]\\cup ]{{eval:-(p)}};+\\infty[",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{eval:-a*(q);+}}=0$ pour $x={{q}}$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$ (valeur interdite).",
+					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{a}}x{{eval:-a*(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: ||\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```",
+					"On lit où $f(x)$ est positif ou nul : $S=\\left]-\\infty\\,;{{p}}\\right[\\cup \\left[{{q}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Dresse le tableau de signes du quotient. Sous la valeur interdite, une double barre : ce crochet est toujours ouvert."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}}x{{eval:-a*(p);+}} }{ -{{c}}x{{eval:c*(q);+}} }<0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}[\\cup ]{{q}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{p}};{{q}}[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}]\\cup ]{{q}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:-(q)}}[\\cup ]{{eval:-(p)}};+\\infty[",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{eval:-a*(p);+}}=0$ pour $x={{p}}$.",
+					"$-{{c}}x{{eval:c*(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
+					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{a}}x{{eval:-a*(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: -{{c}}x{{eval:c*(q);+}}\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```",
+					"On lit où $f(x)$ est négatif : $S=\\left]-\\infty\\,;{{p}}\\right[\\cup \\left]{{q}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Dresse le tableau de signes du quotient. Sous la valeur interdite, une double barre : ce crochet est toujours ouvert."
+		},
+		{
+			"statement": "$$\\dfrac{ -{{a}}x{{eval:a*(p);+}} }{ x{{eval:-(q);+}} }\\leqslant 0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}]\\cup ]{{q}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[{{p}};{{q}}[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[\\cup ]{{q}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						},
+						{
+							"answer": "]-\\infty;{{p}}]\\cup [{{q}};+\\infty[",
+							"label": "Valeur interdite",
+							"message": "Une valeur interdite n'est jamais solution : le crochet y est toujours ouvert."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-(q)}}[\\cup [{{eval:-(p)}};+\\infty[",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{a}}x{{eval:a*(p);+}}=0$ pour $x={{p}}$.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
+					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: -{{a}}x{{eval:a*(p);+}}\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```",
+					"On lit où $f(x)$ est négatif ou nul : $S=\\left]-\\infty\\,;{{p}}\\right]\\cup \\left]{{q}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Dresse le tableau de signes du quotient. Sous la valeur interdite, une double barre : ce crochet est toujours ouvert."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-3[\\cup ]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup [3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "Valeur interdite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup [3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur interdite n'est jamais solution : le crochet y est toujours ouvert."
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-3]\\cup ]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-3[\\cup ]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["[-2;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "Valeur interdite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup [3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur interdite n'est jamais solution : le crochet y est toujours ouvert."
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-3[\\cup [2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+			}
+		}
+	]
+}

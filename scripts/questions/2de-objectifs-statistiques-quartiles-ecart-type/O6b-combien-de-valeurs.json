@@ -1,0 +1,355 @@
+{
+	"id": "80a36c86-d64b-4bac-a5bd-19f61f43a79b",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > quartiles",
+		"point": "2-402"
+	},
+	"title": "Dire ce que signifie un quartile : cas 2",
+	"description": "Donner le nombre minimal de valeurs concernées.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une association compte ${{N}}$ membres. Le premier quartile de leurs âges est $Q_1={{q}}$ ans.\n\nAu moins $?$ membres ont ${{q}}$ ans ou moins.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8..60"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*k"
+				},
+				{
+					"name": "q",
+					"expression": "18..29"
+				}
+			],
+			"conditions": [
+				"(floor((1*N+3)/4)) - (floor((3*N+3)/4)) != 0",
+				"(floor((1*N+3)/4)) - (floor((N+1)/2)) != 0",
+				"(floor((1*N+3)/4)) - (25) != 0",
+				"(floor((3*N+3)/4)) - (floor((N+1)/2)) != 0",
+				"(floor((3*N+3)/4)) - (25) != 0",
+				"(floor((N+1)/2)) - (25) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((1*N+3)/4)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((3*N+3)/4)}}",
+							"label": "Autre quartile",
+							"message": "Tu as pris l'autre quartile : au premier correspond un quart des valeurs, au troisième trois quarts."
+						},
+						{
+							"answer": "{{eval:floor((N+1)/2)}}",
+							"label": "Médiane",
+							"message": "La moitié des valeurs, c'est pour la médiane : un quartile correspond à un quart ou à trois quarts."
+						},
+						{
+							"answer": "{{eval:25}}",
+							"label": "Pourcentage recopié",
+							"message": "C'est le pourcentage : calcule ce qu'il représente dans la série."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins un quart des valeurs sont inférieures ou égales à $Q_1$.",
+					"$\\dfrac{1}{4}\\times{{N}}={{eval:1*N/4;d}}${{if:mod(N,4)==0|.| : il faut au moins ${{eval:floor((1*N+3)/4)}}$ valeurs.}}"
+				]
+			},
+			"hint": "Les quartiles partagent la série rangée en quatre parts : un quart des valeurs, puis la moitié, puis trois quarts."
+		},
+		{
+			"statement": "Une association compte ${{N}}$ membres. Le troisième quartile de leurs âges est $Q_3={{q}}$ ans.\n\nAu moins $?$ membres ont ${{q}}$ ans ou moins.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8..60"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*k"
+				},
+				{
+					"name": "q",
+					"expression": "45..63"
+				}
+			],
+			"conditions": [
+				"(floor((3*N+3)/4)) - (floor((1*N+3)/4)) != 0",
+				"(floor((3*N+3)/4)) - (floor((N+1)/2)) != 0",
+				"(floor((3*N+3)/4)) - (75) != 0",
+				"(floor((1*N+3)/4)) - (floor((N+1)/2)) != 0",
+				"(floor((1*N+3)/4)) - (75) != 0",
+				"(floor((N+1)/2)) - (75) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((3*N+3)/4)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((1*N+3)/4)}}",
+							"label": "Autre quartile",
+							"message": "Tu as pris l'autre quartile : au premier correspond un quart des valeurs, au troisième trois quarts."
+						},
+						{
+							"answer": "{{eval:floor((N+1)/2)}}",
+							"label": "Médiane",
+							"message": "La moitié des valeurs, c'est pour la médiane : un quartile correspond à un quart ou à trois quarts."
+						},
+						{
+							"answer": "{{eval:75}}",
+							"label": "Pourcentage recopié",
+							"message": "C'est le pourcentage : calcule ce qu'il représente dans la série."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins trois quarts des valeurs sont inférieures ou égales à $Q_3$.",
+					"$\\dfrac{3}{4}\\times{{N}}={{eval:3*N/4;d}}${{if:mod(N,4)==0|.| : il faut au moins ${{eval:floor((3*N+3)/4)}}$ valeurs.}}"
+				]
+			},
+			"hint": "Les quartiles partagent la série rangée en quatre parts : un quart des valeurs, puis la moitié, puis trois quarts."
+		},
+		{
+			"statement": "On a pesé ${{N}}$ colis. Le premier quartile des masses est $Q_1={{q}}~\\unit{kg}$.\n\nAu moins $?$ colis pèsent ${{q}}~\\unit{kg}$ ou moins.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5..30"
+				},
+				{
+					"name": "r",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*k+r"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"(floor((1*N+3)/4)) - (floor((3*N+3)/4)) != 0",
+				"(floor((1*N+3)/4)) - (floor((N+1)/2)) != 0",
+				"(floor((1*N+3)/4)) - (25) != 0",
+				"(floor((3*N+3)/4)) - (floor((N+1)/2)) != 0",
+				"(floor((3*N+3)/4)) - (25) != 0",
+				"(floor((N+1)/2)) - (25) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((1*N+3)/4)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((3*N+3)/4)}}",
+							"label": "Autre quartile",
+							"message": "Tu as pris l'autre quartile : au premier correspond un quart des valeurs, au troisième trois quarts."
+						},
+						{
+							"answer": "{{eval:floor((N+1)/2)}}",
+							"label": "Médiane",
+							"message": "La moitié des valeurs, c'est pour la médiane : un quartile correspond à un quart ou à trois quarts."
+						},
+						{
+							"answer": "{{eval:25}}",
+							"label": "Pourcentage recopié",
+							"message": "C'est le pourcentage : calcule ce qu'il représente dans la série."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins un quart des valeurs sont inférieures ou égales à $Q_1$.",
+					"$\\dfrac{1}{4}\\times{{N}}={{eval:1*N/4;d}}${{if:mod(N,4)==0|.| : il faut au moins ${{eval:floor((1*N+3)/4)}}$ valeurs.}}"
+				]
+			},
+			"hint": "Les quartiles partagent la série rangée en quatre parts : un quart des valeurs, puis la moitié, puis trois quarts."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "20",
+				"q": "24",
+				"N": "80"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre quartile",
+			"variationIndex": 0,
+			"variables": {
+				"k": "20",
+				"q": "24",
+				"N": "80"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre quartile : au premier correspond un quart des valeurs, au troisième trois quarts."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 0,
+			"variables": {
+				"k": "20",
+				"q": "24",
+				"N": "80"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié des valeurs, c'est pour la médiane : un quartile correspond à un quart ou à trois quarts."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "20",
+				"q": "24",
+				"N": "80"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage : calcule ce qu'il représente dans la série."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20",
+				"q": "52",
+				"N": "80"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre quartile",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20",
+				"q": "52",
+				"N": "80"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre quartile : au premier correspond un quart des valeurs, au troisième trois quarts."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20",
+				"q": "52",
+				"N": "80"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié des valeurs, c'est pour la médiane : un quartile correspond à un quart ou à trois quarts."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20",
+				"q": "52",
+				"N": "80"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage : calcule ce qu'il représente dans la série."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "11",
+				"r": "2",
+				"q": "5",
+				"N": "46"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre quartile",
+			"variationIndex": 2,
+			"variables": {
+				"k": "11",
+				"r": "2",
+				"q": "5",
+				"N": "46"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre quartile : au premier correspond un quart des valeurs, au troisième trois quarts."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 2,
+			"variables": {
+				"k": "11",
+				"r": "2",
+				"q": "5",
+				"N": "46"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié des valeurs, c'est pour la médiane : un quartile correspond à un quart ou à trois quarts."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "11",
+				"r": "2",
+				"q": "5",
+				"N": "46"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage : calcule ce qu'il représente dans la série."
+			}
+		}
+	]
+}

@@ -1,0 +1,201 @@
+{
+	"id": "1f592cb2-4f19-4aad-bfbc-2a585a05f41a",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-312"
+	},
+	"title": "Uniforme, exponentielle ou aucune des deux ? Cas 3",
+	"description": "Même question et mêmes choix : uniforme, exponentielle, ni l'une ni l'autre.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un pneu s'use : plus il a roulé, plus il risque d'éclater dans les kilomètres qui suivent. $X$ est la distance parcourue avant qu'il éclate.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Uniforme à tort",
+							"message": "Rien ne dit que toutes les distances sont aussi probables, ni qu'il y en a une maximale."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle à tort",
+							"message": "Le pneu s'use : la distance déjà parcourue change la suite. Il n'est pas sans mémoire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le pneu s'use : la distance déjà parcourue change ses chances de durer. Il n'est pas sans mémoire, la loi n'est pas exponentielle.",
+					"Rien ne dit que toutes les distances sont aussi probables : la loi n'est pas uniforme."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		},
+		{
+			"statement": "On lance un dé jusqu'à obtenir un « 6 ». $X$ est le nombre de lancers effectués.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Uniforme à tort",
+							"message": "$X$ est un nombre entier, et tous les nombres de lancers ne sont pas aussi probables."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle à tort",
+							"message": "Les lancers sont bien sans mémoire, mais $X$ est un nombre entier : sa loi est discrète."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ est un nombre entier : sa loi est discrète.",
+					"Une loi uniforme sur un intervalle et une loi exponentielle sont des lois à densité : elles ne conviennent pas."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		},
+		{
+			"statement": "On choisit au hasard une pomme d'un verger. $X$ est sa masse, en grammes. La plupart des pommes pèsent entre $140$ et $160$ grammes.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Uniforme à tort",
+							"message": "Les masses proches de $150$ grammes sont bien plus fréquentes que les autres."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle à tort",
+							"message": "Avec une loi exponentielle, les masses proches de $0$ seraient les plus fréquentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les masses proches de $150$ grammes sont les plus fréquentes : la loi n'est pas uniforme.",
+					"Les masses proches de $0$ ne sont pas les plus fréquentes : la loi n'est pas exponentielle."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Uniforme à tort",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que toutes les distances sont aussi probables, ni qu'il y en a une maximale."
+			}
+		},
+		{
+			"description": "Exponentielle à tort",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pneu s'use : la distance déjà parcourue change la suite. Il n'est pas sans mémoire."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Uniforme à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ est un nombre entier, et tous les nombres de lancers ne sont pas aussi probables."
+			}
+		},
+		{
+			"description": "Exponentielle à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les lancers sont bien sans mémoire, mais $X$ est un nombre entier : sa loi est discrète."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Uniforme à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les masses proches de $150$ grammes sont bien plus fréquentes que les autres."
+			}
+		},
+		{
+			"description": "Exponentielle à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec une loi exponentielle, les masses proches de $0$ seraient les plus fréquentes."
+			}
+		}
+	]
+}

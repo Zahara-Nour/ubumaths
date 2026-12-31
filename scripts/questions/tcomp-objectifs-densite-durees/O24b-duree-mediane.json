@@ -1,0 +1,209 @@
+{
+	"id": "78667565-82dc-4c15-ba85-0fdcc40a1d20",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-375"
+	},
+	"title": "Trouver une durée à partir d'une probabilité : cas 1",
+	"description": "Demi-vie et durée médiane ; piège de la moyenne.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La durée de vie d'un atome radioactif, en années, suit la loi exponentielle de paramètre $\\lambda={{eval:k/1000;d}}$.\n\nArrondis au dixième. La moitié des atomes sont désintégrés au bout d'environ $?$ ans.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12|15|24|28|35|45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000*ln(2)/k;a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(1000/k))/10}}",
+							"label": "Moyenne",
+							"message": "C'est la durée de vie moyenne : la moitié des atomes sont désintégrés plus tôt."
+						},
+						{
+							"answer": "{{eval:round(10*(500/k))/10}}",
+							"label": "Moitié de la moyenne",
+							"message": "La moitié de la durée moyenne ne convient pas : résous $P(X\\leqslant t)=\\dfrac{1}{2}$."
+						},
+						{
+							"answer": "{{eval:round(10*(-1000*ln(2)/k))/10}}",
+							"label": "Signe",
+							"message": "Une durée est positive : ne perds pas le signe moins."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $t$ tel que $\\mathrm{e}^{-{{eval:k/1000;d}}t}=\\dfrac{ 1 }{ 2 }$",
+					"$-{{eval:k/1000;d}}t=\\ln\\left(\\dfrac{ 1 }{ 2 }\\right)=-\\ln(2)$",
+					"$t=\\dfrac{ \\ln(2) }{ {{eval:k/1000;d}} }\\approx{{eval:1000*ln(2)/k;a1}}$"
+				]
+			},
+			"hint": "« La moitié » : écris que la probabilité vaut $\\dfrac{1}{2}$. Ce n'est pas la durée moyenne."
+		},
+		{
+			"statement": "La durée de vie d'une ampoule, en heures, suit une loi exponentielle. Une ampoule dure ${{m}}$ heures en moyenne.\n\nArrondis à l'unité. La moitié des ampoules sont en panne au bout d'environ $?$ heures.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "800|1200|1500|2000|2500"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*ln(2);a0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1*(m))/1}}",
+							"label": "Moyenne",
+							"message": "C'est la durée moyenne : la moitié des ampoules sont déjà en panne avant."
+						},
+						{
+							"answer": "{{eval:round(1*(m/2))/1}}",
+							"label": "Moitié de la moyenne",
+							"message": "La moitié de la durée moyenne ne convient pas : résous $P(X\\leqslant t)=\\dfrac{1}{2}$."
+						},
+						{
+							"answer": "{{eval:round(1*(-m*ln(2)))/1}}",
+							"label": "Signe",
+							"message": "Une durée est positive : ne perds pas le signe moins."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lambda=\\dfrac{ 1 }{ {{m}} }$, et on cherche $t$ tel que $\\mathrm{e}^{-t/{{m}}}=\\dfrac{ 1 }{ 2 }$",
+					"$-\\dfrac{ t }{ {{m}} }=-\\ln(2)$",
+					"$t={{m}}\\ln(2)\\approx{{eval:m*ln(2);a0}}$"
+				]
+			},
+			"hint": "« La moitié » : écris que la probabilité vaut $\\dfrac{1}{2}$. Ce n'est pas la durée moyenne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["46{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["66{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la durée de vie moyenne : la moitié des atomes sont désintégrés plus tôt."
+			}
+		},
+		{
+			"description": "Moitié de la moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["33{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié de la durée moyenne ne convient pas : résous $P(X\\leqslant t)=\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["-46{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une durée est positive : ne perds pas le signe moins."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1200"
+			},
+			"answers": ["832"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1200"
+			},
+			"answers": ["1200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la durée moyenne : la moitié des ampoules sont déjà en panne avant."
+			}
+		},
+		{
+			"description": "Moitié de la moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1200"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié de la durée moyenne ne convient pas : résous $P(X\\leqslant t)=\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1200"
+			},
+			"answers": ["-832"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une durée est positive : ne perds pas le signe moins."
+			}
+		}
+	]
+}

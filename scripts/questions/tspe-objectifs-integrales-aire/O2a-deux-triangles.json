@@ -54,7 +54,8 @@
 							"label": "Oubli du ½",
 							"message": "Les deux figures sont des triangles : base fois hauteur, **divisé par 2**."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -109,7 +110,8 @@
 							"label": "Oubli du ½",
 							"message": "Les deux figures sont des triangles : base fois hauteur, **divisé par 2**."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -242,6 +244,35 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Les deux figures sont des triangles : base fois hauteur, **divisé par 2**."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"m": "1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["7{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "2",
+				"k": "3",
+				"L": "4",
+				"M": "3"
+			},
+			"answers": ["-0{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

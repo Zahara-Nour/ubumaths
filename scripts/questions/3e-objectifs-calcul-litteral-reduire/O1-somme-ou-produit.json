@@ -1,0 +1,224 @@
+{
+	"id": "a049e974-d5b7-4ebe-9f45-362d839da9c7",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": null
+	},
+	"title": "Reconnaître les produits (3e)",
+	"description": "Cocher les produits parmi cinq expressions.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les expressions qui sont des produits.\n\n```choix\nplusieurs: oui\n- $(x+{{a}})(x-{{b}})$\n- $(x+{{b}})^2$\n- ${{c}}-(x+{{a}})(x+{{b}})$\n- $x^2+{{c}}x$\n- ${{c}}(x+{{a}})+{{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Addition ou soustraction en dernier",
+							"message": "La dernière opération est une addition ou une soustraction : c'est une somme."
+						},
+						{
+							"answer": "3",
+							"label": "Addition ou soustraction en dernier",
+							"message": "La dernière opération est une addition ou une soustraction : c'est une somme."
+						},
+						{
+							"answer": "4",
+							"label": "Addition ou soustraction en dernier",
+							"message": "La dernière opération est une addition ou une soustraction : c'est une somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un produit se termine par une multiplication. Le carré $(x+{{b}})^2$ est un produit : c'est $(x+{{b}})\\times(x+{{b}})$.",
+					"Dans les trois autres expressions, on termine par une addition ou une soustraction : ce sont des sommes."
+				]
+			},
+			"hint": "Cherche la dernière opération à effectuer quand on remplace $x$ par un nombre."
+		},
+		{
+			"statement": "Coche les expressions qui sont des produits.\n\n```choix\nplusieurs: oui\n- ${{c}}(x-{{a}})$\n- $x(x+{{b}})$\n- ${{c}}x-{{a}}$\n- $(x+{{a}})(x-{{b}})+{{c}}$\n- $(x+{{b}})^2-{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Addition ou soustraction en dernier",
+							"message": "La dernière opération est une addition ou une soustraction : c'est une somme."
+						},
+						{
+							"answer": "3",
+							"label": "Addition ou soustraction en dernier",
+							"message": "La dernière opération est une addition ou une soustraction : c'est une somme."
+						},
+						{
+							"answer": "4",
+							"label": "Addition ou soustraction en dernier",
+							"message": "La dernière opération est une addition ou une soustraction : c'est une somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un produit se termine par une multiplication : ${{c}}(x-{{a}})={{c}}\\times(x-{{a}})$ et $x(x+{{b}})=x\\times(x+{{b}})$.",
+					"Dans les trois autres expressions, on termine par une addition ou une soustraction : ce sont des sommes."
+				]
+			},
+			"hint": "Cherche la dernière opération à effectuer quand on remplace $x$ par un nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition ou soustraction en dernier",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération est une addition ou une soustraction : c'est une somme."
+			}
+		},
+		{
+			"description": "Addition ou soustraction en dernier",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération est une addition ou une soustraction : c'est une somme."
+			}
+		},
+		{
+			"description": "Addition ou soustraction en dernier",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération est une addition ou une soustraction : c'est une somme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition ou soustraction en dernier",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération est une addition ou une soustraction : c'est une somme."
+			}
+		},
+		{
+			"description": "Addition ou soustraction en dernier",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération est une addition ou une soustraction : c'est une somme."
+			}
+		},
+		{
+			"description": "Addition ou soustraction en dernier",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération est une addition ou une soustraction : c'est une somme."
+			}
+		}
+	]
+}

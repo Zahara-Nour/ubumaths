@@ -1,0 +1,226 @@
+{
+	"id": "04ef804e-dd99-4049-911a-198d61d44483",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-330"
+	},
+	"title": "Retrouver l'expression qui correspond à un tableau de signes : cas 1",
+	"description": "C'est un produit.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```\n\nL'expression de $f(x)$ peut être :\n\n```choix\n- $(x{{eval:-(p);+}})(x{{eval:-(q);+}})$\n- $(x{{p;+}})(x{{q;+}})$\n- $(x{{eval:-(p);+}})(-x{{q;+}})$\n- $\\dfrac{ x{{eval:-(p);+}} }{ x{{eval:-(q);+}} }$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ces valeurs."
+						},
+						{
+							"answer": "2",
+							"label": "Signes inversés",
+							"message": "Essaie avec un grand nombre : le signe de l'expression est-il celui de la dernière colonne ?"
+						},
+						{
+							"answer": "3",
+							"label": "Quotient",
+							"message": "Dans ce tableau, il n'y a pas de double barre : aucune valeur n'est interdite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le $0$ placé sous ${{p}}$ montre une valeur qui annule un facteur.",
+					"Le $0$ placé sous ${{q}}$ montre une valeur qui annule un facteur.",
+					"Pour un grand nombre $x$, $f(x)$ est positif : c'est le cas de $(x{{eval:-(p);+}})(x{{eval:-(q);+}})$."
+				]
+			},
+			"hint": "Quelles valeurs annulent l'expression ? Y a-t-il une valeur interdite ? Puis vérifie le signe pour un grand nombre."
+		},
+		{
+			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```\n\nL'expression de $f(x)$ peut être :\n\n```choix\n- $(x{{eval:-(p);+}})(-x{{q;+}})$\n- $(x{{p;+}})(-x{{eval:-q;+}})$\n- $(x{{eval:-(p);+}})(x{{eval:-(q);+}})$\n- $\\dfrac{ x{{eval:-(p);+}} }{ -x{{q;+}} }$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ces valeurs."
+						},
+						{
+							"answer": "2",
+							"label": "Signes inversés",
+							"message": "Essaie avec un grand nombre : le signe de l'expression est-il celui de la dernière colonne ?"
+						},
+						{
+							"answer": "3",
+							"label": "Quotient",
+							"message": "Dans ce tableau, il n'y a pas de double barre : aucune valeur n'est interdite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le $0$ placé sous ${{p}}$ montre une valeur qui annule un facteur.",
+					"Le $0$ placé sous ${{q}}$ montre une valeur qui annule un facteur.",
+					"Pour un grand nombre $x$, $f(x)$ est négatif : c'est le cas de $(x{{eval:-(p);+}})(-x{{q;+}})$."
+				]
+			},
+			"hint": "Quelles valeurs annulent l'expression ? Y a-t-il une valeur interdite ? Puis vérifie le signe pour un grand nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ces valeurs."
+			}
+		},
+		{
+			"description": "Signes inversés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec un grand nombre : le signe de l'expression est-il celui de la dernière colonne ?"
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ce tableau, il n'y a pas de double barre : aucune valeur n'est interdite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ces valeurs."
+			}
+		},
+		{
+			"description": "Signes inversés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec un grand nombre : le signe de l'expression est-il celui de la dernière colonne ?"
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ce tableau, il n'y a pas de double barre : aucune valeur n'est interdite."
+			}
+		}
+	]
+}

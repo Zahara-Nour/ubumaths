@@ -1,0 +1,361 @@
+{
+	"id": "eabcd01c-7c31-4186-84db-6e4cd7c8b30f",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Dire si une affirmation est juste : cas 1",
+	"description": "Une donnée, puis une conclusion.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Donnée : « ${{q}}\\,\\%$ des malades ont un test positif. »\n\nConclusion d'un journal : « ${{q}}\\,\\%$ des personnes au test positif sont malades. »\n\nCette conclusion est…\n\n```choix\nmelanger: non\n- juste : elle dit la même chose que la donnée\n- fausse : elle échange les deux groupes\n- fausse : elle parle de toute la population, et non d'un seul groupe\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "70..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Compare les groupes dont on prend une part : ils ne sont pas les mêmes."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La conclusion parle bien d'un seul groupe : relis-la."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La donnée prend une part des malades ; la conclusion, une part des tests positifs. Les deux groupes sont échangés : ce n'est pas la même probabilité."
+				]
+			},
+			"hint": "Dans chaque phrase, cherche le groupe dont on prend une part : est-ce le même ?"
+		},
+		{
+			"statement": "Donnée : « ${{q}}\\,\\%$ des accidents ont lieu près du domicile. »\n\nConclusion d'un journal : « Si un accident a lieu, la probabilité que ce soit près du domicile est ${{eval:q/100;d}}$. »\n\nCette conclusion est…\n\n```choix\nmelanger: non\n- juste : elle dit la même chose que la donnée\n- fausse : elle échange les deux groupes\n- fausse : elle parle de toute la population, et non d'un seul groupe\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "70..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Les deux groupes ne sont pas échangés : relis la conclusion."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La conclusion parle bien d'un seul groupe : relis-la."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les deux phrases prennent une part des accidents : elles disent la même chose."]
+			},
+			"hint": "Dans chaque phrase, cherche le groupe dont on prend une part : est-ce le même ?"
+		},
+		{
+			"statement": "Donnée : « Parmi les abonnés d'une salle de sport, ${{q}}\\,\\%$ ont moins de $40$ ans. »\n\nConclusion d'un journal : « ${{q}}\\,\\%$ des habitants de la ville sont abonnés et ont moins de $40$ ans. »\n\nCette conclusion est…\n\n```choix\nmelanger: non\n- juste : elle dit la même chose que la donnée\n- fausse : elle échange les deux groupes\n- fausse : elle parle de toute la population, et non d'un seul groupe\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "70..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Compare les groupes dont on prend une part : ils ne sont pas les mêmes."
+						},
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Les deux groupes ne sont pas échangés : relis la conclusion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La donnée prend une part des abonnés ; la conclusion, une part de tous les habitants."
+				]
+			},
+			"hint": "Dans chaque phrase, cherche le groupe dont on prend une part : est-ce le même ?"
+		},
+		{
+			"statement": "Donnée : « ${{q}}\\,\\%$ des basketteurs professionnels mesurent plus de $1{,}90$ m. »\n\nConclusion d'un journal : « ${{q}}\\,\\%$ des personnes de plus de $1{,}90$ m sont des basketteurs professionnels. »\n\nCette conclusion est…\n\n```choix\nmelanger: non\n- juste : elle dit la même chose que la donnée\n- fausse : elle échange les deux groupes\n- fausse : elle parle de toute la population, et non d'un seul groupe\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "70..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Compare les groupes dont on prend une part : ils ne sont pas les mêmes."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La conclusion parle bien d'un seul groupe : relis-la."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La donnée prend une part des basketteurs ; la conclusion, une part des personnes de plus de $1{,}90$ m. Les deux groupes sont échangés."
+				]
+			},
+			"hint": "Dans chaque phrase, cherche le groupe dont on prend une part : est-ce le même ?"
+		},
+		{
+			"statement": "Donnée : « Quand l'alarme sonne, il y a un vrai cambriolage dans ${{w}}\\,\\%$ des cas. »\n\nConclusion d'un journal : « Parmi les fois où l'alarme sonne, ${{w}}\\,\\%$ correspondent à un cambriolage. »\n\nCette conclusion est…\n\n```choix\nmelanger: non\n- juste : elle dit la même chose que la donnée\n- fausse : elle échange les deux groupes\n- fausse : elle parle de toute la population, et non d'un seul groupe\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Les deux groupes ne sont pas échangés : relis la conclusion."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La conclusion parle bien d'un seul groupe : relis-la."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux phrases prennent une part des fois où l'alarme sonne : elles disent la même chose."
+				]
+			},
+			"hint": "Dans chaque phrase, cherche le groupe dont on prend une part : est-ce le même ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "90"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 0,
+			"variables": {
+				"q": "90"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les groupes dont on prend une part : ils ne sont pas les mêmes."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"q": "90"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La conclusion parle bien d'un seul groupe : relis-la."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "75"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"q": "75"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux groupes ne sont pas échangés : relis la conclusion."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"q": "75"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La conclusion parle bien d'un seul groupe : relis-la."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "80"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 2,
+			"variables": {
+				"q": "80"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les groupes dont on prend une part : ils ne sont pas les mêmes."
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"q": "80"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux groupes ne sont pas échangés : relis la conclusion."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"q": "85"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 3,
+			"variables": {
+				"q": "85"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les groupes dont on prend une part : ils ne sont pas les mêmes."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 3,
+			"variables": {
+				"q": "85"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La conclusion parle bien d'un seul groupe : relis-la."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 4,
+			"variables": {
+				"w": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 4,
+			"variables": {
+				"w": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux groupes ne sont pas échangés : relis la conclusion."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 4,
+			"variables": {
+				"w": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La conclusion parle bien d'un seul groupe : relis-la."
+			}
+		}
+	]
+}

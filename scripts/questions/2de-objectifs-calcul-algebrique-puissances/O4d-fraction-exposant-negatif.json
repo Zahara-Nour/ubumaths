@@ -47,7 +47,8 @@
 							"label": "Opposé au lieu d'inverse",
 							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -90,7 +91,8 @@
 							"label": "Opposé au lieu d'inverse",
 							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -133,7 +135,8 @@
 							"label": "Opposé au lieu d'inverse",
 							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -297,6 +300,42 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["6{,}25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["15{,}625"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["6{,}25"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

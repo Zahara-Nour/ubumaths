@@ -1,0 +1,298 @@
+{
+	"id": "28f31dad-d9e8-4a51-8ec0-c6c912d56357",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > espérance et variance",
+		"point": "TCOMP-316"
+	},
+	"title": "Calculer l'espérance d'une loi à densité",
+	"description": "Formule non rappelée ; densité à deux termes ou intervalle qui ne part pas de 0.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[{{a}}\\,;{{b}}]$ par $f(x)=\\dfrac{ 2x }{ {{eval:b^2-a^2}} }$.\n\nDonne la valeur exacte. $E(X)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "3..5"
+				}
+			],
+			"conditions": ["a < b-1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(b^3-a^3)/(3*(b^2-a^2))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/2}}",
+							"label": "Milieu",
+							"message": "La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."
+						},
+						{
+							"answer": "{{eval:1}}",
+							"label": "Intégrale de f",
+							"message": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $xf(x)$."
+						},
+						{
+							"answer": "{{eval:2*b^3/(3*(b^2-a^2))}}",
+							"label": "Borne du bas",
+							"message": "L'intervalle ne part pas de $0$ : retranche la valeur de la primitive en ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$xf(x)=\\dfrac{ 2x^2 }{ {{eval:b^2-a^2}} }$, de primitive $G(x)=\\dfrac{ 2x^3 }{ {{eval:3*(b^2-a^2)}} }$",
+					"$G({{b}})={{eval:2*b^3/(3*(b^2-a^2))}}$ et $G({{a}})={{eval:2*a^3/(3*(b^2-a^2))}}$",
+					"$E(X)=G({{b}})-G({{a}})={{eval:2*(b^3-a^3)/(3*(b^2-a^2))}}$"
+				]
+			},
+			"hint": "Écris $xf(x)$, simplifie, puis cherche une primitive."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ 3 }{ {{eval:2*b^3}} }\\left({{eval:b^2}}-x^2\\right)$.\n\nDonne la valeur exacte. $E(X)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["(b/2) != (1)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*b/8}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/2}}",
+							"label": "Milieu",
+							"message": "La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."
+						},
+						{
+							"answer": "{{eval:1}}",
+							"label": "Intégrale de f",
+							"message": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $xf(x)$."
+						},
+						{
+							"answer": "{{eval:3*b/4}}",
+							"label": "Primitive",
+							"message": "Une primitive de $x$ est $\\dfrac{x^2}{2}$ et une primitive de $x^3$ est $\\dfrac{x^4}{4}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$xf(x)=\\dfrac{ 3 }{ {{eval:2*b^3}} }\\left({{eval:b^2}}x-x^3\\right)$",
+					"Une primitive est $G(x)=\\dfrac{ 3 }{ {{eval:2*b^3}} }\\left(\\dfrac{ {{eval:b^2}}x^2 }{ 2 }-\\dfrac{ x^4 }{ 4 }\\right)$",
+					"$E(X)=G({{b}})-G(0)={{eval:3*b/8}}$"
+				]
+			},
+			"hint": "Écris $xf(x)$, simplifie, puis cherche une primitive."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[{{a}}\\,;{{eval:a+1}}]$ par $f(x)=\\dfrac{ {{eval:a*(a+1)}} }{ x^2 }$.\n\nDonne la valeur exacte. $E(X)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(a+1)}}\\ln\\left(\\dfrac{ {{eval:a+1}} }{ {{a}} }\\right)",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*a+1)/2}}",
+							"label": "Milieu",
+							"message": "La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."
+						},
+						{
+							"answer": "1",
+							"label": "Intégrale de f",
+							"message": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $xf(x)$."
+						},
+						{
+							"answer": "{{eval:a*(a+1)}}\\ln\\left({{eval:a+1}}\\right)",
+							"label": "Borne du bas",
+							"message": "L'intervalle ne part pas de $1$ : retranche la valeur de la primitive en ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$xf(x)=\\dfrac{ {{eval:a*(a+1)}} }{ x }$, de primitive ${{eval:a*(a+1)}}\\ln(x)$",
+					"$E(X)={{eval:a*(a+1)}}\\left(\\ln({{eval:a+1}})-\\ln({{a}})\\right)$",
+					"$E(X)={{eval:a*(a+1)}}\\ln\\left(\\dfrac{ {{eval:a+1}} }{ {{a}} }\\right)$"
+				]
+			},
+			"hint": "Écris $xf(x)$, simplifie, puis cherche une primitive : pense au logarithme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["\\frac{31}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."
+			}
+		},
+		{
+			"description": "Intégrale de f",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Borne du bas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["\\frac{125}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle ne part pas de $0$ : retranche la valeur de la primitive en $1$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."
+			}
+		},
+		{
+			"description": "Intégrale de f",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Primitive",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $x$ est $\\dfrac{x^2}{2}$ et une primitive de $x^3$ est $\\dfrac{x^4}{4}$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["6\\ln\\left(\\dfrac{ 3 }{ 2 }\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."
+			}
+		},
+		{
+			"description": "Intégrale de f",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Borne du bas",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["6\\ln\\left(3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle ne part pas de $1$ : retranche la valeur de la primitive en $2$."
+			}
+		}
+	]
+}

@@ -1,0 +1,202 @@
+{
+	"id": "53276cca-ddc5-4a91-b3db-f5cd5335d0d9",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > équations",
+		"point": "2-339"
+	},
+	"title": "Résoudre graphiquement f(x) = k (fonction affine)",
+	"description": "Lire l'abscisse d'un point de la droite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m}})*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D représentant une fonction affine f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1|2|-1|-2"
+				},
+				{
+					"name": "p",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "r",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "k",
+					"expression": "eval:m*r+p"
+				}
+			],
+			"conditions": ["abs(k) <= 5", "k != 0", "m*k+p != r", "m*k != -2*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:m*k+p}} \\}",
+							"label": "Image lue",
+							"message": "Tu as lu l'image de ${{k}}$ : ici ${{k}}$ se place sur l'axe vertical."
+						},
+						{
+							"answer": "\\{ {{eval:-p/m}} \\}",
+							"label": "f(x) = 0 résolue",
+							"message": "Tu as pris le point de la droite situé sur l'axe horizontal : on cherche celui qui est à la hauteur ${{k}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point de la droite d'ordonnée ${{k}}$ : c'est $({{r}}\\,;{{k}})$.",
+					"L'équation a une seule solution, son abscisse : $S=\\{ {{r}} \\}$."
+				]
+			},
+			"hint": "Place ${{k}}$ sur l'axe vertical, rejoins la droite, puis lis l'abscisse."
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m}})*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D représentant une fonction affine f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0.5|-0.5"
+				},
+				{
+					"name": "p",
+					"expression": "-3..3!0"
+				},
+				{
+					"name": "r",
+					"expression": "-4|-2|2|4"
+				},
+				{
+					"name": "k",
+					"expression": "eval:m*r+p"
+				}
+			],
+			"conditions": ["abs(k) <= 5", "k != 0", "m*k+p != r", "m*k != -2*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:m*k+p}} \\}",
+							"label": "Image lue",
+							"message": "Tu as lu l'image de ${{k}}$ : ici ${{k}}$ se place sur l'axe vertical."
+						},
+						{
+							"answer": "\\{ {{eval:-p/m}} \\}",
+							"label": "f(x) = 0 résolue",
+							"message": "Tu as pris le point de la droite situé sur l'axe horizontal : on cherche celui qui est à la hauteur ${{k}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point de la droite d'ordonnée ${{k}}$ : c'est $({{r}}\\,;{{k}})$.",
+					"L'équation a une seule solution, son abscisse : $S=\\{ {{r}} \\}$."
+				]
+			},
+			"hint": "Place ${{k}}$ sur l'axe vertical, rejoins la droite, puis lis l'abscisse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "1",
+				"r": "2",
+				"k": "-3"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image lue",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "1",
+				"r": "2",
+				"k": "-3"
+			},
+			"answers": ["\\{ 7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'image de $-3$ : ici $-3$ se place sur l'axe vertical."
+			}
+		},
+		{
+			"description": "f(x) = 0 résolue",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "1",
+				"r": "2",
+				"k": "-3"
+			},
+			"answers": ["\\{ \\frac{1}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le point de la droite situé sur l'axe horizontal : on cherche celui qui est à la hauteur $-3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0.5",
+				"p": "1",
+				"r": "4",
+				"k": "3"
+			},
+			"answers": ["\\{ 4 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image lue",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0.5",
+				"p": "1",
+				"r": "4",
+				"k": "3"
+			},
+			"answers": ["\\{ \\frac{5}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'image de $3$ : ici $3$ se place sur l'axe vertical."
+			}
+		},
+		{
+			"description": "f(x) = 0 résolue",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0.5",
+				"p": "1",
+				"r": "4",
+				"k": "3"
+			},
+			"answers": ["\\{ -2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le point de la droite situé sur l'axe horizontal : on cherche celui qui est à la hauteur $3$."
+			}
+		}
+	]
+}

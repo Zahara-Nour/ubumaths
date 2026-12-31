@@ -1,0 +1,358 @@
+{
+	"id": "610298b0-7924-4bda-a5d6-6025e53da42d",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-474"
+	},
+	"title": "Trouver m et p dans l'expression d'une fonction affine : cas 2",
+	"description": "Expression à transformer d'abord.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{a}}(x{{b;+}}){{c;+}}$. Elle s'écrit aussi $f(x)=mx+p$, avec $m=?$ et $p=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "eval:a*b+c"
+				}
+			],
+			"conditions": ["p != 0", "b+c != 0", "b+c != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+c}}",
+							"label": "Termes ajoutés",
+							"message": "Développe : $x$ est multiplié seulement par le nombre placé devant la parenthèse."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+c}}",
+							"label": "Parenthèse mal développée",
+							"message": "Le nombre placé devant la parenthèse multiplie aussi le deuxième terme."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Terme oublié",
+							"message": "En développant, un autre terme sans $x$ apparaît."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $f(x)={{a}}x{{eval:a*b;+}}{{c;+}}={{a}}x{{p;+}}$.",
+					"$m={{a}}$ et $p={{p}}$."
+				]
+			},
+			"hint": "Transforme d'abord l'expression pour l'écrire sous la forme $mx+p$."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)=\\dfrac{ {{a}}x{{b;+}} }{ {{d}} }$. Elle s'écrit aussi $f(x)=mx+p$, avec $m=?$ et $p=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:q*d"
+				}
+			],
+			"conditions": ["gcd(abs(a),d) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Division oubliée",
+							"message": "Tout le numérateur est divisé : le terme en $x$ aussi."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Division oubliée",
+							"message": "Tout le numérateur est divisé : le terme sans $x$ aussi."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise chaque terme : $f(x)=\\dfrac{ {{a}} }{ {{d}} }x{{b;+}}\\div {{d}}$.",
+					"$m=\\dfrac{ {{a}} }{ {{d}} }$ et $p={{q}}$."
+				]
+			},
+			"hint": "Transforme d'abord l'expression pour l'écrire sous la forme $mx+p$."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{a}}x{{b;+}}-({{c}}x{{d;+}})$. Elle s'écrit aussi $f(x)=mx+p$, avec $m=?$ et $p=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a-c"
+				},
+				{
+					"name": "p",
+					"expression": "eval:b-d"
+				}
+			],
+			"conditions": ["abs(a-c) > 1", "b != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+c}}",
+							"label": "Termes ajoutés",
+							"message": "Il y a un signe « moins » devant la parenthèse."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+d}}",
+							"label": "Signe dans la parenthèse",
+							"message": "Le signe « moins » change le signe de tous les termes de la parenthèse."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On supprime la parenthèse en changeant les signes : $f(x)={{a}}x{{b;+}}-{{c}}x{{eval:-d;+}}$.",
+					"$f(x)={{m}}x{{p;+}}$, donc $m={{m}}$ et $p={{p}}$."
+				]
+			},
+			"hint": "Transforme d'abord l'expression pour l'écrire sous la forme $mx+p$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "4",
+				"p": "-2"
+			},
+			"answers": ["3", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "4",
+				"p": "-2"
+			},
+			"answers": ["7", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe : $x$ est multiplié seulement par le nombre placé devant la parenthèse."
+			}
+		},
+		{
+			"description": "Parenthèse mal développée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "4",
+				"p": "-2"
+			},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre placé devant la parenthèse multiplie aussi le deuxième terme."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "4",
+				"p": "-2"
+			},
+			"answers": ["3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En développant, un autre terme sans $x$ apparaît."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"d": "3",
+				"q": "-2",
+				"b": "-6"
+			},
+			"answers": ["\\frac{5}{3}", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"d": "3",
+				"q": "-2",
+				"b": "-6"
+			},
+			"answers": ["5", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tout le numérateur est divisé : le terme en $x$ aussi."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"d": "3",
+				"q": "-2",
+				"b": "-6"
+			},
+			"answers": ["\\frac{5}{3}", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tout le numérateur est divisé : le terme sans $x$ aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "2",
+				"d": "-3",
+				"m": "5",
+				"p": "7"
+			},
+			"answers": ["5", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "2",
+				"d": "-3",
+				"m": "5",
+				"p": "7"
+			},
+			"answers": ["9", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un signe « moins » devant la parenthèse."
+			}
+		},
+		{
+			"description": "Signe dans la parenthèse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "2",
+				"d": "-3",
+				"m": "5",
+				"p": "7"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe « moins » change le signe de tous les termes de la parenthèse."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-9",
+				"d": "4",
+				"q": "5"
+			},
+			"answers": ["-2{,}25", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

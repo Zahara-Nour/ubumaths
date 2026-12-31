@@ -1,0 +1,231 @@
+{
+	"id": "314ca4fa-b359-4458-a11a-414677dc5da4",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-391"
+	},
+	"title": "Calculer une probabilité quand on fait deux tirages à la suite : cas 1",
+	"description": "Sans remise, un seul chemin.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un sac contient ${{r}}$ jetons rouges et ${{v}}$ jetons verts. On tire un jeton au hasard, on le garde, puis on en tire un second. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de tirer deux jetons rouges est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..7"
+				},
+				{
+					"name": "v",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*(r-1)/(n*(n-1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*r/(n*n)}}",
+							"label": "Avec remise",
+							"message": "Le premier jeton n'est pas remis : au second tirage, le sac a changé."
+						},
+						{
+							"answer": "{{eval:r/n}}",
+							"label": "Un seul tirage",
+							"message": "C'est la probabilité d'un seul tirage : il y en a deux."
+						},
+						{
+							"answer": "{{eval:r*(r-1)/(n*n)}}",
+							"label": "Total inchangé",
+							"message": "Il manque aussi un jeton dans le total au second tirage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier tirage : ${{r}}$ rouges sur ${{n}}$. Second tirage : il reste ${{eval:r-1}}$ rouge{{if:r>2|s|}} sur ${{eval:n-1}}$ jetons.",
+					"$\\dfrac{ {{r}} }{ {{n}} }\\times\\dfrac{ {{eval:r-1}} }{ {{eval:n-1}} }={{eval:r*(r-1)/(n*(n-1))}}$."
+				]
+			},
+			"hint": "Le premier jeton n'est pas remis : que contient le sac au second tirage ?"
+		},
+		{
+			"statement": "Un sac contient ${{r}}$ jetons rouges et ${{v}}$ jetons verts. On tire un jeton au hasard, on le garde, puis on en tire un second. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de tirer un rouge, puis un vert, est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..7"
+				},
+				{
+					"name": "v",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*v/(n*(n-1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*v/(n*n)}}",
+							"label": "Avec remise",
+							"message": "Le premier jeton n'est pas remis : au second tirage, il en reste un de moins."
+						},
+						{
+							"answer": "{{eval:r*(v-1)/(n*(n-1))}}",
+							"label": "Mauvaise couleur retirée",
+							"message": "Le jeton retiré est rouge : le nombre de verts n'a pas changé."
+						},
+						{
+							"answer": "{{eval:r/n}}",
+							"label": "Un seul tirage",
+							"message": "C'est la probabilité d'un seul tirage : il y en a deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier tirage : ${{r}}$ rouges sur ${{n}}$. Second tirage : ${{v}}$ verts sur ${{eval:n-1}}$ jetons.",
+					"$\\dfrac{ {{r}} }{ {{n}} }\\times\\dfrac{ {{v}} }{ {{eval:n-1}} }={{eval:r*v/(n*(n-1))}}$."
+				]
+			},
+			"hint": "Le premier jeton n'est pas remis : que contient le sac au second tirage ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["\\frac{5}{14}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["\\frac{25}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier jeton n'est pas remis : au second tirage, le sac a changé."
+			}
+		},
+		{
+			"description": "Un seul tirage",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul tirage : il y en a deux."
+			}
+		},
+		{
+			"description": "Total inchangé",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["\\frac{5}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque aussi un jeton dans le total au second tirage."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "3",
+				"n": "7"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "3",
+				"n": "7"
+			},
+			"answers": ["\\frac{12}{49}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier jeton n'est pas remis : au second tirage, il en reste un de moins."
+			}
+		},
+		{
+			"description": "Mauvaise couleur retirée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "3",
+				"n": "7"
+			},
+			"answers": ["\\frac{4}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le jeton retiré est rouge : le nombre de verts n'a pas changé."
+			}
+		},
+		{
+			"description": "Un seul tirage",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "3",
+				"n": "7"
+			},
+			"answers": ["\\frac{4}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul tirage : il y en a deux."
+			}
+		}
+	]
+}

@@ -1,6 +1,6 @@
 """Briques communes aux scripts `objectifs-2de-multiples-<groupe>.py` (Raisonner sur les entiers, 2de).
 
-Paquets validés par David le 2026-12-29 : docs/wip/objectifs-2de-multiples-et-diviseurs-progress.md, étape 2.
+Paquets validés par David le 2026-12-29 : docs/archive/wip/objectifs-2de-multiples-et-diviseurs-progress.md, étape 2.
 `point=None` : aucun point de 2de n'est sur la notion du modèle (nombres premiers) ; le rangement l'admet.
 """
 from objectifs_ajustement_commun import bon, ev, gras, ouvrir, poser, rep

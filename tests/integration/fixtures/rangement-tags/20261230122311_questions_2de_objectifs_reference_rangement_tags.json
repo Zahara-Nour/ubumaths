@@ -1,0 +1,511 @@
+{
+	"migration": "supabase/migrations/20261230122311_questions_2de_objectifs_reference_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "e2635120-b77a-42b7-89eb-8d57e03d2d48",
+			"title": "Reconnaître la courbe d'une fonction de référence : cas 1",
+			"fichier": "2de-objectifs-reference-courbe/O1a-reconnaitre-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "appartenance à une courbe",
+			"points": ["2-327"]
+		},
+		{
+			"id": "165aa0ec-3bf3-4034-916a-ffe1f6e6d566",
+			"title": "Reconnaître la courbe d'une fonction de référence : cas 2",
+			"fichier": "2de-objectifs-reference-courbe/O1b-reconnaitre-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "appartenance à une courbe",
+			"points": ["2-327"]
+		},
+		{
+			"id": "71e6890c-6a05-4a1c-a2fa-9d05d6848bda",
+			"title": "Calculer une image par une fonction de référence : cas 1",
+			"fichier": "2de-objectifs-reference-courbe/O2a-image-carre-cube.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "définition et courbe",
+			"points": ["2-334"]
+		},
+		{
+			"id": "1267a29c-df05-40c9-bda0-03a3e1682a98",
+			"title": "Calculer une image par une fonction de référence : cas 2",
+			"fichier": "2de-objectifs-reference-courbe/O2b-image-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "définition et courbe",
+			"points": ["2-335"]
+		},
+		{
+			"id": "a27af568-60d4-4df1-80c6-2e7d3e573150",
+			"title": "Calculer une image par une fonction de référence : cas 3",
+			"fichier": "2de-objectifs-reference-courbe/O2c-image-racine.json",
+			"branche": "Fonctions",
+			"notion": "Fonction racine carrée",
+			"sousNotion": "définition et courbe",
+			"points": []
+		},
+		{
+			"id": "f3190e64-500f-4fbe-aef7-f720c4659035",
+			"title": "Donner le signe d'une expression : cas 1",
+			"fichier": "2de-objectifs-reference-courbe/O3a-signe-jamais-nul.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "signe",
+			"points": ["2-329"]
+		},
+		{
+			"id": "f9419b21-c9a8-473b-b5a5-b41bf0f8830b",
+			"title": "Donner le signe d'une expression : cas 2",
+			"fichier": "2de-objectifs-reference-courbe/O3b-signe-un-zero.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "signe",
+			"points": ["2-329"]
+		},
+		{
+			"id": "3b40eba8-53f7-401d-bbef-3e87126bd2dc",
+			"title": "Donner le signe d'une expression : cas 3",
+			"fichier": "2de-objectifs-reference-courbe/O3c-signe-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "signe",
+			"points": ["2-329"]
+		},
+		{
+			"id": "c41343d6-a7a3-4511-840b-abedfb959c32",
+			"title": "Sens de variation d'une fonction de référence sur un intervalle : cas 1",
+			"fichier": "2de-objectifs-reference-courbe/O4a-sens-carre-valeur-absolue.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "variations",
+			"points": ["2-355"]
+		},
+		{
+			"id": "59e64536-388a-451e-82b7-dcd1b696ba93",
+			"title": "Sens de variation d'une fonction de référence sur un intervalle : cas 2",
+			"fichier": "2de-objectifs-reference-courbe/O4b-sens-inverse-racine-cube.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-345"]
+		},
+		{
+			"id": "08c85264-b12d-4ba9-a5c9-c3f4ddd74ccb",
+			"title": "Minimum et maximum d'une fonction de référence sur un intervalle : cas 1",
+			"fichier": "2de-objectifs-reference-courbe/O5a-extremums-avec-0.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-346"]
+		},
+		{
+			"id": "5bac087a-2093-4aef-baf1-243baa0a5dfc",
+			"title": "Minimum et maximum d'une fonction de référence sur un intervalle : cas 2",
+			"fichier": "2de-objectifs-reference-courbe/O5b-extremums-sans-0.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-346"]
+		},
+		{
+			"id": "c5843286-8dd3-4ebf-8666-198758141e33",
+			"title": "Minimum et maximum d'une fonction de référence sur un intervalle : cas 3",
+			"fichier": "2de-objectifs-reference-courbe/O5c-extremums-monotone.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-346"]
+		},
+		{
+			"id": "36c16061-5f63-4f96-af6e-9bce54ef4753",
+			"title": "Comparer deux images par une fonction de référence : cas 1",
+			"fichier": "2de-objectifs-reference-comparer/O6a-comparer-meme-signe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-356"]
+		},
+		{
+			"id": "2a24871b-b969-425a-9c53-52360a95bd2f",
+			"title": "Comparer deux images par une fonction de référence : cas 2",
+			"fichier": "2de-objectifs-reference-comparer/O6b-comparer-signes-contraires.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-356"]
+		},
+		{
+			"id": "5c62b2fb-174b-4595-b97a-f400622cf8c2",
+			"title": "Comparer deux images par une fonction de référence : cas 3",
+			"fichier": "2de-objectifs-reference-comparer/O6c-comparer-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-356"]
+		},
+		{
+			"id": "2c311f43-bf08-4126-ad2b-7c4559e24f33",
+			"title": "Comparer deux images par une fonction de référence : cas 4",
+			"fichier": "2de-objectifs-reference-comparer/O6d-comparer-racine-cube.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-356"]
+		},
+		{
+			"id": "b23a9753-f23c-4252-9533-0b53ea21ac25",
+			"title": "Ranger x, x², x³ et √x : cas 1",
+			"fichier": "2de-objectifs-reference-comparer/O7a-ranger-entre-0-et-1.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "définition et courbe",
+			"points": ["2-358"]
+		},
+		{
+			"id": "f2bc5fc8-a378-4871-8033-c643c857aafc",
+			"title": "Ranger x, x², x³ et √x : cas 2",
+			"fichier": "2de-objectifs-reference-comparer/O7b-ranger-plus-grand-que-1.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "définition et courbe",
+			"points": ["2-358"]
+		},
+		{
+			"id": "ca42b002-04c5-44cd-aad8-4f6360c5a4a9",
+			"title": "Encadrer x² quand on connaît un encadrement de x : cas 1",
+			"fichier": "2de-objectifs-reference-comparer/O8a-encadrer-carre-positif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "variations",
+			"points": ["2-355"]
+		},
+		{
+			"id": "97b5c448-e577-4e9d-b23c-a37250a69634",
+			"title": "Encadrer x² quand on connaît un encadrement de x : cas 2",
+			"fichier": "2de-objectifs-reference-comparer/O8b-encadrer-carre-negatif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "variations",
+			"points": ["2-355"]
+		},
+		{
+			"id": "e13372d2-b11c-45f8-896b-0be602bc4cd2",
+			"title": "Encadrer x² quand on connaît un encadrement de x : cas 3",
+			"fichier": "2de-objectifs-reference-comparer/O8c-encadrer-carre-avec-0.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "variations",
+			"points": ["2-355"]
+		},
+		{
+			"id": "0d0494aa-9b7b-41f4-af71-18dabf7d8d9f",
+			"title": "Encadrer 1/x quand on connaît un encadrement de x : cas 1",
+			"fichier": "2de-objectifs-reference-comparer/O9a-encadrer-inverse-positif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "variations",
+			"points": []
+		},
+		{
+			"id": "e3cdaa51-28b4-4c9c-8ee0-a43e84ec33c0",
+			"title": "Encadrer 1/x quand on connaît un encadrement de x : cas 2",
+			"fichier": "2de-objectifs-reference-comparer/O9b-encadrer-inverse-negatif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "variations",
+			"points": []
+		},
+		{
+			"id": "7a853c66-bfb3-4669-beab-15a91dbae186",
+			"title": "Résoudre |x| = k : cas 1",
+			"fichier": "2de-objectifs-reference-equations/O11a-valeur-absolue-positif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-458"]
+		},
+		{
+			"id": "afa603c1-82c3-43cb-acfc-b962cd213803",
+			"title": "Résoudre |x| = k : cas 2",
+			"fichier": "2de-objectifs-reference-equations/O11b-valeur-absolue-negatif-ou-nul.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-458"]
+		},
+		{
+			"id": "5cf50604-d231-4cd5-b424-4493805567e6",
+			"title": "Résoudre 1/x = k : cas 1",
+			"fichier": "2de-objectifs-reference-equations/O12a-inverse-non-nul.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "1/x = k, 1/x < k",
+			"points": ["2-464"]
+		},
+		{
+			"id": "6bd83db4-9617-4d89-8f5c-41aedb7b82c7",
+			"title": "Résoudre 1/x = k : cas 2",
+			"fichier": "2de-objectifs-reference-equations/O12b-inverse-nul.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "1/x = k, 1/x < k",
+			"points": ["2-464"]
+		},
+		{
+			"id": "86616d1c-cbc9-423c-9830-04ad7bcce9a3",
+			"title": "Résoudre √x = k : cas 1",
+			"fichier": "2de-objectifs-reference-equations/O13a-racine-positif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction racine carrée",
+			"sousNotion": "√x = k, √x < k",
+			"points": ["2-467"]
+		},
+		{
+			"id": "016929d5-e9a5-45d6-978b-f32b5280ef26",
+			"title": "Résoudre √x = k : cas 2",
+			"fichier": "2de-objectifs-reference-equations/O13b-racine-negatif-ou-nul.json",
+			"branche": "Fonctions",
+			"notion": "Fonction racine carrée",
+			"sousNotion": "√x = k, √x < k",
+			"points": ["2-467"]
+		},
+		{
+			"id": "3e176e8b-99b9-4b53-8eb2-3918c2fb7fa9",
+			"title": "Résoudre x³ = k : cas 1",
+			"fichier": "2de-objectifs-reference-equations/O14a-cube-positif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction cube",
+			"sousNotion": "x³ = k, x³ < k",
+			"points": ["2-470"]
+		},
+		{
+			"id": "8dd69be5-c68d-4869-9577-31f0fb4ede32",
+			"title": "Résoudre x³ = k : cas 2",
+			"fichier": "2de-objectifs-reference-equations/O14b-cube-negatif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction cube",
+			"sousNotion": "x³ = k, x³ < k",
+			"points": ["2-470"]
+		},
+		{
+			"id": "a73f5be7-4825-43ce-b8e5-9d7e982b078b",
+			"title": "Résoudre une inéquation x² < k : cas 1",
+			"fichier": "2de-objectifs-reference-inequations/O15a-carre-entre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "x² = k, x² < k",
+			"points": ["2-463"]
+		},
+		{
+			"id": "61b0845c-8ac3-4d6b-ac71-6d6a693bf42b",
+			"title": "Résoudre une inéquation x² < k : cas 2",
+			"fichier": "2de-objectifs-reference-inequations/O15b-carre-dehors.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "x² = k, x² < k",
+			"points": ["2-463"]
+		},
+		{
+			"id": "2d3108de-b3e2-407d-8ba1-192d35cac4dd",
+			"title": "Résoudre une inéquation x² < k : cas 3",
+			"fichier": "2de-objectifs-reference-inequations/O15c-carre-negatif-ou-nul.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "x² = k, x² < k",
+			"points": ["2-463"]
+		},
+		{
+			"id": "09b3f2f7-1477-40ff-93d6-1adc2a26a0e1",
+			"title": "Résoudre une inéquation |x| < k : cas 1",
+			"fichier": "2de-objectifs-reference-inequations/O16a-valeur-absolue-entre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-460"]
+		},
+		{
+			"id": "8833a535-79c6-473e-9b67-4fac53c39267",
+			"title": "Résoudre une inéquation |x| < k : cas 2",
+			"fichier": "2de-objectifs-reference-inequations/O16b-valeur-absolue-dehors.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-460"]
+		},
+		{
+			"id": "10dbfcea-58e0-426a-ae94-128af45a64c2",
+			"title": "Résoudre une inéquation |x| < k : cas 3",
+			"fichier": "2de-objectifs-reference-inequations/O16c-valeur-absolue-negatif-ou-nul.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-460"]
+		},
+		{
+			"id": "94571dbd-2852-492d-a6e3-67095ee2d78b",
+			"title": "Résoudre une inéquation 1/x < k : cas 1",
+			"fichier": "2de-objectifs-reference-inequations/O17a-inverse-un-intervalle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "1/x = k, 1/x < k",
+			"points": ["2-466"]
+		},
+		{
+			"id": "bbe9f200-c618-4416-aae1-60f38659a17e",
+			"title": "Résoudre une inéquation 1/x < k : cas 2",
+			"fichier": "2de-objectifs-reference-inequations/O17b-inverse-deux-intervalles.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "1/x = k, 1/x < k",
+			"points": ["2-466"]
+		},
+		{
+			"id": "5580308a-7aae-465b-bb2f-6ef123465eeb",
+			"title": "Résoudre une inéquation √x < k : cas 1",
+			"fichier": "2de-objectifs-reference-inequations/O18a-racine-plus-petit.json",
+			"branche": "Fonctions",
+			"notion": "Fonction racine carrée",
+			"sousNotion": "√x = k, √x < k",
+			"points": ["2-469"]
+		},
+		{
+			"id": "7de51b83-ac4c-4670-a972-5d7e4049cbe0",
+			"title": "Résoudre une inéquation √x < k : cas 2",
+			"fichier": "2de-objectifs-reference-inequations/O18b-racine-plus-grand.json",
+			"branche": "Fonctions",
+			"notion": "Fonction racine carrée",
+			"sousNotion": "√x = k, √x < k",
+			"points": ["2-469"]
+		},
+		{
+			"id": "3abcf0b7-a26f-4a8b-9cab-008e57cdff1c",
+			"title": "Résoudre une inéquation √x < k : cas 3",
+			"fichier": "2de-objectifs-reference-inequations/O18c-racine-negatif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction racine carrée",
+			"sousNotion": "√x = k, √x < k",
+			"points": ["2-469"]
+		},
+		{
+			"id": "63a75675-85b3-4196-ad78-f446695f4ad4",
+			"title": "Résoudre une inéquation x³ < k : cas 1",
+			"fichier": "2de-objectifs-reference-inequations/O19a-cube-positif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction cube",
+			"sousNotion": "x³ = k, x³ < k",
+			"points": ["2-472"]
+		},
+		{
+			"id": "61eafd75-c4b0-476b-aae9-0bc44114b7bd",
+			"title": "Résoudre une inéquation x³ < k : cas 2",
+			"fichier": "2de-objectifs-reference-inequations/O19b-cube-negatif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction cube",
+			"sousNotion": "x³ = k, x³ < k",
+			"points": ["2-472"]
+		},
+		{
+			"id": "08846320-4bc3-48b9-9900-dd4c90fa16b3",
+			"title": "Dire combien de solutions a une équation f(x) = k : cas 1",
+			"fichier": "2de-objectifs-reference-utiliser/O20a-nombre-carre-valeur-absolue.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "deb74fbd-5438-4d30-9a97-2854e4b99a06",
+			"title": "Dire combien de solutions a une équation f(x) = k : cas 2",
+			"fichier": "2de-objectifs-reference-utiliser/O20b-nombre-inverse-racine-cube.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "b6343801-b96e-4599-a3b9-0f026fef5e55",
+			"title": "Résoudre une équation comme 2x² + 3 = 11 : cas 1",
+			"fichier": "2de-objectifs-reference-utiliser/O21a-se-ramener-carre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "a6ebb86c-2038-468e-a744-a93020296bee",
+			"title": "Résoudre une équation comme 2x² + 3 = 11 : cas 2",
+			"fichier": "2de-objectifs-reference-utiliser/O21b-se-ramener-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "76071871-4769-4c59-a7cc-428407b37161",
+			"title": "Résoudre une équation comme 2x² + 3 = 11 : cas 3",
+			"fichier": "2de-objectifs-reference-utiliser/O21c-se-ramener-racine-cube.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "7512bc75-6386-451a-bc87-506df8bed9ed",
+			"title": "Résoudre une inéquation comme 2x² + 3 < 11 : cas 1",
+			"fichier": "2de-objectifs-reference-utiliser/O22a-inequation-se-ramener-carre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-448"]
+		},
+		{
+			"id": "86ba5698-b937-49ec-9666-0b1eae49c870",
+			"title": "Résoudre une inéquation comme 2x² + 3 < 11 : cas 2",
+			"fichier": "2de-objectifs-reference-utiliser/O22b-inequation-se-ramener-racine-cube.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-448"]
+		},
+		{
+			"id": "cf08b405-eea6-4338-ab51-d8ef35288ffe",
+			"title": "Résoudre une inéquation comme 2x² + 3 < 11 : cas 3",
+			"fichier": "2de-objectifs-reference-utiliser/O22c-inequation-coefficient-negatif.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-448"]
+		},
+		{
+			"id": "4f6df664-f0bc-43f0-afc7-d4d0ce95809a",
+			"title": "Résoudre un problème avec une fonction de référence : cas 1",
+			"fichier": "2de-objectifs-reference-utiliser/O23a-probleme-equation.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "1c35ed5d-9235-478f-9222-2acd80bbb48e",
+			"title": "Résoudre un problème avec une fonction de référence : cas 2",
+			"fichier": "2de-objectifs-reference-utiliser/O23b-probleme-inequation-carre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "7d81e99f-8971-40e4-a03a-4f7755233cc2",
+			"title": "Résoudre un problème avec une fonction de référence : cas 3",
+			"fichier": "2de-objectifs-reference-utiliser/O23c-probleme-inequation-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

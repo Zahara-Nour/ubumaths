@@ -1,0 +1,566 @@
+{
+	"id": "22daa7a6-34f5-478f-bf19-c8d74c025508",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Convertir une grandeur avec un préfixe : cas 1",
+	"description": "Du préfixe à l'unité de base.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Convertis.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Donne le résultat en notation scientifique.\n\n$${{N}}~\\unit{kW}=?~\\unit{W}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N/10;d}}\\times10^{ 4 }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ 3 }",
+							"label": "Exposant pas corrigé",
+							"message": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ 2 }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant diminue : l'exposant augmente."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ -2 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe kilo agrandit l'unité : regarde le signe de l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe kilo correspond à $10^{ 3 }$ : ${{N}}~\\unit{kW}={{N}}\\times10^{ 3 }~\\unit{W}$.",
+					"${{N}}={{eval:N/10;d}}\\times10^1$, donc le résultat est ${{eval:N/10;d}}\\times10^{ 4 }~\\unit{W}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		},
+		{
+			"statement": "Donne le résultat en notation scientifique.\n\n$${{N}}~\\unit{MW}=?~\\unit{W}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N/10;d}}\\times10^{ 7 }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ 6 }",
+							"label": "Exposant pas corrigé",
+							"message": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ 5 }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant diminue : l'exposant augmente."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ -5 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe méga agrandit l'unité : regarde le signe de l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe méga correspond à $10^{ 6 }$ : ${{N}}~\\unit{MW}={{N}}\\times10^{ 6 }~\\unit{W}$.",
+					"${{N}}={{eval:N/10;d}}\\times10^1$, donc le résultat est ${{eval:N/10;d}}\\times10^{ 7 }~\\unit{W}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		},
+		{
+			"statement": "Donne le résultat en notation scientifique.\n\n$${{N}}~\\unit{GW}=?~\\unit{W}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N/10;d}}\\times10^{ 10 }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ 9 }",
+							"label": "Exposant pas corrigé",
+							"message": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ 8 }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant diminue : l'exposant augmente."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ -8 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe giga agrandit l'unité : regarde le signe de l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe giga correspond à $10^{ 9 }$ : ${{N}}~\\unit{GW}={{N}}\\times10^{ 9 }~\\unit{W}$.",
+					"${{N}}={{eval:N/10;d}}\\times10^1$, donc le résultat est ${{eval:N/10;d}}\\times10^{ 10 }~\\unit{W}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		},
+		{
+			"statement": "Donne le résultat en notation scientifique.\n\n$${{N}}~\\unit{mm}=?~\\unit{m}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N/10;d}}\\times10^{ -2 }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ -3 }",
+							"label": "Exposant pas corrigé",
+							"message": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ -4 }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant diminue : l'exposant augmente."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ 4 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe milli rapetisse l'unité : regarde le signe de l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe milli correspond à $10^{ -3 }$ : ${{N}}~\\unit{mm}={{N}}\\times10^{ -3 }~\\unit{m}$.",
+					"${{N}}={{eval:N/10;d}}\\times10^1$, donc le résultat est ${{eval:N/10;d}}\\times10^{ -2 }~\\unit{m}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		},
+		{
+			"statement": "Donne le résultat en notation scientifique.\n\n$${{N}}~\\unit{μm}=?~\\unit{m}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N/10;d}}\\times10^{ -5 }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ -6 }",
+							"label": "Exposant pas corrigé",
+							"message": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ -7 }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant diminue : l'exposant augmente."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ 7 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe micro rapetisse l'unité : regarde le signe de l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe micro correspond à $10^{ -6 }$ : ${{N}}~\\unit{μm}={{N}}\\times10^{ -6 }~\\unit{m}$.",
+					"${{N}}={{eval:N/10;d}}\\times10^1$, donc le résultat est ${{eval:N/10;d}}\\times10^{ -5 }~\\unit{m}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		},
+		{
+			"statement": "Donne le résultat en notation scientifique.\n\n$${{N}}~\\unit{nm}=?~\\unit{m}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N/10;d}}\\times10^{ -8 }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ -9 }",
+							"label": "Exposant pas corrigé",
+							"message": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ -10 }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant diminue : l'exposant augmente."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ 10 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe nano rapetisse l'unité : regarde le signe de l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe nano correspond à $10^{ -9 }$ : ${{N}}~\\unit{nm}={{N}}\\times10^{ -9 }~\\unit{m}$.",
+					"${{N}}={{eval:N/10;d}}\\times10^1$, donc le résultat est ${{eval:N/10;d}}\\times10^{ -8 }~\\unit{m}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 0,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant diminue : l'exposant augmente."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe kilo agrandit l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 7 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 1,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant diminue : l'exposant augmente."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe méga agrandit l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 10 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 2,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant diminue : l'exposant augmente."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 2,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe giga agrandit l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 3,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 3,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant diminue : l'exposant augmente."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 3,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe milli rapetisse l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 4,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 4,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant diminue : l'exposant augmente."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 4,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe micro rapetisse l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -8 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 5,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le nombre devant par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 5,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ -10 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant diminue : l'exposant augmente."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 5,
+			"variables": {
+				"N": "45"
+			},
+			"answers": ["4.5\\times10^{ 10 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe nano rapetisse l'unité : regarde le signe de l'exposant."
+			}
+		}
+	]
+}

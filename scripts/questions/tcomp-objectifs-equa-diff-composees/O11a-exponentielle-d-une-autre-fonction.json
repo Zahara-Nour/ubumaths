@@ -1,0 +1,267 @@
+{
+	"id": "ced82ce6-b150-4661-a415-55d43228e2f6",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TCOMP-350"
+	},
+	"title": "Reconnaître u′eᵘ pour trouver une primitive : cas 2",
+	"description": "Exponentielle d'une fonction non affine.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x\\mathrm{e}^{ -x^2 }$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{1}{2}\\mathrm{e}^{ -x^2 }",
+					"answerKind": "primitive",
+					"integrand": "x\\mathrm{e}^{ -x^2 }"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=-x^2$, $u'(x)=-2x$. Une primitive de $u'\\mathrm{e}^{u}$ est $\\mathrm{e}^{u}$ : on ajuste le facteur constant.",
+					"$F(x)=-\\dfrac{1}{2}\\mathrm{e}^{ -x^2 }$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $u'\\mathrm{e}^{u}$ : une primitive est $\\mathrm{e}^{u}$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:2*k}}x\\mathrm{e}^{ x^2{{m;+}} }$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\mathrm{e}^{ x^2{{m;+}} }",
+					"answerKind": "primitive",
+					"integrand": "{{eval:2*k}}x\\mathrm{e}^{ x^2{{m;+}} }"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2{{m;+}}$, $u'(x)=2x$. Une primitive de $u'\\mathrm{e}^{u}$ est $\\mathrm{e}^{u}$ : on ajuste le facteur constant.",
+					"$F(x)={{k}}\\mathrm{e}^{ x^2{{m;+}} }$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $u'\\mathrm{e}^{u}$ : une primitive est $\\mathrm{e}^{u}$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^2\\mathrm{e}^{ x^3 }$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{3}\\mathrm{e}^{ x^3 }",
+					"answerKind": "primitive",
+					"integrand": "x^2\\mathrm{e}^{ x^3 }"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^3$, $u'(x)=3x^2$. Une primitive de $u'\\mathrm{e}^{u}$ est $\\mathrm{e}^{u}$ : on ajuste le facteur constant.",
+					"$F(x)=\\dfrac{1}{3}\\mathrm{e}^{ x^3 }$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $u'\\mathrm{e}^{u}$ : une primitive est $\\mathrm{e}^{u}$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ \\mathrm{e}^{ 1/x } }{ x^2 }$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\mathrm{e}^{ 1/x }",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ \\mathrm{e}^{ 1/x } }{ x^2 }",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\dfrac{1}{x}$, $u'(x)=-\\dfrac{1}{x^2}$. Une primitive de $u'\\mathrm{e}^{u}$ est $\\mathrm{e}^{u}$ : on ajuste le facteur constant.",
+					"$F(x)=-\\mathrm{e}^{ 1/x }$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $u'\\mathrm{e}^{u}$ : une primitive est $\\mathrm{e}^{u}$. Ajuste ensuite le facteur constant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["-\\dfrac{1}{2}\\mathrm{e}^{ -x^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\frac{1}{2}\\mathrm{e}^{ -x^2 }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\mathrm{e}^{ -x^2 }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit des primitives",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\frac{x^2}{2}\\mathrm{e}^{ -x^2 }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "1"
+			},
+			"answers": ["3\\mathrm{e}^{ x^2+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "facteur non ajusté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "1"
+			},
+			"answers": ["6\\mathrm{e}^{ x^2+1 }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit des primitives",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "1"
+			},
+			"answers": ["3x^2\\mathrm{e}^{ x^2+1 }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\dfrac{1}{3}\\mathrm{e}^{ x^3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\mathrm{e}^{ x^3 }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["3\\mathrm{e}^{ x^3 }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["-\\mathrm{e}^{ 1/x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\mathrm{e}^{ 1/x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit des primitives",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["-\\frac{1}{x}\\mathrm{e}^{ 1/x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

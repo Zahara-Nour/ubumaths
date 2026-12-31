@@ -1,0 +1,200 @@
+{
+	"id": "549ad6b8-6618-4683-b346-4580fa4fddfc",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres",
+		"point": "2-401"
+	},
+	"title": "Calculer le périmètre d'un polygone : cas 2",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Tous les angles de la figure sont droits. Calcule son périmètre.\n\n```figure\nfenetre: -1 ; 12 ; -1 ; 9\naxes: non\ntaille: moyenne\ndescription: Une figure en L, à angles droits ; quatre longueurs sont écrites, deux manquent.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(9, 1, etiquette=\"bas-droite\")\nC = point(9, 4, etiquette=\"droite\")\nD = point(5, 4, etiquette=\"haut-droite\")\nE = point(5, 7, etiquette=\"haut-droite\")\nF = point(1, 7, etiquette=\"haut-gauche\")\npolygone(A, B, C, D, E, F)\ntexte(5, 0.4, \"{{a}} cm\")\ntexte(10.2, 2.5, \"{{b}} cm\")\ntexte(6.2, 5.7, \"{{d}} cm\")\ntexte(3, 7.6, \"{{g}} cm\")\n```\n\n_La figure n'est pas en vraie grandeur._\n\n$P=?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "3..8"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:g+m"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				},
+				{
+					"name": "d",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["g != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(a+b+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b+d+g}}",
+							"label": "Côtés oubliés",
+							"message": "Il manque des côtés : trouve d'abord les longueurs qui ne sont pas écrites."
+						},
+						{
+							"answer": "{{eval:2*a+b+d}}",
+							"label": "Un côté oublié",
+							"message": "Il manque encore le côté vertical de gauche : il est aussi long que les deux autres côtés verticaux ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$CD={{a}}-{{g}}={{m}}$ et $AF={{b}}+{{d}}={{eval:b+d}}$, en centimètres.",
+					"$P={{a}}+{{b}}+{{m}}+{{d}}+{{g}}+{{eval:b+d}}={{eval:2*(a+b+d)}}~\\text{cm}$."
+				]
+			},
+			"hint": "Les côtés horizontaux du haut font ensemble la longueur du bas ; de même pour les côtés verticaux."
+		},
+		{
+			"statement": "Tous les angles de la figure sont droits. Calcule son périmètre.\n\n```figure\nfenetre: -1 ; 12 ; -1 ; 9\naxes: non\ntaille: moyenne\ndescription: Un rectangle avec un creux rectangulaire en haut, à angles droits ; la longueur, la largeur et la profondeur du creux sont écrites.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(10, 1, etiquette=\"bas-droite\")\nC = point(10, 7, etiquette=\"haut-droite\")\nD = point(7, 7, etiquette=\"haut\")\nE = point(7, 4, etiquette=\"bas\")\nF = point(4, 4, etiquette=\"bas\")\nG = point(4, 7, etiquette=\"haut\")\nH = point(1, 7, etiquette=\"haut-gauche\")\npolygone(A, B, C, D, E, F, G, H)\ntexte(5.5, 0.4, \"{{a}} cm\")\ntexte(11.2, 4, \"{{b}} cm\")\ntexte(8.1, 5.5, \"{{d}} cm\")\n```\n\n_La figure n'est pas en vraie grandeur._\n\n$P=?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "9..15"
+				},
+				{
+					"name": "b",
+					"expression": "5..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["d < b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(a+b+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(a+b)}}",
+							"label": "Creux oublié",
+							"message": "C'est le périmètre du rectangle : le creux ajoute ses deux côtés verticaux."
+						},
+						{
+							"answer": "{{eval:a+b+d}}",
+							"label": "Côtés oubliés",
+							"message": "Il manque des côtés : trouve d'abord les longueurs qui ne sont pas écrites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois côtés horizontaux du haut et du creux font ensemble ${{a}}~\\text{cm}$, comme le bas.",
+					"$P=2\\times{{a}}+2\\times{{b}}+2\\times{{d}}={{eval:2*(a+b+d)}}~\\text{cm}$."
+				]
+			},
+			"hint": "Que font ensemble les côtés horizontaux $HG$, $FE$ et $DC$ ? Et combien de côtés ont la profondeur du creux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "4",
+				"m": "5",
+				"b": "3",
+				"d": "6",
+				"a": "9"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"g": "4",
+				"m": "5",
+				"b": "3",
+				"d": "6",
+				"a": "9"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des côtés : trouve d'abord les longueurs qui ne sont pas écrites."
+			}
+		},
+		{
+			"description": "Un côté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"g": "4",
+				"m": "5",
+				"b": "3",
+				"d": "6",
+				"a": "9"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque encore le côté vertical de gauche : il est aussi long que les deux autres côtés verticaux ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"b": "6",
+				"d": "2"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Creux oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"b": "6",
+				"d": "2"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre du rectangle : le creux ajoute ses deux côtés verticaux."
+			}
+		},
+		{
+			"description": "Côtés oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"b": "6",
+				"d": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des côtés : trouve d'abord les longueurs qui ne sont pas écrites."
+			}
+		}
+	]
+}

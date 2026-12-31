@@ -1,0 +1,394 @@
+{
+	"id": "d69bcac9-fc64-4310-9a24-0210b501d537",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TCOMP-230"
+	},
+	"title": "Dresser un tableau de variations complet : cas 3",
+	"description": "Exponentielle d'une fonction, limites comprises.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{b}}{{k;+}}\\mathrm{e}^{ -\\left(x{{eval:-a;+}}\\right)^2 }$.\n\nComplète son tableau de variations, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, ?{{a}}, +inf\n\nsign: f'(x)\n  -inf,{{a}}: ?{{if:-(-k)>0|+|-}}\n  {{a}}: z\n  {{a}},+inf: ?{{if:-k>0|+|-}}\n\nvariation: f(x)\n  -inf: ?{{b}}, {{if:-k>0|top|bottom}}\n  {{a}}: ?{{eval:b+k}}, {{if:-k>0|bottom|top}}\n  +inf: ?{{b}}, {{if:-k>0|top|bottom}}\n  -inf,{{a}}: ?flèche\n  {{a}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["b+k != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Signe",
+							"message": "Résous l'équation $f'(x)=0$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+k}}",
+							"label": "Exponentielle égale à 1",
+							"message": "L'exposant tend vers $-\\infty$ : l'exponentielle tend vers $0$, pas vers $1$."
+						},
+						{
+							"answer": "{{if:-k>0|+\\infty|-\\infty}}",
+							"label": "Limite de l'exposant",
+							"message": "C'est l'exposant qui tend vers l'infini : que devient son exponentielle ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Exponentielle nulle",
+							"message": "En ${{a}}$, l'exposant est nul : l'exponentielle vaut $1$, pas $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+k}}",
+							"label": "Exponentielle égale à 1",
+							"message": "L'exposant tend vers $-\\infty$ : l'exponentielle tend vers $0$, pas vers $1$."
+						},
+						{
+							"answer": "{{if:-k>0|+\\infty|-\\infty}}",
+							"label": "Limite de l'exposant",
+							"message": "C'est l'exposant qui tend vers l'infini : que devient son exponentielle ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:-2*k}}\\left(x{{eval:-a;+}}\\right)\\mathrm{e}^{ -\\left(x{{eval:-a;+}}\\right)^2 }$ : il s'annule en ${{a}}$, où $f({{a}})={{b}}{{k;+}}={{eval:b+k}}$.",
+					"En $-\\infty$ et en $+\\infty$, l'exposant tend vers $-\\infty$, l'exponentielle vers $0$, et $f(x)$ vers ${{b}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{a}}, +inf\n\nsign: f'(x)\n  -inf,{{a}}: {{if:-(-k)>0|+|-}}\n  {{a}}: z\n  {{a}},+inf: {{if:-k>0|+|-}}\n\nvariation: f(x)\n  -inf: {{b}}, {{if:-k>0|top|bottom}}\n  {{a}}: {{eval:b+k}}, {{if:-k>0|bottom|top}}\n  +inf: {{b}}, {{if:-k>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Cherche d'abord ce que devient l'exposant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{b}}{{k;+}}\\mathrm{e}^{ \\left(x{{eval:-a;+}}\\right)^2 }$.\n\nComplète son tableau de variations, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, ?{{a}}, +inf\n\nsign: f'(x)\n  -inf,{{a}}: ?{{if:-(k)>0|+|-}}\n  {{a}}: z\n  {{a}},+inf: ?{{if:k>0|+|-}}\n\nvariation: f(x)\n  -inf: ?{{if:k>0|+inf|-inf}}, {{if:k>0|top|bottom}}\n  {{a}}: ?{{eval:b+k}}, {{if:k>0|bottom|top}}\n  +inf: ?{{if:k>0|+inf|-inf}}, {{if:k>0|top|bottom}}\n  -inf,{{a}}: ?flèche\n  {{a}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["b+k != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Signe",
+							"message": "Résous l'équation $f'(x)=0$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-k>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "L'exponentielle tend vers $+\\infty$ : elle est multipliée par ${{k}}$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Exponentielle nulle",
+							"message": "L'exposant tend vers $+\\infty$ : l'exponentielle aussi."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Exponentielle nulle",
+							"message": "En ${{a}}$, l'exposant est nul : l'exponentielle vaut $1$, pas $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-k>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "L'exponentielle tend vers $+\\infty$ : elle est multipliée par ${{k}}$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Exponentielle nulle",
+							"message": "L'exposant tend vers $+\\infty$ : l'exponentielle aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:2*k}}\\left(x{{eval:-a;+}}\\right)\\mathrm{e}^{ \\left(x{{eval:-a;+}}\\right)^2 }$ : il s'annule en ${{a}}$, où $f({{a}})={{b}}{{k;+}}={{eval:b+k}}$.",
+					"En $-\\infty$ et en $+\\infty$, l'exposant et l'exponentielle tendent vers $+\\infty$, donc $f(x)$ tend vers ${{if:k>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{a}}, +inf\n\nsign: f'(x)\n  -inf,{{a}}: {{if:-(k)>0|+|-}}\n  {{a}}: z\n  {{a}},+inf: {{if:k>0|+|-}}\n\nvariation: f(x)\n  -inf: {{if:k>0|+inf|-inf}}, {{if:k>0|top|bottom}}\n  {{a}}: {{eval:b+k}}, {{if:k>0|bottom|top}}\n  +inf: {{if:k>0|+inf|-inf}}, {{if:k>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Cherche d'abord ce que devient l'exposant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["-5", "+", "-", "4", "↗", "9", "↘", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["5", "+", "-", "4", "↗", "9", "↘", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Exponentielle égale à 1 (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["-5", "+", "-", "9", "↗", "9", "↘", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant tend vers $-\\infty$ : l'exponentielle tend vers $0$, pas vers $1$."
+			}
+		},
+		{
+			"description": "Limite de l'exposant (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["-5", "+", "-", "-\\infty", "↗", "9", "↘", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant qui tend vers l'infini : que devient son exponentielle ?"
+			}
+		},
+		{
+			"description": "Exponentielle nulle (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["-5", "+", "-", "4", "↗", "4", "↘", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-5$, l'exposant est nul : l'exponentielle vaut $1$, pas $0$."
+			}
+		},
+		{
+			"description": "Exponentielle égale à 1 (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["-5", "+", "-", "4", "↗", "9", "↘", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant tend vers $-\\infty$ : l'exponentielle tend vers $0$, pas vers $1$."
+			}
+		},
+		{
+			"description": "Limite de l'exposant (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["-5", "+", "-", "4", "↗", "9", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant qui tend vers l'infini : que devient son exponentielle ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "-6"
+			},
+			"answers": ["3", "+", "-", "-\\infty", "↗", "-4", "↘", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "-6"
+			},
+			"answers": ["-3", "+", "-", "-\\infty", "↗", "-4", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "-6"
+			},
+			"answers": ["3", "+", "-", "+\\infty", "↗", "-4", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $+\\infty$ : elle est multipliée par $-6$."
+			}
+		},
+		{
+			"description": "Exponentielle nulle (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "-6"
+			},
+			"answers": ["3", "+", "-", "2", "↗", "-4", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant tend vers $+\\infty$ : l'exponentielle aussi."
+			}
+		},
+		{
+			"description": "Exponentielle nulle (case 6)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "-6"
+			},
+			"answers": ["3", "+", "-", "-\\infty", "↗", "2", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $3$, l'exposant est nul : l'exponentielle vaut $1$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe (case 8)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "-6"
+			},
+			"answers": ["3", "+", "-", "-\\infty", "↗", "-4", "↘", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $+\\infty$ : elle est multipliée par $-6$."
+			}
+		},
+		{
+			"description": "Exponentielle nulle (case 8)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "-6"
+			},
+			"answers": ["3", "+", "-", "-\\infty", "↗", "-4", "↘", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant tend vers $+\\infty$ : l'exponentielle aussi."
+			}
+		}
+	]
+}

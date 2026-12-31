@@ -1,0 +1,51 @@
+{
+	"id": "3e6a6bdb-0637-4e4b-a53d-c34b011ca7a4",
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-234"
+	},
+	"title": "Écrire une fonction Python qui renvoie une fréquence : cas 1",
+	"description": "L'expérience est écrite dans la boucle.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance `n` fois un dé équilibré à six faces.\n\nComplète la fonction `frequence(n)` : elle renvoie la fréquence des résultats supérieurs ou égaux à ${{m}}$. Garde la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: frequence\ndepart: |\n  from random import randint\n\n  def frequence(n):\n      s = 0\n      for k in range(n):\n          de = randint(1, 6)\n          ...\n      return ...\nsolution: |\n  from random import randint\n\n  def frequence(n):\n      s = 0\n      for k in range(n):\n          de = randint(1, 6)\n          if de >= {{m}}:\n              s = s + 1\n      return s / n\nessais: frequence(10) ; frequence(100) ; frequence(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3|4|5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Dans la boucle, on compte les succès : `if de >= {{m}}:`, puis `s = s + 1`.",
+					"La fréquence est le nombre de succès divisé par le nombre de lancers : `return s / n`."
+				]
+			},
+			"hint": "Compte les succès dans la boucle. Que faut-il diviser à la fin ?"
+		},
+		{
+			"statement": "On lance `n` fois deux pièces équilibrées ; `randint(0, 1)` donne $1$ pour Pile et $0$ pour Face.\n\nComplète la fonction `deux_pile(n)` : elle renvoie la fréquence des lancers où les deux pièces donnent Pile. Garde les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: deux_pile\ndepart: |\n  from random import randint\n\n  def deux_pile(n):\n      s = 0\n      for k in range(n):\n          a = randint(0, 1)\n          b = randint(0, 1)\n          ...\n      return ...\nsolution: |\n  from random import randint\n\n  def deux_pile(n):\n      s = 0\n      for k in range(n):\n          a = randint(0, 1)\n          b = randint(0, 1)\n          if a + b == 2:\n              s = s + 1\n      return s / n\nessais: deux_pile(10) ; deux_pile(100) ; deux_pile(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les deux pièces donnent Pile quand `a + b == 2` (ou `a == 1 and b == 1`) : on ajoute alors $1$ à `s`.",
+					"La fréquence est `s / n`."
+				]
+			},
+			"hint": "Compte les succès dans la boucle. Que faut-il diviser à la fin ?"
+		}
+	],
+	"testSpecs": []
+}

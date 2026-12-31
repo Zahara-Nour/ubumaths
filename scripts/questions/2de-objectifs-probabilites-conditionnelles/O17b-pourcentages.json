@@ -1,0 +1,533 @@
+{
+	"id": "200b7c6e-86c0-4bd0-8597-d8b79657864c",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+		"point": "2-394"
+	},
+	"title": "Construire un tableau croisé d'effectifs : cas 2",
+	"description": "L'énoncé donne des pourcentages d'un groupe.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une messagerie a reçu $1\\,000$ mails : ${{u}}0\\,\\%$ sont indésirables. Parmi les mails indésirables, ${{v}}0\\,\\%$ sont bloqués ; parmi les mails normaux, ${{w}}0\\,\\%$ sont bloqués.\n\n```tableau-croise\nlignes: Indésirables ; Normaux\ncolonnes: Bloqués ; Reçus\nIndésirables = {{eval:10*u*v}} ; {{eval:10*u*(10-v)}}\nNormaux = {{eval:10*(10-u)*w}} ; {{eval:10*(10-u)*(10-w)}}\ncoin: Mails \\ Tri\nmasquer: Indésirables/Bloqués ; Indésirables/Reçus ; Indésirables/Total ; Normaux/Bloqués ; Normaux/Reçus ; Normaux/Total ; Total/Bloqués ; Total/Reçus ; Total/Total\n```\n\nComplète le tableau.\n\nIndésirables bloqués : $?$\n\nNormaux bloqués : $?$\n\nTotal des mails bloqués : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..7"
+				},
+				{
+					"name": "v",
+					"expression": "6..9"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [
+				"u != 5",
+				"10-u != 2*u",
+				"u*v+(10-u)*w != 50",
+				"u != w",
+				"10*v != u*v+(10-u)*w",
+				"10-v != w",
+				"v+w != 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*u*v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*v}}",
+							"label": "Pourcentage pris sur le total",
+							"message": "Tu as pris le pourcentage de tout l'effectif : il porte seulement sur le groupe nommé après « parmi »."
+						},
+						{
+							"answer": "{{eval:100*u}}",
+							"label": "Total de la ligne",
+							"message": "C'est le nombre de mails indésirables : ils ne sont pas tous bloqués."
+						},
+						{
+							"answer": "{{eval:10*u*(10-v)}}",
+							"label": "Reçus au lieu de bloqués",
+							"message": "C'est le nombre de mails indésirables reçus."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:10*(10-u)*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*w}}",
+							"label": "Pourcentage pris sur le total",
+							"message": "Tu as pris le pourcentage de tout l'effectif : il porte seulement sur le groupe nommé après « parmi »."
+						},
+						{
+							"answer": "{{eval:10*u*w}}",
+							"label": "Mauvais groupe",
+							"message": "Tu as pris le pourcentage des mails indésirables : il porte sur les mails normaux."
+						},
+						{
+							"answer": "{{eval:100*(10-u)}}",
+							"label": "Total de la ligne",
+							"message": "C'est le nombre de mails normaux : ils ne sont pas tous bloqués."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:10*u*v+10*(10-u)*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*u*v}}",
+							"label": "Une seule ligne",
+							"message": "Ajoute les mails normaux qui ont été bloqués."
+						},
+						{
+							"answer": "{{eval:100*(v+w)}}",
+							"label": "Pourcentages additionnés",
+							"message": "Les deux pourcentages ne portent pas sur le même groupe : ajoute les effectifs."
+						},
+						{
+							"answer": "{{eval:1000-10*u*v-10*(10-u)*w}}",
+							"label": "Total des mails reçus",
+							"message": "C'est le nombre de mails qui n'ont pas été bloqués."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Indésirables : ${{u}}0\\,\\%$ de $1\\,000$, soit ${{eval:100*u}}$. Normaux : ${{eval:1000-100*u}}$.",
+					"Indésirables bloqués : ${{u}}00\\times0{,}{{v}}={{eval:10*u*v}}$. Normaux bloqués : ${{eval:1000-100*u}}\\times0{,}{{w}}={{eval:10*(10-u)*w}}$.",
+					"Total : ${{eval:10*u*v}}+{{eval:10*(10-u)*w}}={{eval:10*u*v+10*(10-u)*w}}$.",
+					"```tableau-croise\nlignes: Indésirables ; Normaux\ncolonnes: Bloqués ; Reçus\nIndésirables = {{eval:10*u*v}} ; {{eval:10*u*(10-v)}}\nNormaux = {{eval:10*(10-u)*w}} ; {{eval:10*(10-u)*(10-w)}}\ncoin: Mails \\ Tri\n```"
+				]
+			},
+			"hint": "Chaque pourcentage se calcule sur son groupe : cherche d'abord l'effectif de ce groupe."
+		},
+		{
+			"statement": "Une forêt compte ${{a}}$ chênes et ${{b}}$ hêtres. ${{p}}\\,\\%$ des chênes et ${{q}}\\,\\%$ des hêtres sont malades.\n\n```tableau-croise\nlignes: Chênes ; Hêtres\ncolonnes: Sains ; Malades\nChênes = {{eval:a*(100-p)/100}} ; {{eval:a*p/100}}\nHêtres = {{eval:b*(100-q)/100}} ; {{eval:b*q/100}}\ncoin: Arbres \\ État\nmasquer: Chênes/Sains ; Chênes/Malades ; Chênes/Total ; Hêtres/Sains ; Hêtres/Malades ; Hêtres/Total ; Total/Sains ; Total/Malades ; Total/Total\n```\n\nComplète le tableau.\n\nChênes malades : $?$\n\nHêtres malades : $?$\n\nTotal des arbres malades : $?$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..7"
+				},
+				{
+					"name": "h",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:100*g"
+				},
+				{
+					"name": "b",
+					"expression": "eval:100*h"
+				},
+				{
+					"name": "p",
+					"expression": "5..30"
+				},
+				{
+					"name": "q",
+					"expression": "5..30"
+				}
+			],
+			"conditions": ["g != h", "p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:g*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(g+h)*p}}",
+							"label": "Pourcentage pris sur le total",
+							"message": "Tu as pris le pourcentage de tous les arbres : il porte seulement sur les chênes."
+						},
+						{
+							"answer": "{{eval:g*(100-p)}}",
+							"label": "Sains au lieu de malades",
+							"message": "C'est le nombre de chênes sains."
+						},
+						{
+							"answer": "{{eval:h*p}}",
+							"label": "Mauvais groupe",
+							"message": "Tu as pris le pourcentage du nombre de hêtres : il porte sur les chênes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(g+h)*q}}",
+							"label": "Pourcentage pris sur le total",
+							"message": "Tu as pris le pourcentage de tous les arbres : il porte seulement sur les hêtres."
+						},
+						{
+							"answer": "{{eval:h*(100-q)}}",
+							"label": "Sains au lieu de malades",
+							"message": "C'est le nombre de hêtres sains."
+						},
+						{
+							"answer": "{{eval:g*q}}",
+							"label": "Mauvais groupe",
+							"message": "Tu as pris le pourcentage du nombre de chênes : il porte sur les hêtres."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:g*p+h*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(g+h)*(p+q)}}",
+							"label": "Pourcentages additionnés",
+							"message": "Les deux pourcentages ne portent pas sur le même groupe : ajoute les effectifs."
+						},
+						{
+							"answer": "{{eval:g*p}}",
+							"label": "Une seule ligne",
+							"message": "Ajoute les hêtres malades."
+						},
+						{
+							"answer": "{{eval:100*(g+h)-g*p-h*q}}",
+							"label": "Total des arbres sains",
+							"message": "C'est le nombre d'arbres sains."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chênes malades : ${{p}}\\,\\%$ de ${{a}}$, soit ${{eval:g*p}}$.",
+					"Hêtres malades : ${{q}}\\,\\%$ de ${{b}}$, soit ${{eval:h*q}}$.",
+					"Total : ${{eval:g*p}}+{{eval:h*q}}={{eval:g*p+h*q}}$.",
+					"```tableau-croise\nlignes: Chênes ; Hêtres\ncolonnes: Sains ; Malades\nChênes = {{eval:a*(100-p)/100}} ; {{eval:a*p/100}}\nHêtres = {{eval:b*(100-q)/100}} ; {{eval:b*q/100}}\ncoin: Arbres \\ État\n```"
+				]
+			},
+			"hint": "Chaque pourcentage se calcule sur son groupe : cherche d'abord l'effectif de ce groupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "8",
+				"w": "1"
+			},
+			"answers": ["240", "70", "310"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage pris sur le total",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "8",
+				"w": "1"
+			},
+			"answers": ["800", "70", "310"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tout l'effectif : il porte seulement sur le groupe nommé après « parmi »."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "8",
+				"w": "1"
+			},
+			"answers": ["300", "70", "310"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de mails indésirables : ils ne sont pas tous bloqués."
+			}
+		},
+		{
+			"description": "Reçus au lieu de bloqués",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "8",
+				"w": "1"
+			},
+			"answers": ["60", "70", "310"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de mails indésirables reçus."
+			}
+		},
+		{
+			"description": "Pourcentage pris sur le total",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "8",
+				"w": "1"
+			},
+			"answers": ["240", "100", "310"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tout l'effectif : il porte seulement sur le groupe nommé après « parmi »."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "8",
+				"w": "1"
+			},
+			"answers": ["240", "30", "310"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage des mails indésirables : il porte sur les mails normaux."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "8",
+				"w": "1"
+			},
+			"answers": ["240", "700", "310"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de mails normaux : ils ne sont pas tous bloqués."
+			}
+		},
+		{
+			"description": "Une seule ligne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "8",
+				"w": "1"
+			},
+			"answers": ["240", "70", "240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les mails normaux qui ont été bloqués."
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "8",
+				"w": "1"
+			},
+			"answers": ["240", "70", "900"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux pourcentages ne portent pas sur le même groupe : ajoute les effectifs."
+			}
+		},
+		{
+			"description": "Total des mails reçus",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "8",
+				"w": "1"
+			},
+			"answers": ["240", "70", "690"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de mails qui n'ont pas été bloqués."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"h": "6",
+				"p": "12",
+				"q": "25",
+				"a": "400",
+				"b": "600"
+			},
+			"answers": ["48", "150", "198"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage pris sur le total",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"h": "6",
+				"p": "12",
+				"q": "25",
+				"a": "400",
+				"b": "600"
+			},
+			"answers": ["120", "150", "198"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les arbres : il porte seulement sur les chênes."
+			}
+		},
+		{
+			"description": "Sains au lieu de malades",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"h": "6",
+				"p": "12",
+				"q": "25",
+				"a": "400",
+				"b": "600"
+			},
+			"answers": ["352", "150", "198"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de chênes sains."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"h": "6",
+				"p": "12",
+				"q": "25",
+				"a": "400",
+				"b": "600"
+			},
+			"answers": ["72", "150", "198"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage du nombre de hêtres : il porte sur les chênes."
+			}
+		},
+		{
+			"description": "Pourcentage pris sur le total",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"h": "6",
+				"p": "12",
+				"q": "25",
+				"a": "400",
+				"b": "600"
+			},
+			"answers": ["48", "250", "198"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les arbres : il porte seulement sur les hêtres."
+			}
+		},
+		{
+			"description": "Sains au lieu de malades",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"h": "6",
+				"p": "12",
+				"q": "25",
+				"a": "400",
+				"b": "600"
+			},
+			"answers": ["48", "450", "198"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de hêtres sains."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"h": "6",
+				"p": "12",
+				"q": "25",
+				"a": "400",
+				"b": "600"
+			},
+			"answers": ["48", "100", "198"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage du nombre de chênes : il porte sur les hêtres."
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"h": "6",
+				"p": "12",
+				"q": "25",
+				"a": "400",
+				"b": "600"
+			},
+			"answers": ["48", "150", "370"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux pourcentages ne portent pas sur le même groupe : ajoute les effectifs."
+			}
+		},
+		{
+			"description": "Une seule ligne",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"h": "6",
+				"p": "12",
+				"q": "25",
+				"a": "400",
+				"b": "600"
+			},
+			"answers": ["48", "150", "48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les hêtres malades."
+			}
+		},
+		{
+			"description": "Total des arbres sains",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"h": "6",
+				"p": "12",
+				"q": "25",
+				"a": "400",
+				"b": "600"
+			},
+			"answers": ["48", "150", "802"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'arbres sains."
+			}
+		}
+	]
+}

@@ -1,0 +1,209 @@
+{
+	"id": "805bb1f1-af6a-4541-89a1-4e4347df97a2",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-372"
+	},
+	"title": "Fonction de répartition d'une loi uniforme : entrainement",
+	"description": "Sur [0 ; b], puis sur [a ; b].",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi uniforme sur $[0\\,;{{b}}]$. On note $F$ sa fonction de répartition.\n\nPour $x$ dans $[0\\,;{{b}}]$, $F(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ x }{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ 1 }{ {{b}} }",
+							"label": "Densité",
+							"message": "Tu as donné la densité : $F(x)$ est l'aire du rectangle à gauche de $x$."
+						},
+						{
+							"answer": "\\dfrac{ {{b}}-x }{ {{b}} }",
+							"label": "Contraire",
+							"message": "C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$."
+						},
+						{
+							"answer": "x",
+							"label": "Division oubliée",
+							"message": "Une probabilité ne dépasse pas $1$ : divise par la longueur totale."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $0$ à $x$, la longueur est $x$. La longueur totale est ${{b}}$",
+					"$F(x)=\\dfrac{ x }{ {{b}} }$"
+				]
+			},
+			"hint": "$F(x)=P(X\\leqslant x)$ : compare la longueur de l'intervalle jusqu'à $x$ à la longueur totale."
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[{{a}}\\,;{{eval:a+l}}]$. On note $F$ sa fonction de répartition.\n\nPour $x$ dans $[{{a}}\\,;{{eval:a+l}}]$, $F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "l",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ x-{{a}} }{ {{l}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ x }{ {{l}} }",
+							"label": "a oublié",
+							"message": "L'intervalle commence en ${{a}}$ : $F$ doit valoir $0$ en ${{a}}$."
+						},
+						{
+							"answer": "\\dfrac{ 1 }{ {{l}} }",
+							"label": "Densité",
+							"message": "Tu as donné la densité : $F(x)$ est l'aire du rectangle à gauche de $x$."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:a+l}}-x }{ {{l}} }",
+							"label": "Contraire",
+							"message": "C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{a}}$ à $x$, la longueur est $x-{{a}}$. La longueur totale est ${{l}}$",
+					"$F(x)=\\dfrac{ x-{{a}} }{ {{l}} }$"
+				]
+			},
+			"hint": "$F(x)=P(X\\leqslant x)$ : compare la longueur de l'intervalle jusqu'à $x$ à la longueur totale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8"
+			},
+			"answers": ["\\dfrac{ x }{ 8 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8"
+			},
+			"answers": ["\\dfrac{ 1 }{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la densité : $F\\left( x \\right)$ est l'aire du rectangle à gauche de $x$."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8"
+			},
+			"answers": ["\\dfrac{ 8-x }{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > x \\right)$ : $F\\left( x \\right)$ est l'aire à gauche de $x$."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8"
+			},
+			"answers": ["x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité ne dépasse pas $1$ : divise par la longueur totale."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"l": "7"
+			},
+			"answers": ["\\dfrac{ x-5 }{ 7 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"l": "7"
+			},
+			"answers": ["\\dfrac{ x }{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle commence en $5$ : $F$ doit valoir $0$ en $5$."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"l": "7"
+			},
+			"answers": ["\\dfrac{ 1 }{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la densité : $F\\left( x \\right)$ est l'aire du rectangle à gauche de $x$."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"l": "7"
+			},
+			"answers": ["\\dfrac{ 12-x }{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > x \\right)$ : $F\\left( x \\right)$ est l'aire à gauche de $x$."
+			}
+		}
+	]
+}

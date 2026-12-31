@@ -1,0 +1,384 @@
+{
+	"id": "86506854-d4eb-4c78-a178-6e642f17cd00",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "TCOMP-234"
+	},
+	"title": "Résoudre une inéquation avec un tableau de variations : cas 1",
+	"description": "Fonction monotone.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{x2}}: {{y2}}, {{if:w>0|top|bottom}}\n```\n\nDe plus, $f({{p}})={{k}}$.\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x)\\leqslant {{k}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-8..-3"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "e1",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:p+e1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "-3..5"
+				},
+				{
+					"name": "s",
+					"expression": "1..5"
+				},
+				{
+					"name": "t",
+					"expression": "1..5"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:k-w*s"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:k+w*t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|[{{x1}};{{p}}]|[{{p}};{{x2}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|[{{p}};{{x2}}]|[{{x1}};{{p}}]}}",
+							"label": "Autre côté",
+							"message": "Regarde le sens de la flèche : c'est de ce côté que l'inégalité est fausse."
+						},
+						{
+							"answer": "{{if:w>0|[{{x1}};{{p}}[|]{{p}};{{x2}}]}}",
+							"label": "Borne",
+							"message": "L'inégalité est large : $f$ vaut ${{k}}$ à cet endroit, la borne est comprise."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est strictement {{if:w>0|croissante|décroissante}} et vaut ${{k}}$ en ${{p}}$.",
+					"Donc $f(x)\\leqslant {{k}}$ pour les $x$ situés {{if:w>0|à gauche|à droite}} de ${{p}}$, cette valeur comprise."
+				]
+			},
+			"hint": "Où la courbe passe-t-elle par la hauteur ${{k}}$ ? Suis les flèches pour savoir où elle est au-dessus, et où elle est en dessous."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{x2}}: {{y2}}, {{if:w>0|top|bottom}}\n```\n\nDe plus, $f({{p}})={{k}}$.\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x)> {{k}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-8..-3"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "e1",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:p+e1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "-3..5"
+				},
+				{
+					"name": "s",
+					"expression": "1..5"
+				},
+				{
+					"name": "t",
+					"expression": "1..5"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:k-w*s"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:k+w*t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-w>0|[{{x1}};{{p}}[|]{{p}};{{x2}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-w>0|]{{p}};{{x2}}]|[{{x1}};{{p}}[}}",
+							"label": "Autre côté",
+							"message": "Regarde le sens de la flèche : c'est de ce côté que l'inégalité est fausse."
+						},
+						{
+							"answer": "{{if:-w>0|[{{x1}};{{p}}]|[{{p}};{{x2}}]}}",
+							"label": "Borne",
+							"message": "L'inégalité est stricte : $f$ vaut ${{k}}$ à cet endroit, la borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est strictement {{if:w>0|croissante|décroissante}} et vaut ${{k}}$ en ${{p}}$.",
+					"Donc $f(x)> {{k}}$ pour les $x$ situés {{if:-w>0|à gauche|à droite}} de ${{p}}$, cette valeur exclue."
+				]
+			},
+			"hint": "Où la courbe passe-t-elle par la hauteur ${{k}}$ ? Suis les flèches pour savoir où elle est au-dessus, et où elle est en dessous."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, +inf\n\nvariation: f(x)\n  -inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```\n\nDe plus, $f({{p}})={{k}}$.\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x)\\geqslant {{k}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-6..6"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-w>0|]-\\infty;{{p}}]|[{{p}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-w>0|[{{p}};+\\infty[|]-\\infty;{{p}}]}}",
+							"label": "Autre côté",
+							"message": "Regarde le sens de la flèche : c'est de ce côté que l'inégalité est fausse."
+						},
+						{
+							"answer": "{{if:-w>0|]-\\infty;{{p}}[|]{{p}};+\\infty[}}",
+							"label": "Borne",
+							"message": "L'inégalité est large : $f$ vaut ${{k}}$ à cet endroit, la borne est comprise."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est strictement {{if:w>0|croissante|décroissante}} et vaut ${{k}}$ en ${{p}}$.",
+					"Donc $f(x)\\geqslant {{k}}$ pour les $x$ situés {{if:-w>0|à gauche|à droite}} de ${{p}}$, cette valeur comprise."
+				]
+			},
+			"hint": "Où la courbe passe-t-elle par la hauteur ${{k}}$ ? Suis les flèches pour savoir où elle est au-dessus, et où elle est en dessous."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-4",
+				"d": "2",
+				"e1": "2",
+				"w": "-1",
+				"k": "-3",
+				"s": "1",
+				"t": "3",
+				"p": "-2",
+				"x2": "0",
+				"y1": "-2",
+				"y2": "-6"
+			},
+			"answers": ["[-2;0]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-4",
+				"d": "2",
+				"e1": "2",
+				"w": "-1",
+				"k": "-3",
+				"s": "1",
+				"t": "3",
+				"p": "-2",
+				"x2": "0",
+				"y1": "-2",
+				"y2": "-6"
+			},
+			"answers": ["[-4;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la flèche : c'est de ce côté que l'inégalité est fausse."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-4",
+				"d": "2",
+				"e1": "2",
+				"w": "-1",
+				"k": "-3",
+				"s": "1",
+				"t": "3",
+				"p": "-2",
+				"x2": "0",
+				"y1": "-2",
+				"y2": "-6"
+			},
+			"answers": ["]-2;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : $f$ vaut $-3$ à cet endroit, la borne est comprise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-8",
+				"d": "2",
+				"e1": "4",
+				"w": "1",
+				"k": "-1",
+				"s": "5",
+				"t": "5",
+				"p": "-6",
+				"x2": "-2",
+				"y1": "-6",
+				"y2": "4"
+			},
+			"answers": ["]-6;-2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-8",
+				"d": "2",
+				"e1": "4",
+				"w": "1",
+				"k": "-1",
+				"s": "5",
+				"t": "5",
+				"p": "-6",
+				"x2": "-2",
+				"y1": "-6",
+				"y2": "4"
+			},
+			"answers": ["[-8;-6["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la flèche : c'est de ce côté que l'inégalité est fausse."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-8",
+				"d": "2",
+				"e1": "4",
+				"w": "1",
+				"k": "-1",
+				"s": "5",
+				"t": "5",
+				"p": "-6",
+				"x2": "-2",
+				"y1": "-6",
+				"y2": "4"
+			},
+			"answers": ["[-6;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : $f$ vaut $-1$ à cet endroit, la borne est exclue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"w": "-1",
+				"k": "2"
+			},
+			"answers": ["]-\\infty;1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"w": "-1",
+				"k": "2"
+			},
+			"answers": ["[1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la flèche : c'est de ce côté que l'inégalité est fausse."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"w": "-1",
+				"k": "2"
+			},
+			"answers": ["]-\\infty;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : $f$ vaut $2$ à cet endroit, la borne est comprise."
+			}
+		}
+	]
+}

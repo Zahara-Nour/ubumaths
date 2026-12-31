@@ -45,7 +45,8 @@
 							"label": "Quotient pris pour 1",
 							"message": "Le quotient ne tend pas vers $1$. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -87,7 +88,8 @@
 							"label": "Quotient pris pour 1",
 							"message": "$\\dfrac{\\ln x}{ {{if:n==1|x|x^{ {{n}} }}}}$ ne tend pas vers $1$. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -134,7 +136,8 @@
 							"label": "Dénominateur qui gagne",
 							"message": "Le numérateur contient ${{a}}x$, du même ordre que le dénominateur."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -282,6 +285,19 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Le numérateur contient $6 x$, du même ordre que le dénominateur."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

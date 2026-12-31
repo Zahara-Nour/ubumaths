@@ -7,7 +7,8 @@ verifie: 2026-12-08
 
 # La tâche de nuit
 
-> **Une seule** tâche de nuit sur le Mac mini (décision de David du 2026-11-24). Elle rejoue ce
+> **Une seule** tâche de nuit sur le Mac mini (décision de David du 2026-11-24). Elle commence par
+> la **sauvegarde de la base** ([sauvegarde-de-nuit.md](sauvegarde-de-nuit.md), 2026-12-31), puis rejoue ce
 > que personne ne rejoue le jour : les preuves des écarts, les vérifications à l'écran sur les six
 > navigateurs, les gardes de doc, les failles des dépendances. C'est un **script** lancé par launchd,
 > pas une session Claude (David, 2026-11-25) : il ne merge rien, n'ouvre aucune PR, n'analyse pas un
@@ -41,7 +42,9 @@ un chemin à `&` ou à guillemet ne casse rien.
 
 ### Ce que ça fait
 
-Chaque nuit à 2 h, le Mac mini rejoue seul ce que personne n'a le temps de rejouer le jour :
+Chaque nuit à 2 h, le Mac mini fait d'abord la **sauvegarde de la base** du site (une copie chiffrée,
+gardée 30 jours ; c'est la seule étape qui lit le site en ligne, et elle ne fait que lire), puis
+rejoue seul ce que personne n'a le temps de rejouer le jour :
 
 1. les **preuves des écarts** : chaque défaut connu a un petit test qui montre s'il est toujours
    là ; un défaut réparé est rayé du registre, et c'est le seul changement que la nuit enregistre
@@ -57,8 +60,8 @@ Chaque nuit à 2 h, le Mac mini rejoue seul ce que personne n'a le temps de rejo
    ordinaires restées bloquées, et nomme celles qui attendent depuis plus de 7 jours ;
 5. la liste des **docs à revérifier**, celles dont le code a changé depuis leur dernière relecture.
 
-Elle travaille sur une copie du dépôt à elle, prise sur la dernière version de `main` : jamais sur
-le site en ligne, jamais dans la copie de David ou d'une session.
+Pour ces cinq étapes, elle travaille sur une copie du dépôt à elle, prise sur la dernière version de
+`main` : jamais sur le site en ligne, jamais dans la copie de David ou d'une session.
 
 Le matin, un **bilan** résume la nuit : les rouges nouveaux, les défauts réparés, les failles, les
 docs à revoir. Si un test est devenu rouge, la nuit ouvre en plus une session de Claude, le **tri
@@ -128,12 +131,20 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
 
 | Étape                      | Commande                                                                                                                        | Besoin                      |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| 0. Sauvegarde de la base   | `pnpm sauvegarde --lancer --json=…`, depuis le dépôt principal, avant la préparation du worktree                                | prod en lecture, Docker     |
 | 1. Preuves des écarts      | `pnpm ecarts rejouer --barrer --json=…`                                                                                         | les fichiers seulement      |
 | 2. Vérifications à l'écran | `pnpm test:verifs:tout` (quatre navigateurs, puis WebKit à part, sous garde), puis les rouges de chaque partie une seconde fois | serveur de dev, base locale |
 | 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture`                                                | les fichiers seulement      |
 | 4. Failles                 | `gh api …/dependabot/alerts`, `gh pr list`, `gh pr comment` ; le lundi : `pnpm audit --fix`, `pnpm install`, `gh pr create`     | `gh` connecté, réseau       |
 | 5. Docs à revérifier       | `pnpm docs:a-reverifier --json --max 10`                                                                                        | les fichiers seulement      |
 
+- **Sauvegarde de la base** (2026-12-31) : jouée **en premier**, pour qu'une nuit qui meurt ensuite
+  ait quand même la sienne, et depuis le dépôt principal (il porte le lien vers le projet Supabase).
+  Délai : 150 minutes. Son bilan tient en une ou deux lignes, des nombres seulement (« Sauvegarde de
+  la base : … »). Un échec, une sauvegarde suspecte ou une répétition de restauration ratée est une
+  **panne** : notifiée la première nuit, rappelée tous les 7 jours. Jamais jouée en `--essai`, ni
+  quand `NUIT_ETAT` est posé (tests du script), ni avec `NUIT_SAUVEGARDE=non` : seule la vraie nuit
+  lit la prod. Détail : [sauvegarde-de-nuit.md](sauvegarde-de-nuit.md).
 - **Preuve verte** : la ligne est barrée dans le [registre](../ecarts/registre.md), commitée et
   poussée sur `main` (`docs(ecarts): preuves vertes de la nuit…`). C'est le **seul** commit de la
   tâche. `main` a bougé pendant la nuit : une reprise, une seule. Push toujours refusé : le bilan
@@ -284,6 +295,7 @@ combien, rien du contenu (ntfy est un service extérieur).
 | une preuve verte barrée                                        | non (elle est dans le bilan)         |
 | des lignes barrées mais pas poussées                           | oui, puis un rappel tous les 7 jours |
 | une étape n'a pas pu tourner (failles comprises)               | oui, puis un rappel tous les 7 jours |
+| la sauvegarde de la base a échoué, ou est suspecte             | oui, puis un rappel tous les 7 jours |
 | la PR des failles est rouge                                    | non (la ligne du bilan le dit)       |
 | première nuit                                                  | oui s'il y a un rouge                |
 | la nuit d'avant est morte en route, sans bilan                 | oui, dès le départ de la suivante    |
@@ -389,7 +401,7 @@ ne sert jamais de veille. `NUIT_REF` : le commit joué (`origin/main` par défau
 arguments de Playwright en plus, pour ne jouer qu'un fichier ; s'il nomme des projets
 (`--project=iphone`), ils remplacent ceux de la nuit. Aussi `NUIT_ETAT` (dossier des
 bilans), `NUIT_WORKTREE`, `NUIT_PORT`, `NUIT_TMUX` (session tmux du tri du matin, `main`),
-`NUIT_TRI=non` (pas de tri du matin). `NUIT_FAILLES_FORCER=1` : joue la PR des failles un autre jour
+`NUIT_TRI=non` (pas de tri du matin), `NUIT_SAUVEGARDE=non` (pas de sauvegarde de la base ; le ménage des 30 jours reste fait). `NUIT_FAILLES_FORCER=1` : joue la PR des failles un autre jour
 que le lundi (avec `--essai` : voir ce que `audit --fix` changerait, sans rien ouvrir).
 `NUIT_SEULEMENT=failles`, avec `--essai` seulement : ne joue que l'étape des failles (les trois autres
 sont dites « sautées ») ; ex. `NUIT_SEULEMENT=failles NUIT_FAILLES_FORCER=1 pnpm nuit --lancer --essai`.

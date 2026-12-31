@@ -37,7 +37,8 @@
 							"label": "Inverse gardé",
 							"message": "Le logarithme d'un inverse est l'opposé du logarithme, pas son inverse."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -76,7 +77,8 @@
 							"label": "Racine de l'exposant",
 							"message": "La racine carrée porte sur l'exponentielle, pas sur l'exposant."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -115,7 +117,8 @@
 							"label": "Racine oubliée",
 							"message": "Tu as compté $\\sqrt{\\mathrm{e}}$ comme $\\mathrm{e}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -162,7 +165,8 @@
 							"label": "Signe",
 							"message": "L'exposant est négatif : garde son signe."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -369,6 +373,28 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "L'exposant est négatif : garde son signe."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["2{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	],

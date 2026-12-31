@@ -1,0 +1,399 @@
+{
+	"id": "d353e9f9-ecab-4c80-b183-1e3f3eaf7530",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+		"point": "2-488"
+	},
+	"title": "Calculer une probabilité dans un tableau croisé : cas 2",
+	"description": "Probabilité de « A et B ».",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne le nombre d'élèves d'un lycée ; les totaux sont effacés.\n\n```tableau-croise\nlignes: Internes ; Externes\ncolonnes: Sport ; Pas de sport\nInternes = {{a}} ; {{b}}\nExternes = {{c}} ; {{d}}\ncoin: Élèves \\ Activité\nmasquer: Internes/Total ; Externes/Total ; Total/Total ; Total/Sport ; Total/Pas de sport\n```\n\nOn choisit un élève au hasard. On note $I$ l'évènement « l'élève est interne » et $S$ l'évènement « l'élève fait du sport ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(I\\cap S)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..60"
+				},
+				{
+					"name": "b",
+					"expression": "10..60"
+				},
+				{
+					"name": "c",
+					"expression": "10..60"
+				},
+				{
+					"name": "d",
+					"expression": "10..60"
+				}
+			],
+			"conditions": ["(a+b) - (a+c) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/(a+b+c+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(a+b)}}",
+							"label": "Divisé par le total de la ligne",
+							"message": "Tu as divisé par le total de la ligne : l'élève est choisi parmi tous les élèves."
+						},
+						{
+							"answer": "{{eval:a/(a+c)}}",
+							"label": "Divisé par le total de la colonne",
+							"message": "Tu as divisé par le total de la colonne : l'élève est choisi parmi tous les élèves."
+						},
+						{
+							"answer": "{{eval:(a+b+c)/(a+b+c+d)}}",
+							"label": "Mauvaises cases",
+							"message": "Tu as compté trop d'élèves : les deux conditions doivent être vraies à la fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I\\cap S$ : l'élève est interne et fait du sport. C'est la case à la ligne « Internes », colonne « Sport ».",
+					"${{a}}$ élèves sur ${{eval:a+b+c+d}}$ conviennent. Probabilité : $\\dfrac{ {{a}} }{ {{eval:a+b+c+d}} }{{if:gcd(a,a+b+c+d)>1|={{eval:a/(a+b+c+d)}}|}}$."
+				]
+			},
+			"hint": "On choisit parmi toutes les personnes du tableau : par quel nombre faut-il diviser ?"
+		},
+		{
+			"statement": "Le tableau donne le nombre d'élèves d'un lycée ; les totaux sont effacés.\n\n```tableau-croise\nlignes: Internes ; Externes\ncolonnes: Sport ; Pas de sport\nInternes = {{a}} ; {{b}}\nExternes = {{c}} ; {{d}}\ncoin: Élèves \\ Activité\nmasquer: Internes/Total ; Externes/Total ; Total/Total ; Total/Sport ; Total/Pas de sport\n```\n\nOn choisit un élève au hasard. On note $I$ l'évènement « l'élève est interne » et $S$ l'évènement « l'élève fait du sport ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(\\overline{I}\\cap S)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..60"
+				},
+				{
+					"name": "b",
+					"expression": "10..60"
+				},
+				{
+					"name": "c",
+					"expression": "10..60"
+				},
+				{
+					"name": "d",
+					"expression": "10..60"
+				}
+			],
+			"conditions": ["(c+d) - (a+c) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/(a+b+c+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/(c+d)}}",
+							"label": "Divisé par le total de la ligne",
+							"message": "Tu as divisé par le total de la ligne : l'élève est choisi parmi tous les élèves."
+						},
+						{
+							"answer": "{{eval:c/(a+c)}}",
+							"label": "Divisé par le total de la colonne",
+							"message": "Tu as divisé par le total de la colonne : l'élève est choisi parmi tous les élèves."
+						},
+						{
+							"answer": "{{eval:(a+c+d)/(a+b+c+d)}}",
+							"label": "Mauvaises cases",
+							"message": "Tu as compté trop d'élèves : les deux conditions doivent être vraies à la fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overline{I}\\cap S$ : l'élève est externe et fait du sport. C'est la case à la ligne « Externes », colonne « Sport ».",
+					"${{c}}$ élèves sur ${{eval:a+b+c+d}}$ conviennent. Probabilité : $\\dfrac{ {{c}} }{ {{eval:a+b+c+d}} }{{if:gcd(c,a+b+c+d)>1|={{eval:c/(a+b+c+d)}}|}}$."
+				]
+			},
+			"hint": "On choisit parmi toutes les personnes du tableau : par quel nombre faut-il diviser ?"
+		},
+		{
+			"statement": "Le tableau donne le nombre d'élèves d'un lycée ; les totaux sont effacés.\n\n```tableau-croise\nlignes: Internes ; Externes\ncolonnes: Sport ; Pas de sport\nInternes = {{a}} ; {{b}}\nExternes = {{c}} ; {{d}}\ncoin: Élèves \\ Activité\nmasquer: Internes/Total ; Externes/Total ; Total/Total ; Total/Sport ; Total/Pas de sport\n```\n\nOn choisit un élève au hasard. On note $I$ l'évènement « l'élève est interne » et $S$ l'évènement « l'élève fait du sport ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que l'élève soit interne et ne fasse pas de sport est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..60"
+				},
+				{
+					"name": "b",
+					"expression": "10..60"
+				},
+				{
+					"name": "c",
+					"expression": "10..60"
+				},
+				{
+					"name": "d",
+					"expression": "10..60"
+				}
+			],
+			"conditions": ["(a+b) - (b+d) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/(a+b+c+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/(a+b)}}",
+							"label": "Divisé par le total de la ligne",
+							"message": "Tu as divisé par le total de la ligne : l'élève est choisi parmi tous les élèves."
+						},
+						{
+							"answer": "{{eval:b/(b+d)}}",
+							"label": "Divisé par le total de la colonne",
+							"message": "Tu as divisé par le total de la colonne : l'élève est choisi parmi tous les élèves."
+						},
+						{
+							"answer": "{{eval:(a+b+d)/(a+b+c+d)}}",
+							"label": "Mauvaises cases",
+							"message": "Tu as compté trop d'élèves : les deux conditions doivent être vraies à la fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit la case à la ligne « Internes », colonne « Pas de sport ».",
+					"${{b}}$ élèves sur ${{eval:a+b+c+d}}$ conviennent. Probabilité : $\\dfrac{ {{b}} }{ {{eval:a+b+c+d}} }{{if:gcd(b,a+b+c+d)>1|={{eval:b/(a+b+c+d)}}|}}$."
+				]
+			},
+			"hint": "On choisit parmi toutes les personnes du tableau : par quel nombre faut-il diviser ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par le total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : l'élève est choisi parmi tous les élèves."
+			}
+		},
+		{
+			"description": "Divisé par le total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{8}{23}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : l'élève est choisi parmi tous les élèves."
+			}
+		},
+		{
+			"description": "Mauvaises cases",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{7}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté trop d'élèves : les deux conditions doivent être vraies à la fois."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{3}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["0{,}375"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par le total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : l'élève est choisi parmi tous les élèves."
+			}
+		},
+		{
+			"description": "Divisé par le total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{15}{23}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : l'élève est choisi parmi tous les élèves."
+			}
+		},
+		{
+			"description": "Mauvaises cases",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté trop d'élèves : les deux conditions doivent être vraies à la fois."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par le total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : l'élève est choisi parmi tous les élèves."
+			}
+		},
+		{
+			"description": "Divisé par le total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{12}{17}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : l'élève est choisi parmi tous les élèves."
+			}
+		},
+		{
+			"description": "Mauvaises cases",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté trop d'élèves : les deux conditions doivent être vraies à la fois."
+			}
+		}
+	]
+}

@@ -1,0 +1,959 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire une droite par un calcul : les équations de droites",
+		"id": "468e3166-e709-4c7e-b4bb-65d96d25670f"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "9c631909-d9d6-476f-a5d3-0ec92182faff",
+			"titre": "2nde · Vecteur directeur et pente · Applications"
+		},
+		{
+			"id": "2c950ab8-088a-4d78-a3d1-74b3fb091b36",
+			"titre": "2nde · Équation réduite, équation cartésienne · Applications"
+		},
+		{
+			"id": "b58a1cf6-cc7f-47f0-8ab1-a8f28df7d48a",
+			"titre": "2nde · Déterminer une équation de droite · Applications"
+		},
+		{
+			"id": "b2d3e78d-951d-49ac-bf00-a1064a1cf63f",
+			"titre": "2nde · Déterminer une équation de droite · Problèmes"
+		},
+		{
+			"id": "cd96f6de-aecb-4e54-9c5a-2ec0e3f98271",
+			"titre": "2nde · Points alignés · Applications"
+		},
+		{
+			"id": "e789df7a-5df4-4c67-8774-ee079d39f240",
+			"titre": "2nde · Droites parallèles ou sécantes · Applications"
+		},
+		{
+			"id": "cf30e32a-d681-4c22-b288-643388187782",
+			"titre": "2nde · Droites parallèles ou sécantes · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Reconnaître les vecteurs directeurs d'une droite",
+			"group_name": "Vecteur directeur et pente",
+			"entrainer": [
+				{
+					"templateId": "7d605742-cf00-4282-b56c-c99aee16ad14",
+					"modele": "Reconnaître des vecteurs directeurs d'une droite"
+				},
+				{
+					"templateId": "4c682c8f-340d-45a4-a66f-51e1a2934c41",
+					"modele": "Reconnaître les vecteurs directeurs d'une droite : cas 1"
+				},
+				{
+					"templateId": "82143e7b-5293-4e4e-8e9b-0a480d107d9d",
+					"modele": "Reconnaître les vecteurs directeurs d'une droite : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4c682c8f-340d-45a4-a66f-51e1a2934c41",
+					"modele": "Reconnaître les vecteurs directeurs d'une droite : cas 1"
+				},
+				{
+					"templateId": "82143e7b-5293-4e4e-8e9b-0a480d107d9d",
+					"modele": "Reconnaître les vecteurs directeurs d'une droite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire un vecteur directeur d'une droite sur un graphique",
+			"group_name": "Vecteur directeur et pente",
+			"entrainer": [
+				{
+					"templateId": "2540ca82-26ca-443e-a5f7-5f87a49629e3",
+					"modele": "Lire un vecteur directeur d'une droite sur un graphique"
+				},
+				{
+					"templateId": "a4861a79-b3ec-4788-9c98-2f4202e7d5c7",
+					"modele": "Lire un vecteur directeur sur un graphique : cas 1"
+				},
+				{
+					"templateId": "cd738f68-540b-4fb2-9b0b-490d330e88ca",
+					"modele": "Lire un vecteur directeur sur un graphique : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a4861a79-b3ec-4788-9c98-2f4202e7d5c7",
+					"modele": "Lire un vecteur directeur sur un graphique : cas 1"
+				},
+				{
+					"templateId": "cd738f68-540b-4fb2-9b0b-490d330e88ca",
+					"modele": "Lire un vecteur directeur sur un graphique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la pente d'une droite passant par deux points",
+			"group_name": "Vecteur directeur et pente",
+			"entrainer": [
+				{
+					"templateId": "7d6cf480-b062-4e45-a593-2e85fbeb28b3",
+					"modele": "Pente d'une droite passant par deux points"
+				},
+				{
+					"templateId": "47202175-d588-42ba-8560-443b798aa431",
+					"modele": "Calculer la pente d'une droite passant par deux points : cas 1"
+				},
+				{
+					"templateId": "4c48c6d2-6947-45c3-ad75-95a6b3089f13",
+					"modele": "Calculer la pente d'une droite passant par deux points : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "47202175-d588-42ba-8560-443b798aa431",
+					"modele": "Calculer la pente d'une droite passant par deux points : cas 1"
+				},
+				{
+					"templateId": "4c48c6d2-6947-45c3-ad75-95a6b3089f13",
+					"modele": "Calculer la pente d'une droite passant par deux points : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire la pente d'une droite sur un graphique",
+			"group_name": "Vecteur directeur et pente",
+			"entrainer": [
+				{
+					"templateId": "f381c646-80fa-4cd2-86c0-0c3d9ad934be",
+					"modele": "Lire la pente d'une droite sur un graphique"
+				},
+				{
+					"templateId": "0d0e88f5-3825-418f-b12b-d6e541fbecba",
+					"modele": "Lire un coefficient directeur entier"
+				},
+				{
+					"templateId": "b9771108-fe6a-4f37-8b49-671b5627f5d3",
+					"modele": "Lire un coefficient directeur fractionnaire"
+				},
+				{
+					"templateId": "1b29786d-8b32-480b-aa07-00d66945096a",
+					"modele": "Lire la pente d'une droite sur un graphique : cas 1"
+				},
+				{
+					"templateId": "10e4a18c-3787-4216-a33b-db79d848759d",
+					"modele": "Lire la pente d'une droite sur un graphique : cas 2"
+				},
+				{
+					"templateId": "db40f346-a200-4a8b-bfae-41743b73fd00",
+					"modele": "Lire la pente d'une droite sur un graphique : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1b29786d-8b32-480b-aa07-00d66945096a",
+					"modele": "Lire la pente d'une droite sur un graphique : cas 1"
+				},
+				{
+					"templateId": "10e4a18c-3787-4216-a33b-db79d848759d",
+					"modele": "Lire la pente d'une droite sur un graphique : cas 2"
+				},
+				{
+					"templateId": "db40f346-a200-4a8b-bfae-41743b73fd00",
+					"modele": "Lire la pente d'une droite sur un graphique : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Passer d'un vecteur directeur à la pente, et inversement",
+			"group_name": "Vecteur directeur et pente",
+			"entrainer": [
+				{
+					"templateId": "3b2a34fe-481a-4c58-9e70-4217f4a5b497",
+					"modele": "Passer d'un vecteur directeur à la pente, et inversement : cas 1"
+				},
+				{
+					"templateId": "a0c9aa98-2f7f-44a7-8b99-1407555055c7",
+					"modele": "Passer d'un vecteur directeur à la pente, et inversement : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3b2a34fe-481a-4c58-9e70-4217f4a5b497",
+					"modele": "Passer d'un vecteur directeur à la pente, et inversement : cas 1"
+				},
+				{
+					"templateId": "a0c9aa98-2f7f-44a7-8b99-1407555055c7",
+					"modele": "Passer d'un vecteur directeur à la pente, et inversement : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point est sur une droite dont on connaît une équation",
+			"group_name": "Utiliser une équation de droite",
+			"entrainer": [
+				{
+					"templateId": "7f308eb4-40f9-408e-9c71-012464d0f79d",
+					"modele": "Équation réduite d'une droite"
+				},
+				{
+					"templateId": "7c0f1c1a-e415-499c-97ac-cb6060f99105",
+					"modele": "Équation cartésienne d'une droite"
+				},
+				{
+					"templateId": "f1aa55a7-9a1b-408b-bd47-fe495dc7bc01",
+					"modele": "Dire si un point est sur une droite : cas 1"
+				},
+				{
+					"templateId": "daaa3932-1d3a-4a3f-9bc4-b15895eb0646",
+					"modele": "Dire si un point est sur une droite : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f1aa55a7-9a1b-408b-bd47-fe495dc7bc01",
+					"modele": "Dire si un point est sur une droite : cas 1"
+				},
+				{
+					"templateId": "daaa3932-1d3a-4a3f-9bc4-b15895eb0646",
+					"modele": "Dire si un point est sur une droite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la coordonnée manquante d'un point d'une droite",
+			"group_name": "Utiliser une équation de droite",
+			"entrainer": [
+				{
+					"templateId": "7f308eb4-40f9-408e-9c71-012464d0f79d",
+					"modele": "Équation réduite d'une droite"
+				},
+				{
+					"templateId": "99c5e3bc-9bdf-4c50-9e0b-14da298482ce",
+					"modele": "Trouver où la courbe coupe les axes"
+				},
+				{
+					"templateId": "3ae9d474-e6e4-4879-8bf4-5d0cb43399ba",
+					"modele": "Trouver la coordonnée manquante d'un point d'une droite : cas 1"
+				},
+				{
+					"templateId": "57e47baf-0319-44bc-b9e0-dd8095bbdbe4",
+					"modele": "Trouver la coordonnée manquante d'un point d'une droite : cas 2"
+				},
+				{
+					"templateId": "963fa849-810c-4e0b-8053-54a0da7506d9",
+					"modele": "Trouver la coordonnée manquante d'un point d'une droite : cas 3"
+				},
+				{
+					"templateId": "22f3a5f1-926d-4c8b-8457-c3a63951eb99",
+					"modele": "Trouver la coordonnée manquante d'un point d'une droite : cas 4"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3ae9d474-e6e4-4879-8bf4-5d0cb43399ba",
+					"modele": "Trouver la coordonnée manquante d'un point d'une droite : cas 1"
+				},
+				{
+					"templateId": "57e47baf-0319-44bc-b9e0-dd8095bbdbe4",
+					"modele": "Trouver la coordonnée manquante d'un point d'une droite : cas 2"
+				},
+				{
+					"templateId": "963fa849-810c-4e0b-8053-54a0da7506d9",
+					"modele": "Trouver la coordonnée manquante d'un point d'une droite : cas 3"
+				},
+				{
+					"templateId": "22f3a5f1-926d-4c8b-8457-c3a63951eb99",
+					"modele": "Trouver la coordonnée manquante d'un point d'une droite : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Trouver la pente d'une droite avec son équation",
+			"group_name": "Utiliser une équation de droite",
+			"entrainer": [
+				{
+					"templateId": "49df6491-f424-4560-8fba-a9c302449e3d",
+					"modele": "Lire la pente d'une droite sur son équation"
+				},
+				{
+					"templateId": "b3f12581-b2cf-460b-afa5-0b62c725138d",
+					"modele": "Trouver la pente d'une droite avec son équation : cas 1"
+				},
+				{
+					"templateId": "944f1f12-ee75-43d7-b19d-7872367553b2",
+					"modele": "Trouver la pente d'une droite avec son équation : cas 2"
+				},
+				{
+					"templateId": "7db941b0-e901-4954-bcf6-99961455a95a",
+					"modele": "Trouver la pente d'une droite avec son équation : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b3f12581-b2cf-460b-afa5-0b62c725138d",
+					"modele": "Trouver la pente d'une droite avec son équation : cas 1"
+				},
+				{
+					"templateId": "944f1f12-ee75-43d7-b19d-7872367553b2",
+					"modele": "Trouver la pente d'une droite avec son équation : cas 2"
+				},
+				{
+					"templateId": "7db941b0-e901-4954-bcf6-99961455a95a",
+					"modele": "Trouver la pente d'une droite avec son équation : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver un vecteur directeur d'une droite avec son équation",
+			"group_name": "Utiliser une équation de droite",
+			"entrainer": [
+				{
+					"templateId": "36c21f21-fee5-4d2e-a191-364b42039cd1",
+					"modele": "Vecteur directeur d'une droite donnée par une équation"
+				},
+				{
+					"templateId": "c8aaa8a3-5f26-48bb-b252-224ca172271b",
+					"modele": "Trouver un vecteur directeur d'une droite avec son équation : cas 1"
+				},
+				{
+					"templateId": "0f4eeb4e-a05e-49f8-be8d-04a94bcf849a",
+					"modele": "Trouver un vecteur directeur d'une droite avec son équation : cas 2"
+				},
+				{
+					"templateId": "0afe9454-bab2-41d3-a8fd-7f566bb2af5c",
+					"modele": "Trouver un vecteur directeur d'une droite avec son équation : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c8aaa8a3-5f26-48bb-b252-224ca172271b",
+					"modele": "Trouver un vecteur directeur d'une droite avec son équation : cas 1"
+				},
+				{
+					"templateId": "0f4eeb4e-a05e-49f8-be8d-04a94bcf849a",
+					"modele": "Trouver un vecteur directeur d'une droite avec son équation : cas 2"
+				},
+				{
+					"templateId": "0afe9454-bab2-41d3-a8fd-7f566bb2af5c",
+					"modele": "Trouver un vecteur directeur d'une droite avec son équation : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Passer d'une équation cartésienne à l'équation réduite, et inversement",
+			"group_name": "Utiliser une équation de droite",
+			"entrainer": [
+				{
+					"templateId": "7f308eb4-40f9-408e-9c71-012464d0f79d",
+					"modele": "Équation réduite d'une droite"
+				},
+				{
+					"templateId": "7c0f1c1a-e415-499c-97ac-cb6060f99105",
+					"modele": "Équation cartésienne d'une droite"
+				},
+				{
+					"templateId": "83f151c0-0f6a-43a0-bb62-a2665a9feda2",
+					"modele": "Passer d'une équation cartésienne à l'équation réduite, et inversement : cas 1"
+				},
+				{
+					"templateId": "092ac557-9a67-4f90-8b55-966ed04dd013",
+					"modele": "Passer d'une équation cartésienne à l'équation réduite, et inversement : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "83f151c0-0f6a-43a0-bb62-a2665a9feda2",
+					"modele": "Passer d'une équation cartésienne à l'équation réduite, et inversement : cas 1"
+				},
+				{
+					"templateId": "092ac557-9a67-4f90-8b55-966ed04dd013",
+					"modele": "Passer d'une équation cartésienne à l'équation réduite, et inversement : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Tracer une droite avec son équation réduite",
+			"group_name": "Droites et graphiques",
+			"entrainer": [
+				{
+					"templateId": "8d4bd94d-73f7-4589-8b3f-67c84edcf778",
+					"modele": "Tracer une droite donnée par son équation réduite"
+				},
+				{
+					"templateId": "46a70399-1adb-4491-80c7-bbaa782d462e",
+					"modele": "Tracer une droite avec son équation réduite : cas 1"
+				},
+				{
+					"templateId": "4bf91ddd-4891-4fe0-aa28-ebac826e25dc",
+					"modele": "Tracer une droite avec son équation réduite : cas 2"
+				},
+				{
+					"templateId": "21c99ac3-866c-40c4-8aab-64c31b141eb1",
+					"modele": "Tracer une droite avec son équation réduite : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "46a70399-1adb-4491-80c7-bbaa782d462e",
+					"modele": "Tracer une droite avec son équation réduite : cas 1"
+				},
+				{
+					"templateId": "4bf91ddd-4891-4fe0-aa28-ebac826e25dc",
+					"modele": "Tracer une droite avec son équation réduite : cas 2"
+				},
+				{
+					"templateId": "21c99ac3-866c-40c4-8aab-64c31b141eb1",
+					"modele": "Tracer une droite avec son équation réduite : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Tracer une droite avec une équation cartésienne",
+			"group_name": "Droites et graphiques",
+			"entrainer": [
+				{
+					"templateId": "2cfae58d-7fdb-45f7-8ea1-777a4a307b5a",
+					"modele": "Tracer une droite donnée par une équation cartésienne"
+				},
+				{
+					"templateId": "cda23b1f-689c-478c-bf62-1fbe71e715a3",
+					"modele": "Tracer une droite avec une équation cartésienne : cas 1"
+				},
+				{
+					"templateId": "c3e8dbb6-6555-4081-ac61-9becd8fdfe6e",
+					"modele": "Tracer une droite avec une équation cartésienne : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cda23b1f-689c-478c-bf62-1fbe71e715a3",
+					"modele": "Tracer une droite avec une équation cartésienne : cas 1"
+				},
+				{
+					"templateId": "c3e8dbb6-6555-4081-ac61-9becd8fdfe6e",
+					"modele": "Tracer une droite avec une équation cartésienne : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Tracer une droite avec un point et sa pente, ou un point et un vecteur directeur",
+			"group_name": "Droites et graphiques",
+			"entrainer": [
+				{
+					"templateId": "1354f768-80d4-4436-a418-83bf1f65a345",
+					"modele": "Tracer une droite par un point et sa pente"
+				},
+				{
+					"templateId": "7d605742-cf00-4282-b56c-c99aee16ad14",
+					"modele": "Reconnaître des vecteurs directeurs d'une droite"
+				},
+				{
+					"templateId": "2eeac977-28f2-41ef-8e92-d48ed248b664",
+					"modele": "Tracer une droite avec un point et sa direction : cas 1"
+				},
+				{
+					"templateId": "eb6f6cb8-eba9-4d28-8bb4-0fcd96d4d273",
+					"modele": "Tracer une droite avec un point et sa direction : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2eeac977-28f2-41ef-8e92-d48ed248b664",
+					"modele": "Tracer une droite avec un point et sa direction : cas 1"
+				},
+				{
+					"templateId": "eb6f6cb8-eba9-4d28-8bb4-0fcd96d4d273",
+					"modele": "Tracer une droite avec un point et sa direction : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire l'équation réduite d'une droite sur un graphique",
+			"group_name": "Droites et graphiques",
+			"entrainer": [
+				{
+					"templateId": "f5585668-2ec1-45d1-a279-d82f45903926",
+					"modele": "Lire l'équation réduite d'une droite sur un graphique"
+				},
+				{
+					"templateId": "51a8db37-292e-4e12-8688-a71cddecc576",
+					"modele": "Lire l'expression d'une fonction affine sur sa droite"
+				},
+				{
+					"templateId": "7a2c92fe-8953-4e8b-a308-41d4bacf0d46",
+					"modele": "Lire l'équation réduite d'une droite sur un graphique : cas 1"
+				},
+				{
+					"templateId": "06e0af56-9224-428a-b7c2-8147f8ace1d4",
+					"modele": "Lire l'équation réduite d'une droite sur un graphique : cas 2"
+				},
+				{
+					"templateId": "039d852e-a24c-4c2a-99fd-1c649bcb8d49",
+					"modele": "Lire l'équation réduite d'une droite sur un graphique : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7a2c92fe-8953-4e8b-a308-41d4bacf0d46",
+					"modele": "Lire l'équation réduite d'une droite sur un graphique : cas 1"
+				},
+				{
+					"templateId": "06e0af56-9224-428a-b7c2-8147f8ace1d4",
+					"modele": "Lire l'équation réduite d'une droite sur un graphique : cas 2"
+				},
+				{
+					"templateId": "039d852e-a24c-4c2a-99fd-1c649bcb8d49",
+					"modele": "Lire l'équation réduite d'une droite sur un graphique : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver une équation d'une droite passant par deux points",
+			"group_name": "Trouver une équation de droite",
+			"entrainer": [
+				{
+					"templateId": "6e074f0e-0c3a-41b8-b70a-82cb402494b3",
+					"modele": "Équation d'une droite passant par deux points"
+				},
+				{
+					"templateId": "8725107f-da05-4044-a574-0fa76af92500",
+					"modele": "Déterminer une fonction affine par deux images"
+				},
+				{
+					"templateId": "ab60fa75-c8c6-49f6-8511-b0a40dcc2394",
+					"modele": "Trouver une équation d'une droite passant par deux points : cas 1"
+				},
+				{
+					"templateId": "b1ae2d82-848d-433b-b551-80d7b5563a11",
+					"modele": "Trouver une équation d'une droite passant par deux points : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ab60fa75-c8c6-49f6-8511-b0a40dcc2394",
+					"modele": "Trouver une équation d'une droite passant par deux points : cas 1"
+				},
+				{
+					"templateId": "b1ae2d82-848d-433b-b551-80d7b5563a11",
+					"modele": "Trouver une équation d'une droite passant par deux points : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une équation d'une droite avec un point et sa pente",
+			"group_name": "Trouver une équation de droite",
+			"entrainer": [
+				{
+					"templateId": "e6552232-b549-4966-8863-1cba6f945fcc",
+					"modele": "Équation d'une droite par un point et sa pente"
+				},
+				{
+					"templateId": "10f37faa-c658-43ed-b6a4-55bca2bd6ff4",
+					"modele": "Trouver une équation d'une droite avec un point et sa pente"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "10f37faa-c658-43ed-b6a4-55bca2bd6ff4",
+					"modele": "Trouver une équation d'une droite avec un point et sa pente"
+				}
+			]
+		},
+		{
+			"content": "Trouver une équation d'une droite avec un point et un vecteur directeur",
+			"group_name": "Trouver une équation de droite",
+			"entrainer": [
+				{
+					"templateId": "d8a958ba-c6f2-4e6b-b4c9-ee7b370cc03e",
+					"modele": "Équation d'une droite par un point et un vecteur directeur"
+				},
+				{
+					"templateId": "b64e7c19-9447-4fd5-8721-4c8dbbc37c52",
+					"modele": "Trouver une équation d'une droite avec un point et un vecteur directeur : cas 1"
+				},
+				{
+					"templateId": "8825f607-a3b2-43ed-aabf-6486e5e3486f",
+					"modele": "Trouver une équation d'une droite avec un point et un vecteur directeur : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b64e7c19-9447-4fd5-8721-4c8dbbc37c52",
+					"modele": "Trouver une équation d'une droite avec un point et un vecteur directeur : cas 1"
+				},
+				{
+					"templateId": "8825f607-a3b2-43ed-aabf-6486e5e3486f",
+					"modele": "Trouver une équation d'une droite avec un point et un vecteur directeur : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une équation de la parallèle à une droite passant par un point",
+			"group_name": "Trouver une équation de droite",
+			"entrainer": [
+				{
+					"templateId": "e6552232-b549-4966-8863-1cba6f945fcc",
+					"modele": "Équation d'une droite par un point et sa pente"
+				},
+				{
+					"templateId": "9b90d5a5-3644-4f56-9531-2dc7b02d71b3",
+					"modele": "Trouver une équation de la parallèle à une droite passant par un point : cas 1"
+				},
+				{
+					"templateId": "babe43b7-7211-409e-8fd5-9ba5fbf561a7",
+					"modele": "Trouver une équation de la parallèle à une droite passant par un point : cas 2"
+				},
+				{
+					"templateId": "324091a1-3223-4f06-8883-d84073be9980",
+					"modele": "Trouver une équation de la parallèle à une droite passant par un point : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9b90d5a5-3644-4f56-9531-2dc7b02d71b3",
+					"modele": "Trouver une équation de la parallèle à une droite passant par un point : cas 1"
+				},
+				{
+					"templateId": "babe43b7-7211-409e-8fd5-9ba5fbf561a7",
+					"modele": "Trouver une équation de la parallèle à une droite passant par un point : cas 2"
+				},
+				{
+					"templateId": "324091a1-3223-4f06-8883-d84073be9980",
+					"modele": "Trouver une équation de la parallèle à une droite passant par un point : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'équation d'une droite parallèle à un axe",
+			"group_name": "Trouver une équation de droite",
+			"entrainer": [
+				{
+					"templateId": "7f308eb4-40f9-408e-9c71-012464d0f79d",
+					"modele": "Équation réduite d'une droite"
+				},
+				{
+					"templateId": "99f91087-c66a-4022-8762-4a10e9129474",
+					"modele": "Trouver l'équation d'une droite parallèle à un axe : cas 1"
+				},
+				{
+					"templateId": "bbd4361a-3002-41b0-9629-7658f86965f1",
+					"modele": "Trouver l'équation d'une droite parallèle à un axe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "99f91087-c66a-4022-8762-4a10e9129474",
+					"modele": "Trouver l'équation d'une droite parallèle à un axe : cas 1"
+				},
+				{
+					"templateId": "bbd4361a-3002-41b0-9629-7658f86965f1",
+					"modele": "Trouver l'équation d'une droite parallèle à un axe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si trois points sont alignés",
+			"group_name": "Points alignés, droites parallèles ou sécantes",
+			"entrainer": [
+				{
+					"templateId": "6514d084-b34e-4277-9e13-c1e3e65e0b78",
+					"modele": "Trois points alignés ?"
+				},
+				{
+					"templateId": "7a3b209d-05b1-400d-98ba-e57d85639d05",
+					"modele": "Trois points alignés : par une équation de droite"
+				},
+				{
+					"templateId": "c7c8bfd6-7091-4847-9493-3b1be0c460d6",
+					"modele": "Trouver les points alignés avec deux points donnés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c7c8bfd6-7091-4847-9493-3b1be0c460d6",
+					"modele": "Trouver les points alignés avec deux points donnés"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux droites sont parallèles ou sécantes avec leurs équations",
+			"group_name": "Points alignés, droites parallèles ou sécantes",
+			"entrainer": [
+				{
+					"templateId": "c23f5a94-269d-4f2d-915a-ca234cec67a6",
+					"modele": "Deux droites données par leurs équations : parallèles ou sécantes ?"
+				},
+				{
+					"templateId": "336451af-1329-4e38-adf3-01a857455c1d",
+					"modele": "Déterminer si deux fonctions affines ont des droites représentatives parallèles"
+				},
+				{
+					"templateId": "9c090bec-0144-4353-ab40-232e15ae9b92",
+					"modele": "Dire si deux droites sont parallèles ou sécantes avec leurs équations : cas 1"
+				},
+				{
+					"templateId": "99acd1a8-2440-4de8-83dd-2234a431eedd",
+					"modele": "Dire si deux droites sont parallèles ou sécantes avec leurs équations : cas 2"
+				},
+				{
+					"templateId": "51d8bdb0-1cde-40eb-9c9b-a3fc61f7a8e1",
+					"modele": "Dire si deux droites sont parallèles ou sécantes avec leurs équations : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9c090bec-0144-4353-ab40-232e15ae9b92",
+					"modele": "Dire si deux droites sont parallèles ou sécantes avec leurs équations : cas 1"
+				},
+				{
+					"templateId": "99acd1a8-2440-4de8-83dd-2234a431eedd",
+					"modele": "Dire si deux droites sont parallèles ou sécantes avec leurs équations : cas 2"
+				},
+				{
+					"templateId": "51d8bdb0-1cde-40eb-9c9b-a3fc61f7a8e1",
+					"modele": "Dire si deux droites sont parallèles ou sécantes avec leurs équations : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées du point d'intersection de deux droites",
+			"group_name": "Points alignés, droites parallèles ou sécantes",
+			"entrainer": [
+				{
+					"templateId": "718b7183-415b-4a86-bbf1-70a3c1eb0c6c",
+					"modele": "Point d'intersection de deux droites"
+				},
+				{
+					"templateId": "db0cccc2-9ef6-4f7c-bc45-c871a9a72dae",
+					"modele": "Calculer les coordonnées du point d'intersection de deux droites : cas 1"
+				},
+				{
+					"templateId": "4901ab42-b649-42d0-be56-e4715af1a930",
+					"modele": "Calculer les coordonnées du point d'intersection de deux droites : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db0cccc2-9ef6-4f7c-bc45-c871a9a72dae",
+					"modele": "Calculer les coordonnées du point d'intersection de deux droites : cas 1"
+				},
+				{
+					"templateId": "4901ab42-b649-42d0-be56-e4715af1a930",
+					"modele": "Calculer les coordonnées du point d'intersection de deux droites : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire les coordonnées du point d'intersection de deux droites sur un graphique",
+			"group_name": "Points alignés, droites parallèles ou sécantes",
+			"entrainer": [
+				{
+					"templateId": "b04072b2-1462-4e5e-a686-636edddfd144",
+					"modele": "Point d'intersection de deux droites lu sur un graphique"
+				},
+				{
+					"templateId": "ba1debe3-2f46-4889-ba5f-aa441cd4956a",
+					"modele": "Lire les coordonnées du point d'intersection de deux droites sur un graphique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ba1debe3-2f46-4889-ba5f-aa441cd4956a",
+					"modele": "Lire les coordonnées du point d'intersection de deux droites sur un graphique"
+				}
+			]
+		},
+		{
+			"content": "Trouver un nombre pour que des points soient alignés ou des droites parallèles",
+			"group_name": "Points alignés, droites parallèles ou sécantes",
+			"entrainer": [
+				{
+					"templateId": "6514d084-b34e-4277-9e13-c1e3e65e0b78",
+					"modele": "Trois points alignés ?"
+				},
+				{
+					"templateId": "7a3b209d-05b1-400d-98ba-e57d85639d05",
+					"modele": "Trois points alignés : par une équation de droite"
+				},
+				{
+					"templateId": "c23f5a94-269d-4f2d-915a-ca234cec67a6",
+					"modele": "Deux droites données par leurs équations : parallèles ou sécantes ?"
+				},
+				{
+					"templateId": "f53ad892-dba0-49b4-badb-0a3b6add8973",
+					"modele": "Deux droites parallèles ?"
+				},
+				{
+					"templateId": "92b89466-a785-44ed-9cc7-a3e898316af3",
+					"modele": "Trouver un nombre pour que des points soient alignés ou des droites parallèles : cas 1"
+				},
+				{
+					"templateId": "cd79408e-fbea-4889-be88-c507b839fc09",
+					"modele": "Trouver un nombre pour que des points soient alignés ou des droites parallèles : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "92b89466-a785-44ed-9cc7-a3e898316af3",
+					"modele": "Trouver un nombre pour que des points soient alignés ou des droites parallèles : cas 1"
+				},
+				{
+					"templateId": "cd79408e-fbea-4889-be88-c507b839fc09",
+					"modele": "Trouver un nombre pour que des points soient alignés ou des droites parallèles : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Représenter une situation par une droite et s'en servir",
+			"group_name": "Résoudre un problème avec des droites",
+			"entrainer": [
+				{
+					"templateId": "6d2e92c1-686b-4c3a-bef3-5965355d32a1",
+					"modele": "Problème : une droite dans une situation"
+				},
+				{
+					"templateId": "2d014bcb-a938-4674-b221-33225a7ef903",
+					"modele": "Modéliser une situation par une fonction affine"
+				},
+				{
+					"templateId": "bc10c7a1-c223-49e4-a103-d1fb130d643e",
+					"modele": "Représenter une situation par une droite et s'en servir : cas 1"
+				},
+				{
+					"templateId": "2712069b-c42e-440e-a002-d49c4d710c27",
+					"modele": "Représenter une situation par une droite et s'en servir : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bc10c7a1-c223-49e4-a103-d1fb130d643e",
+					"modele": "Représenter une situation par une droite et s'en servir : cas 1"
+				},
+				{
+					"templateId": "2712069b-c42e-440e-a002-d49c4d710c27",
+					"modele": "Représenter une situation par une droite et s'en servir : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème où deux droites se croisent",
+			"group_name": "Résoudre un problème avec des droites",
+			"entrainer": [
+				{
+					"templateId": "691d31b1-b620-4598-b087-6a7f407059f6",
+					"modele": "Problème : quand deux droites se croisent"
+				},
+				{
+					"templateId": "e7cfa04e-b362-46e2-b585-fdcd62a72358",
+					"modele": "Résoudre un problème où deux droites se croisent : cas 1"
+				},
+				{
+					"templateId": "6ff6a65e-f79e-43b0-b8a7-1039c8605486",
+					"modele": "Résoudre un problème où deux droites se croisent : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e7cfa04e-b362-46e2-b585-fdcd62a72358",
+					"modele": "Résoudre un problème où deux droites se croisent : cas 1"
+				},
+				{
+					"templateId": "6ff6a65e-f79e-43b0-b8a7-1039c8605486",
+					"modele": "Résoudre un problème où deux droites se croisent : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème de géométrie avec des équations de droites",
+			"group_name": "Résoudre un problème avec des droites",
+			"entrainer": [
+				{
+					"templateId": "699df80c-421c-44ad-b587-c8e48c8dd8e5",
+					"modele": "Résoudre un problème de géométrie avec des équations de droites : cas 1"
+				},
+				{
+					"templateId": "eebca08e-a07e-4d62-b0e9-32843b69da8c",
+					"modele": "Résoudre un problème de géométrie avec des équations de droites : cas 2"
+				},
+				{
+					"templateId": "a2ed85ad-a63a-4291-9b4d-9ef126df49f6",
+					"modele": "Résoudre un problème de géométrie avec des équations de droites : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "699df80c-421c-44ad-b587-c8e48c8dd8e5",
+					"modele": "Résoudre un problème de géométrie avec des équations de droites : cas 1"
+				},
+				{
+					"templateId": "eebca08e-a07e-4d62-b0e9-32843b69da8c",
+					"modele": "Résoudre un problème de géométrie avec des équations de droites : cas 2"
+				},
+				{
+					"templateId": "a2ed85ad-a63a-4291-9b4d-9ef126df49f6",
+					"modele": "Résoudre un problème de géométrie avec des équations de droites : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Choisir la méthode adaptée pour un problème de droites",
+			"group_name": "Résoudre un problème avec des droites",
+			"entrainer": [
+				{
+					"templateId": "4542a3e5-7920-486f-a29d-0bfdefb5e392",
+					"modele": "Méthode : trouver la pente ou un vecteur directeur"
+				},
+				{
+					"templateId": "2b8bcfaf-667d-422d-bb6d-df3990fdf46e",
+					"modele": "Méthode : que faire avec une équation de droite ?"
+				},
+				{
+					"templateId": "10b57514-9f1f-4569-b0b7-97e1987ffa9a",
+					"modele": "Méthode : quelle démarche pour une équation de droite ?"
+				},
+				{
+					"templateId": "2533b84a-f1c2-4103-b000-c698a1cd16ab",
+					"modele": "Méthode : trois points alignés, comment le savoir ?"
+				},
+				{
+					"templateId": "b1176362-b26b-4d9c-867a-f67217e05ef0",
+					"modele": "Méthode : parallèles, sécantes, point d'intersection"
+				},
+				{
+					"templateId": "35eaf39b-e3ad-43da-a612-5036b48c7052",
+					"modele": "Choisir la méthode adaptée pour un problème de droites : cas 1"
+				},
+				{
+					"templateId": "cc95f003-eec1-4cfd-8e64-cd46805e825c",
+					"modele": "Choisir la méthode adaptée pour un problème de droites : cas 2"
+				},
+				{
+					"templateId": "2537031c-9020-4fea-81fe-11b0fdc8da44",
+					"modele": "Choisir la méthode adaptée pour un problème de droites : cas 3"
+				},
+				{
+					"templateId": "9c2d853a-d837-4a56-afc3-77d2d07a8b31",
+					"modele": "Choisir la méthode adaptée pour un problème de droites : cas 4"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "35eaf39b-e3ad-43da-a612-5036b48c7052",
+					"modele": "Choisir la méthode adaptée pour un problème de droites : cas 1"
+				},
+				{
+					"templateId": "cc95f003-eec1-4cfd-8e64-cd46805e825c",
+					"modele": "Choisir la méthode adaptée pour un problème de droites : cas 2"
+				},
+				{
+					"templateId": "2537031c-9020-4fea-81fe-11b0fdc8da44",
+					"modele": "Choisir la méthode adaptée pour un problème de droites : cas 3"
+				},
+				{
+					"templateId": "9c2d853a-d837-4a56-afc3-77d2d07a8b31",
+					"modele": "Choisir la méthode adaptée pour un problème de droites : cas 4"
+				}
+			]
+		}
+	]
+}

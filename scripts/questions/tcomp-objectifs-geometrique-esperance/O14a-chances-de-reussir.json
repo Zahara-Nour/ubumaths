@@ -1,0 +1,245 @@
+{
+	"id": "58743f9d-d223-4dc9-84b9-e4eb865a6247",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-298"
+	},
+	"title": "Combien d'essais pour une probabilité donnée : cas 1",
+	"description": "« Au moins 95 % de chances d'avoir un succès ».",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Chaque ticket à gratter est gagnant avec la probabilité ${{eval:a/100;d}}$, indépendamment des autres.\n\nPour avoir **au moins** ${{t}}~\\%$ de chances d'obtenir un ticket gagnant, il faut acheter au minimum $?$ tickets.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..6"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|5|{{if:c==1|10|{{if:c==2|10|{{if:c==3|10|{{if:c==4|15|{{if:c==5|15|15}}}}}}}}}}}}"
+				},
+				{
+					"name": "t",
+					"expression": "{{if:c==0|90|{{if:c==1|90|{{if:c==2|95|{{if:c==3|99|{{if:c==4|90|{{if:c==5|95|99}}}}}}}}}}}}"
+				},
+				{
+					"name": "N",
+					"expression": "{{if:c==0|45|{{if:c==1|22|{{if:c==2|29|{{if:c==3|44|{{if:c==4|15|{{if:c==5|19|29}}}}}}}}}}}}"
+				},
+				{
+					"name": "l",
+					"expression": "{{if:c==0|1|{{if:c==1|2|{{if:c==2|2|{{if:c==3|2|{{if:c==4|2|{{if:c==5|2|3}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|3|{{if:c==1|1|{{if:c==2|1|{{if:c==3|1|{{if:c==4|1|{{if:c==5|1|1}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Entier précédent",
+							"message": "Ce nombre ne suffit pas tout à fait : prends l'entier **suivant**."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "ln p",
+							"message": "La probabilité d'un échec est $1-{{eval:a/100;d}}$ : c'est son logarithme qui doit apparaitre."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Seuil à l'envers",
+							"message": "Relis la condition : c'est la probabilité de n'avoir **aucun** succès qui doit être petite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucun succès en $n$ essais : probabilité $(1-{{eval:a/100;d}})^n$",
+					"On veut $1-(1-{{eval:a/100;d}})^n\\geqslant{{eval:t/100;d}}$",
+					"Cela revient à ${{eval:1-a/100;d}}^n\\leqslant{{eval:1-t/100;d}}$",
+					"$\\ln({{eval:1-a/100;d}})<0$, donc $n\\geqslant \\dfrac{\\ln({{eval:1-t/100;d}})}{\\ln({{eval:1-a/100;d}})}$",
+					"Le plus petit entier qui convient est ${{N}}$ (quotient proche de ${{eval:round(10*ln(1-t/100)/ln(1-a/100))/10;d}}$)."
+				]
+			},
+			"hint": "Quelle est la probabilité de n'avoir aucun succès en $n$ essais ?"
+		},
+		{
+			"statement": "Un archer atteint le centre avec la probabilité ${{eval:a/100;d}}$ à chaque tir, indépendamment des autres tirs.\n\nPour avoir **au moins** ${{t}}~\\%$ de chances d'atteindre le centre, il doit tirer au minimum $?$ fois.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..7"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|20|{{if:c==1|20|{{if:c==2|20|{{if:c==3|30|{{if:c==4|30|{{if:c==5|30|{{if:c==6|40|40}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "t",
+					"expression": "{{if:c==0|90|{{if:c==1|95|{{if:c==2|99|{{if:c==3|90|{{if:c==4|95|{{if:c==5|99|{{if:c==6|90|95}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "N",
+					"expression": "{{if:c==0|11|{{if:c==1|14|{{if:c==2|21|{{if:c==3|7|{{if:c==4|9|{{if:c==5|13|{{if:c==6|5|6}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "l",
+					"expression": "{{if:c==0|2|{{if:c==1|2|{{if:c==2|3|{{if:c==3|2|{{if:c==4|3|{{if:c==5|4|{{if:c==6|3|4}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|1|{{if:c==1|1|{{if:c==2|1|{{if:c==3|1|{{if:c==4|1|{{if:c==5|1|{{if:c==6|1|1}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Entier précédent",
+							"message": "Ce nombre ne suffit pas tout à fait : prends l'entier **suivant**."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "ln p",
+							"message": "La probabilité d'un échec est $1-{{eval:a/100;d}}$ : c'est son logarithme qui doit apparaitre."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Seuil à l'envers",
+							"message": "Relis la condition : c'est la probabilité de n'avoir **aucun** succès qui doit être petite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucun succès en $n$ essais : probabilité $(1-{{eval:a/100;d}})^n$",
+					"On veut $1-(1-{{eval:a/100;d}})^n\\geqslant{{eval:t/100;d}}$",
+					"Cela revient à ${{eval:1-a/100;d}}^n\\leqslant{{eval:1-t/100;d}}$",
+					"$\\ln({{eval:1-a/100;d}})<0$, donc $n\\geqslant \\dfrac{\\ln({{eval:1-t/100;d}})}{\\ln({{eval:1-a/100;d}})}$",
+					"Le plus petit entier qui convient est ${{N}}$ (quotient proche de ${{eval:round(10*ln(1-t/100)/ln(1-a/100))/10;d}}$)."
+				]
+			},
+			"hint": "Quelle est la probabilité de n'avoir aucun succès en $n$ essais ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier précédent",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre ne suffit pas tout à fait : prends l'entier **suivant**."
+			}
+		},
+		{
+			"description": "ln p",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'un échec est $1 - 0.05$ : c'est son logarithme qui doit apparaitre."
+			}
+		},
+		{
+			"description": "Seuil à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la condition : c'est la probabilité de n'avoir **aucun** succès qui doit être petite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier précédent",
+			"variationIndex": 1,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre ne suffit pas tout à fait : prends l'entier **suivant**."
+			}
+		},
+		{
+			"description": "ln p",
+			"variationIndex": 1,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'un échec est $1 - 0.2$ : c'est son logarithme qui doit apparaitre."
+			}
+		},
+		{
+			"description": "Seuil à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la condition : c'est la probabilité de n'avoir **aucun** succès qui doit être petite."
+			}
+		}
+	]
+}

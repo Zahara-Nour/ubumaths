@@ -1,0 +1,528 @@
+{
+	"id": "fc42ff46-e74a-4d8b-932a-816035e7b640",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+		"point": "2-394"
+	},
+	"title": "Construire un tableau croisé d'effectifs : cas 1",
+	"description": "L'énoncé donne des effectifs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un lycée compte ${{n}}$ élèves, dont ${{f}}$ filles. ${{s}}$ élèves mangent à la cantine, dont ${{x}}$ filles ; les autres mangent à la maison.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Cantine ; Maison\nFilles = {{x}} ; {{eval:f-x}}\nGarçons = {{eval:s-x}} ; {{eval:n-f-s+x}}\ncoin: Élèves \\ Repas\nmasquer: Filles/Cantine ; Filles/Maison ; Filles/Total ; Garçons/Cantine ; Garçons/Maison ; Garçons/Total ; Total/Cantine ; Total/Maison ; Total/Total\n```\n\nComplète le tableau.\n\nGarçons à la cantine : $?$\n\nFilles à la maison : $?$\n\nGarçons à la maison : $?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "500..900"
+				},
+				{
+					"name": "f",
+					"expression": "240..420"
+				},
+				{
+					"name": "s",
+					"expression": "260..480"
+				},
+				{
+					"name": "x",
+					"expression": "110..230"
+				}
+			],
+			"conditions": [
+				"x < f-40",
+				"x < s-40",
+				"n-f-s+x > 30",
+				"s-x != n-f-x",
+				"f != s",
+				"f+f != n",
+				"s+s != n",
+				"n-f != s",
+				"s-x != n-s"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s-x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{s}}",
+							"label": "Total de la colonne",
+							"message": "C'est le nombre total d'élèves à la cantine : retire les filles."
+						},
+						{
+							"answer": "{{eval:n-f}}",
+							"label": "Total de la ligne",
+							"message": "C'est le nombre total de garçons : certains mangent à la maison."
+						},
+						{
+							"answer": "{{eval:n-f-x}}",
+							"label": "Mauvais total",
+							"message": "Tu es parti du nombre de garçons : pars du nombre d'élèves à la cantine."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:f-x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{f}}",
+							"label": "Total de la ligne",
+							"message": "C'est le nombre total de filles : retire celles qui mangent à la cantine."
+						},
+						{
+							"answer": "{{eval:n-s}}",
+							"label": "Total de la colonne",
+							"message": "C'est le nombre total d'élèves qui mangent à la maison."
+						},
+						{
+							"answer": "{{eval:s-x}}",
+							"label": "Garçons à la cantine",
+							"message": "C'est le nombre de garçons à la cantine."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:n-f-s+x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-f}}",
+							"label": "Total de la ligne",
+							"message": "C'est le nombre total de garçons : retire ceux qui mangent à la cantine."
+						},
+						{
+							"answer": "{{eval:n-s}}",
+							"label": "Total de la colonne",
+							"message": "C'est le nombre total d'élèves qui mangent à la maison : retire les filles."
+						},
+						{
+							"answer": "{{eval:n-x}}",
+							"label": "Tous les autres élèves",
+							"message": "Tu as retiré seulement les filles de la cantine : il reste trois groupes, pas un seul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Garçons à la cantine : ${{s}}-{{x}}={{eval:s-x}}$. Filles à la maison : ${{f}}-{{x}}={{eval:f-x}}$.",
+					"Garçons : ${{n}}-{{f}}={{eval:n-f}}$. Garçons à la maison : ${{eval:n-f}}-{{eval:s-x}}={{eval:n-f-s+x}}$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Cantine ; Maison\nFilles = {{x}} ; {{eval:f-x}}\nGarçons = {{eval:s-x}} ; {{eval:n-f-s+x}}\ncoin: Élèves \\ Repas\n```"
+				]
+			},
+			"hint": "Place d'abord les nombres de l'énoncé dans le tableau, puis complète chaque ligne et chaque colonne avec son total."
+		},
+		{
+			"statement": "Un club compte ${{n}}$ adhérents, dont ${{a}}$ adultes ; les autres sont des jeunes. Chacun fait soit du judo, soit du karaté. ${{b}}$ jeunes font du judo et ${{c}}$ adultes font du karaté.\n\n```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Judo ; Karaté\nAdultes = {{eval:a-c}} ; {{c}}\nJeunes = {{b}} ; {{eval:n-a-b}}\ncoin: Âge \\ Sport\nmasquer: Adultes/Judo ; Adultes/Karaté ; Adultes/Total ; Jeunes/Judo ; Jeunes/Karaté ; Jeunes/Total ; Total/Judo ; Total/Karaté ; Total/Total\n```\n\nComplète le tableau.\n\nAdultes au judo : $?$\n\nJeunes au karaté : $?$\n\nTotal au judo : $?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "150..320"
+				},
+				{
+					"name": "a",
+					"expression": "60..150"
+				},
+				{
+					"name": "b",
+					"expression": "20..90"
+				},
+				{
+					"name": "c",
+					"expression": "15..70"
+				}
+			],
+			"conditions": [
+				"c < a-15",
+				"n-a-b > 12",
+				"b != c",
+				"a-c != b",
+				"2*(a-c+b) != n",
+				"b != n-a-b+c",
+				"a-c != n-a-b+c"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Total de la ligne",
+							"message": "C'est le nombre total d'adultes : retire ceux qui font du karaté."
+						},
+						{
+							"answer": "{{eval:a-b}}",
+							"label": "Mauvais effectif retiré",
+							"message": "Tu as retiré les jeunes au judo : retire les adultes au karaté."
+						},
+						{
+							"answer": "{{eval:a+c}}",
+							"label": "Ajouté",
+							"message": "Les adultes au karaté sont déjà comptés parmi les adultes : retire-les."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:n-a-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-a}}",
+							"label": "Total de la ligne",
+							"message": "C'est le nombre total de jeunes : retire ceux qui font du judo."
+						},
+						{
+							"answer": "{{eval:n-b}}",
+							"label": "Adultes oubliés",
+							"message": "Les autres adhérents ne sont pas tous des jeunes : calcule d'abord le nombre de jeunes."
+						},
+						{
+							"answer": "{{eval:n-a-c}}",
+							"label": "Mauvais effectif retiré",
+							"message": "Tu as retiré les adultes au karaté : retire les jeunes au judo."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a-c+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Jeunes seulement",
+							"message": "Ajoute les adultes qui font du judo."
+						},
+						{
+							"answer": "{{eval:a-c}}",
+							"label": "Adultes seulement",
+							"message": "Ajoute les jeunes qui font du judo."
+						},
+						{
+							"answer": "{{eval:n-a-b+c}}",
+							"label": "Total au karaté",
+							"message": "C'est le nombre total d'adhérents au karaté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Adultes au judo : ${{a}}-{{c}}={{eval:a-c}}$.",
+					"Jeunes : ${{n}}-{{a}}={{eval:n-a}}$. Jeunes au karaté : ${{eval:n-a}}-{{b}}={{eval:n-a-b}}$.",
+					"Total au judo : ${{eval:a-c}}+{{b}}={{eval:a-c+b}}$.",
+					"```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Judo ; Karaté\nAdultes = {{eval:a-c}} ; {{c}}\nJeunes = {{b}} ; {{eval:n-a-b}}\ncoin: Âge \\ Sport\n```"
+				]
+			},
+			"hint": "Place d'abord les nombres de l'énoncé dans le tableau, puis complète chaque ligne et chaque colonne avec son total."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "640",
+				"f": "340",
+				"s": "410",
+				"x": "190"
+			},
+			"answers": ["220", "150", "80"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "640",
+				"f": "340",
+				"s": "410",
+				"x": "190"
+			},
+			"answers": ["410", "150", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total d'élèves à la cantine : retire les filles."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "640",
+				"f": "340",
+				"s": "410",
+				"x": "190"
+			},
+			"answers": ["300", "150", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total de garçons : certains mangent à la maison."
+			}
+		},
+		{
+			"description": "Mauvais total",
+			"variationIndex": 0,
+			"variables": {
+				"n": "640",
+				"f": "340",
+				"s": "410",
+				"x": "190"
+			},
+			"answers": ["110", "150", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du nombre de garçons : pars du nombre d'élèves à la cantine."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "640",
+				"f": "340",
+				"s": "410",
+				"x": "190"
+			},
+			"answers": ["220", "340", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total de filles : retire celles qui mangent à la cantine."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "640",
+				"f": "340",
+				"s": "410",
+				"x": "190"
+			},
+			"answers": ["220", "230", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total d'élèves qui mangent à la maison."
+			}
+		},
+		{
+			"description": "Garçons à la cantine",
+			"variationIndex": 0,
+			"variables": {
+				"n": "640",
+				"f": "340",
+				"s": "410",
+				"x": "190"
+			},
+			"answers": ["220", "220", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de garçons à la cantine."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "640",
+				"f": "340",
+				"s": "410",
+				"x": "190"
+			},
+			"answers": ["220", "150", "300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total de garçons : retire ceux qui mangent à la cantine."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "640",
+				"f": "340",
+				"s": "410",
+				"x": "190"
+			},
+			"answers": ["220", "150", "230"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total d'élèves qui mangent à la maison : retire les filles."
+			}
+		},
+		{
+			"description": "Tous les autres élèves",
+			"variationIndex": 0,
+			"variables": {
+				"n": "640",
+				"f": "340",
+				"s": "410",
+				"x": "190"
+			},
+			"answers": ["220", "150", "450"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré seulement les filles de la cantine : il reste trois groupes, pas un seul."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "210",
+				"a": "95",
+				"b": "48",
+				"c": "31"
+			},
+			"answers": ["64", "67", "112"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "210",
+				"a": "95",
+				"b": "48",
+				"c": "31"
+			},
+			"answers": ["95", "67", "112"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total d'adultes : retire ceux qui font du karaté."
+			}
+		},
+		{
+			"description": "Mauvais effectif retiré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "210",
+				"a": "95",
+				"b": "48",
+				"c": "31"
+			},
+			"answers": ["47", "67", "112"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les jeunes au judo : retire les adultes au karaté."
+			}
+		},
+		{
+			"description": "Ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "210",
+				"a": "95",
+				"b": "48",
+				"c": "31"
+			},
+			"answers": ["126", "67", "112"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les adultes au karaté sont déjà comptés parmi les adultes : retire-les."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "210",
+				"a": "95",
+				"b": "48",
+				"c": "31"
+			},
+			"answers": ["64", "115", "112"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total de jeunes : retire ceux qui font du judo."
+			}
+		},
+		{
+			"description": "Adultes oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "210",
+				"a": "95",
+				"b": "48",
+				"c": "31"
+			},
+			"answers": ["64", "162", "112"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les autres adhérents ne sont pas tous des jeunes : calcule d'abord le nombre de jeunes."
+			}
+		},
+		{
+			"description": "Mauvais effectif retiré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "210",
+				"a": "95",
+				"b": "48",
+				"c": "31"
+			},
+			"answers": ["64", "84", "112"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les adultes au karaté : retire les jeunes au judo."
+			}
+		},
+		{
+			"description": "Jeunes seulement",
+			"variationIndex": 1,
+			"variables": {
+				"n": "210",
+				"a": "95",
+				"b": "48",
+				"c": "31"
+			},
+			"answers": ["64", "67", "48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les adultes qui font du judo."
+			}
+		},
+		{
+			"description": "Adultes seulement",
+			"variationIndex": 1,
+			"variables": {
+				"n": "210",
+				"a": "95",
+				"b": "48",
+				"c": "31"
+			},
+			"answers": ["64", "67", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les jeunes qui font du judo."
+			}
+		},
+		{
+			"description": "Total au karaté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "210",
+				"a": "95",
+				"b": "48",
+				"c": "31"
+			},
+			"answers": ["64", "67", "98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total d'adhérents au karaté."
+			}
+		}
+	]
+}

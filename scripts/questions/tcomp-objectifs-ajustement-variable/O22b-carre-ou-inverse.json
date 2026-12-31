@@ -1,0 +1,443 @@
+{
+	"id": "e1fb2d2d-f9f6-4cb0-bf58-d5ea84b67be8",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Estimer une valeur après un changement de variable : cas 2",
+	"description": "Ajustement avec x² ou avec 1/y : revenir aux variables de départ.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On a relevé la distance de freinage $y$ d'une voiture (en m) selon sa vitesse $x$ (en m/s). On pose $t=x^2$. La calculatrice donne l'ajustement $y={{eval:A/10;d}}t+{{b}}$.\n\nPour une vitesse de ${{g}}$ m/s, on estime la distance de freinage à $?$ m.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "1"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "g",
+					"expression": "12|14|16|18|22|24|26|28"
+				}
+			],
+			"conditions": ["mod(A,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:A*g^2/10+b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A*g/10+b;d}}",
+							"label": "x au lieu de t",
+							"message": "Tu as remplacé $t$ par $x$ : calcule d'abord $t=x^2$."
+						},
+						{
+							"answer": "{{eval:(A*g/10)^2+b;d}}",
+							"label": "Carré du produit",
+							"message": "Seul $x$ est au carré, pas le coefficient."
+						},
+						{
+							"answer": "{{eval:A*g^2/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter le terme constant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule $t={{g}}^2={{eval:g^2}}$.",
+					"On remplace $t$ : $y={{eval:A/10;d}}\\times{{eval:g^2}}+{{b}}={{eval:A*g^2/10+b;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord la nouvelle variable, puis utilise l'ajustement."
+		},
+		{
+			"statement": "On a relevé la masse $y$ d'une pizza (en g) selon son rayon $x$ (en cm). On pose $t=x^2$. La calculatrice donne l'ajustement $y={{eval:A/10;d}}t+{{b}}$.\n\nPour un rayon de ${{g}}$ cm, on estime la masse à $?$ g.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..19"
+				},
+				{
+					"name": "b",
+					"expression": "10..40"
+				},
+				{
+					"name": "g",
+					"expression": "11..19"
+				}
+			],
+			"conditions": ["mod(A,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:A*g^2/10+b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A*g/10+b;d}}",
+							"label": "x au lieu de t",
+							"message": "Tu as remplacé $t$ par $x$ : calcule d'abord $t=x^2$."
+						},
+						{
+							"answer": "{{eval:(A*g/10)^2+b;d}}",
+							"label": "Carré du produit",
+							"message": "Seul $x$ est au carré, pas le coefficient."
+						},
+						{
+							"answer": "{{eval:A*g^2/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter le terme constant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule $t={{g}}^2={{eval:g^2}}$.",
+					"On remplace $t$ : $y={{eval:A/10;d}}\\times{{eval:g^2}}+{{b}}={{eval:A*g^2/10+b;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord la nouvelle variable, puis utilise l'ajustement."
+		},
+		{
+			"statement": "On a relevé la durée $y$ d'un trajet (en h) selon la vitesse moyenne $x$ du train (en km/h). On pose $z=\\dfrac{1}{y}$. La calculatrice donne l'ajustement $z={{eval:A/1000;d}}x+{{eval:B/1000;d}}$.\n\nPour une vitesse de ${{g}}$ km/h, on estime la durée à $?$ h (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "2..5"
+				},
+				{
+					"name": "B",
+					"expression": "11..29"
+				},
+				{
+					"name": "g",
+					"expression": "60|80|110|120|140"
+				}
+			],
+			"conditions": ["floor(10000/(A*g+B)) != 10000/(A*g+B)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000/(A*g+B);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(A*g/1000+B/1000))/10}}",
+							"label": "z au lieu de y",
+							"message": "Tu as calculé $z$, l'inverse de $y$ : il reste à revenir à $y$."
+						},
+						{
+							"answer": "{{eval:round(10*(1000/(A*g)))/10}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié le terme constant avant de prendre l'inverse."
+						},
+						{
+							"answer": "{{eval:round(10*(1000/(A*g)+1000/B))/10}}",
+							"label": "Inverse de chaque nombre",
+							"message": "Calcule d'abord $z$, puis prends l'inverse du résultat."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{g}}$ : $z={{eval:A/1000;d}}\\times{{g}}+{{eval:B/1000;d}}={{eval:A*g/1000+B/1000;d}}$.",
+					"Puisque $z$ est l'inverse de $y$, on a $y=1\\div{{eval:A*g/1000+B/1000;d}}\\approx{{eval:1000/(A*g+B);a1}}$."
+				]
+			},
+			"hint": "Calcule d'abord $z$. Comment revenir ensuite de l'inverse de $y$ à $y$ ?"
+		},
+		{
+			"statement": "On a relevé l'intensité $y$ d'un courant (en mA) selon la résistance $x$ du circuit (en ohms). On pose $z=\\dfrac{1}{y}$. La calculatrice donne l'ajustement $z={{eval:A/1000;d}}x+{{eval:B/1000;d}}$.\n\nPour une résistance de ${{g}}$ ohms, on estime l'intensité à $?$ mA (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "2..4"
+				},
+				{
+					"name": "B",
+					"expression": "11..19"
+				},
+				{
+					"name": "g",
+					"expression": "15|22|33|47"
+				}
+			],
+			"conditions": ["floor(10000/(A*g+B)) != 10000/(A*g+B)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000/(A*g+B);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(A*g/1000+B/1000))/10}}",
+							"label": "z au lieu de y",
+							"message": "Tu as calculé $z$, l'inverse de $y$ : il reste à revenir à $y$."
+						},
+						{
+							"answer": "{{eval:round(10*(1000/(A*g)))/10}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié le terme constant avant de prendre l'inverse."
+						},
+						{
+							"answer": "{{eval:round(10*(1000/(A*g)+1000/B))/10}}",
+							"label": "Inverse de chaque nombre",
+							"message": "Calcule d'abord $z$, puis prends l'inverse du résultat."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{g}}$ : $z={{eval:A/1000;d}}\\times{{g}}+{{eval:B/1000;d}}={{eval:A*g/1000+B/1000;d}}$.",
+					"Puisque $z$ est l'inverse de $y$, on a $y=1\\div{{eval:A*g/1000+B/1000;d}}\\approx{{eval:1000/(A*g+B);a1}}$."
+				]
+			},
+			"hint": "Calcule d'abord $z$. Comment revenir ensuite de l'inverse de $y$ à $y$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"A": "1",
+				"b": "4",
+				"g": "26"
+			},
+			"answers": ["71{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x au lieu de t",
+			"variationIndex": 0,
+			"variables": {
+				"A": "1",
+				"b": "4",
+				"g": "26"
+			},
+			"answers": ["6{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé $t$ par $x$ : calcule d'abord $t = x^2$."
+			}
+		},
+		{
+			"description": "Carré du produit",
+			"variationIndex": 0,
+			"variables": {
+				"A": "1",
+				"b": "4",
+				"g": "26"
+			},
+			"answers": ["10{,}76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $x$ est au carré, pas le coefficient."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "1",
+				"b": "4",
+				"g": "26"
+			},
+			"answers": ["67{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter le terme constant."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"A": "14",
+				"b": "40",
+				"g": "19"
+			},
+			"answers": ["545{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x au lieu de t",
+			"variationIndex": 1,
+			"variables": {
+				"A": "14",
+				"b": "40",
+				"g": "19"
+			},
+			"answers": ["66{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé $t$ par $x$ : calcule d'abord $t = x^2$."
+			}
+		},
+		{
+			"description": "Carré du produit",
+			"variationIndex": 1,
+			"variables": {
+				"A": "14",
+				"b": "40",
+				"g": "19"
+			},
+			"answers": ["747{,}56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $x$ est au carré, pas le coefficient."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"A": "14",
+				"b": "40",
+				"g": "19"
+			},
+			"answers": ["505{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter le terme constant."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"A": "4",
+				"B": "29",
+				"g": "60"
+			},
+			"answers": ["3{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "z au lieu de y",
+			"variationIndex": 2,
+			"variables": {
+				"A": "4",
+				"B": "29",
+				"g": "60"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $z$, l'inverse de $y$ : il reste à revenir à $y$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 2,
+			"variables": {
+				"A": "4",
+				"B": "29",
+				"g": "60"
+			},
+			"answers": ["4{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant avant de prendre l'inverse."
+			}
+		},
+		{
+			"description": "Inverse de chaque nombre",
+			"variationIndex": 2,
+			"variables": {
+				"A": "4",
+				"B": "29",
+				"g": "60"
+			},
+			"answers": ["38{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord $z$, puis prends l'inverse du résultat."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"A": "3",
+				"B": "12",
+				"g": "15"
+			},
+			"answers": ["17{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "z au lieu de y",
+			"variationIndex": 3,
+			"variables": {
+				"A": "3",
+				"B": "12",
+				"g": "15"
+			},
+			"answers": ["0{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $z$, l'inverse de $y$ : il reste à revenir à $y$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 3,
+			"variables": {
+				"A": "3",
+				"B": "12",
+				"g": "15"
+			},
+			"answers": ["22{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant avant de prendre l'inverse."
+			}
+		},
+		{
+			"description": "Inverse de chaque nombre",
+			"variationIndex": 3,
+			"variables": {
+				"A": "3",
+				"B": "12",
+				"g": "15"
+			},
+			"answers": ["105{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord $z$, puis prends l'inverse du résultat."
+			}
+		}
+	]
+}

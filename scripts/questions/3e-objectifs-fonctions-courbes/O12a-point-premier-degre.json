@@ -1,0 +1,375 @@
+{
+	"id": "7c66b3fa-ae52-401d-a69d-3c694ec820ba",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "3-039"
+	},
+	"title": "Un point est-il sur la courbe ? Formule du premier degré",
+	"description": "Calculer une image, puis conclure.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$.\n\n$f({{n}})=?$\n\nLe point $A({{n}}\\,;{{y}})$ est-il sur la courbe de $f$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*n+b"
+				}
+			],
+			"conditions": ["(a*n+b) - (-a*n+b) != 0", "(a*n+b) - (a*n) != 0", "(-a*n+b) - (a*n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*n+b}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit : ${{a}}$ est multiplié par un nombre négatif."
+						},
+						{
+							"answer": "{{eval:a*n}}",
+							"label": "Terme constant oublié",
+							"message": "Ton produit est juste ; il reste à ajouter ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Oui pris pour non",
+							"message": "Compare l'image trouvée à l'ordonnée de $A$ : elles sont égales."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{n}})={{a}}\\times({{n}}){{b;+}}={{eval:a*n+b}}$.",
+					"C'est l'ordonnée de $A$ : le point $A$ est sur la courbe."
+				]
+			},
+			"hint": "Calcule l'image de l'abscisse, puis compare-la à l'ordonnée du point."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$.\n\n$f({{n}})=?$\n\nLe point $A({{n}}\\,;{{y}})$ est-il sur la courbe de $f$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "y",
+					"expression": "eval:-a*n+b"
+				}
+			],
+			"conditions": [
+				"(a*n+b) - (-a*n+b) != 0",
+				"(a*n+b) - (a*n) != 0",
+				"(-a*n+b) - (a*n) != 0",
+				"y != a*n+b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*n+b}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit : ${{a}}$ est multiplié par un nombre négatif."
+						},
+						{
+							"answer": "{{eval:a*n}}",
+							"label": "Terme constant oublié",
+							"message": "Ton produit est juste ; il reste à ajouter ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Non pris pour oui",
+							"message": "Compare l'image trouvée à l'ordonnée de $A$ : elles sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{n}})={{a}}\\times({{n}}){{b;+}}={{eval:a*n+b}}$.",
+					"L'ordonnée de $A$ est ${{y}}$, et non ${{eval:a*n+b}}$ : le point $A$ n'est pas sur la courbe."
+				]
+			},
+			"hint": "Calcule l'image de l'abscisse, puis compare-la à l'ordonnée du point."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$.\n\n$f({{n}})=?$\n\nLe point $A({{n}}\\,;{{y}})$ est-il sur la courbe de $f$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*(n+b)"
+				}
+			],
+			"conditions": [
+				"(a*n+b) - (-a*n+b) != 0",
+				"(a*n+b) - (a*n) != 0",
+				"(-a*n+b) - (a*n) != 0",
+				"y != a*n+b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*n+b}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit : ${{a}}$ est multiplié par un nombre négatif."
+						},
+						{
+							"answer": "{{eval:a*n}}",
+							"label": "Terme constant oublié",
+							"message": "Ton produit est juste ; il reste à ajouter ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Non pris pour oui",
+							"message": "Compare l'image trouvée à l'ordonnée de $A$ : elles sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{n}})={{a}}\\times({{n}}){{b;+}}={{eval:a*n+b}}$.",
+					"L'ordonnée de $A$ est ${{y}}$, et non ${{eval:a*n+b}}$ : le point $A$ n'est pas sur la courbe."
+				]
+			},
+			"hint": "Calcule l'image de l'abscisse, puis compare-la à l'ordonnée du point."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"n": "-2",
+				"y": "-7"
+			},
+			"answers": ["-7", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"n": "-2",
+				"y": "-7"
+			},
+			"answers": ["5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit : $3$ est multiplié par un nombre négatif."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"n": "-2",
+				"y": "-7"
+			},
+			"answers": ["-6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à ajouter $-1$."
+			}
+		},
+		{
+			"description": "Oui pris pour non",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"n": "-2",
+				"y": "-7"
+			},
+			"answers": ["-7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'image trouvée à l'ordonnée de $A$ : elles sont égales."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"n": "-3",
+				"y": "11"
+			},
+			"answers": ["-1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"n": "-3",
+				"y": "11"
+			},
+			"answers": ["11", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit : $2$ est multiplié par un nombre négatif."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"n": "-3",
+				"y": "11"
+			},
+			"answers": ["-6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à ajouter $5$."
+			}
+		},
+		{
+			"description": "Non pris pour oui",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"n": "-3",
+				"y": "11"
+			},
+			"answers": ["-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'image trouvée à l'ordonnée de $A$ : elles sont différentes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"n": "-1",
+				"y": "-4"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"n": "-1",
+				"y": "-4"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit : $-2$ est multiplié par un nombre négatif."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"n": "-1",
+				"y": "-4"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à ajouter $3$."
+			}
+		},
+		{
+			"description": "Non pris pour oui",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"n": "-1",
+				"y": "-4"
+			},
+			"answers": ["5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'image trouvée à l'ordonnée de $A$ : elles sont différentes."
+			}
+		}
+	]
+}

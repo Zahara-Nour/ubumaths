@@ -1,0 +1,191 @@
+{
+	"id": "8ac1814b-bf7a-4778-a7d7-55c4a0fda0d4",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Résoudre une équation avec parenthèses ou fractions : cas 4",
+	"description": "Deux dénominateurs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{x}{ {{p}} }{{b;+}}=\\dfrac{x}{ {{q}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["p != q", "gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:b*p*q/(p-q)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:b/(p-q)}} \\}",
+							"label": "Nombre non multiplié",
+							"message": "On multiplie chaque terme par le même nombre, y compris celui qui n'a pas de $x$."
+						},
+						{
+							"answer": "\\{ {{eval:-b*p*q/(p-q)}} \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe de ta solution : remplace $x$ par ta valeur dans les deux membres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie chaque terme par ${{eval:p*q}}$ : ${{q}}x{{eval:b*p*q;+}}={{p}}x$.",
+					"On regroupe : ${{eval:q-p}}x={{eval:-b*p*q}}$, donc $x={{eval:b*p*q/(p-q)}}$.",
+					"$S=\\{ {{eval:b*p*q/(p-q)}} \\}$."
+				]
+			},
+			"hint": "Écris d'abord une équation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$$\\dfrac{x}{ {{p}} }+\\dfrac{x}{ {{q}} }={{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p != q", "gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:b*p*q/(p+q)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:b/(p+q)}} \\}",
+							"label": "Nombre non multiplié",
+							"message": "On multiplie chaque terme par le même nombre, y compris celui qui n'a pas de $x$."
+						},
+						{
+							"answer": "\\{ {{eval:b*(p+q)/2}} \\}",
+							"label": "Dénominateurs ajoutés",
+							"message": "On n'ajoute pas les dénominateurs : mets d'abord les deux fractions au même dénominateur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie chaque terme par ${{eval:p*q}}$ : ${{q}}x+{{p}}x={{eval:b*p*q}}$.",
+					"On regroupe : ${{eval:p+q}}x={{eval:b*p*q}}$, donc $x={{eval:b*p*q/(p+q)}}$.",
+					"$S=\\{ {{eval:b*p*q/(p+q)}} \\}$."
+				]
+			},
+			"hint": "Écris d'abord une équation sans parenthèses ni fraction, puis regroupe les $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"b": "1"
+			},
+			"answers": ["\\{ -6 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"b": "1"
+			},
+			"answers": ["\\{ -1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie chaque terme par le même nombre, y compris celui qui n'a pas de $x$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"b": "1"
+			},
+			"answers": ["\\{ 6 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de ta solution : remplace $x$ par ta valeur dans les deux membres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"b": "4"
+			},
+			"answers": ["\\{ \\frac{24}{5} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre non multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"b": "4"
+			},
+			"answers": ["\\{ \\frac{4}{5} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie chaque terme par le même nombre, y compris celui qui n'a pas de $x$."
+			}
+		},
+		{
+			"description": "Dénominateurs ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"b": "4"
+			},
+			"answers": ["\\{ 10 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas les dénominateurs : mets d'abord les deux fractions au même dénominateur."
+			}
+		}
+	]
+}

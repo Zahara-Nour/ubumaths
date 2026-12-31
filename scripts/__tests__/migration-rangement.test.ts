@@ -611,7 +611,7 @@ describe('genererMigration', () => {
 		);
 		const retour = extractRollback(fichier);
 		expect(retour).toContain(
-			`('${ID}'::uuid, 'Nombres et calculs', 'Décimaux : calculs', 'multiplication'::text, '6-115')`
+			`('${ID}'::uuid, 'Nombres et calculs', 'Décimaux : calculs', 'multiplication'::text, '6-115', array['6-115']::text[])`
 		);
 		expect(retour).toContain(`and t.status = 'draft'`);
 		expect(retour).toContain(`where id in ('${ID}', '${ID2}') order by id for update;`);
@@ -669,7 +669,7 @@ describe('genererMigration', () => {
 		expect(sql).toContain('→ 1SPE-355 + 1TECHNO-095');
 		const retour = extractRollback(fichier);
 		expect(retour).toContain(
-			`('${ID}'::uuid, 'Nombres et calculs', 'Décimaux : calculs', 'multiplication'::text, '1SPE-355'),\n\t('${ID}'::uuid, 'Nombres et calculs', 'Décimaux : calculs', 'multiplication'::text, '1TECHNO-095')`
+			`('${ID}'::uuid, 'Nombres et calculs', 'Décimaux : calculs', 'multiplication'::text, '1SPE-355', array['1SPE-355', '1TECHNO-095']::text[]),\n\t('${ID}'::uuid, 'Nombres et calculs', 'Décimaux : calculs', 'multiplication'::text, '1TECHNO-095', array['1SPE-355', '1TECHNO-095']::text[])`
 		);
 	});
 

@@ -1,0 +1,627 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Modéliser une durée aléatoire : les lois à densité",
+		"id": "f8f6c2af-766d-4805-ac63-9feb46d737a5"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "021f08ec-eaa9-47da-9146-edb784042284",
+			"titre": "Term Comp · Densité et probabilité · Applications"
+		},
+		{
+			"id": "b15f3eb3-9398-43ea-97e2-4e72472e40c5",
+			"titre": "Term Comp · Fonction de répartition · Applications"
+		},
+		{
+			"id": "df0385da-5b58-4f56-8ace-a8934d110cf0",
+			"titre": "Term Comp · Espérance et variance · Applications"
+		},
+		{
+			"id": "4a43182f-e86b-40d7-8bed-999832b20d16",
+			"titre": "Term Comp · Loi uniforme sur [a ; b] · Applications"
+		},
+		{
+			"id": "e386cec0-820d-4fc7-a4ca-0d735f303d79",
+			"titre": "Term Comp · Loi uniforme sur [a ; b] · Problèmes"
+		},
+		{
+			"id": "ac506bea-2c5b-4df7-bf39-ae660c64caba",
+			"titre": "Term Comp · Loi exponentielle · Applications"
+		},
+		{
+			"id": "03f48395-8d0b-450e-aa12-4cfbf0e99922",
+			"titre": "Term Comp · Loi exponentielle · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Dire si une grandeur aléatoire se modélise par une loi à densité ou par une loi discrète",
+			"group_name": "Densité et probabilités",
+			"entrainer": [
+				{
+					"templateId": "d0082259-d845-4264-a7e6-8e974d540fdf",
+					"modele": "Cours : qu'est-ce qu'une loi à densité ?"
+				},
+				{
+					"templateId": "6d303f71-9059-4b34-97e4-dd47e427502d",
+					"modele": "Loi à densité ou loi discrète : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "82f8966b-14bf-4d47-994e-02353c7564e7",
+					"modele": "Quelles grandeurs suivent une loi à densité ?"
+				}
+			]
+		},
+		{
+			"content": "Dire si une fonction est une densité de probabilité",
+			"group_name": "Densité et probabilités",
+			"entrainer": [
+				{
+					"templateId": "d0082259-d845-4264-a7e6-8e974d540fdf",
+					"modele": "Cours : qu'est-ce qu'une loi à densité ?"
+				},
+				{
+					"templateId": "2e344d57-eba3-4b3a-bd17-ab61416cd8eb",
+					"modele": "Méthode : loi à densité, quelle démarche ?"
+				},
+				{
+					"templateId": "5efa8a6e-d3a7-4b95-964a-16aa1dc50484",
+					"modele": "Est-ce une densité ? Entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1d6eee02-b0a1-41b0-aafe-d20b81146022",
+					"modele": "Est-ce une densité ? Cas 1"
+				},
+				{
+					"templateId": "71165d22-11d0-4f2a-bc4d-cc458624fc5b",
+					"modele": "Est-ce une densité ? Cas 2"
+				},
+				{
+					"templateId": "6db97f46-71e2-4c19-a7bc-a5e8b7e21eb2",
+					"modele": "Est-ce une densité ? Cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver le nombre k pour lequel une fonction est une densité de probabilité",
+			"group_name": "Densité et probabilités",
+			"entrainer": [
+				{
+					"templateId": "2e344d57-eba3-4b3a-bd17-ab61416cd8eb",
+					"modele": "Méthode : loi à densité, quelle démarche ?"
+				},
+				{
+					"templateId": "2b02d9e5-e4ae-4746-990a-88eefe131065",
+					"modele": "Trouver k pour avoir une densité : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3cfcc718-445a-42f5-8d5e-fe4d8339f4bf",
+					"modele": "Loi à densité : constante de normalisation"
+				},
+				{
+					"templateId": "08d9a47c-d0d6-4ca1-9ceb-84ccd1e40925",
+					"modele": "Trouver k pour avoir une densité"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité comme une aire sur un graphique",
+			"group_name": "Densité et probabilités",
+			"entrainer": [
+				{
+					"templateId": "504d3c41-94e7-4d1e-9fef-457e0bd8b107",
+					"modele": "Probabilité et aire sur un graphique : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6b26aba3-ed27-43e3-97b9-3c6716b09975",
+					"modele": "Loi à densité : probabilité = aire sous la courbe"
+				},
+				{
+					"templateId": "c7187aa9-c868-47e5-a532-b4fd73dc39d4",
+					"modele": "Probabilité et aire sur un graphique"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité à partir de la formule de la densité",
+			"group_name": "Densité et probabilités",
+			"entrainer": [
+				{
+					"templateId": "720d9824-67cd-4cbe-8d18-8f7ad1bd6d56",
+					"modele": "Loi à densité : une probabilité par une intégrale"
+				},
+				{
+					"templateId": "2e344d57-eba3-4b3a-bd17-ab61416cd8eb",
+					"modele": "Méthode : loi à densité, quelle démarche ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "16f66c86-28c9-493f-88ba-b47f1b6c1b59",
+					"modele": "Probabilité par la formule de la densité : cas 1"
+				},
+				{
+					"templateId": "5563f0af-349e-4059-bff4-1ee0e9f02123",
+					"modele": "Probabilité par la formule de la densité : cas 2"
+				},
+				{
+					"templateId": "db688514-272d-4fa2-8c44-40cc58e1e7bb",
+					"modele": "Probabilité par la formule de la densité : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité à partir de la fonction de répartition",
+			"group_name": "Fonction de répartition, espérance et variance",
+			"entrainer": [
+				{
+					"templateId": "402235c3-5517-4375-ba79-3e6a792629ab",
+					"modele": "La fonction de répartition F(x) = P(X ⩽ x)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fb23c4ba-cfad-4a90-bad0-2fd0986006cd",
+					"modele": "Probabilité par la fonction de répartition : cas 1"
+				},
+				{
+					"templateId": "c512393f-7a32-47a6-bc26-5667aa7744a3",
+					"modele": "Probabilité par la fonction de répartition : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'expression de la fonction de répartition à partir de la densité",
+			"group_name": "Fonction de répartition, espérance et variance",
+			"entrainer": [
+				{
+					"templateId": "46d3254e-8291-4414-85cf-f14449e74b64",
+					"modele": "Trouver la fonction de répartition : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "464b0fd7-ec88-48a3-bd96-fc28f0aedde2",
+					"modele": "Trouver la fonction de répartition : cas 1"
+				},
+				{
+					"templateId": "f9696fca-8c69-41ae-8a5b-6f0a1bbcfb18",
+					"modele": "Trouver la fonction de répartition : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire l'espérance ou la variance d'une loi à densité sous forme d'intégrale",
+			"group_name": "Fonction de répartition, espérance et variance",
+			"entrainer": [
+				{
+					"templateId": "00363538-61ad-4399-a10e-f7cc9156dc6d",
+					"modele": "L'espérance d'une loi à densité s'écrit ∫ x f(x) dx"
+				},
+				{
+					"templateId": "85cdeead-5dfc-45e1-bf5a-18abd018d126",
+					"modele": "La variance d'une loi à densité s'écrit ∫ (x − E)² f(x) dx"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4d1e3328-aa4e-401d-bac8-2f78c31143ba",
+					"modele": "Écrire l'espérance avec une intégrale"
+				},
+				{
+					"templateId": "ed2410c1-5802-4fb9-87d7-11c5444e6533",
+					"modele": "Écrire la variance avec une intégrale"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'espérance d'une loi à densité",
+			"group_name": "Fonction de répartition, espérance et variance",
+			"entrainer": [
+				{
+					"templateId": "df88eea9-eb08-427a-9d19-6037a481ad40",
+					"modele": "Espérance d'une loi à densité par une intégrale"
+				},
+				{
+					"templateId": "7c13904a-d64b-46c6-9e2c-45748ae7bff7",
+					"modele": "Calculer l'espérance d'une loi à densité : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "28f31dad-d9e8-4a51-8ec0-c6c912d56357",
+					"modele": "Calculer l'espérance d'une loi à densité"
+				}
+			]
+		},
+		{
+			"content": "Donner la densité d'une loi uniforme sur [a ; b]",
+			"group_name": "Loi uniforme",
+			"entrainer": [
+				{
+					"templateId": "dcb2ce9c-0fcf-4b5c-9794-6ec4e11a182b",
+					"modele": "La densité de la loi uniforme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "53c841a8-c77c-4075-9ade-0381174d0972",
+					"modele": "Donner la densité d'une loi uniforme"
+				}
+			]
+		},
+		{
+			"content": "Donner la fonction de répartition d'une loi uniforme sur [a ; b]",
+			"group_name": "Loi uniforme",
+			"entrainer": [
+				{
+					"templateId": "46865530-787a-4fb4-8b43-9acd1e06d01b",
+					"modele": "Cours : la loi uniforme sur [a ; b] (choix)"
+				},
+				{
+					"templateId": "d9ac0141-321b-47a0-abf4-8be4f710b0e1",
+					"modele": "Loi uniforme sur [0 ; b] : fonction de répartition"
+				},
+				{
+					"templateId": "805bb1f1-af6a-4541-89a1-4e4347df97a2",
+					"modele": "Fonction de répartition d'une loi uniforme : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "03f04cbc-b559-4e0a-9a23-f77a5f7e4d32",
+					"modele": "Donner la fonction de répartition d'une loi uniforme"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité avec une loi uniforme sur [a ; b]",
+			"group_name": "Loi uniforme",
+			"entrainer": [
+				{
+					"templateId": "46865530-787a-4fb4-8b43-9acd1e06d01b",
+					"modele": "Cours : la loi uniforme sur [a ; b] (choix)"
+				},
+				{
+					"templateId": "89e16891-1301-4b1c-af75-a8f03ba0dcdb",
+					"modele": "Loi uniforme sur [a ; b] : probabilités"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "df57a5da-c99f-472f-98d5-11ecefb6811b",
+					"modele": "Probabilité avec une loi uniforme sur [a ; b] : cas 1"
+				},
+				{
+					"templateId": "17af6860-4541-440e-ab5a-6a7e7e3a624d",
+					"modele": "Probabilité avec une loi uniforme sur [a ; b] : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'espérance d'une loi uniforme sur [a ; b]",
+			"group_name": "Loi uniforme",
+			"entrainer": [
+				{
+					"templateId": "46865530-787a-4fb4-8b43-9acd1e06d01b",
+					"modele": "Cours : la loi uniforme sur [a ; b] (choix)"
+				},
+				{
+					"templateId": "6388f183-1c3e-4c49-a7f9-808e0fcd39d8",
+					"modele": "Espérance d'une loi uniforme sur [a ; b] : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "441d7ed2-54b2-4100-a26c-25ff1913fc33",
+					"modele": "Loi uniforme sur [a ; b] : temps d'attente moyen"
+				}
+			]
+		},
+		{
+			"content": "Calculer la variance et l'écart type d'une loi uniforme sur [a ; b]",
+			"group_name": "Loi uniforme",
+			"entrainer": [
+				{
+					"templateId": "7e7533e9-9c12-4626-8310-c6061ab6d907",
+					"modele": "La variance de la loi uniforme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "dd390ae9-6048-4404-9364-7d1aaf0093a8",
+					"modele": "Calculer la variance d'une loi uniforme"
+				},
+				{
+					"templateId": "456d5ec2-9e4d-46c6-8300-1cf42221e615",
+					"modele": "Calculer l'écart type d'une loi uniforme"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret avec une loi uniforme (temps d'attente, retard)",
+			"group_name": "Loi uniforme",
+			"entrainer": [
+				{
+					"templateId": "3d3327df-4f2c-4fca-869b-e7514705b61d",
+					"modele": "Problème : temps d'attente et loi uniforme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1fbe4e46-7dbb-44fa-bd20-654a7f8d86d6",
+					"modele": "Problème de temps d'attente et loi uniforme : cas 1"
+				},
+				{
+					"templateId": "83250667-8ebd-49c7-9da7-2bba30522152",
+					"modele": "Problème de temps d'attente et loi uniforme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le paramètre d'une loi exponentielle à partir de sa densité ou de sa courbe",
+			"group_name": "Loi exponentielle",
+			"entrainer": [
+				{
+					"templateId": "ee932813-f9e4-470e-b950-43807b92cfdc",
+					"modele": "La densité de la loi exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f7f4bd9d-8b12-4889-8f09-ed1bf28bd2d3",
+					"modele": "Trouver le paramètre d'une loi exponentielle : cas 1"
+				},
+				{
+					"templateId": "cb72c461-66d0-4537-bc4a-2bd4d638bd4a",
+					"modele": "Trouver le paramètre d'une loi exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner la densité et la fonction de répartition d'une loi exponentielle",
+			"group_name": "Loi exponentielle",
+			"entrainer": [
+				{
+					"templateId": "ee932813-f9e4-470e-b950-43807b92cfdc",
+					"modele": "La densité de la loi exponentielle"
+				},
+				{
+					"templateId": "970c2469-e0d4-4da5-84f4-a4f9fc547cdf",
+					"modele": "La fonction de répartition de la loi exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "aa4b76b4-aa09-40f4-bd9a-867e8d63320c",
+					"modele": "Écrire la densité d'une loi exponentielle"
+				},
+				{
+					"templateId": "19199937-edc0-46ea-b7a6-e8e71bcc1029",
+					"modele": "Écrire la fonction de répartition d'une loi exponentielle"
+				}
+			]
+		},
+		{
+			"content": "Calculer P(X ≤ t) avec une loi exponentielle",
+			"group_name": "Loi exponentielle",
+			"entrainer": [
+				{
+					"templateId": "970c2469-e0d4-4da5-84f4-a4f9fc547cdf",
+					"modele": "La fonction de répartition de la loi exponentielle"
+				},
+				{
+					"templateId": "c6b5894c-c753-4dc4-b92b-18702b1f1f81",
+					"modele": "Loi exponentielle : probabilités"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e215cab9-3eb9-4146-87bd-4451b3a1d038",
+					"modele": "Loi exponentielle : avant une date donnée"
+				}
+			]
+		},
+		{
+			"content": "Calculer P(X > t) avec une loi exponentielle",
+			"group_name": "Loi exponentielle",
+			"entrainer": [
+				{
+					"templateId": "970c2469-e0d4-4da5-84f4-a4f9fc547cdf",
+					"modele": "La fonction de répartition de la loi exponentielle"
+				},
+				{
+					"templateId": "c6b5894c-c753-4dc4-b92b-18702b1f1f81",
+					"modele": "Loi exponentielle : probabilités"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "39782ac9-f158-4ba9-98f7-0f11dae93b95",
+					"modele": "Loi exponentielle : après une date donnée"
+				}
+			]
+		},
+		{
+			"content": "Calculer P(a ≤ X ≤ b) avec une loi exponentielle",
+			"group_name": "Loi exponentielle",
+			"entrainer": [
+				{
+					"templateId": "c6b5894c-c753-4dc4-b92b-18702b1f1f81",
+					"modele": "Loi exponentielle : probabilités"
+				},
+				{
+					"templateId": "43878348-088b-43c4-9d01-16ba67951647",
+					"modele": "Loi exponentielle, entre deux dates : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "81e85e5f-28d2-4a90-9017-f09d1bdd24a6",
+					"modele": "Loi exponentielle : entre deux dates"
+				}
+			]
+		},
+		{
+			"content": "Calculer une durée moyenne avec une loi exponentielle",
+			"group_name": "Loi exponentielle",
+			"entrainer": [
+				{
+					"templateId": "b49baba0-ba41-4982-b385-39fdb75626e0",
+					"modele": "Cours : la loi exponentielle (choix)"
+				},
+				{
+					"templateId": "9d117523-81a8-4bad-a69b-3f891d94ce77",
+					"modele": "Paramètre et durée moyenne d'une loi exponentielle : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "63ee5d66-5623-4020-9be4-babbe6df97e6",
+					"modele": "Loi exponentielle : durée moyenne"
+				}
+			]
+		},
+		{
+			"content": "Retrouver le paramètre d'une loi exponentielle quand on connait la durée moyenne",
+			"group_name": "Loi exponentielle",
+			"entrainer": [
+				{
+					"templateId": "01a856f8-fd5d-4354-a2e9-5d80d74ece45",
+					"modele": "Problème : durée de vie et loi exponentielle"
+				},
+				{
+					"templateId": "9d117523-81a8-4bad-a69b-3f891d94ce77",
+					"modele": "Paramètre et durée moyenne d'une loi exponentielle : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "907f31e6-e758-4d03-a00d-1d5dbc9feffe",
+					"modele": "Retrouver le paramètre à partir de la durée moyenne"
+				}
+			]
+		},
+		{
+			"content": "Retrouver le paramètre d'une loi exponentielle quand on connait une probabilité",
+			"group_name": "Durées de vie et absence de mémoire",
+			"entrainer": [
+				{
+					"templateId": "01a856f8-fd5d-4354-a2e9-5d80d74ece45",
+					"modele": "Problème : durée de vie et loi exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7f591d72-ecd2-4d7a-80d2-5685ab514dde",
+					"modele": "Trouver le paramètre à partir d'une probabilité : cas 1"
+				},
+				{
+					"templateId": "ae5d0e22-5803-47f1-866a-04db878357e6",
+					"modele": "Trouver le paramètre à partir d'une probabilité : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la durée au bout de laquelle une probabilité atteint une valeur donnée (demi-vie, durée médiane)",
+			"group_name": "Durées de vie et absence de mémoire",
+			"entrainer": [
+				{
+					"templateId": "01a856f8-fd5d-4354-a2e9-5d80d74ece45",
+					"modele": "Problème : durée de vie et loi exponentielle"
+				},
+				{
+					"templateId": "23d8b16f-8b23-4d20-897f-5e0e997477db",
+					"modele": "Trouver une durée à partir d'une probabilité : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "78667565-82dc-4c15-ba85-0fdcc40a1d20",
+					"modele": "Trouver une durée à partir d'une probabilité : cas 1"
+				},
+				{
+					"templateId": "dcf18bf2-755c-4b97-a6df-437df7b8f065",
+					"modele": "Trouver une durée à partir d'une probabilité : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de durer encore, quand on sait que l'appareil fonctionne déjà depuis un certain temps",
+			"group_name": "Durées de vie et absence de mémoire",
+			"entrainer": [
+				{
+					"templateId": "b49baba0-ba41-4982-b385-39fdb75626e0",
+					"modele": "Cours : la loi exponentielle (choix)"
+				},
+				{
+					"templateId": "88202a40-9bce-48f8-8c2c-6e1266e92a26",
+					"modele": "Loi exponentielle : absence de mémoire"
+				},
+				{
+					"templateId": "d9c8ea3e-34a8-4e33-9a63-c8ca0fe99c51",
+					"modele": "Durer encore, sachant la durée déjà écoulée : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "730c1b40-faa0-412a-8f23-fc894e1da164",
+					"modele": "Durer encore, sachant la durée déjà écoulée"
+				}
+			]
+		},
+		{
+			"content": "Choisir entre une loi uniforme, une loi exponentielle ou aucune des deux",
+			"group_name": "Durées de vie et absence de mémoire",
+			"entrainer": [
+				{
+					"templateId": "a0e6d56c-a421-46b7-92e4-d72b080593c3",
+					"modele": "Uniforme, exponentielle ou aucune des deux : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "778b68bb-c406-477f-952f-e59a207ad85d",
+					"modele": "Uniforme, exponentielle ou aucune des deux ? Cas 1"
+				},
+				{
+					"templateId": "7865c410-d481-434b-8673-564c0de9c0ae",
+					"modele": "Uniforme, exponentielle ou aucune des deux ? Cas 2"
+				},
+				{
+					"templateId": "1f592cb2-4f19-4aad-bfbc-2a585a05f41a",
+					"modele": "Uniforme, exponentielle ou aucune des deux ? Cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret de durée de vie avec une loi exponentielle",
+			"group_name": "Durées de vie et absence de mémoire",
+			"entrainer": [
+				{
+					"templateId": "01a856f8-fd5d-4354-a2e9-5d80d74ece45",
+					"modele": "Problème : durée de vie et loi exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "40d5ed48-65da-490d-803d-0f565e02431d",
+					"modele": "Problème de durée de vie : cas 1"
+				},
+				{
+					"templateId": "ffb7bbce-9db7-49a9-bc9d-6778475a9b98",
+					"modele": "Problème de durée de vie : cas 2"
+				}
+			]
+		}
+	]
+}

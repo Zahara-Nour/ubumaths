@@ -1,0 +1,253 @@
+{
+	"id": "f17ae1c6-f803-4e2e-9023-a8ee6a52d7ce",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Calculer combien de fois une grandeur est plus grande : cas 2",
+	"description": "Deux grandeurs dans des unités différentes.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un cheveu a une épaisseur de ${{eval:h/100;d}}~\\unit{mm}$ et un virus de ${{v}}~\\unit{nm}$.\n\nLe cheveu est $?$ fois plus épais que le virus (nombre entier).",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "4..9"
+				},
+				{
+					"name": "v",
+					"expression": "100|200"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h*10000/v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h/(100*v);d}}",
+							"label": "Unités pas converties",
+							"message": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
+						},
+						{
+							"answer": "{{eval:h*10/v;d}}",
+							"label": "Mauvais préfixe",
+							"message": "Un nanomètre est un milliardième de mètre, pas un millionième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En mètres : ${{eval:h/100;d}}~\\unit{mm}={{h}}\\times10^{-5}~\\unit{m}$ et ${{v}}~\\unit{nm}={{v}}\\times10^{-9}~\\unit{m}$.",
+					"$\\dfrac{ {{h}}\\times10^{-5} }{ {{v}}\\times10^{-9} }=\\dfrac{ {{h}} }{ {{v}} }\\times10^4={{eval:h*10000/v}}$."
+				]
+			},
+			"hint": "Écris d'abord les deux grandeurs dans la même unité, avec des puissances de $10$, puis divise."
+		},
+		{
+			"statement": "Une cellule a un diamètre de ${{c}}~\\unit{μm}$ et une molécule de ${{v}}~\\unit{nm}$.\n\nLe diamètre de la cellule est $?$ fois plus grand que celui de la molécule (nombre entier).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "10|20|30|40|50"
+				},
+				{
+					"name": "v",
+					"expression": "2|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*1000/v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/v;d}}",
+							"label": "Unités pas converties",
+							"message": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
+						},
+						{
+							"answer": "{{eval:c*10^6/v;d}}",
+							"label": "Mauvais préfixe",
+							"message": "Du micromètre au nanomètre, il n'y a que trois rangs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En mètres : ${{c}}~\\unit{μm}={{c}}\\times10^{-6}~\\unit{m}$ et ${{v}}~\\unit{nm}={{v}}\\times10^{-9}~\\unit{m}$.",
+					"$\\dfrac{ {{c}}\\times10^{-6} }{ {{v}}\\times10^{-9} }=\\dfrac{ {{c}} }{ {{v}} }\\times10^3={{eval:c/v}}\\,000$."
+				]
+			},
+			"hint": "Écris d'abord les deux grandeurs dans la même unité, avec des puissances de $10$, puis divise."
+		},
+		{
+			"statement": "Une vidéo occupe ${{g}}~\\text{Go}$ et un texte ${{t}}~\\text{ko}$. On rappelle que $1~\\text{Go}=10^9$ octets et $1~\\text{ko}=10^3$ octets.\n\nLa vidéo occupe $?$ fois plus de place que le texte (nombre entier).",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..8"
+				},
+				{
+					"name": "t",
+					"expression": "20|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:g*10^6/t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g/t;d}}",
+							"label": "Unités pas converties",
+							"message": "Les deux tailles ne sont pas dans la même unité : convertis d'abord."
+						},
+						{
+							"answer": "{{eval:g*10^3/t;d}}",
+							"label": "Mauvais préfixe",
+							"message": "Un giga-octet vaut un million de kilo-octets, pas mille."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En octets : ${{g}}~\\text{Go}={{g}}\\times10^9$ et ${{t}}~\\text{ko}={{t}}\\times10^3$.",
+					"$\\dfrac{ {{g}}\\times10^9 }{ {{t}}\\times10^3 }=\\dfrac{ {{g}} }{ {{t}} }\\times10^6={{eval:g*1000/t}}\\,000$."
+				]
+			},
+			"hint": "Écris d'abord les deux grandeurs dans la même unité, avec des puissances de $10$, puis divise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"v": "200"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unités pas converties",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"v": "200"
+			},
+			"answers": ["0.0003"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
+			}
+		},
+		{
+			"description": "Mauvais préfixe",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"v": "200"
+			},
+			"answers": ["0.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nanomètre est un milliardième de mètre, pas un millionième."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "30",
+				"v": "5"
+			},
+			"answers": ["6000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unités pas converties",
+			"variationIndex": 1,
+			"variables": {
+				"c": "30",
+				"v": "5"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis d'abord."
+			}
+		},
+		{
+			"description": "Mauvais préfixe",
+			"variationIndex": 1,
+			"variables": {
+				"c": "30",
+				"v": "5"
+			},
+			"answers": ["6000000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Du micromètre au nanomètre, il n'y a que trois rangs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"g": "4",
+				"t": "50"
+			},
+			"answers": ["80000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unités pas converties",
+			"variationIndex": 2,
+			"variables": {
+				"g": "4",
+				"t": "50"
+			},
+			"answers": ["0.08"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux tailles ne sont pas dans la même unité : convertis d'abord."
+			}
+		},
+		{
+			"description": "Mauvais préfixe",
+			"variationIndex": 2,
+			"variables": {
+				"g": "4",
+				"t": "50"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un giga-octet vaut un million de kilo-octets, pas mille."
+			}
+		}
+	]
+}

@@ -1,0 +1,217 @@
+{
+	"id": "03f04cbc-b559-4e0a-9a23-f77a5f7e4d32",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-372"
+	},
+	"title": "Donner la fonction de répartition d'une loi uniforme",
+	"description": "Écrire F(x) sur [a ; b], a non nul.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi uniforme sur $[{{a}}\\,;{{eval:a+l}}]$. On note $F$ sa fonction de répartition.\n\nPour $x$ dans $[{{a}}\\,;{{eval:a+l}}]$, $F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "l",
+					"expression": "3|4|5|7|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ x-{{a}} }{ {{l}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ x }{ {{l}} }",
+							"label": "a oublié",
+							"message": "L'intervalle commence en ${{a}}$ : $F$ doit valoir $0$ en ${{a}}$."
+						},
+						{
+							"answer": "\\dfrac{ 1 }{ {{l}} }",
+							"label": "Densité",
+							"message": "Tu as donné la densité : $F(x)$ est l'aire du rectangle à gauche de $x$."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:a+l}}-x }{ {{l}} }",
+							"label": "Contraire",
+							"message": "C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{a}}$ à $x$, la longueur est $x-{{a}}$. La longueur totale est ${{l}}$",
+					"$F(x)=\\dfrac{ x-{{a}} }{ {{l}} }$"
+				]
+			},
+			"hint": "$F(x)=P(X\\leqslant x)$ : compare la longueur de l'intervalle jusqu'à $x$ à la longueur totale."
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[-{{n}}\\,;{{m}}]$. On note $F$ sa fonction de répartition.\n\nPour $x$ dans $[-{{n}}\\,;{{m}}]$, $F(x)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..6"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ x+{{n}} }{ {{eval:n+m}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ x }{ {{eval:n+m}} }",
+							"label": "a oublié",
+							"message": "L'intervalle commence en $-{{n}}$ : $F$ doit valoir $0$ en $-{{n}}$."
+						},
+						{
+							"answer": "\\dfrac{ 1 }{ {{eval:n+m}} }",
+							"label": "Densité",
+							"message": "Tu as donné la densité : $F(x)$ est l'aire du rectangle à gauche de $x$."
+						},
+						{
+							"answer": "\\dfrac{ {{m}}-x }{ {{eval:n+m}} }",
+							"label": "Contraire",
+							"message": "C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $-{{n}}$ à $x$, la longueur est $x+{{n}}$. La longueur totale est ${{eval:n+m}}$",
+					"$F(x)=\\dfrac{ x+{{n}} }{ {{eval:n+m}} }$"
+				]
+			},
+			"hint": "$F(x)=P(X\\leqslant x)$ : compare la longueur de l'intervalle jusqu'à $x$ à la longueur totale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "3"
+			},
+			"answers": ["\\dfrac{ x-3 }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "3"
+			},
+			"answers": ["\\dfrac{ x }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle commence en $3$ : $F$ doit valoir $0$ en $3$."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "3"
+			},
+			"answers": ["\\dfrac{ 1 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la densité : $F\\left( x \\right)$ est l'aire du rectangle à gauche de $x$."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "3"
+			},
+			"answers": ["\\dfrac{ 6-x }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > x \\right)$ : $F\\left( x \\right)$ est l'aire à gauche de $x$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"m": "2"
+			},
+			"answers": ["\\dfrac{ x+1 }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"m": "2"
+			},
+			"answers": ["\\dfrac{ x }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle commence en $-1$ : $F$ doit valoir $0$ en $-1$."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"m": "2"
+			},
+			"answers": ["\\dfrac{ 1 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la densité : $F\\left( x \\right)$ est l'aire du rectangle à gauche de $x$."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"m": "2"
+			},
+			"answers": ["\\dfrac{ 2-x }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > x \\right)$ : $F\\left( x \\right)$ est l'aire à gauche de $x$."
+			}
+		}
+	]
+}

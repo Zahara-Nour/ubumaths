@@ -1,0 +1,382 @@
+{
+	"id": "e94849e6-c7f9-4627-a25a-4f1c53ec515a",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+		"point": "2-497"
+	},
+	"title": "Dire si un nombre peut être une probabilité : cas 2",
+	"description": "Dire si le résultat d'un calcul est possible, et pourquoi.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un sac contient des boules rouges et des boules vertes. Pour la probabilité de tirer une boule rouge, un élève trouve $\\dfrac{ {{n}} }{ {{d}} }$. Ce résultat est…\n\n```choix\nmelanger: non\n- possible\n- impossible, car une probabilité n'est jamais négative\n- impossible, car une probabilité ne dépasse jamais $1$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..11"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "n",
+					"expression": "eval:d+k"
+				}
+			],
+			"conditions": ["gcd(n,d) = 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Compare ce résultat à 1 : il est plus grand."
+						},
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Ce résultat n'est pas négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une probabilité est comprise entre $0$ et $1$.",
+					"${{n}}$ est plus grand que ${{d}}$ : la fraction dépasse $1$. L'élève a sans doute divisé les rouges par les vertes, au lieu du total."
+				]
+			},
+			"hint": "Compare le résultat à $0$, puis à $1$."
+		},
+		{
+			"statement": "Pour la probabilité qu'il pleuve demain, un élève trouve $-0{,}{{a}}$. Ce résultat est…\n\n```choix\nmelanger: non\n- possible\n- impossible, car une probabilité n'est jamais négative\n- impossible, car une probabilité ne dépasse jamais $1$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Ce résultat est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Ce résultat ne dépasse pas 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une probabilité est comprise entre $0$ et $1$.",
+					"$-0{,}{{a}}$ est négatif : il y a une erreur de calcul."
+				]
+			},
+			"hint": "Compare le résultat à $0$, puis à $1$."
+		},
+		{
+			"statement": "On lance un dé à six faces, numérotées de $1$ à $6$. Pour la probabilité d'obtenir un nombre plus petit que ${{m}}$, un élève trouve $1$. Ce résultat est…\n\n```choix\nmelanger: non\n- possible\n- impossible, car une probabilité n'est jamais négative\n- impossible, car une probabilité ne dépasse jamais $1$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "7..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Ce résultat n'est pas négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Une probabilité peut être égale à 1 : c'est celle d'un évènement certain."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une probabilité est comprise entre $0$ et $1$.",
+					"Toutes les faces donnent un nombre plus petit que ${{m}}$ : l'évènement est certain, sa probabilité est $1$."
+				]
+			},
+			"hint": "Compare le résultat à $0$, puis à $1$."
+		},
+		{
+			"statement": "Pour la probabilité de gagner à une loterie, un élève trouve ${{p}}\\,\\%$. Ce résultat est…\n\n```choix\nmelanger: non\n- possible\n- impossible, car une probabilité n'est jamais négative\n- impossible, car une probabilité ne dépasse jamais $1$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "101..180"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Compare ce résultat à 1 : il est plus grand."
+						},
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Ce résultat n'est pas négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une probabilité est comprise entre $0$ et $1$.",
+					"${{p}}\\,\\%={{eval:p/100;d}}$ : ce nombre dépasse $1$."
+				]
+			},
+			"hint": "Compare le résultat à $0$, puis à $1$."
+		},
+		{
+			"statement": "On tire un billet au hasard parmi les ${{N}}$ billets d'une tombola. Pour la probabilité de tirer le seul billet du gros lot, un élève trouve $\\dfrac{1}{ {{N}} }$. Ce résultat est…\n\n```choix\nmelanger: non\n- possible\n- impossible, car une probabilité n'est jamais négative\n- impossible, car une probabilité ne dépasse jamais $1$\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "200|400|500|800"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Ce résultat n'est pas négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Ce résultat ne dépasse pas 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une probabilité est comprise entre $0$ et $1$.",
+					"$\\dfrac{1}{ {{N}} }$ est très petit, mais compris entre $0$ et $1$."
+				]
+			},
+			"hint": "Compare le résultat à $0$, puis à $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"k": "3",
+				"n": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"k": "3",
+				"n": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare ce résultat à 1 : il est plus grand."
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"k": "3",
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat n'est pas négatif."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est négatif."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat ne dépasse pas 1."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat n'est pas négatif."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité peut être égale à 1 : c'est celle d'un évènement certain."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "120"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 3,
+			"variables": {
+				"p": "120"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare ce résultat à 1 : il est plus grand."
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 3,
+			"variables": {
+				"p": "120"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat n'est pas négatif."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 4,
+			"variables": {
+				"N": "500"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 4,
+			"variables": {
+				"N": "500"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat n'est pas négatif."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 4,
+			"variables": {
+				"N": "500"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat ne dépasse pas 1."
+			}
+		}
+	]
+}

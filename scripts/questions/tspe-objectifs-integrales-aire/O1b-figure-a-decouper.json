@@ -50,7 +50,8 @@
 							"label": "Triangle oublié",
 							"message": "Tu n'as compté que le rectangle de droite : ajoute l'aire du triangle de gauche."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -97,7 +98,8 @@
 							"label": "Triangle oublié",
 							"message": "Tu n'as compté que le rectangle de gauche : ajoute l'aire du triangle de droite."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -148,7 +150,8 @@
 							"label": "Rectangle sous le triangle oublié",
 							"message": "À droite, tu n'as compté que le triangle du haut : il reste un rectangle de hauteur ${{p}}$ en dessous."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -328,6 +331,46 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "À droite, tu n'as compté que le triangle du haut : il reste un rectangle de hauteur $1$ en dessous."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"h": "1",
+				"L": "3",
+				"M": "4"
+			},
+			"answers": ["5{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"L": "3",
+				"M": "3"
+			},
+			"answers": ["13{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "6",
+				"L": "3",
+				"M": "3"
+			},
+			"answers": ["13{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

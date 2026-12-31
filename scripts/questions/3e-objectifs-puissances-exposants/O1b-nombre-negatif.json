@@ -1,0 +1,195 @@
+{
+	"id": "2b788652-f623-4f7b-a7e6-c3099f55bd4e",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Calculer une puissance d'exposant négatif ou nul : cas 2",
+	"description": "Nombre négatif, exposant négatif.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$(-{{a}})^{ -3 }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ 1 }{ {{eval:a^3}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ 1 }{ {{eval:a^3}} }",
+							"label": "Erreur de signe",
+							"message": "Compte les facteurs négatifs : il y en a trois, le résultat est négatif."
+						},
+						{
+							"answer": "{{eval:-a^3}}",
+							"label": "Inverse oublié",
+							"message": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+						},
+						{
+							"answer": "{{eval:a^3}}",
+							"label": "Signe et inverse",
+							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-{{a}})^{ -3 }$ est l'inverse de $(-{{a}})^3$.",
+					"$(-{{a}})^3={{eval:-a^3}}$, donc $(-{{a}})^{ -3 }=-\\dfrac{1}{ {{eval:a^3}} }$."
+				]
+			},
+			"hint": "Calcule d'abord la puissance avec l'exposant positif, puis prends l'inverse du résultat. Les parenthèses montrent que le signe moins est répété avec le nombre."
+		},
+		{
+			"statement": "$$(-{{a}})^{ -2 }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ 1 }{ {{eval:a^2}} }",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{ 1 }{ {{eval:a^2}} }",
+							"label": "Erreur de signe",
+							"message": "Compte les facteurs négatifs : il y en a deux, le résultat est positif."
+						},
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Inverse oublié",
+							"message": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+						},
+						{
+							"answer": "{{eval:-a^2}}",
+							"label": "Signe et inverse",
+							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-{{a}})^{ -2 }$ est l'inverse de $(-{{a}})^2$.",
+					"$(-{{a}})^2={{eval:a^2}}$, donc $(-{{a}})^{ -2 }=\\dfrac{1}{ {{eval:a^2}} }$."
+				]
+			},
+			"hint": "Calcule d'abord la puissance avec l'exposant positif, puis prends l'inverse du résultat. Les parenthèses montrent que le signe moins est répété avec le nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-\\frac{ 1 }{ 8 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\frac{ 1 }{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les facteurs négatifs : il y en a trois, le résultat est négatif."
+			}
+		},
+		{
+			"description": "Inverse oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+			}
+		},
+		{
+			"description": "Signe et inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{ 1 }{ 9 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-\\frac{ 1 }{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les facteurs négatifs : il y en a deux, le résultat est positif."
+			}
+		},
+		{
+			"description": "Inverse oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+			}
+		},
+		{
+			"description": "Signe et inverse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+			}
+		}
+	]
+}

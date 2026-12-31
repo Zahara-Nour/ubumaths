@@ -1,0 +1,169 @@
+{
+	"migration": "supabase/migrations/20261231000417_questions_tcomp_objectifs_ajustement_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "8edc033d-18be-4297-bdb2-10a8a826860e",
+			"title": "Déterminer un coefficient de corrélation",
+			"fichier": "tcomp-objectifs-ajustement-correlation/O05-a-la-calculatrice.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "coefficient de corrélation",
+			"points": ["TCOMP-322"]
+		},
+		{
+			"id": "4c6c7760-586f-4f91-ac55-804a934f8daf",
+			"title": "Associer un nuage à son coefficient de corrélation",
+			"fichier": "tcomp-objectifs-ajustement-correlation/O06-nuage-et-valeur.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "coefficient de corrélation",
+			"points": ["TCOMP-322"]
+		},
+		{
+			"id": "5815f81c-57f8-4acf-a984-ad0ceaf5f949",
+			"title": "Interpréter un coefficient de corrélation : cas 1",
+			"fichier": "tcomp-objectifs-ajustement-correlation/O07a-ce-que-dit-r.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "coefficient de corrélation",
+			"points": ["TCOMP-322"]
+		},
+		{
+			"id": "c5dd9724-a1be-410e-aeb8-c5904b0300fc",
+			"title": "Interpréter un coefficient de corrélation : cas 2",
+			"fichier": "tcomp-objectifs-ajustement-correlation/O07b-comparer-des-series.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "coefficient de corrélation",
+			"points": ["TCOMP-322"]
+		},
+		{
+			"id": "a23661ce-76bd-4a9f-abdb-551ce68eeb4b",
+			"title": "Distinguer une corrélation d'un lien de cause à effet",
+			"fichier": "tcomp-objectifs-ajustement-correlation/O08-correlation-ou-cause.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "coefficient de corrélation",
+			"points": ["TCOMP-322"]
+		},
+		{
+			"id": "1240da66-86ce-4300-a96a-121ff4217832",
+			"title": "Calculer la somme des carrés des écarts",
+			"fichier": "tcomp-objectifs-ajustement-droite/O09-somme-des-carres.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-321"]
+		},
+		{
+			"id": "851a971f-22f6-45dd-920b-208a8e97fca2",
+			"title": "Choisir la meilleure droite au sens des moindres carrés",
+			"fichier": "tcomp-objectifs-ajustement-droite/O10-la-meilleure-droite.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-321"]
+		},
+		{
+			"id": "1d8631fd-870a-4ea7-a857-da3553deb16e",
+			"title": "Déterminer la droite des moindres carrés",
+			"fichier": "tcomp-objectifs-ajustement-droite/O11-droite-des-moindres-carres.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-327"]
+		},
+		{
+			"id": "dde855b2-29bf-4fba-a29c-13f827c68faf",
+			"title": "Déterminer la droite des moindres carrés, puis prévoir",
+			"fichier": "tcomp-objectifs-ajustement-droite/O18-ajuster-puis-prevoir.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-328"]
+		},
+		{
+			"id": "8fd29e7f-cccb-4297-bb68-3768de2d4b4d",
+			"title": "Choisir un changement de variable : cas 1",
+			"fichier": "tcomp-objectifs-ajustement-variable/O19a-trois-nuages.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "0ebfc047-2008-4ba3-ad78-524d1a645eab",
+			"title": "Choisir un changement de variable : cas 2",
+			"fichier": "tcomp-objectifs-ajustement-variable/O19b-quatre-coefficients.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "afdbbe31-e342-4db5-85d2-2d0cc9f1f844",
+			"title": "Calculer les valeurs d'une nouvelle variable",
+			"fichier": "tcomp-objectifs-ajustement-variable/O20-nouvelle-variable.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "a2386441-d64d-4704-a851-0f78616c85db",
+			"title": "Exprimer y en fonction de x après un ajustement de ln(y)",
+			"fichier": "tcomp-objectifs-ajustement-variable/O21-revenir-a-y.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "68efae3b-f6dd-4c78-a093-6a9b11c6e457",
+			"title": "Estimer une valeur après un changement de variable : cas 1",
+			"fichier": "tcomp-objectifs-ajustement-variable/O22a-logarithme.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "e1fb2d2d-f9f6-4cb0-bf58-d5ea84b67be8",
+			"title": "Estimer une valeur après un changement de variable : cas 2",
+			"fichier": "tcomp-objectifs-ajustement-variable/O22b-carre-ou-inverse.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "b0dacd94-7a59-44dd-89db-cf91816160c5",
+			"title": "Déterminer quand une valeur est dépassée, ajustement exponentiel : cas 1",
+			"fichier": "tcomp-objectifs-ajustement-variable/O23a-quantite-qui-augmente.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "9531f2c0-fc31-427c-ac3f-2f8ab9ef3e75",
+			"title": "Déterminer quand une valeur est dépassée, ajustement exponentiel : cas 2",
+			"fichier": "tcomp-objectifs-ajustement-variable/O23b-quantite-qui-diminue.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "3ce041ef-8ed4-4e71-a13c-c051e2443252",
+			"title": "Déterminer un ajustement exponentiel, puis prévoir",
+			"fichier": "tcomp-objectifs-ajustement-variable/O24-ajustement-exponentiel.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

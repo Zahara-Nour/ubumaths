@@ -1,0 +1,637 @@
+{
+	"id": "46762c24-9f19-47ec-b186-751e16089c88",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Construire le tableau d'effectifs d'un test : cas 2",
+	"description": "Alerte, contrôle : le pourcentage d'alertes à tort est donné.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une banque estime que ${{p}}\\,\\%$ des achats sont des fraudes. Son logiciel donne l'alerte pour ${{s}}\\,\\%$ des fraudes, et à tort pour ${{w}}\\,\\%$ des achats honnêtes. On imagine $10\\,000$ achats.\n\n```tableau-croise\nlignes: Fraudes ; Honnêtes\ncolonnes: Alerte ; Rien\nFraudes = {{vp}} ; {{fn}}\nHonnêtes = {{fp}} ; {{vn}}\ncoin: Achats \\ Logiciel\nmasquer: Fraudes/Alerte ; Fraudes/Rien ; Fraudes/Total ; Honnêtes/Alerte ; Honnêtes/Rien ; Honnêtes/Total ; Total/Alerte ; Total/Rien ; Total/Total\n```\n\nComplète le tableau.\n\nFraudes avec alerte : $?$\n\nAchats honnêtes avec alerte : $?$\n\nTotal des alertes : $?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "s",
+					"expression": "80..98"
+				},
+				{
+					"name": "t",
+					"expression": "85..97"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:p*s"
+				},
+				{
+					"name": "fn",
+					"expression": "eval:p*(100-s)"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:(100-p)*(100-t)"
+				},
+				{
+					"name": "vn",
+					"expression": "eval:(100-p)*t"
+				},
+				{
+					"name": "w",
+					"expression": "eval:100-t"
+				}
+			],
+			"conditions": [
+				"s != t",
+				"s+t != 180",
+				"fp != vp",
+				"fp != fn",
+				"100*p != fp",
+				"100*p != 10000-100*t"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{vp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*s}}",
+							"label": "Pourcentage pris sur le total",
+							"message": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+						},
+						{
+							"answer": "{{eval:100*p}}",
+							"label": "Total de la ligne",
+							"message": "C'est l'effectif total de ce groupe : prends-en le pourcentage."
+						},
+						{
+							"answer": "{{fn}}",
+							"label": "Autre colonne",
+							"message": "Tu as compté les achats sans alerte du même groupe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{fp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*(100-t)}}",
+							"label": "Pourcentage pris sur le total",
+							"message": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+						},
+						{
+							"answer": "{{vn}}",
+							"label": "Autre colonne",
+							"message": "Ce sont les achats honnêtes sans alerte : l'énoncé donne le pourcentage d'alertes."
+						},
+						{
+							"answer": "{{eval:p*(100-t)}}",
+							"label": "Mauvais groupe",
+							"message": "Tu as pris le pourcentage du mauvais groupe : il porte sur les achats honnêtes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:vp+fp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{vp}}",
+							"label": "Une seule ligne",
+							"message": "Ajoute les alertes qui viennent de l'autre groupe."
+						},
+						{
+							"answer": "{{eval:fn+vn}}",
+							"label": "Autre colonne",
+							"message": "C'est le nombre total : les achats sans alerte."
+						},
+						{
+							"answer": "{{eval:100*p}}",
+							"label": "Total de la ligne",
+							"message": "C'est le nombre total : les fraudes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux groupes : ${{p}}\\,\\%$ de $10\\,000$, soit ${{eval:100*p}}$, et les autres, soit ${{eval:10000-100*p}}$.",
+					"Fraudes avec alerte : ${{s}}\\,\\%$ de ${{eval:100*p}}$, soit ${{vp}}$.",
+					"Achats honnêtes avec alerte : ${{w}}\\,\\%$ de ${{eval:10000-100*p}}$, soit ${{fp}}$.",
+					"```tableau-croise\nlignes: Fraudes ; Honnêtes\ncolonnes: Alerte ; Rien\nFraudes = {{vp}} ; {{fn}}\nHonnêtes = {{fp}} ; {{vn}}\ncoin: Achats \\ Logiciel\n```"
+				]
+			},
+			"hint": "Calcule d'abord les deux groupes, puis applique à chacun son pourcentage."
+		},
+		{
+			"statement": "Dans un aéroport, ${{p}}\\,\\%$ des valises contiennent un objet interdit. Le portique sonne pour ${{s}}\\,\\%$ de ces valises, et à tort pour ${{w}}\\,\\%$ des autres. On imagine $10\\,000$ valises.\n\n```tableau-croise\nlignes: Interdites ; Autorisées\ncolonnes: Sonne ; Rien\nInterdites = {{vp}} ; {{fn}}\nAutorisées = {{fp}} ; {{vn}}\ncoin: Valises \\ Portique\nmasquer: Interdites/Sonne ; Interdites/Rien ; Interdites/Total ; Autorisées/Sonne ; Autorisées/Rien ; Autorisées/Total ; Total/Sonne ; Total/Rien ; Total/Total\n```\n\nComplète le tableau.\n\nInterdites, le portique sonne : $?$\n\nAutorisées, le portique sonne : $?$\n\nTotal des valises qui sonnent : $?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "s",
+					"expression": "80..98"
+				},
+				{
+					"name": "t",
+					"expression": "85..97"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:p*s"
+				},
+				{
+					"name": "fn",
+					"expression": "eval:p*(100-s)"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:(100-p)*(100-t)"
+				},
+				{
+					"name": "vn",
+					"expression": "eval:(100-p)*t"
+				},
+				{
+					"name": "w",
+					"expression": "eval:100-t"
+				}
+			],
+			"conditions": [
+				"s != t",
+				"s+t != 180",
+				"fp != vp",
+				"fp != fn",
+				"100*p != fp",
+				"100*p != 10000-100*t"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{vp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*s}}",
+							"label": "Pourcentage pris sur le total",
+							"message": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+						},
+						{
+							"answer": "{{eval:100*p}}",
+							"label": "Total de la ligne",
+							"message": "C'est l'effectif total de ce groupe : prends-en le pourcentage."
+						},
+						{
+							"answer": "{{fn}}",
+							"label": "Autre colonne",
+							"message": "Tu as compté les valises qui ne sonnent pas du même groupe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{fp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*(100-t)}}",
+							"label": "Pourcentage pris sur le total",
+							"message": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+						},
+						{
+							"answer": "{{vn}}",
+							"label": "Autre colonne",
+							"message": "Ce sont les valises autorisées qui ne sonnent pas : l'énoncé donne le pourcentage de celles qui sonnent."
+						},
+						{
+							"answer": "{{eval:p*(100-t)}}",
+							"label": "Mauvais groupe",
+							"message": "Tu as pris le pourcentage du mauvais groupe : il porte sur les valises autorisées."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:vp+fp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{vp}}",
+							"label": "Une seule ligne",
+							"message": "Ajoute les valises qui sonnent qui viennent de l'autre groupe."
+						},
+						{
+							"answer": "{{eval:fn+vn}}",
+							"label": "Autre colonne",
+							"message": "C'est le nombre total : les valises qui ne sonnent pas."
+						},
+						{
+							"answer": "{{eval:100*p}}",
+							"label": "Total de la ligne",
+							"message": "C'est le nombre total : les valises interdites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux groupes : ${{p}}\\,\\%$ de $10\\,000$, soit ${{eval:100*p}}$, et les autres, soit ${{eval:10000-100*p}}$.",
+					"Interdites, le portique sonne : ${{s}}\\,\\%$ de ${{eval:100*p}}$, soit ${{vp}}$.",
+					"Autorisées, le portique sonne : ${{w}}\\,\\%$ de ${{eval:10000-100*p}}$, soit ${{fp}}$.",
+					"```tableau-croise\nlignes: Interdites ; Autorisées\ncolonnes: Sonne ; Rien\nInterdites = {{vp}} ; {{fn}}\nAutorisées = {{fp}} ; {{vn}}\ncoin: Valises \\ Portique\n```"
+				]
+			},
+			"hint": "Calcule d'abord les deux groupes, puis applique à chacun son pourcentage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820",
+				"w": "10"
+			},
+			"answers": ["190", "980", "1170"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage pris sur le total",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820",
+				"w": "10"
+			},
+			"answers": ["9500", "980", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820",
+				"w": "10"
+			},
+			"answers": ["200", "980", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif total de ce groupe : prends-en le pourcentage."
+			}
+		},
+		{
+			"description": "Autre colonne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820",
+				"w": "10"
+			},
+			"answers": ["10", "980", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les achats sans alerte du même groupe."
+			}
+		},
+		{
+			"description": "Pourcentage pris sur le total",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820",
+				"w": "10"
+			},
+			"answers": ["190", "1000", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+			}
+		},
+		{
+			"description": "Autre colonne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820",
+				"w": "10"
+			},
+			"answers": ["190", "8820", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les achats honnêtes sans alerte : l'énoncé donne le pourcentage d'alertes."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820",
+				"w": "10"
+			},
+			"answers": ["190", "20", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage du mauvais groupe : il porte sur les achats honnêtes."
+			}
+		},
+		{
+			"description": "Une seule ligne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820",
+				"w": "10"
+			},
+			"answers": ["190", "980", "190"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les alertes qui viennent de l'autre groupe."
+			}
+		},
+		{
+			"description": "Autre colonne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820",
+				"w": "10"
+			},
+			"answers": ["190", "980", "8830"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total : les achats sans alerte."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820",
+				"w": "10"
+			},
+			"answers": ["190", "980", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total : les fraudes."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118",
+				"w": "6"
+			},
+			"answers": ["270", "582", "852"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage pris sur le total",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118",
+				"w": "6"
+			},
+			"answers": ["9000", "582", "852"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118",
+				"w": "6"
+			},
+			"answers": ["300", "582", "852"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif total de ce groupe : prends-en le pourcentage."
+			}
+		},
+		{
+			"description": "Autre colonne",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118",
+				"w": "6"
+			},
+			"answers": ["30", "582", "852"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les valises qui ne sonnent pas du même groupe."
+			}
+		},
+		{
+			"description": "Pourcentage pris sur le total",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118",
+				"w": "6"
+			},
+			"answers": ["270", "600", "852"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+			}
+		},
+		{
+			"description": "Autre colonne",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118",
+				"w": "6"
+			},
+			"answers": ["270", "9118", "852"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valises autorisées qui ne sonnent pas : l'énoncé donne le pourcentage de celles qui sonnent."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118",
+				"w": "6"
+			},
+			"answers": ["270", "18", "852"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage du mauvais groupe : il porte sur les valises autorisées."
+			}
+		},
+		{
+			"description": "Une seule ligne",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118",
+				"w": "6"
+			},
+			"answers": ["270", "582", "270"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les valises qui sonnent qui viennent de l'autre groupe."
+			}
+		},
+		{
+			"description": "Autre colonne",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118",
+				"w": "6"
+			},
+			"answers": ["270", "582", "9148"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total : les valises qui ne sonnent pas."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118",
+				"w": "6"
+			},
+			"answers": ["270", "582", "300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total : les valises interdites."
+			}
+		}
+	]
+}

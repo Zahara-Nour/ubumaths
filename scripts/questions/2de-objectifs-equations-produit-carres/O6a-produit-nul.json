@@ -1,0 +1,237 @@
+{
+	"id": "ae04a28c-a645-454e-8f41-1a9adfe23ed4",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "2-267"
+	},
+	"title": "Résoudre une équation produit nul : cas 1",
+	"description": "Deux facteurs du premier degré.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$({{a}}x{{b;+}})(x{{d;+}})=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["b-a*d != 0", "b != d", "b+a*d != 0", "b/a+d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-b/a}} ; {{eval:-d}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:b/a}} ; {{d}} \\}",
+							"label": "Signes",
+							"message": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+						},
+						{
+							"answer": "\\{ {{eval:-b/a}} \\}",
+							"label": "Un facteur oublié",
+							"message": "Un produit est nul si l'un ou l'autre de ses facteurs est nul : chaque facteur donne une solution."
+						},
+						{
+							"answer": "\\{ {{eval:-b}} ; {{eval:-d}} \\}",
+							"label": "Division oubliée",
+							"message": "Tu as écrit que chaque facteur vaut $0$ : il reste à diviser par le nombre qui multiplie $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{b;+}}=0$ ou $x{{d;+}}=0$.",
+					"Donc $x={{eval:-b/a}}$ ou $x={{eval:-d}}$.",
+					"$S=\\{ {{eval:-b/a}} ; {{eval:-d}} \\}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		},
+		{
+			"statement": "$$({{a}}x{{b;+}})({{c}}x{{d;+}})=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["b*c-a*d != 0", "b != d", "b*c+a*d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-b/a}} ; {{eval:-d/c}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:b/a}} ; {{eval:d/c}} \\}",
+							"label": "Signes",
+							"message": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+						},
+						{
+							"answer": "\\{ {{eval:-b/a}} \\}",
+							"label": "Un facteur oublié",
+							"message": "Un produit est nul si l'un ou l'autre de ses facteurs est nul : chaque facteur donne une solution."
+						},
+						{
+							"answer": "\\{ {{eval:-b}} ; {{eval:-d}} \\}",
+							"label": "Division oubliée",
+							"message": "Tu as écrit que chaque facteur vaut $0$ : il reste à diviser par le nombre qui multiplie $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{b;+}}=0$ ou ${{c}}x{{d;+}}=0$.",
+					"Donc $x={{eval:-b/a}}$ ou $x={{eval:-d/c}}$.",
+					"$S=\\{ {{eval:-b/a}} ; {{eval:-d/c}} \\}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"d": "3"
+			},
+			"answers": ["\\{ \\frac{1}{2} ; -3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"d": "3"
+			},
+			"answers": ["\\{ -\\frac{1}{2} ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+			}
+		},
+		{
+			"description": "Un facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"d": "3"
+			},
+			"answers": ["\\{ \\frac{1}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit est nul si l'un ou l'autre de ses facteurs est nul : chaque facteur donne une solution."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"d": "3"
+			},
+			"answers": ["\\{ 1 ; -3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit que chaque facteur vaut $0$ : il reste à diviser par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "-2",
+				"d": "7"
+			},
+			"answers": ["\\{ -\\frac{5}{3} ; \\frac{7}{2} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "-2",
+				"d": "7"
+			},
+			"answers": ["\\{ \\frac{5}{3} ; -\\frac{7}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+			}
+		},
+		{
+			"description": "Un facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "-2",
+				"d": "7"
+			},
+			"answers": ["\\{ -\\frac{5}{3} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit est nul si l'un ou l'autre de ses facteurs est nul : chaque facteur donne une solution."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "-2",
+				"d": "7"
+			},
+			"answers": ["\\{ -5 ; -7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit que chaque facteur vaut $0$ : il reste à diviser par le nombre qui multiplie $x$."
+			}
+		}
+	]
+}

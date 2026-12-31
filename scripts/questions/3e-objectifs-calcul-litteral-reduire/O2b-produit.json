@@ -1,0 +1,116 @@
+{
+	"id": "6a91b4de-743c-4f42-bd71-cf096f5033bb",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "3-012"
+	},
+	"title": "Réduire un produit : cas 2 (3e)",
+	"description": "Deux lettres.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Réduis.",
+	"variations": [
+		{
+			"statement": "$$-{{m}}ab\\times{{n}}b=?$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{eval:m*n}}ab^2",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:m*n}}ab",
+							"label": "Un facteur b oublié",
+							"message": "La lettre $b$ apparaît dans les deux facteurs."
+						},
+						{
+							"answer": "-{{eval:2*m*n}}ab",
+							"label": "b × b = 2b",
+							"message": "Un nombre multiplié par lui-même donne son carré, pas son double."
+						},
+						{
+							"answer": "{{eval:m*n}}ab^2",
+							"label": "Erreur de signe",
+							"message": "Compte les facteurs négatifs pour trouver le signe du produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres : $-{{m}}\\times{{n}}=-{{eval:m*n}}$.",
+					"Les lettres : $ab\\times b=ab^2$.",
+					"Le résultat est $-{{eval:m*n}}ab^2$."
+				]
+			},
+			"hint": "Dans un produit, multiplie les nombres entre eux, puis les lettres entre elles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "2"
+			},
+			"answers": ["-8ab^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un facteur b oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "2"
+			},
+			"answers": ["-8ab"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre $b$ apparaît dans les deux facteurs."
+			}
+		},
+		{
+			"description": "b × b = 2b",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "2"
+			},
+			"answers": ["-16ab"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre multiplié par lui-même donne son carré, pas son double."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "2"
+			},
+			"answers": ["8ab^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les facteurs négatifs pour trouver le signe du produit."
+			}
+		}
+	]
+}

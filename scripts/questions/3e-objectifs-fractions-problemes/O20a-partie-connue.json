@@ -1,0 +1,212 @@
+{
+	"id": "0ba0fb3e-bfac-48ab-8663-52c25c4f0a91",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "3-003"
+	},
+	"title": "Retrouver une quantité quand on en connaît une fraction : cas 1",
+	"description": "On connaît la partie.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ d'une corde mesurent ${{N}}$ mètres.\n\nLa corde entière mesure $?$ mètres.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*a"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"a < b",
+				"(k*b) - (N*a/b) != 0",
+				"(k*b) - (k) != 0",
+				"(N*a/b) - (k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N*a/b}}",
+							"label": "Produit au lieu de la division",
+							"message": "Tu as pris une fraction de la quantité donnée : la quantité cherchée est plus grande."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Une seule part",
+							"message": "C'est la valeur d'une seule part : le tout en compte ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ parts valent ${{N}}$, donc une part vaut ${{N}}\\div{{a}}={{k}}$.",
+					"Le tout compte ${{b}}$ parts : ${{b}}\\times{{k}}={{eval:k*b}}$."
+				]
+			},
+			"hint": "Cherche d'abord la valeur d'une seule part."
+		},
+		{
+			"statement": "Lou a lu ${{N}}$ pages : ce sont les $\\dfrac{ {{a}} }{ {{b}} }$ de son livre.\n\nLe livre compte $?$ pages.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*a"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"a < b",
+				"(k*b) - (N*a/b) != 0",
+				"(k*b) - (k) != 0",
+				"(N*a/b) - (k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N*a/b}}",
+							"label": "Produit au lieu de la division",
+							"message": "Tu as pris une fraction de la quantité donnée : la quantité cherchée est plus grande."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Une seule part",
+							"message": "C'est la valeur d'une seule part : le tout en compte ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ parts valent ${{N}}$, donc une part vaut ${{N}}\\div{{a}}={{k}}$.",
+					"Le tout compte ${{b}}$ parts : ${{b}}\\times{{k}}={{eval:k*b}}$."
+				]
+			},
+			"hint": "Cherche d'abord la valeur d'une seule part."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "6",
+				"N": "12"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu de la division",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "6",
+				"N": "12"
+			},
+			"answers": ["\\frac{24}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une fraction de la quantité donnée : la quantité cherchée est plus grande."
+			}
+		},
+		{
+			"description": "Une seule part",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "6",
+				"N": "12"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur d'une seule part : le tout en compte $5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "14",
+				"N": "42"
+			},
+			"answers": ["112"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu de la division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "14",
+				"N": "42"
+			},
+			"answers": ["\\frac{63}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une fraction de la quantité donnée : la quantité cherchée est plus grande."
+			}
+		},
+		{
+			"description": "Une seule part",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "14",
+				"N": "42"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur d'une seule part : le tout en compte $8$."
+			}
+		}
+	]
+}

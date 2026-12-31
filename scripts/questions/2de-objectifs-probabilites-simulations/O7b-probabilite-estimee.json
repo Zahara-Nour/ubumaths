@@ -1,0 +1,349 @@
+{
+	"id": "a57e03f2-9faf-4672-96b4-84e14942919d",
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > fluctuation",
+		"point": "2-389"
+	},
+	"title": "Prévoir combien de fois un évènement se produira : cas 2",
+	"description": "La probabilité s'estime d'abord par une fréquence.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une usine a contrôlé $2\\,000$ pièces : ${{eval:20*m}}$ avaient un défaut. Elle en fabrique maintenant ${{M}}$ autres.\n\nElle peut s'attendre à environ $?$ pièces avec un défaut.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "3..9"
+				},
+				{
+					"name": "M",
+					"expression": "eval:1000*u"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:M*m/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:20*m}}",
+							"label": "Effectif recopié",
+							"message": "C'est le nombre de défauts sur les pièces contrôlées : le nombre de pièces a changé."
+						},
+						{
+							"answer": "{{eval:M-M*m/100}}",
+							"label": "Pièces sans défaut",
+							"message": "C'est le nombre de pièces sans défaut attendu."
+						},
+						{
+							"answer": "{{eval:20*m+M-2000}}",
+							"label": "Différence ajoutée",
+							"message": "Les pièces en plus ne sont pas toutes défectueuses : utilise la fréquence des défauts."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Fréquence des défauts : $\\dfrac{ {{eval:20*m}} }{2\\,000}={{eval:m/100;d}}$.",
+					"${{M}}\\times{{eval:m/100;d}}={{eval:M*m/100}}$."
+				]
+			},
+			"hint": "Estime d'abord la probabilité par la fréquence observée."
+		},
+		{
+			"statement": "Un archer a tiré $200$ flèches : ${{eval:2*m}}$ ont atteint le centre de la cible. Il en tire ${{M}}$ autres dans les mêmes conditions.\n\nOn peut s'attendre à ce qu'environ $?$ flèches atteignent le centre.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "15..45"
+				},
+				{
+					"name": "u",
+					"expression": "3..9"
+				},
+				{
+					"name": "M",
+					"expression": "eval:100*u"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*m}}",
+							"label": "Effectif recopié",
+							"message": "C'est le résultat de la première série : le nombre de flèches a changé."
+						},
+						{
+							"answer": "{{eval:M/2}}",
+							"label": "Une chance sur deux",
+							"message": "Les deux issues n'ont pas forcément la même chance : sers-toi des résultats observés."
+						},
+						{
+							"answer": "{{eval:M-u*m}}",
+							"label": "Flèches manquées",
+							"message": "C'est le nombre de flèches qui n'atteindraient pas le centre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Fréquence des flèches au centre : $\\dfrac{ {{eval:2*m}} }{200}={{eval:m/100;d}}$.",
+					"${{M}}\\times{{eval:m/100;d}}={{eval:u*m}}$."
+				]
+			},
+			"hint": "Estime d'abord la probabilité par la fréquence observée."
+		},
+		{
+			"statement": "Un restaurant a servi ${{N}}$ clients : ${{k}}$ ont pris un dessert. La semaine prochaine, il attend ${{M}}$ clients.\n\nIl peut prévoir environ $?$ desserts.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "400|500"
+				},
+				{
+					"name": "m",
+					"expression": "30..75"
+				},
+				{
+					"name": "k",
+					"expression": "eval:N*m/100"
+				},
+				{
+					"name": "u",
+					"expression": "6..12"
+				},
+				{
+					"name": "M",
+					"expression": "eval:100*u"
+				}
+			],
+			"conditions": ["m != 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Effectif recopié",
+							"message": "C'est le nombre de desserts déjà servis : le nombre de clients a changé."
+						},
+						{
+							"answer": "{{eval:k+M-N}}",
+							"label": "Différence ajoutée",
+							"message": "Les clients en plus ne prendront pas tous un dessert : utilise la fréquence."
+						},
+						{
+							"answer": "{{eval:M-u*m}}",
+							"label": "Clients sans dessert",
+							"message": "C'est le nombre de clients sans dessert attendu."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Fréquence des desserts : $\\dfrac{ {{k}} }{ {{N}} }={{eval:m/100;d}}$.",
+					"${{M}}\\times{{eval:m/100;d}}={{eval:u*m}}$."
+				]
+			},
+			"hint": "Estime d'abord la probabilité par la fréquence observée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"u": "5",
+				"M": "5000"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"u": "5",
+				"M": "5000"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de défauts sur les pièces contrôlées : le nombre de pièces a changé."
+			}
+		},
+		{
+			"description": "Pièces sans défaut",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"u": "5",
+				"M": "5000"
+			},
+			"answers": ["4850"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de pièces sans défaut attendu."
+			}
+		},
+		{
+			"description": "Différence ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"u": "5",
+				"M": "5000"
+			},
+			"answers": ["3060"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les pièces en plus ne sont pas toutes défectueuses : utilise la fréquence des défauts."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "32",
+				"u": "6",
+				"M": "600"
+			},
+			"answers": ["192"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "32",
+				"u": "6",
+				"M": "600"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le résultat de la première série : le nombre de flèches a changé."
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 1,
+			"variables": {
+				"m": "32",
+				"u": "6",
+				"M": "600"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux issues n'ont pas forcément la même chance : sers-toi des résultats observés."
+			}
+		},
+		{
+			"description": "Flèches manquées",
+			"variationIndex": 1,
+			"variables": {
+				"m": "32",
+				"u": "6",
+				"M": "600"
+			},
+			"answers": ["408"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de flèches qui n'atteindraient pas le centre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"N": "400",
+				"m": "45",
+				"u": "9",
+				"k": "180",
+				"M": "900"
+			},
+			"answers": ["405"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 2,
+			"variables": {
+				"N": "400",
+				"m": "45",
+				"u": "9",
+				"k": "180",
+				"M": "900"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de desserts déjà servis : le nombre de clients a changé."
+			}
+		},
+		{
+			"description": "Différence ajoutée",
+			"variationIndex": 2,
+			"variables": {
+				"N": "400",
+				"m": "45",
+				"u": "9",
+				"k": "180",
+				"M": "900"
+			},
+			"answers": ["680"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les clients en plus ne prendront pas tous un dessert : utilise la fréquence."
+			}
+		},
+		{
+			"description": "Clients sans dessert",
+			"variationIndex": 2,
+			"variables": {
+				"N": "400",
+				"m": "45",
+				"u": "9",
+				"k": "180",
+				"M": "900"
+			},
+			"answers": ["495"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de clients sans dessert attendu."
+			}
+		}
+	]
+}

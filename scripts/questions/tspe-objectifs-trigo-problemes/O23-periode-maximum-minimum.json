@@ -40,7 +40,8 @@
 							"label": "Facteur 2 oublié",
 							"message": "La période est $\\dfrac{2\\pi}{\\omega}$ : il manque le facteur $2$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:a+b}}",
@@ -60,7 +61,8 @@
 							"label": "Minimum",
 							"message": "C'est le minimum."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:a-b}}",
@@ -75,7 +77,8 @@
 							"label": "Maximum",
 							"message": "C'est le maximum."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -113,7 +116,8 @@
 							"label": "Facteur 2 oublié",
 							"message": "La période est $\\dfrac{2\\pi}{\\omega}$ : il manque le facteur $2$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:a+b}}",
@@ -133,7 +137,8 @@
 							"label": "Minimum",
 							"message": "C'est le minimum."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:a-b}}",
@@ -148,7 +153,8 @@
 							"label": "Maximum",
 							"message": "C'est le maximum."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -182,7 +188,8 @@
 							"label": "Facteur 2 oublié",
 							"message": "La période est $\\dfrac{2\\pi}{\\omega}$ : il manque le facteur $2$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:a+b}}",
@@ -202,7 +209,8 @@
 							"label": "Minimum",
 							"message": "C'est le minimum."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:a-b}}",
@@ -217,7 +225,8 @@
 							"label": "Maximum",
 							"message": "C'est le maximum."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -255,7 +264,8 @@
 							"label": "Facteur 2 oublié",
 							"message": "La période est $\\dfrac{2\\pi}{\\omega}$ : il manque le facteur $2$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:a+b}}",
@@ -275,7 +285,8 @@
 							"label": "Minimum",
 							"message": "C'est le minimum."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:a-b}}",
@@ -290,7 +301,8 @@
 							"label": "Maximum",
 							"message": "C'est le maximum."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -683,6 +695,19 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est le maximum."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "6",
+				"k": "5"
+			},
+			"answers": ["0{,}4", "26", "14"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

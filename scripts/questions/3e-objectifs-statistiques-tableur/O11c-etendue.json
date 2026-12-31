@@ -1,0 +1,462 @@
+{
+	"id": "532618ff-3d69-43bf-8288-cc9b9f0876fd",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "3-032"
+	},
+	"title": "Trouver le nombre affiché par une formule de tableur : cas 3",
+	"description": "Une formule MAX − MIN.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici, dans une feuille de calcul, le temps de lecture de Lina chaque jour de la semaine, en minutes.\n\n|   | A | B |\n| --- | --- | --- |\n| 1 | Jour | Durée |\n| 2 | Lundi | {{v1}} |\n| 3 | Mardi | {{v2}} |\n| 4 | Mercredi | {{v3}} |\n| 5 | Jeudi | {{v4}} |\n| 6 | Vendredi | {{v5}} |\n| 7 | Samedi | {{v6}} |\n| 8 | Dimanche | {{v7}} |\n| 9 | Étendue | … |\n\nOn écrit « =MAX(B2:B8)-MIN(B2:B8) » dans la cellule B9. Le nombre affiché est $?$.",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "10..20"
+				},
+				{
+					"name": "d2",
+					"expression": "2|3|5|8|10"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+d2"
+				},
+				{
+					"name": "d3",
+					"expression": "2|3|5|8|10"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+d3"
+				},
+				{
+					"name": "d4",
+					"expression": "2|3|5|8|10"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+d4"
+				},
+				{
+					"name": "d5",
+					"expression": "2|3|5|8|10"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+d5"
+				},
+				{
+					"name": "d6",
+					"expression": "2|3|5|8|10"
+				},
+				{
+					"name": "x6",
+					"expression": "eval:x5+d6"
+				},
+				{
+					"name": "d7",
+					"expression": "2|3|5|8|10"
+				},
+				{
+					"name": "x7",
+					"expression": "eval:x6+d7"
+				},
+				{
+					"name": "v1",
+					"expression": "eval:x5"
+				},
+				{
+					"name": "v2",
+					"expression": "eval:x2"
+				},
+				{
+					"name": "v3",
+					"expression": "eval:x7"
+				},
+				{
+					"name": "v4",
+					"expression": "eval:x6"
+				},
+				{
+					"name": "v5",
+					"expression": "eval:x1"
+				},
+				{
+					"name": "v6",
+					"expression": "eval:x4"
+				},
+				{
+					"name": "v7",
+					"expression": "eval:x3"
+				}
+			],
+			"conditions": [
+				"(x7-x1) - (x7) != 0",
+				"(x7-x1) - (max(v7-v1,v1-v7)) != 0",
+				"(x7-x1) - (x7+x1) != 0",
+				"(x7) - (max(v7-v1,v1-v7)) != 0",
+				"(x7) - (x7+x1) != 0",
+				"(max(v7-v1,v1-v7)) - (x7+x1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x7-x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x7}}",
+							"label": "Maximum",
+							"message": "C'est la plus grande valeur : la formule en retire la plus petite."
+						},
+						{
+							"answer": "{{eval:max(v7-v1,v1-v7)}}",
+							"label": "Première et dernière",
+							"message": "Tu as pris la première et la dernière cellule : MAX et MIN cherchent dans toute la colonne."
+						},
+						{
+							"answer": "{{eval:x7+x1}}",
+							"label": "Somme",
+							"message": "Tu as additionné : la formule soustrait la plus petite valeur à la plus grande."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"MAX donne la plus grande valeur, ${{x7}}$. MIN donne la plus petite, ${{x1}}$.",
+					"${{x7}}-{{x1}}={{eval:x7-x1}}$"
+				]
+			},
+			"hint": "Que donne MAX ? Que donne MIN ? La formule soustrait ces deux nombres."
+		},
+		{
+			"statement": "Voici, dans une feuille de calcul, le nombre de buts marqués par cinq joueurs.\n\n|   | A | B |\n| --- | --- | --- |\n| 1 | Joueur | Buts |\n| 2 | Ana | {{v1}} |\n| 3 | Bilal | {{v2}} |\n| 4 | Chloé | {{v3}} |\n| 5 | Dylan | {{v4}} |\n| 6 | Emma | {{v5}} |\n| 7 | Étendue | … |\n\nOn écrit « =MAX(B2:B6)-MIN(B2:B6) » dans la cellule B7. Le nombre affiché est $?$.",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "1..4"
+				},
+				{
+					"name": "d2",
+					"expression": "1..5"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+d2"
+				},
+				{
+					"name": "d3",
+					"expression": "1..5"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+d3"
+				},
+				{
+					"name": "d4",
+					"expression": "1..5"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+d4"
+				},
+				{
+					"name": "d5",
+					"expression": "1..5"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+d5"
+				},
+				{
+					"name": "v1",
+					"expression": "eval:x4"
+				},
+				{
+					"name": "v2",
+					"expression": "eval:x1"
+				},
+				{
+					"name": "v3",
+					"expression": "eval:x5"
+				},
+				{
+					"name": "v4",
+					"expression": "eval:x2"
+				},
+				{
+					"name": "v5",
+					"expression": "eval:x3"
+				}
+			],
+			"conditions": [
+				"(x5-x1) - (x5) != 0",
+				"(x5-x1) - (max(v5-v1,v1-v5)) != 0",
+				"(x5-x1) - (x5+x1) != 0",
+				"(x5) - (max(v5-v1,v1-v5)) != 0",
+				"(x5) - (x5+x1) != 0",
+				"(max(v5-v1,v1-v5)) - (x5+x1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x5-x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x5}}",
+							"label": "Maximum",
+							"message": "C'est la plus grande valeur : la formule en retire la plus petite."
+						},
+						{
+							"answer": "{{eval:max(v5-v1,v1-v5)}}",
+							"label": "Première et dernière",
+							"message": "Tu as pris la première et la dernière cellule : MAX et MIN cherchent dans toute la colonne."
+						},
+						{
+							"answer": "{{eval:x5+x1}}",
+							"label": "Somme",
+							"message": "Tu as additionné : la formule soustrait la plus petite valeur à la plus grande."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"MAX donne la plus grande valeur, ${{x5}}$. MIN donne la plus petite, ${{x1}}$.",
+					"${{x5}}-{{x1}}={{eval:x5-x1}}$"
+				]
+			},
+			"hint": "Que donne MAX ? Que donne MIN ? La formule soustrait ces deux nombres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "10",
+				"d2": "5",
+				"d3": "8",
+				"d4": "2",
+				"d5": "10",
+				"d6": "10",
+				"d7": "5",
+				"x2": "15",
+				"x3": "23",
+				"x4": "25",
+				"x5": "35",
+				"x6": "45",
+				"x7": "50",
+				"v1": "35",
+				"v2": "15",
+				"v3": "50",
+				"v4": "45",
+				"v5": "10",
+				"v6": "25",
+				"v7": "23"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Maximum",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "10",
+				"d2": "5",
+				"d3": "8",
+				"d4": "2",
+				"d5": "10",
+				"d6": "10",
+				"d7": "5",
+				"x2": "15",
+				"x3": "23",
+				"x4": "25",
+				"x5": "35",
+				"x6": "45",
+				"x7": "50",
+				"v1": "35",
+				"v2": "15",
+				"v3": "50",
+				"v4": "45",
+				"v5": "10",
+				"v6": "25",
+				"v7": "23"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus grande valeur : la formule en retire la plus petite."
+			}
+		},
+		{
+			"description": "Première et dernière",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "10",
+				"d2": "5",
+				"d3": "8",
+				"d4": "2",
+				"d5": "10",
+				"d6": "10",
+				"d7": "5",
+				"x2": "15",
+				"x3": "23",
+				"x4": "25",
+				"x5": "35",
+				"x6": "45",
+				"x7": "50",
+				"v1": "35",
+				"v2": "15",
+				"v3": "50",
+				"v4": "45",
+				"v5": "10",
+				"v6": "25",
+				"v7": "23"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la première et la dernière cellule : MAX et MIN cherchent dans toute la colonne."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "10",
+				"d2": "5",
+				"d3": "8",
+				"d4": "2",
+				"d5": "10",
+				"d6": "10",
+				"d7": "5",
+				"x2": "15",
+				"x3": "23",
+				"x4": "25",
+				"x5": "35",
+				"x6": "45",
+				"x7": "50",
+				"v1": "35",
+				"v2": "15",
+				"v3": "50",
+				"v4": "45",
+				"v5": "10",
+				"v6": "25",
+				"v7": "23"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : la formule soustrait la plus petite valeur à la plus grande."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "2",
+				"d2": "1",
+				"d3": "2",
+				"d4": "5",
+				"d5": "3",
+				"x2": "3",
+				"x3": "5",
+				"x4": "10",
+				"x5": "13",
+				"v1": "10",
+				"v2": "2",
+				"v3": "13",
+				"v4": "3",
+				"v5": "5"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Maximum",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "2",
+				"d2": "1",
+				"d3": "2",
+				"d4": "5",
+				"d5": "3",
+				"x2": "3",
+				"x3": "5",
+				"x4": "10",
+				"x5": "13",
+				"v1": "10",
+				"v2": "2",
+				"v3": "13",
+				"v4": "3",
+				"v5": "5"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus grande valeur : la formule en retire la plus petite."
+			}
+		},
+		{
+			"description": "Première et dernière",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "2",
+				"d2": "1",
+				"d3": "2",
+				"d4": "5",
+				"d5": "3",
+				"x2": "3",
+				"x3": "5",
+				"x4": "10",
+				"x5": "13",
+				"v1": "10",
+				"v2": "2",
+				"v3": "13",
+				"v4": "3",
+				"v5": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la première et la dernière cellule : MAX et MIN cherchent dans toute la colonne."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "2",
+				"d2": "1",
+				"d3": "2",
+				"d4": "5",
+				"d5": "3",
+				"x2": "3",
+				"x3": "5",
+				"x4": "10",
+				"x5": "13",
+				"v1": "10",
+				"v2": "2",
+				"v3": "13",
+				"v4": "3",
+				"v5": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : la formule soustrait la plus petite valeur à la plus grande."
+			}
+		}
+	]
+}

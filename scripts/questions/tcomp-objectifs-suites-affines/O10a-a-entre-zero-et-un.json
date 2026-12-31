@@ -1,0 +1,269 @@
+{
+	"id": "a7a2fa3f-f63f-44ec-a87b-eaafafc92d7f",
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques > solution constante",
+		"point": "TCOMP-213"
+	},
+	"title": "Trouver la suite constante qui vérifie uₙ₊₁ = a uₙ + b : cas 1",
+	"description": "a entre 0 et 1.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche une suite constante, égale à $\\ell$, qui vérifie $u_{n+1}={{eval:k/10;d}}u_n+{{eval:m*(10-k)}}$ pour tout entier naturel $n$.\n\n$\\ell=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*(10-k)}}",
+							"label": "Nombre ajouté",
+							"message": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+						},
+						{
+							"answer": "-{{eval:10*m}}",
+							"label": "Signe",
+							"message": "Vérifie ta solution en la remplaçant dans l'équation."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell={{eval:k/10;d}}\\ell+{{eval:m*(10-k)}}$ donne ${{eval:1-k/10;d}}\\ell={{eval:m*(10-k)}}$.",
+					"Donc $\\ell={{eval:10*m}}$."
+				]
+			},
+			"hint": "Remplace $u_{n+1}$ et $u_n$ par $\\ell$, puis résous l'équation."
+		},
+		{
+			"statement": "On cherche une suite constante, égale à $\\ell$, qui vérifie $u_{n+1}={{eval:k/10;d}}u_n-{{eval:m*(10-k)}}$ pour tout entier naturel $n$.\n\n$\\ell=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{eval:10*m}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:m*(10-k)}}",
+							"label": "Nombre ajouté",
+							"message": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+						},
+						{
+							"answer": "{{eval:10*m}}",
+							"label": "Signe",
+							"message": "Vérifie ta solution en la remplaçant dans l'équation."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell={{eval:k/10;d}}\\ell-{{eval:m*(10-k)}}$ donne ${{eval:1-k/10;d}}\\ell=-{{eval:m*(10-k)}}$.",
+					"Donc $\\ell=-{{eval:10*m}}$."
+				]
+			},
+			"hint": "Remplace $u_{n+1}$ et $u_n$ par $\\ell$, puis résous l'équation."
+		},
+		{
+			"statement": "On cherche une suite constante, égale à $\\ell$, qui vérifie $u_{n+1}=\\dfrac{ {{j}} }{ {{eval:j+1}} }u_n+{{b}}$ pour tout entier naturel $n$.\n\n$\\ell=?$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*(j+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Nombre ajouté",
+							"message": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+						},
+						{
+							"answer": "-{{eval:b*(j+1)}}",
+							"label": "Signe",
+							"message": "Vérifie ta solution en la remplaçant dans l'équation."
+						},
+						{
+							"answer": "{{eval:b/(j+1)}}",
+							"label": "Division au lieu de multiplication",
+							"message": "Diviser par une fraction, c'est multiplier par son inverse."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell=\\dfrac{ {{j}} }{ {{eval:j+1}} }\\ell+{{b}}$ donne $\\dfrac{1}{ {{eval:j+1}} }\\ell={{b}}$.",
+					"Donc $\\ell={{eval:b*(j+1)}}$."
+				]
+			},
+			"hint": "Remplace $u_{n+1}$ et $u_n$ par $\\ell$, puis résous l'équation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"m": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"m": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"m": "2"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta solution en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"m": "2"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"m": "2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"m": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta solution en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "3",
+				"b": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 2,
+			"variables": {
+				"j": "3",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"j": "3",
+				"b": "5"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta solution en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"j": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par une fraction, c'est multiplier par son inverse."
+			}
+		}
+	]
+}

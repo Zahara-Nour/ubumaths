@@ -1,0 +1,108 @@
+{
+	"id": "66a4eee1-eae2-4c5d-95bc-ccf1b131d04a",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "2-281"
+	},
+	"title": "Résoudre une équation x² = a : cas 2",
+	"description": "a n'est pas le carré d'un entier : valeurs exactes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$x^2={{a}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|10|11|13|14|15|17|19|21|22|23"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -\\sqrt{ {{a}} } ; \\sqrt{ {{a}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\sqrt{ {{a}} } \\}",
+							"label": "Solution négative oubliée",
+							"message": "Deux nombres opposés ont le même carré : il manque une solution."
+						},
+						{
+							"answer": "\\{ {{eval:a/2}} \\}",
+							"label": "Moitié",
+							"message": "$x^2$ n'est pas le double de $x$ : cherche les nombres dont le carré est le membre de droite."
+						},
+						{
+							"answer": "\\{ {{eval:-a}} ; {{a}} \\}",
+							"label": "Racine oubliée",
+							"message": "Tu as gardé le nombre tel quel : cherche les nombres dont il est le carré."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{ {{a}} }$ et $-\\sqrt{ {{a}} }$ ont pour carré ${{a}}$.",
+					"$S=\\{ -\\sqrt{ {{a}} } ; \\sqrt{ {{a}} } \\}$."
+				]
+			},
+			"hint": "Combien de nombres ont ce carré ? Pense au signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["\\{ -\\sqrt{ 7 } ; \\sqrt{ 7 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["\\{ \\sqrt{ 7 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il manque une solution."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["\\{ \\frac{7}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ n'est pas le double de $x$ : cherche les nombres dont le carré est le membre de droite."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["\\{ -7 ; 7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le nombre tel quel : cherche les nombres dont il est le carré."
+			}
+		}
+	]
+}

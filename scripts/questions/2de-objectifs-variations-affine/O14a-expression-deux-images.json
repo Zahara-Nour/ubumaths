@@ -1,0 +1,132 @@
+{
+	"id": "8dc55a44-cf39-4ac1-9fdf-b697ad037f8c",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-474"
+	},
+	"title": "Trouver l'expression d'une fonction affine avec deux images : cas 1",
+	"description": "Coefficient directeur entier.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est affine, avec $f({{a}})={{y}}$ et $f({{b}})={{z}}$. Son expression est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "h",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h"
+				},
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "p",
+					"expression": "-9..9!0"
+				},
+				{
+					"name": "y",
+					"expression": "eval:m*a+p"
+				},
+				{
+					"name": "z",
+					"expression": "eval:m*b+p"
+				}
+			],
+			"conditions": ["b != 0", "y != 0", "y+m*a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}x{{p;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}x{{y;+}}",
+							"label": "Image prise pour p",
+							"message": "Tu as pris une des images données pour $p$ : $p$ est l'image de $0$."
+						},
+						{
+							"answer": "{{m}}x{{eval:y+m*a;+}}",
+							"label": "Signe dans le calcul de p",
+							"message": "Vérifie le calcul de $p$ : remplace $x$ par un des deux nombres dans ta réponse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m=\\dfrac{f({{b}})-f({{a}})}{ {{b}}-{{a;()}} }=\\dfrac{ {{eval:z-y}} }{ {{h}} }={{m}}$",
+					"$f({{a}})={{y}}$ : ${{m}}\\times {{a;()}}+p={{y}}$, donc $p={{y}}{{eval:-m*a;+}}={{p}}$.",
+					"$f(x)={{m}}x{{p;+}}$"
+				]
+			},
+			"hint": "Trouve d'abord $m$ avec les deux variations, puis $p$ en remplaçant $x$ par un des deux nombres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"h": "3",
+				"m": "-4",
+				"p": "5",
+				"b": "1",
+				"y": "13",
+				"z": "1"
+			},
+			"answers": ["-4x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image prise pour p",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"h": "3",
+				"m": "-4",
+				"p": "5",
+				"b": "1",
+				"y": "13",
+				"z": "1"
+			},
+			"answers": ["-4x+13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une des images données pour $p$ : $p$ est l'image de $0$."
+			}
+		},
+		{
+			"description": "Signe dans le calcul de p",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"h": "3",
+				"m": "-4",
+				"p": "5",
+				"b": "1",
+				"y": "13",
+				"z": "1"
+			},
+			"answers": ["-4x+21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le calcul de $p$ : remplace $x$ par un des deux nombres dans ta réponse."
+			}
+		}
+	]
+}

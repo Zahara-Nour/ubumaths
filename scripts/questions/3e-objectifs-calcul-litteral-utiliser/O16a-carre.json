@@ -1,0 +1,213 @@
+{
+	"id": "7f9ee7cd-aa50-48d6-ac2a-dba02eb9a968",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-016"
+	},
+	"title": "Calculer sans calculatrice avec une identité remarquable : cas 1 (3e)",
+	"description": "Carré d'un nombre proche d'un nombre rond.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Calcule sans calculatrice, avec une identité remarquable.\n\n$${{eval:A+b}}^2=?$$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "50|100"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(A+b)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A^2+b^2}}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit."
+						},
+						{
+							"answer": "{{eval:A^2+A*b+b^2}}",
+							"label": "Double produit sans le double",
+							"message": "Le produit des deux termes compte deux fois."
+						},
+						{
+							"answer": "{{eval:2*(A+b)}}",
+							"label": "Double au lieu du carré",
+							"message": "Élever au carré, c'est multiplier par lui-même, pas doubler."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:A+b}}={{A}}+{{b}}$, donc ${{eval:A+b}}^2={{A}}^2+2\\times{{A}}\\times{{b}}+{{b}}^2$.",
+					"${{eval:A+b}}^2={{eval:A^2}}+{{eval:2*A*b}}+{{eval:b^2}}={{eval:(A+b)^2}}$."
+				]
+			},
+			"hint": "Écris ce nombre comme la somme ou la différence d'un nombre rond et d'un petit nombre."
+		},
+		{
+			"statement": "Calcule sans calculatrice, avec une identité remarquable.\n\n$${{eval:A-b}}^2=?$$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "50|100"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(A-b)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A^2+b^2}}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit."
+						},
+						{
+							"answer": "{{eval:A^2-A*b+b^2}}",
+							"label": "Double produit sans le double",
+							"message": "Le produit des deux termes compte deux fois."
+						},
+						{
+							"answer": "{{eval:2*(A-b)}}",
+							"label": "Double au lieu du carré",
+							"message": "Élever au carré, c'est multiplier par lui-même, pas doubler."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:A-b}}={{A}}-{{b}}$, donc ${{eval:A-b}}^2={{A}}^2-2\\times{{A}}\\times{{b}}+{{b}}^2$.",
+					"${{eval:A-b}}^2={{eval:A^2}}-{{eval:2*A*b}}+{{eval:b^2}}={{eval:(A-b)^2}}$."
+				]
+			},
+			"hint": "Écris ce nombre comme la somme ou la différence d'un nombre rond et d'un petit nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"A": "100",
+				"b": "3"
+			},
+			"answers": ["10609"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "100",
+				"b": "3"
+			},
+			"answers": ["10009"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit."
+			}
+		},
+		{
+			"description": "Double produit sans le double",
+			"variationIndex": 0,
+			"variables": {
+				"A": "100",
+				"b": "3"
+			},
+			"answers": ["10309"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des deux termes compte deux fois."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"A": "100",
+				"b": "3"
+			},
+			"answers": ["206"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élever au carré, c'est multiplier par lui-même, pas doubler."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"A": "100",
+				"b": "2"
+			},
+			"answers": ["9604"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"A": "100",
+				"b": "2"
+			},
+			"answers": ["10004"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit."
+			}
+		},
+		{
+			"description": "Double produit sans le double",
+			"variationIndex": 1,
+			"variables": {
+				"A": "100",
+				"b": "2"
+			},
+			"answers": ["9804"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des deux termes compte deux fois."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"A": "100",
+				"b": "2"
+			},
+			"answers": ["196"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élever au carré, c'est multiplier par lui-même, pas doubler."
+			}
+		}
+	]
+}

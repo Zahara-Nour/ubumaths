@@ -1,0 +1,282 @@
+{
+	"id": "4cc2da62-e495-4c15-97a4-af4e82eae58b",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "3-032"
+	},
+	"title": "Trouver le nombre affiché par une formule de tableur : cas 1",
+	"description": "Une formule MOYENNE.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici, dans une feuille de calcul, le nombre de buts marqués par cinq joueurs.\n\n|   | A | B |\n| --- | --- | --- |\n| 1 | Joueur | Buts |\n| 2 | Ana | {{v1}} |\n| 3 | Bilal | {{v2}} |\n| 4 | Chloé | {{v3}} |\n| 5 | Dylan | {{v4}} |\n| 6 | Emma | {{v5}} |\n| 7 | Moyenne | … |\n\nOn écrit « =MOYENNE(B2:B6) » dans la cellule B7. Le nombre affiché est $?$.",
+			"variables": [
+				{
+					"name": "v1",
+					"expression": "1..14"
+				},
+				{
+					"name": "v2",
+					"expression": "1..14"
+				},
+				{
+					"name": "v3",
+					"expression": "1..14"
+				},
+				{
+					"name": "v4",
+					"expression": "1..14"
+				},
+				{
+					"name": "m",
+					"expression": "1..14"
+				},
+				{
+					"name": "v5",
+					"expression": "eval:5*m-(v1+v2+v3+v4)"
+				}
+			],
+			"conditions": [
+				"v5 >= 1",
+				"v5 <= 14",
+				"(m) - (v1+v2+v3+v4+v5) != 0",
+				"(m) - ((v1+v5)/2) != 0",
+				"(m) - (v3) != 0",
+				"(v1+v2+v3+v4+v5) - ((v1+v5)/2) != 0",
+				"(v1+v2+v3+v4+v5) - (v3) != 0",
+				"((v1+v5)/2) - (v3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v1+v2+v3+v4+v5}}",
+							"label": "Somme",
+							"message": "C'est la somme des valeurs : il reste à la diviser par leur nombre."
+						},
+						{
+							"answer": "{{eval:(v1+v5)/2;d}}",
+							"label": "Première et dernière",
+							"message": "Tu as pris seulement la première et la dernière cellule : deux-points veut dire toutes les cellules de l'une à l'autre."
+						},
+						{
+							"answer": "{{v3}}",
+							"label": "Cellule du milieu",
+							"message": "C'est la cellule du milieu de la colonne : la formule calcule la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La formule calcule la moyenne des $5$ valeurs des cellules B2 à B6.",
+					"$\\dfrac{ {{eval:v1+v2+v3+v4+v5}} }{5}={{m}}$"
+				]
+			},
+			"hint": "Que calcule la fonction MOYENNE ? Sur quelles cellules ?"
+		},
+		{
+			"statement": "Voici, dans une feuille de calcul, les notes de quatre élèves.\n\n|   | A | B |\n| --- | --- | --- |\n| 1 | Élève | Note |\n| 2 | Ana | {{v1}} |\n| 3 | Bilal | {{v2}} |\n| 4 | Chloé | {{v3}} |\n| 5 | Dylan | {{v4}} |\n| 6 | Moyenne | … |\n\nOn écrit « =MOYENNE(B2:B5) » dans la cellule B6. Le nombre affiché est $?$.",
+			"variables": [
+				{
+					"name": "v1",
+					"expression": "6..18"
+				},
+				{
+					"name": "v2",
+					"expression": "6..18"
+				},
+				{
+					"name": "v3",
+					"expression": "6..18"
+				},
+				{
+					"name": "m",
+					"expression": "6..18"
+				},
+				{
+					"name": "v4",
+					"expression": "eval:4*m-(v1+v2+v3)"
+				}
+			],
+			"conditions": [
+				"v4 >= 6",
+				"v4 <= 18",
+				"(m) - (v1+v2+v3+v4) != 0",
+				"(m) - ((v1+v4)/2) != 0",
+				"(m) - (v2) != 0",
+				"(v1+v2+v3+v4) - ((v1+v4)/2) != 0",
+				"(v1+v2+v3+v4) - (v2) != 0",
+				"((v1+v4)/2) - (v2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v1+v2+v3+v4}}",
+							"label": "Somme",
+							"message": "C'est la somme des valeurs : il reste à la diviser par leur nombre."
+						},
+						{
+							"answer": "{{eval:(v1+v4)/2;d}}",
+							"label": "Première et dernière",
+							"message": "Tu as pris seulement la première et la dernière cellule : deux-points veut dire toutes les cellules de l'une à l'autre."
+						},
+						{
+							"answer": "{{v2}}",
+							"label": "Cellule du milieu",
+							"message": "C'est la cellule du milieu de la colonne : la formule calcule la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La formule calcule la moyenne des $4$ valeurs des cellules B2 à B5.",
+					"$\\dfrac{ {{eval:v1+v2+v3+v4}} }{4}={{m}}$"
+				]
+			},
+			"hint": "Que calcule la fonction MOYENNE ? Sur quelles cellules ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "4",
+				"v2": "9",
+				"v3": "2",
+				"v4": "10",
+				"m": "6",
+				"v5": "5"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "4",
+				"v2": "9",
+				"v3": "2",
+				"v4": "10",
+				"m": "6",
+				"v5": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des valeurs : il reste à la diviser par leur nombre."
+			}
+		},
+		{
+			"description": "Première et dernière",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "4",
+				"v2": "9",
+				"v3": "2",
+				"v4": "10",
+				"m": "6",
+				"v5": "5"
+			},
+			"answers": ["4.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris seulement la première et la dernière cellule : deux-points veut dire toutes les cellules de l'une à l'autre."
+			}
+		},
+		{
+			"description": "Cellule du milieu",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "4",
+				"v2": "9",
+				"v3": "2",
+				"v4": "10",
+				"m": "6",
+				"v5": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la cellule du milieu de la colonne : la formule calcule la moyenne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "12",
+				"v2": "8",
+				"v3": "15",
+				"m": "11",
+				"v4": "9"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "12",
+				"v2": "8",
+				"v3": "15",
+				"m": "11",
+				"v4": "9"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des valeurs : il reste à la diviser par leur nombre."
+			}
+		},
+		{
+			"description": "Première et dernière",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "12",
+				"v2": "8",
+				"v3": "15",
+				"m": "11",
+				"v4": "9"
+			},
+			"answers": ["10.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris seulement la première et la dernière cellule : deux-points veut dire toutes les cellules de l'une à l'autre."
+			}
+		},
+		{
+			"description": "Cellule du milieu",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "12",
+				"v2": "8",
+				"v3": "15",
+				"m": "11",
+				"v4": "9"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la cellule du milieu de la colonne : la formule calcule la moyenne."
+			}
+		}
+	]
+}

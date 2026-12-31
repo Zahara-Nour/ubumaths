@@ -1,0 +1,246 @@
+{
+	"id": "83f151c0-0f6a-43a0-bb62-a2665a9feda2",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-439"
+	},
+	"title": "Passer d'une équation cartésienne à l'équation réduite, et inversement : cas 1",
+	"description": "Vers l'équation réduite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour équation ${{a}}x{{b;+}}y{{c;+}}=0$.\n\nSon équation réduite est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-m*b"
+				},
+				{
+					"name": "c",
+					"expression": "eval:-p*b"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:-a/b}}x{{eval:-c/b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:a/b}}x{{eval:c/b;+}}",
+							"label": "Signes non changés",
+							"message": "Vérifie les signes : un terme qui change de membre change de signe."
+						},
+						{
+							"answer": "y={{eval:-a/b}}x{{eval:c/b;+}}",
+							"label": "Signe du terme constant",
+							"message": "Vérifie le signe du terme constant : il change de membre, lui aussi."
+						},
+						{
+							"answer": "y={{eval:-a}}x{{eval:-c;+}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser les deux membres par le coefficient de y."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true,
+					"requiredForm": "reduite"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y$ : ${{b}}y={{eval:-a}}x{{eval:-c;+}}$.",
+					"On divise chaque terme par ${{b}}$ : $y={{eval:-a/b}}x{{eval:-c/b;+}}$."
+				]
+			},
+			"hint": "Isole $y$ dans un membre, puis divise chaque terme par le nombre qui le multiplie."
+		},
+		{
+			"statement": "La droite $d$ a pour équation ${{a}}x{{b;+}}y{{c;+}}=0$.\n\nSon équation réduite est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["mod(abs(a),abs(b)) != 0", "abs(b) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:-a/b}}x{{eval:-c/b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:a/b}}x{{eval:c/b;+}}",
+							"label": "Signes non changés",
+							"message": "Vérifie les signes : un terme qui change de membre change de signe."
+						},
+						{
+							"answer": "y={{eval:-a/b}}x{{eval:c/b;+}}",
+							"label": "Signe du terme constant",
+							"message": "Vérifie le signe du terme constant : il change de membre, lui aussi."
+						},
+						{
+							"answer": "y={{eval:-a}}x{{eval:-c;+}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser les deux membres par le coefficient de y."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true,
+					"requiredForm": "reduite"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y$ : ${{b}}y={{eval:-a}}x{{eval:-c;+}}$.",
+					"On divise chaque terme par ${{b}}$ : $y={{eval:-a/b}}x{{eval:-c/b;+}}$."
+				]
+			},
+			"hint": "Isole $y$ dans un membre, puis divise chaque terme par le nombre qui le multiplie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-2",
+				"m": "3",
+				"p": "4",
+				"a": "6",
+				"c": "8"
+			},
+			"answers": ["y=3x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes non changés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-2",
+				"m": "3",
+				"p": "4",
+				"a": "6",
+				"c": "8"
+			},
+			"answers": ["y=-3x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : un terme qui change de membre change de signe."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-2",
+				"m": "3",
+				"p": "4",
+				"a": "6",
+				"c": "8"
+			},
+			"answers": ["y=3x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du terme constant : il change de membre, lui aussi."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-2",
+				"m": "3",
+				"p": "4",
+				"a": "6",
+				"c": "8"
+			},
+			"answers": ["y=-6x-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser les deux membres par le coefficient de y."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"c": "-5"
+			},
+			"answers": ["y=-\\frac{2}{3}x+\\frac{5}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes non changés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"c": "-5"
+			},
+			"answers": ["y=\\frac{2}{3}x-\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : un terme qui change de membre change de signe."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"c": "-5"
+			},
+			"answers": ["y=-\\frac{2}{3}x-\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du terme constant : il change de membre, lui aussi."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"c": "-5"
+			},
+			"answers": ["y=-2x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser les deux membres par le coefficient de y."
+			}
+		}
+	]
+}

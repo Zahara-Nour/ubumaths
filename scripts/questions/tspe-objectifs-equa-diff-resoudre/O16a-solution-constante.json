@@ -41,7 +41,8 @@
 							"label": "Division oubliée",
 							"message": "Il reste à diviser par ${{a}}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -84,7 +85,8 @@
 							"label": "Division oubliée",
 							"message": "Il reste à diviser par ${{a}}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -184,6 +186,18 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Il reste à diviser par $3$."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["-3{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

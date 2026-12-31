@@ -292,6 +292,96 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Une unité d'aire est un rectangle : son aire est le produit des deux unités, pas leur somme."
 			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "1",
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["\\ln (64)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "1",
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["3\\ln  4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "1",
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["2\\times 3\\ln  2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"w": "2",
+				"k": "2",
+				"n": "1"
+			},
+			"answers": ["12\\mathrm{e}-12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"w": "2",
+				"k": "2",
+				"n": "1"
+			},
+			"answers": ["-12+12\\mathrm{e}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"w": "2",
+				"k": "2",
+				"n": "1"
+			},
+			"answers": ["6(2\\mathrm{e}-2)"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }

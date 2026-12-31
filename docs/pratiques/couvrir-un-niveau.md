@@ -415,7 +415,7 @@ d'additionner.", "label": "Soustraction au lieu d'addition"}]`. `answer` s'écri
 3. `pnpm tsx scripts/create-questions.ts --dir scripts/questions/<niveau>-<lot>` (simulation :
    `checkTemplate` sur chaque fichier, specs comprises) → tout vert.
    Lot qui dessine des courbes : `pnpm tsx scripts/questions/sonde-courbes.ts --dir …` tire
-   chaque modèle 300 fois et passe chaque bloc ``courbe (énoncé et corrigé) au parseur →
+   chaque modèle 300 fois et passe chaque bloc ``courbe (énoncé et corrigé) au parseur et au dessin (termes hors de la fenêtre…) →
 **0 problème** avant la page à cocher ; `--montre <fichier.json> <graine>` affiche la variation
 fautive.
 Lot qui dessine des figures : `pnpm tsx scripts/questions/sonde-figures.ts --dir …`, même
@@ -515,7 +515,7 @@ _Vérifié le 2026-12-08._
    du relevé », « tags exactement ceux du relevé » et « statut du relevé », tout ou rien, `updated_at` préservé, modèle absent toléré, rollback en
    commentaire, gardé lui aussi : il ne retire le nœud et ne rend les niveaux que s'ils sont
    encore ceux posés par la migration, il ne retire que les tags qu'elle a posés, il laisse
-   nœud et tags à un modèle rangé puis déplacé à la main, et il
+   nœud et tags à un modèle rangé puis déplacé à la main ou qui a reçu un autre tag à la main, et il
    **ne touche pas un modèle dont le statut a changé depuis** : publié, il se défait à la main) et sa fixture `tests/integration/fixtures/rangement-tags/<même nom>.json`,
    rejouée par `tests/integration/migrations-rangement-tags.test.ts` : **aucun test à écrire**.
    Règles : `scripts/lib/migration-rangement.ts`.
@@ -721,6 +721,10 @@ _Vérifié le 2026-12-08._
   (`idx_question_templates_unique_category`) n'existe plus (migration `20261104224856`).
 - Modèle tagué d'un point d'un autre niveau (1TECHNO, 1GEN compris) : `grades` porte les **deux** niveaux (`['2', '1_SPE']`), le
   cahier de texte filtrant `grades` par égalité exacte.
+- **Fraction ou décimal** (David, 2026-12-31) : par défaut, le juge n'accepte que le format de la réponse attendue. Un énoncé qui
+  n'impose pas de forme accepte aussi le décimal exact (`acceptDecimal`, 0,5 pour 1/2), valeurs exactes comprises (cos, sin) ;
+  « fraction irréductible » ou « simplifie » le refuse. Réponse avec e, ln ou √ : `form: off`, qui accepte aussi un calcul non fini.
+  Contrôle : `pnpm tsx scripts/questions/sonde-ecritures.ts --dir <lot>` écrit la réponse autrement et la soumet au juge.
 - **Réponses refusées en `bad_form` sans erreur de l'élève** (1re spé) : décimal sans
   `blankDefaults.acceptDecimal` (qui ne vaut que pour un nombre seul : `1 + 0,5h` → `form: off`) ;
   intervalle sans `answerKind: intervalles` ; forme non normalisée (`u₁ + (n − 1)r`, `(n² + n)/2`) →

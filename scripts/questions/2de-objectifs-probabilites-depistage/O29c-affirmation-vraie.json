@@ -1,0 +1,291 @@
+{
+	"id": "441df409-7cf7-492e-bdc4-1229cbe68dcf",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Dire si une affirmation est juste : cas 2",
+	"description": "Un tableau : choisir l'affirmation vraie.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un test de dépistage est essayé sur un groupe de personnes.\n\n```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Positif ; Négatif\nMalades = {{vp}} ; {{fn}}\nNon malades = {{fp}} ; {{vn}}\ncoin: État \\ Test\n```\n\nQuelle affirmation est vraie ?\n\n```choix\n- ${{x}}0\\,\\%$ des malades ont un test positif.\n- ${{x}}0\\,\\%$ des personnes au test positif sont malades.\n- ${{x}}0\\,\\%$ des personnes testées sont malades et ont un test positif.\n- ${{x}}0\\,\\%$ des tests positifs sont des faux positifs.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "x",
+					"expression": "7..9"
+				},
+				{
+					"name": "y",
+					"expression": "2..6"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:10*m*x"
+				},
+				{
+					"name": "fn",
+					"expression": "eval:100*m-vp"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:100*y"
+				},
+				{
+					"name": "vn",
+					"expression": "eval:2000-100*m-fp"
+				}
+			],
+			"conditions": ["m*x != 10*y"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Tu as échangé les deux groupes : divise par le nombre de tests positifs pour vérifier."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Divise par toutes les personnes testées pour vérifier : la part est bien plus petite."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Les faux positifs sont les non malades au test positif : calcule leur part dans la colonne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{vp}}+{{fn}}={{eval:100*m}}$ malades, dont ${{vp}}$ ont un test positif.",
+					"$\\dfrac{ {{vp}} }{ {{eval:100*m}} }={{eval:x/10;d}}$, soit ${{x}}0\\,\\%$ des malades."
+				]
+			},
+			"hint": "Pour chaque phrase, cherche le groupe dont on prend une part : son effectif est le dénominateur."
+		},
+		{
+			"statement": "Un test de dépistage est essayé sur un groupe de personnes.\n\n```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Positif ; Négatif\nMalades = {{vp}} ; {{fn}}\nNon malades = {{fp}} ; {{vn}}\ncoin: État \\ Test\n```\n\nQuelle affirmation est vraie ?\n\n```choix\n- ${{x}}0\\,\\%$ des personnes au test positif sont malades.\n- ${{x}}0\\,\\%$ des malades ont un test positif.\n- ${{x}}0\\,\\%$ des personnes testées sont malades.\n- ${{x}}0\\,\\%$ des tests positifs sont des faux positifs.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "x",
+					"expression": "2..4"
+				},
+				{
+					"name": "y",
+					"expression": "1..5"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:10*m*x"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:100*m-vp"
+				},
+				{
+					"name": "fn",
+					"expression": "eval:3*y"
+				},
+				{
+					"name": "vn",
+					"expression": "eval:2000-100*m-fn"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Tu as échangé les deux groupes : divise par le nombre de malades pour vérifier."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Divise le nombre de malades par toutes les personnes testées pour vérifier."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Les faux positifs sont les non malades au test positif : calcule leur part dans la colonne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{vp}}+{{fp}}={{eval:100*m}}$ tests positifs, dont ${{vp}}$ chez des malades.",
+					"$\\dfrac{ {{vp}} }{ {{eval:100*m}} }={{eval:x/10;d}}$, soit ${{x}}0\\,\\%$ des personnes au test positif."
+				]
+			},
+			"hint": "Pour chaque phrase, cherche le groupe dont on prend une part : son effectif est le dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"x": "9",
+				"y": "4",
+				"vp": "270",
+				"fn": "30",
+				"fp": "400",
+				"vn": "1300"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"x": "9",
+				"y": "4",
+				"vp": "270",
+				"fn": "30",
+				"fp": "400",
+				"vn": "1300"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux groupes : divise par le nombre de tests positifs pour vérifier."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"x": "9",
+				"y": "4",
+				"vp": "270",
+				"fn": "30",
+				"fp": "400",
+				"vn": "1300"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par toutes les personnes testées pour vérifier : la part est bien plus petite."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"x": "9",
+				"y": "4",
+				"vp": "270",
+				"fn": "30",
+				"fp": "400",
+				"vn": "1300"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les faux positifs sont les non malades au test positif : calcule leur part dans la colonne."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"x": "3",
+				"y": "3",
+				"vp": "90",
+				"fp": "210",
+				"fn": "9",
+				"vn": "1691"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"x": "3",
+				"y": "3",
+				"vp": "90",
+				"fp": "210",
+				"fn": "9",
+				"vn": "1691"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux groupes : divise par le nombre de malades pour vérifier."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"x": "3",
+				"y": "3",
+				"vp": "90",
+				"fp": "210",
+				"fn": "9",
+				"vn": "1691"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise le nombre de malades par toutes les personnes testées pour vérifier."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"x": "3",
+				"y": "3",
+				"vp": "90",
+				"fp": "210",
+				"fn": "9",
+				"vn": "1691"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les faux positifs sont les non malades au test positif : calcule leur part dans la colonne."
+			}
+		}
+	]
+}

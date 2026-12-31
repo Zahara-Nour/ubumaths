@@ -49,7 +49,8 @@
 							"label": "Intégrale encadrée",
 							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:k/(a^2+c)}}",
@@ -64,7 +65,8 @@
 							"label": "Intégrale encadrée",
 							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -106,7 +108,8 @@
 							"label": "Intégrale encadrée",
 							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{q}}",
@@ -121,7 +124,8 @@
 							"label": "Intégrale encadrée",
 							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -163,7 +167,8 @@
 							"label": "Intégrale encadrée",
 							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{k}}\\mathrm{e}^{ -{{a}} }",
@@ -178,7 +183,8 @@
 							"label": "Intégrale encadrée",
 							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -401,6 +407,20 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"c": "2",
+				"a": "0",
+				"b": "2"
+			},
+			"answers": ["0{,}5", "\\dfrac{3}{2}"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

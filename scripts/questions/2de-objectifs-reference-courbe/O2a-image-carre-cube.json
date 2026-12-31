@@ -1,0 +1,155 @@
+{
+	"id": "71e6890c-6a05-4a1c-a2fa-9d05d6848bda",
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > définition et courbe",
+		"point": "2-334"
+	},
+	"title": "Calculer une image par une fonction de référence : cas 1",
+	"description": "Carré ou cube d'un nombre négatif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $f$ la fonction carré : $f(x)=x^2$.\n\n$f(-{{a}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a^2}}",
+							"label": "Carré négatif",
+							"message": "Un carré n'est jamais négatif : le nombre est multiplié par lui-même, signe compris."
+						},
+						{
+							"answer": "{{eval:-2*a}}",
+							"label": "Double",
+							"message": "Tu as multiplié par 2 : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$f(-{{a}})=(-{{a}})^2=(-{{a}})\\times (-{{a}})={{eval:a^2}}$"]
+			},
+			"hint": "Écris le carré comme un produit de deux nombres, avec des parenthèses."
+		},
+		{
+			"statement": "On note $f$ la fonction cube : $f(x)=x^3$.\n\n$f(-{{a}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a^3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^3}}",
+							"label": "Signe oublié",
+							"message": "Compte les facteurs négatifs : il y en a trois."
+						},
+						{
+							"answer": "{{eval:-3*a}}",
+							"label": "Triple",
+							"message": "Tu as multiplié par 3 : le cube d'un nombre est un produit de trois facteurs égaux à ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-{{a}})=(-{{a}})^3=(-{{a}})\\times (-{{a}})\\times (-{{a}})$",
+					"Trois facteurs négatifs : le produit est négatif. $f(-{{a}})=-{{eval:a^3}}$"
+				]
+			},
+			"hint": "Écris le cube comme un produit de trois facteurs. Quel est son signe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : le nombre est multiplié par lui-même, signe compris."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les facteurs négatifs : il y en a trois."
+			}
+		},
+		{
+			"description": "Triple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 3 : le cube d'un nombre est un produit de trois facteurs égaux à ce nombre."
+			}
+		}
+	]
+}

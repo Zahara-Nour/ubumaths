@@ -1,0 +1,311 @@
+{
+	"id": "b9b1bfe9-5d66-4f74-bebd-af8a0ecbabb8",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-488"
+	},
+	"title": "Dire par une phrase ce que signifie une notation : cas 1",
+	"description": "P(A ∩ B), P_A(B) ou P_B(A) : choisir la phrase juste.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On choisit au hasard un élève d'un lycée. On note $A$ l'évènement « l'élève fait du sport » et $B$ l'évènement « l'élève joue d'un instrument ».\n\nQue signifie $P_A(B)$ ? C'est la probabilité…\n\n```choix\nmelanger: non\n- qu'il fasse du sport et joue d'un instrument\n- qu'il joue d'un instrument, sachant qu'il fait du sport\n- qu'il fasse du sport, sachant qu'il joue d'un instrument\n- qu'il fasse du sport ou joue d'un instrument\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Il n'y a pas de « et » ici : la lettre en indice dit ce que l'on sait déjà."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Tu as inversé les deux évènements : ce que l'on sait déjà est écrit en indice."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "La phrase avec « ou » ne convient pas : ici, on sait déjà qu'un évènement est réalisé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ est en indice : on sait que l'élève fait du sport. On cherche alors la probabilité de $B$."
+				]
+			},
+			"hint": "La lettre en indice est ce que l'on sait déjà. Y a-t-il une lettre en indice ?"
+		},
+		{
+			"statement": "On choisit au hasard un élève d'un lycée. On note $A$ l'évènement « l'élève fait du sport » et $B$ l'évènement « l'élève joue d'un instrument ».\n\nQue signifie $P(A\\cap B)$ ? C'est la probabilité…\n\n```choix\nmelanger: non\n- qu'il fasse du sport et joue d'un instrument\n- qu'il joue d'un instrument, sachant qu'il fait du sport\n- qu'il fasse du sport, sachant qu'il joue d'un instrument\n- qu'il fasse du sport ou joue d'un instrument\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Rien n'est en indice : on ne sait rien d'avance sur la personne."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Rien n'est en indice : on ne sait rien d'avance sur la personne."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Ce symbole se lit « et » : les deux évènements se réalisent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A\\cap B$ se lit « $A$ et $B$ » : les deux évènements se réalisent, et on ne sait rien d'avance."
+				]
+			},
+			"hint": "La lettre en indice est ce que l'on sait déjà. Y a-t-il une lettre en indice ?"
+		},
+		{
+			"statement": "On choisit au hasard un habitant d'une ville. On note $A$ l'évènement « l'habitant a plus de $60$ ans » et $B$ l'évènement « l'habitant est vacciné ».\n\nQue signifie $P_B(A)$ ? C'est la probabilité…\n\n```choix\nmelanger: non\n- qu'il ait plus de $60$ ans et soit vacciné\n- qu'il soit vacciné, sachant qu'il a plus de $60$ ans\n- qu'il ait plus de $60$ ans, sachant qu'il est vacciné\n- qu'il ait plus de $60$ ans ou soit vacciné\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Il n'y a pas de « et » ici : la lettre en indice dit ce que l'on sait déjà."
+						},
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Tu as inversé les deux évènements : ce que l'on sait déjà est écrit en indice."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "La phrase avec « ou » ne convient pas : ici, on sait déjà qu'un évènement est réalisé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B$ est en indice : on sait que l'habitant est vacciné. On cherche alors la probabilité de $A$."
+				]
+			},
+			"hint": "La lettre en indice est ce que l'on sait déjà. Y a-t-il une lettre en indice ?"
+		},
+		{
+			"statement": "On choisit au hasard un habitant d'une ville. On note $A$ l'évènement « l'habitant a plus de $60$ ans » et $B$ l'évènement « l'habitant est vacciné ».\n\nQue signifie $P(A\\cap B)$ ? C'est la probabilité…\n\n```choix\nmelanger: non\n- qu'il ait plus de $60$ ans et soit vacciné\n- qu'il soit vacciné, sachant qu'il a plus de $60$ ans\n- qu'il ait plus de $60$ ans, sachant qu'il est vacciné\n- qu'il ait plus de $60$ ans ou soit vacciné\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Rien n'est en indice : on ne sait rien d'avance sur la personne."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Rien n'est en indice : on ne sait rien d'avance sur la personne."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Ce symbole se lit « et » : les deux évènements se réalisent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A\\cap B$ se lit « $A$ et $B$ » : les deux évènements se réalisent, et on ne sait rien d'avance."
+				]
+			},
+			"hint": "La lettre en indice est ce que l'on sait déjà. Y a-t-il une lettre en indice ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de « et » ici : la lettre en indice dit ce que l'on sait déjà."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux évènements : ce que l'on sait déjà est écrit en indice."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase avec « ou » ne convient pas : ici, on sait déjà qu'un évènement est réalisé."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien n'est en indice : on ne sait rien d'avance sur la personne."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien n'est en indice : on ne sait rien d'avance sur la personne."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce symbole se lit « et » : les deux évènements se réalisent."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de « et » ici : la lettre en indice dit ce que l'on sait déjà."
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux évènements : ce que l'on sait déjà est écrit en indice."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase avec « ou » ne convient pas : ici, on sait déjà qu'un évènement est réalisé."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien n'est en indice : on ne sait rien d'avance sur la personne."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien n'est en indice : on ne sait rien d'avance sur la personne."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce symbole se lit « et » : les deux évènements se réalisent."
+			}
+		}
+	]
+}

@@ -1,0 +1,304 @@
+{
+	"id": "5eb0ef37-5ad8-43f2-a2a0-6fcf492a09ed",
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-392"
+	},
+	"title": "Trouver de quel nombre s'approche la fréquence d'une simulation : cas 2",
+	"description": "Deux tirages à chaque tour : deux dés, deux pièces.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, bornes comprises.\n\n```python\ndef f(n):\n    s = 0\n    for k in range(n):\n        a = randint(1, 6)\n        b = randint(1, 6)\n        if a + b == {{s}}:\n            s = s + 1\n    return s / n\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nQuand `n` est très grand, `f(n)` renvoie, sauf exception, un nombre proche de $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "3|4|5|9|10|11"
+				},
+				{
+					"name": "c",
+					"expression": "eval:6-abs(s-7)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/36}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/11}}",
+							"label": "Sommes de même chance",
+							"message": "Les onze sommes possibles n'ont pas la même chance : compte les couples de dés."
+						},
+						{
+							"answer": "{{eval:1/36}}",
+							"label": "Un seul couple",
+							"message": "Plusieurs couples de dés donnent cette somme."
+						},
+						{
+							"answer": "{{eval:c/12}}",
+							"label": "Douze issues",
+							"message": "Avec deux dés, il y a six fois six couples possibles, pas douze."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec deux dés, il y a $6\\times6=36$ couples de même chance. La somme ${{s}}$ s'obtient avec ${{c}}$ couples.",
+					"`f(n)` est proche de $\\dfrac{ {{c}} }{36}={{eval:c/36}}$."
+				]
+			},
+			"hint": "La fonction compte des succès et divise par `n` : quelle est la probabilité d'un succès ? Compte les couples de dés."
+		},
+		{
+			"statement": "`randint(0, 1)` simule une pièce équilibrée : $1$ pour Pile, $0$ pour Face.\n\n```python\ndef f(n):\n    s = 0\n    for k in range(n):\n        a = randint(0, 1)\n        b = randint(0, 1)\n        if a + b == {{t}}:\n            s = s + 1\n    return s / n\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nQuand `n` est très grand, `f(n)` renvoie, sauf exception, un nombre proche de $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/4}}",
+					"expectedErrors": [
+						{
+							"answer": "1/3",
+							"label": "Trois résultats de même chance",
+							"message": "Les sommes zéro, un et deux n'ont pas la même chance : compte les couples de pièces."
+						},
+						{
+							"answer": "1/2",
+							"label": "Une seule pièce",
+							"message": "La condition porte sur les deux pièces à la fois."
+						},
+						{
+							"answer": "3/4",
+							"label": "Évènement contraire",
+							"message": "C'est la probabilité que la condition soit fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a quatre issues de même chance : PP, PF, FP et FF. La somme vaut ${{t}}$ dans un seul cas, {{if:t==2|PP|FF}}.",
+					"`f(n)` est proche de $\\dfrac14$."
+				]
+			},
+			"hint": "La fonction compte des succès et divise par `n` : quelle est la probabilité d'un succès ? Écris les quatre issues."
+		},
+		{
+			"statement": "`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, bornes comprises.\n\n```python\ndef f(n):\n    s = 0\n    for k in range(n):\n        a = randint(1, {{n}})\n        b = randint(1, {{n}})\n        if a == b:\n            s = s + 1\n    return s / n\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nQuand `n` est très grand, `f(n)` renvoie, sauf exception, un nombre proche de $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/n^2}}",
+							"label": "Un seul couple",
+							"message": "Plusieurs couples ont deux nombres égaux : compte-les tous."
+						},
+						{
+							"answer": "1/2",
+							"label": "Égaux ou non",
+							"message": "Les deux nombres sont égaux ou non, mais ces deux cas n'ont pas la même chance."
+						},
+						{
+							"answer": "{{eval:(n-1)/n}}",
+							"label": "Évènement contraire",
+							"message": "C'est la probabilité que les deux nombres soient différents."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{n}}\\times{{n}}={{eval:n^2}}$ couples de même chance, et ${{n}}$ couples de nombres égaux.",
+					"`f(n)` est proche de $\\dfrac{ {{n}} }{ {{eval:n^2}} }=\\dfrac{1}{ {{n}} }$."
+				]
+			},
+			"hint": "La fonction compte des succès et divise par `n` : quelle est la probabilité d'un succès ? Compte les couples de deux nombres égaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "5",
+				"c": "4"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sommes de même chance",
+			"variationIndex": 0,
+			"variables": {
+				"s": "5",
+				"c": "4"
+			},
+			"answers": ["\\frac{1}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les onze sommes possibles n'ont pas la même chance : compte les couples de dés."
+			}
+		},
+		{
+			"description": "Un seul couple",
+			"variationIndex": 0,
+			"variables": {
+				"s": "5",
+				"c": "4"
+			},
+			"answers": ["\\frac{1}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs couples de dés donnent cette somme."
+			}
+		},
+		{
+			"description": "Douze issues",
+			"variationIndex": 0,
+			"variables": {
+				"s": "5",
+				"c": "4"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec deux dés, il y a six fois six couples possibles, pas douze."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["0{,}25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trois résultats de même chance",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les sommes zéro, un et deux n'ont pas la même chance : compte les couples de pièces."
+			}
+		},
+		{
+			"description": "Une seule pièce",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition porte sur les deux pièces à la fois."
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["3/4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que la condition soit fausse."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul couple",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["\\frac{1}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs couples ont deux nombres égaux : compte-les tous."
+			}
+		},
+		{
+			"description": "Égaux ou non",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres sont égaux ou non, mais ces deux cas n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que les deux nombres soient différents."
+			}
+		}
+	]
+}

@@ -1,0 +1,875 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Ne pas se laisser piéger par un test : les probabilités conditionnelles",
+		"id": "bdd185ce-4efd-42dd-8d02-ee05c68b4548"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "5ffbb6d0-12be-44c0-aee3-9d069b60ca6e",
+			"titre": "2nde · Calculer une probabilité · Applications"
+		},
+		{
+			"id": "e2f627b3-c418-4175-852b-c437af7db3b3",
+			"titre": "2nde · Évènements et ensembles · Applications"
+		},
+		{
+			"id": "eb14f754-42fd-434e-b246-c2368388e88c",
+			"titre": "2nde · Loi des grands nombres · Applications"
+		},
+		{
+			"id": "00dff081-92a8-4c8d-a800-4b878368d8dd",
+			"titre": "2nde · Probabilité conditionnelle · Applications"
+		},
+		{
+			"id": "5cd007ed-c3a1-4ab2-9de0-a9efab2c7cba",
+			"titre": "2nde · Langue naturelle et notations · Applications"
+		},
+		{
+			"id": "6e249205-ef17-4631-bc52-e1531800af7c",
+			"titre": "2nde · Probabilités dans un tableau croisé · Applications"
+		},
+		{
+			"id": "41458eaf-9351-4343-8647-e96bb5335fe3",
+			"titre": "2nde · Probabilités dans un tableau croisé · Problèmes"
+		},
+		{
+			"id": "4bef24c3-3ff4-4e91-96e4-71efe6b5a312",
+			"titre": "2nde · Construire un arbre · Problèmes"
+		},
+		{
+			"id": "49738049-9ce8-4b53-9e81-73e2c40faf0d",
+			"titre": "2nde · Calculer sur un arbre · Applications"
+		},
+		{
+			"id": "1b622789-0a02-4239-9f3d-21859f7350f8",
+			"titre": "2nde · Faux positifs · Applications"
+		},
+		{
+			"id": "6fe46dff-c0be-4243-b8f5-97797e3feceb",
+			"titre": "2nde · Faux positifs · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Dire si un nombre peut être une probabilité",
+			"group_name": "Calculer une probabilité",
+			"entrainer": [
+				{
+					"templateId": "fd1c96c6-e1f8-42ac-bdd5-2872aa496614",
+					"modele": "Dire si un nombre peut être une probabilité : cas 1"
+				},
+				{
+					"templateId": "e94849e6-c7f9-4627-a25a-4f1c53ec515a",
+					"modele": "Dire si un nombre peut être une probabilité : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fd1c96c6-e1f8-42ac-bdd5-2872aa496614",
+					"modele": "Dire si un nombre peut être une probabilité : cas 1"
+				},
+				{
+					"templateId": "e94849e6-c7f9-4627-a25a-4f1c53ec515a",
+					"modele": "Dire si un nombre peut être une probabilité : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité quand toutes les issues ont la même chance",
+			"group_name": "Calculer une probabilité",
+			"entrainer": [
+				{
+					"templateId": "e73b947f-b2c7-4003-97b3-32ec00ffdaf4",
+					"modele": "Probabilité d'un évènement"
+				},
+				{
+					"templateId": "16e6658b-8ef4-4088-8073-c6666cd022a3",
+					"modele": "Calculer une probabilité quand les issues ont la même chance : cas 1"
+				},
+				{
+					"templateId": "5931c17a-fc27-4d12-8fe6-f181bb721b56",
+					"modele": "Calculer une probabilité quand les issues ont la même chance : cas 2"
+				},
+				{
+					"templateId": "f6962bf5-6afd-47cd-bfe6-da153ed837be",
+					"modele": "Calculer une probabilité quand les issues ont la même chance : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "16e6658b-8ef4-4088-8073-c6666cd022a3",
+					"modele": "Calculer une probabilité quand les issues ont la même chance : cas 1"
+				},
+				{
+					"templateId": "5931c17a-fc27-4d12-8fe6-f181bb721b56",
+					"modele": "Calculer une probabilité quand les issues ont la même chance : cas 2"
+				},
+				{
+					"templateId": "f6962bf5-6afd-47cd-bfe6-da153ed837be",
+					"modele": "Calculer une probabilité quand les issues ont la même chance : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité en additionnant celles des issues",
+			"group_name": "Calculer une probabilité",
+			"entrainer": [
+				{
+					"templateId": "1b8ae7a8-c66c-4856-b099-f945290b520c",
+					"modele": "Loi d'un dé truqué"
+				},
+				{
+					"templateId": "0161c9fe-2303-48b2-adc9-02765c825c49",
+					"modele": "Calculer une probabilité en additionnant celles des issues : cas 1"
+				},
+				{
+					"templateId": "8735ffde-cf25-442c-a062-2b3c104378ca",
+					"modele": "Calculer une probabilité en additionnant celles des issues : cas 2"
+				},
+				{
+					"templateId": "ef3cf34f-913b-4039-a715-ae67c8af2c0e",
+					"modele": "Calculer une probabilité en additionnant celles des issues : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0161c9fe-2303-48b2-adc9-02765c825c49",
+					"modele": "Calculer une probabilité en additionnant celles des issues : cas 1"
+				},
+				{
+					"templateId": "8735ffde-cf25-442c-a062-2b3c104378ca",
+					"modele": "Calculer une probabilité en additionnant celles des issues : cas 2"
+				},
+				{
+					"templateId": "ef3cf34f-913b-4039-a715-ae67c8af2c0e",
+					"modele": "Calculer une probabilité en additionnant celles des issues : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de l'évènement contraire",
+			"group_name": "Calculer une probabilité",
+			"entrainer": [
+				{
+					"templateId": "247fddd1-1467-46db-888a-0871b02617c5",
+					"modele": "Évènement contraire"
+				},
+				{
+					"templateId": "5827512a-dc43-48bf-9c30-c8323e77525c",
+					"modele": "Méthode : dire le contraire et s'en servir"
+				},
+				{
+					"templateId": "7551afc3-346d-4bc2-8631-fa58d1c52503",
+					"modele": "Calculer la probabilité de l'évènement contraire : cas 1"
+				},
+				{
+					"templateId": "cbb5f8d7-e58a-439f-a0a5-4bf00a230b6d",
+					"modele": "Calculer la probabilité de l'évènement contraire : cas 2"
+				},
+				{
+					"templateId": "fea97dbb-302c-4ea3-b810-9b66beddc806",
+					"modele": "Calculer la probabilité de l'évènement contraire : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7551afc3-346d-4bc2-8631-fa58d1c52503",
+					"modele": "Calculer la probabilité de l'évènement contraire : cas 1"
+				},
+				{
+					"templateId": "cbb5f8d7-e58a-439f-a0a5-4bf00a230b6d",
+					"modele": "Calculer la probabilité de l'évènement contraire : cas 2"
+				},
+				{
+					"templateId": "fea97dbb-302c-4ea3-b810-9b66beddc806",
+					"modele": "Calculer la probabilité de l'évènement contraire : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Donner le complémentaire d'un ensemble et son nombre d'éléments",
+			"group_name": "Calculer une probabilité",
+			"entrainer": [
+				{
+					"templateId": "994437aa-6626-4a78-8b6b-f195bb985e9b",
+					"modele": "Notations Ā et E \\ A"
+				},
+				{
+					"templateId": "5676627b-3989-438c-9c54-5002c0cd7e21",
+					"modele": "Complémentaire d'un ensemble fini"
+				},
+				{
+					"templateId": "5df90bbe-53e7-4768-8c21-f1d1ac9154f4",
+					"modele": "Calculer le nombre d'éléments d'un complémentaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "994437aa-6626-4a78-8b6b-f195bb985e9b",
+					"modele": "Notations Ā et E \\ A"
+				},
+				{
+					"templateId": "5676627b-3989-438c-9c54-5002c0cd7e21",
+					"modele": "Complémentaire d'un ensemble fini"
+				},
+				{
+					"templateId": "5df90bbe-53e7-4768-8c21-f1d1ac9154f4",
+					"modele": "Calculer le nombre d'éléments d'un complémentaire"
+				}
+			]
+		},
+		{
+			"content": "Estimer une probabilité à partir de résultats observés",
+			"group_name": "Fréquences et simulations",
+			"entrainer": [
+				{
+					"templateId": "302655b9-3be3-485c-9d68-0a5fcf49dad4",
+					"modele": "Stabilisation des fréquences"
+				},
+				{
+					"templateId": "84f79eda-d97f-4b24-975e-c4dd25f62dbc",
+					"modele": "Méthode : estimer une probabilité par une fréquence"
+				},
+				{
+					"templateId": "d6d14b59-b4a7-4193-8b74-557c04f95d20",
+					"modele": "Estimer une probabilité à partir de résultats observés : cas 1"
+				},
+				{
+					"templateId": "8b97db2e-d2a4-4ec8-9e3e-d9134ab51035",
+					"modele": "Estimer une probabilité à partir de résultats observés : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d6d14b59-b4a7-4193-8b74-557c04f95d20",
+					"modele": "Estimer une probabilité à partir de résultats observés : cas 1"
+				},
+				{
+					"templateId": "8b97db2e-d2a4-4ec8-9e3e-d9134ab51035",
+					"modele": "Estimer une probabilité à partir de résultats observés : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Prévoir environ combien de fois un évènement se produira",
+			"group_name": "Fréquences et simulations",
+			"entrainer": [
+				{
+					"templateId": "5015bd66-641a-4b30-bbbc-921e14dc50c5",
+					"modele": "Prévoir combien de fois un évènement se produira : cas 1"
+				},
+				{
+					"templateId": "a57e03f2-9faf-4672-96b4-84e14942919d",
+					"modele": "Prévoir combien de fois un évènement se produira : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5015bd66-641a-4b30-bbbc-921e14dc50c5",
+					"modele": "Prévoir combien de fois un évènement se produira : cas 1"
+				},
+				{
+					"templateId": "a57e03f2-9faf-4672-96b4-84e14942919d",
+					"modele": "Prévoir combien de fois un évènement se produira : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire ce qu'on peut prévoir, ou non, quand on répète une expérience un grand nombre de fois",
+			"group_name": "Fréquences et simulations",
+			"entrainer": [
+				{
+					"templateId": "7953dcfc-bedc-465e-9abe-b8db19647d7e",
+					"modele": "Loi des grands nombres"
+				},
+				{
+					"templateId": "a3952700-081a-468c-8c18-30513143a62c",
+					"modele": "Dire ce qu'on peut prévoir quand on répète une expérience : cas 1"
+				},
+				{
+					"templateId": "15cb3a83-739c-4371-87c7-ffe889cae0d8",
+					"modele": "Dire ce qu'on peut prévoir quand on répète une expérience : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a3952700-081a-468c-8c18-30513143a62c",
+					"modele": "Dire ce qu'on peut prévoir quand on répète une expérience : cas 1"
+				},
+				{
+					"templateId": "15cb3a83-739c-4371-87c7-ffe889cae0d8",
+					"modele": "Dire ce qu'on peut prévoir quand on répète une expérience : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire quelle expérience aléatoire simule une fonction Python",
+			"group_name": "Fréquences et simulations",
+			"entrainer": [
+				{
+					"templateId": "57d6c759-5886-4ff9-845b-718967a5b3f2",
+					"modele": "Méthode : quel tirage au hasard pour simuler l'expérience ?"
+				},
+				{
+					"templateId": "76938446-fe69-4025-b1ba-3d531fcc53de",
+					"modele": "Dire quelle expérience simule une fonction Python : cas 1"
+				},
+				{
+					"templateId": "58081e92-05c5-49f9-a3f7-5773a98932bf",
+					"modele": "Dire quelle expérience simule une fonction Python : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "76938446-fe69-4025-b1ba-3d531fcc53de",
+					"modele": "Dire quelle expérience simule une fonction Python : cas 1"
+				},
+				{
+					"templateId": "58081e92-05c5-49f9-a3f7-5773a98932bf",
+					"modele": "Dire quelle expérience simule une fonction Python : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une fonction Python qui simule une expérience aléatoire",
+			"group_name": "Fréquences et simulations",
+			"entrainer": [
+				{
+					"templateId": "934ba290-8028-4339-a8d7-48a730927ede",
+					"modele": "Écrire une fonction Python qui simule une expérience : cas 1"
+				},
+				{
+					"templateId": "f33ed512-4b5d-4108-873d-09bbf81d3bce",
+					"modele": "Écrire une fonction Python qui simule une expérience : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "934ba290-8028-4339-a8d7-48a730927ede",
+					"modele": "Écrire une fonction Python qui simule une expérience : cas 1"
+				},
+				{
+					"templateId": "f33ed512-4b5d-4108-873d-09bbf81d3bce",
+					"modele": "Écrire une fonction Python qui simule une expérience : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une fonction Python qui répète une expérience et renvoie une fréquence",
+			"group_name": "Fréquences et simulations",
+			"entrainer": [
+				{
+					"templateId": "1ade63d6-83b2-4e9d-9a55-337e3e758134",
+					"modele": "Observer la loi des grands nombres en Python"
+				},
+				{
+					"templateId": "3e6a6bdb-0637-4e4b-a53d-c34b011ca7a4",
+					"modele": "Écrire une fonction Python qui renvoie une fréquence : cas 1"
+				},
+				{
+					"templateId": "d9b408ee-7a1c-4a09-ad05-ca393ca3b505",
+					"modele": "Écrire une fonction Python qui renvoie une fréquence : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3e6a6bdb-0637-4e4b-a53d-c34b011ca7a4",
+					"modele": "Écrire une fonction Python qui renvoie une fréquence : cas 1"
+				},
+				{
+					"templateId": "d9b408ee-7a1c-4a09-ad05-ca393ca3b505",
+					"modele": "Écrire une fonction Python qui renvoie une fréquence : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver de quel nombre s'approche la fréquence renvoyée par une simulation",
+			"group_name": "Fréquences et simulations",
+			"entrainer": [
+				{
+					"templateId": "11b2ac7d-8273-4f5c-bf08-74eb7dbef84c",
+					"modele": "Trouver de quel nombre s'approche la fréquence d'une simulation : cas 1"
+				},
+				{
+					"templateId": "5eb0ef37-5ad8-43f2-a2a0-6fcf492a09ed",
+					"modele": "Trouver de quel nombre s'approche la fréquence d'une simulation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "11b2ac7d-8273-4f5c-bf08-74eb7dbef84c",
+					"modele": "Trouver de quel nombre s'approche la fréquence d'une simulation : cas 1"
+				},
+				{
+					"templateId": "5eb0ef37-5ad8-43f2-a2a0-6fcf492a09ed",
+					"modele": "Trouver de quel nombre s'approche la fréquence d'une simulation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire quelle probabilité décrit une phrase ou un pourcentage : celle de A, de « A et B », de B sachant A ou de A sachant B",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "73bbca44-243c-42d8-bc56-a8b1a530ff21",
+					"modele": "Cours : « et », « parmi », « sachant »"
+				},
+				{
+					"templateId": "406224a9-22e5-4f95-b70d-65be50c5885f",
+					"modele": "Méthode : un pourcentage, quelle probabilité ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f6af5e47-f660-40ce-a688-02164b6fd2df",
+					"modele": "Quelle probabilité décrit la phrase : cas 1"
+				},
+				{
+					"templateId": "a694b7f7-cc77-455b-9980-3276e2537254",
+					"modele": "Quelle probabilité décrit la phrase : cas 2"
+				},
+				{
+					"templateId": "d641fc64-0e8b-4e2c-a763-17c1057fa20f",
+					"modele": "Quelle probabilité décrit la phrase : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire par une phrase ce que signifie une notation de probabilité",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "b9b1bfe9-5d66-4f74-bebd-af8a0ecbabb8",
+					"modele": "Dire par une phrase ce que signifie une notation : cas 1"
+				},
+				{
+					"templateId": "fde302b6-85ce-4a05-b46b-d3cf49449c5d",
+					"modele": "Dire par une phrase ce que signifie une notation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b9b1bfe9-5d66-4f74-bebd-af8a0ecbabb8",
+					"modele": "Dire par une phrase ce que signifie une notation : cas 1"
+				},
+				{
+					"templateId": "fde302b6-85ce-4a05-b46b-d3cf49449c5d",
+					"modele": "Dire par une phrase ce que signifie une notation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de « A et B » quand je connais celle de B sachant A",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+					"modele": "Méthode : que calculer avec P(A) et P_A(B) ?"
+				},
+				{
+					"templateId": "15216ac9-b58a-4774-982f-17fb5d8b68e3",
+					"modele": "Calculer P(A et B) avec P(A) et P(B sachant A)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c199622b-8b8f-4127-a032-b9762e1e336a",
+					"modele": "Calculer P(A et B) : bien choisir le produit"
+				},
+				{
+					"templateId": "e4e08488-b70a-4bbd-9121-a6ee7d8569d5",
+					"modele": "Probabilité d'un « et » : énoncé en pourcentages"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de B sachant A quand je connais celle de « A et B »",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "462d5ee0-b8f9-40b3-9087-3194b3b20bb7",
+					"modele": "Méthode : que calculer avec P(A) et P(A ∩ B) ?"
+				},
+				{
+					"templateId": "e0517333-8162-442c-8e9c-7591034bb4bf",
+					"modele": "Calculer P(B sachant A) avec P(A) et P(A et B)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "77dbd7ee-96e4-41a9-bee8-a7729965d571",
+					"modele": "Probabilité conditionnelle : bien choisir le quotient"
+				},
+				{
+					"templateId": "cd9bec57-790f-4b2c-9d55-997aa9db246f",
+					"modele": "Probabilité conditionnelle : énoncé en pourcentages"
+				}
+			]
+		},
+		{
+			"content": "Construire un tableau croisé d'effectifs à partir d'un énoncé",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "23ceafb0-61ea-4ce8-9e38-7a3e1f1a0dd1",
+					"modele": "Construire un tableau croisé d'effectifs"
+				},
+				{
+					"templateId": "fc42ff46-e74a-4d8b-932a-816035e7b640",
+					"modele": "Construire un tableau croisé d'effectifs : cas 1"
+				},
+				{
+					"templateId": "200b7c6e-86c0-4bd0-8597-d8b79657864c",
+					"modele": "Construire un tableau croisé d'effectifs : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fc42ff46-e74a-4d8b-932a-816035e7b640",
+					"modele": "Construire un tableau croisé d'effectifs : cas 1"
+				},
+				{
+					"templateId": "200b7c6e-86c0-4bd0-8597-d8b79657864c",
+					"modele": "Construire un tableau croisé d'effectifs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de A ou de « A et B » dans un tableau croisé",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "cf548ea1-2333-42f8-8d6c-e5af54f2b492",
+					"modele": "Tableau croisé : intersection et probabilité d'un événement"
+				},
+				{
+					"templateId": "1df98621-b4a2-4aaa-a729-306df50f6967",
+					"modele": "Calculer une probabilité dans un tableau croisé : cas 1"
+				},
+				{
+					"templateId": "d353e9f9-ecab-4c80-b183-1e3f3eaf7530",
+					"modele": "Calculer une probabilité dans un tableau croisé : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1df98621-b4a2-4aaa-a729-306df50f6967",
+					"modele": "Calculer une probabilité dans un tableau croisé : cas 1"
+				},
+				{
+					"templateId": "d353e9f9-ecab-4c80-b183-1e3f3eaf7530",
+					"modele": "Calculer une probabilité dans un tableau croisé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité conditionnelle dans un tableau croisé",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "2745226e-c500-47f1-9f17-281aeace0a50",
+					"modele": "Méthode : dans un tableau croisé, quelle division ?"
+				},
+				{
+					"templateId": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
+					"modele": "Tableau croisé : probabilités conditionnelles sachant A"
+				},
+				{
+					"templateId": "77d6fedc-1643-4451-a685-2451dc1616cb",
+					"modele": "Parmi les… : modéliser un tableau croisé ou un sondage"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
+					"modele": "Tableau croisé : probabilité de A sachant B"
+				},
+				{
+					"templateId": "9afaf63d-6c25-4cb6-945c-02e4f86cf28e",
+					"modele": "Tableau croisé : probabilité de B sachant A"
+				},
+				{
+					"templateId": "95da97a4-e50a-472d-a8ac-29749cacc80c",
+					"modele": "Tableau croisé sans totaux : parmi les…"
+				}
+			]
+		},
+		{
+			"content": "Construire un arbre pondéré à partir d'un énoncé",
+			"group_name": "Arbres pondérés",
+			"entrainer": [
+				{
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?"
+				},
+				{
+					"templateId": "b28f4a68-de95-4437-9e5a-c423fce38ead",
+					"modele": "Construire un arbre pondéré"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?"
+				},
+				{
+					"templateId": "4bea8daf-d15f-4bd9-8ddd-15e59a7d8a73",
+					"modele": "Compléter un arbre pondéré : cas 1"
+				},
+				{
+					"templateId": "73bd7b5d-1941-4993-8609-2592067d3ff9",
+					"modele": "Compléter un arbre pondéré : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire quelle probabilité est écrite sur une branche",
+			"group_name": "Arbres pondérés",
+			"entrainer": [
+				{
+					"templateId": "832ca79c-006d-41bf-b2e0-e435abf1b0f6",
+					"modele": "Cours : ce que porte une branche d'un arbre pondéré"
+				},
+				{
+					"templateId": "7f03a2c9-4ba6-47c8-991b-ef3cdd9ae905",
+					"modele": "Dire quelle probabilité est écrite sur une branche : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "832ca79c-006d-41bf-b2e0-e435abf1b0f6",
+					"modele": "Cours : ce que porte une branche d'un arbre pondéré"
+				},
+				{
+					"templateId": "7f03a2c9-4ba6-47c8-991b-ef3cdd9ae905",
+					"modele": "Dire quelle probabilité est écrite sur une branche : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la probabilité qui manque sur une branche",
+			"group_name": "Arbres pondérés",
+			"entrainer": [
+				{
+					"templateId": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
+					"modele": "Compléter une branche d'un arbre pondéré"
+				},
+				{
+					"templateId": "baada233-2e3d-4629-95c9-158396b308b7",
+					"modele": "Trouver la probabilité qui manque sur une branche : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
+					"modele": "Compléter une branche d'un arbre pondéré"
+				},
+				{
+					"templateId": "baada233-2e3d-4629-95c9-158396b308b7",
+					"modele": "Trouver la probabilité qui manque sur une branche : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'un chemin",
+			"group_name": "Arbres pondérés",
+			"entrainer": [
+				{
+					"templateId": "253004ec-e083-4bfb-b5bd-f10a170db144",
+					"modele": "Cours : probabilité d'un chemin dans un arbre pondéré"
+				},
+				{
+					"templateId": "1cfc575d-e122-406d-9b4e-60556d3260a5",
+					"modele": "Probabilité d'un chemin dans un arbre pondéré"
+				},
+				{
+					"templateId": "17f6d303-91e5-4f43-b403-c55e5957f6ea",
+					"modele": "Calculer la probabilité d'un chemin : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1cfc575d-e122-406d-9b4e-60556d3260a5",
+					"modele": "Probabilité d'un chemin dans un arbre pondéré"
+				},
+				{
+					"templateId": "17f6d303-91e5-4f43-b403-c55e5957f6ea",
+					"modele": "Calculer la probabilité d'un chemin : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver la probabilité d'une branche quand je connais celle du chemin",
+			"group_name": "Arbres pondérés",
+			"entrainer": [
+				{
+					"templateId": "d7507e78-4041-441a-82fc-40de926f92cc",
+					"modele": "Probabilité conditionnelle sur un arbre"
+				},
+				{
+					"templateId": "60eacc9a-ab2b-49e0-9c81-cd31d01b23d8",
+					"modele": "Retrouver la probabilité d'une branche : cas 1"
+				},
+				{
+					"templateId": "8a6f4dc3-4e3f-43ca-97d2-dbbac30c4647",
+					"modele": "Retrouver la probabilité d'une branche : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "60eacc9a-ab2b-49e0-9c81-cd31d01b23d8",
+					"modele": "Retrouver la probabilité d'une branche : cas 1"
+				},
+				{
+					"templateId": "8a6f4dc3-4e3f-43ca-97d2-dbbac30c4647",
+					"modele": "Retrouver la probabilité d'une branche : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité quand on fait deux tirages à la suite",
+			"group_name": "Arbres pondérés",
+			"entrainer": [
+				{
+					"templateId": "38fe4cd5-90ad-446d-a2cc-936faa2dde13",
+					"modele": "Arbre de deux épreuves indépendantes"
+				},
+				{
+					"templateId": "314ca4fa-b359-4458-a11a-414677dc5da4",
+					"modele": "Calculer une probabilité quand on fait deux tirages à la suite : cas 1"
+				},
+				{
+					"templateId": "ec770af1-668d-47b6-b9f8-767b97ecc60e",
+					"modele": "Calculer une probabilité quand on fait deux tirages à la suite : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "314ca4fa-b359-4458-a11a-414677dc5da4",
+					"modele": "Calculer une probabilité quand on fait deux tirages à la suite : cas 1"
+				},
+				{
+					"templateId": "ec770af1-668d-47b6-b9f8-767b97ecc60e",
+					"modele": "Calculer une probabilité quand on fait deux tirages à la suite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la sensibilité, la spécificité, les faux positifs et les faux négatifs d'un test",
+			"group_name": "Tests de dépistage",
+			"entrainer": [
+				{
+					"templateId": "f571d3a5-7b32-45fc-b08b-d8c4a40f3267",
+					"modele": "Cours : sensibilité, spécificité, faux positifs"
+				},
+				{
+					"templateId": "bf995b90-7d2e-4c25-a1b5-f4b508d94110",
+					"modele": "Reconnaître ce que mesure un nombre dans un test de dépistage : cas 1"
+				},
+				{
+					"templateId": "c580f124-9cc0-4405-848b-9a9299182cce",
+					"modele": "Reconnaître ce que mesure un nombre dans un test de dépistage : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bf995b90-7d2e-4c25-a1b5-f4b508d94110",
+					"modele": "Reconnaître ce que mesure un nombre dans un test de dépistage : cas 1"
+				},
+				{
+					"templateId": "c580f124-9cc0-4405-848b-9a9299182cce",
+					"modele": "Reconnaître ce que mesure un nombre dans un test de dépistage : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Construire le tableau d'effectifs d'un test de dépistage",
+			"group_name": "Tests de dépistage",
+			"entrainer": [
+				{
+					"templateId": "0e876384-77b1-47d0-ad6d-7c7b126a62a8",
+					"modele": "Construire le tableau d'effectifs d'un test : cas 1"
+				},
+				{
+					"templateId": "46762c24-9f19-47ec-b186-751e16089c88",
+					"modele": "Construire le tableau d'effectifs d'un test : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0e876384-77b1-47d0-ad6d-7c7b126a62a8",
+					"modele": "Construire le tableau d'effectifs d'un test : cas 1"
+				},
+				{
+					"templateId": "46762c24-9f19-47ec-b186-751e16089c88",
+					"modele": "Construire le tableau d'effectifs d'un test : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'être malade quand le test est positif",
+			"group_name": "Tests de dépistage",
+			"entrainer": [
+				{
+					"templateId": "9e85acd7-52e3-4074-936e-11d0a7b8bc81",
+					"modele": "Méthode : d'un test de dépistage à P_T(M), par 10 000 personnes"
+				},
+				{
+					"templateId": "94b22887-26db-491d-aa5e-ca3f828eafb7",
+					"modele": "Faux positifs : P_M(T) ou P_T(M)"
+				},
+				{
+					"templateId": "6e1f606a-7f79-4200-86d5-caa895d95589",
+					"modele": "Problème : un test de dépistage sur 10 000 personnes"
+				},
+				{
+					"templateId": "cee3e446-c794-4f31-b87b-e4d0605a4a9c",
+					"modele": "Calculer la probabilité d'être malade quand le test est positif : cas 1"
+				},
+				{
+					"templateId": "b3c8c541-fc75-4fb2-9fe1-916a9af4a473",
+					"modele": "Calculer la probabilité d'être malade quand le test est positif : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cee3e446-c794-4f31-b87b-e4d0605a4a9c",
+					"modele": "Calculer la probabilité d'être malade quand le test est positif : cas 1"
+				},
+				{
+					"templateId": "b3c8c541-fc75-4fb2-9fe1-916a9af4a473",
+					"modele": "Calculer la probabilité d'être malade quand le test est positif : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une affirmation confond « B sachant A » et « A sachant B »",
+			"group_name": "Tests de dépistage",
+			"entrainer": [
+				{
+					"templateId": "23b6bb77-a9b6-4276-afe3-199aee6b2548",
+					"modele": "Méthode : quelle probabilité est demandée ?"
+				},
+				{
+					"templateId": "eabcd01c-7c31-4186-84db-6e4cd7c8b30f",
+					"modele": "Dire si une affirmation est juste : cas 1"
+				},
+				{
+					"templateId": "441df409-7cf7-492e-bdc4-1229cbe68dcf",
+					"modele": "Dire si une affirmation est juste : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "eabcd01c-7c31-4186-84db-6e4cd7c8b30f",
+					"modele": "Dire si une affirmation est juste : cas 1"
+				},
+				{
+					"templateId": "441df409-7cf7-492e-bdc4-1229cbe68dcf",
+					"modele": "Dire si une affirmation est juste : cas 2"
+				}
+			]
+		}
+	]
+}

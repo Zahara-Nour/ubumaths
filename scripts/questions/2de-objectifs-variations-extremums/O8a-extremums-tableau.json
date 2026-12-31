@@ -1,0 +1,1476 @@
+{
+	"id": "8bc8e2b3-13eb-457d-9300-37c429ccbf3d",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-346"
+	},
+	"title": "Trouver le maximum et le minimum avec un tableau de variations : cas 1",
+	"description": "Sur tout l'ensemble de définition.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nSur $\\left[{{a}}\\,;{{d}}\\right]$, le maximum de $f$ est $?$, atteint en $x=?$, et le minimum de $f$ est $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "r",
+					"expression": "-1..1"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "eval:r-z"
+				},
+				{
+					"name": "q",
+					"expression": "eval:r+u"
+				},
+				{
+					"name": "t",
+					"expression": "eval:q+w"
+				}
+			],
+			"conditions": [
+				"(t) - (q) != 0",
+				"(t) - (d) != 0",
+				"(q) - (d) != 0",
+				"(p) - (r) != 0",
+				"(p) - (a) != 0",
+				"(r) - (a) != 0",
+				"b != t",
+				"c != p"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Autre bout de flèche",
+							"message": "Compare toutes les images du tableau : une autre est plus grande."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Autre bout de flèche",
+							"message": "Le maximum n'est pas atteint là : compare toutes les images du tableau."
+						},
+						{
+							"answer": "{{t}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Autre bout de flèche",
+							"message": "Compare toutes les images du tableau : une autre est plus petite."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Autre bout de flèche",
+							"message": "Le minimum n'est pas atteint là : compare toutes les images du tableau."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{a}}\\,;{{d}}\\right]$, on lit au bout des flèches : $f({{a}})={{p}}$, $f({{b}})={{q}}$, $f({{c}})={{r}}$, $f({{d}})={{t}}$. On garde la plus grande et la plus petite de ces images.",
+					"Le maximum est ${{t}}$, atteint en $x={{d}}$ ; le minimum est ${{p}}$, atteint en $x={{a}}$."
+				]
+			},
+			"hint": "Regarde les images au bout des flèches, seulement sur cet intervalle, bornes comprises. Laquelle est la plus grande ? La plus petite ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nSur $\\left[{{a}}\\,;{{d}}\\right]$, le maximum de $f$ est $?$, atteint en $x=?$, et le minimum de $f$ est $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "u",
+					"expression": "3..4"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:q-z"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q-u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p-w"
+				}
+			],
+			"conditions": [
+				"(q) - (t) != 0",
+				"(q) - (b) != 0",
+				"(t) - (b) != 0",
+				"(r) - (p) != 0",
+				"(r) - (c) != 0",
+				"(p) - (c) != 0",
+				"d != q",
+				"a != r"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Autre bout de flèche",
+							"message": "Compare toutes les images du tableau : une autre est plus grande."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Autre bout de flèche",
+							"message": "Le maximum n'est pas atteint là : compare toutes les images du tableau."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Autre bout de flèche",
+							"message": "Compare toutes les images du tableau : une autre est plus petite."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Autre bout de flèche",
+							"message": "Le minimum n'est pas atteint là : compare toutes les images du tableau."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{a}}\\,;{{d}}\\right]$, on lit au bout des flèches : $f({{a}})={{p}}$, $f({{b}})={{q}}$, $f({{c}})={{r}}$, $f({{d}})={{t}}$. On garde la plus grande et la plus petite de ces images.",
+					"Le maximum est ${{q}}$, atteint en $x={{b}}$ ; le minimum est ${{r}}$, atteint en $x={{c}}$."
+				]
+			},
+			"hint": "Regarde les images au bout des flèches, seulement sur cet intervalle, bornes comprises. Laquelle est la plus grande ? La plus petite ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nSur $\\left[{{a}}\\,;{{d}}\\right]$, le maximum de $f$ est $?$, atteint en $x=?$, et le minimum de $f$ est $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:q+z"
+				},
+				{
+					"name": "r",
+					"expression": "eval:t+u"
+				},
+				{
+					"name": "p",
+					"expression": "eval:r+w"
+				}
+			],
+			"conditions": [
+				"(p) - (r) != 0",
+				"(p) - (a) != 0",
+				"(r) - (a) != 0",
+				"(q) - (t) != 0",
+				"(q) - (b) != 0",
+				"(t) - (b) != 0",
+				"c != p",
+				"d != q"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Autre bout de flèche",
+							"message": "Compare toutes les images du tableau : une autre est plus grande."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Autre bout de flèche",
+							"message": "Le maximum n'est pas atteint là : compare toutes les images du tableau."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Autre bout de flèche",
+							"message": "Compare toutes les images du tableau : une autre est plus petite."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Autre bout de flèche",
+							"message": "Le minimum n'est pas atteint là : compare toutes les images du tableau."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{a}}\\,;{{d}}\\right]$, on lit au bout des flèches : $f({{a}})={{p}}$, $f({{b}})={{q}}$, $f({{c}})={{r}}$, $f({{d}})={{t}}$. On garde la plus grande et la plus petite de ces images.",
+					"Le maximum est ${{p}}$, atteint en $x={{a}}$ ; le minimum est ${{q}}$, atteint en $x={{b}}$."
+				]
+			},
+			"hint": "Regarde les images au bout des flèches, seulement sur cet intervalle, bornes comprises. Laquelle est la plus grande ? La plus petite ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nSur $\\left[{{a}}\\,;{{d}}\\right]$, le maximum de $f$ est $?$, atteint en $x=?$, et le minimum de $f$ est $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "t",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "eval:t+z"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p+w"
+				}
+			],
+			"conditions": [
+				"(r) - (p) != 0",
+				"(r) - (c) != 0",
+				"(p) - (c) != 0",
+				"(t) - (q) != 0",
+				"(t) - (d) != 0",
+				"(q) - (d) != 0",
+				"a != r",
+				"b != t"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Autre bout de flèche",
+							"message": "Compare toutes les images du tableau : une autre est plus grande."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Autre bout de flèche",
+							"message": "Le maximum n'est pas atteint là : compare toutes les images du tableau."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Autre bout de flèche",
+							"message": "Compare toutes les images du tableau : une autre est plus petite."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Autre bout de flèche",
+							"message": "Le minimum n'est pas atteint là : compare toutes les images du tableau."
+						},
+						{
+							"answer": "{{t}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{a}}\\,;{{d}}\\right]$, on lit au bout des flèches : $f({{a}})={{p}}$, $f({{b}})={{q}}$, $f({{c}})={{r}}$, $f({{d}})={{t}}$. On garde la plus grande et la plus petite de ces images.",
+					"Le maximum est ${{r}}$, atteint en $x={{c}}$ ; le minimum est ${{t}}$, atteint en $x={{d}}$."
+				]
+			},
+			"hint": "Regarde les images au bout des flèches, seulement sur cet intervalle, bornes comprises. Laquelle est la plus grande ? La plus petite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"z": "2",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-2",
+				"q": "3",
+				"t": "5"
+			},
+			"answers": ["5", "4", "-2", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"z": "2",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-2",
+				"q": "3",
+				"t": "5"
+			},
+			"answers": ["3", "4", "-2", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les images du tableau : une autre est plus grande."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"z": "2",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-2",
+				"q": "3",
+				"t": "5"
+			},
+			"answers": ["4", "4", "-2", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"z": "2",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-2",
+				"q": "3",
+				"t": "5"
+			},
+			"answers": ["5", "-2", "-2", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le maximum n'est pas atteint là : compare toutes les images du tableau."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"z": "2",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-2",
+				"q": "3",
+				"t": "5"
+			},
+			"answers": ["5", "5", "-2", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"z": "2",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-2",
+				"q": "3",
+				"t": "5"
+			},
+			"answers": ["5", "4", "0", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les images du tableau : une autre est plus petite."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"z": "2",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-2",
+				"q": "3",
+				"t": "5"
+			},
+			"answers": ["5", "4", "-5", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"z": "2",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-2",
+				"q": "3",
+				"t": "5"
+			},
+			"answers": ["5", "4", "-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum n'est pas atteint là : compare toutes les images du tableau."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"z": "2",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-2",
+				"q": "3",
+				"t": "5"
+			},
+			"answers": ["5", "4", "-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "5",
+				"z": "1",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "4",
+				"p": "2",
+				"r": "0"
+			},
+			"answers": ["5", "-2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "5",
+				"z": "1",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "4",
+				"p": "2",
+				"r": "0"
+			},
+			"answers": ["4", "-2", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les images du tableau : une autre est plus grande."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "5",
+				"z": "1",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "4",
+				"p": "2",
+				"r": "0"
+			},
+			"answers": ["-2", "-2", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "5",
+				"z": "1",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "4",
+				"p": "2",
+				"r": "0"
+			},
+			"answers": ["5", "4", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le maximum n'est pas atteint là : compare toutes les images du tableau."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "5",
+				"z": "1",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "4",
+				"p": "2",
+				"r": "0"
+			},
+			"answers": ["5", "5", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "5",
+				"z": "1",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "4",
+				"p": "2",
+				"r": "0"
+			},
+			"answers": ["5", "-2", "2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les images du tableau : une autre est plus petite."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "5",
+				"z": "1",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "4",
+				"p": "2",
+				"r": "0"
+			},
+			"answers": ["5", "-2", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "5",
+				"z": "1",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "4",
+				"p": "2",
+				"r": "0"
+			},
+			"answers": ["5", "-2", "0", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum n'est pas atteint là : compare toutes les images du tableau."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "5",
+				"z": "1",
+				"u": "3",
+				"w": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "4",
+				"p": "2",
+				"r": "0"
+			},
+			"answers": ["5", "-2", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "-3",
+				"r": "-1",
+				"p": "2"
+			},
+			"answers": ["2", "-5", "-4", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "-3",
+				"r": "-1",
+				"p": "2"
+			},
+			"answers": ["-1", "-5", "-4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les images du tableau : une autre est plus grande."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "-3",
+				"r": "-1",
+				"p": "2"
+			},
+			"answers": ["-5", "-5", "-4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "-3",
+				"r": "-1",
+				"p": "2"
+			},
+			"answers": ["2", "1", "-4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le maximum n'est pas atteint là : compare toutes les images du tableau."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "-3",
+				"r": "-1",
+				"p": "2"
+			},
+			"answers": ["2", "2", "-4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "-3",
+				"r": "-1",
+				"p": "2"
+			},
+			"answers": ["2", "-5", "-3", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les images du tableau : une autre est plus petite."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "-3",
+				"r": "-1",
+				"p": "2"
+			},
+			"answers": ["2", "-5", "-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "-3",
+				"r": "-1",
+				"p": "2"
+			},
+			"answers": ["2", "-5", "-4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum n'est pas atteint là : compare toutes les images du tableau."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"t": "-3",
+				"r": "-1",
+				"p": "2"
+			},
+			"answers": ["2", "-5", "-4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"t": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-3",
+				"p": "-1",
+				"r": "2"
+			},
+			"answers": ["2", "1", "-4", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"t": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-3",
+				"p": "-1",
+				"r": "2"
+			},
+			"answers": ["-1", "1", "-4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les images du tableau : une autre est plus grande."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"t": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-3",
+				"p": "-1",
+				"r": "2"
+			},
+			"answers": ["1", "1", "-4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"t": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-3",
+				"p": "-1",
+				"r": "2"
+			},
+			"answers": ["2", "-5", "-4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le maximum n'est pas atteint là : compare toutes les images du tableau."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"t": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-3",
+				"p": "-1",
+				"r": "2"
+			},
+			"answers": ["2", "2", "-4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"t": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-3",
+				"p": "-1",
+				"r": "2"
+			},
+			"answers": ["2", "1", "-3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les images du tableau : une autre est plus petite."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"t": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-3",
+				"p": "-1",
+				"r": "2"
+			},
+			"answers": ["2", "1", "4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Autre bout de flèche",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"t": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-3",
+				"p": "-1",
+				"r": "2"
+			},
+			"answers": ["2", "1", "-4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum n'est pas atteint là : compare toutes les images du tableau."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"t": "-4",
+				"z": "1",
+				"u": "2",
+				"w": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-3",
+				"p": "-1",
+				"r": "2"
+			},
+			"answers": ["2", "1", "-4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		}
+	]
+}

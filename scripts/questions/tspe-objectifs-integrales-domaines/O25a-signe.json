@@ -41,7 +41,8 @@
 							"label": "Facteur 2",
 							"message": "Vérifie ta primitive : dérive-la, terme par terme."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -88,7 +89,8 @@
 							"label": "Un seul morceau",
 							"message": "C'est l'aire d'un seul des deux morceaux : le domaine a une partie de chaque côté de l'axe."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -131,7 +133,8 @@
 							"label": "Un seul morceau",
 							"message": "C'est l'aire d'un seul des deux morceaux : le domaine a une partie de chaque côté de l'axe."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -174,7 +177,8 @@
 							"label": "Un seul morceau",
 							"message": "C'est l'aire d'un seul des deux morceaux : le domaine a une partie de chaque côté de l'axe."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -381,6 +385,18 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est l'aire d'un seul des deux morceaux : le domaine a une partie de chaque côté de l'axe."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["4{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

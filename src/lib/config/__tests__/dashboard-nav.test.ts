@@ -178,6 +178,11 @@ describe('getNavLinks', () => {
 			});
 		});
 
+		it('mène à la sauvegarde des banques', () => {
+			const link = getNavLinks('admin').find((l) => l.label === 'Sauvegarde');
+			expect(link?.href).toBe('/dashboard/admin/backup');
+		});
+
 		// Écart D43 : le dictionnaire est au prof (onglet de « Mes contenus »)
 		it('ne mène plus au dictionnaire', () => {
 			const hrefs = getNavLinks('admin').map((link) => link.href);

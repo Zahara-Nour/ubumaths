@@ -1,0 +1,302 @@
+{
+	"id": "d994339f-8b71-4bd7-be10-0d416cf7b381",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > opérations",
+		"point": "TCOMP-204"
+	},
+	"title": "Choisir la méthode pour trouver une limite : cas 1",
+	"description": "Opérations.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}n^2+{{b}}\\sqrt{n}$.\n\nPour étudier sa limite, la méthode la plus adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- un encadrement (gendarmes)\n- la limite de $q^n$\n- la formule de la somme $1+q+\\cdots+q^n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Encadrement",
+							"message": "Aucun terme n'oscille : un encadrement ne sert à rien."
+						},
+						{
+							"answer": "2",
+							"label": "Limite de qⁿ",
+							"message": "Aucune puissance d'exposant $n$ : il n'y a pas de suite géométrique ici."
+						},
+						{
+							"answer": "3",
+							"label": "Formule de la somme",
+							"message": "La formule n'est pas une longue somme de termes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît la limite de chaque terme : $+\\infty$.",
+					"Par somme, $u_n$ tend vers $+\\infty$ : les opérations suffisent."
+				]
+			},
+			"hint": "Cherche un signe : une puissance d'exposant $n$, une somme avec des pointillés, un terme qui oscille… ou rien de tout cela."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\dfrac{ {{a}} }{n}-{{b}}$.\n\nPour étudier sa limite, la méthode la plus adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- un encadrement (gendarmes)\n- la limite de $q^n$\n- la formule de la somme $1+q+\\cdots+q^n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Encadrement",
+							"message": "Aucun terme n'oscille : un encadrement ne sert à rien."
+						},
+						{
+							"answer": "2",
+							"label": "Limite de qⁿ",
+							"message": "Aucune puissance d'exposant $n$ : il n'y a pas de suite géométrique ici."
+						},
+						{
+							"answer": "3",
+							"label": "Formule de la somme",
+							"message": "La formule n'est pas une longue somme de termes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{n}$ tend vers $0$.",
+					"Par somme, $u_n$ tend vers $-{{b}}$ : les opérations suffisent."
+				]
+			},
+			"hint": "Cherche un signe : une puissance d'exposant $n$, une somme avec des pointillés, un terme qui oscille… ou rien de tout cela."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=({{a}}-n)(\\sqrt{n}+{{b}})$.\n\nPour étudier sa limite, la méthode la plus adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- un encadrement (gendarmes)\n- la limite de $q^n$\n- la formule de la somme $1+q+\\cdots+q^n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Encadrement",
+							"message": "Aucun terme n'oscille : un encadrement ne sert à rien."
+						},
+						{
+							"answer": "2",
+							"label": "Limite de qⁿ",
+							"message": "Aucune puissance d'exposant $n$ : il n'y a pas de suite géométrique ici."
+						},
+						{
+							"answer": "3",
+							"label": "Formule de la somme",
+							"message": "La formule n'est pas une longue somme de termes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}-n$ tend vers $-\\infty$ et $\\sqrt{n}+{{b}}$ vers $+\\infty$.",
+					"Par produit, $u_n$ tend vers $-\\infty$ : les opérations suffisent."
+				]
+			},
+			"hint": "Cherche un signe : une puissance d'exposant $n$, une somme avec des pointillés, un terme qui oscille… ou rien de tout cela."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Encadrement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun terme n'oscille : un encadrement ne sert à rien."
+			}
+		},
+		{
+			"description": "Limite de qⁿ",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune puissance d'exposant $n$ : il n'y a pas de suite géométrique ici."
+			}
+		},
+		{
+			"description": "Formule de la somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule n'est pas une longue somme de termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Encadrement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun terme n'oscille : un encadrement ne sert à rien."
+			}
+		},
+		{
+			"description": "Limite de qⁿ",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune puissance d'exposant $n$ : il n'y a pas de suite géométrique ici."
+			}
+		},
+		{
+			"description": "Formule de la somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule n'est pas une longue somme de termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Encadrement",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun terme n'oscille : un encadrement ne sert à rien."
+			}
+		},
+		{
+			"description": "Limite de qⁿ",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune puissance d'exposant $n$ : il n'y a pas de suite géométrique ici."
+			}
+		},
+		{
+			"description": "Formule de la somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule n'est pas une longue somme de termes."
+			}
+		}
+	]
+}

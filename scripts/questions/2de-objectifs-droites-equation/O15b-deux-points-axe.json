@@ -1,0 +1,260 @@
+{
+	"id": "b1ae2d82-848d-433b-b551-80d7b5563a11",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-314"
+	},
+	"title": "Trouver une équation d'une droite passant par deux points : cas 2",
+	"description": "Même abscisse ou même ordonnée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$ et $B({{xb}}\\,;\\,{{yb}})$.\n\nUne équation de la droite $(AB)$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+d"
+				}
+			],
+			"conditions": ["xa != 0", "ya != 0", "xa != ya"],
+			"blanks": [
+				{
+					"expectedAnswer": "x={{xa}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{xa}}",
+							"label": "Mauvaise lettre",
+							"message": "C'est l'abscisse des points qui est toujours la même : quelle lettre la désigne ?"
+						},
+						{
+							"answer": "y={{ya}}",
+							"label": "Mauvais axe",
+							"message": "Cette droite passe par A, mais pas par B : place les deux points pour voir."
+						},
+						{
+							"answer": "x={{eval:-xa}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : l'abscisse commune se lit directement sur les points."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même abscisse, ${{xa}}$ : la droite est verticale.",
+					"Une équation de $(AB)$ est $x={{xa}}$."
+				]
+			},
+			"hint": "Compare d'abord les abscisses des deux points. Si elles sont différentes, calcule la pente, puis sers-toi des coordonnées de $A$."
+		},
+		{
+			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$ et $B({{xb}}\\,;\\,{{yb}})$.\n\nUne équation de la droite $(AB)$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+d"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya"
+				}
+			],
+			"conditions": ["xa != 0", "ya != 0", "xa != ya"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{ya}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{ya}}",
+							"label": "Mauvaise lettre",
+							"message": "C'est l'ordonnée des points qui est toujours la même : quelle lettre la désigne ?"
+						},
+						{
+							"answer": "x={{xa}}",
+							"label": "Mauvais axe",
+							"message": "Cette droite passe par A, mais pas par B : place les deux points pour voir."
+						},
+						{
+							"answer": "y={{eval:-ya}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : l'ordonnée commune se lit directement sur les points."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même ordonnée, ${{ya}}$ : la droite est horizontale.",
+					"Une équation de $(AB)$ est $y={{ya}}$."
+				]
+			},
+			"hint": "Compare d'abord les abscisses des deux points. Si elles sont différentes, calcule la pente, puis sers-toi des coordonnées de $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "3",
+				"ya": "-2",
+				"d": "6",
+				"xb": "3",
+				"yb": "4"
+			},
+			"answers": ["x=3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise lettre",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "3",
+				"ya": "-2",
+				"d": "6",
+				"xb": "3",
+				"yb": "4"
+			},
+			"answers": ["y=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse des points qui est toujours la même : quelle lettre la désigne ?"
+			}
+		},
+		{
+			"description": "Mauvais axe",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "3",
+				"ya": "-2",
+				"d": "6",
+				"xb": "3",
+				"yb": "4"
+			},
+			"answers": ["y=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite passe par A, mais pas par B : place les deux points pour voir."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "3",
+				"ya": "-2",
+				"d": "6",
+				"xb": "3",
+				"yb": "4"
+			},
+			"answers": ["x=-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : l'abscisse commune se lit directement sur les points."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-5",
+				"ya": "4",
+				"d": "3",
+				"xb": "-2",
+				"yb": "4"
+			},
+			"answers": ["y=4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise lettre",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-5",
+				"ya": "4",
+				"d": "3",
+				"xb": "-2",
+				"yb": "4"
+			},
+			"answers": ["x=4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée des points qui est toujours la même : quelle lettre la désigne ?"
+			}
+		},
+		{
+			"description": "Mauvais axe",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-5",
+				"ya": "4",
+				"d": "3",
+				"xb": "-2",
+				"yb": "4"
+			},
+			"answers": ["x=-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite passe par A, mais pas par B : place les deux points pour voir."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-5",
+				"ya": "4",
+				"d": "3",
+				"xb": "-2",
+				"yb": "4"
+			},
+			"answers": ["y=-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : l'ordonnée commune se lit directement sur les points."
+			}
+		}
+	]
+}

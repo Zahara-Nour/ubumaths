@@ -196,14 +196,16 @@ Adresses, liens de DPA et certifications : déclarations des fournisseurs (non v
 - **Region principale** : `eu-west-3` (Paris, France) — migration depuis `us-east-2` faite en 2026
   (projet nommé `eu-west-3` dans `supabase/migrations/20260616220000_baseline_schema.sql` ; région
   elle-même non vérifié le 2026-12-08)
-- **Backups** : Meme region UE (non vérifié le 2026-12-08)
+- **Backups** : aucun chez Supabase (offre gratuite, David, 2026-12-08) ; la sauvegarde de nuit est
+  faite et gardée par le responsable de traitement, sur son Mac mini, sans sous-traitant
+  ([sauvegarde-de-nuit.md](../../pratiques/sauvegarde-de-nuit.md))
 - **Pas de transfert hors UE** pour les donnees de production (non vérifié le 2026-12-08)
 
 #### Mesures de securite
 
 - Row Level Security (RLS) : dans les migrations
-- Chiffrement au repos (AES-256), en transit (TLS 1.3), audit logs, backups automatiques
-  quotidiens : côté Supabase (non vérifié le 2026-12-08)
+- Chiffrement au repos (AES-256), en transit (TLS 1.3), audit logs : côté Supabase (non vérifié le
+  2026-12-08)
 
 #### Lien DPA
 

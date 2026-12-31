@@ -1,0 +1,623 @@
+{
+	"id": "1fd969a7-fdb0-413e-9d7c-85e905fd3c43",
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "2-383"
+	},
+	"title": "Compter avec « et », « ou », « non » : cas 1",
+	"description": "Compter ceux qui vérifient au moins une des deux conditions.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\n```\n\nLe nombre d'élèves qui sont des filles **ou** qui viennent en bus est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a1+a2+a3+b3) - (a1+a2+a3+a3+b3) != 0",
+				"(a1+a2+a3+b3) - (a3) != 0",
+				"(a1+a2+a3+b3) - (a1+a2+b3) != 0",
+				"(a1+a2+a3+a3+b3) - (a3) != 0",
+				"(a1+a2+a3+a3+b3) - (a1+a2+b3) != 0",
+				"(a3) - (a1+a2+b3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a1+a2+a3+b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+a2+a3+a3+b3}}",
+							"label": "Case commune comptée deux fois",
+							"message": "Tu as additionné les deux totaux : les filles qui viennent en bus sont comptées deux fois."
+						},
+						{
+							"answer": "{{eval:a3}}",
+							"label": "ET au lieu de OU",
+							"message": "Tu as compté seulement les filles qui viennent en bus : « ou » compte aussi ceux qui vérifient une seule des deux conditions."
+						},
+						{
+							"answer": "{{eval:a1+a2+b3}}",
+							"label": "OU exclusif",
+							"message": "Tu as oublié les filles qui viennent en bus : « ou » compte aussi ceux qui vérifient les deux conditions."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend toute la ligne « Filles », puis les autres cases de la colonne « Bus ».",
+					"${{eval:a1+a2+a3}}+{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+a2+a3+b3}} }$.",
+					"Autre calcul : ${{eval:a1+a2+a3}}+{{eval:a3+b3}}-{{a3}}$, car la case commune est dans les deux totaux."
+				]
+			},
+			"hint": "« Ou » compte ceux qui vérifient au moins une des deux conditions. Entoure les cases qui conviennent, chacune une seule fois."
+		},
+		{
+			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur âge et leur sport.\n\n```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\n```\n\nLe nombre d'adhérents qui sont juniors **ou** qui font du golf est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a1+a2+a3+b3) - (a1+a2+a3+a3+b3) != 0",
+				"(a1+a2+a3+b3) - (a3) != 0",
+				"(a1+a2+a3+b3) - (a1+a2+b3) != 0",
+				"(a1+a2+a3+a3+b3) - (a3) != 0",
+				"(a1+a2+a3+a3+b3) - (a1+a2+b3) != 0",
+				"(a3) - (a1+a2+b3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a1+a2+a3+b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+a2+a3+a3+b3}}",
+							"label": "Case commune comptée deux fois",
+							"message": "Tu as additionné les deux totaux : les juniors qui font du golf sont comptés deux fois."
+						},
+						{
+							"answer": "{{eval:a3}}",
+							"label": "ET au lieu de OU",
+							"message": "Tu as compté seulement les juniors qui font du golf : « ou » compte aussi ceux qui vérifient une seule des deux conditions."
+						},
+						{
+							"answer": "{{eval:a1+a2+b3}}",
+							"label": "OU exclusif",
+							"message": "Tu as oublié les juniors qui font du golf : « ou » compte aussi ceux qui vérifient les deux conditions."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend toute la ligne « Juniors », puis les autres cases de la colonne « Golf ».",
+					"${{eval:a1+a2+a3}}+{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+a2+a3+b3}} }$.",
+					"Autre calcul : ${{eval:a1+a2+a3}}+{{eval:a3+b3}}-{{a3}}$, car la case commune est dans les deux totaux."
+				]
+			},
+			"hint": "« Ou » compte ceux qui vérifient au moins une des deux conditions. Entoure les cases qui conviennent, chacune une seule fois."
+		},
+		{
+			"statement": "Le tableau donne la répartition des clients d'une agence de voyages selon leur âge et leur destination.\n\n```tableau-croise\nlignes: Moins de 30 ans ; 30 ans et plus\ncolonnes: Mer ; Ville ; Montagne\nMoins de 30 ans = {{a1}} ; {{a2}} ; {{a3}}\n30 ans et plus = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\n```\n\nLe nombre de clients qui ont moins de 30 ans **ou** qui partent à la montagne est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a1+a2+a3+b3) - (a1+a2+a3+a3+b3) != 0",
+				"(a1+a2+a3+b3) - (a3) != 0",
+				"(a1+a2+a3+b3) - (a1+a2+b3) != 0",
+				"(a1+a2+a3+a3+b3) - (a3) != 0",
+				"(a1+a2+a3+a3+b3) - (a1+a2+b3) != 0",
+				"(a3) - (a1+a2+b3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a1+a2+a3+b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+a2+a3+a3+b3}}",
+							"label": "Case commune comptée deux fois",
+							"message": "Tu as additionné les deux totaux : les moins de 30 ans qui partent à la montagne sont comptés deux fois."
+						},
+						{
+							"answer": "{{eval:a3}}",
+							"label": "ET au lieu de OU",
+							"message": "Tu as compté seulement les moins de 30 ans qui partent à la montagne : « ou » compte aussi ceux qui vérifient une seule des deux conditions."
+						},
+						{
+							"answer": "{{eval:a1+a2+b3}}",
+							"label": "OU exclusif",
+							"message": "Tu as oublié les moins de 30 ans qui partent à la montagne : « ou » compte aussi ceux qui vérifient les deux conditions."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend toute la ligne « Moins de 30 ans », puis les autres cases de la colonne « Montagne ».",
+					"${{eval:a1+a2+a3}}+{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+a2+a3+b3}} }$.",
+					"Autre calcul : ${{eval:a1+a2+a3}}+{{eval:a3+b3}}-{{a3}}$, car la case commune est dans les deux totaux."
+				]
+			},
+			"hint": "« Ou » compte ceux qui vérifient au moins une des deux conditions. Entoure les cases qui conviennent, chacune une seule fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case commune comptée deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["123"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux totaux : les filles qui viennent en bus sont comptées deux fois."
+			}
+		},
+		{
+			"description": "ET au lieu de OU",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les filles qui viennent en bus : « ou » compte aussi ceux qui vérifient une seule des deux conditions."
+			}
+		},
+		{
+			"description": "OU exclusif",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les filles qui viennent en bus : « ou » compte aussi ceux qui vérifient les deux conditions."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["127"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case commune comptée deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["141"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux totaux : les filles qui viennent en bus sont comptées deux fois."
+			}
+		},
+		{
+			"description": "ET au lieu de OU",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les filles qui viennent en bus : « ou » compte aussi ceux qui vérifient une seule des deux conditions."
+			}
+		},
+		{
+			"description": "OU exclusif",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["113"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les filles qui viennent en bus : « ou » compte aussi ceux qui vérifient les deux conditions."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["105"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case commune comptée deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["115"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux totaux : les juniors qui font du golf sont comptés deux fois."
+			}
+		},
+		{
+			"description": "ET au lieu de OU",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les juniors qui font du golf : « ou » compte aussi ceux qui vérifient une seule des deux conditions."
+			}
+		},
+		{
+			"description": "OU exclusif",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["95"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les juniors qui font du golf : « ou » compte aussi ceux qui vérifient les deux conditions."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["59"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case commune comptée deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux totaux : les juniors qui font du golf sont comptés deux fois."
+			}
+		},
+		{
+			"description": "ET au lieu de OU",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les juniors qui font du golf : « ou » compte aussi ceux qui vérifient une seule des deux conditions."
+			}
+		},
+		{
+			"description": "OU exclusif",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les juniors qui font du golf : « ou » compte aussi ceux qui vérifient les deux conditions."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["167"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case commune comptée deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["182"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux totaux : les moins de 30 ans qui partent à la montagne sont comptés deux fois."
+			}
+		},
+		{
+			"description": "ET au lieu de OU",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les moins de 30 ans qui partent à la montagne : « ou » compte aussi ceux qui vérifient une seule des deux conditions."
+			}
+		},
+		{
+			"description": "OU exclusif",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["152"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les moins de 30 ans qui partent à la montagne : « ou » compte aussi ceux qui vérifient les deux conditions."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["111"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case commune comptée deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["155"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux totaux : les moins de 30 ans qui partent à la montagne sont comptés deux fois."
+			}
+		},
+		{
+			"description": "ET au lieu de OU",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les moins de 30 ans qui partent à la montagne : « ou » compte aussi ceux qui vérifient une seule des deux conditions."
+			}
+		},
+		{
+			"description": "OU exclusif",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les moins de 30 ans qui partent à la montagne : « ou » compte aussi ceux qui vérifient les deux conditions."
+			}
+		}
+	]
+}

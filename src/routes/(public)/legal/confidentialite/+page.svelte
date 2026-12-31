@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 28 décembre 2026 | Version 1.14</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 31 décembre 2026 | Version 1.15</p>
 
 		<hr />
 
@@ -482,8 +482,9 @@
 				La suppression d'un compte est immédiate sur le site. Certaines traces lui survivent un
 				temps, notamment : les logs techniques (30 jours), le journal des modifications, vidé de ses
 				valeurs (60 jours), les fichiers qui n'ont pas pu être retirés aussitôt (nouvel essai chaque
-				dimanche), les sauvegardes de la base, jusqu'à leur remplacement par notre hébergeur, et les
-				courriels déjà envoyés, qui restent chez leurs destinataires.
+				dimanche), les sauvegardes chiffrées de la base, faites chaque nuit sur un ordinateur du
+				responsable du site et gardées 30 jours, et les courriels déjà envoyés, qui restent chez
+				leurs destinataires.
 			</p>
 		</section>
 

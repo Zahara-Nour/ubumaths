@@ -249,6 +249,25 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Applique ln aux deux membres : le membre de droite devient ln k."
 			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "7"
+			},
+			"answers": ["\\frac{\\ln 7}{2}-\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }

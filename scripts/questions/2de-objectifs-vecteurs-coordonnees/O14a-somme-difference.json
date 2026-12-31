@@ -1,0 +1,259 @@
+{
+	"id": "bc34877a-e7fd-43f9-a316-3d13ec69b33f",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-300"
+	},
+	"title": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 1",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{c}}\\\\{{d}}\\end{pmatrix}$.\n\nDonne les coordonnées du vecteur $\\vec{u}+\\vec{v}$.\n\n$$\\vec{u}+\\vec{v}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["(a+c) - (a-c) != 0", "(b+d) - (b-d) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-c}}",
+							"label": "Différence",
+							"message": "Tu as fait une différence : pour une somme, on ajoute les coordonnées."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:b+d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-d}}",
+							"label": "Différence",
+							"message": "Tu as fait une différence : pour une somme, on ajoute les coordonnées."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les coordonnées : $\\vec{u}+\\vec{v}\\begin{pmatrix}{{a}}+{{c;()}}\\\\{{b}}+{{d;()}}\\end{pmatrix}$, donc $\\vec{u}+\\vec{v}\\begin{pmatrix}{{eval:a+c}}\\\\{{eval:b+d}}\\end{pmatrix}$."
+				]
+			},
+			"hint": "Ajoute les abscisses entre elles, puis les ordonnées entre elles."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{c}}\\\\{{d}}\\end{pmatrix}$.\n\nDonne les coordonnées du vecteur $\\vec{u}-\\vec{v}$.\n\n$$\\vec{u}-\\vec{v}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"(a-c) - (a+c) != 0",
+				"(a-c) - (c-a) != 0",
+				"(a+c) - (c-a) != 0",
+				"(b-d) - (b+d) != 0",
+				"(b-d) - (d-b) != 0",
+				"(b+d) - (d-b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+c}}",
+							"label": "Somme",
+							"message": "Tu as fait une somme : ici, on retranche les coordonnées du second vecteur."
+						},
+						{
+							"answer": "{{eval:c-a}}",
+							"label": "Ordre",
+							"message": "Tu as retranché dans l'autre ordre : on part du premier vecteur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:b-d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+d}}",
+							"label": "Somme",
+							"message": "Tu as fait une somme : ici, on retranche les coordonnées du second vecteur."
+						},
+						{
+							"answer": "{{eval:d-b}}",
+							"label": "Ordre",
+							"message": "Tu as retranché dans l'autre ordre : on part du premier vecteur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retranche les coordonnées : $\\vec{u}-\\vec{v}\\begin{pmatrix}{{a}}-{{c;()}}\\\\{{b}}-{{d;()}}\\end{pmatrix}$, donc $\\vec{u}-\\vec{v}\\begin{pmatrix}{{eval:a-c}}\\\\{{eval:b-d}}\\end{pmatrix}$."
+				]
+			},
+			"hint": "Retranche les abscisses, puis les ordonnées ; retrancher un nombre négatif, c'est ajouter son opposé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["1", "-9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["5", "-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait une différence : pour une somme, on ajoute les coordonnées."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait une différence : pour une somme, on ajoute les coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["5", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait une somme : ici, on retranche les coordonnées du second vecteur."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["-5", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché dans l'autre ordre : on part du premier vecteur."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["5", "-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait une somme : ici, on retranche les coordonnées du second vecteur."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché dans l'autre ordre : on part du premier vecteur."
+			}
+		}
+	]
+}

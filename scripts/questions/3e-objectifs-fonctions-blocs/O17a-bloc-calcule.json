@@ -1,0 +1,344 @@
+{
+	"id": "6f45ef5a-86c5-4ee6-9078-f2e472461b86",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > blocs personnalisés",
+		"point": "3-050"
+	},
+	"title": "Prévoir ce que fait un bloc personnalisé : cas 1",
+	"description": "Le bloc calcule un nombre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Ce programme utilise un bloc personnalisé « prix ».\n\n```scratch\ndéfinir prix (n)\nmettre [p v] à ((({{a}}) * (n)) + ({{b}}))\n\nquand le drapeau vert pressé\nprix ({{k}})\ndire (p)\n```\n\nLe lutin dit $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"(a*k+b) - (a*(k+b)) != 0",
+				"(a*k+b) - (a*k) != 0",
+				"(a*k+b) - (k) != 0",
+				"(a*(k+b)) - (a*k) != 0",
+				"(a*(k+b)) - (k) != 0",
+				"(a*k) - (k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(k+b)}}",
+							"label": "Priorités",
+							"message": "Le bloc calcule d'abord le produit, puis il ajoute ${{b}}$."
+						},
+						{
+							"answer": "{{eval:a*k}}",
+							"label": "Ajout oublié",
+							"message": "Le bloc ajoute aussi ${{b}}$ après la multiplication."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Bloc non appliqué",
+							"message": "Tu as recopié le nombre donné au bloc : le lutin dit le résultat du calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« prix ({{k}}) » remplace $n$ par ${{k}}$ dans la définition du bloc.",
+					"Le bloc calcule ${{a}}\\times{{k}}+{{b}}={{eval:a*k+b}}$, et le lutin dit ${{eval:a*k+b}}$."
+				]
+			},
+			"hint": "À chaque appel du bloc, le nombre donné remplace le paramètre dans la définition."
+		},
+		{
+			"statement": "Ce programme utilise un bloc personnalisé « f ».\n\n```scratch\ndéfinir f (x)\nmettre [r v] à (((x) * (x)) - ({{c}}))\n\nquand le drapeau vert pressé\nf ({{k}})\ndire (r)\n```\n\nLe lutin dit $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"(k*k-c) - (2*k-c) != 0",
+				"(k*k-c) - (k*k) != 0",
+				"(k*k-c) - (k) != 0",
+				"(2*k-c) - (k*k) != 0",
+				"(2*k-c) - (k) != 0",
+				"(k*k) - (k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*k-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k-c}}",
+							"label": "Double au lieu du carré",
+							"message": "Le bloc multiplie le nombre par lui-même : c'est son carré, pas son double."
+						},
+						{
+							"answer": "{{eval:k*k}}",
+							"label": "Soustraction oubliée",
+							"message": "Le bloc soustrait encore ${{c}}$ après la multiplication."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Bloc non appliqué",
+							"message": "Tu as recopié le nombre donné au bloc : le lutin dit le résultat du calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« f ({{k}}) » remplace $x$ par ${{k}}$ dans la définition du bloc.",
+					"Le bloc calcule ${{k}}\\times{{k}}-{{c}}={{eval:k*k-c}}$, et le lutin dit ${{eval:k*k-c}}$."
+				]
+			},
+			"hint": "À chaque appel du bloc, le nombre donné remplace le paramètre dans la définition."
+		},
+		{
+			"statement": "Ce programme utilise un bloc personnalisé « gagne ».\n\n```scratch\ndéfinir gagne (n)\najouter ((2) * (n)) à [score v]\n\nquand le drapeau vert pressé\nmettre [score v] à ({{s}})\ngagne ({{k}})\ngagne ({{m}})\ndire (score)\n```\n\nLe lutin dit $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "5..20"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"k != m",
+				"(s+2*k+2*m) - (s+k+m) != 0",
+				"(s+2*k+2*m) - (2*k+2*m) != 0",
+				"(s+2*k+2*m) - (s+2*m) != 0",
+				"(s+k+m) - (2*k+2*m) != 0",
+				"(s+k+m) - (s+2*m) != 0",
+				"(2*k+2*m) - (s+2*m) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s+2*k+2*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s+k+m}}",
+							"label": "Double oublié",
+							"message": "Le bloc ajoute le double du nombre donné, pas le nombre lui-même."
+						},
+						{
+							"answer": "{{eval:2*k+2*m}}",
+							"label": "Score de départ oublié",
+							"message": "Le score ne part pas de zéro : regarde la première instruction du programme."
+						},
+						{
+							"answer": "{{eval:s+2*m}}",
+							"label": "Un seul appel",
+							"message": "Le bloc est appelé deux fois : le premier appel compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, le score est ${{s}}$.",
+					"Le premier appel ajoute $2\\times{{k}}={{eval:2*k}}$, le second ajoute $2\\times{{m}}={{eval:2*m}}$.",
+					"Le lutin dit ${{s}}+{{eval:2*k}}+{{eval:2*m}}={{eval:s+2*k+2*m}}$."
+				]
+			},
+			"hint": "À chaque appel du bloc, le nombre donné remplace le paramètre dans la définition."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "6"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Priorités",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc calcule d'abord le produit, puis il ajoute $4$."
+			}
+		},
+		{
+			"description": "Ajout oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc ajoute aussi $4$ après la multiplication."
+			}
+		},
+		{
+			"description": "Bloc non appliqué",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre donné au bloc : le lutin dit le résultat du calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"k": "4"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"k": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc multiplie le nombre par lui-même : c'est son carré, pas son double."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"k": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc soustrait encore $3$ après la multiplication."
+			}
+		},
+		{
+			"description": "Bloc non appliqué",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre donné au bloc : le lutin dit le résultat du calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "10",
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double oublié",
+			"variationIndex": 2,
+			"variables": {
+				"s": "10",
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc ajoute le double du nombre donné, pas le nombre lui-même."
+			}
+		},
+		{
+			"description": "Score de départ oublié",
+			"variationIndex": 2,
+			"variables": {
+				"s": "10",
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le score ne part pas de zéro : regarde la première instruction du programme."
+			}
+		},
+		{
+			"description": "Un seul appel",
+			"variationIndex": 2,
+			"variables": {
+				"s": "10",
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc est appelé deux fois : le premier appel compte aussi."
+			}
+		}
+	]
+}

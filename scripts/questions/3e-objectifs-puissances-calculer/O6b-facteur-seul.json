@@ -1,0 +1,230 @@
+{
+	"id": "a31ead21-05cb-4e03-abc8-114ff041bbc1",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"point": "3-005"
+	},
+	"title": "Multiplier des puissances d'un même nombre : cas 2",
+	"description": "Un facteur écrit sans exposant.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$${{a}}\\times{{a}}^{ -{{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"(1-n) != 0",
+				"(1-n) != 1",
+				"(1-n) - (-n) != 0",
+				"(1-n) - (n+1) != 0",
+				"(-n) - (n+1) != 0",
+				"2*n != n-1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:1-n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:-n}} }",
+							"label": "Facteur seul oublié",
+							"message": "Le nombre écrit seul compte pour un facteur : son exposant est un."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:n+1}} }",
+							"label": "Signe oublié",
+							"message": "Attention au signe de l'exposant négatif."
+						},
+						{
+							"answer": "{{eval:a^2}}^{ -{{n}} }",
+							"label": "Nombres multipliés",
+							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}={{a}}^1$, donc on ajoute $1$ à l'exposant : $1+(-{{n}})={{eval:1-n}}$.",
+					"${{a}}\\times{{a}}^{ -{{n}} }={{a}}^{ {{eval:1-n}} }$."
+				]
+			},
+			"hint": "Quel est l'exposant du nombre écrit seul ? Ajoute ensuite les exposants."
+		},
+		{
+			"statement": "$${{a}}^{ -{{n}} }\\times{{a}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"(1-n) != 0",
+				"(1-n) != 1",
+				"(1-n) - (-n) != 0",
+				"(1-n) - (-n-1) != 0",
+				"(-n) - (-n-1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:1-n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:-n}} }",
+							"label": "Facteur seul oublié",
+							"message": "Le nombre écrit seul compte pour un facteur : son exposant est un."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:-n-1}} }",
+							"label": "Exposant diminué",
+							"message": "On ajoute un à l'exposant : il augmente."
+						},
+						{
+							"answer": "{{eval:a^2}}^{ -{{n}} }",
+							"label": "Nombres multipliés",
+							"message": "Le nombre ne change pas : on ne touche qu'aux exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}={{a}}^1$, donc on ajoute $1$ à l'exposant : $-{{n}}+1={{eval:1-n}}$.",
+					"${{a}}^{ -{{n}} }\\times{{a}}={{a}}^{ {{eval:1-n}} }$."
+				]
+			},
+			"hint": "Quel est l'exposant du nombre écrit seul ? Ajoute ensuite les exposants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["5^{ -2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur seul oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["5^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre écrit seul compte pour un facteur : son exposant est un."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["5^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de l'exposant négatif."
+			}
+		},
+		{
+			"description": "Nombres multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["25^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "6"
+			},
+			"answers": ["2^{ -5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur seul oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "6"
+			},
+			"answers": ["2^{ -6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre écrit seul compte pour un facteur : son exposant est un."
+			}
+		},
+		{
+			"description": "Exposant diminué",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "6"
+			},
+			"answers": ["2^{ -7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute un à l'exposant : il augmente."
+			}
+		},
+		{
+			"description": "Nombres multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "6"
+			},
+			"answers": ["4^{ -6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ne change pas : on ne touche qu'aux exposants."
+			}
+		}
+	]
+}

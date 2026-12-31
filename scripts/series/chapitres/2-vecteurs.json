@@ -46,37 +46,6 @@
 			]
 		},
 		{
-			"id": "04d8d7f8-5e0e-49f2-8856-52e43a8b16d3",
-			"title": "2nde · Égalité de vecteurs et milieu · Applications",
-			"series_type": "applications",
-			"notion": "égalité de vecteurs",
-			"notion_node_id": "5cc5fd1c-d2c0-4cb9-9c5d-7caaebb65142",
-			"group_name": "Égalité de vecteurs et milieu",
-			"part_name": "Vecteurs et opérations",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Égalité de deux vecteurs",
-					"templateId": "ac50c946-05f0-464b-a39f-323b3226293a",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Représentants d'un vecteur",
-					"templateId": "7d07b0c2-dfa7-45a5-997e-0309d14af3bb",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Milieu d'un segment et vecteurs",
-					"templateId": "37a1b7ab-94c8-4ad7-9286-934d10cc7b5f",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [1, 2]
-				}
-			]
-		},
-		{
 			"id": "71162264-ed61-44e9-bd64-786d196e259b",
 			"title": "2nde · Somme de vecteurs · Cours",
 			"series_type": "course",
@@ -95,30 +64,6 @@
 				{
 					"modele": "Cours : somme de vecteurs, vrai ou faux",
 					"templateId": "648716fb-b95c-4e88-9937-9f0052b04b34",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "2dc14920-6d5f-402c-aa75-3716779756bb",
-			"title": "2nde · Somme de vecteurs · Applications",
-			"series_type": "applications",
-			"notion": "somme et relation de Chasles",
-			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
-			"group_name": "Somme de vecteurs",
-			"part_name": "Vecteurs et opérations",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Représenter la somme de deux vecteurs",
-					"templateId": "51192dc4-78df-4d5d-b6be-7062f456cef3",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Relation de Chasles",
-					"templateId": "d157dfb2-3666-484d-93f9-9fe46a0e2fcf",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -152,37 +97,6 @@
 					"quantity": 1,
 					"delay": 0,
 					"variations": [1]
-				}
-			]
-		},
-		{
-			"id": "718362c6-8c72-4a7e-bec1-56f0743685f1",
-			"title": "2nde · Produit par un réel et colinéarité · Applications",
-			"series_type": "applications",
-			"notion": "Vecteurs",
-			"notion_node_id": "c3205350-1c8b-404c-bf3c-a0b59bf69318",
-			"group_name": "Produit par un réel et colinéarité",
-			"part_name": "Vecteurs et opérations",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Produit d'un vecteur par un réel",
-					"templateId": "8d099a87-ac26-4c0c-98fd-39cf18be69f2",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Vecteurs colinéaires, sur la figure",
-					"templateId": "da5554a9-71e7-46e7-92d6-b42f808a791f",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 2]
-				},
-				{
-					"modele": "Écrire un vecteur avec deux vecteurs non colinéaires",
-					"templateId": "1422eeb1-1915-4c40-841f-5e08cffb89fb",
-					"quantity": 1,
-					"delay": 0
 				}
 			]
 		},
@@ -326,36 +240,6 @@
 			]
 		},
 		{
-			"id": "7eaed66c-f541-40c3-81c0-e31baea2bdf5",
-			"title": "2nde · Base et coordonnées d'un vecteur · Applications",
-			"series_type": "applications",
-			"notion": "coordonnées",
-			"notion_node_id": "2ad3ea7d-8da3-4604-9e81-494df29935b8",
-			"group_name": "Base et coordonnées d'un vecteur",
-			"part_name": "Vecteurs dans un repère",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Coordonnées d'un vecteur dans une base",
-					"templateId": "583398f7-dc30-4f9d-bf81-7ae39e6a0d91",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Lire les coordonnées d'un vecteur sur un repère",
-					"templateId": "22e8272e-9139-4f0d-8b87-6ea1be635ad9",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Représenter un vecteur dont on connaît les coordonnées",
-					"templateId": "dd286c93-c5f2-4938-92d8-c27855745c79",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "6f86f7ff-f4ec-471f-be0e-79ea1136ff08",
 			"title": "2nde · Calculer avec des coordonnées · Cours",
 			"series_type": "course",
@@ -398,42 +282,6 @@
 			]
 		},
 		{
-			"id": "9c6f7738-9d3b-4c84-abea-62cb550bb78f",
-			"title": "2nde · Calculer avec des coordonnées · Applications",
-			"series_type": "applications",
-			"notion": "Vecteurs",
-			"notion_node_id": "c3205350-1c8b-404c-bf3c-a0b59bf69318",
-			"group_name": "Calculer avec des coordonnées",
-			"part_name": "Vecteurs dans un repère",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Coordonnées du vecteur AB",
-					"templateId": "5a97d95a-8d28-40d6-a64c-79dbad34bc63",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Coordonnées d'une somme de vecteurs",
-					"templateId": "b9f06686-9c65-4fe6-bb38-aa787fea30a1",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Coordonnées du produit d'un vecteur par un réel",
-					"templateId": "f26e24b9-abe3-45ca-84ee-dfeea372a5ef",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Norme d'un vecteur",
-					"templateId": "cf08f061-198f-4432-a312-f903ca7cd5bf",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "7a94439d-30ad-473d-a3c1-e4c04a7871a8",
 			"title": "2nde · Distance et milieu · Cours",
 			"series_type": "course",
@@ -458,57 +306,6 @@
 			]
 		},
 		{
-			"id": "c506ccfe-b480-4264-81e2-4aff550dc868",
-			"title": "2nde · Distance et milieu · Applications",
-			"series_type": "applications",
-			"notion": "milieu et distance",
-			"notion_node_id": "afb47328-0a7c-44c8-9428-80111f5caee4",
-			"group_name": "Distance et milieu",
-			"part_name": "Vecteurs dans un repère",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Distance entre deux points",
-					"templateId": "576e8aed-3ea2-4bdd-8584-89d247fd3f03",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1]
-				},
-				{
-					"modele": "Coordonnées du milieu d'un segment",
-					"templateId": "59f818c4-e3e0-460c-8635-857236c61b13",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Périmètre d'un polygone",
-					"templateId": "11bce2bf-3ec3-46b6-a333-8f5b1e430c89",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [5]
-				}
-			]
-		},
-		{
-			"id": "9f230534-1ac1-4dc2-a8af-8267868946bd",
-			"title": "2nde · Distance et milieu · Problèmes",
-			"series_type": "problems",
-			"notion": "milieu et distance",
-			"notion_node_id": "afb47328-0a7c-44c8-9428-80111f5caee4",
-			"group_name": "Distance et milieu",
-			"part_name": "Vecteurs dans un repère",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Distance entre deux points",
-					"templateId": "576e8aed-3ea2-4bdd-8584-89d247fd3f03",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [2, 3, 4]
-				}
-			]
-		},
-		{
 			"id": "6bac3c8d-73af-4165-b357-1d704c5ef785",
 			"title": "2nde · Déterminant et colinéarité · Cours",
 			"series_type": "course",
@@ -527,42 +324,6 @@
 				{
 					"modele": "Cours : déterminant et colinéarité, vrai ou faux",
 					"templateId": "78a38d68-50ef-4073-a3d2-5371502a1eb5",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "38776868-37e5-47f5-a613-88d498cb1090",
-			"title": "2nde · Déterminant et colinéarité · Applications",
-			"series_type": "applications",
-			"notion": "colinéarité",
-			"notion_node_id": "5fed3dde-0161-484e-9f71-97a74d00bf8d",
-			"group_name": "Déterminant et colinéarité",
-			"part_name": "Vecteurs dans un repère",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Déterminant de deux vecteurs",
-					"templateId": "930711ec-0bb7-4cf0-bd78-c06140bc41c3",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Critère de colinéarité",
-					"templateId": "84227334-c406-4d8f-a25a-ca0024599ae3",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Trois points alignés ?",
-					"templateId": "6514d084-b34e-4277-9e13-c1e3e65e0b78",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Deux droites parallèles ?",
-					"templateId": "f53ad892-dba0-49b4-badb-0a3b6add8973",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -605,37 +366,6 @@
 				{
 					"modele": "Méthode : problème de géométrie, quelle méthode",
 					"templateId": "bfc9252f-b849-4f57-ad54-b3853346845d",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "4f9da570-0fc4-47eb-babd-af0a516b3854",
-			"title": "2nde · Problèmes de géométrie · Problèmes",
-			"series_type": "problems",
-			"notion": "Vecteurs",
-			"notion_node_id": "c3205350-1c8b-404c-bf3c-a0b59bf69318",
-			"group_name": "Problèmes de géométrie",
-			"part_name": "Vecteurs dans un repère",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Parallélogramme, trapèze ou ni l'un ni l'autre ?",
-					"templateId": "67c491ca-1a70-4737-bf41-6edf4dc7c5d0",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Quatrième sommet d'un parallélogramme",
-					"templateId": "9bc52d3e-417f-42c4-b747-3e0db2997acf",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 3]
-				},
-				{
-					"modele": "Nature d'un triangle ou d'un parallélogramme",
-					"templateId": "f60d5079-b957-4876-a490-5a76545b6f2e",
 					"quantity": 3,
 					"delay": 0
 				}

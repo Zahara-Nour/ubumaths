@@ -1,0 +1,123 @@
+{
+	"id": "a203fcc3-f70b-49c3-bc8a-68c69204de0d",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "3-013"
+	},
+	"title": "Exprimer une aire en fonction de x : cas 1 (3e)",
+	"description": "Rectangle dont on retire un carré.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un rectangle, on découpe un carré de ${{c}}$ cm de côté. Les longueurs sont en centimètres. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Rectangle dont on a retiré un carré dans le coin en haut à droite.\n---\nP0 = point(1.8, 1.2, visible=faux)\nP1 = point(9, 1.2, visible=faux)\nP2 = point(9, 4.2, visible=faux)\nP3 = point(7.2, 4.2, visible=faux)\nP4 = point(7.2, 6, visible=faux)\nP5 = point(1.8, 6, visible=faux)\npolygone(P0, P1, P2, P3, P4, P5, couleur=\"noir\", remplissage=\"bleu\", opacite_fond=0.3)\ntexte(5.4, 0.6, \"x + {{a}}\")\ntexte(0.9, 3.6, \"x + {{b}}\")\ntexte(8.3, 4.6, \"{{c}}\")\ntexte(7.55, 5.4, \"{{c}}\")\n```\n\nL'aire de la partie colorée, sous forme développée et réduite, est $?~\\unit{cm^2}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "4..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..3"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "x^2+{{eval:a+b}}x+{{eval:a*b-c^2}}",
+					"expectedErrors": [
+						{
+							"answer": "x^2+{{eval:a*b-c^2}}",
+							"label": "Produits croisés oubliés",
+							"message": "L'aire du rectangle est un produit de deux sommes : il y a quatre produits à calculer."
+						},
+						{
+							"answer": "x^2+{{eval:a+b}}x+{{eval:a*b}}",
+							"label": "Carré non retiré",
+							"message": "Il faut retirer l'aire du carré découpé."
+						},
+						{
+							"answer": "x^2+{{eval:a+b}}x+{{eval:a*b+c^2}}",
+							"label": "Carré ajouté",
+							"message": "L'aire du carré découpé se soustrait."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire du rectangle est $(x+{{a}})(x+{{b}})=x^2+{{eval:a+b}}x+{{eval:a*b}}$.",
+					"On retire l'aire du carré : ${{c}}^2={{eval:c^2}}$.",
+					"L'aire est $x^2+{{eval:a+b}}x+{{eval:a*b-c^2}}$."
+				]
+			},
+			"hint": "Calcule l'aire du rectangle entier, puis retire celle du carré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["x^2+9x+16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["x^2+16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire du rectangle est un produit de deux sommes : il y a quatre produits à calculer."
+			}
+		},
+		{
+			"description": "Carré non retiré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["x^2+9x+20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retirer l'aire du carré découpé."
+			}
+		},
+		{
+			"description": "Carré ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["x^2+9x+24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire du carré découpé se soustrait."
+			}
+		}
+	]
+}

@@ -1,0 +1,330 @@
+{
+	"id": "76938446-fe69-4025-b1ba-3d531fcc53de",
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-230"
+	},
+	"title": "Dire quelle expérience simule une fonction Python : cas 1",
+	"description": "Choisir l'expérience simulée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, bornes comprises.\n\n```python\ndef essai():\n    a = randint(1, 6)\n    b = randint(1, 6)\n    return a + b\n```\n\nQue simule cette fonction ?\n\n```choix\n- la somme de deux dés\n- le double du résultat d'un dé\n- un dé à douze faces\n- le plus grand de deux dés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La fonction lance deux dés différents : les deux résultats ne sont pas forcément égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Un dé à douze faces peut donner un, et ses faces ont toutes la même chance."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "La fonction additionne les deux résultats : elle ne les compare pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La fonction lance deux dés, `a` et `b`, puis renvoie leur somme."]
+			},
+			"hint": "Combien de tirages au hasard la fonction fait-elle ? Que fait-elle ensuite des résultats ?"
+		},
+		{
+			"statement": "`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, bornes comprises.\n\n```python\ndef essai():\n    a = randint(1, 6)\n    return 2 * a\n```\n\nQue simule cette fonction ?\n\n```choix\n- le double du résultat d'un dé\n- la somme de deux dés\n- un dé à douze faces\n- le nombre de lancers pour avoir un double\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Il n'y a qu'un seul tirage au hasard, donc un seul dé."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La fonction ne renvoie que des nombres pairs : un dé à douze faces donne aussi des nombres impairs."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "La fonction ne compte pas de lancers : elle en fait un seul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La fonction lance un seul dé, `a`, puis renvoie son double."]
+			},
+			"hint": "Combien de tirages au hasard la fonction fait-elle ? Que fait-elle ensuite des résultats ?"
+		},
+		{
+			"statement": "`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, bornes comprises.\n\n```python\ndef essai():\n    x = randint(1, {{eval:r+v}})\n    if x <= {{r}}:\n        return \"rouge\"\n    else:\n        return \"vert\"\n```\n\nQue simule cette fonction ?\n\n```choix\n- un tirage dans une urne de ${{r}}$ boules rouges et ${{v}}$ vertes\n- un tirage dans une urne de ${{v}}$ boules rouges et ${{r}}$ vertes\n- un tirage dans une urne de ${{r}}$ boules rouges et ${{eval:r+v}}$ vertes\n- un tirage dans une urne avec autant de rouges que de vertes\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Compte les valeurs de `x` qui donnent « rouge » : tu as échangé les deux couleurs."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Le nombre total de boules est celui des valeurs possibles de `x`, pas celui des vertes."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Les deux couleurs ne correspondent pas au même nombre de valeurs de `x`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`x` a ${{eval:r+v}}$ valeurs possibles, une par boule.",
+					"${{r}}$ valeurs donnent « rouge » et les ${{v}}$ autres donnent « vert »."
+				]
+			},
+			"hint": "Combien de tirages au hasard la fonction fait-elle ? Que fait-elle ensuite des résultats ?"
+		},
+		{
+			"statement": "`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, bornes comprises.\n\n```python\ndef essai():\n    a = randint(0, 1)\n    b = randint(0, 1)\n    return a + b\n```\n\nQue simule cette fonction ?\n\n```choix\n- le nombre de Pile en lançant deux pièces\n- le résultat d'une seule pièce\n- un tirage au hasard entre $0$, $1$ et $2$, de même chance\n- le nombre de lancers pour avoir Pile\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La fonction fait deux tirages au hasard : il y a deux pièces."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Le résultat un s'obtient de deux façons : il a plus de chances que les autres."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "La fonction fait toujours deux lancers : elle ne s'arrête pas quand elle obtient Pile."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`randint(0, 1)` simule une pièce : $1$ pour Pile, $0$ pour Face.",
+					"La somme de deux pièces est le nombre de Pile."
+				]
+			},
+			"hint": "Combien de tirages au hasard la fonction fait-elle ? Que fait-elle ensuite des résultats ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction lance deux dés différents : les deux résultats ne sont pas forcément égaux."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un dé à douze faces peut donner un, et ses faces ont toutes la même chance."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction additionne les deux résultats : elle ne les compare pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a qu'un seul tirage au hasard, donc un seul dé."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction ne renvoie que des nombres pairs : un dé à douze faces donne aussi des nombres impairs."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction ne compte pas de lancers : elle en fait un seul."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les valeurs de `x` qui donnent « rouge » : tu as échangé les deux couleurs."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre total de boules est celui des valeurs possibles de `x`, pas celui des vertes."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux couleurs ne correspondent pas au même nombre de valeurs de `x`."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction fait deux tirages au hasard : il y a deux pièces."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat un s'obtient de deux façons : il a plus de chances que les autres."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction fait toujours deux lancers : elle ne s'arrête pas quand elle obtient Pile."
+			}
+		}
+	]
+}

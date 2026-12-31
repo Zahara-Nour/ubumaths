@@ -1,0 +1,744 @@
+{
+	"id": "be209517-62f6-4f93-99e5-7233e3a7e4b2",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > fréquences cumulées",
+		"point": "3-028"
+	},
+	"title": "Dire combien de valeurs sont plus petites ou plus grandes : cas 2",
+	"description": "« k ou plus » et « plus de k ».",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici les notes d'une classe à un contrôle noté sur $20$.\n\n| Note | Effectif | Effectif cumulé |\n| --- | --- | --- |\n| ${{eval:x0+0*s}}$ | ${{n1}}$ | ${{c1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ | ${{c2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ | ${{c3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ | ${{c4}}$ |\n| ${{eval:x0+4*s}}$ | ${{n5}}$ | ${{c5}}$ |\n\nIl y a $?$ élèves qui ont ${{eval:x0+2*s}}$ ou plus.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "9..14"
+				},
+				{
+					"name": "s",
+					"expression": "1|1"
+				},
+				{
+					"name": "n1",
+					"expression": "2..9"
+				},
+				{
+					"name": "n2",
+					"expression": "2..9"
+				},
+				{
+					"name": "n3",
+					"expression": "2..9"
+				},
+				{
+					"name": "n4",
+					"expression": "2..9"
+				},
+				{
+					"name": "n5",
+					"expression": "2..9"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				}
+			],
+			"conditions": [
+				"(c5-c2) - (c5-c3) != 0",
+				"(c5-c2) - (c2) != 0",
+				"(c5-c2) - (n3) != 0",
+				"(c5-c3) - (c2) != 0",
+				"(c5-c3) - (n3) != 0",
+				"(c2) - (n3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c5-c2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c5-c3}}",
+							"label": "Valeur limite oubliée",
+							"message": "La valeur limite est comprise : il faut la compter."
+						},
+						{
+							"answer": "{{eval:c2}}",
+							"label": "Mauvais côté",
+							"message": "Tu as compté de l'autre côté : relis si l'on cherche les plus petites valeurs ou les plus grandes."
+						},
+						{
+							"answer": "{{n3}}",
+							"label": "Une seule ligne",
+							"message": "C'est l'effectif d'une seule valeur : il y en a d'autres à compter."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Effectif total : ${{c5}}$. Il faut retirer les valeurs plus petites que ${{eval:x0+2*s}}$ : il y en a ${{eval:c2}}$.",
+					"${{c5}}-{{eval:c2}}={{eval:c5-c2}}$"
+				]
+			},
+			"hint": "Le dernier effectif cumulé est l'effectif total. Quelles valeurs faut-il en retirer ?"
+		},
+		{
+			"statement": "On a demandé à des élèves combien de livres ils ont lus cet été.\n\n| Livres lus | Effectif | Effectif cumulé |\n| --- | --- | --- |\n| ${{eval:x0+0*s}}$ | ${{n1}}$ | ${{c1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ | ${{c2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ | ${{c3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ | ${{c4}}$ |\n| ${{eval:x0+4*s}}$ | ${{n5}}$ | ${{c5}}$ |\n\nIl y a $?$ élèves qui ont lu plus de ${{eval:x0+2*s}}$ livres.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|1"
+				},
+				{
+					"name": "s",
+					"expression": "1|1"
+				},
+				{
+					"name": "n1",
+					"expression": "2..9"
+				},
+				{
+					"name": "n2",
+					"expression": "2..9"
+				},
+				{
+					"name": "n3",
+					"expression": "2..9"
+				},
+				{
+					"name": "n4",
+					"expression": "2..9"
+				},
+				{
+					"name": "n5",
+					"expression": "2..9"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				}
+			],
+			"conditions": [
+				"(c5-c3) - (c5-c2) != 0",
+				"(c5-c3) - (c3) != 0",
+				"(c5-c3) - (n3) != 0",
+				"(c5-c2) - (c3) != 0",
+				"(c5-c2) - (n3) != 0",
+				"(c3) - (n3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c5-c3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c5-c2}}",
+							"label": "Valeur limite comptée",
+							"message": "La valeur limite n'est pas comprise : il ne faut pas la compter."
+						},
+						{
+							"answer": "{{eval:c3}}",
+							"label": "Mauvais côté",
+							"message": "Tu as compté de l'autre côté : relis si l'on cherche les plus petites valeurs ou les plus grandes."
+						},
+						{
+							"answer": "{{n3}}",
+							"label": "Une seule ligne",
+							"message": "C'est l'effectif d'une seule valeur : il y en a d'autres à compter."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Effectif total : ${{c5}}$. Il faut retirer ${{eval:x0+2*s}}$ et les valeurs plus petites : il y en a ${{eval:c3}}$.",
+					"${{c5}}-{{eval:c3}}={{eval:c5-c3}}$"
+				]
+			},
+			"hint": "Le dernier effectif cumulé est l'effectif total. Quelles valeurs faut-il en retirer ?"
+		},
+		{
+			"statement": "On a demandé à des élèves combien de films ils ont vus ce mois-ci.\n\n| Films vus | Effectif | Effectif cumulé |\n| --- | --- | --- |\n| ${{eval:x0+0*s}}$ | ${{n1}}$ | ${{c1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ | ${{c2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ | ${{c3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ | ${{c4}}$ |\n| ${{eval:x0+4*s}}$ | ${{n5}}$ | ${{c5}}$ |\n\nIl y a $?$ élèves qui ont vu au moins ${{eval:x0+3*s}}$ films.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "1|2"
+				},
+				{
+					"name": "s",
+					"expression": "1|1"
+				},
+				{
+					"name": "n1",
+					"expression": "2..9"
+				},
+				{
+					"name": "n2",
+					"expression": "2..9"
+				},
+				{
+					"name": "n3",
+					"expression": "2..9"
+				},
+				{
+					"name": "n4",
+					"expression": "2..9"
+				},
+				{
+					"name": "n5",
+					"expression": "2..9"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				}
+			],
+			"conditions": [
+				"(c5-c3) - (c5-c4) != 0",
+				"(c5-c3) - (c3) != 0",
+				"(c5-c3) - (n4) != 0",
+				"(c5-c4) - (c3) != 0",
+				"(c5-c4) - (n4) != 0",
+				"(c3) - (n4) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c5-c3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c5-c4}}",
+							"label": "Valeur limite oubliée",
+							"message": "La valeur limite est comprise : il faut la compter."
+						},
+						{
+							"answer": "{{eval:c3}}",
+							"label": "Mauvais côté",
+							"message": "Tu as compté de l'autre côté : relis si l'on cherche les plus petites valeurs ou les plus grandes."
+						},
+						{
+							"answer": "{{n4}}",
+							"label": "Une seule ligne",
+							"message": "C'est l'effectif d'une seule valeur : il y en a d'autres à compter."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Effectif total : ${{c5}}$. Il faut retirer les valeurs plus petites que ${{eval:x0+3*s}}$ : il y en a ${{eval:c3}}$.",
+					"${{c5}}-{{eval:c3}}={{eval:c5-c3}}$"
+				]
+			},
+			"hint": "Le dernier effectif cumulé est l'effectif total. Quelles valeurs faut-il en retirer ?"
+		},
+		{
+			"statement": "Voici les âges des participants à un tournoi d'échecs.\n\n| Âge (ans) | Effectif | Effectif cumulé |\n| --- | --- | --- |\n| ${{eval:x0+0*s}}$ | ${{n1}}$ | ${{c1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ | ${{c2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ | ${{c3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ | ${{c4}}$ |\n| ${{eval:x0+4*s}}$ | ${{n5}}$ | ${{c5}}$ |\n\nIl y a $?$ participants qui ont plus de ${{eval:x0+1*s}}$ ans.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "11..14"
+				},
+				{
+					"name": "s",
+					"expression": "1|1"
+				},
+				{
+					"name": "n1",
+					"expression": "2..9"
+				},
+				{
+					"name": "n2",
+					"expression": "2..9"
+				},
+				{
+					"name": "n3",
+					"expression": "2..9"
+				},
+				{
+					"name": "n4",
+					"expression": "2..9"
+				},
+				{
+					"name": "n5",
+					"expression": "2..9"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				}
+			],
+			"conditions": [
+				"(c5-c2) - (c5-c1) != 0",
+				"(c5-c2) - (c2) != 0",
+				"(c5-c2) - (n2) != 0",
+				"(c5-c1) - (c2) != 0",
+				"(c5-c1) - (n2) != 0",
+				"(c2) - (n2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c5-c2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c5-c1}}",
+							"label": "Valeur limite comptée",
+							"message": "La valeur limite n'est pas comprise : il ne faut pas la compter."
+						},
+						{
+							"answer": "{{eval:c2}}",
+							"label": "Mauvais côté",
+							"message": "Tu as compté de l'autre côté : relis si l'on cherche les plus petites valeurs ou les plus grandes."
+						},
+						{
+							"answer": "{{n2}}",
+							"label": "Une seule ligne",
+							"message": "C'est l'effectif d'une seule valeur : il y en a d'autres à compter."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Effectif total : ${{c5}}$. Il faut retirer ${{eval:x0+1*s}}$ et les valeurs plus petites : il y en a ${{eval:c2}}$.",
+					"${{c5}}-{{eval:c2}}={{eval:c5-c2}}$"
+				]
+			},
+			"hint": "Le dernier effectif cumulé est l'effectif total. Quelles valeurs faut-il en retirer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur limite oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur limite est comprise : il faut la compter."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : relis si l'on cherche les plus petites valeurs ou les plus grandes."
+			}
+		},
+		{
+			"description": "Une seule ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif d'une seule valeur : il y en a d'autres à compter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "1",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur limite comptée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "1",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur limite n'est pas comprise : il ne faut pas la compter."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "1",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : relis si l'on cherche les plus petites valeurs ou les plus grandes."
+			}
+		},
+		{
+			"description": "Une seule ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "1",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif d'une seule valeur : il y en a d'autres à compter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "1",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur limite oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "1",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur limite est comprise : il faut la compter."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "1",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : relis si l'on cherche les plus petites valeurs ou les plus grandes."
+			}
+		},
+		{
+			"description": "Une seule ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "1",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif d'une seule valeur : il y en a d'autres à compter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "12",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur limite comptée",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "12",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur limite n'est pas comprise : il ne faut pas la compter."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "12",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : relis si l'on cherche les plus petites valeurs ou les plus grandes."
+			}
+		},
+		{
+			"description": "Une seule ligne",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "12",
+				"s": "1",
+				"n1": "5",
+				"n2": "8",
+				"n3": "6",
+				"n4": "3",
+				"n5": "2",
+				"c1": "5",
+				"c2": "13",
+				"c3": "19",
+				"c4": "22",
+				"c5": "24"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif d'une seule valeur : il y en a d'autres à compter."
+			}
+		}
+	]
+}

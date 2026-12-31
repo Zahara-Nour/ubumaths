@@ -1,0 +1,312 @@
+{
+	"id": "d8e19028-04cb-46ed-834f-545f022fda4d",
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire",
+		"point": "TCOMP-280"
+	},
+	"title": "Calculer un indice de Gini : cas 1",
+	"description": "Indice de Gini, courbe de Lorenz donnée par une expression, formule rappelée.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {},
+	"variations": [
+		{
+			"statement": "On range la population d'un pays du plus pauvre au plus riche. $L(x)$ est la part du revenu total que reçoit la proportion $x$ la plus pauvre : la courbe de $L$ est la **courbe de Lorenz**.\n\nL'**indice de Gini** du pays est $G=1-2\\displaystyle\\int_{ 0 }^{ 1 }L(x)\\,\\mathrm{d}x$.\n\nDans ce pays, $L(x)=x^{ {{k}} }$ pour tout $x$ de $\\left[0\\,;1\\right]$, donc $G=?$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-2*(1/(k+1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/(k+1)}}",
+							"label": "Intégrale seule",
+							"message": "C'est l'intégrale de $L$ : il reste à calculer $G$ avec la formule."
+						},
+						{
+							"answer": "{{eval:1-(1/(k+1))}}",
+							"label": "2 oublié",
+							"message": "Dans la formule, l'intégrale est multipliée par $2$."
+						},
+						{
+							"answer": "{{eval:2*(1/(k+1))}}",
+							"label": "1 oublié",
+							"message": "C'est le double de l'intégrale : relis la formule de $G$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ 0 }^{ 1 }L(x)\\,\\mathrm{d}x=\\left[\\dfrac{ x^{ {{eval:k+1}} } }{ {{eval:k+1}} }\\right]_{ 0 }^{ 1 }={{eval:1/(k+1)}}$",
+					"$G=1-2\\times{{eval:1/(k+1)}}={{eval:1-2*(1/(k+1))}}$"
+				]
+			},
+			"hint": "Calcule d'abord l'intégrale de $L$ entre $0$ et $1$, puis remplace-la dans la formule."
+		},
+		{
+			"statement": "On range la population d'un pays du plus pauvre au plus riche. $L(x)$ est la part du revenu total que reçoit la proportion $x$ la plus pauvre : la courbe de $L$ est la **courbe de Lorenz**.\n\nL'**indice de Gini** du pays est $G=1-2\\displaystyle\\int_{ 0 }^{ 1 }L(x)\\,\\mathrm{d}x$.\n\nDans ce pays, $L(x)={{eval:a/10;d}}x^2+{{eval:1-a/10;d}}x$ pour tout $x$ de $\\left[0\\,;1\\right]$, donc $G=?$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-2*(a/30+(10-a)/20)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/30+(10-a)/20}}",
+							"label": "Intégrale seule",
+							"message": "C'est l'intégrale de $L$ : il reste à calculer $G$ avec la formule."
+						},
+						{
+							"answer": "{{eval:1-(a/30+(10-a)/20)}}",
+							"label": "2 oublié",
+							"message": "Dans la formule, l'intégrale est multipliée par $2$."
+						},
+						{
+							"answer": "{{eval:2*(a/30+(10-a)/20)}}",
+							"label": "1 oublié",
+							"message": "C'est le double de l'intégrale : relis la formule de $G$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ 0 }^{ 1 }L(x)\\,\\mathrm{d}x=\\left[\\dfrac{ {{eval:a/10;d}}x^3 }{ 3 }+\\dfrac{ {{eval:1-a/10;d}}x^2 }{ 2 }\\right]_{ 0 }^{ 1 }={{eval:a/30+(10-a)/20}}$",
+					"$G=1-2\\times{{eval:a/30+(10-a)/20}}={{eval:1-2*(a/30+(10-a)/20)}}$"
+				]
+			},
+			"hint": "Calcule d'abord l'intégrale de $L$ entre $0$ et $1$, puis remplace-la dans la formule."
+		},
+		{
+			"statement": "On range la population d'un pays du plus pauvre au plus riche. $L(x)$ est la part du revenu total que reçoit la proportion $x$ la plus pauvre : la courbe de $L$ est la **courbe de Lorenz**.\n\nL'**indice de Gini** du pays est $G=1-2\\displaystyle\\int_{ 0 }^{ 1 }L(x)\\,\\mathrm{d}x$.\n\nDans ce pays, $L(x)=\\dfrac{ x^{ {{m}} }+x^{ {{n}} } }{ 2 }$ pour tout $x$ de $\\left[0\\,;1\\right]$, donc $G=?$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3"
+				},
+				{
+					"name": "n",
+					"expression": "4..7"
+				}
+			],
+			"conditions": ["1/(m+1)+1/(n+1) != 1/2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-2*(1/(2*(m+1))+1/(2*(n+1)))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/(2*(m+1))+1/(2*(n+1))}}",
+							"label": "Intégrale seule",
+							"message": "C'est l'intégrale de $L$ : il reste à calculer $G$ avec la formule."
+						},
+						{
+							"answer": "{{eval:1-(1/(2*(m+1))+1/(2*(n+1)))}}",
+							"label": "2 oublié",
+							"message": "Dans la formule, l'intégrale est multipliée par $2$."
+						},
+						{
+							"answer": "{{eval:2*(1/(2*(m+1))+1/(2*(n+1)))}}",
+							"label": "1 oublié",
+							"message": "C'est le double de l'intégrale : relis la formule de $G$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ 0 }^{ 1 }L(x)\\,\\mathrm{d}x=\\left[\\dfrac{ x^{ {{eval:m+1}} } }{ {{eval:2*(m+1)}} }+\\dfrac{ x^{ {{eval:n+1}} } }{ {{eval:2*(n+1)}} }\\right]_{ 0 }^{ 1 }={{eval:1/(2*(m+1))+1/(2*(n+1))}}$",
+					"$G=1-2\\times{{eval:1/(2*(m+1))+1/(2*(n+1))}}={{eval:1-2*(1/(2*(m+1))+1/(2*(n+1)))}}$"
+				]
+			},
+			"hint": "Calcule d'abord l'intégrale de $L$ entre $0$ et $1$, puis remplace-la dans la formule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale seule",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale de $L$ : il reste à calculer $G$ avec la formule."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la formule, l'intégrale est multipliée par $2$."
+			}
+		},
+		{
+			"description": "1 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le double de l'intégrale : relis la formule de $G$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale de $L$ : il reste à calculer $G$ avec la formule."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la formule, l'intégrale est multipliée par $2$."
+			}
+		},
+		{
+			"description": "1 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le double de l'intégrale : relis la formule de $G$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"n": "4"
+			},
+			"answers": ["\\frac{7}{15}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale seule",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"n": "4"
+			},
+			"answers": ["\\frac{4}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale de $L$ : il reste à calculer $G$ avec la formule."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"n": "4"
+			},
+			"answers": ["\\frac{11}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la formule, l'intégrale est multipliée par $2$."
+			}
+		},
+		{
+			"description": "1 oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"n": "4"
+			},
+			"answers": ["\\frac{8}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le double de l'intégrale : relis la formule de $G$."
+			}
+		},
+		{
+			"description": "Réponse juste en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0,6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0,2"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

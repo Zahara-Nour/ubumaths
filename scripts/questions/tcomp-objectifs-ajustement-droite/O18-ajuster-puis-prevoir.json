@@ -1,0 +1,1140 @@
+{
+	"id": "dde855b2-29bf-4fba-a29c-13f827c68faf",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-328"
+	},
+	"title": "Déterminer la droite des moindres carrés, puis prévoir",
+	"description": "Relevé sur cinq années, droite à la calculatrice, estimation pour une année future.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une médiathèque a relevé chaque année son nombre $y$ d'inscrits (en centaines).\n\n| Année | Rang $x$ | Inscrits $y$ |\n| --- | --- | --- |\n| ${{eval:d0+0}}$ | $1$ | ${{y1}}$ |\n| ${{eval:d0+1}}$ | $2$ | ${{y2}}$ |\n| ${{eval:d0+2}}$ | $3$ | ${{y3}}$ |\n| ${{eval:d0+3}}$ | $4$ | ${{y4}}$ |\n| ${{eval:d0+4}}$ | $5$ | ${{y5}}$ |\n\nLa droite des moindres carrés a pour équation $y=ax+b$. Au centième près, $a\\approx ?$ et $b\\approx ?$.\n\nAvec ces valeurs arrondies, on estime le nombre d'inscrits en ${{w}}$ à $?$ centaines (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..7"
+				},
+				{
+					"name": "c",
+					"expression": "45..70"
+				},
+				{
+					"name": "n1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n3",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n4",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n5",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:c+(a)*(-2)+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:c+(a)*(-1)+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:c+(a)*(0)+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:c+(a)*(1)+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:c+(a)*(2)+n5}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:(y1+y2+y3+y4+y5)/5}}"
+				},
+				{
+					"name": "sxy",
+					"expression": "{{eval:((-2)*y1)+((-1)*y2)+((1)*y4)+((2)*y5)}}"
+				},
+				{
+					"name": "syy",
+					"expression": "{{eval:((y1-ym)^2)+((y2-ym)^2)+((y3-ym)^2)+((y4-ym)^2)+((y5-ym)^2)}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:sxy/10}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:ym-p*(3)}}"
+				},
+				{
+					"name": "d0",
+					"expression": "2018..2021"
+				},
+				{
+					"name": "g",
+					"expression": "8..12"
+				},
+				{
+					"name": "w",
+					"expression": "{{eval:d0+g-1}}"
+				},
+				{
+					"name": "pr",
+					"expression": "{{eval:round(100*p)/100}}"
+				},
+				{
+					"name": "qr",
+					"expression": "{{eval:round(100*q)/100}}"
+				}
+			],
+			"conditions": ["abs(pr*g+qr-round(pr*g+qr)) < 0.4", "abs(p) > 0.5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(q))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(10/syy*p))/100}}",
+							"label": "x en fonction de y",
+							"message": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+						},
+						{
+							"answer": "{{eval:round(100*((y5-y1)/4))/100}}",
+							"label": "Premier et dernier points",
+							"message": "Tu as utilisé seulement le premier et le dernier point : la droite tient compte de tous les points."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:q;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+						},
+						{
+							"answer": "{{eval:round(100*(ym))/100}}",
+							"label": "Ordonnée du point moyen",
+							"message": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+						},
+						{
+							"answer": "{{eval:round(100*(ym-2*p))/100}}",
+							"label": "Année de départ",
+							"message": "C'est l'ordonnée de la droite pour le rang $1$ : $b$ correspond au rang $0$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(pr*g+qr)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(pr*(g-1)+qr)}}",
+							"label": "Rang décalé",
+							"message": "Rang décalé : la première année a le rang $1$, pas le rang $0$."
+						},
+						{
+							"answer": "{{eval:round(pr*w+qr)}}",
+							"label": "Année au lieu du rang",
+							"message": "Remplace $x$ par le rang de l'année, pas par l'année elle-même."
+						},
+						{
+							"answer": "{{eval:round(pr*g)}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter $b$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la calculatrice, $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
+					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$.",
+					"Estimation : $y={{eval:pr;d}}\\times{{g}}+{{eval:qr;d}}\\approx{{eval:round(pr*g+qr)}}$."
+				]
+			},
+			"hint": "Saisis les rangs et les valeurs de $y$ dans la calculatrice. Quel est ensuite le rang de l'année demandée ?"
+		},
+		{
+			"statement": "Une commune a relevé chaque année sa consommation $y$ d'eau (en milliers de m³).\n\n| Année | Rang $x$ | Eau $y$ |\n| --- | --- | --- |\n| ${{eval:d0+0}}$ | $1$ | ${{y1}}$ |\n| ${{eval:d0+1}}$ | $2$ | ${{y2}}$ |\n| ${{eval:d0+2}}$ | $3$ | ${{y3}}$ |\n| ${{eval:d0+3}}$ | $4$ | ${{y4}}$ |\n| ${{eval:d0+4}}$ | $5$ | ${{y5}}$ |\n\nLa droite des moindres carrés a pour équation $y=ax+b$. Au centième près, $a\\approx ?$ et $b\\approx ?$.\n\nAvec ces valeurs arrondies, on estime la consommation en ${{w}}$ à $?$ milliers de m³ (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-7..-4"
+				},
+				{
+					"name": "c",
+					"expression": "110..140"
+				},
+				{
+					"name": "n1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n3",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n4",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n5",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:c+(a)*(-2)+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:c+(a)*(-1)+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:c+(a)*(0)+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:c+(a)*(1)+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:c+(a)*(2)+n5}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:(y1+y2+y3+y4+y5)/5}}"
+				},
+				{
+					"name": "sxy",
+					"expression": "{{eval:((-2)*y1)+((-1)*y2)+((1)*y4)+((2)*y5)}}"
+				},
+				{
+					"name": "syy",
+					"expression": "{{eval:((y1-ym)^2)+((y2-ym)^2)+((y3-ym)^2)+((y4-ym)^2)+((y5-ym)^2)}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:sxy/10}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:ym-p*(3)}}"
+				},
+				{
+					"name": "d0",
+					"expression": "2018..2021"
+				},
+				{
+					"name": "g",
+					"expression": "8..12"
+				},
+				{
+					"name": "w",
+					"expression": "{{eval:d0+g-1}}"
+				},
+				{
+					"name": "pr",
+					"expression": "{{eval:round(100*p)/100}}"
+				},
+				{
+					"name": "qr",
+					"expression": "{{eval:round(100*q)/100}}"
+				}
+			],
+			"conditions": ["abs(pr*g+qr-round(pr*g+qr)) < 0.4", "abs(p) > 0.5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(q))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(10/syy*p))/100}}",
+							"label": "x en fonction de y",
+							"message": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+						},
+						{
+							"answer": "{{eval:round(100*((y5-y1)/4))/100}}",
+							"label": "Premier et dernier points",
+							"message": "Tu as utilisé seulement le premier et le dernier point : la droite tient compte de tous les points."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:q;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+						},
+						{
+							"answer": "{{eval:round(100*(ym))/100}}",
+							"label": "Ordonnée du point moyen",
+							"message": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+						},
+						{
+							"answer": "{{eval:round(100*(ym-2*p))/100}}",
+							"label": "Année de départ",
+							"message": "C'est l'ordonnée de la droite pour le rang $1$ : $b$ correspond au rang $0$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(pr*g+qr)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(pr*(g-1)+qr)}}",
+							"label": "Rang décalé",
+							"message": "Rang décalé : la première année a le rang $1$, pas le rang $0$."
+						},
+						{
+							"answer": "{{eval:round(pr*w+qr)}}",
+							"label": "Année au lieu du rang",
+							"message": "Remplace $x$ par le rang de l'année, pas par l'année elle-même."
+						},
+						{
+							"answer": "{{eval:round(pr*g)}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter $b$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la calculatrice, $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
+					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$.",
+					"Estimation : $y={{eval:pr;d}}\\times{{g}}+{{eval:qr;d}}\\approx{{eval:round(pr*g+qr)}}$."
+				]
+			},
+			"hint": "Saisis les rangs et les valeurs de $y$ dans la calculatrice. Quel est ensuite le rang de l'année demandée ?"
+		},
+		{
+			"statement": "Un festival a relevé chaque année son nombre $y$ de spectateurs (en milliers).\n\n| Année | Rang $x$ | Spectateurs $y$ |\n| --- | --- | --- |\n| ${{eval:d0+0}}$ | $1$ | ${{y1}}$ |\n| ${{eval:d0+1}}$ | $2$ | ${{y2}}$ |\n| ${{eval:d0+2}}$ | $3$ | ${{y3}}$ |\n| ${{eval:d0+3}}$ | $4$ | ${{y4}}$ |\n| ${{eval:d0+4}}$ | $5$ | ${{y5}}$ |\n\nLa droite des moindres carrés a pour équation $y=ax+b$. Au centième près, $a\\approx ?$ et $b\\approx ?$.\n\nAvec ces valeurs arrondies, on estime le nombre de spectateurs en ${{w}}$ à $?$ milliers (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "35..60"
+				},
+				{
+					"name": "n1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n3",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n4",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n5",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:c+(a)*(-2)+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:c+(a)*(-1)+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:c+(a)*(0)+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:c+(a)*(1)+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:c+(a)*(2)+n5}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:(y1+y2+y3+y4+y5)/5}}"
+				},
+				{
+					"name": "sxy",
+					"expression": "{{eval:((-2)*y1)+((-1)*y2)+((1)*y4)+((2)*y5)}}"
+				},
+				{
+					"name": "syy",
+					"expression": "{{eval:((y1-ym)^2)+((y2-ym)^2)+((y3-ym)^2)+((y4-ym)^2)+((y5-ym)^2)}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:sxy/10}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:ym-p*(3)}}"
+				},
+				{
+					"name": "d0",
+					"expression": "2018..2021"
+				},
+				{
+					"name": "g",
+					"expression": "8..12"
+				},
+				{
+					"name": "w",
+					"expression": "{{eval:d0+g-1}}"
+				},
+				{
+					"name": "pr",
+					"expression": "{{eval:round(100*p)/100}}"
+				},
+				{
+					"name": "qr",
+					"expression": "{{eval:round(100*q)/100}}"
+				}
+			],
+			"conditions": ["abs(pr*g+qr-round(pr*g+qr)) < 0.4", "abs(p) > 0.5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(q))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(10/syy*p))/100}}",
+							"label": "x en fonction de y",
+							"message": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+						},
+						{
+							"answer": "{{eval:round(100*((y5-y1)/4))/100}}",
+							"label": "Premier et dernier points",
+							"message": "Tu as utilisé seulement le premier et le dernier point : la droite tient compte de tous les points."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:q;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+						},
+						{
+							"answer": "{{eval:round(100*(ym))/100}}",
+							"label": "Ordonnée du point moyen",
+							"message": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+						},
+						{
+							"answer": "{{eval:round(100*(ym-2*p))/100}}",
+							"label": "Année de départ",
+							"message": "C'est l'ordonnée de la droite pour le rang $1$ : $b$ correspond au rang $0$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(pr*g+qr)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(pr*(g-1)+qr)}}",
+							"label": "Rang décalé",
+							"message": "Rang décalé : la première année a le rang $1$, pas le rang $0$."
+						},
+						{
+							"answer": "{{eval:round(pr*w+qr)}}",
+							"label": "Année au lieu du rang",
+							"message": "Remplace $x$ par le rang de l'année, pas par l'année elle-même."
+						},
+						{
+							"answer": "{{eval:round(pr*g)}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter $b$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la calculatrice, $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
+					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$.",
+					"Estimation : $y={{eval:pr;d}}\\times{{g}}+{{eval:qr;d}}\\approx{{eval:round(pr*g+qr)}}$."
+				]
+			},
+			"hint": "Saisis les rangs et les valeurs de $y$ dans la calculatrice. Quel est ensuite le rang de l'année demandée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "58",
+				"n1": "2",
+				"n2": "2",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "0",
+				"d0": "2018",
+				"g": "9"
+			},
+			"answers": ["5{,}30", "42{,}50", "90"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a et b échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "58",
+				"n1": "2",
+				"n2": "2",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "0",
+				"d0": "2018",
+				"g": "9"
+			},
+			"answers": ["42{,}50", "42{,}50", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+			}
+		},
+		{
+			"description": "x en fonction de y (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "58",
+				"n1": "2",
+				"n2": "2",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "0",
+				"d0": "2018",
+				"g": "9"
+			},
+			"answers": ["0{,}19", "42{,}50", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+			}
+		},
+		{
+			"description": "Premier et dernier points (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "58",
+				"n1": "2",
+				"n2": "2",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "0",
+				"d0": "2018",
+				"g": "9"
+			},
+			"answers": ["5{,}50", "42{,}50", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé seulement le premier et le dernier point : la droite tient compte de tous les points."
+			}
+		},
+		{
+			"description": "a et b échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "58",
+				"n1": "2",
+				"n2": "2",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "0",
+				"d0": "2018",
+				"g": "9"
+			},
+			"answers": ["5{,}30", "5{,}30", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "58",
+				"n1": "2",
+				"n2": "2",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "0",
+				"d0": "2018",
+				"g": "9"
+			},
+			"answers": ["5{,}30", "58{,}40", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+			}
+		},
+		{
+			"description": "Année de départ (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "58",
+				"n1": "2",
+				"n2": "2",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "0",
+				"d0": "2018",
+				"g": "9"
+			},
+			"answers": ["5{,}30", "47{,}80", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée de la droite pour le rang $1$ : $b$ correspond au rang $0$."
+			}
+		},
+		{
+			"description": "Rang décalé (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "58",
+				"n1": "2",
+				"n2": "2",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "0",
+				"d0": "2018",
+				"g": "9"
+			},
+			"answers": ["5{,}30", "42{,}50", "85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang $1$, pas le rang $0$."
+			}
+		},
+		{
+			"description": "Année au lieu du rang (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "58",
+				"n1": "2",
+				"n2": "2",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "0",
+				"d0": "2018",
+				"g": "9"
+			},
+			"answers": ["5{,}30", "42{,}50", "10780"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "58",
+				"n1": "2",
+				"n2": "2",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "0",
+				"d0": "2018",
+				"g": "9"
+			},
+			"answers": ["5{,}30", "42{,}50", "48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter $b$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"c": "125",
+				"n1": "0",
+				"n2": "3",
+				"n3": "2",
+				"n4": "-2",
+				"n5": "-3",
+				"d0": "2019",
+				"g": "12"
+			},
+			"answers": ["-5{,}10", "140{,}30", "79"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a et b échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"c": "125",
+				"n1": "0",
+				"n2": "3",
+				"n3": "2",
+				"n4": "-2",
+				"n5": "-3",
+				"d0": "2019",
+				"g": "12"
+			},
+			"answers": ["140{,}30", "140{,}30", "79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+			}
+		},
+		{
+			"description": "x en fonction de y (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"c": "125",
+				"n1": "0",
+				"n2": "3",
+				"n3": "2",
+				"n4": "-2",
+				"n5": "-3",
+				"d0": "2019",
+				"g": "12"
+			},
+			"answers": ["-0{,}19", "140{,}30", "79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+			}
+		},
+		{
+			"description": "Premier et dernier points (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"c": "125",
+				"n1": "0",
+				"n2": "3",
+				"n3": "2",
+				"n4": "-2",
+				"n5": "-3",
+				"d0": "2019",
+				"g": "12"
+			},
+			"answers": ["-4{,}75", "140{,}30", "79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé seulement le premier et le dernier point : la droite tient compte de tous les points."
+			}
+		},
+		{
+			"description": "a et b échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"c": "125",
+				"n1": "0",
+				"n2": "3",
+				"n3": "2",
+				"n4": "-2",
+				"n5": "-3",
+				"d0": "2019",
+				"g": "12"
+			},
+			"answers": ["-5{,}10", "-5{,}10", "79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"c": "125",
+				"n1": "0",
+				"n2": "3",
+				"n3": "2",
+				"n4": "-2",
+				"n5": "-3",
+				"d0": "2019",
+				"g": "12"
+			},
+			"answers": ["-5{,}10", "125{,}00", "79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+			}
+		},
+		{
+			"description": "Année de départ (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"c": "125",
+				"n1": "0",
+				"n2": "3",
+				"n3": "2",
+				"n4": "-2",
+				"n5": "-3",
+				"d0": "2019",
+				"g": "12"
+			},
+			"answers": ["-5{,}10", "135{,}20", "79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée de la droite pour le rang $1$ : $b$ correspond au rang $0$."
+			}
+		},
+		{
+			"description": "Rang décalé (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"c": "125",
+				"n1": "0",
+				"n2": "3",
+				"n3": "2",
+				"n4": "-2",
+				"n5": "-3",
+				"d0": "2019",
+				"g": "12"
+			},
+			"answers": ["-5{,}10", "140{,}30", "84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang $1$, pas le rang $0$."
+			}
+		},
+		{
+			"description": "Année au lieu du rang (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"c": "125",
+				"n1": "0",
+				"n2": "3",
+				"n3": "2",
+				"n4": "-2",
+				"n5": "-3",
+				"d0": "2019",
+				"g": "12"
+			},
+			"answers": ["-5{,}10", "140{,}30", "-10213"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"c": "125",
+				"n1": "0",
+				"n2": "3",
+				"n3": "2",
+				"n4": "-2",
+				"n5": "-3",
+				"d0": "2019",
+				"g": "12"
+			},
+			"answers": ["-5{,}10", "140{,}30", "-61"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter $b$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "36",
+				"n1": "0",
+				"n2": "-3",
+				"n3": "1",
+				"n4": "0",
+				"n5": "1",
+				"d0": "2020",
+				"g": "11"
+			},
+			"answers": ["5{,}50", "19{,}30", "80"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a et b échangés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "36",
+				"n1": "0",
+				"n2": "-3",
+				"n3": "1",
+				"n4": "0",
+				"n5": "1",
+				"d0": "2020",
+				"g": "11"
+			},
+			"answers": ["19{,}30", "19{,}30", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+			}
+		},
+		{
+			"description": "x en fonction de y (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "36",
+				"n1": "0",
+				"n2": "-3",
+				"n3": "1",
+				"n4": "0",
+				"n5": "1",
+				"d0": "2020",
+				"g": "11"
+			},
+			"answers": ["0{,}18", "19{,}30", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+			}
+		},
+		{
+			"description": "Premier et dernier points (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "36",
+				"n1": "0",
+				"n2": "-3",
+				"n3": "1",
+				"n4": "0",
+				"n5": "1",
+				"d0": "2020",
+				"g": "11"
+			},
+			"answers": ["5{,}25", "19{,}30", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé seulement le premier et le dernier point : la droite tient compte de tous les points."
+			}
+		},
+		{
+			"description": "a et b échangés (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "36",
+				"n1": "0",
+				"n2": "-3",
+				"n3": "1",
+				"n4": "0",
+				"n5": "1",
+				"d0": "2020",
+				"g": "11"
+			},
+			"answers": ["5{,}50", "5{,}50", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "36",
+				"n1": "0",
+				"n2": "-3",
+				"n3": "1",
+				"n4": "0",
+				"n5": "1",
+				"d0": "2020",
+				"g": "11"
+			},
+			"answers": ["5{,}50", "35{,}80", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+			}
+		},
+		{
+			"description": "Année de départ (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "36",
+				"n1": "0",
+				"n2": "-3",
+				"n3": "1",
+				"n4": "0",
+				"n5": "1",
+				"d0": "2020",
+				"g": "11"
+			},
+			"answers": ["5{,}50", "24{,}80", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée de la droite pour le rang $1$ : $b$ correspond au rang $0$."
+			}
+		},
+		{
+			"description": "Rang décalé (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "36",
+				"n1": "0",
+				"n2": "-3",
+				"n3": "1",
+				"n4": "0",
+				"n5": "1",
+				"d0": "2020",
+				"g": "11"
+			},
+			"answers": ["5{,}50", "19{,}30", "74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang $1$, pas le rang $0$."
+			}
+		},
+		{
+			"description": "Année au lieu du rang (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "36",
+				"n1": "0",
+				"n2": "-3",
+				"n3": "1",
+				"n4": "0",
+				"n5": "1",
+				"d0": "2020",
+				"g": "11"
+			},
+			"answers": ["5{,}50", "19{,}30", "11184"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "36",
+				"n1": "0",
+				"n2": "-3",
+				"n3": "1",
+				"n4": "0",
+				"n5": "1",
+				"d0": "2020",
+				"g": "11"
+			},
+			"answers": ["5{,}50", "19{,}30", "61"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter $b$."
+			}
+		}
+	]
+}

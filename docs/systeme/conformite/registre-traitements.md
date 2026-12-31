@@ -426,7 +426,11 @@ _Vérifié le 2026-12-08._
   valeurs copiées, l'IP et le navigateur, D50) ; logs d'accès de Supabase et Vercel (non vérifié le 2026-12-08).
 - **Gestion des secrets** : variables d'environnement (Vercel) ; rotation des clés réalisée le
   15 juin 2026 (mots de passe BDD + clés API) (non vérifié le 2026-12-08).
-- **Sauvegardes** : sauvegardes automatiques Supabase (non vérifié le 2026-12-08).
+- **Sauvegardes** : une sauvegarde chiffrée (gpg, AES-256) de la base et des fichiers déposés,
+  chaque nuit, sur le Mac mini du responsable de traitement, gardée 30 jours puis supprimée ; une
+  répétition de restauration par semaine ([sauvegarde-de-nuit.md](../../pratiques/sauvegarde-de-nuit.md)).
+  Offre gratuite de Supabase : aucune sauvegarde chez l'hébergeur (David, 2026-12-08). Un compte
+  supprimé reste donc au plus 30 jours dans ces sauvegardes (politique de confidentialité, § 7).
 - **Sous-traitance** : DPA avec chaque sous-traitant ; localisation UE privilégiée (non vérifié le 2026-12-08).
 
 _Vérifié le 2026-12-08._

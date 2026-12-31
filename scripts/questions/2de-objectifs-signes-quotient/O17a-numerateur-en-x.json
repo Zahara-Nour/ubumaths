@@ -1,0 +1,525 @@
+{
+	"id": "ac9b5d46-a70e-4e44-aeaa-29a2ab37ff6b",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-451"
+	},
+	"title": "Résoudre une inéquation avec un quotient et un nombre : cas 1",
+	"description": "Le numérateur dépend de x.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ x{{eval:(k-1)*q-k*p;+}} }{ x{{eval:-p;+}} }\\leqslant {{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0", "(k-1)*q-k*p != 0", "(k-1)*q-k*p+p != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}[\\cup [{{q}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[{{q}};+\\infty[",
+							"label": "Multiplié par le dénominateur",
+							"message": "Tu as multiplié par le dénominateur sans connaître son signe : passe tout à gauche et réduis au même dénominateur."
+						},
+						{
+							"answer": "]{{p}};{{q}}]",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[\\cup ]{{q}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						},
+						{
+							"answer": "]-\\infty;{{p}}]\\cup [{{q}};+\\infty[",
+							"label": "Valeur interdite",
+							"message": "Une valeur interdite n'est jamais solution : le crochet y est toujours ouvert."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $\\dfrac{ x{{eval:(k-1)*q-k*p;+}} }{ x{{eval:-p;+}} }-{{k}}\\leqslant 0$.",
+					"Même dénominateur : $\\dfrac{ x{{eval:(k-1)*q-k*p;+}}-{{k}}(x{{eval:-p;+}}) }{ x{{eval:-p;+}} }\\leqslant 0$, soit $\\dfrac{ {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}} }{ x{{eval:-(p);+}} }\\leqslant 0$.",
+					"${{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}}=0$ pour $x={{q}}$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$ (valeur interdite).",
+					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}}\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: ||\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```",
+					"On lit où $f(x)$ est négatif ou nul : $S=\\left]-\\infty\\,;{{p}}\\right[\\cup \\left[{{q}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Tu ne connais pas le signe du dénominateur : ne multiplie pas par lui. Passe tout à gauche et réduis au même dénominateur."
+		},
+		{
+			"statement": "$$\\dfrac{ x{{eval:(k-1)*q-k*p;+}} }{ x{{eval:-p;+}} }>{{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0", "(k-1)*q-k*p != 0", "(k-1)*q-k*p+p != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{p}};{{q}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{q}}[",
+							"label": "Multiplié par le dénominateur",
+							"message": "Tu as multiplié par le dénominateur sans connaître son signe : passe tout à gauche et réduis au même dénominateur."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[\\cup ]{{q}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]{{p}};{{q}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $\\dfrac{ x{{eval:(k-1)*q-k*p;+}} }{ x{{eval:-p;+}} }-{{k}}>0$.",
+					"Même dénominateur : $\\dfrac{ x{{eval:(k-1)*q-k*p;+}}-{{k}}(x{{eval:-p;+}}) }{ x{{eval:-p;+}} }>0$, soit $\\dfrac{ {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}} }{ x{{eval:-(p);+}} }>0$.",
+					"${{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}}=0$ pour $x={{q}}$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$ (valeur interdite).",
+					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}}\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: ||\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```",
+					"On lit où $f(x)$ est positif : $S=\\left]{{p}}\\,;{{q}}\\right[$."
+				]
+			},
+			"hint": "Tu ne connais pas le signe du dénominateur : ne multiplie pas par lui. Passe tout à gauche et réduis au même dénominateur."
+		},
+		{
+			"statement": "$$\\dfrac{ x{{eval:(k-1)*p-k*q;+}} }{ x{{eval:-q;+}} }\\geqslant {{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0", "(k-1)*p-k*q != 0", "(k-1)*p-k*q+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{p}};{{q}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}]",
+							"label": "Multiplié par le dénominateur",
+							"message": "Tu as multiplié par le dénominateur sans connaître son signe : passe tout à gauche et réduis au même dénominateur."
+						},
+						{
+							"answer": "]-\\infty;{{p}}]\\cup ]{{q}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]{{p}};{{q}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						},
+						{
+							"answer": "[{{p}};{{q}}]",
+							"label": "Valeur interdite",
+							"message": "Une valeur interdite n'est jamais solution : le crochet y est toujours ouvert."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $\\dfrac{ x{{eval:(k-1)*p-k*q;+}} }{ x{{eval:-q;+}} }-{{k}}\\geqslant 0$.",
+					"Même dénominateur : $\\dfrac{ x{{eval:(k-1)*p-k*q;+}}-{{k}}(x{{eval:-q;+}}) }{ x{{eval:-q;+}} }\\geqslant 0$, soit $\\dfrac{ {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}} }{ x{{eval:-(q);+}} }\\geqslant 0$.",
+					"${{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}}=0$ pour $x={{p}}$.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
+					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}}\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```",
+					"On lit où $f(x)$ est positif ou nul : $S=\\left[{{p}}\\,;{{q}}\\right[$."
+				]
+			},
+			"hint": "Tu ne connais pas le signe du dénominateur : ne multiplie pas par lui. Passe tout à gauche et réduis au même dénominateur."
+		},
+		{
+			"statement": "$$\\dfrac{ x{{eval:(k-1)*p-k*q;+}} }{ x{{eval:-q;+}} }<{{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0", "(k-1)*p-k*q != 0", "(k-1)*p-k*q+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}[\\cup ]{{q}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{p}};+\\infty[",
+							"label": "Multiplié par le dénominateur",
+							"message": "Tu as multiplié par le dénominateur sans connaître son signe : passe tout à gauche et réduis au même dénominateur."
+						},
+						{
+							"answer": "]{{p}};{{q}}[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}]\\cup ]{{q}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $\\dfrac{ x{{eval:(k-1)*p-k*q;+}} }{ x{{eval:-q;+}} }-{{k}}<0$.",
+					"Même dénominateur : $\\dfrac{ x{{eval:(k-1)*p-k*q;+}}-{{k}}(x{{eval:-q;+}}) }{ x{{eval:-q;+}} }<0$, soit $\\dfrac{ {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}} }{ x{{eval:-(q);+}} }<0$.",
+					"${{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}}=0$ pour $x={{p}}$.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
+					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}}\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```",
+					"On lit où $f(x)$ est négatif : $S=\\left]-\\infty\\,;{{p}}\\right[\\cup \\left]{{q}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Tu ne connais pas le signe du dénominateur : ne multiplie pas par lui. Passe tout à gauche et réduis au même dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup [3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplié par le dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le dénominateur sans connaître son signe : passe tout à gauche et réduis au même dénominateur."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "Valeur interdite",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup [3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur interdite n'est jamais solution : le crochet y est toujours ouvert."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplié par le dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le dénominateur sans connaître son signe : passe tout à gauche et réduis au même dénominateur."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["[-2;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplié par le dénominateur",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le dénominateur sans connaître son signe : passe tout à gauche et réduis au même dénominateur."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "Valeur interdite",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["[-2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur interdite n'est jamais solution : le crochet y est toujours ouvert."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplié par le dénominateur",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le dénominateur sans connaître son signe : passe tout à gauche et réduis au même dénominateur."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		}
+	]
+}

@@ -1,0 +1,192 @@
+{
+	"id": "38eb21de-9965-4f00-b960-007bb49d9134",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TCOMP-332"
+	},
+	"title": "Encadrer la limite d'une suite : cas 2",
+	"description": "Inégalité stricte sur les termes, large sur la limite.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier naturel $n$, $u_n>{{a}}$.\n\nOn est sûr que :\n\n```choix\n- $\\ell\\geqslant {{a}}$\n- $\\ell>{{a}}$\n- $\\ell={{a}}$\n- $\\ell\\leqslant {{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Inégalité stricte gardée",
+							"message": "À la limite, une inégalité stricte devient large : les termes peuvent s'approcher de ce nombre autant qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Limite égale à la borne",
+							"message": "La suite peut rester loin de ce nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Sens inversé",
+							"message": "Tous les termes sont plus grands que ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les termes dépassent ${{a}}$ ; à la limite, l'inégalité devient large : $\\ell\\geqslant {{a}}$.",
+					"Exemple où $\\ell={{a}}$ : la suite de terme général ${{a}}+\\dfrac{1}{n+1}$."
+				]
+			},
+			"hint": "Une suite dont tous les termes dépassent un nombre peut-elle s'en approcher autant qu'on veut ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier naturel $n$, $0<u_n<{{m}}$.\n\nOn est sûr que :\n\n```choix\n- $0\\leqslant \\ell\\leqslant {{m}}$\n- $0<\\ell<{{m}}$\n- $\\ell=0$\n- $\\ell={{m}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Inégalités strictes gardées",
+							"message": "À la limite, une inégalité stricte devient large : les termes peuvent s'approcher de ce nombre autant qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Limite égale à la borne",
+							"message": "La suite peut rester loin de $0$."
+						},
+						{
+							"answer": "3",
+							"label": "Limite égale à la borne",
+							"message": "La suite peut rester loin de ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À la limite, les deux inégalités deviennent larges : $0\\leqslant \\ell\\leqslant {{m}}$.",
+					"Exemple où $\\ell=0$ : la suite de terme général $\\dfrac{1}{n+1}$."
+				]
+			},
+			"hint": "Une suite de termes strictement positifs peut-elle tendre vers $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité stricte gardée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À la limite, une inégalité stricte devient large : les termes peuvent s'approcher de ce nombre autant qu'on veut."
+			}
+		},
+		{
+			"description": "Limite égale à la borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite peut rester loin de ce nombre."
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les termes sont plus grands que ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalités strictes gardées",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À la limite, une inégalité stricte devient large : les termes peuvent s'approcher de ce nombre autant qu'on veut."
+			}
+		},
+		{
+			"description": "Limite égale à la borne",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite peut rester loin de $0$."
+			}
+		},
+		{
+			"description": "Limite égale à la borne",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite peut rester loin de ce nombre."
+			}
+		}
+	]
+}

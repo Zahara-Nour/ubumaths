@@ -1,0 +1,201 @@
+{
+	"id": "a0e6d56c-a421-46b7-92e4-d72b080593c3",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-312"
+	},
+	"title": "Uniforme, exponentielle ou aucune des deux : entrainement",
+	"description": "Même question et mêmes choix : uniforme, exponentielle, ni l'une ni l'autre.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un métro passe toutes les $6$ minutes. On arrive sur le quai à un instant pris au hasard. $X$ est le temps d'attente, en minutes.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exponentielle à tort",
+							"message": "Aucune valeur de l'intervalle n'est plus probable qu'une autre, et $X$ a une valeur maximale : la loi n'est pas exponentielle."
+						},
+						{
+							"answer": "2",
+							"label": "Uniforme non vue",
+							"message": "Toutes les valeurs d'un intervalle sont aussi probables : c'est une loi uniforme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Toutes les attentes entre $0$ et $6$ minutes sont aussi probables.",
+					"$X$ suit une loi uniforme sur cet intervalle."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		},
+		{
+			"statement": "Un composant ne s'use pas : quel que soit son âge, la probabilité qu'il tombe en panne dans l'année qui suit est la même. $X$ est sa durée de vie, en années.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Uniforme à tort",
+							"message": "$X$ n'a pas de valeur maximale : elle ne peut pas suivre une loi uniforme sur un intervalle."
+						},
+						{
+							"answer": "2",
+							"label": "Exponentielle non vue",
+							"message": "La durée déjà écoulée ne change rien à la suite : c'est l'absence de mémoire, donc une loi exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'âge du composant ne change pas ses chances de durer encore.",
+					"C'est une durée sans mémoire : $X$ suit une loi exponentielle."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		},
+		{
+			"statement": "On choisit un adulte au hasard. $X$ est sa taille, en centimètres.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Uniforme à tort",
+							"message": "Les tailles proches de la moyenne sont bien plus fréquentes que les tailles extrêmes."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle à tort",
+							"message": "Avec une loi exponentielle, les valeurs proches de $0$ seraient les plus fréquentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les tailles proches de la moyenne sont bien plus fréquentes que les tailles extrêmes : la loi n'est pas uniforme.",
+					"Les très petites tailles ne sont pas les plus fréquentes : la loi n'est pas exponentielle non plus."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle à tort",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune valeur de l'intervalle n'est plus probable qu'une autre, et $X$ a une valeur maximale : la loi n'est pas exponentielle."
+			}
+		},
+		{
+			"description": "Uniforme non vue",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les valeurs d'un intervalle sont aussi probables : c'est une loi uniforme."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Uniforme à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ n'a pas de valeur maximale : elle ne peut pas suivre une loi uniforme sur un intervalle."
+			}
+		},
+		{
+			"description": "Exponentielle non vue",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée déjà écoulée ne change rien à la suite : c'est l'absence de mémoire, donc une loi exponentielle."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Uniforme à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les tailles proches de la moyenne sont bien plus fréquentes que les tailles extrêmes."
+			}
+		},
+		{
+			"description": "Exponentielle à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec une loi exponentielle, les valeurs proches de $0$ seraient les plus fréquentes."
+			}
+		}
+	]
+}

@@ -1,0 +1,224 @@
+{
+	"id": "e39925d6-2bd4-443a-bcb5-c55438977bfb",
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TCOMP-212"
+	},
+	"title": "Prévoir l'effet du premier terme d'une suite : cas 3",
+	"description": "u₀ à un point d'intersection : suite constante.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une suite vérifie $u_0={{q}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+2}}\ny: -1 ; {{eval:q+2}}\ngrille: 1 ; 1\nf(x) = (x^2+{{eval:p*q}})/{{eval:p+q}} sur [0 ; {{eval:q+2}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers ${{p}}$\n- tendre vers ${{q}}$\n- tendre vers $+\\infty$\n- être constante\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers le premier point",
+							"message": "En $u_0$, la courbe coupe la droite : que vaut $u_1$ ?"
+						},
+						{
+							"answer": "1",
+							"label": "Vers le second point",
+							"message": "La suite ne s'approche pas de ce nombre : elle y est déjà. Compare $u_1$ et $u_0$."
+						},
+						{
+							"answer": "2",
+							"label": "Vers +∞",
+							"message": "En $u_0$, la courbe coupe la droite : que vaut $u_1$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{q}}$, la courbe coupe la droite : $f({{q}})={{q}}$.",
+					"Donc $u_1=u_0$, puis tous les termes sont égaux à ${{q}}$ : la suite est constante."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
+		},
+		{
+			"statement": "Une suite vérifie $u_0={{p}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+2}}\ny: -1 ; {{eval:q+2}}\ngrille: 1 ; 1\nf(x) = x+(x-{{p}})*({{q}}-x)/{{eval:2*h}} sur [0 ; {{eval:q+2}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers ${{p}}$\n- tendre vers ${{q}}$\n- tendre vers $+\\infty$\n- être constante\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers le premier point",
+							"message": "La suite ne s'approche pas de ce nombre : elle y est déjà. Compare $u_1$ et $u_0$."
+						},
+						{
+							"answer": "1",
+							"label": "Vers le second point",
+							"message": "En $u_0$, la courbe coupe la droite : que vaut $u_1$ ?"
+						},
+						{
+							"answer": "2",
+							"label": "Vers +∞",
+							"message": "En $u_0$, la courbe coupe la droite : que vaut $u_1$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{p}}$, la courbe coupe la droite : $f({{p}})={{p}}$.",
+					"Donc $u_1=u_0$, puis tous les termes sont égaux à ${{p}}$ : la suite est constante."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers le premier point",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $u_0$, la courbe coupe la droite : que vaut $u_1$ ?"
+			}
+		},
+		{
+			"description": "Vers le second point",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite ne s'approche pas de ce nombre : elle y est déjà. Compare $u_1$ et $u_0$."
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $u_0$, la courbe coupe la droite : que vaut $u_1$ ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers le premier point",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite ne s'approche pas de ce nombre : elle y est déjà. Compare $u_1$ et $u_0$."
+			}
+		},
+		{
+			"description": "Vers le second point",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $u_0$, la courbe coupe la droite : que vaut $u_1$ ?"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $u_0$, la courbe coupe la droite : que vaut $u_1$ ?"
+			}
+		}
+	]
+}

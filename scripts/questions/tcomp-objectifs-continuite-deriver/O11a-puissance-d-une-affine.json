@@ -1,0 +1,238 @@
+{
+	"id": "e0fca33a-488b-461b-8c5d-ec72228bca7f",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-341"
+	},
+	"title": "Dériver une fonction composée : cas 4",
+	"description": "Puissance de ax + b.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "Coefficient de x oublié",
+							"message": "Il manque un facteur : multiplie par ${{a}}$, le coefficient de $x$."
+						},
+						{
+							"answer": "{{a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "n oublié",
+							"message": "L'exposant ${{n}}$ passe en facteur."
+						},
+						{
+							"answer": "{{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{n}} }",
+							"label": "Exposant non baissé",
+							"message": "L'exposant baisse de $1$ quand on dérive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=g({{a}}x{{b;+}})$ avec $g(X)=X^{ {{n}} }$ et $g'(X)={{n}}X^{ {{eval:n-1}} }$.",
+					"On multiplie par ${{a}}$ : $f'(x)={{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$."
+				]
+			},
+			"hint": "Repère la fonction appliquée à ${{a}}x{{b;+}}$, dérive-la, puis multiplie par le coefficient de $x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*n}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "Coefficient de x oublié",
+							"message": "Il manque un facteur : multiplie par ${{a}}$, le coefficient de $x$."
+						},
+						{
+							"answer": "{{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "Facteur oublié",
+							"message": "Le facteur ${{k}}$ reste devant quand on dérive."
+						},
+						{
+							"answer": "{{eval:k*n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{n}} }",
+							"label": "Exposant non baissé",
+							"message": "L'exposant baisse de $1$ quand on dérive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=g({{a}}x{{b;+}})$ avec $g(X)={{k}}X^{ {{n}} }$ et $g'(X)={{eval:k*n}}X^{ {{eval:n-1}} }$.",
+					"On multiplie par ${{a}}$ : $f'(x)={{eval:k*n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$."
+				]
+			},
+			"hint": "Repère la fonction appliquée à ${{a}}x{{b;+}}$, dérive-la, puis multiplie par le coefficient de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-6",
+				"b": "-8",
+				"n": "4"
+			},
+			"answers": ["-24\\left(-6x-8\\right)^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient de x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-6",
+				"b": "-8",
+				"n": "4"
+			},
+			"answers": ["4\\left(-6x-8\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un facteur : multiplie par $-6$, le coefficient de $x$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-6",
+				"b": "-8",
+				"n": "4"
+			},
+			"answers": ["-6\\left(-6x-8\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant $4$ passe en facteur."
+			}
+		},
+		{
+			"description": "Exposant non baissé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-6",
+				"b": "-8",
+				"n": "4"
+			},
+			"answers": ["-24\\left(-6x-8\\right)^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant baisse de $1$ quand on dérive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-6",
+				"b": "-4",
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["-90\\left(-6x-4\\right)^{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient de x oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-6",
+				"b": "-4",
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["15\\left(-6x-4\\right)^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un facteur : multiplie par $-6$, le coefficient de $x$."
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-6",
+				"b": "-4",
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["-30\\left(-6x-4\\right)^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $3$ reste devant quand on dérive."
+			}
+		},
+		{
+			"description": "Exposant non baissé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-6",
+				"b": "-4",
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["-90\\left(-6x-4\\right)^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant baisse de $1$ quand on dérive."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

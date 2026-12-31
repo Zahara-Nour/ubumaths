@@ -1,0 +1,201 @@
+{
+	"id": "7c13904a-d64b-46c6-9e2c-45748ae7bff7",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > espérance et variance",
+		"point": "TCOMP-316"
+	},
+	"title": "Calculer l'espérance d'une loi à densité : entrainement",
+	"description": "Intégrale de x f(x) sur [0 ; b].",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ 4x^3 }{ {{eval:b^4}} }$.\n\nDonne la valeur exacte. $E(X)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3|4|6"
+				}
+			],
+			"conditions": ["(b/2) != (1)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*b/5}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/2}}",
+							"label": "Milieu",
+							"message": "La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."
+						},
+						{
+							"answer": "{{eval:1}}",
+							"label": "Intégrale de f",
+							"message": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $xf(x)$."
+						},
+						{
+							"answer": "{{eval:4*b}}",
+							"label": "Primitive",
+							"message": "Quand l'exposant augmente de $1$, on divise par le nouvel exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$xf(x)=\\dfrac{ 4x^4 }{ {{eval:b^4}} }$",
+					"$E(X)=\\displaystyle\\int_{ 0 }^{ {{b}} }\\dfrac{ 4x^4 }{ {{eval:b^4}} }\\,\\mathrm{d}x=\\left[\\dfrac{ 4x^5 }{ {{eval:5*b^4}} }\\right]_{ 0 }^{ {{b}} }$",
+					"$E(X)={{eval:4*b/5}}$"
+				]
+			},
+			"hint": "Écris $xf(x)$, simplifie, puis cherche une primitive."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ {{eval:2*b}}-2x }{ {{eval:b^2}} }$.\n\nDonne la valeur exacte. $E(X)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/2}}",
+							"label": "Milieu",
+							"message": "La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."
+						},
+						{
+							"answer": "{{eval:1}}",
+							"label": "Intégrale de f",
+							"message": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $xf(x)$."
+						},
+						{
+							"answer": "{{eval:2*b/3}}",
+							"label": "Densité croissante",
+							"message": "La densité est plus grande près de $0$ : l'espérance est plus proche de $0$ que de ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$xf(x)=\\dfrac{ {{eval:2*b}}x-2x^2 }{ {{eval:b^2}} }$",
+					"Une primitive est $G(x)=\\dfrac{ 1 }{ {{eval:b^2}} }\\left({{b}}x^2-\\dfrac{ 2x^3 }{ 3 }\\right)$",
+					"$E(X)=G({{b}})-G(0)={{eval:b/3}}$"
+				]
+			},
+			"hint": "Écris $xf(x)$, simplifie, puis cherche une primitive."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["\\frac{24}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."
+			}
+		},
+		{
+			"description": "Intégrale de f",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Primitive",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand l'exposant augmente de $1$, on divise par le nouvel exposant."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La densité n'est pas constante : l'espérance n'est pas le milieu de l'intervalle."
+			}
+		},
+		{
+			"description": "Intégrale de f",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Densité croissante",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["\\frac{10}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La densité est plus grande près de $0$ : l'espérance est plus proche de $0$ que de $5$."
+			}
+		}
+	]
+}

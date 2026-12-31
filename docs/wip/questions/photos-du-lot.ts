@@ -105,6 +105,11 @@ async function travailler(page: Page): Promise<void> {
 		await page.getByRole('button', { name: 'Voir le verso' }).click();
 		const detail = cadre.getByRole('button', { name: 'Correction', exact: true });
 		if (await detail.count()) await detail.first().click();
+		// La tuile coupe la correction : on l'agrandit pour la lire en entier, figures comprises
+		await page.evaluate(
+			`for (const e of document.querySelectorAll('[role="tabpanel"] [style*="12rem"]')) e.setAttribute('style', e.getAttribute('style').replaceAll('12rem', '640px'))`
+		);
+		await page.locator('.figure-chargement').first().waitFor({ state: 'detached' });
 		await page.waitForTimeout(400);
 		courante.deborde.push(...(await debordements(page)).map((d) => 'correction ' + d));
 		courante.images.push((await cadre.screenshot()).toString('base64'));

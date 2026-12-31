@@ -1,0 +1,307 @@
+{
+	"id": "422ad8c2-732a-4a05-bebc-4c15301618b0",
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle non bornée",
+		"point": "2-413"
+	},
+	"title": "Trouver le résultat d'une boucle while : cas 1",
+	"description": "La valeur d'une variable à la fin.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\nwhile x < {{M}}:\n    x = x + {{r}}\n```\n\nÀ la fin, `x` vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "j",
+					"expression": "1..8"
+				},
+				{
+					"name": "M",
+					"expression": "eval:a+r*(n-1)+j"
+				}
+			],
+			"conditions": ["j < r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+r*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+r*(n-1)}}",
+							"label": "Un tour oublié",
+							"message": "Avec cette valeur, la condition est encore vraie : la boucle fait un tour de plus."
+						},
+						{
+							"answer": "{{M}}",
+							"label": "Seuil donné",
+							"message": "La boucle s'arrête quand la condition devient fausse : `x` ne tombe pas forcément sur le seuil."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dernière valeur pour laquelle la condition est vraie est `x` $={{eval:a+r*(n-1)}}$.",
+					"Au tour suivant, `x` vaut ${{eval:a+r*n}}$ : la condition est fausse, la boucle s'arrête."
+				]
+			},
+			"hint": "Écris les valeurs successives de `x`. Avant chaque tour, la condition est-elle encore vraie ?"
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\nwhile x >= {{M}}:\n    x = x - {{r}}\n```\n\nÀ la fin, `x` vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "40..60"
+				},
+				{
+					"name": "r",
+					"expression": "4..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "j",
+					"expression": "0..8"
+				},
+				{
+					"name": "M",
+					"expression": "eval:a-r*(n-1)-j"
+				}
+			],
+			"conditions": ["j < r", "j > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-r*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-r*(n-1)}}",
+							"label": "Un tour oublié",
+							"message": "Avec cette valeur, la condition est encore vraie : la boucle fait un tour de plus."
+						},
+						{
+							"answer": "{{M}}",
+							"label": "Seuil donné",
+							"message": "La boucle s'arrête quand la condition devient fausse : `x` ne tombe pas forcément sur le seuil."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dernière valeur pour laquelle la condition est vraie est `x` $={{eval:a-r*(n-1)}}$.",
+					"Au tour suivant, `x` vaut ${{eval:a-r*n}}$ : la condition est fausse, la boucle s'arrête."
+				]
+			},
+			"hint": "Écris les valeurs successives de `x`. Avant chaque tour, la condition est-elle encore vraie ?"
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\nwhile x <= {{M}}:\n    x = 2 * x\n```\n\nÀ la fin, `x` vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "j",
+					"expression": "1..2"
+				},
+				{
+					"name": "M",
+					"expression": "eval:a*2^(n-1)+j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*2^(n-1)}}",
+							"label": "Un tour oublié",
+							"message": "Avec cette valeur, la condition est encore vraie : la boucle fait un tour de plus."
+						},
+						{
+							"answer": "{{M}}",
+							"label": "Seuil donné",
+							"message": "La boucle s'arrête quand la condition devient fausse : `x` ne tombe pas forcément sur le seuil."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dernière valeur pour laquelle la condition est vraie est `x` $={{eval:a*2^(n-1)}}$.",
+					"Au tour suivant, `x` vaut ${{eval:a*2^n}}$ : la condition est fausse, la boucle s'arrête."
+				]
+			},
+			"hint": "Écris les valeurs successives de `x`. Avant chaque tour, la condition est-elle encore vraie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"n": "4",
+				"j": "3",
+				"M": "20"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"n": "4",
+				"j": "3",
+				"M": "20"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette valeur, la condition est encore vraie : la boucle fait un tour de plus."
+			}
+		},
+		{
+			"description": "Seuil donné",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"n": "4",
+				"j": "3",
+				"M": "20"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boucle s'arrête quand la condition devient fausse : `x` ne tombe pas forcément sur le seuil."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"r": "7",
+				"n": "4",
+				"j": "2",
+				"M": "27"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"r": "7",
+				"n": "4",
+				"j": "2",
+				"M": "27"
+			},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette valeur, la condition est encore vraie : la boucle fait un tour de plus."
+			}
+		},
+		{
+			"description": "Seuil donné",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"r": "7",
+				"n": "4",
+				"j": "2",
+				"M": "27"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boucle s'arrête quand la condition devient fausse : `x` ne tombe pas forcément sur le seuil."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "4",
+				"j": "1",
+				"M": "25"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "4",
+				"j": "1",
+				"M": "25"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette valeur, la condition est encore vraie : la boucle fait un tour de plus."
+			}
+		},
+		{
+			"description": "Seuil donné",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "4",
+				"j": "1",
+				"M": "25"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boucle s'arrête quand la condition devient fausse : `x` ne tombe pas forcément sur le seuil."
+			}
+		}
+	]
+}

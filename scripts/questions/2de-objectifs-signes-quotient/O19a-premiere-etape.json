@@ -1,0 +1,407 @@
+{
+	"id": "40a67d9b-1bf7-4dcd-b5fa-4d389ae2a395",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-450"
+	},
+	"title": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 1",
+	"description": "Tableau de signes tout de suite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quelle première étape mène le plus vite aux solutions ?\n\n$$({{a}}x{{b;+}})(x{{d;+}})>0$$\n\n```choix\nmelanger: non\n- Dresser tout de suite un tableau de signes.\n- Tout passer à gauche, puis factoriser.\n- Tout passer à gauche, puis réduire au même dénominateur.\n- Écarter la valeur interdite, puis multiplier par le dénominateur.\n- Développer, puis réduire.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b-a*d != 0", "b-d != 0", "b+d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Le membre de droite est déjà $0$ et l'expression est déjà factorisée."
+						},
+						{
+							"answer": "2",
+							"label": "Même dénominateur",
+							"message": "Le membre de droite est déjà $0$ et l'expression est déjà factorisée."
+						},
+						{
+							"answer": "3",
+							"label": "Multiplier par le dénominateur",
+							"message": "Il n'y a pas de dénominateur ici."
+						},
+						{
+							"answer": "4",
+							"label": "Développer",
+							"message": "Une fois l'expression développée, on ne voit plus son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un produit ou un quotient est déjà comparé à $0$ : le tableau de signes donne la réponse."
+				]
+			},
+			"hint": "Le membre de droite est-il $0$ ? Est-ce une équation ou une inéquation ? Y a-t-il un dénominateur, un facteur commun ?"
+		},
+		{
+			"statement": "Quelle première étape mène le plus vite aux solutions ?\n\n$$\\dfrac{ {{a}}x{{b;+}} }{ x{{d;+}} }\\leqslant 0$$\n\n```choix\nmelanger: non\n- Dresser tout de suite un tableau de signes.\n- Tout passer à gauche, puis factoriser.\n- Tout passer à gauche, puis réduire au même dénominateur.\n- Écarter la valeur interdite, puis multiplier par le dénominateur.\n- Développer, puis réduire.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b-a*d != 0", "b-d != 0", "b+d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Le membre de droite est déjà $0$ et l'expression est déjà factorisée."
+						},
+						{
+							"answer": "2",
+							"label": "Même dénominateur",
+							"message": "Il n'y a qu'un quotient, déjà comparé à $0$."
+						},
+						{
+							"answer": "3",
+							"label": "Multiplier par le dénominateur",
+							"message": "On ne connaît pas le signe du dénominateur : dans une inéquation, on ne peut pas multiplier par lui."
+						},
+						{
+							"answer": "4",
+							"label": "Développer",
+							"message": "Une fois l'expression développée, on ne voit plus son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un produit ou un quotient est déjà comparé à $0$ : le tableau de signes donne la réponse."
+				]
+			},
+			"hint": "Le membre de droite est-il $0$ ? Est-ce une équation ou une inéquation ? Y a-t-il un dénominateur, un facteur commun ?"
+		},
+		{
+			"statement": "Quelle première étape mène le plus vite aux solutions ?\n\n$$(x{{d;+}})^2({{a}}x{{b;+}})<0$$\n\n```choix\nmelanger: non\n- Dresser tout de suite un tableau de signes.\n- Tout passer à gauche, puis factoriser.\n- Tout passer à gauche, puis réduire au même dénominateur.\n- Écarter la valeur interdite, puis multiplier par le dénominateur.\n- Développer, puis réduire.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b-a*d != 0", "b-d != 0", "b+d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Le membre de droite est déjà $0$ et l'expression est déjà factorisée."
+						},
+						{
+							"answer": "2",
+							"label": "Même dénominateur",
+							"message": "Le membre de droite est déjà $0$ et l'expression est déjà factorisée."
+						},
+						{
+							"answer": "3",
+							"label": "Multiplier par le dénominateur",
+							"message": "Il n'y a pas de dénominateur ici."
+						},
+						{
+							"answer": "4",
+							"label": "Développer",
+							"message": "Une fois l'expression développée, on ne voit plus son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un produit ou un quotient est déjà comparé à $0$ : le tableau de signes donne la réponse."
+				]
+			},
+			"hint": "Le membre de droite est-il $0$ ? Est-ce une équation ou une inéquation ? Y a-t-il un dénominateur, un facteur commun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est déjà $0$ et l'expression est déjà factorisée."
+			}
+		},
+		{
+			"description": "Même dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est déjà $0$ et l'expression est déjà factorisée."
+			}
+		},
+		{
+			"description": "Multiplier par le dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de dénominateur ici."
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fois l'expression développée, on ne voit plus son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est déjà $0$ et l'expression est déjà factorisée."
+			}
+		},
+		{
+			"description": "Même dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a qu'un quotient, déjà comparé à $0$."
+			}
+		},
+		{
+			"description": "Multiplier par le dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne connaît pas le signe du dénominateur : dans une inéquation, on ne peut pas multiplier par lui."
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fois l'expression développée, on ne voit plus son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est déjà $0$ et l'expression est déjà factorisée."
+			}
+		},
+		{
+			"description": "Même dénominateur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est déjà $0$ et l'expression est déjà factorisée."
+			}
+		},
+		{
+			"description": "Multiplier par le dénominateur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de dénominateur ici."
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fois l'expression développée, on ne voit plus son signe."
+			}
+		}
+	]
+}

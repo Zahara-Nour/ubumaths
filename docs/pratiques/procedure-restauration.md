@@ -364,11 +364,27 @@ l'action reste une restauration de répétition (base à part, ou staging).
 
 _Vérifié le 2026-12-08._
 
-## Suite : chantier `sauvegarde`
+## Suite : la sauvegarde de nuit (2026-12-31)
 
-Sauvegarde automatique chaque nuit, répétition de restauration, fiche « piratage » : décisions de
-David, mesures de prod du 2026-12-08 et ce qui a changé depuis cette procédure sont dans le journal
-[sauvegarde-progress.md](../wip/sauvegarde-progress.md).
+La sauvegarde de chaque nuit et sa répétition de restauration hebdomadaire sont décrites dans
+[sauvegarde-de-nuit.md](sauvegarde-de-nuit.md) (`pnpm sauvegarde`, `scripts/sauvegarde/`). Elles
+reprennent cette procédure, avec ce que l'essai sur la base d'aujourd'hui a imposé de changer :
+
+- **Données au format `COPY`** (`--data-only --use-copy`) : une ligne de texte par ligne de table,
+  ce qui permet de compter les lignes dans le flux et de chiffrer sans rien écrire en clair.
+- **Structure avec `--keep-comments`** : sans lui, la ligne de fin du dump est retirée, et un flux
+  coupé en route ne se distingue plus d'un dump complet.
+- **Objets hors `public` par une seule requête** (`SQL_HORS_PUBLIC`, `scripts/sauvegarde/regles.ts`) :
+  elle vide elle-même le `search_path` (la CLI refuse `set …; select …` sur la base locale), et ne
+  garde que les déclencheurs dont la fonction vit dans `public` : ceux de Supabase sur `storage` ne
+  se rejouent pas.
+- **Tables vides sautées à la restauration** : un `COPY` sans ligne demande quand même le droit
+  d'écrire, que `postgres` n'a pas sur certaines tables de Supabase (`storage.buckets_vectors`).
+- **Avant les données, vider toutes les tables hors `public` que la sauvegarde remplit**, pas
+  seulement `auth.users`, `auth.identities` et `storage.buckets`.
+- **Fichiers déposés, tâches `pg_cron`, historique des migrations** : sauvegardés aussi.
+
+Décisions de David et mesures de prod : journal [sauvegarde-progress.md](../wip/sauvegarde-progress.md).
 
 ## Questions pour David
 

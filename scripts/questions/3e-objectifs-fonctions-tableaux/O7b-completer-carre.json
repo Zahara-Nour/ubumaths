@@ -1,0 +1,483 @@
+{
+	"id": "6ea06a7f-7196-4a59-bbd8-308672e67c2d",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-039"
+	},
+	"title": "Compléter un tableau de valeurs avec une formule : cas 2",
+	"description": "Formule avec un carré.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=x^2{{c;+}}$. Complète son tableau de valeurs.\n\n| $x$ | ${{p}}$ | $0$ | ${{q}}$ |\n|---|---|---|---|\n| $f(x)$ | $?$ | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*p+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-p*p+c}}",
+							"label": "Carré négatif",
+							"message": "Le carré d'un nombre négatif est positif."
+						},
+						{
+							"answer": "{{eval:2*p+c}}",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Terme constant oublié",
+							"message": "Le carré de $0$ est $0$ ; il reste à ajouter ${{c}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:q*q+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*q+c}}",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{p}})=({{p}})^2{{c;+}}={{eval:p*p}}{{c;+}}={{eval:p*p+c}}$.",
+					"$f(0)=0^2{{c;+}}={{c}}$.",
+					"$f({{q}})={{q}}^2{{c;+}}={{eval:q*q}}{{c;+}}={{eval:q*q+c}}$."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre de la première ligne, avec des parenthèses s'il est négatif."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{c}}-x^2$. Complète son tableau de valeurs.\n\n| $x$ | ${{p}}$ | $0$ | ${{q}}$ |\n|---|---|---|---|\n| $f(x)$ | $?$ | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c-p*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+p*p}}",
+							"label": "Signe moins au carré",
+							"message": "On calcule le carré d'abord, puis on le soustrait."
+						},
+						{
+							"answer": "{{eval:c-2*p}}",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Terme constant oublié",
+							"message": "Le carré de $0$ est $0$ ; il reste à ajouter ${{c}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c-q*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+q*q}}",
+							"label": "Signe moins oublié",
+							"message": "Le carré est soustrait : regarde le signe devant $x^2$."
+						},
+						{
+							"answer": "{{eval:c-2*q}}",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{p}})={{c}}-({{p}})^2={{c}}-{{eval:p*p}}={{eval:c-p*p}}$.",
+					"$f(0)={{c}}-0^2={{c}}$.",
+					"$f({{q}})={{c}}-{{q}}^2={{c}}-{{eval:q*q}}={{eval:c-q*q}}$."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre de la première ligne, avec des parenthèses s'il est négatif."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x^2$. Complète son tableau de valeurs.\n\n| $x$ | ${{p}}$ | $0$ | ${{q}}$ |\n|---|---|---|---|\n| $f(x)$ | $?$ | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "-5..-3"
+				},
+				{
+					"name": "q",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [
+				"(a*p*p) - (-a*p*p) != 0",
+				"(a*p*p) - (a*a*p*p) != 0",
+				"(a*p*p) - (2*a*p) != 0",
+				"(-a*p*p) - (a*a*p*p) != 0",
+				"(-a*p*p) - (2*a*p) != 0",
+				"(a*a*p*p) - (2*a*p) != 0",
+				"(a*q*q) - (a*a*q*q) != 0",
+				"(a*q*q) - (2*a*q) != 0",
+				"(a*a*q*q) - (2*a*q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*p*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*p*p}}",
+							"label": "Carré négatif",
+							"message": "Le carré d'un nombre négatif est positif."
+						},
+						{
+							"answer": "{{eval:a*a*p*p}}",
+							"label": "Coefficient mis au carré",
+							"message": "Seul $x$ est au carré : calcule le carré, puis multiplie par ${{a}}$."
+						},
+						{
+							"answer": "{{eval:2*a*p}}",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Image de 1",
+							"message": "Tu as calculé l'image de $1$ : ici, $x$ vaut $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*q*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*a*q*q}}",
+							"label": "Coefficient mis au carré",
+							"message": "Seul $x$ est au carré : calcule le carré, puis multiplie par ${{a}}$."
+						},
+						{
+							"answer": "{{eval:2*a*q}}",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{p}})={{a}}\\times({{p}})^2={{a}}\\times{{eval:p*p}}={{eval:a*p*p}}$.",
+					"$f(0)={{a}}\\times0^2=0$.",
+					"$f({{q}})={{a}}\\times{{q}}^2={{a}}\\times{{eval:q*q}}={{eval:a*q*q}}$."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre de la première ligne, avec des parenthèses s'il est négatif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"p": "-4",
+				"q": "3"
+			},
+			"answers": ["13", "-3", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré négatif",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"p": "-4",
+				"q": "3"
+			},
+			"answers": ["-19", "-3", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"p": "-4",
+				"q": "3"
+			},
+			"answers": ["-11", "-3", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"p": "-4",
+				"q": "3"
+			},
+			"answers": ["13", "0", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de $0$ est $0$ ; il reste à ajouter $-3$."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"p": "-4",
+				"q": "3"
+			},
+			"answers": ["13", "-3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["-4", "5", "-11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins au carré",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["14", "5", "-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On calcule le carré d'abord, puis on le soustrait."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["11", "5", "-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["-4", "0", "-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de $0$ est $0$ ; il reste à ajouter $5$."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["-4", "5", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré est soustrait : regarde le signe devant $x^2$."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["-4", "5", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "-3",
+				"q": "5"
+			},
+			"answers": ["-18", "0", "-50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré négatif",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "-3",
+				"q": "5"
+			},
+			"answers": ["18", "0", "-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif."
+			}
+		},
+		{
+			"description": "Coefficient mis au carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "-3",
+				"q": "5"
+			},
+			"answers": ["36", "0", "-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $x$ est au carré : calcule le carré, puis multiplie par $-2$."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "-3",
+				"q": "5"
+			},
+			"answers": ["12", "0", "-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+			}
+		},
+		{
+			"description": "Image de 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "-3",
+				"q": "5"
+			},
+			"answers": ["-18", "-2", "-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de $1$ : ici, $x$ vaut $0$."
+			}
+		},
+		{
+			"description": "Coefficient mis au carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "-3",
+				"q": "5"
+			},
+			"answers": ["-18", "0", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $x$ est au carré : calcule le carré, puis multiplie par $-2$."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "-3",
+				"q": "5"
+			},
+			"answers": ["-18", "0", "-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même, pas par $2$."
+			}
+		}
+	]
+}

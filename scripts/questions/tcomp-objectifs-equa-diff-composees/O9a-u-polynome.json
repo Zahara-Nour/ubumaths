@@ -1,0 +1,214 @@
+{
+	"id": "28c44cba-bd42-4c98-9d19-2124ed8ede4c",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TCOMP-252"
+	},
+	"title": "Trouver une primitive de la forme 2uu′ : cas 1",
+	"description": "Forme 2uu′, u polynôme, facteur à ajuster.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x(x^2{{m;+}})$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{(x^2{{m;+}})^2}{4}",
+					"answerKind": "primitive",
+					"integrand": "x(x^2{{m;+}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2{{m;+}}$, $u'(x)=2x$. Une primitive de $2uu'$ est $u^2$ : on ajuste le facteur constant.",
+					"$F(x)=\\dfrac{(x^2{{m;+}})^2}{4}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $2uu'$ : une primitive est $u^2$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=(2x{{p;+}})(x^2{{p;+}}x{{q;+}})$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{(x^2{{p;+}}x{{q;+}})^2}{2}",
+					"answerKind": "primitive",
+					"integrand": "(2x{{p;+}})(x^2{{p;+}}x{{q;+}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2{{p;+}}x{{q;+}}$, $u'(x)=2x{{p;+}}$. Une primitive de $2uu'$ est $u^2$ : on ajuste le facteur constant.",
+					"$F(x)=\\dfrac{(x^2{{p;+}}x{{q;+}})^2}{2}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $2uu'$ : une primitive est $u^2$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^2(x^3{{m;+}})$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{(x^3{{m;+}})^2}{6}",
+					"answerKind": "primitive",
+					"integrand": "x^2(x^3{{m;+}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^3{{m;+}}$, $u'(x)=3x^2$. Une primitive de $2uu'$ est $u^2$ : on ajuste le facteur constant.",
+					"$F(x)=\\dfrac{(x^3{{m;+}})^2}{6}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $2uu'$ : une primitive est $u^2$. Ajuste ensuite le facteur constant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\dfrac{(x^2+1)^2}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["(x^2+1)^2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "divisé par 2 seulement",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\frac{(x^2+1)^2}{2}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit des primitives",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\frac{x^2}{2}\\left(\\frac{x^3}{3}+x\\right)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "-1"
+			},
+			"answers": ["\\dfrac{(x^2+3x-1)^2}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "-1"
+			},
+			"answers": ["(x^2+3x-1)^2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "-1"
+			},
+			"answers": ["2(x^2+3x-1)^2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\dfrac{(x^3+2)^2}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "facteur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["(x^3+2)^2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\frac{(x^3+2)^2}{2}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"brackets": "off"
+		}
+	}
+}

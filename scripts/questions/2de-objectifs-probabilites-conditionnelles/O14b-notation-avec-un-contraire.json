@@ -1,0 +1,311 @@
+{
+	"id": "fde302b6-85ce-4a05-b46b-d3cf49449c5d",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-488"
+	},
+	"title": "Dire par une phrase ce que signifie une notation : cas 2",
+	"description": "Avec un évènement contraire.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On choisit au hasard un élève d'un lycée. On note $A$ l'évènement « l'élève fait du sport » et $B$ l'évènement « l'élève joue d'un instrument ».\n\nQue signifie $P_A(\\overline{B})$ ? C'est la probabilité…\n\n```choix\nmelanger: non\n- qu'il ne joue pas d'un instrument, sachant qu'il fait du sport\n- qu'il joue d'un instrument, sachant qu'il ne fait pas de sport\n- qu'il fasse du sport, sachant qu'il ne joue pas d'un instrument\n- qu'il fasse du sport et ne joue pas d'un instrument\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La barre veut dire « ne se réalise pas » : regarde bien sur quelle lettre elle est."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Tu as inversé les deux évènements : ce que l'on sait déjà est écrit en indice."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Il n'y a pas de « et » ici : la lettre en indice dit ce que l'on sait déjà."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ est en indice : on sait que l'élève fait du sport. $\\overline{B}$ : il ne joue pas d'un instrument."
+				]
+			},
+			"hint": "La lettre en indice est ce que l'on sait déjà. Y a-t-il une lettre en indice ?"
+		},
+		{
+			"statement": "On choisit au hasard un élève d'un lycée. On note $A$ l'évènement « l'élève fait du sport » et $B$ l'évènement « l'élève joue d'un instrument ».\n\nQue signifie $P(\\overline{A})$ ? C'est la probabilité…\n\n```choix\nmelanger: non\n- qu'il ne joue pas d'un instrument\n- qu'il ne fasse pas de sport\n- qu'il fasse du sport\n- qu'il ne fasse ni sport ni musique\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "La lettre écrite est A : relis quel évènement elle désigne."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La barre veut dire « ne se réalise pas » : regarde bien sur quelle lettre elle est."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Une seule lettre est écrite : la notation ne dit rien de l'autre évènement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overline{A}$ est l'évènement contraire de $A$ : l'élève ne fait pas de sport."
+				]
+			},
+			"hint": "La lettre en indice est ce que l'on sait déjà. Y a-t-il une lettre en indice ?"
+		},
+		{
+			"statement": "On choisit au hasard un habitant d'une ville. On note $A$ l'évènement « l'habitant a plus de $60$ ans » et $B$ l'évènement « l'habitant est vacciné ».\n\nQue signifie $P_{\\overline{A}}(B)$ ? C'est la probabilité…\n\n```choix\nmelanger: non\n- qu'il ait $60$ ans ou moins, sachant qu'il est vacciné\n- qu'il ne soit pas vacciné, sachant qu'il a plus de $60$ ans\n- qu'il soit vacciné, sachant qu'il a $60$ ans ou moins\n- qu'il ait $60$ ans ou moins et soit vacciné\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Tu as inversé les deux évènements : ce que l'on sait déjà est écrit en indice."
+						},
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La barre veut dire « ne se réalise pas » : regarde bien sur quelle lettre elle est."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Il n'y a pas de « et » ici : la lettre en indice dit ce que l'on sait déjà."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overline{A}$ est en indice : on sait que l'habitant a $60$ ans ou moins. On cherche alors la probabilité de $B$."
+				]
+			},
+			"hint": "La lettre en indice est ce que l'on sait déjà. Y a-t-il une lettre en indice ?"
+		},
+		{
+			"statement": "On choisit au hasard un habitant d'une ville. On note $A$ l'évènement « l'habitant a plus de $60$ ans » et $B$ l'évènement « l'habitant est vacciné ».\n\nQue signifie $P(A\\cap\\overline{B})$ ? C'est la probabilité…\n\n```choix\nmelanger: non\n- qu'il ne soit pas vacciné, sachant qu'il a plus de $60$ ans\n- qu'il ait $60$ ans ou moins et soit vacciné\n- qu'il ait plus de $60$ ans ou ne soit pas vacciné\n- qu'il ait plus de $60$ ans et ne soit pas vacciné\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Rien n'est en indice : on ne sait rien d'avance sur la personne."
+						},
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La barre veut dire « ne se réalise pas » : regarde bien sur quelle lettre elle est."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Ce symbole se lit « et » : les deux évènements se réalisent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A\\cap\\overline{B}$ se lit « $A$ et non $B$ » : l'habitant a plus de $60$ ans et n'est pas vacciné."
+				]
+			},
+			"hint": "La lettre en indice est ce que l'on sait déjà. Y a-t-il une lettre en indice ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La barre veut dire « ne se réalise pas » : regarde bien sur quelle lettre elle est."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux évènements : ce que l'on sait déjà est écrit en indice."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de « et » ici : la lettre en indice dit ce que l'on sait déjà."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre écrite est A : relis quel évènement elle désigne."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La barre veut dire « ne se réalise pas » : regarde bien sur quelle lettre elle est."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule lettre est écrite : la notation ne dit rien de l'autre évènement."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux évènements : ce que l'on sait déjà est écrit en indice."
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La barre veut dire « ne se réalise pas » : regarde bien sur quelle lettre elle est."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de « et » ici : la lettre en indice dit ce que l'on sait déjà."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien n'est en indice : on ne sait rien d'avance sur la personne."
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La barre veut dire « ne se réalise pas » : regarde bien sur quelle lettre elle est."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce symbole se lit « et » : les deux évènements se réalisent."
+			}
+		}
+	]
+}

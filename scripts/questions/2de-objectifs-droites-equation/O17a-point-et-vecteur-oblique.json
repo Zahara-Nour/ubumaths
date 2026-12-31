@@ -1,0 +1,199 @@
+{
+	"id": "b64e7c19-9447-4fd5-8721-4c8dbbc37c52",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-440"
+	},
+	"title": "Trouver une équation d'une droite avec un point et un vecteur directeur : cas 1",
+	"description": "Droite oblique.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et a pour vecteur directeur $\\vec{u}\\begin{pmatrix}{{u}}\\\\{{v}}\\end{pmatrix}$.\n\nUne équation de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				},
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [
+				"xa != 0",
+				"ya != 0",
+				"xa != ya",
+				"abs(u) != abs(v)",
+				"u*ya-v*xa != 0",
+				"u*xa+v*ya != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v}}x{{eval:-(u);+}}y{{eval:(u)*(ya)-(v)*(xa);+}}=0",
+					"expectedErrors": [
+						{
+							"answer": "{{u}}x{{v;+}}y{{eval:-u*xa-v*ya;+}}=0",
+							"label": "Coordonnées du vecteur recopiées",
+							"message": "Tu as pris les coordonnées du vecteur comme coefficients de x et de y : il faut les échanger et changer un signe."
+						},
+						{
+							"answer": "{{eval:u}}x{{eval:-(v);+}}y{{eval:(v)*(ya)-(u)*(xa);+}}=0",
+							"label": "Coordonnées du vecteur échangées",
+							"message": "Tu as échangé les coordonnées du vecteur : la première est le déplacement horizontal."
+						},
+						{
+							"answer": "{{v}}x{{eval:-u;+}}y{{eval:v*xa-u*ya;+}}=0",
+							"label": "Signe du terme constant",
+							"message": "Vérifie le terme constant : les coordonnées de A doivent vérifier ton équation."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M(x\\,;\\,y)$ est sur $d$ quand $\\overrightarrow{AM}\\begin{pmatrix}x{{eval:-xa;+}}\\\\y{{eval:-ya;+}}\\end{pmatrix}$ et $\\vec{u}\\begin{pmatrix}{{u}}\\\\{{v}}\\end{pmatrix}$ sont colinéaires.",
+					"Leur déterminant est nul : ${{v}}(x{{eval:-xa;+}}){{eval:-u;+}}(y{{eval:-ya;+}})=0$.",
+					"Une équation de $d$ est ${{eval:v}}x{{eval:-(u);+}}y{{eval:(u)*(ya)-(v)*(xa);+}}=0$."
+				]
+			},
+			"hint": "Un point $M(x\\,;\\,y)$ est sur $d$ quand les vecteurs $\\overrightarrow{AM}$ et $\\vec{u}$ sont colinéaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "3",
+				"v": "2"
+			},
+			"answers": ["2x-3y-7=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur recopiées",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "3",
+				"v": "2"
+			},
+			"answers": ["3x+2y-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les coordonnées du vecteur comme coefficients de x et de y : il faut les échanger et changer un signe."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur échangées",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "3",
+				"v": "2"
+			},
+			"answers": ["3x-2y-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coordonnées du vecteur : la première est le déplacement horizontal."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "3",
+				"v": "2"
+			},
+			"answers": ["2x-3y+7=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le terme constant : les coordonnées de A doivent vérifier ton équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"u": "-1",
+				"v": "5"
+			},
+			"answers": ["5x+1y+11=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur recopiées",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"u": "-1",
+				"v": "5"
+			},
+			"answers": ["-1x+5y-23=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les coordonnées du vecteur comme coefficients de x et de y : il faut les échanger et changer un signe."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur échangées",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"u": "-1",
+				"v": "5"
+			},
+			"answers": ["-1x-5y+17=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coordonnées du vecteur : la première est le déplacement horizontal."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"u": "-1",
+				"v": "5"
+			},
+			"answers": ["5x+1y-11=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le terme constant : les coordonnées de A doivent vérifier ton équation."
+			}
+		}
+	]
+}

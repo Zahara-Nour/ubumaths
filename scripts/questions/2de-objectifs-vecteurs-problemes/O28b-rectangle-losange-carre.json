@@ -1,0 +1,513 @@
+{
+	"id": "f28af1bb-2a67-4bb6-8f30-ada1f14eb64a",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs",
+		"point": "2-493"
+	},
+	"title": "Trouver la nature d'un quadrilatère : cas 2",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$, $B({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$, $C({{eval:ax+p-k*q}}\\,;\\,{{eval:ay+q+k*p}})$ et $D({{eval:ax+(-k*q)}}\\,;\\,{{eval:ay+k*p}})$.\n\nQuelle est la nature du quadrilatère $ABCD$ ? Choisis la réponse la plus précise.\n\n```choix\nmelanger: non\n- trapèze\n- parallélogramme\n- rectangle\n- losange\n- carré\n- aucun de ces quadrilatères\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ay",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|-2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pas assez précis",
+							"message": "C'est vrai, mais une autre réponse est plus précise."
+						},
+						{
+							"answer": "1",
+							"label": "Pas assez précis",
+							"message": "C'est vrai, mais une autre réponse est plus précise."
+						},
+						{
+							"answer": "3",
+							"label": "Losange à tort",
+							"message": "Deux côtés qui se suivent n'ont pas la même longueur."
+						},
+						{
+							"answer": "4",
+							"label": "Carré à tort",
+							"message": "Un carré est à la fois un rectangle et un losange : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "5",
+							"label": "Aucun de ces quadrilatères à tort",
+							"message": "Regarde les côtés opposés : au moins deux sont parallèles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:(ax+p)-(ax)}}\\\\{{eval:(ay+q)-(ay)}}\\end{pmatrix}$ et $\\overrightarrow{DC}\\begin{pmatrix}{{eval:(ax+p-k*q)-(ax+(-k*q))}}\\\\{{eval:(ay+q+k*p)-(ay+k*p)}}\\end{pmatrix}$ : ces vecteurs sont égaux, $ABCD$ est un parallélogramme.",
+					"$AB^2={{eval:(ax+p)-(ax);()}}^2+{{eval:(ay+q)-(ay);()}}^2={{eval:((ax+p)-(ax))^2+((ay+q)-(ay))^2}}$.",
+					"$AD^2={{eval:(ax+(-k*q))-(ax);()}}^2+{{eval:(ay+k*p)-(ay);()}}^2={{eval:((ax+(-k*q))-(ax))^2+((ay+k*p)-(ay))^2}}$.",
+					"$BD^2={{eval:(ax+(-k*q))-(ax+p);()}}^2+{{eval:(ay+k*p)-(ay+q);()}}^2={{eval:((ax+(-k*q))-(ax+p))^2+((ay+k*p)-(ay+q))^2}}$.",
+					"$AB\\neq AD$ : ce n'est pas un losange.",
+					"$AB^2+AD^2=BD^2$ : il y a un angle droit, c'est un rectangle."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs des côtés opposés ; ensuite, s'il le faut, les longueurs."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$, $B({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$, $C({{eval:ax+p+k*q}}\\,;\\,{{eval:ay+q+k*p}})$ et $D({{eval:ax+k*q}}\\,;\\,{{eval:ay+k*p}})$.\n\nQuelle est la nature du quadrilatère $ABCD$ ? Choisis la réponse la plus précise.\n\n```choix\nmelanger: non\n- trapèze\n- parallélogramme\n- rectangle\n- losange\n- carré\n- aucun de ces quadrilatères\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ay",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["abs(p) != abs(q)"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pas assez précis",
+							"message": "C'est vrai, mais une autre réponse est plus précise."
+						},
+						{
+							"answer": "1",
+							"label": "Pas assez précis",
+							"message": "C'est vrai, mais une autre réponse est plus précise."
+						},
+						{
+							"answer": "2",
+							"label": "Rectangle à tort",
+							"message": "Il n'y a pas d'angle droit : compare les carrés des longueurs."
+						},
+						{
+							"answer": "4",
+							"label": "Carré à tort",
+							"message": "Un carré est à la fois un rectangle et un losange : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "5",
+							"label": "Aucun de ces quadrilatères à tort",
+							"message": "Regarde les côtés opposés : au moins deux sont parallèles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:(ax+p)-(ax)}}\\\\{{eval:(ay+q)-(ay)}}\\end{pmatrix}$ et $\\overrightarrow{DC}\\begin{pmatrix}{{eval:(ax+p+k*q)-(ax+k*q)}}\\\\{{eval:(ay+q+k*p)-(ay+k*p)}}\\end{pmatrix}$ : ces vecteurs sont égaux, $ABCD$ est un parallélogramme.",
+					"$AB^2={{eval:(ax+p)-(ax);()}}^2+{{eval:(ay+q)-(ay);()}}^2={{eval:((ax+p)-(ax))^2+((ay+q)-(ay))^2}}$.",
+					"$AD^2={{eval:(ax+k*q)-(ax);()}}^2+{{eval:(ay+k*p)-(ay);()}}^2={{eval:((ax+k*q)-(ax))^2+((ay+k*p)-(ay))^2}}$.",
+					"$BD^2={{eval:(ax+k*q)-(ax+p);()}}^2+{{eval:(ay+k*p)-(ay+q);()}}^2={{eval:((ax+k*q)-(ax+p))^2+((ay+k*p)-(ay+q))^2}}$.",
+					"$AB=AD$ : c'est un losange.",
+					"$AB^2+AD^2\\neq BD^2$ : ce n'est pas un rectangle."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs des côtés opposés ; ensuite, s'il le faut, les longueurs."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$, $B({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$, $C({{eval:ax+p-k*q}}\\,;\\,{{eval:ay+q+k*p}})$ et $D({{eval:ax+(-k*q)}}\\,;\\,{{eval:ay+k*p}})$.\n\nQuelle est la nature du quadrilatère $ABCD$ ? Choisis la réponse la plus précise.\n\n```choix\nmelanger: non\n- trapèze\n- parallélogramme\n- rectangle\n- losange\n- carré\n- aucun de ces quadrilatères\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ay",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pas assez précis",
+							"message": "C'est vrai, mais une autre réponse est plus précise."
+						},
+						{
+							"answer": "1",
+							"label": "Pas assez précis",
+							"message": "C'est vrai, mais une autre réponse est plus précise."
+						},
+						{
+							"answer": "2",
+							"label": "Pas assez précis",
+							"message": "C'est vrai, mais une autre réponse est plus précise."
+						},
+						{
+							"answer": "3",
+							"label": "Pas assez précis",
+							"message": "C'est vrai, mais une autre réponse est plus précise."
+						},
+						{
+							"answer": "5",
+							"label": "Aucun de ces quadrilatères à tort",
+							"message": "Regarde les côtés opposés : au moins deux sont parallèles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:(ax+p)-(ax)}}\\\\{{eval:(ay+q)-(ay)}}\\end{pmatrix}$ et $\\overrightarrow{DC}\\begin{pmatrix}{{eval:(ax+p-k*q)-(ax+(-k*q))}}\\\\{{eval:(ay+q+k*p)-(ay+k*p)}}\\end{pmatrix}$ : ces vecteurs sont égaux, $ABCD$ est un parallélogramme.",
+					"$AB^2={{eval:(ax+p)-(ax);()}}^2+{{eval:(ay+q)-(ay);()}}^2={{eval:((ax+p)-(ax))^2+((ay+q)-(ay))^2}}$.",
+					"$AD^2={{eval:(ax+(-k*q))-(ax);()}}^2+{{eval:(ay+k*p)-(ay);()}}^2={{eval:((ax+(-k*q))-(ax))^2+((ay+k*p)-(ay))^2}}$.",
+					"$BD^2={{eval:(ax+(-k*q))-(ax+p);()}}^2+{{eval:(ay+k*p)-(ay+q);()}}^2={{eval:((ax+(-k*q))-(ax+p))^2+((ay+k*p)-(ay+q))^2}}$.",
+					"$AB=AD$ : c'est un losange.",
+					"$AB^2+AD^2=BD^2$ : il y a un angle droit, c'est un rectangle.",
+					"À la fois losange et rectangle : c'est un carré."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs des côtés opposés ; ensuite, s'il le faut, les longueurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas assez précis",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai, mais une autre réponse est plus précise."
+			}
+		},
+		{
+			"description": "Pas assez précis",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai, mais une autre réponse est plus précise."
+			}
+		},
+		{
+			"description": "Losange à tort",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux côtés qui se suivent n'ont pas la même longueur."
+			}
+		},
+		{
+			"description": "Carré à tort",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré est à la fois un rectangle et un losange : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Aucun de ces quadrilatères à tort",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les côtés opposés : au moins deux sont parallèles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas assez précis",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai, mais une autre réponse est plus précise."
+			}
+		},
+		{
+			"description": "Pas assez précis",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai, mais une autre réponse est plus précise."
+			}
+		},
+		{
+			"description": "Rectangle à tort",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas d'angle droit : compare les carrés des longueurs."
+			}
+		},
+		{
+			"description": "Carré à tort",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "-1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré est à la fois un rectangle et un losange : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Aucun de ces quadrilatères à tort",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "-1"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les côtés opposés : au moins deux sont parallèles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas assez précis",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai, mais une autre réponse est plus précise."
+			}
+		},
+		{
+			"description": "Pas assez précis",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai, mais une autre réponse est plus précise."
+			}
+		},
+		{
+			"description": "Pas assez précis",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai, mais une autre réponse est plus précise."
+			}
+		},
+		{
+			"description": "Pas assez précis",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai, mais une autre réponse est plus précise."
+			}
+		},
+		{
+			"description": "Aucun de ces quadrilatères à tort",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les côtés opposés : au moins deux sont parallèles."
+			}
+		}
+	]
+}

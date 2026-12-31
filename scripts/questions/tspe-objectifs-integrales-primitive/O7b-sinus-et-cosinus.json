@@ -282,6 +282,24 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
 			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"answers": ["\\frac{ 7\\sqrt3}{2}-\\frac{3 }{2}"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }

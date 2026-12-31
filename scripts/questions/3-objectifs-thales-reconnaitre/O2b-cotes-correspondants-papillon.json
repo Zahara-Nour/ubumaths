@@ -1,0 +1,176 @@
+{
+	"id": "a57f0a2c-cfa2-4085-b21b-c0037d9ba48e",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-059"
+	},
+	"title": "Trouver les côtés qui se correspondent : cas 2",
+	"description": "Papillon.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les droites $(BM)$ et $(CN)$ ont le point $A$ en commun. Les droites $(MN)$ et $(BC)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3.4, etiquette=\"droite\")\nB = point(2.2, 0.8, etiquette=\"bas-gauche\")\nC = point(7.4, 1, etiquette=\"bas-droite\")\nM = point(5 - (0.6)*(-2.8), 3.4 - (0.6)*(-2.6), etiquette=\"haut-droite\")\nN = point(5 - (0.6)*(2.4), 3.4 - (0.6)*(-2.4), etiquette=\"haut-gauche\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```\n\nAssocie chaque côté du triangle $AMN$ au côté qui lui correspond dans le triangle $ABC$.\n\n```associer\ngeste: étiquettes\n- $AM$ -> $AB$\n- $AN$ -> $AC$\n- $MN$ -> $BC$\n- -> $MB$\n- -> $NC$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les deux triangles ont le sommet $A$ en commun. $M$ est sur la droite $(AB)$, donc $AM$ correspond à $AB$. $N$ est sur la droite $(AC)$, donc $AN$ correspond à $AC$.",
+					"Les deux côtés parallèles se correspondent : $MN$ et $BC$. Les longueurs $MB$ et $NC$ ne sont pas des côtés de ces triangles."
+				]
+			},
+			"hint": "Les deux triangles ont le sommet $A$ en commun. Pars de $A$ : sur quelle droite es-tu ? Les côtés parallèles se correspondent aussi."
+		},
+		{
+			"statement": "Les droites $(SU)$ et $(TV)$ ont le point $R$ en commun. Les droites $(UV)$ et $(ST)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (SU) et (TV) sécantes en R, segments [ST] et [UV].\n---\nR = point(5, 3.3, etiquette=\"haut\")\nS = point(9.2, 1.2, etiquette=\"bas-droite\")\nT = point(8.4, 5.8, etiquette=\"haut-droite\")\nU = point(5 - (0.6)*(4.2), 3.3 - (0.6)*(-2.1), etiquette=\"haut-gauche\")\nV = point(5 - (0.6)*(3.4), 3.3 - (0.6)*(2.5), etiquette=\"bas-gauche\")\nsegment(S, U)\nsegment(T, V)\nsegment(S, T)\nsegment(U, V)\n```\n\nAssocie chaque côté du triangle $RUV$ au côté qui lui correspond dans le triangle $RST$.\n\n```associer\ngeste: étiquettes\n- $RU$ -> $RS$\n- $RV$ -> $RT$\n- $UV$ -> $ST$\n- -> $US$\n- -> $VT$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les deux triangles ont le sommet $R$ en commun. $U$ est sur la droite $(RS)$, donc $RU$ correspond à $RS$. $V$ est sur la droite $(RT)$, donc $RV$ correspond à $RT$.",
+					"Les deux côtés parallèles se correspondent : $UV$ et $ST$. Les longueurs $US$ et $VT$ ne sont pas des côtés de ces triangles."
+				]
+			},
+			"hint": "Les deux triangles ont le sommet $R$ en commun. Pars de $R$ : sur quelle droite es-tu ? Les côtés parallèles se correspondent aussi."
+		},
+		{
+			"statement": "Les droites $(KF)$ et $(LG)$ ont le point $O$ en commun. Les droites $(FG)$ et $(KL)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (KF) et (LG) sécantes en O, segments [KL] et [FG].\n---\nO = point(5, 3.3, etiquette=\"bas\")\nK = point(1.4, 1, etiquette=\"bas-gauche\")\nL = point(2, 5.4, etiquette=\"haut-gauche\")\nF = point(5 - (0.6)*(-3.6), 3.3 - (0.6)*(-2.3), etiquette=\"haut-droite\")\nG = point(5 - (0.6)*(-3), 3.3 - (0.6)*(2.1), etiquette=\"bas-droite\")\nsegment(K, F)\nsegment(L, G)\nsegment(K, L)\nsegment(F, G)\n```\n\nAssocie chaque côté du triangle $OFG$ au côté qui lui correspond dans le triangle $OKL$.\n\n```associer\ngeste: étiquettes\n- $OF$ -> $OK$\n- $OG$ -> $OL$\n- $FG$ -> $KL$\n- -> $FK$\n- -> $GL$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les deux triangles ont le sommet $O$ en commun. $F$ est sur la droite $(OK)$, donc $OF$ correspond à $OK$. $G$ est sur la droite $(OL)$, donc $OG$ correspond à $OL$.",
+					"Les deux côtés parallèles se correspondent : $FG$ et $KL$. Les longueurs $FK$ et $GL$ ne sont pas des côtés de ces triangles."
+				]
+			},
+			"hint": "Les deux triangles ont le sommet $O$ en commun. Pars de $O$ : sur quelle droite es-tu ? Les côtés parallèles se correspondent aussi."
+		},
+		{
+			"statement": "Les droites $(AH)$ et $(CJ)$ ont le point $D$ en commun. Les droites $(HJ)$ et $(AC)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (AH) et (CJ) sécantes en D, segments [AC] et [HJ].\n---\nD = point(5, 3.2, etiquette=\"droite\")\nA = point(3, 5.8, etiquette=\"haut-gauche\")\nC = point(7.6, 5.6, etiquette=\"haut-droite\")\nH = point(5 - (0.6)*(-2), 3.2 - (0.6)*(2.6), etiquette=\"bas-droite\")\nJ = point(5 - (0.6)*(2.6), 3.2 - (0.6)*(2.4), etiquette=\"bas-gauche\")\nsegment(A, H)\nsegment(C, J)\nsegment(A, C)\nsegment(H, J)\n```\n\nAssocie chaque côté du triangle $DHJ$ au côté qui lui correspond dans le triangle $DAC$.\n\n```associer\ngeste: étiquettes\n- $DH$ -> $DA$\n- $DJ$ -> $DC$\n- $HJ$ -> $AC$\n- -> $HA$\n- -> $JC$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les deux triangles ont le sommet $D$ en commun. $H$ est sur la droite $(DA)$, donc $DH$ correspond à $DA$. $J$ est sur la droite $(DC)$, donc $DJ$ correspond à $DC$.",
+					"Les deux côtés parallèles se correspondent : $HJ$ et $AC$. Les longueurs $HA$ et $JC$ ne sont pas des côtés de ces triangles."
+				]
+			},
+			"hint": "Les deux triangles ont le sommet $D$ en commun. Pars de $D$ : sur quelle droite es-tu ? Les côtés parallèles se correspondent aussi."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AB et AC échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "4", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un morceau pris pour AB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AB et AC échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "4", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un morceau pris pour AB",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AB et AC échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un morceau pris pour AB",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AB et AC échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "4", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un morceau pris pour AB",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

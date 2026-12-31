@@ -876,7 +876,8 @@ après la garde de publication.
 
 - **Pages** (onglet « Templates » du hub Contenu) :
   `src/routes/(protected)/dashboard/teacher/contenu/templates/` — liste (`listChapterTemplates`,
-  filtres validés par `listTemplatesQuerySchema`, valeurs par défaut si invalides), `new/`
+  filtres validés par `listTemplatesQuerySchema`, valeurs par défaut si invalides ; la charge rend
+  `filters`, et les champs de la page montrent ceux de l'adresse), `new/`
   (action `create`, `createChapterTemplateSchema`) et `[templateId]/` (plan du modèle dans
   l'éditeur partagé, chapitres liés ; actions `update` — bouton « Modifier », titre et
   description —, `publish`, `delete`, `archive`, `instantiate`, et les actions de contenu

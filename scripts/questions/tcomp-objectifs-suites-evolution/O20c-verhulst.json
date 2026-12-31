@@ -1,0 +1,198 @@
+{
+	"id": "d200dad9-ef05-49f3-abab-7d60e4edc0ec",
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes > point fixe",
+		"point": "TCOMP-212"
+	},
+	"title": "Trouver la valeur d'équilibre d'une évolution : cas 3",
+	"description": "Modèle de Verhulst, relation donnée.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur une île, le nombre d'oiseaux au bout de $n$ années est modélisé par $N_0={{z}}$ et $N_{n+1}=N_n+0{,}00{{r}}N_n({{eval:100*c}}-N_n)$.\n\nLa population d'équilibre, non nulle, est de $?$ oiseaux.",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "50|60|80"
+				},
+				{
+					"name": "r",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{z}}",
+							"label": "Valeur de départ",
+							"message": "C'est la population de départ : calcule $N_1$, elle change."
+						},
+						{
+							"answer": "0",
+							"label": "Équilibre nul",
+							"message": "Une population nulle ne change pas non plus, mais on cherche l'autre équilibre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À l'équilibre, $N_{n+1}=N_n$ : le terme ajouté, $0{,}00{{r}}N_n({{eval:100*c}}-N_n)$, est nul.",
+					"Comme $N_n$ n'est pas nul, ${{eval:100*c}}-N_n=0$ et l'équilibre est ${{eval:100*c}}$."
+				]
+			},
+			"hint": "À l'équilibre, $N_{n+1}=N_n$ : que vaut alors le terme ajouté ?"
+		},
+		{
+			"statement": "Sur une île, le nombre d'oiseaux au bout de $n$ années est modélisé par $N_0={{z}}$ et $N_{n+1}=1{,}{{c}}N_n-0{,}001N_n^2$.\n\nLa population d'équilibre, non nulle, est de $?$ oiseaux.",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "50|60|80"
+				},
+				{
+					"name": "c",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{z}}",
+							"label": "Valeur de départ",
+							"message": "C'est la population de départ : calcule $N_1$, elle change."
+						},
+						{
+							"answer": "0",
+							"label": "Équilibre nul",
+							"message": "Une population nulle ne change pas non plus, mais on cherche l'autre équilibre."
+						},
+						{
+							"answer": "{{eval:1000+100*c}}",
+							"label": "Membre de droite annulé",
+							"message": "Pour cette valeur, la population devient nulle : on cherche celle qui ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À l'équilibre, $x=1{,}{{c}}x-0{,}001x^2$, donc $0{,}{{c}}x-0{,}001x^2=0$.",
+					"On factorise : $x(0{,}{{c}}-0{,}001x)=0$.",
+					"Comme $x$ n'est pas nul, $x$ vaut $\\dfrac{0{,}{{c}} }{0{,}001}$, soit ${{eval:100*c}}$."
+				]
+			},
+			"hint": "À l'équilibre, $N_{n+1}=N_n=x$ : écris l'équation, puis factorise par $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"z": "60",
+				"r": "2",
+				"c": "5"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"z": "60",
+				"r": "2",
+				"c": "5"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la population de départ : calcule $N_1$, elle change."
+			}
+		},
+		{
+			"description": "Équilibre nul",
+			"variationIndex": 0,
+			"variables": {
+				"z": "60",
+				"r": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une population nulle ne change pas non plus, mais on cherche l'autre équilibre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"z": "60",
+				"c": "5"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 1,
+			"variables": {
+				"z": "60",
+				"c": "5"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la population de départ : calcule $N_1$, elle change."
+			}
+		},
+		{
+			"description": "Équilibre nul",
+			"variationIndex": 1,
+			"variables": {
+				"z": "60",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une population nulle ne change pas non plus, mais on cherche l'autre équilibre."
+			}
+		},
+		{
+			"description": "Membre de droite annulé",
+			"variationIndex": 1,
+			"variables": {
+				"z": "60",
+				"c": "5"
+			},
+			"answers": ["1500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette valeur, la population devient nulle : on cherche celle qui ne change pas."
+			}
+		}
+	]
+}

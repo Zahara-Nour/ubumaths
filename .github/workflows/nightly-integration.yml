@@ -249,6 +249,8 @@ on:
       - 'src/routes/api/worksheets/assignments/*/correction/*server.ts'
       # Sauvegarde des exercices par l'admin (sauvegarde-exercices-admin.test.ts)
       - 'src/routes/api/admin/exercises/backup*/*server.ts'
+      - 'src/routes/api/admin/backup/images/**'
+      - 'src/routes/api/admin/questions/backup/**'
       # Versions d'un exercice (versions-exercices-editeur.test.ts)
       - 'src/routes/api/exercises/*/*server.ts'
       - 'src/routes/api/exercises/*/versions/*server.ts'

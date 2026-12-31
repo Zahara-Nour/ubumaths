@@ -1,0 +1,399 @@
+{
+	"id": "1df98621-b4a2-4aaa-a729-306df50f6967",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+		"point": "2-488"
+	},
+	"title": "Calculer une probabilité dans un tableau croisé : cas 1",
+	"description": "Probabilité d'un évènement, total à calculer.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne le nombre d'élèves d'un lycée ; les totaux sont effacés.\n\n```tableau-croise\nlignes: Internes ; Externes\ncolonnes: Sport ; Pas de sport\nInternes = {{a}} ; {{b}}\nExternes = {{c}} ; {{d}}\ncoin: Élèves \\ Activité\nmasquer: Internes/Total ; Externes/Total ; Total/Total ; Total/Sport ; Total/Pas de sport\n```\n\nOn choisit un élève au hasard. On note $I$ l'évènement « l'élève est interne » et $S$ l'évènement « l'élève fait du sport ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(I)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..60"
+				},
+				{
+					"name": "b",
+					"expression": "10..60"
+				},
+				{
+					"name": "c",
+					"expression": "10..60"
+				},
+				{
+					"name": "d",
+					"expression": "10..60"
+				}
+			],
+			"conditions": ["b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b)/(a+b+c+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(a+b+c+d)}}",
+							"label": "Une seule case",
+							"message": "Tu as pris une seule case : additionne les deux cases de la ligne ou de la colonne."
+						},
+						{
+							"answer": "{{eval:(a+b)/(c+d)}}",
+							"label": "Divisé par les autres",
+							"message": "Tu as divisé par les autres élèves : divise par le nombre total d'élèves."
+						},
+						{
+							"answer": "{{eval:(a+c)/(a+b+c+d)}}",
+							"label": "Mauvais total",
+							"message": "Tu as additionné la colonne « Sport » : les internes sont sur une ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Internes : ${{a}}+{{b}}={{eval:a+b}}$. Élèves : ${{a}}+{{b}}+{{c}}+{{d}}={{eval:a+b+c+d}}$.",
+					"$P(I)=\\dfrac{ {{eval:a+b}} }{ {{eval:a+b+c+d}} }{{if:gcd(a+b,a+b+c+d)>1|={{eval:(a+b)/(a+b+c+d)}}|}}$."
+				]
+			},
+			"hint": "On choisit parmi toutes les personnes du tableau : par quel nombre faut-il diviser ?"
+		},
+		{
+			"statement": "Le tableau donne le nombre d'élèves d'un lycée ; les totaux sont effacés.\n\n```tableau-croise\nlignes: Internes ; Externes\ncolonnes: Sport ; Pas de sport\nInternes = {{a}} ; {{b}}\nExternes = {{c}} ; {{d}}\ncoin: Élèves \\ Activité\nmasquer: Internes/Total ; Externes/Total ; Total/Total ; Total/Sport ; Total/Pas de sport\n```\n\nOn choisit un élève au hasard. On note $I$ l'évènement « l'élève est interne » et $S$ l'évènement « l'élève fait du sport ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(S)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..60"
+				},
+				{
+					"name": "b",
+					"expression": "10..60"
+				},
+				{
+					"name": "c",
+					"expression": "10..60"
+				},
+				{
+					"name": "d",
+					"expression": "10..60"
+				}
+			],
+			"conditions": ["b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+c)/(a+b+c+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(a+b+c+d)}}",
+							"label": "Une seule case",
+							"message": "Tu as pris une seule case : additionne les deux cases de la ligne ou de la colonne."
+						},
+						{
+							"answer": "{{eval:(a+c)/(b+d)}}",
+							"label": "Divisé par les autres",
+							"message": "Tu as divisé par les autres élèves : divise par le nombre total d'élèves."
+						},
+						{
+							"answer": "{{eval:(a+b)/(a+b+c+d)}}",
+							"label": "Mauvais total",
+							"message": "Tu as additionné la ligne « Internes » : les élèves qui font du sport sont dans une colonne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Élèves qui font du sport : ${{a}}+{{c}}={{eval:a+c}}$. Élèves : ${{a}}+{{b}}+{{c}}+{{d}}={{eval:a+b+c+d}}$.",
+					"$P(S)=\\dfrac{ {{eval:a+c}} }{ {{eval:a+b+c+d}} }{{if:gcd(a+c,a+b+c+d)>1|={{eval:(a+c)/(a+b+c+d)}}|}}$."
+				]
+			},
+			"hint": "On choisit parmi toutes les personnes du tableau : par quel nombre faut-il diviser ?"
+		},
+		{
+			"statement": "Le tableau donne le nombre d'élèves d'un lycée ; les totaux sont effacés.\n\n```tableau-croise\nlignes: Internes ; Externes\ncolonnes: Sport ; Pas de sport\nInternes = {{a}} ; {{b}}\nExternes = {{c}} ; {{d}}\ncoin: Élèves \\ Activité\nmasquer: Internes/Total ; Externes/Total ; Total/Total ; Total/Sport ; Total/Pas de sport\n```\n\nOn choisit un élève au hasard. On note $I$ l'évènement « l'élève est interne » et $S$ l'évènement « l'élève fait du sport ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(\\overline{S})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..60"
+				},
+				{
+					"name": "b",
+					"expression": "10..60"
+				},
+				{
+					"name": "c",
+					"expression": "10..60"
+				},
+				{
+					"name": "d",
+					"expression": "10..60"
+				}
+			],
+			"conditions": ["a+c != b+d", "d != a+c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b+d)/(a+b+c+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+c)/(a+b+c+d)}}",
+							"label": "Barre oubliée",
+							"message": "La barre désigne l'évènement contraire : l'élève ne fait pas de sport."
+						},
+						{
+							"answer": "{{eval:(b+d)/(a+c)}}",
+							"label": "Divisé par les autres",
+							"message": "Tu as divisé par les autres élèves : divise par le nombre total d'élèves."
+						},
+						{
+							"answer": "{{eval:d/(a+b+c+d)}}",
+							"label": "Une seule case",
+							"message": "Tu as pris une seule case : additionne les deux cases de la ligne ou de la colonne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Élèves qui ne font pas de sport : ${{b}}+{{d}}={{eval:b+d}}$. Élèves : ${{a}}+{{b}}+{{c}}+{{d}}={{eval:a+b+c+d}}$.",
+					"$P(\\overline{S})=\\dfrac{ {{eval:b+d}} }{ {{eval:a+b+c+d}} }{{if:gcd(b+d,a+b+c+d)>1|={{eval:(b+d)/(a+b+c+d)}}|}}$."
+				]
+			},
+			"hint": "On choisit parmi toutes les personnes du tableau : par quel nombre faut-il diviser ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule case",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une seule case : additionne les deux cases de la ligne ou de la colonne."
+			}
+		},
+		{
+			"description": "Divisé par les autres",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par les autres élèves : divise par le nombre total d'élèves."
+			}
+		},
+		{
+			"description": "Mauvais total",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{23}{40}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné la colonne « Sport » : les internes sont sur une ligne."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{23}{40}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["0{,}575"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule case",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une seule case : additionne les deux cases de la ligne ou de la colonne."
+			}
+		},
+		{
+			"description": "Divisé par les autres",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{23}{17}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par les autres élèves : divise par le nombre total d'élèves."
+			}
+		},
+		{
+			"description": "Mauvais total",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné la ligne « Internes » : les élèves qui font du sport sont dans une colonne."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{17}{40}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["0{,}425"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Barre oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{23}{40}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La barre désigne l'évènement contraire : l'élève ne fait pas de sport."
+			}
+		},
+		{
+			"description": "Divisé par les autres",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{17}{23}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par les autres élèves : divise par le nombre total d'élèves."
+			}
+		},
+		{
+			"description": "Une seule case",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "36",
+				"c": "45",
+				"d": "15"
+			},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une seule case : additionne les deux cases de la ligne ou de la colonne."
+			}
+		}
+	]
+}

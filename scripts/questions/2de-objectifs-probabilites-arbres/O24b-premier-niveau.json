@@ -1,0 +1,231 @@
+{
+	"id": "8a6f4dc3-4e3f-43ca-97d2-dbbac30c4647",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-397"
+	},
+	"title": "Retrouver la probabilité d'une branche : cas 2",
+	"description": "La branche cherchée est au premier niveau.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère cet arbre pondéré, où des probabilités sont effacées.\n\n```probtree\nA:?\n  B:0.{{b}}\n  \\overline{B}:?\n\\overline{A}:?\n  B:?\n  \\overline{B}:?\n```\n\nOn sait que $P(A\\cap B)={{eval:a*b/100;d}}$. Réponds par un nombre décimal.\n\n$P(A)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["10*b-2*b*a != 0", "10*b-b*a-10*a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*b*a/1000;d}}",
+							"label": "Multiplication",
+							"message": "Tu as multiplié : le produit des deux branches est déjà donné, c'est la probabilité du chemin."
+						},
+						{
+							"answer": "{{eval:b*a/100;d}}",
+							"label": "Probabilité du chemin",
+							"message": "C'est la probabilité de tout le chemin, pas celle de la branche."
+						},
+						{
+							"answer": "{{eval:(10*b-b*a)/100;d}}",
+							"label": "Soustraction",
+							"message": "Tu as soustrait : le long d'un chemin, les probabilités se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(A\\cap B)=P(A)\\times P_A(B)$, donc ${{eval:a*b/100;d}}=P(A)\\times0{,}{{b}}$.",
+					"On divise : ${{eval:b*a/100;d}}\\div0{,}{{b}}={{eval:a/10;d}}$."
+				]
+			},
+			"hint": "La probabilité du chemin est le produit de ses deux branches. L'une est connue : comment trouver l'autre ?"
+		},
+		{
+			"statement": "Un jeu a deux niveaux. Un joueur qui réussit le niveau $1$ réussit ensuite le niveau $2$ avec la probabilité $0{,}{{b}}$. La probabilité de réussir les deux niveaux est ${{eval:a*b/100;d}}$. On note $A$ l'évènement « réussir le niveau $1$ » et $B$ l'évènement « réussir le niveau $2$ ».\n\n```probtree\nA:?\n  B:0.{{b}}\n  \\overline{B}:?\n\\overline{A}:?\n  B:?\n  \\overline{B}:?\n```\n\nRéponds par un nombre décimal.\n\n$P(A)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["10*b-2*b*a != 0", "10*b-b*a-10*a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*b*a/1000;d}}",
+							"label": "Multiplication",
+							"message": "Tu as multiplié : le produit des deux branches est déjà donné, c'est la probabilité du chemin."
+						},
+						{
+							"answer": "{{eval:b*a/100;d}}",
+							"label": "Probabilité du chemin",
+							"message": "C'est la probabilité de tout le chemin, pas celle de la branche."
+						},
+						{
+							"answer": "{{eval:(10*b-b*a)/100;d}}",
+							"label": "Soustraction",
+							"message": "Tu as soustrait : le long d'un chemin, les probabilités se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chemin passe par $A$ puis $B$ : ${{eval:a*b/100;d}}=P(A)\\times0{,}{{b}}$.",
+					"On divise : ${{eval:b*a/100;d}}\\div0{,}{{b}}={{eval:a/10;d}}$."
+				]
+			},
+			"hint": "La probabilité du chemin est le produit de ses deux branches. L'une est connue : comment trouver l'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}036"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : le produit des deux branches est déjà donné, c'est la probabilité du chemin."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tout le chemin, pas celle de la branche."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : le long d'un chemin, les probabilités se multiplient."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}036"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : le produit des deux branches est déjà donné, c'est la probabilité du chemin."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tout le chemin, pas celle de la branche."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : le long d'un chemin, les probabilités se multiplient."
+			}
+		}
+	]
+}

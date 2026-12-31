@@ -1,0 +1,171 @@
+{
+	"id": "174ac41a-a035-49bd-94ee-bb3a111c45d9",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Donner l'écriture décimale d'un nombre en notation scientifique : cas 2",
+	"description": "Exposant négatif.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne l'écriture décimale.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{eval:N/10;d}}\\times10^{ {{eval:-p}} }=?$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*10^(-p-1);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N*10^(-p-2);d}}",
+							"label": "Un zéro de trop",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						},
+						{
+							"answer": "{{eval:N*10^(-p);d}}",
+							"label": "Un zéro de moins",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						},
+						{
+							"answer": "{{eval:N*10^(p-1)}}",
+							"label": "Virgule déplacée dans le mauvais sens",
+							"message": "L'exposant est négatif : le nombre est plus petit que un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exposant est $-{{p}}$ : la virgule se déplace de ${{p}}$ rangs vers la gauche.",
+					"${{eval:N/10;d}}\\times10^{ {{eval:-p}} }={{eval:N*10^(-p-1);d}}$."
+				]
+			},
+			"hint": "De quel côté et de combien de rangs la virgule se déplace-t-elle quand on multiplie par $10^{ -{{p}} }$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4"
+			},
+			"answers": ["0.00032"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4"
+			},
+			"answers": ["0.000032"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Un zéro de moins",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4"
+			},
+			"answers": ["0.0032"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Virgule déplacée dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4"
+			},
+			"answers": ["32000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : le nombre est plus petit que un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "75",
+				"p": "2"
+			},
+			"answers": ["0.075"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"N": "75",
+				"p": "2"
+			},
+			"answers": ["0.0075"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Un zéro de moins",
+			"variationIndex": 0,
+			"variables": {
+				"N": "75",
+				"p": "2"
+			},
+			"answers": ["0.75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Virgule déplacée dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"N": "75",
+				"p": "2"
+			},
+			"answers": ["750"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : le nombre est plus petit que un."
+			}
+		}
+	]
+}

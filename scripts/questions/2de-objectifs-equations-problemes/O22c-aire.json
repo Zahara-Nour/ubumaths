@@ -1,0 +1,269 @@
+{
+	"id": "d896c0dc-9114-4ca4-8fbc-f1b50c81024d",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "2-281"
+	},
+	"title": "Résoudre un problème par une équation : cas 3",
+	"description": "Une aire : une des deux solutions est à écarter.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On augmente de ${{k}}$ cm le côté d'un carré. Le nouveau carré a pour aire ${{eval:(l+k)^2}}$ cm².\n\nLe côté du premier carré mesure $?$ cm.",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l+k}}",
+							"label": "Nouveau côté",
+							"message": "C'est le côté du nouveau carré : on demande celui du premier."
+						},
+						{
+							"answer": "{{eval:-l-2*k}}",
+							"label": "Solution négative",
+							"message": "Une longueur n'est pas négative : garde l'autre solution."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le côté : $(x+{{k}})^2={{eval:(l+k)^2}}$.",
+					"Donc $x+{{k}}={{eval:l+k}}$ ou $x+{{k}}=-{{eval:l+k}}$, c'est-à-dire $x={{l}}$ ou $x={{eval:-l-2*k}}$.",
+					"Une longueur est positive : le côté mesure ${{l}}$ cm."
+				]
+			},
+			"hint": "Choisis l'inconnue, écris l'équation, résous-la, puis vérifie avec l'énoncé."
+		},
+		{
+			"statement": "Un rectangle est ${{k}}$ fois plus long que large. Son aire est ${{eval:k*l^2}}$ cm².\n\nSa largeur mesure $?$ cm.",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["k != l"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*l}}",
+							"label": "Longueur",
+							"message": "C'est la longueur du rectangle : on demande sa largeur."
+						},
+						{
+							"answer": "{{eval:l^2}}",
+							"label": "Carré de la largeur",
+							"message": "C'est le carré de la largeur : il reste une étape."
+						},
+						{
+							"answer": "-{{l}}",
+							"label": "Solution négative",
+							"message": "Une longueur n'est pas négative : garde l'autre solution."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ la largeur : $x\\times {{k}}x={{eval:k*l^2}}$.",
+					"Donc $x^2={{eval:l^2}}$ : $x={{l}}$ ou $x=-{{l}}$.",
+					"Une longueur est positive : la largeur mesure ${{l}}$ cm."
+				]
+			},
+			"hint": "Choisis l'inconnue, écris l'équation, résous-la, puis vérifie avec l'énoncé."
+		},
+		{
+			"statement": "Un carré et un rectangle ont la même aire, qui n'est pas nulle. Le rectangle a une largeur de ${{l}}$ cm, et sa longueur est ${{k}}$ fois le côté du carré.\n\nLe côté du carré mesure $?$ cm.",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*l}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Solution nulle",
+							"message": "Le côté n'est pas nul, puisque l'aire ne l'est pas : garde l'autre solution."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "Largeur du rectangle",
+							"message": "C'est la largeur du rectangle : on demande le côté du carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le côté : $x^2={{l}}\\times {{k}}x$, c'est-à-dire $x^2={{eval:k*l}}x$.",
+					"Donc $x(x-{{eval:k*l}})=0$ : $x=0$ ou $x={{eval:k*l}}$.",
+					"L'aire n'est pas nulle : le côté mesure ${{eval:k*l}}$ cm."
+				]
+			},
+			"hint": "Choisis l'inconnue, écris l'équation, résous-la, puis vérifie avec l'énoncé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"k": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nouveau côté",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"k": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le côté du nouveau carré : on demande celui du premier."
+			}
+		},
+		{
+			"description": "Solution négative",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"k": "3"
+			},
+			"answers": ["-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une longueur n'est pas négative : garde l'autre solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"k": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueur",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"k": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du rectangle : on demande sa largeur."
+			}
+		},
+		{
+			"description": "Carré de la largeur",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"k": "3"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la largeur : il reste une étape."
+			}
+		},
+		{
+			"description": "Solution négative",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"k": "3"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une longueur n'est pas négative : garde l'autre solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"k": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution nulle",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté n'est pas nul, puisque l'aire ne l'est pas : garde l'autre solution."
+			}
+		},
+		{
+			"description": "Largeur du rectangle",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"k": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la largeur du rectangle : on demande le côté du carré."
+			}
+		}
+	]
+}

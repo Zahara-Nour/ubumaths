@@ -1,0 +1,167 @@
+{
+	"id": "a27af568-60d4-4df1-80c6-2e7d3e573150",
+	"rangement": {
+		"noeud": "Fonctions > Fonction racine carrée > définition et courbe",
+		"point": null
+	},
+	"title": "Calculer une image par une fonction de référence : cas 3",
+	"description": "Racine carrée d'un décimal ou d'une fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $f$ la fonction racine carrée : $f(x)=\\sqrt{x}$.\n\n$f({{eval:n^2/100;d}})=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..12!10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "Vérifie : multiplie ta réponse par elle-même. Retrouves-tu le nombre de départ ?"
+						},
+						{
+							"answer": "{{eval:n^2/200;d}}",
+							"label": "Moitié",
+							"message": "Tu as divisé par 2 : la racine carrée est le nombre positif dont le carré est le nombre de départ."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre positif dont le carré est ${{eval:n^2/100;d}}$ : ${{eval:n/10;d}}\\times {{eval:n/10;d}}={{eval:n^2/100;d}}$.",
+					"$f({{eval:n^2/100;d}})=\\sqrt{ {{eval:n^2/100;d}} }={{eval:n/10;d}}$"
+				]
+			},
+			"hint": "Quel nombre positif, multiplié par lui-même, donne ce nombre ? Pense à un carré parfait."
+		},
+		{
+			"statement": "On note $f$ la fonction racine carrée : $f(x)=\\sqrt{x}$.\n\n$f\\left(\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|5|7|9|11"
+				},
+				{
+					"name": "q",
+					"expression": "2|4|8|10"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{p}} }{ {{q}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{p}} }{ {{eval:q^2}} }",
+							"label": "Dénominateur oublié",
+							"message": "Prends aussi la racine carrée du dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{eval:p^2}} }{ {{q}} }",
+							"label": "Numérateur oublié",
+							"message": "Prends aussi la racine carrée du numérateur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre positif dont le carré est cette fraction : ${{p}}^2={{eval:p^2}}$ et ${{q}}^2={{eval:q^2}}$.",
+					"$f\\left(\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} }\\right)=\\dfrac{ {{p}} }{ {{q}} }$"
+				]
+			},
+			"hint": "De quel nombre le numérateur est-il le carré ? Et le dénominateur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["0.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["0.07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : multiplie ta réponse par elle-même. Retrouves-tu le nombre de départ ?"
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["0.245"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 : la racine carrée est le nombre positif dont le carré est le nombre de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{ 3 }{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{ 3 }{ 16 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prends aussi la racine carrée du dénominateur."
+			}
+		},
+		{
+			"description": "Numérateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{ 9 }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prends aussi la racine carrée du numérateur."
+			}
+		}
+	]
+}
