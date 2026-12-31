@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1).
-- **Prochaine action** : après sa validation, les paquets du groupe « Simplifier et comparer ».
-- **En attente de David** : valider les paquets du groupe « Nombres premiers » (étape 2).
+- **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets du groupe « Nombres premiers » validés (étape 2).
+- **Prochaine action** : après sa validation, les paquets du groupe « Calculer avec des fractions ».
+- **En attente de David** : valider les paquets du groupe « Simplifier et comparer » (étape 2).
 - **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
   en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fractions`, branche `feat/objectifs-3e-fractions`.
@@ -69,7 +69,7 @@ reprennent la 4e. Sans point de 3e : 2, 4 et 5 (« Partages et rencontres », s�
 
 ## Étape 2 : les paquets
 
-### Nombres premiers (proposés le 2026-12-31, à valider)
+### Nombres premiers (validés par David le 2026-12-31, reprises de 5e et de 2de comprises)
 
 1. Critères de divisibilité
    - M'entraîner : `3dcfdeca` (5e, quel critère regarder), `3d0ef077` (5e, par quels nombres), `f7d51551` (3e, chiffre
@@ -89,5 +89,25 @@ reprennent la 4e. Sans point de 3e : 2, 4 et 5 (« Partages et rencontres », s�
    - M'entraîner : `967a9f5b` (5e, multiple commun), `f4a88e1a` (3e).
    - Me tester : `b4e64f7e` (2de, dans combien de temps), `8ef5755b` (2de, à quelle heure).
 
-Un modèle neuf. Les modèles classés en 5e ou en 2de sont repris tels quels, sans les modifier : à accepter par David.
+Un modèle neuf. Les modèles classés en 5e ou en 2de sont repris tels quels, sans les modifier (accord de David).
 `80eeb48a` (5e) est écarté : il mélange évènements et lots.
+
+### Simplifier et comparer (proposés le 2026-12-31, à valider)
+
+6. Dire si une fraction est irréductible
+   - M'entraîner : `f15363a0`, `37ffa268` (3e, vrai ou faux corrigé par le site).
+   - Me tester : `a3e32301` (2de, cocher les fractions irréductibles).
+7. Rendre une fraction irréductible
+   - M'entraîner : `13f6fed9`, `4f4a5c94` (4e), `acbd2280`, `c9d6c5db` (3e, dont les signes).
+   - Me tester : **O7a à créer** (15/35, 63/14, 24/36 : s'arrêter trop tôt), **O7b à créer** (avec des signes moins).
+8. Grands nombres
+   - M'entraîner : `cd02a2c3`, `9ffa1a39`, `90dca27a` (3e).
+   - Me tester : `a3043683` (2de, facteurs 2 et 3), `29bdaa0e` (2de, facteurs 7, 11, 13).
+9. Même dénominateur
+   - M'entraîner : `7d31c5f5` (étapes), `58af1504` (plus petit dénominateur commun), `65512a4b` (dénominateur donné), de 5e.
+   - Me tester : **O9a à créer** (l'élève trouve lui-même le plus petit dénominateur commun).
+10. Comparer
+    - M'entraîner : `afcce2a3` (6e, choisir comment), `bc4a0af5` (5e, étapes), `80751843` (5e), `3326ea25` (2de).
+    - Me tester : `46131d82` (5e, ranger trois fractions), **O10a à créer** (ranger avec des fractions négatives).
+
+Quatre modèles neufs. Relevé des modèles de calcul et de problèmes fait en même temps (groupes 3 et 4 à proposer).
