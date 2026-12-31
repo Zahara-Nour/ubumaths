@@ -1,0 +1,231 @@
+{
+	"id": "82f8966b-14bf-4d47-994e-02353c7564e7",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-308"
+	},
+	"title": "Quelles grandeurs suivent une loi à densité ?",
+	"description": "Cinq grandeurs à cocher ; pièges : comptage aux valeurs très grandes, jours entiers, rang du premier succès.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Coche toutes les grandeurs qui se modélisent par une **loi à densité**.\n\n```choix\nplusieurs: oui\n- La durée d'un appel téléphonique, en minutes.\n- La masse d'une pomme, en grammes.\n- Le nombre d'habitants d'une ville choisie au hasard.\n- Le nombre de jours de pluie en avril.\n- Le rang du premier « pile » quand on lance une pièce.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Grand comptage",
+							"message": "Un nombre d'habitants peut être très grand, mais c'est toujours un entier : la loi est discrète."
+						},
+						{
+							"answer": "3",
+							"label": "Jours entiers",
+							"message": "On compte des jours : seuls les entiers de $0$ à $30$ sont possibles."
+						},
+						{
+							"answer": "4",
+							"label": "Rang",
+							"message": "Un rang vaut $1$, $2$, $3$… : la loi est discrète."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une grandeur qui se **mesure** (durée, longueur, masse, température) peut prendre toutes les valeurs d'un intervalle : loi à densité.",
+					"Le nombre d'habitants, le nombre de jours et le rang sont des entiers : leurs lois sont discrètes."
+				]
+			},
+			"hint": "La grandeur peut-elle prendre **toutes** les valeurs d'un intervalle, ou seulement des valeurs séparées, comme $0$, $1$, $2$ ?"
+		},
+		{
+			"statement": "Coche toutes les grandeurs qui se modélisent par une **loi à densité**.\n\n```choix\nplusieurs: oui\n- La taille d'un adulte choisi au hasard, en centimètres.\n- Le temps d'attente d'un bus, en minutes.\n- La distance entre une flèche et le centre de la cible, en centimètres.\n- Le nombre de grains de riz dans un sac.\n- Le nombre de pages d'un livre choisi au hasard.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Grand comptage",
+							"message": "Il y a beaucoup de grains, mais on les compte : ce nombre est un entier."
+						},
+						{
+							"answer": "4",
+							"label": "Comptage",
+							"message": "On compte des pages : ce nombre est un entier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une grandeur qui se **mesure** (durée, longueur, masse, température) peut prendre toutes les valeurs d'un intervalle : loi à densité.",
+					"Le nombre de grains et le nombre de pages sont des entiers : leurs lois sont discrètes."
+				]
+			},
+			"hint": "La grandeur peut-elle prendre **toutes** les valeurs d'un intervalle, ou seulement des valeurs séparées, comme $0$, $1$, $2$ ?"
+		},
+		{
+			"statement": "Coche toutes les grandeurs qui se modélisent par une **loi à densité**.\n\n```choix\nplusieurs: oui\n- La durée de vie d'une ampoule, en heures.\n- La température à midi, en degrés Celsius.\n- Le nombre d'ampoules en panne dans un immeuble.\n- Le nombre de clients d'un magasin en une année.\n- Le nombre de buts marqués pendant un match.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Comptage",
+							"message": "On compte des ampoules : ce nombre est un entier."
+						},
+						{
+							"answer": "3",
+							"label": "Grand comptage",
+							"message": "Ce nombre peut être très grand, mais on compte des clients : c'est un entier."
+						},
+						{
+							"answer": "4",
+							"label": "Comptage",
+							"message": "On compte des buts : ce nombre est un entier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une grandeur qui se **mesure** (durée, longueur, masse, température) peut prendre toutes les valeurs d'un intervalle : loi à densité.",
+					"Les trois autres grandeurs comptent quelque chose : leurs valeurs sont des entiers et leurs lois sont discrètes."
+				]
+			},
+			"hint": "La grandeur peut-elle prendre **toutes** les valeurs d'un intervalle, ou seulement des valeurs séparées, comme $0$, $1$, $2$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grand comptage",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre d'habitants peut être très grand, mais c'est toujours un entier : la loi est discrète."
+			}
+		},
+		{
+			"description": "Jours entiers",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des jours : seuls les entiers de $0$ à $30$ sont possibles."
+			}
+		},
+		{
+			"description": "Rang",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang vaut $1$, $2$, $3$… : la loi est discrète."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grand comptage",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a beaucoup de grains, mais on les compte : ce nombre est un entier."
+			}
+		},
+		{
+			"description": "Comptage",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des pages : ce nombre est un entier."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comptage",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des ampoules : ce nombre est un entier."
+			}
+		},
+		{
+			"description": "Grand comptage",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre peut être très grand, mais on compte des clients : c'est un entier."
+			}
+		},
+		{
+			"description": "Comptage",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des buts : ce nombre est un entier."
+			}
+		}
+	]
+}

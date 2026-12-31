@@ -1,0 +1,23 @@
+{
+	"C'est $F(4)$, la probabilité d'être **au plus** égal à $4$ : prends l'évènement contraire.": "C'est $F\\left( 4 \\right)$, la probabilité d'être **au plus** égal à $4$ : prends l'évènement contraire.",
+	"C'est $F(9)$, la probabilité d'être **au plus** égal à $9$ : prends l'évènement contraire.": "C'est $F\\left( 9 \\right)$, la probabilité d'être **au plus** égal à $9$ : prends l'évènement contraire.",
+	"C'est $F(2)$, la probabilité d'être **au plus** égal à $2$ : prends l'évènement contraire.": "C'est $F\\left( 2 \\right)$, la probabilité d'être **au plus** égal à $2$ : prends l'évènement contraire.",
+	"Lis $F(2)$ sur la courbe : la probabilité n'est pas proportionnelle à la longueur.": "Lis $F\\left( 2 \\right)$ sur la courbe : la probabilité n'est pas proportionnelle à la longueur.",
+	"$P(X>6)$ vaut $0$, mais on demande $P(X>2)$.": "$P \\left( X > 6 \\right)$ vaut $0$, mais on demande $P \\left( X > 2 \\right)$.",
+	"C'est $F(5)$ : retranche $F(1)$, la probabilité d'être à gauche de $1$.": "C'est $F\\left( 5 \\right)$ : retranche $F\\left( 1 \\right)$, la probabilité d'être à gauche de $1$.",
+	"Calcule $F(5)$ et $F(1)$, puis leur différence : ce n'est pas $F(4)$.": "Calcule $F\\left( 5 \\right)$ et $F\\left( 1 \\right)$, puis leur différence : ce n'est pas $F\\left( 4 \\right)$.",
+	"C'est $F(7)$ : retranche $F(4)$, la probabilité d'être à gauche de $4$.": "C'est $F\\left( 7 \\right)$ : retranche $F\\left( 4 \\right)$, la probabilité d'être à gauche de $4$.",
+	"On ne fait pas la somme : la probabilité est la différence $F(7)-F(4)$.": "On ne fait pas la somme : la probabilité est la différence $F\\left( 7 \\right) - F\\left( 4 \\right)$.",
+	"C'est $F(8)$ : retranche $F(4)$, la probabilité d'être à gauche de $4$.": "C'est $F\\left( 8 \\right)$ : retranche $F\\left( 4 \\right)$, la probabilité d'être à gauche de $4$.",
+	"On ne fait pas la somme : la probabilité est la différence $F(8)-F(4)$.": "On ne fait pas la somme : la probabilité est la différence $F\\left( 8 \\right) - F\\left( 4 \\right)$.",
+	"Une primitive de $2x$ est $x^2$, pas $2x^2$.": "Une primitive de $2 x$ est $x^2$, pas $2 x^2$.",
+	"Une primitive de $3x^2$ est $x^3$, pas $3x^3$.": "Une primitive de $3 x^2$ est $x^3$, pas $3 x^3$.",
+	"C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$.": "C'est $P \\left( X > x \\right)$ : $F\\left( x \\right)$ est l'aire à gauche de $x$.",
+	"C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$, elle vaut $0$ en $0$.": "C'est $P \\left( X > x \\right)$ : $F\\left( x \\right)$ est l'aire à gauche de $x$, elle vaut $0$ en $0$.",
+	"L'intégrale de la densité seule vaut $1$ : dans l'espérance, on intègre $xf(x)$.": "L'intégrale de la densité seule vaut $1$ : dans l'espérance, on intègre $x f\\left( x \\right)$.",
+	"Tu as oublié la densité : on intègre $xf(x)$.": "Tu as oublié la densité : on intègre $x f\\left( x \\right)$.",
+	"Tu as oublié la densité : chaque écart au carré est multiplié par $f(x)$.": "Tu as oublié la densité : chaque écart au carré est multiplié par $f\\left( x \\right)$.",
+	"Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $xf(x)$.": "Tu as intégré la densité seule, ce qui donne toujours $1$ : on intègre $x f\\left( x \\right)$.",
+	"C'est $F(4)$ : retranche $F(2)$, la probabilité d'être à gauche de $2$.": "C'est $F\\left( 4 \\right)$ : retranche $F\\left( 2 \\right)$, la probabilité d'être à gauche de $2$.",
+	"On ne fait pas la somme : la probabilité est la différence $F(4)-F(2)$.": "On ne fait pas la somme : la probabilité est la différence $F\\left( 4 \\right) - F\\left( 2 \\right)$."
+}

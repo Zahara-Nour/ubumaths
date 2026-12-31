@@ -1,0 +1,325 @@
+{
+	"id": "c512393f-7a32-47a6-bc26-5667aa7744a3",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > fonction de répartition",
+		"point": "TCOMP-309"
+	},
+	"title": "Probabilité par la fonction de répartition : cas 2",
+	"description": "P(s ≤ X ≤ t), F donnée par sa formule ou par sa courbe.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit une loi à densité. Sa fonction de répartition est donnée, pour $x$ dans $[0\\,;{{b}}]$, par $F(x)=\\dfrac{ x^2 }{ {{eval:b^2}} }$.\n\nDonne la valeur exacte. $P({{s}}\\leqslant X\\leqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5|7|9"
+				},
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["s < t", "t < b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(t^2-s^2)/b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t^2/b^2}}",
+							"label": "F(t) seul",
+							"message": "C'est $F({{t}})$ : retranche $F({{s}})$, la probabilité d'être à gauche de ${{s}}$."
+						},
+						{
+							"answer": "{{eval:(s^2-t^2)/b^2}}",
+							"label": "Ordre",
+							"message": "Une probabilité est positive : la plus grande valeur de $F$ moins la plus petite."
+						},
+						{
+							"answer": "{{eval:(t-s)^2/b^2}}",
+							"label": "Carré d'une différence",
+							"message": "Calcule $F({{t}})$ et $F({{s}})$, puis leur différence : ce n'est pas $F({{eval:t-s}})$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P({{s}}\\leqslant X\\leqslant {{t}})=F({{t}})-F({{s}})$",
+					"$=\\dfrac{ {{eval:t^2}} }{ {{eval:b^2}} }-\\dfrac{ {{eval:s^2}} }{ {{eval:b^2}} }={{eval:(t^2-s^2)/b^2}}$"
+				]
+			},
+			"hint": "$F(x)=P(X\\leqslant x)$ : à quelle partie de l'axe correspond la probabilité cherchée ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit une loi à densité. Sa fonction de répartition est donnée, pour $x$ dans $[1\\,;+\\infty[$, par $F(x)=1-\\dfrac{ 1 }{ x }$.\n\nDonne la valeur exacte. $P({{s}}\\leqslant X\\leqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..4"
+				},
+				{
+					"name": "t",
+					"expression": "3..8"
+				}
+			],
+			"conditions": ["s < t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/s-1/t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-1/t}}",
+							"label": "F(t) seul",
+							"message": "C'est $F({{t}})$ : retranche $F({{s}})$, la probabilité d'être à gauche de ${{s}}$."
+						},
+						{
+							"answer": "{{eval:1/t-1/s}}",
+							"label": "Ordre",
+							"message": "Une probabilité est positive : la plus grande valeur de $F$ moins la plus petite."
+						},
+						{
+							"answer": "{{eval:2-1/s-1/t}}",
+							"label": "Somme",
+							"message": "On ne fait pas la somme : la probabilité est la différence $F({{t}})-F({{s}})$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P({{s}}\\leqslant X\\leqslant {{t}})=F({{t}})-F({{s}})$",
+					"$=\\left(1-\\dfrac{ 1 }{ {{t}} }\\right)-\\left(1-\\dfrac{ 1 }{ {{s}} }\\right)={{eval:1/s-1/t}}$"
+				]
+			},
+			"hint": "$F(x)=P(X\\leqslant x)$ : à quelle partie de l'axe correspond la probabilité cherchée ?"
+		},
+		{
+			"statement": "$X$ prend ses valeurs dans $[0\\,;{{b}}]$. La courbe de sa fonction de répartition $F$ est tracée ci-dessous.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.1 ; 1.2\ngrille: 1 ; 0.25\nF(x) = (sin(pi*x/{{eval:2*b}}))^2 sur [0 ; {{b}}]   bleu   nom=C_F\npoints: A({{s}} ; {{if:r==0|0.25|{{if:r==1|0.25|0.5}}}}), B({{t}} ; {{if:r==0|0.5|{{if:r==1|0.75|0.75}}}})\ntaille: moyenne\ndescription: Courbe croissante de 0 à 1, avec les points A et B d'abscisses {{s}} et {{t}}.\n```\n\n$P({{s}}\\leqslant X\\leqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "0..2"
+				},
+				{
+					"name": "b",
+					"expression": "6|12"
+				},
+				{
+					"name": "s",
+					"expression": "{{eval:b/3+b/6*floor(r/2)}}"
+				},
+				{
+					"name": "t",
+					"expression": "{{eval:b/2+b/6*min(r,1)}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/4+1/4*r*(2-r)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/2+1/4*min(r,1)}}",
+							"label": "F(t) seul",
+							"message": "C'est $F({{t}})$ : retranche $F({{s}})$, la probabilité d'être à gauche de ${{s}}$."
+						},
+						{
+							"answer": "{{eval:3/4+1/4*r}}",
+							"label": "Somme",
+							"message": "On ne fait pas la somme : la probabilité est la différence $F({{t}})-F({{s}})$."
+						},
+						{
+							"answer": "{{eval:-1/4-1/4*r*(2-r)}}",
+							"label": "Ordre",
+							"message": "Une probabilité est positive : la plus grande valeur de $F$ moins la plus petite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $F({{s}})={{eval:1/4+1/4*floor(r/2);d}}$ et $F({{t}})={{eval:1/2+1/4*min(r,1);d}}$",
+					"$P({{s}}\\leqslant X\\leqslant {{t}})={{eval:1/2+1/4*min(r,1);d}}-{{eval:1/4+1/4*floor(r/2);d}}={{eval:1/4+1/4*r*(2-r);d}}$"
+				]
+			},
+			"hint": "$F(x)=P(X\\leqslant x)$ : à quelle partie de l'axe correspond la probabilité cherchée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"s": "1",
+				"t": "5"
+			},
+			"answers": ["\\frac{8}{27}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "F(t) seul",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"s": "1",
+				"t": "5"
+			},
+			"answers": ["\\frac{25}{81}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $F\\left( 5 \\right)$ : retranche $F\\left( 1 \\right)$, la probabilité d'être à gauche de $1$."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"s": "1",
+				"t": "5"
+			},
+			"answers": ["-\\frac{8}{27}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est positive : la plus grande valeur de $F$ moins la plus petite."
+			}
+		},
+		{
+			"description": "Carré d'une différence",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"s": "1",
+				"t": "5"
+			},
+			"answers": ["\\frac{16}{81}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $F\\left( 5 \\right)$ et $F\\left( 1 \\right)$, puis leur différence : ce n'est pas $F\\left( 4 \\right)$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"t": "7"
+			},
+			"answers": ["\\frac{3}{28}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "F(t) seul",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"t": "7"
+			},
+			"answers": ["\\frac{6}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $F\\left( 7 \\right)$ : retranche $F\\left( 4 \\right)$, la probabilité d'être à gauche de $4$."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"t": "7"
+			},
+			"answers": ["-\\frac{3}{28}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est positive : la plus grande valeur de $F$ moins la plus petite."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"t": "7"
+			},
+			"answers": ["\\frac{45}{28}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne fait pas la somme : la probabilité est la différence $F\\left( 7 \\right) - F\\left( 4 \\right)$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "1",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "F(t) seul",
+			"variationIndex": 2,
+			"variables": {
+				"r": "1",
+				"b": "6"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $F\\left( 4 \\right)$ : retranche $F\\left( 2 \\right)$, la probabilité d'être à gauche de $2$."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {
+				"r": "1",
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne fait pas la somme : la probabilité est la différence $F\\left( 4 \\right) - F\\left( 2 \\right)$."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 2,
+			"variables": {
+				"r": "1",
+				"b": "6"
+			},
+			"answers": ["-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est positive : la plus grande valeur de $F$ moins la plus petite."
+			}
+		}
+	]
+}

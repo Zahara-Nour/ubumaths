@@ -1,0 +1,215 @@
+{
+	"id": "83250667-8ebd-49c7-9da7-2bba30522152",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-372"
+	},
+	"title": "Problème de temps d'attente et loi uniforme : cas 2",
+	"description": "La moyenne est donnée ; retrouver l'intervalle, puis calculer une probabilité.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Des bus passent à intervalles réguliers. Quand on arrive à l'arrêt à un instant pris au hasard, on attend ${{m}}$ minutes en moyenne.\n\nDonne la valeur exacte. La probabilité d'attendre **plus de** ${{t}}$ minutes est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "6..12"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["t < m", "(1-t/m) != (t/(2*m))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t/(2*m)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-t/m}}",
+							"label": "Moyenne prise pour le maximum",
+							"message": "${{m}}$ minutes est la valeur moyenne, pas la plus grande valeur possible."
+						},
+						{
+							"answer": "{{eval:t/(2*m)}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité d'attendre moins de ${{t}}$ minutes."
+						},
+						{
+							"answer": "{{eval:2*m-t}}",
+							"label": "Division oubliée",
+							"message": "Une probabilité ne dépasse pas $1$ : divise par la longueur de l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'attente suit une loi uniforme sur $[0\\,;b]$, avec $\\dfrac{ b }{ 2 }={{m}}$, donc $b={{eval:2*m}}$",
+					"$\\dfrac{ {{eval:2*m}}-{{t}} }{ {{eval:2*m}} }={{eval:1-t/(2*m)}}$"
+				]
+			},
+			"hint": "L'attente moyenne est le milieu de l'intervalle des attentes possibles : quelle est l'attente la plus longue ?"
+		},
+		{
+			"statement": "Le retard d'un train peut prendre n'importe quelle valeur entre $0$ et un retard maximal, sans qu'aucune soit privilégiée. Le retard moyen est de ${{m}}$ minutes.\n\nDonne la valeur exacte. La probabilité que le train ait **moins de** ${{t}}$ minutes de retard est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "6..12"
+				},
+				{
+					"name": "t",
+					"expression": "2..11"
+				}
+			],
+			"conditions": ["t < m", "(t/m) != (1-t/(2*m))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t/(2*m)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/m}}",
+							"label": "Moyenne prise pour le maximum",
+							"message": "${{m}}$ minutes est la valeur moyenne, pas la plus grande valeur possible."
+						},
+						{
+							"answer": "{{eval:1-t/(2*m)}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité que le retard dépasse ${{t}}$ minutes."
+						},
+						{
+							"answer": "{{eval:1/(2*m)}}",
+							"label": "Densité",
+							"message": "C'est la densité : multiplie-la par la longueur de l'intervalle qui convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le retard suit une loi uniforme sur $[0\\,;b]$, avec $\\dfrac{ b }{ 2 }={{m}}$, donc $b={{eval:2*m}}$",
+					"$\\dfrac{ {{eval:t}} }{ {{eval:2*m}} }{{if:gcd(t,2*m)>1|={{eval:(t)/(2*m)}}|}}$"
+				]
+			},
+			"hint": "L'attente moyenne est le milieu de l'intervalle des attentes possibles : quelle est l'attente la plus longue ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"t": "5"
+			},
+			"answers": ["\\frac{9}{14}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne prise pour le maximum",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"t": "5"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$7$ minutes est la valeur moyenne, pas la plus grande valeur possible."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"t": "5"
+			},
+			"answers": ["\\frac{5}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'attendre moins de $5$ minutes."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"t": "5"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité ne dépasse pas $1$ : divise par la longueur de l'intervalle."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"t": "2"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne prise pour le maximum",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"t": "2"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$10$ minutes est la valeur moyenne, pas la plus grande valeur possible."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"t": "2"
+			},
+			"answers": ["\\frac{9}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que le retard dépasse $2$ minutes."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"t": "2"
+			},
+			"answers": ["\\frac{1}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la densité : multiplie-la par la longueur de l'intervalle qui convient."
+			}
+		}
+	]
+}

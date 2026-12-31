@@ -1,0 +1,14 @@
+{
+	"$f(x)$ reste positif sur tout l'intervalle.": "$f\\left( x \\right)$ reste positif sur tout l'intervalle.",
+	"$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut $\\frac{1}{5}$.": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut $\\dfrac{1}{5}$.",
+	"$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut $\\frac{2}{3}$.": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut $\\dfrac{2}{3}$.",
+	"$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut $\\frac{5}{6}$.": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut $\\dfrac{5}{6}$.",
+	"Tu as donné $f(2)$, la hauteur du triangle : une probabilité est une aire.": "Tu as donné $f\\left( 2 \\right)$, la hauteur du triangle : une probabilité est une aire.",
+	"Tu as donné $f(1)$, une hauteur : une probabilité est une aire.": "Tu as donné $f\\left( 1 \\right)$, une hauteur : une probabilité est une aire.",
+	"Tu as calculé $f(1)$ : une probabilité est une aire, il faut intégrer la densité.": "Tu as calculé $f\\left( 1 \\right)$ : une probabilité est une aire, il faut intégrer la densité.",
+	"Une primitive de $3x^2$ est $x^3$ : le coefficient $3$ s'est perdu.": "Une primitive de $3 x^2$ est $x^3$ : le coefficient $3$ s'est perdu.",
+	"Tu as calculé $f(\\dfrac{ 1 }{ 2 })$ : une probabilité est une aire, il faut intégrer la densité.": "Tu as calculé $f\\left( \\dfrac{1}{2} \\right)$ : une probabilité est une aire, il faut intégrer la densité.",
+	"$t^3-s^3$ n'est pas $(t-s)^3$ : calcule les deux cubes, puis leur différence.": "$t^3 - s^3$ n'est pas $\\left( t - s \\right)^3$ : calcule les deux cubes, puis leur différence.",
+	"Tu as calculé $f(1)$ : ce n'est pas une probabilité, c'est la hauteur de la courbe.": "Tu as calculé $f\\left( 1 \\right)$ : ce n'est pas une probabilité, c'est la hauteur de la courbe.",
+	"Tu as calculé $f(4)$ : ce n'est pas une probabilité, c'est la hauteur de la courbe.": "Tu as calculé $f\\left( 4 \\right)$ : ce n'est pas une probabilité, c'est la hauteur de la courbe."
+}

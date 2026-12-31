@@ -1,0 +1,314 @@
+{
+	"id": "71165d22-11d0-4f2a-bc4d-cc458624fc5b",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-314"
+	},
+	"title": "Est-ce une densité ? Cas 2",
+	"description": "Même question et mêmes choix : oui, aire différente de 1, valeurs négatives.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$f$ est la fonction définie sur $[0\\,;1]$ par $f(x)=x^{ {{n}} }$.\n\n$f$ est-elle une densité de probabilité sur $[0\\,;1]$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : l'aire sous sa courbe ne vaut pas $1$.\n- Non : elle prend des valeurs négatives.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aire non vérifiée",
+							"message": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut ${{eval:1/(n+1)}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Négative à tort",
+							"message": "$f(x)$ reste positif sur tout l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)\\geqslant 0$ sur $[0\\,;1]$",
+					"$\\displaystyle\\int_{ 0 }^{ 1 }x^{ {{n}} }\\,\\mathrm{d}x=\\left[\\dfrac{ x^{ {{eval:n+1}} } }{ {{eval:n+1}} }\\right]_0^1={{eval:1/(n+1)}}$",
+					"L'aire n'est pas égale à $1$ : $f$ n'est pas une densité."
+				]
+			},
+			"hint": "Vérifie d'abord que $f(x)\\geqslant 0$ sur tout l'intervalle, puis calcule l'aire sous la courbe."
+		},
+		{
+			"statement": "$f$ est la fonction définie sur $[{{a}}\\,;{{b}}]$ par $f(x)=\\dfrac{ 1 }{ {{b}} }$.\n\n$f$ est-elle une densité de probabilité sur $[{{a}}\\,;{{b}}]$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : l'aire sous sa courbe ne vaut pas $1$.\n- Non : elle prend des valeurs négatives.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aire non vérifiée",
+							"message": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut ${{eval:(b-a)/b}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Négative à tort",
+							"message": "$f(x)$ reste positif sur tout l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est positive.",
+					"L'aire est celle d'un rectangle de largeur ${{b}}-{{a}}={{eval:b-a}}$",
+					"${{eval:b-a}}\\times\\dfrac{ 1 }{ {{b}} }={{eval:(b-a)/b}}$ : $f$ n'est pas une densité."
+				]
+			},
+			"hint": "Vérifie d'abord que $f(x)\\geqslant 0$ sur tout l'intervalle, puis calcule l'aire sous la courbe."
+		},
+		{
+			"statement": "$f$ est la fonction définie sur $[1\\,;{{a}}]$ par $f(x)=\\dfrac{ 1 }{ x^2 }$.\n\n$f$ est-elle une densité de probabilité sur $[1\\,;{{a}}]$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : l'aire sous sa courbe ne vaut pas $1$.\n- Non : elle prend des valeurs négatives.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aire non vérifiée",
+							"message": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut ${{eval:1-1/a}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Négative à tort",
+							"message": "$f(x)$ reste positif sur tout l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)>0$ sur $[1\\,;{{a}}]$",
+					"Une primitive de $f$ est $F(x)=-\\dfrac{ 1 }{ x }$",
+					"$F({{a}})-F(1)=1-\\dfrac{ 1 }{ {{a}} }={{eval:1-1/a}}$ : $f$ n'est pas une densité."
+				]
+			},
+			"hint": "Vérifie d'abord que $f(x)\\geqslant 0$ sur tout l'intervalle, puis calcule l'aire sous la courbe."
+		},
+		{
+			"statement": "$f$ est la fonction affine définie sur $[0\\,;{{b}}]$ et représentée ci-dessous.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.1 ; 1.3\ngrille: 1 ; 0.5\nf(x) = x/{{b}} sur [0 ; {{b}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Segment qui part de l'origine et monte jusqu'à la hauteur 1 en {{b}}.\n```\n\n$f$ est-elle une densité de probabilité sur $[0\\,;{{b}}]$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : l'aire sous sa courbe ne vaut pas $1$.\n- Non : elle prend des valeurs négatives.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aire non vérifiée",
+							"message": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut ${{eval:b/2}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Négative à tort",
+							"message": "$f(x)$ reste positif sur tout l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est positive.",
+					"L'aire est celle d'un triangle de base ${{b}}$ et de hauteur $1$",
+					"$\\dfrac{ {{b}}\\times 1 }{ 2 }={{eval:b/2}}$ : $f$ n'est pas une densité."
+				]
+			},
+			"hint": "Vérifie d'abord que $f(x)\\geqslant 0$ sur tout l'intervalle, puis calcule l'aire sous la courbe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire non vérifiée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut $\\dfrac{1}{5}$."
+			}
+		},
+		{
+			"description": "Négative à tort",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ reste positif sur tout l'intervalle."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire non vérifiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut $\\dfrac{2}{3}$."
+			}
+		},
+		{
+			"description": "Négative à tort",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ reste positif sur tout l'intervalle."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire non vérifiée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut $\\dfrac{5}{6}$."
+			}
+		},
+		{
+			"description": "Négative à tort",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ reste positif sur tout l'intervalle."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire non vérifiée",
+			"variationIndex": 3,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est bien positive, mais il faut aussi une aire égale à $1$ : ici, elle vaut $2$."
+			}
+		},
+		{
+			"description": "Négative à tort",
+			"variationIndex": 3,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ reste positif sur tout l'intervalle."
+			}
+		}
+	]
+}
