@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résumer une série : médiane et quartiles » (3e)
 date: 2026-12-31
-status: étapes 1 et 2 validées, étape 3 — objectifs écrits en prod, séries en double retirées, reste une question du Bilan
+status: clos
 ---
 
 # Objectifs du chapitre « Résumer une série : médiane et quartiles » (3e)
@@ -10,28 +10,22 @@ status: étapes 1 et 2 validées, étape 3 — objectifs écrits en prod, série
 
 _Mis à jour le 2026-12-31._
 
-- **État** : 11 objectifs et paquets validés. Les 26 modèles sont en prod, rangés sur leur nœud et leur point
-  (#4952, #4955, migration `20261231134931` appliquée et vérifiée en base le 2026-12-31).
-- **Publication** : les 26 modèles relus et publiés par David le 2026-12-31.
-- **Étape 4** : `scripts/objectifs/chapitres/3-statistiques.json` (#4963) écrit en prod par David le 2026-12-31 : 11
-  objectifs, 35 modèles, relus en base.
-- **Étape 5** : six séries retirées par David le 2026-12-31 (#4968), relu en base : 8 séries restent, objectifs conformes.
-- **Prochaine action** : si David l'accorde, ôter du Bilan (`06d9b0ab`) la variation 5 de `1bd7378d` (`[0,1,2,6]`, simulation
-  verte) : petite PR, puis `creer-series-chapitre.ts --retoucher … --publier` par David. Ensuite étape 6 : aperçu, lot « fait »,
-  journal archivé (les pièges sont déjà dans la skill).
-- **En attente de David** : son avis sur cette question du Bilan (écart interquartile, au programme de 2de seulement).
+- **État** : clos le 2026-12-31. 11 objectifs en prod (26 modèles neufs, 9 repris ; #4952, #4955, #4963), 6 séries retirées
+  (#4968), 8 gardées ; Bilan sans l'écart interquartile (#4969).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
-- **Worktree** : aucun ; en ouvrir un pour la retouche du Bilan.
+- **Worktree** : aucun.
 
-Démarche : skill `/objectifs-chapitre`. Voisin : [statistiques de 2de](../archive/wip/objectifs-2de-statistiques-progress.md).
+Démarche : skill `/objectifs-chapitre`. Voisin : [statistiques de 2de](objectifs-2de-statistiques-progress.md).
 
 ## Relevé en prod (2026-12-31)
 
 - Un seul modèle de chapitre de statistiques en 3e : `927de39e-4f5e-49e4-b068-3fa9a315002d`, en brouillon, aucune classe
   liée, 13 séries.
 - 6 points du programme (3-028, 029, 030, 032, 056, 062), tous attendus, aucun approfondissement.
-- Séries : [`3-statistiques.json`](../../scripts/series/chapitres/3-statistiques.json).
+- Séries : [`3-statistiques.json`](../../../scripts/series/chapitres/3-statistiques.json).
 
 ## Étape 1 : la liste (validée par David le 2026-12-31, telle quelle)
 
