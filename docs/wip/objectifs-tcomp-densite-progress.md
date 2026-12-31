@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : relevé en prod fait ; liste de 27 objectifs proposée, pas encore validée.
-- **Prochaine action** : étape 2, les deux paquets du premier groupe, une fois la liste validée.
-- **En attente de David** : valider la liste (étape 1).
+- **État** : liste de 27 objectifs validée ; paquets du groupe 1 (objectifs 1 à 5) proposés, pas encore validés.
+- **Prochaine action** : étape 2, paquets du groupe 2 (objectifs 6 à 9), une fois le groupe 1 validé.
+- **En attente de David** : valider les paquets du groupe 1 (étape 2).
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite`.
 
@@ -28,7 +28,7 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 - 20 séries : [`T_COMP-densite.json`](../../scripts/series/chapitres/T_COMP-densite.json).
 - 28 modèles publiés rangés sous les notions du chapitre, tous de Tle complémentaire.
 
-## Étape 1 : la liste (proposée le 2026-12-31, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-31, telle quelle)
 
 **Densité et probabilités**
 
@@ -97,3 +97,28 @@ Les 16 points attendus ont chacun au moins un objectif. Sans objectif :
 - les simulations avec `random()` (TCOMP-317, 318) : approfondissements ; leurs séries restent ;
 - le calcul de la variance d'une loi à densité quelconque : le BO demande son écriture en intégrale (objectif 8) et ne demande de
   calculer que l'espérance (déjà tranché ainsi pour les séries, 2026-12-15).
+
+## Étape 2 : les deux paquets de chaque objectif
+
+vN = variation N du modèle publié, comptée à partir de 1.
+
+**Densité et probabilités : proposé le 2026-12-31, à valider.** 13 modèles neufs.
+
+1. Dire si une grandeur aléatoire se modélise par une loi à densité ou par une loi discrète
+   - M'entraîner : `d0082259` ; une grandeur à la fois, avec coup de pouce (**à créer**).
+   - Me tester, **1 à créer** : cocher, parmi cinq grandeurs, toutes celles qui se modélisent par une loi à densité ; pièges : un
+     comptage aux valeurs très grandes, un nombre de jours entiers.
+2. Dire si une fonction est une densité de probabilité
+   - M'entraîner : `d0082259`, `2e344d57` ; une fonction donnée par sa formule, avec coup de pouce (**à créer**).
+   - Me tester, **3 à créer**, même question et mêmes choix (oui ; non, l'aire ne vaut pas 1 ; non, elle prend des valeurs
+     négatives), par la formule ou par la courbe : densité, y compris une qui dépasse 1 ; aire différente de 1 ; valeurs négatives
+     alors que l'intégrale vaut 1.
+3. Trouver le nombre k pour lequel une fonction est une densité de probabilité
+   - M'entraîner : `2e344d57` ; calcul de k, avec coup de pouce (**à créer**).
+   - Me tester : `3cfcc718` (constante, puis kx ; sans indice) ; intervalle qui ne part pas de 0, avec kx² ou k/x² (**à créer**).
+4. Calculer une probabilité comme une aire sur un graphique
+   - M'entraîner : aire d'un rectangle ou d'un triangle, avec coup de pouce (**à créer**).
+   - Me tester : `6b26aba3` (aire coloriée, sans indice) ; P(X ≥ t) ou P(a ≤ X ≤ b), aire non coloriée (**à créer**).
+5. Calculer une probabilité à partir de la formule de la densité
+   - M'entraîner : `720d9824`, `2e344d57`.
+   - Me tester, **3 à créer**, sans indice : P(X ≤ c) ou P(X ≥ c) ; P(a ≤ X ≤ b), piège de la borne a ; P(X = c), piège de f(c).
