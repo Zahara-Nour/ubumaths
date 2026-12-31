@@ -93,7 +93,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 Pas pris : `7fc56218` (carte de cours), `c646fc38` (vrai ou faux de cours) : ils restent dans leur série.
 
 **Calculer une longueur : proposé le 2026-12-31, à valider.** 8 modèles à créer. Même énoncé partout (« Calcule … »),
-figure toujours donnée, résultats décimaux exacts, réponse avec l'unité comme dans `f55d07b0`.
+figure toujours donnée, résultats décimaux exacts, l'unité est déjà écrite après la case, comme dans `f55d07b0`.
 
 5. Calculer une longueur avec des triangles emboîtés
    - M'entraîner : `064cabef` (étapes à ranger), `d5f60197` (choisir l'égalité), `f55d07b0`, O5a, O5b.
