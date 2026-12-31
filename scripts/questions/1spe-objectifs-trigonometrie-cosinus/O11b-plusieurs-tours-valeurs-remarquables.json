@@ -42,7 +42,8 @@
 							"label": "Sinus à la place",
 							"message": "Tu as donné le sinus : le cosinus est l'abscisse du point."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:sin(n*\\pi/12)}}",
@@ -57,7 +58,8 @@
 							"label": "Cosinus à la place",
 							"message": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -100,7 +102,8 @@
 							"label": "Sinus à la place",
 							"message": "Tu as donné le sinus : le cosinus est l'abscisse du point."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:sin(n*\\pi/12)}}",
@@ -115,7 +118,8 @@
 							"label": "Cosinus à la place",
 							"message": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -265,6 +269,30 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"k": "2"
+			},
+			"answers": ["\\dfrac{\\sqrt{3}}{2}", "0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"k": "-2"
+			},
+			"answers": ["\\dfrac{\\sqrt{3}}{2}", "0{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

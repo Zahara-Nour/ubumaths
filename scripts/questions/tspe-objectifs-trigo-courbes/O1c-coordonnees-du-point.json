@@ -54,7 +54,8 @@
 							"label": "Ordonnée à la place",
 							"message": "L'abscisse de $P$ est le réel $x$, pas une coordonnée de $M$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{if:p==1|\\frac{1}{2}}}{{if:p==2|\\frac{\\sqrt{3}}{2}}}{{if:p==4|\\frac{\\sqrt{3}}{2}}}{{if:p==5|\\frac{1}{2}}}{{if:p==-1|-\\frac{1}{2}}}{{if:p==-2|-\\frac{\\sqrt{3}}{2}}}{{if:p==-4|-\\frac{\\sqrt{3}}{2}}}{{if:p==-5|-\\frac{1}{2}}}",
@@ -69,7 +70,8 @@
 							"label": "Signe",
 							"message": "Vérifie le signe : regarde où se trouve $M$ par rapport aux axes."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -120,7 +122,8 @@
 							"label": "Ordonnée à la place",
 							"message": "L'abscisse de $P$ est le réel $x$, pas une coordonnée de $M$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{if:p==1|\\frac{\\sqrt{3}}{2}}}{{if:p==2|\\frac{1}{2}}}{{if:p==4|-\\frac{1}{2}}}{{if:p==5|-\\frac{\\sqrt{3}}{2}}}{{if:p==-1|\\frac{\\sqrt{3}}{2}}}{{if:p==-2|\\frac{1}{2}}}{{if:p==-4|-\\frac{1}{2}}}{{if:p==-5|-\\frac{\\sqrt{3}}{2}}}",
@@ -135,7 +138,8 @@
 							"label": "Signe",
 							"message": "Vérifie le signe : regarde où se trouve $M$ par rapport aux axes."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -324,6 +328,28 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Vérifie le signe : regarde où se trouve $M$ par rapport aux axes."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["\\frac{\\pi}{6}", "0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "-0{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

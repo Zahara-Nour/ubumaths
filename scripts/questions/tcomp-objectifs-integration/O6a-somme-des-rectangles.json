@@ -13,6 +13,7 @@
 	"shared": {
 		"cleanCoefficients": true
 	},
+	"options": {},
 	"variations": [
 		{
 			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^2+{{c}}$.\n\nOn approche $\\displaystyle\\int_{ {{a}} }^{ {{eval:a+2}} }f(x)\\,\\mathrm{d}x$ par la méthode des rectangles. On partage $\\left[{{a}}\\,;{{eval:a+2}}\\right]$ en $4$ intervalles de même largeur. Sur chacun, la hauteur du rectangle est la valeur de $f$ à **{{if:s>0|gauche|droite}}**.\n\nLa somme des aires des $4$ rectangles est $?$ (valeur exacte).",
@@ -50,7 +51,8 @@
 							"label": "Un rectangle de trop",
 							"message": "Il y a $4$ rectangles, donc $4$ hauteurs : tu en as pris une de trop."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -96,7 +98,8 @@
 							"label": "Un rectangle de trop",
 							"message": "Il y a $3$ rectangles, donc $3$ hauteurs : tu en as pris une de trop."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -162,7 +165,8 @@
 							"label": "Un rectangle de trop",
 							"message": "Il y a $4$ rectangles, donc $4$ hauteurs : tu en as pris une de trop."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -368,11 +372,5 @@
 				"status": "correct"
 			}
 		}
-	],
-	"options": {
-		"constraints": {
-			"form": "off",
-			"spaces": "off"
-		}
-	}
+	]
 }

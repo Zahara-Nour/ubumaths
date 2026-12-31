@@ -41,7 +41,8 @@
 							"label": "Somme",
 							"message": "${{n}}\\ln {{b}}=\\ln\\left({{b}}^{ {{n}} }\\right)$ : c'est une puissance, pas une somme."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -79,7 +80,8 @@
 							"label": "Signe oublié",
 							"message": "L'exposant est négatif : on obtient un inverse."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -122,7 +124,8 @@
 							"label": "Exponentielle perdue",
 							"message": "Seul $\\ln {{b}}$ se simplifie avec l'exponentielle : $\\mathrm{e}^{ {{p}} }$ reste."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -286,6 +289,18 @@
 			"expected": {
 				"status": "bad_form",
 				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"b": "4"
+			},
+			"answers": ["0{,}25"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	],

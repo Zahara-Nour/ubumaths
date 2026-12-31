@@ -2,7 +2,7 @@
 	"id": "f36ce3ff-9ae5-435e-b6c2-affe0ad902ec",
 	"title": "Calculer un terme",
 	"description": "A l'aide d'une relation u(n+1) = f(u(n)), f donnée",
-	"grades": ["1_SPE"],
+	"grades": ["1_SPE", "1_TECHNO"],
 	"level": 5,
 	"delay": 90,
 	"status": "draft",
@@ -10,7 +10,8 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{u2}}"
+					"expectedAnswer": "{{u2}}",
+					"acceptDecimal": true
 				}
 			],
 			"statement": "Calcule le terme demandé.\n\n$u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=f(u_n)$ où $f(x)=x^2{{eval:c;+}}$.\n\n$u_2=?$",
@@ -43,7 +44,8 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{u3}}"
+					"expectedAnswer": "{{u3}}",
+					"acceptDecimal": true
 				}
 			],
 			"statement": "Calcule le terme demandé.\n\n$u_1={{a}}$ et, pour tout entier $n\\geqslant 1$, $u_{n+1}=f(u_n)$ où $f(x)=\\dfrac{{{k}}}{x+1}$.\n\n$u_3=?$",
@@ -78,7 +80,8 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{u2}}"
+					"expectedAnswer": "{{u2}}",
+					"acceptDecimal": true
 				}
 			],
 			"statement": "Calcule le terme demandé.\n\n$u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=f(u_n)$ où $f(x)=\\dfrac{x}{{{eval:k*x+1}}}$.\n\n$u_2=?$",
@@ -351,14 +354,13 @@
 		{
 			"answers": ["2.4"],
 			"expected": {
-				"status": "bad_form",
-				"constraintViolations": ["form"]
+				"status": "correct"
 			},
 			"variables": {
 				"a": "3",
 				"k": "6"
 			},
-			"description": "écriture décimale (réponse exacte attendue en fraction)",
+			"description": "écriture décimale exacte, acceptée",
 			"variationIndex": 1
 		},
 		{
@@ -497,15 +499,38 @@
 		{
 			"answers": ["0.4"],
 			"expected": {
-				"status": "bad_form",
-				"constraintViolations": ["form"]
+				"status": "correct"
 			},
 			"variables": {
 				"a": "2",
 				"k": "1"
 			},
-			"description": "écriture décimale (réponse exacte attendue en fraction)",
+			"description": "écriture décimale exacte, acceptée",
 			"variationIndex": 2
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"k": "3"
+			},
+			"answers": ["1{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"k": "1"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
 		}
 	]
 }

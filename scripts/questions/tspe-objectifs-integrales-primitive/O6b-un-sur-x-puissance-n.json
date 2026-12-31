@@ -13,6 +13,7 @@
 	"shared": {
 		"cleanCoefficients": true
 	},
+	"options": {},
 	"variations": [
 		{
 			"statement": "$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left(\\dfrac{ {{a}} }{ x^2 }{{b;+}}\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
@@ -50,7 +51,8 @@
 							"label": "F(1) oublié",
 							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -98,7 +100,8 @@
 							"label": "F(1) oublié",
 							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -235,11 +238,5 @@
 				"status": "correct"
 			}
 		}
-	],
-	"options": {
-		"constraints": {
-			"form": "off",
-			"spaces": "off"
-		}
-	}
+	]
 }

@@ -721,6 +721,10 @@ _Vérifié le 2026-12-08._
   (`idx_question_templates_unique_category`) n'existe plus (migration `20261104224856`).
 - Modèle tagué d'un point d'un autre niveau (1TECHNO, 1GEN compris) : `grades` porte les **deux** niveaux (`['2', '1_SPE']`), le
   cahier de texte filtrant `grades` par égalité exacte.
+- **Fraction ou décimal** (David, 2026-12-31) : par défaut, le juge n'accepte que le format de la réponse attendue. Un énoncé qui
+  n'impose pas de forme accepte aussi le décimal exact (`acceptDecimal`, 0,5 pour 1/2), valeurs exactes comprises (cos, sin) ;
+  « fraction irréductible » ou « simplifie » le refuse. Réponse avec e, ln ou √ : `form: off`, qui accepte aussi un calcul non fini.
+  Contrôle : `pnpm tsx scripts/questions/sonde-ecritures.ts --dir <lot>` écrit la réponse autrement et la soumet au juge.
 - **Réponses refusées en `bad_form` sans erreur de l'élève** (1re spé) : décimal sans
   `blankDefaults.acceptDecimal` (qui ne vaut que pour un nombre seul : `1 + 0,5h` → `form: off`) ;
   intervalle sans `answerKind: intervalles` ; forme non normalisée (`u₁ + (n − 1)r`, `(n² + n)/2`) →
