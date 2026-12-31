@@ -10,12 +10,12 @@ status: étape 3, écriture des 35 modèles
 
 - **État** : étapes 1 et 2 validées (16 objectifs, 4 groupes de paquets). Étape 3 : les 35 modèles sont écrits
   (`scripts/questions/3-objectifs-thales-*`), specs vertes, chacun joué juste et faux dans le navigateur, toutes les variations
-  photographiées. Rien d'écrit en prod.
-- **Prochaine action** : une fois les brouillons créés, commiter les `id` écrits dans les JSON (ne plus relancer `g1.py` à
-  `g4.py`), migration de rangement, PR, puis relecture `/dev/modeles`.
+  photographiées. Les 35 brouillons sont en prod (2026-12-31), leurs `id` sont dans les JSON : ne plus relancer `g1.py` à `g4.py`.
+- **Prochaine action** : merger la PR (modèles et migration de rangement `20261231132048`), `db:migrate`, puis donner les adresses
+  `/dev/modeles` à David.
 - **Outils** (`docs/wip/questions/objectifs-3e-thales/`) : `essai.sh g2 <dossier> <sortie>`, `photos.sh`, `clavier.ts` (saisie en
   majuscules au doigt), `../essai-du-lot.ts`.
-- **En attente de David** : lancer `create-questions --publier` sur les 4 dossiers, depuis ce worktree.
+- **En attente de David** : rien.
 - **Pièges** : traits du bloc `associer` faux au verso des flash-cards (V448) → `geste: étiquettes` ; `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales`.
 
