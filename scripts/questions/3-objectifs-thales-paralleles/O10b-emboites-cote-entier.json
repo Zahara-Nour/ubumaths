@@ -1,0 +1,465 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Droites parallèles ou non, triangles emboîtés : cas 2",
+	"description": "Un côté entier à calculer d'abord.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points $M$ et $N$ sont sur les segments $[AB]$ et $[AC]$ tracés ci-dessous.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 5.6, etiquette=\"gauche\")\nB = point(9, 5, etiquette=\"droite\")\nC = point(6.2, 1, etiquette=\"bas\")\nM = point(1 + ({{p}}/{{g}})*(8), 5.6 + ({{p}}/{{g}})*(-0.6), etiquette=\"haut\")\nN = point(1 + ({{eval:r;d}}/{{eval:s;d}})*(5.2), 5.6 + ({{eval:r;d}}/{{eval:s;d}})*(-4.6), etiquette=\"bas-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{cm}$ et $MB={{t}}~\\unit{cm}$\n- $AN={{eval:r;d}}~\\unit{cm}$ et $AC={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(MN)$ et $(BC)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "3..9"
+				},
+				{
+					"name": "g",
+					"expression": "eval:p+t"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|4|5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contraposée à tort",
+							"message": "MB n'est pas un côté du triangle ABC : calcule AB, puis compare les produits en croix."
+						},
+						{
+							"answer": "2",
+							"label": "Points mal ordonnés, à tort",
+							"message": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points $M$ et $N$ sont sur les côtés $[AB]$ et $[AC]$ du grand triangle. L'ordre des points est donc le même sur les deux droites.",
+					"$AB=AM+MB={{p}}+{{t}}={{g}}~\\unit{cm}$.",
+					"$AM\\times AC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $AB\\times AN={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{AM}{AB}$ et $\\dfrac{AN}{AC}$ sont égaux.",
+					"D'après la réciproque du théorème de Thalès, les droites $(MN)$ et $(BC)$ sont parallèles."
+				]
+			},
+			"hint": "Il manque la longueur d'un côté du grand triangle : calcule-la d'abord. Puis compare les quotients avec les produits en croix."
+		},
+		{
+			"statement": "Les points $U$ et $V$ sont sur les segments $[RS]$ et $[RT]$ tracés ci-dessous.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle RST, U sur [RS], V sur [RT], segment [UV].\n---\nR = point(5, 5.8, etiquette=\"haut\")\nS = point(1.2, 1, etiquette=\"bas-gauche\")\nT = point(8.8, 1.6, etiquette=\"droite\")\nU = point(5 + ({{p}}/{{g}})*(-3.8), 5.8 + ({{p}}/{{g}})*(-4.8), etiquette=\"haut-gauche\")\nV = point(5 + ({{eval:r;d}}/{{eval:s;d}})*(3.8), 5.8 + ({{eval:r;d}}/{{eval:s;d}})*(-4.2), etiquette=\"haut-droite\")\nsegment(R, S)\nsegment(R, T)\nsegment(S, T)\nsegment(U, V)\n```\n\nOn connaît ces longueurs :\n\n- $RU={{p}}~\\unit{cm}$ et $US={{t}}~\\unit{cm}$\n- $RV={{eval:r;d}}~\\unit{cm}$ et $RT={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(UV)$ et $(ST)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "3..9"
+				},
+				{
+					"name": "g",
+					"expression": "eval:p+t"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|4|5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:t*h/4"
+				}
+			],
+			"conditions": [
+				"p/g >= 0.3",
+				"p/g <= 0.8",
+				"h != 4",
+				"r/s >= 0.25",
+				"r/s <= 0.8",
+				"s/g >= 0.5",
+				"s/g <= 1.4"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Réciproque à tort",
+							"message": "US n'est pas un côté du triangle RST : calcule RS, puis compare les produits en croix."
+						},
+						{
+							"answer": "2",
+							"label": "Points mal ordonnés, à tort",
+							"message": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points $U$ et $V$ sont sur les côtés $[RS]$ et $[RT]$ du grand triangle. L'ordre des points est donc le même sur les deux droites.",
+					"$RS=RU+US={{p}}+{{t}}={{g}}~\\unit{cm}$.",
+					"$RU\\times RT={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $RS\\times RV={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{RU}{RS}$ et $\\dfrac{RV}{RT}$ ne sont pas égaux.",
+					"D'après la contraposée du théorème de Thalès, les droites $(UV)$ et $(ST)$ ne sont pas parallèles."
+				]
+			},
+			"hint": "Il manque la longueur d'un côté du grand triangle : calcule-la d'abord. Puis compare les quotients avec les produits en croix."
+		},
+		{
+			"statement": "Les points $F$ et $G$ sont sur les segments $[OK]$ et $[OL]$ tracés ci-dessous.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle OKL, F sur [OK], G sur [OL], segment [FG].\n---\nO = point(9, 1.2, etiquette=\"droite\")\nK = point(1, 1.6, etiquette=\"gauche\")\nL = point(3.6, 5.8, etiquette=\"haut\")\nF = point(9 + ({{p}}/{{g}})*(-8), 1.2 + ({{p}}/{{g}})*(0.4), etiquette=\"bas\")\nG = point(9 + ({{eval:r;d}}/{{eval:s;d}})*(-5.4), 1.2 + ({{eval:r;d}}/{{eval:s;d}})*(4.6), etiquette=\"haut-droite\")\nsegment(O, K)\nsegment(O, L)\nsegment(K, L)\nsegment(F, G)\n```\n\nOn connaît ces longueurs :\n\n- $OF={{p}}~\\unit{cm}$ et $FK={{t}}~\\unit{cm}$\n- $OG={{eval:r;d}}~\\unit{cm}$ et $OL={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(FG)$ et $(KL)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "3..9"
+				},
+				{
+					"name": "g",
+					"expression": "eval:p+t"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|4|5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contraposée à tort",
+							"message": "FK n'est pas un côté du triangle OKL : calcule OK, puis compare les produits en croix."
+						},
+						{
+							"answer": "2",
+							"label": "Points mal ordonnés, à tort",
+							"message": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points $F$ et $G$ sont sur les côtés $[OK]$ et $[OL]$ du grand triangle. L'ordre des points est donc le même sur les deux droites.",
+					"$OK=OF+FK={{p}}+{{t}}={{g}}~\\unit{cm}$.",
+					"$OF\\times OL={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $OK\\times OG={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{OF}{OK}$ et $\\dfrac{OG}{OL}$ sont égaux.",
+					"D'après la réciproque du théorème de Thalès, les droites $(FG)$ et $(KL)$ sont parallèles."
+				]
+			},
+			"hint": "Il manque la longueur d'un côté du grand triangle : calcule-la d'abord. Puis compare les quotients avec les produits en croix."
+		},
+		{
+			"statement": "Les points $H$ et $J$ sont sur les segments $[DA]$ et $[DC]$ tracés ci-dessous.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle DAC, H sur [DA], J sur [DC], segment [HJ].\n---\nD = point(1, 1, etiquette=\"gauche\")\nA = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nH = point(1 + ({{p}}/{{g}})*(8), 1 + ({{p}}/{{g}})*(0.6), etiquette=\"bas\")\nJ = point(1 + ({{eval:r;d}}/{{eval:s;d}})*(5.2), 1 + ({{eval:r;d}}/{{eval:s;d}})*(4.6), etiquette=\"haut-gauche\")\nsegment(D, A)\nsegment(D, C)\nsegment(A, C)\nsegment(H, J)\n```\n\nOn connaît ces longueurs :\n\n- $DH={{p}}~\\unit{cm}$ et $HA={{t}}~\\unit{cm}$\n- $DJ={{eval:r;d}}~\\unit{cm}$ et $DC={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(HJ)$ et $(AC)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "3..9"
+				},
+				{
+					"name": "g",
+					"expression": "eval:p+t"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|4|5"
+				},
+				{
+					"name": "z",
+					"expression": "-1|1"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4+z/2"
+				}
+			],
+			"conditions": [
+				"p/g >= 0.3",
+				"p/g <= 0.8",
+				"r/s <= 0.85",
+				"abs(p/g-r/s) >= 0.03",
+				"abs(p/g-r/s) <= 0.15",
+				"p/t != r/s"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Réciproque à tort",
+							"message": "HA n'est pas un côté du triangle DAC : calcule DA, puis compare les produits en croix."
+						},
+						{
+							"answer": "2",
+							"label": "Points mal ordonnés, à tort",
+							"message": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points $H$ et $J$ sont sur les côtés $[DA]$ et $[DC]$ du grand triangle. L'ordre des points est donc le même sur les deux droites.",
+					"$DA=DH+HA={{p}}+{{t}}={{g}}~\\unit{cm}$.",
+					"$DH\\times DC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $DA\\times DJ={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{DH}{DA}$ et $\\dfrac{DJ}{DC}$ ne sont pas égaux.",
+					"D'après la contraposée du théorème de Thalès, les droites $(HJ)$ et $(AC)$ ne sont pas parallèles."
+				]
+			},
+			"hint": "Il manque la longueur d'un côté du grand triangle : calcule-la d'abord. Puis compare les quotients avec les produits en croix."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"t": "6",
+				"h": "3",
+				"g": "10",
+				"r": "3",
+				"s": "7.5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée à tort",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"t": "6",
+				"h": "3",
+				"g": "10",
+				"r": "3",
+				"s": "7.5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "MB n'est pas un côté du triangle ABC : calcule AB, puis compare les produits en croix."
+			}
+		},
+		{
+			"description": "Points mal ordonnés, à tort",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"t": "6",
+				"h": "3",
+				"g": "10",
+				"r": "3",
+				"s": "7.5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"t": "6",
+				"h": "5",
+				"g": "9",
+				"r": "3.75",
+				"s": "7.5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque à tort",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"t": "6",
+				"h": "5",
+				"g": "9",
+				"r": "3.75",
+				"s": "7.5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "US n'est pas un côté du triangle RST : calcule RS, puis compare les produits en croix."
+			}
+		},
+		{
+			"description": "Points mal ordonnés, à tort",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"t": "6",
+				"h": "5",
+				"g": "9",
+				"r": "3.75",
+				"s": "7.5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"t": "3",
+				"h": "5",
+				"g": "8",
+				"r": "6.25",
+				"s": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée à tort",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"t": "3",
+				"h": "5",
+				"g": "8",
+				"r": "6.25",
+				"s": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "FK n'est pas un côté du triangle OKL : calcule OK, puis compare les produits en croix."
+			}
+		},
+		{
+			"description": "Points mal ordonnés, à tort",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"t": "3",
+				"h": "5",
+				"g": "8",
+				"r": "6.25",
+				"s": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "4",
+				"t": "4",
+				"h": "3",
+				"z": "1",
+				"g": "8",
+				"r": "3",
+				"s": "6.5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque à tort",
+			"variationIndex": 3,
+			"variables": {
+				"p": "4",
+				"t": "4",
+				"h": "3",
+				"z": "1",
+				"g": "8",
+				"r": "3",
+				"s": "6.5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "HA n'est pas un côté du triangle DAC : calcule DA, puis compare les produits en croix."
+			}
+		},
+		{
+			"description": "Points mal ordonnés, à tort",
+			"variationIndex": 3,
+			"variables": {
+				"p": "4",
+				"t": "4",
+				"h": "3",
+				"z": "1",
+				"g": "8",
+				"r": "3",
+				"s": "6.5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+			}
+		}
+	]
+}

@@ -1,0 +1,495 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Calculer la longueur d'un morceau de côté : cas 2",
+	"description": "Papillon, une addition pour finir.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les droites $(BM)$ et $(CN)$ ont le point $A$ en commun. Les droites $(MN)$ et $(BC)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3.4, etiquette=\"droite\")\nB = point(2.2, 0.8, etiquette=\"bas-gauche\")\nC = point(7.4, 1, etiquette=\"bas-droite\")\nM = point(5 - ({{r}}/{{s}})*(-2.8), 3.4 - ({{r}}/{{s}})*(-2.6), etiquette=\"haut-droite\")\nN = point(5 - ({{r}}/{{s}})*(2.4), 3.4 - ({{r}}/{{s}})*(-2.4), etiquette=\"haut-gauche\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AB={{g}}~\\unit{cm}$ et $MN={{r}}~\\unit{cm}$\n- $BC={{s}}~\\unit{cm}$\n\n$MB=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [
+				"r < s",
+				"r/s >= 0.3",
+				"r/s <= 0.8",
+				"(s)/(g) >= 0.5",
+				"(s)/(g) <= 1.3",
+				"round(100*(g*r/s)) == 100*(g*r/s)",
+				"(g+g*r/s) <= 30",
+				"g != r",
+				"g != s",
+				"abs((g+g*r/s)-(g*r/s)) > 0.02",
+				"abs((g+g*r/s)-(g-g*r/s)) > 0.02",
+				"abs((g+g*r/s)-(g*s/r)) > 0.02",
+				"abs((g*r/s)-(g-g*r/s)) > 0.02",
+				"abs((g*r/s)-(g*s/r)) > 0.02",
+				"abs((g-g*r/s)-(g*s/r)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:g+g*r/s;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(g*r/s))/100;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la longueur AM. Il reste à trouver MB."
+						},
+						{
+							"answer": "{{eval:round(100*(g-g*r/s))/100;d}}",
+							"label": "Soustraction au lieu d'une addition",
+							"message": "A est entre M et B : pour trouver MB, il faut ajouter AM et AB."
+						},
+						{
+							"answer": "{{eval:round(100*(g*s/r))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des quotients est à l'envers. De plus, le théorème donne AM : il reste ensuite à trouver MB."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$ (les droites $(MN)$ et $(BC)$ sont parallèles).",
+					"$AM=\\dfrac{{{r}}\\times{{g}}}{{{s}}}={{eval:g*r/s;d}}~\\unit{cm}$.",
+					"$A$ est entre $M$ et $B$, donc $MB=AM+AB={{eval:g*r/s;d}}+{{g}}={{eval:g+g*r/s;d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "La longueur cherchée n'est un côté d'aucun des deux triangles. Calcule d'abord un côté avec le théorème de Thalès."
+		},
+		{
+			"statement": "Les droites $(SU)$ et $(TV)$ ont le point $R$ en commun. Les droites $(UV)$ et $(ST)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (SU) et (TV) sécantes en R, segments [ST] et [UV].\n---\nR = point(5, 3.3, etiquette=\"haut\")\nS = point(9.2, 1.2, etiquette=\"bas-droite\")\nT = point(8.4, 5.8, etiquette=\"haut-droite\")\nU = point(5 - ({{r}}/{{s}})*(4.2), 3.3 - ({{r}}/{{s}})*(-2.1), etiquette=\"haut-gauche\")\nV = point(5 - ({{r}}/{{s}})*(3.4), 3.3 - ({{r}}/{{s}})*(2.5), etiquette=\"bas-gauche\")\nsegment(S, U)\nsegment(T, V)\nsegment(S, T)\nsegment(U, V)\n```\n\nOn connaît ces longueurs :\n\n- $RU={{p}}~\\unit{cm}$ et $UV={{r}}~\\unit{cm}$\n- $ST={{s}}~\\unit{cm}$\n\n$US=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [
+				"r < s",
+				"r/s >= 0.3",
+				"r/s <= 0.8",
+				"(r)/(p) >= 0.5",
+				"(r)/(p) <= 1.3",
+				"round(100*(p*s/r)) == 100*(p*s/r)",
+				"(p*s/r+p) <= 30",
+				"p != r",
+				"p != s",
+				"abs((p*s/r+p)-(p*s/r)) > 0.02",
+				"abs((p*s/r+p)-(p*s/r-p)) > 0.02",
+				"abs((p*s/r+p)-(p*r/s)) > 0.02",
+				"abs((p*s/r)-(p*s/r-p)) > 0.02",
+				"abs((p*s/r)-(p*r/s)) > 0.02",
+				"abs((p*s/r-p)-(p*r/s)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*s/r+p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p*s/r))/100;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la longueur RS. Il reste à trouver US."
+						},
+						{
+							"answer": "{{eval:round(100*(p*s/r-p))/100;d}}",
+							"label": "Soustraction au lieu d'une addition",
+							"message": "R est entre U et S : pour trouver US, il faut ajouter RU et RS."
+						},
+						{
+							"answer": "{{eval:round(100*(p*r/s))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des quotients est à l'envers. De plus, le théorème donne RS : il reste ensuite à trouver US."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après le théorème de Thalès : $\\dfrac{RU}{RS} = \\dfrac{UV}{ST}$ (les droites $(UV)$ et $(ST)$ sont parallèles).",
+					"$RS=\\dfrac{{{p}}\\times{{s}}}{{{r}}}={{eval:p*s/r;d}}~\\unit{cm}$.",
+					"$R$ est entre $U$ et $S$, donc $US=RU+RS={{p}}+{{eval:p*s/r;d}}={{eval:p*s/r+p;d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "La longueur cherchée n'est un côté d'aucun des deux triangles. Calcule d'abord un côté avec le théorème de Thalès."
+		},
+		{
+			"statement": "Les droites $(KF)$ et $(LG)$ ont le point $O$ en commun. Les droites $(FG)$ et $(KL)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (KF) et (LG) sécantes en O, segments [KL] et [FG].\n---\nO = point(5, 3.2, etiquette=\"droite\")\nK = point(3, 5.8, etiquette=\"haut-gauche\")\nL = point(7.6, 5.6, etiquette=\"haut-droite\")\nF = point(5 - ({{r}}/{{s}})*(-2), 3.2 - ({{r}}/{{s}})*(2.6), etiquette=\"bas-droite\")\nG = point(5 - ({{r}}/{{s}})*(2.6), 3.2 - ({{r}}/{{s}})*(2.4), etiquette=\"bas-gauche\")\nsegment(K, F)\nsegment(L, G)\nsegment(K, L)\nsegment(F, G)\n```\n\nOn connaît ces longueurs :\n\n- $OK={{g}}~\\unit{cm}$ et $FG={{r}}~\\unit{cm}$\n- $KL={{s}}~\\unit{cm}$\n\n$FK=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [
+				"r < s",
+				"r/s >= 0.3",
+				"r/s <= 0.8",
+				"(s)/(g) >= 0.5",
+				"(s)/(g) <= 1.3",
+				"round(100*(g*r/s)) == 100*(g*r/s)",
+				"(g+g*r/s) <= 30",
+				"g != r",
+				"g != s",
+				"abs((g+g*r/s)-(g*r/s)) > 0.02",
+				"abs((g+g*r/s)-(g-g*r/s)) > 0.02",
+				"abs((g+g*r/s)-(g*s/r)) > 0.02",
+				"abs((g*r/s)-(g-g*r/s)) > 0.02",
+				"abs((g*r/s)-(g*s/r)) > 0.02",
+				"abs((g-g*r/s)-(g*s/r)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:g+g*r/s;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(g*r/s))/100;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la longueur OF. Il reste à trouver FK."
+						},
+						{
+							"answer": "{{eval:round(100*(g-g*r/s))/100;d}}",
+							"label": "Soustraction au lieu d'une addition",
+							"message": "O est entre F et K : pour trouver FK, il faut ajouter OF et OK."
+						},
+						{
+							"answer": "{{eval:round(100*(g*s/r))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des quotients est à l'envers. De plus, le théorème donne OF : il reste ensuite à trouver FK."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après le théorème de Thalès : $\\dfrac{OF}{OK} = \\dfrac{FG}{KL}$ (les droites $(FG)$ et $(KL)$ sont parallèles).",
+					"$OF=\\dfrac{{{r}}\\times{{g}}}{{{s}}}={{eval:g*r/s;d}}~\\unit{cm}$.",
+					"$O$ est entre $F$ et $K$, donc $FK=OF+OK={{eval:g*r/s;d}}+{{g}}={{eval:g+g*r/s;d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "La longueur cherchée n'est un côté d'aucun des deux triangles. Calcule d'abord un côté avec le théorème de Thalès."
+		},
+		{
+			"statement": "Les droites $(AH)$ et $(CJ)$ ont le point $D$ en commun. Les droites $(HJ)$ et $(AC)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (AH) et (CJ) sécantes en D, segments [AC] et [HJ].\n---\nD = point(5, 3.3, etiquette=\"bas\")\nA = point(1.4, 1, etiquette=\"bas-gauche\")\nC = point(2, 5.4, etiquette=\"haut-gauche\")\nH = point(5 - ({{r}}/{{s}})*(-3.6), 3.3 - ({{r}}/{{s}})*(-2.3), etiquette=\"haut-droite\")\nJ = point(5 - ({{r}}/{{s}})*(-3), 3.3 - ({{r}}/{{s}})*(2.1), etiquette=\"bas-droite\")\nsegment(A, H)\nsegment(C, J)\nsegment(A, C)\nsegment(H, J)\n```\n\nOn connaît ces longueurs :\n\n- $DH={{p}}~\\unit{cm}$ et $HJ={{r}}~\\unit{cm}$\n- $AC={{s}}~\\unit{cm}$\n\n$HA=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [
+				"r < s",
+				"r/s >= 0.3",
+				"r/s <= 0.8",
+				"(r)/(p) >= 0.5",
+				"(r)/(p) <= 1.3",
+				"round(100*(p*s/r)) == 100*(p*s/r)",
+				"(p*s/r+p) <= 30",
+				"p != r",
+				"p != s",
+				"abs((p*s/r+p)-(p*s/r)) > 0.02",
+				"abs((p*s/r+p)-(p*s/r-p)) > 0.02",
+				"abs((p*s/r+p)-(p*r/s)) > 0.02",
+				"abs((p*s/r)-(p*s/r-p)) > 0.02",
+				"abs((p*s/r)-(p*r/s)) > 0.02",
+				"abs((p*s/r-p)-(p*r/s)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*s/r+p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p*s/r))/100;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la longueur DA. Il reste à trouver HA."
+						},
+						{
+							"answer": "{{eval:round(100*(p*s/r-p))/100;d}}",
+							"label": "Soustraction au lieu d'une addition",
+							"message": "D est entre H et A : pour trouver HA, il faut ajouter DH et DA."
+						},
+						{
+							"answer": "{{eval:round(100*(p*r/s))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des quotients est à l'envers. De plus, le théorème donne DA : il reste ensuite à trouver HA."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après le théorème de Thalès : $\\dfrac{DH}{DA} = \\dfrac{HJ}{AC}$ (les droites $(HJ)$ et $(AC)$ sont parallèles).",
+					"$DA=\\dfrac{{{p}}\\times{{s}}}{{{r}}}={{eval:p*s/r;d}}~\\unit{cm}$.",
+					"$D$ est entre $H$ et $A$, donc $HA=DH+DA={{p}}+{{eval:p*s/r;d}}={{eval:p*s/r+p;d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "La longueur cherchée n'est un côté d'aucun des deux triangles. Calcule d'abord un côté avec le théorème de Thalès."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "10",
+				"r": "3",
+				"s": "5"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"g": "10",
+				"r": "3",
+				"s": "5"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur AM. Il reste à trouver MB."
+			}
+		},
+		{
+			"description": "Soustraction au lieu d'une addition",
+			"variationIndex": 0,
+			"variables": {
+				"g": "10",
+				"r": "3",
+				"s": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "A est entre M et B : pour trouver MB, il faut ajouter AM et AB."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 0,
+			"variables": {
+				"g": "10",
+				"r": "3",
+				"s": "5"
+			},
+			"answers": ["16.67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des quotients est à l'envers. De plus, le théorème donne AM : il reste ensuite à trouver MB."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"r": "4",
+				"s": "10"
+			},
+			"answers": ["17.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"r": "4",
+				"s": "10"
+			},
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur RS. Il reste à trouver US."
+			}
+		},
+		{
+			"description": "Soustraction au lieu d'une addition",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"r": "4",
+				"s": "10"
+			},
+			"answers": ["7.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "R est entre U et S : pour trouver US, il faut ajouter RU et RS."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"r": "4",
+				"s": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des quotients est à l'envers. De plus, le théorème donne RS : il reste ensuite à trouver US."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"g": "8",
+				"r": "6",
+				"s": "10"
+			},
+			"answers": ["12.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 2,
+			"variables": {
+				"g": "8",
+				"r": "6",
+				"s": "10"
+			},
+			"answers": ["4.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur OF. Il reste à trouver FK."
+			}
+		},
+		{
+			"description": "Soustraction au lieu d'une addition",
+			"variationIndex": 2,
+			"variables": {
+				"g": "8",
+				"r": "6",
+				"s": "10"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "O est entre F et K : pour trouver FK, il faut ajouter OF et OK."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 2,
+			"variables": {
+				"g": "8",
+				"r": "6",
+				"s": "10"
+			},
+			"answers": ["13.33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des quotients est à l'envers. De plus, le théorème donne OF : il reste ensuite à trouver FK."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "6",
+				"r": "5",
+				"s": "8"
+			},
+			"answers": ["15.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 3,
+			"variables": {
+				"p": "6",
+				"r": "5",
+				"s": "8"
+			},
+			"answers": ["9.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur DA. Il reste à trouver HA."
+			}
+		},
+		{
+			"description": "Soustraction au lieu d'une addition",
+			"variationIndex": 3,
+			"variables": {
+				"p": "6",
+				"r": "5",
+				"s": "8"
+			},
+			"answers": ["3.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "D est entre H et A : pour trouver HA, il faut ajouter DH et DA."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 3,
+			"variables": {
+				"p": "6",
+				"r": "5",
+				"s": "8"
+			},
+			"answers": ["3.75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des quotients est à l'envers. De plus, le théorème donne DA : il reste ensuite à trouver HA."
+			}
+		}
+	]
+}

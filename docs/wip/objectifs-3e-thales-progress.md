@@ -8,11 +8,12 @@ status: étape 3, écriture des 35 modèles
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées en entier (16 objectifs, 4 groupes de paquets). Étape 3 en cours : 35 modèles à créer, aucun
-  écrit. Rien d'écrit en prod.
-- **Prochaine action** : écrire le groupe 1 (O1a à O4b), en éprouvant d'abord O3a (« AB » écrit dans une case, BA, tactile).
+- **État** : étapes 1 et 2 validées en entier (16 objectifs, 4 groupes de paquets). Étape 3 en cours : groupes 1, 2 et 3 écrits
+  (25 modèles sur 35, `scripts/questions/3-objectifs-thales-*`), specs vertes. Rien d'écrit en prod.
+- **Prochaine action** : écrire le groupe 4 (O13a à O16c, `g4.py`), regarder les planches, puis PR.
+- **Outils** (`docs/wip/questions/objectifs-3e-thales/`) : `essai.sh g2 <dossier> <sortie>`, `photos.sh`, `../essai-du-lot.ts`.
 - **En attente de David** : rien.
-- **Pièges** : `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
+- **Pièges** : traits du bloc `associer` faux au verso des flash-cards (V448) → `geste: étiquettes` ; `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales`.
 
 Démarche : skill `/objectifs-chapitre`.

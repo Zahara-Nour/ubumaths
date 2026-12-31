@@ -1,0 +1,367 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-022"
+	},
+	"title": "Peut-on utiliser le théorème de Thalès ? cas 2",
+	"description": "Le parallélisme se déduit, ou non, d'angles.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points $U$ et $V$ sont sur les segments $[RS]$ et $[RT]$ tracés ci-dessous. Les droites $(UV)$ et $(ST)$ sont toutes les deux perpendiculaires à la droite $(RS)$ de la figure.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle RST, U sur [RS], V sur [RT], segment [UV].\n---\nR = point(1, 1, etiquette=\"gauche\")\nS = point(9, 1, etiquette=\"bas-droite\")\nT = point(9, 5.6, etiquette=\"haut-droite\")\nU = point(1 + (0.6)*(8), 1 + (0.6)*(0), etiquette=\"bas\")\nV = point(1 + (0.6)*(8), 1 + (0.6)*(4.6), etiquette=\"haut-gauche\")\nsegment(R, S)\nsegment(R, T)\nsegment(S, T)\nsegment(U, V)\nangle(R, S, T, marque=\"carre\")\nangle(R, U, V, marque=\"carre\")\n```\n\nPeut-on utiliser le théorème de Thalès dans les triangles $RUV$ et $RST$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non, rien ne dit que les droites $(UV)$ et $(ST)$ sont parallèles\n- Non, les droites $(UV)$ et $(ST)$ ne sont pas parallèles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Rien ne le dit, à tort",
+							"message": "Relis l'énoncé : une information permet de savoir si ces droites sont parallèles."
+						},
+						{
+							"answer": "2",
+							"label": "Non parallèles à tort",
+							"message": "Relis l'énoncé : ces droites sont bien parallèles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites $(UV)$ et $(ST)$ sont perpendiculaires à $(RS)$, donc elles sont parallèles.",
+					"On peut utiliser le théorème de Thalès."
+				]
+			},
+			"hint": "Les droites sont-elles parallèles ? Pense aux droites perpendiculaires à une même droite et aux paires d'angles."
+		},
+		{
+			"statement": "Les droites $(KF)$ et $(LG)$ ont le point $O$ en commun. Les angles $\\widehat{OKL}$ et $\\widehat{OFG}$ mesurent tous les deux $68°$ (la figure n'est pas à l'échelle).\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (KF) et (LG) sécantes en O, segments [KL] et [FG].\n---\nO = point(5, 3.3, etiquette=\"bas\")\nK = point(1.4, 1, etiquette=\"bas-gauche\")\nL = point(2, 5.4, etiquette=\"haut-gauche\")\nF = point(5 - (0.6)*(-3.6), 3.3 - (0.6)*(-2.3), etiquette=\"haut-droite\")\nG = point(5 - (0.6)*(-3), 3.3 - (0.6)*(2.1), etiquette=\"bas-droite\")\nsegment(K, F)\nsegment(L, G)\nsegment(K, L)\nsegment(F, G)\n```\n\nPeut-on utiliser le théorème de Thalès dans les triangles $OFG$ et $OKL$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non, rien ne dit que les droites $(FG)$ et $(KL)$ sont parallèles\n- Non, les droites $(FG)$ et $(KL)$ ne sont pas parallèles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Rien ne le dit, à tort",
+							"message": "Relis l'énoncé : une information permet de savoir si ces droites sont parallèles."
+						},
+						{
+							"answer": "2",
+							"label": "Non parallèles à tort",
+							"message": "Relis l'énoncé : ces droites sont bien parallèles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les angles $\\widehat{OKL}$ et $\\widehat{OFG}$ sont alternes-internes et égaux : les droites $(FG)$ et $(KL)$ sont donc parallèles.",
+					"On peut utiliser le théorème de Thalès."
+				]
+			},
+			"hint": "Les droites sont-elles parallèles ? Pense aux droites perpendiculaires à une même droite et aux paires d'angles."
+		},
+		{
+			"statement": "Les points $H$ et $J$ sont sur les segments $[DA]$ et $[DC]$ tracés ci-dessous. Au point $A$, le triangle $DAC$ a un angle droit.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle DAC, H sur [DA], J sur [DC], segment [HJ].\n---\nD = point(1, 1, etiquette=\"gauche\")\nA = point(9, 1, etiquette=\"bas-droite\")\nC = point(9, 5.6, etiquette=\"haut-droite\")\nH = point(1 + (0.6)*(8), 1 + (0.6)*(0), etiquette=\"bas\")\nJ = point(1 + (0.6)*(8), 1 + (0.6)*(4.6), etiquette=\"haut-gauche\")\nsegment(D, A)\nsegment(D, C)\nsegment(A, C)\nsegment(H, J)\nangle(D, A, C, marque=\"carre\")\n```\n\nPeut-on utiliser le théorème de Thalès dans les triangles $DHJ$ et $DAC$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non, rien ne dit que les droites $(HJ)$ et $(AC)$ sont parallèles\n- Non, les droites $(HJ)$ et $(AC)$ ne sont pas parallèles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Oui à tort",
+							"message": "Le théorème de Thalès demande deux droites parallèles : la figure ne suffit pas, il faut que l'énoncé permette de le savoir."
+						},
+						{
+							"answer": "2",
+							"label": "Non parallèles à tort",
+							"message": "Relis l'énoncé : rien ne dit que ces droites se coupent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On sait que $(AC)$ est perpendiculaire à $(DA)$, mais pour $(HJ)$ rien ne le dit.",
+					"On ne peut pas prouver que les droites sont parallèles : on ne peut pas utiliser le théorème."
+				]
+			},
+			"hint": "Les droites sont-elles parallèles ? Pense aux droites perpendiculaires à une même droite et aux paires d'angles."
+		},
+		{
+			"statement": "Les droites $(SU)$ et $(TV)$ ont le point $R$ en commun. Les angles $\\widehat{SRT}$ et $\\widehat{URV}$ sont égaux.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (SU) et (TV) sécantes en R, segments [ST] et [UV].\n---\nR = point(5, 3.4, etiquette=\"droite\")\nS = point(2.2, 0.8, etiquette=\"bas-gauche\")\nT = point(7.4, 1, etiquette=\"bas-droite\")\nU = point(5 - (0.6)*(-2.8), 3.4 - (0.6)*(-2.6), etiquette=\"haut-droite\")\nV = point(5 - (0.6)*(2.4), 3.4 - (0.6)*(-2.4), etiquette=\"haut-gauche\")\nsegment(S, U)\nsegment(T, V)\nsegment(S, T)\nsegment(U, V)\n```\n\nPeut-on utiliser le théorème de Thalès dans les triangles $RUV$ et $RST$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non, rien ne dit que les droites $(UV)$ et $(ST)$ sont parallèles\n- Non, les droites $(UV)$ et $(ST)$ ne sont pas parallèles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Oui à tort",
+							"message": "Le théorème de Thalès demande deux droites parallèles : la figure ne suffit pas, il faut que l'énoncé permette de le savoir."
+						},
+						{
+							"answer": "2",
+							"label": "Non parallèles à tort",
+							"message": "Relis l'énoncé : rien ne dit que ces droites se coupent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les angles $\\widehat{SRT}$ et $\\widehat{URV}$ sont opposés par le sommet : ils sont toujours égaux, même quand les droites $(UV)$ et $(ST)$ ne sont pas parallèles.",
+					"On ne peut pas utiliser le théorème."
+				]
+			},
+			"hint": "Les droites sont-elles parallèles ? Pense aux droites perpendiculaires à une même droite et aux paires d'angles."
+		},
+		{
+			"statement": "Les points $M$ et $N$ sont sur les segments $[AB]$ et $[AC]$ tracés ci-dessous. L'angle $\\widehat{ABC}$ mesure $84°$ et l'angle $\\widehat{AMN}$ est droit.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1, etiquette=\"bas-droite\")\nC = point(8.5, 5.6, etiquette=\"haut-droite\")\nM = point(1 + (0.6)*(8), 1 + (0.6)*(0), etiquette=\"bas\")\nN = point(5.8, 3.944, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\nangle(A, M, N, marque=\"carre\")\n```\n\nPeut-on utiliser le théorème de Thalès dans les triangles $AMN$ et $ABC$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non, rien ne dit que les droites $(MN)$ et $(BC)$ sont parallèles\n- Non, les droites $(MN)$ et $(BC)$ ne sont pas parallèles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Oui à tort",
+							"message": "Le théorème de Thalès demande deux droites parallèles : ici, l'énoncé permet de voir qu'elles ne le sont pas."
+						},
+						{
+							"answer": "1",
+							"label": "Rien ne le dit, à tort",
+							"message": "Relis l'énoncé : une information permet de savoir si ces droites sont parallèles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les angles $\\widehat{AMN}$ et $\\widehat{ABC}$ sont des angles correspondants.",
+					"L'un mesure $90°$ et l'autre $84°$ : ils ne sont pas égaux, donc $(MN)$ et $(BC)$ ne sont pas parallèles. On ne peut pas utiliser le théorème."
+				]
+			},
+			"hint": "Les droites sont-elles parallèles ? Pense aux droites perpendiculaires à une même droite et aux paires d'angles."
+		},
+		{
+			"statement": "Les droites $(AH)$ et $(CJ)$ ont le point $D$ en commun. L'angle $\\widehat{DAC}$ mesure $52°$ et l'angle $\\widehat{DHJ}$ mesure $49°$ (la figure n'est pas à l'échelle).\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (AH) et (CJ) sécantes en D, segments [AC] et [HJ].\n---\nD = point(5, 3.2, etiquette=\"droite\")\nA = point(3, 5.8, etiquette=\"haut-gauche\")\nC = point(7.6, 5.6, etiquette=\"haut-droite\")\nH = point(5 - (0.6)*(-2), 3.2 - (0.6)*(2.6), etiquette=\"bas-droite\")\nJ = point(5 - (0.6)*(2.6), 3.2 - (0.6)*(2.4), etiquette=\"bas-gauche\")\nsegment(A, H)\nsegment(C, J)\nsegment(A, C)\nsegment(H, J)\n```\n\nPeut-on utiliser le théorème de Thalès dans les triangles $DHJ$ et $DAC$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non, rien ne dit que les droites $(HJ)$ et $(AC)$ sont parallèles\n- Non, les droites $(HJ)$ et $(AC)$ ne sont pas parallèles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Oui à tort",
+							"message": "Le théorème de Thalès demande deux droites parallèles : ici, l'énoncé permet de voir qu'elles ne le sont pas."
+						},
+						{
+							"answer": "1",
+							"label": "Rien ne le dit, à tort",
+							"message": "Relis l'énoncé : une information permet de savoir si ces droites sont parallèles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les angles $\\widehat{DAC}$ et $\\widehat{DHJ}$ sont alternes-internes.",
+					"Ils ne sont pas égaux, donc $(HJ)$ et $(AC)$ ne sont pas parallèles : on ne peut pas utiliser le théorème."
+				]
+			},
+			"hint": "Les droites sont-elles parallèles ? Pense aux droites perpendiculaires à une même droite et aux paires d'angles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rien ne le dit, à tort",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : une information permet de savoir si ces droites sont parallèles."
+			}
+		},
+		{
+			"description": "Non parallèles à tort",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : ces droites sont bien parallèles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rien ne le dit, à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : une information permet de savoir si ces droites sont parallèles."
+			}
+		},
+		{
+			"description": "Non parallèles à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : ces droites sont bien parallèles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oui à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le théorème de Thalès demande deux droites parallèles : la figure ne suffit pas, il faut que l'énoncé permette de le savoir."
+			}
+		},
+		{
+			"description": "Non parallèles à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : rien ne dit que ces droites se coupent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oui à tort",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le théorème de Thalès demande deux droites parallèles : la figure ne suffit pas, il faut que l'énoncé permette de le savoir."
+			}
+		},
+		{
+			"description": "Non parallèles à tort",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : rien ne dit que ces droites se coupent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oui à tort",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le théorème de Thalès demande deux droites parallèles : ici, l'énoncé permet de voir qu'elles ne le sont pas."
+			}
+		},
+		{
+			"description": "Rien ne le dit, à tort",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : une information permet de savoir si ces droites sont parallèles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oui à tort",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le théorème de Thalès demande deux droites parallèles : ici, l'énoncé permet de voir qu'elles ne le sont pas."
+			}
+		},
+		{
+			"description": "Rien ne le dit, à tort",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : une information permet de savoir si ces droites sont parallèles."
+			}
+		}
+	]
+}

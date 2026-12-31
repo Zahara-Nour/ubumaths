@@ -1,0 +1,495 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Calculer une longueur quand un côté n'est pas donné : cas 2",
+	"description": "Papillon, une soustraction d'abord.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les droites $(BM)$ et $(CN)$ ont le point $A$ en commun. Les droites $(MN)$ et $(BC)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3.3, etiquette=\"bas\")\nB = point(1.4, 1, etiquette=\"bas-gauche\")\nC = point(2, 5.4, etiquette=\"haut-gauche\")\nM = point(5 - ({{p}}/{{eval:(t-p)}})*(-3.6), 3.3 - ({{p}}/{{eval:(t-p)}})*(-2.3), etiquette=\"haut-droite\")\nN = point(5 - ({{p}}/{{eval:(t-p)}})*(-3), 3.3 - ({{p}}/{{eval:(t-p)}})*(2.1), etiquette=\"bas-droite\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{cm}$ et $MB={{t}}~\\unit{cm}$\n- $BC={{s}}~\\unit{cm}$\n\n$MN=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "5..16"
+				},
+				{
+					"name": "s",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [
+				"t-p > p",
+				"p/(t-p) >= 0.3",
+				"p/(t-p) <= 0.8",
+				"t <= 16",
+				"(s)/((t-p)) >= 0.5",
+				"(s)/((t-p)) <= 1.3",
+				"s != t",
+				"s != p",
+				"round(100*(s*p/(t-p))) == 100*(s*p/(t-p))",
+				"abs((s*p/(t-p))-(s*p/t)) > 0.02",
+				"abs((s*p/(t-p))-(s*p/(t+p))) > 0.02",
+				"abs((s*p/(t-p))-(s*(t-p)/p)) > 0.02",
+				"abs((s*p/t)-(s*p/(t+p))) > 0.02",
+				"abs((s*p/t)-(s*(t-p)/p)) > 0.02",
+				"abs((s*p/(t+p))-(s*(t-p)/p)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*p/(t-p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(s*p/t))/100;d}}",
+							"label": "Droite entière prise pour un côté",
+							"message": "MB n'est pas un côté du triangle ABC : enlève d'abord AM pour trouver AB."
+						},
+						{
+							"answer": "{{eval:round(100*(s*p/(t+p)))/100;d}}",
+							"label": "Addition au lieu d'une soustraction",
+							"message": "A est entre M et B : pour trouver AB, il faut enlever AM à MB, pas l'ajouter."
+						},
+						{
+							"answer": "{{eval:round(100*(s*(t-p)/p))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers : le résultat devrait être plus petit que le côté correspondant du grand triangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ est entre $M$ et $B$, donc $AB=MB-AM={{t}}-{{p}}={{eval:t-p}}~\\unit{cm}$.",
+					"D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$ (les droites $(MN)$ et $(BC)$ sont parallèles).",
+					"$MN=\\dfrac{{{p}}\\times{{s}}}{{{eval:(t-p)}}}={{eval:s*p/(t-p);d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Un côté du grand triangle n'est pas donné. Commence par le calculer avec les deux longueurs portées par la même droite."
+		},
+		{
+			"statement": "Les droites $(SU)$ et $(TV)$ ont le point $R$ en commun. Les droites $(UV)$ et $(ST)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (SU) et (TV) sécantes en R, segments [ST] et [UV].\n---\nR = point(5, 3.2, etiquette=\"droite\")\nS = point(3, 5.8, etiquette=\"haut-gauche\")\nT = point(7.6, 5.6, etiquette=\"haut-droite\")\nU = point(5 - ({{p}}/{{eval:(t-p)}})*(-2), 3.2 - ({{p}}/{{eval:(t-p)}})*(2.6), etiquette=\"bas-droite\")\nV = point(5 - ({{p}}/{{eval:(t-p)}})*(2.6), 3.2 - ({{p}}/{{eval:(t-p)}})*(2.4), etiquette=\"bas-gauche\")\nsegment(S, U)\nsegment(T, V)\nsegment(S, T)\nsegment(U, V)\n```\n\nOn connaît ces longueurs :\n\n- $RU={{p}}~\\unit{cm}$ et $US={{t}}~\\unit{cm}$\n- $RT={{s}}~\\unit{cm}$\n\n$RV=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "5..16"
+				},
+				{
+					"name": "s",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [
+				"t-p > p",
+				"p/(t-p) >= 0.3",
+				"p/(t-p) <= 0.8",
+				"t <= 16",
+				"(s)/((t-p)) >= 0.5",
+				"(s)/((t-p)) <= 1.3",
+				"s != t",
+				"s != p",
+				"round(100*(s*p/(t-p))) == 100*(s*p/(t-p))",
+				"abs((s*p/(t-p))-(s*p/t)) > 0.02",
+				"abs((s*p/(t-p))-(s*p/(t+p))) > 0.02",
+				"abs((s*p/(t-p))-(s*(t-p)/p)) > 0.02",
+				"abs((s*p/t)-(s*p/(t+p))) > 0.02",
+				"abs((s*p/t)-(s*(t-p)/p)) > 0.02",
+				"abs((s*p/(t+p))-(s*(t-p)/p)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*p/(t-p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(s*p/t))/100;d}}",
+							"label": "Droite entière prise pour un côté",
+							"message": "US n'est pas un côté du triangle RST : enlève d'abord RU pour trouver RS."
+						},
+						{
+							"answer": "{{eval:round(100*(s*p/(t+p)))/100;d}}",
+							"label": "Addition au lieu d'une soustraction",
+							"message": "R est entre U et S : pour trouver RS, il faut enlever RU à US, pas l'ajouter."
+						},
+						{
+							"answer": "{{eval:round(100*(s*(t-p)/p))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers : le résultat devrait être plus petit que le côté correspondant du grand triangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$R$ est entre $U$ et $S$, donc $RS=US-RU={{t}}-{{p}}={{eval:t-p}}~\\unit{cm}$.",
+					"D'après le théorème de Thalès : $\\dfrac{RU}{RS} = \\dfrac{RV}{RT}$ (les droites $(UV)$ et $(ST)$ sont parallèles).",
+					"$RV=\\dfrac{{{p}}\\times{{s}}}{{{eval:(t-p)}}}={{eval:s*p/(t-p);d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Un côté du grand triangle n'est pas donné. Commence par le calculer avec les deux longueurs portées par la même droite."
+		},
+		{
+			"statement": "Les droites $(KF)$ et $(LG)$ ont le point $O$ en commun. Les droites $(FG)$ et $(KL)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (KF) et (LG) sécantes en O, segments [KL] et [FG].\n---\nO = point(5, 3.3, etiquette=\"haut\")\nK = point(9.2, 1.2, etiquette=\"bas-droite\")\nL = point(8.4, 5.8, etiquette=\"haut-droite\")\nF = point(5 - ({{p}}/{{eval:(t-p)}})*(4.2), 3.3 - ({{p}}/{{eval:(t-p)}})*(-2.1), etiquette=\"haut-gauche\")\nG = point(5 - ({{p}}/{{eval:(t-p)}})*(3.4), 3.3 - ({{p}}/{{eval:(t-p)}})*(2.5), etiquette=\"bas-gauche\")\nsegment(K, F)\nsegment(L, G)\nsegment(K, L)\nsegment(F, G)\n```\n\nOn connaît ces longueurs :\n\n- $OF={{p}}~\\unit{cm}$ et $FK={{t}}~\\unit{cm}$\n- $KL={{s}}~\\unit{cm}$\n\n$FG=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "5..16"
+				},
+				{
+					"name": "s",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [
+				"t-p > p",
+				"p/(t-p) >= 0.3",
+				"p/(t-p) <= 0.8",
+				"t <= 16",
+				"(s)/((t-p)) >= 0.5",
+				"(s)/((t-p)) <= 1.3",
+				"s != t",
+				"s != p",
+				"round(100*(s*p/(t-p))) == 100*(s*p/(t-p))",
+				"abs((s*p/(t-p))-(s*p/t)) > 0.02",
+				"abs((s*p/(t-p))-(s*p/(t+p))) > 0.02",
+				"abs((s*p/(t-p))-(s*(t-p)/p)) > 0.02",
+				"abs((s*p/t)-(s*p/(t+p))) > 0.02",
+				"abs((s*p/t)-(s*(t-p)/p)) > 0.02",
+				"abs((s*p/(t+p))-(s*(t-p)/p)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*p/(t-p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(s*p/t))/100;d}}",
+							"label": "Droite entière prise pour un côté",
+							"message": "FK n'est pas un côté du triangle OKL : enlève d'abord OF pour trouver OK."
+						},
+						{
+							"answer": "{{eval:round(100*(s*p/(t+p)))/100;d}}",
+							"label": "Addition au lieu d'une soustraction",
+							"message": "O est entre F et K : pour trouver OK, il faut enlever OF à FK, pas l'ajouter."
+						},
+						{
+							"answer": "{{eval:round(100*(s*(t-p)/p))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers : le résultat devrait être plus petit que le côté correspondant du grand triangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est entre $F$ et $K$, donc $OK=FK-OF={{t}}-{{p}}={{eval:t-p}}~\\unit{cm}$.",
+					"D'après le théorème de Thalès : $\\dfrac{OF}{OK} = \\dfrac{FG}{KL}$ (les droites $(FG)$ et $(KL)$ sont parallèles).",
+					"$FG=\\dfrac{{{p}}\\times{{s}}}{{{eval:(t-p)}}}={{eval:s*p/(t-p);d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Un côté du grand triangle n'est pas donné. Commence par le calculer avec les deux longueurs portées par la même droite."
+		},
+		{
+			"statement": "Les droites $(AH)$ et $(CJ)$ ont le point $D$ en commun. Les droites $(HJ)$ et $(AC)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (AH) et (CJ) sécantes en D, segments [AC] et [HJ].\n---\nD = point(5, 3.4, etiquette=\"droite\")\nA = point(2.2, 0.8, etiquette=\"bas-gauche\")\nC = point(7.4, 1, etiquette=\"bas-droite\")\nH = point(5 - ({{p}}/{{eval:(t-p)}})*(-2.8), 3.4 - ({{p}}/{{eval:(t-p)}})*(-2.6), etiquette=\"haut-droite\")\nJ = point(5 - ({{p}}/{{eval:(t-p)}})*(2.4), 3.4 - ({{p}}/{{eval:(t-p)}})*(-2.4), etiquette=\"haut-gauche\")\nsegment(A, H)\nsegment(C, J)\nsegment(A, C)\nsegment(H, J)\n```\n\nOn connaît ces longueurs :\n\n- $DH={{p}}~\\unit{cm}$ et $HA={{t}}~\\unit{cm}$\n- $DC={{s}}~\\unit{cm}$\n\n$DJ=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "5..16"
+				},
+				{
+					"name": "s",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [
+				"t-p > p",
+				"p/(t-p) >= 0.3",
+				"p/(t-p) <= 0.8",
+				"t <= 16",
+				"(s)/((t-p)) >= 0.5",
+				"(s)/((t-p)) <= 1.3",
+				"s != t",
+				"s != p",
+				"round(100*(s*p/(t-p))) == 100*(s*p/(t-p))",
+				"abs((s*p/(t-p))-(s*p/t)) > 0.02",
+				"abs((s*p/(t-p))-(s*p/(t+p))) > 0.02",
+				"abs((s*p/(t-p))-(s*(t-p)/p)) > 0.02",
+				"abs((s*p/t)-(s*p/(t+p))) > 0.02",
+				"abs((s*p/t)-(s*(t-p)/p)) > 0.02",
+				"abs((s*p/(t+p))-(s*(t-p)/p)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*p/(t-p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(s*p/t))/100;d}}",
+							"label": "Droite entière prise pour un côté",
+							"message": "HA n'est pas un côté du triangle DAC : enlève d'abord DH pour trouver DA."
+						},
+						{
+							"answer": "{{eval:round(100*(s*p/(t+p)))/100;d}}",
+							"label": "Addition au lieu d'une soustraction",
+							"message": "D est entre H et A : pour trouver DA, il faut enlever DH à HA, pas l'ajouter."
+						},
+						{
+							"answer": "{{eval:round(100*(s*(t-p)/p))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers : le résultat devrait être plus petit que le côté correspondant du grand triangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D$ est entre $H$ et $A$, donc $DA=HA-DH={{t}}-{{p}}={{eval:t-p}}~\\unit{cm}$.",
+					"D'après le théorème de Thalès : $\\dfrac{DH}{DA} = \\dfrac{DJ}{DC}$ (les droites $(HJ)$ et $(AC)$ sont parallèles).",
+					"$DJ=\\dfrac{{{p}}\\times{{s}}}{{{eval:(t-p)}}}={{eval:s*p/(t-p);d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Un côté du grand triangle n'est pas donné. Commence par le calculer avec les deux longueurs portées par la même droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"t": "8",
+				"s": "6"
+			},
+			"answers": ["3.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite entière prise pour un côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"t": "8",
+				"s": "6"
+			},
+			"answers": ["2.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "MB n'est pas un côté du triangle ABC : enlève d'abord AM pour trouver AB."
+			}
+		},
+		{
+			"description": "Addition au lieu d'une soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"t": "8",
+				"s": "6"
+			},
+			"answers": ["1.64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "A est entre M et B : pour trouver AB, il faut enlever AM à MB, pas l'ajouter."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"t": "8",
+				"s": "6"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers : le résultat devrait être plus petit que le côté correspondant du grand triangle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "14",
+				"s": "8"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite entière prise pour un côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "14",
+				"s": "8"
+			},
+			"answers": ["2.29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "US n'est pas un côté du triangle RST : enlève d'abord RU pour trouver RS."
+			}
+		},
+		{
+			"description": "Addition au lieu d'une soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "14",
+				"s": "8"
+			},
+			"answers": ["1.78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "R est entre U et S : pour trouver RS, il faut enlever RU à US, pas l'ajouter."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "14",
+				"s": "8"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers : le résultat devrait être plus petit que le côté correspondant du grand triangle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"t": "7",
+				"s": "6"
+			},
+			"answers": ["2.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite entière prise pour un côté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"t": "7",
+				"s": "6"
+			},
+			"answers": ["1.71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "FK n'est pas un côté du triangle OKL : enlève d'abord OF pour trouver OK."
+			}
+		},
+		{
+			"description": "Addition au lieu d'une soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"t": "7",
+				"s": "6"
+			},
+			"answers": ["1.33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "O est entre F et K : pour trouver OK, il faut enlever OF à FK, pas l'ajouter."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"t": "7",
+				"s": "6"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers : le résultat devrait être plus petit que le côté correspondant du grand triangle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "5",
+				"t": "13",
+				"s": "10"
+			},
+			"answers": ["6.25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite entière prise pour un côté",
+			"variationIndex": 3,
+			"variables": {
+				"p": "5",
+				"t": "13",
+				"s": "10"
+			},
+			"answers": ["3.85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "HA n'est pas un côté du triangle DAC : enlève d'abord DH pour trouver DA."
+			}
+		},
+		{
+			"description": "Addition au lieu d'une soustraction",
+			"variationIndex": 3,
+			"variables": {
+				"p": "5",
+				"t": "13",
+				"s": "10"
+			},
+			"answers": ["2.78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "D est entre H et A : pour trouver DA, il faut enlever DH à HA, pas l'ajouter."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 3,
+			"variables": {
+				"p": "5",
+				"t": "13",
+				"s": "10"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers : le résultat devrait être plus petit que le côté correspondant du grand triangle."
+			}
+		}
+	]
+}
