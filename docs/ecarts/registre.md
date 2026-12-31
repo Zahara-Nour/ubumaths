@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V450 · L288 · M85 · C72 · D67 · T63 · E128
+Derniers numéros : V451 · L288 · M85 · C72 · D67 · T63 · E128
 
 ## Écarts
 
@@ -960,3 +960,4 @@ Derniers numéros : V450 · L288 · M85 · C72 · D67 · T63 · E128
 - V448 · bug visible · questions · Bloc associer au geste « relier » (défaut), au verso d'une flash-card : les traits de la réponse relient les mauvaises cases. Cause probable : measure() (AssocierRelier.svelte) lit les points par getBoundingClientRect pendant que la carte est retournée (abscisses en miroir), et rien ne remesure ensuite. 11 modèles publiés utilisent ce geste ; « geste: étiquettes » ne trace pas de trait. À voir : aperçu admin d'un tel modèle, flash-card, retourner la carte. Vu en local le 2026-12-31, lot objectifs-3e-thales · preuve : à la main · à faire
 - V449 · bug visible · questions · `create-questions.ts --mettre-a-jour` ne compare ni n'écrit `exercise_instruction` : la consigne changée d'un brouillon reste l'ancienne en base, sans message (pour le voir : ajouter une `exerciseInstruction` au fichier d'un brouillon local, lancer `--publier --mettre-a-jour`, la colonne reste nulle) · preuve : à la main · à faire
 - V450 · bug visible · questions · Modèle publié « Simplifier un quotient d'expressions littérales » (3e, 9282919f) : l'énoncé dit qu'une fraction encore simplifiable « est refusée », mais 6x/2 et 4b/6 donnent des points partiels (unoptimal_form) · preuve : à la main · à faire
+- V451 · bug visible · questions · Carte de correction, réponse fausse à une case « vecteur » : la solution encadrée s'affiche sur une ligne, (123), au lieu d'une colonne 1, 2, 3 ; le dos de la flash-card, sans cadre, est juste. Vu le 2026-12-31 sur /dev/correction-simple (Chrome, ordinateur) ; piste : pmatrix dans le cadre mesuré (framedLatex) dans un aligned, matrices sans doute aussi · preuve : à la main · à faire
