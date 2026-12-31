@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : liste de 27 objectifs validée ; paquets des groupes 1 à 3 validés, ceux du groupe 4 (objectifs 16 à 22) proposés.
-- **Prochaine action** : étape 2, paquets du groupe 5 (objectifs 23 à 27), une fois le groupe 4 validé.
-- **En attente de David** : valider les paquets du groupe 4 (étape 2).
+- **État** : liste de 27 objectifs validée ; paquets des groupes 1 à 4 validés, ceux du groupe 5 (objectifs 23 à 27) proposés.
+- **Prochaine action** : étape 3, écrire les modèles neufs groupe par groupe, une fois le groupe 5 validé.
+- **En attente de David** : valider les paquets du groupe 5 (étape 2).
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite`.
 
@@ -163,7 +163,7 @@ vN = variation N du modèle publié, comptée à partir de 1.
     - Me tester, **2 à créer**, loi non donnée, sans indice : arrivée au hasard et plusieurs passages de bus (réunion de deux
       intervalles) ; l'attente moyenne est donnée, l'élève retrouve l'intervalle puis calcule une probabilité.
 
-**Loi exponentielle : proposé le 2026-12-31, à valider.** 10 modèles neufs.
+**Loi exponentielle : validé par David le 2026-12-31.** 10 modèles neufs.
 
 16. Trouver le paramètre d'une loi exponentielle à partir de sa densité ou de sa courbe
     - M'entraîner : `ee932813`.
@@ -187,3 +187,27 @@ vN = variation N du modèle publié, comptée à partir de 1.
 22. Retrouver le paramètre d'une loi exponentielle quand on connait la durée moyenne
     - M'entraîner : `01a856f8` ; le modèle neuf commun avec l'objectif 21.
     - Me tester, **1 à créer**, sans indice, piège de λ = E(X).
+
+**Durées de vie et absence de mémoire : proposé le 2026-12-31, à valider.** 13 modèles neufs.
+
+23. Retrouver le paramètre d'une loi exponentielle quand on connait une probabilité
+    - M'entraîner : `01a856f8`.
+    - Me tester, **2 à créer**, sans indice : la probabilité de fonctionner encore est donnée, piège du signe ; celle de tomber en
+      panne avant t est donnée, piège du « 1 − » oublié.
+24. Trouver la durée au bout de laquelle une probabilité atteint une valeur donnée
+    - M'entraîner : `01a856f8` ; une valeur autre que 1/2, avec coup de pouce (**à créer**).
+    - Me tester, **2 à créer** : demi-vie ou durée médiane, piège de la moyenne ; autre valeur, comme « 10 % des appareils en panne ».
+25. Calculer la probabilité de durer encore, quand on sait que l'appareil fonctionne déjà depuis un certain temps
+    - M'entraîner : `b49baba0`, `88202a40` (sans indice) ; un calcul avec coup de pouce (**à créer**).
+    - Me tester, **1 à créer** : situation concrète, notation non donnée, piège de P(X > s + t).
+26. Choisir entre une loi uniforme, une loi exponentielle ou aucune des deux
+    - M'entraîner, **1 à créer**, avec coup de pouce : aucun modèle publié ne le travaille.
+    - Me tester, **3 à créer**, même question et mêmes choix : uniforme ; exponentielle ; aucune des deux.
+27. Résoudre un problème concret de durée de vie avec une loi exponentielle
+    - M'entraîner : `01a856f8`.
+    - Me tester, **2 à créer**, en deux étapes, sans indice : la durée moyenne est donnée, calculer la part d'appareils en panne
+      pendant la garantie ; une probabilité est donnée, en calculer une autre.
+
+Écartés des paquets : les cartes de cours et les simulations en Python (`2bf630e5`, `48bbed24`, `b107cbf1`, `c1e35c06`, `727bbce8`).
+
+Total : 55 modèles neufs (13, 9, 10, 10 et 13).
