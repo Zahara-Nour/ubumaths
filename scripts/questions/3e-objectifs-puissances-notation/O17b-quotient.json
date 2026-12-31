@@ -1,0 +1,290 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Calculer un produit ou un quotient en notation scientifique : cas 2",
+	"description": "Quotient, nombre devant à corriger.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Donne le résultat en notation scientifique.\n\n$$\\dfrac{ {{a;d}}\\times10^{ {{m}} } }{ {{b}}\\times10^{ {{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:b*c/10"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"b*c >= 10",
+				"(m-n-1) - (m-n) != 0",
+				"(m-n-1) - (m-n+1) != 0",
+				"(m-n-1) - (m+n-1) != 0",
+				"(m-n) - (m-n+1) != 0",
+				"(m-n) - (m+n-1) != 0",
+				"(m-n+1) - (m+n-1) != 0",
+				"(m-n-1) != 0",
+				"(m-n-1) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ {{eval:m-n-1}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ {{eval:m-n}} }",
+							"label": "Exposant pas corrigé",
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+						},
+						{
+							"answer": "{{c}}\\times10^{ {{eval:m-n+1}} }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+						},
+						{
+							"answer": "{{c}}\\times10^{ {{eval:m+n-1}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient de puissances de dix, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a;d}} }{ {{b}} }={{eval:c/10;d}}$ et $\\dfrac{ 10^{ {{m}} } }{ 10^{ {{n}} } }=10^{ {{eval:m-n}} }$.",
+					"${{eval:c/10;d}}={{c}}\\times10^{ -1 }$, donc l'exposant diminue de $1$.",
+					"La notation scientifique est ${{c}}\\times10^{ {{eval:m-n-1}} }$."
+				]
+			},
+			"hint": "Divise les nombres devant, puis les puissances de $10$. Le nombre devant est-il au moins égal à $1$ ?"
+		},
+		{
+			"statement": "Donne le résultat en notation scientifique.\n\n$$\\dfrac{ {{a;d}}\\times10^{ {{m}} } }{ {{b}}\\times10^{ {{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:b*c/10"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "-6..-2"
+				}
+			],
+			"conditions": [
+				"b*c >= 10",
+				"(m-n-1) - (m-n) != 0",
+				"(m-n-1) - (m-n+1) != 0",
+				"(m-n-1) - (m+n-1) != 0",
+				"(m-n) - (m-n+1) != 0",
+				"(m-n) - (m+n-1) != 0",
+				"(m-n+1) - (m+n-1) != 0",
+				"(m-n-1) != 0",
+				"(m-n-1) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ {{eval:m-n-1}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ {{eval:m-n}} }",
+							"label": "Exposant pas corrigé",
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+						},
+						{
+							"answer": "{{c}}\\times10^{ {{eval:m-n+1}} }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+						},
+						{
+							"answer": "{{c}}\\times10^{ {{eval:m+n-1}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient de puissances de dix, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a;d}} }{ {{b}} }={{eval:c/10;d}}$ et $\\dfrac{ 10^{ {{m}} } }{ 10^{ {{n}} } }=10^{ {{eval:m-n}} }$.",
+					"${{eval:c/10;d}}={{c}}\\times10^{ -1 }$, donc l'exposant diminue de $1$.",
+					"La notation scientifique est ${{c}}\\times10^{ {{eval:m-n-1}} }$."
+				]
+			},
+			"hint": "Divise les nombres devant, puis les puissances de $10$. Le nombre devant est-il au moins égal à $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"c": "5",
+				"m": "2",
+				"n": "5",
+				"a": "3"
+			},
+			"answers": ["5\\times10^{ -4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"c": "5",
+				"m": "2",
+				"n": "5",
+				"a": "3"
+			},
+			"answers": ["5\\times10^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"c": "5",
+				"m": "2",
+				"n": "5",
+				"a": "3"
+			},
+			"answers": ["5\\times10^{ -2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"c": "5",
+				"m": "2",
+				"n": "5",
+				"a": "3"
+			},
+			"answers": ["5\\times10^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances de dix, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"m": "3",
+				"n": "-4",
+				"a": "1.2"
+			},
+			"answers": ["3\\times10^{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"m": "3",
+				"n": "-4",
+				"a": "1.2"
+			},
+			"answers": ["3\\times10^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"m": "3",
+				"n": "-4",
+				"a": "1.2"
+			},
+			"answers": ["3\\times10^{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"m": "3",
+				"n": "-4",
+				"a": "1.2"
+			},
+			"answers": ["3\\times10^{ -2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances de dix, on soustrait les exposants."
+			}
+		}
+	]
+}

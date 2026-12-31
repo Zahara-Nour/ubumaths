@@ -1,0 +1,177 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Calculer une puissance d'exposant −1 : cas 1",
+	"description": "Inverse d'un nombre entier.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$${{a}}^{ -1 }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ 1 }{ {{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}",
+							"label": "Opposé au lieu d'inverse",
+							"message": "L'exposant moins un donne l'inverse, pas l'opposé."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Exposant ignoré",
+							"message": "L'exposant est négatif : il faut prendre l'inverse."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}^{ -1 }$ est l'inverse de ${{a}}$.",
+					"${{a}}\\times\\dfrac{1}{ {{a}} }=1$, donc ${{a}}^{ -1 }=\\dfrac{1}{ {{a}} }$."
+				]
+			},
+			"hint": "Un nombre à la puissance $-1$ est son inverse : par quoi le multiplier pour obtenir $1$ ?"
+		},
+		{
+			"statement": "$$(-{{a}})^{ -1 }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ 1 }{ {{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Opposé au lieu d'inverse",
+							"message": "L'exposant moins un donne l'inverse, pas l'opposé."
+						},
+						{
+							"answer": "\\frac{ 1 }{ {{a}} }",
+							"label": "Erreur de signe",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "-{{a}}",
+							"label": "Exposant ignoré",
+							"message": "L'exposant est négatif : il faut prendre l'inverse."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-{{a}})^{ -1 }$ est l'inverse de $-{{a}}$ : il est négatif.",
+					"$(-{{a}})^{ -1 }=-\\dfrac{1}{ {{a}} }$."
+				]
+			},
+			"hint": "Un nombre à la puissance $-1$ est son inverse : par quoi le multiplier pour obtenir $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\frac{ 1 }{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé au lieu d'inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant moins un donne l'inverse, pas l'opposé."
+			}
+		},
+		{
+			"description": "Exposant ignoré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : il faut prendre l'inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-\\frac{ 1 }{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé au lieu d'inverse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant moins un donne l'inverse, pas l'opposé."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{ 1 }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Exposant ignoré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : il faut prendre l'inverse."
+			}
+		}
+	]
+}

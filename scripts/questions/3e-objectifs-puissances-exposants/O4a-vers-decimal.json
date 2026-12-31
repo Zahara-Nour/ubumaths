@@ -1,0 +1,187 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Puissance de 10 d'exposant négatif et écriture décimale : cas 1",
+	"description": "De la puissance de 10 à l'écriture décimale.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne l'écriture décimale.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$$10^{ -{{n}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10^(-n);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10^(-n-1);d}}",
+							"label": "Un zéro de trop",
+							"message": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+						},
+						{
+							"answer": "{{eval:10^(1-n);d}}",
+							"label": "Un zéro de moins",
+							"message": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+						},
+						{
+							"answer": "{{eval:-10^n}}",
+							"label": "Opposé au lieu d'inverse",
+							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+						},
+						{
+							"answer": "{{eval:10^n}}",
+							"label": "Signe de l'exposant oublié",
+							"message": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{ -{{n}} }=\\dfrac{ 1 }{ 10^{ {{n}} } }$.",
+					"Le chiffre $1$ est à la ${{n}}$ᵉ place après la virgule : $10^{ -{{n}} }={{eval:10^(-n);d}}$."
+				]
+			},
+			"hint": "Écris $10^{ -{{n}} }$ comme une fraction, puis place le chiffre $1$ après la virgule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["0.0001"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["0.00001"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+			}
+		},
+		{
+			"description": "Un zéro de moins",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["0.001"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+			}
+		},
+		{
+			"description": "Opposé au lieu d'inverse",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["-10000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+			}
+		},
+		{
+			"description": "Signe de l'exposant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["10000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0.01"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0.001"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+			}
+		},
+		{
+			"description": "Un zéro de moins",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte les chiffres après la virgule : il y en a autant que l'indique l'exposant."
+			}
+		},
+		{
+			"description": "Opposé au lieu d'inverse",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["-100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+			}
+		},
+		{
+			"description": "Signe de l'exposant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+			}
+		}
+	]
+}
