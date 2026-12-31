@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$f$ est la fonction définie sur $[{{a}}\\,;{{b}}]$ par $f(x)=kx^2$, avec $k>0$.\n\n$f$ est une densité de probabilité quand $k=?$. Donne la valeur exacte.",
+			"statement": "$f$ est la fonction définie sur $[{{a}}\\,;{{b}}]$ par $f(x)=kx^2$, avec $k>0$.\n\nDonne la valeur exacte. $f$ est une densité de probabilité quand $k=?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -65,7 +65,7 @@
 			"hint": "Calcule l'intégrale de $f$ en gardant la lettre $k$. Attention à la borne du bas."
 		},
 		{
-			"statement": "$f$ est la fonction définie sur $[{{a}}\\,;{{b}}]$ par $f(x)=\\dfrac{ k }{ x^2 }$, avec $k>0$.\n\n$f$ est une densité de probabilité quand $k=?$. Donne la valeur exacte.",
+			"statement": "$f$ est la fonction définie sur $[{{a}}\\,;{{b}}]$ par $f(x)=\\dfrac{ k }{ x^2 }$, avec $k>0$.\n\nDonne la valeur exacte. $f$ est une densité de probabilité quand $k=?$.",
 			"variables": [
 				{
 					"name": "a",

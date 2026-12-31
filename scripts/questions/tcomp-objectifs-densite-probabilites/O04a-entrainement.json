@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$X$ prend ses valeurs dans $[0\\,;{{b}}]$. Sa densité $f$ est constante, égale à $\\dfrac{ 1 }{ {{b}} }$.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.05 ; {{eval:1/b+0.1;d}}\ngrille: 1 ; {{eval:1/b;d}}\nf(x) = 1/{{b}} sur [0 ; {{b}}]   bleu   nom=C_f\naire: f ; {{c}} ; {{t}}\ntaille: moyenne\ndescription: Droite horizontale à la hauteur 1/{{b}}, rectangle colorié entre {{c}} et {{t}}.\n```\n\nDonne la valeur exacte. $P({{c}}\\leqslant X\\leqslant {{t}})=?$",
+			"statement": "$X$ prend ses valeurs dans $[0\\,;{{b}}]$. Sa densité $f$ vaut $\\dfrac{ 1 }{ {{b}} }$ sur tout cet intervalle.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.05 ; {{eval:1/b+0.1;d}}\ngrille: 1 ; {{eval:1/b;d}}\nf(x) = 1/{{b}} sur [0 ; {{b}}]   bleu   nom=C_f\naire: f ; {{c}} ; {{t}}\ntaille: moyenne\ndescription: Droite horizontale à la hauteur 1/{{b}}, rectangle colorié entre {{c}} et {{t}}.\n```\n\nDonne la valeur exacte. $P({{c}}\\leqslant X\\leqslant {{t}})=?$",
 			"variables": [
 				{
 					"name": "b",

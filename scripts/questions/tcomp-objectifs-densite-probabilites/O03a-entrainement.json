@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$f$ est la fonction définie sur $[0\\,;{{a}}]$ par $f(x)=kx$, avec $k>0$.\n\n$f$ est une densité de probabilité quand $k=?$. Donne la valeur exacte.",
+			"statement": "$f$ est la fonction définie sur $[0\\,;{{a}}]$ par $f(x)=kx$, avec $k>0$.\n\nDonne la valeur exacte. $f$ est une densité de probabilité quand $k=?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -61,7 +61,7 @@
 			"hint": "Calcule l'intégrale de $f$ en gardant la lettre $k$, puis écris qu'elle vaut $1$."
 		},
 		{
-			"statement": "$f$ est la fonction définie sur $[0\\,;{{a}}]$ par $f(x)=kx^2$, avec $k>0$.\n\n$f$ est une densité de probabilité quand $k=?$. Donne la valeur exacte.",
+			"statement": "$f$ est la fonction définie sur $[0\\,;{{a}}]$ par $f(x)=kx^2$, avec $k>0$.\n\nDonne la valeur exacte. $f$ est une densité de probabilité quand $k=?$.",
 			"variables": [
 				{
 					"name": "a",

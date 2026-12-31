@@ -10,10 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : liste de 27 objectifs validée ; paquets des cinq groupes validés (55 modèles neufs) ; aucun modèle neuf écrit.
-- **Prochaine action** : étape 3, écrire les modèles neufs groupe par groupe.
-- **En attente de David** : rien.
-- **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place.
+- **État** : liste de 27 objectifs validée ; paquets des cinq groupes validés ; les 55 modèles neufs sont écrits et contrôlés, pas encore en prod.
+- **Prochaine action** : après la création des brouillons, commiter les `id`, écrire la migration de rangement, ouvrir la PR.
+- **En attente de David** : lancer la création des 55 brouillons (commande à l'étape 3).
+- **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place. Une fois les `id` écrits,
+  corriger le JSON à la main : `g*.py` et `tour.sh` les effaceraient.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
@@ -211,3 +212,22 @@ vN = variation N du modèle publié, comptée à partir de 1.
 Écartés des paquets : les cartes de cours et les simulations en Python (`2bf630e5`, `48bbed24`, `b107cbf1`, `c1e35c06`, `727bbce8`).
 
 Total : 55 modèles neufs (13, 9, 10, 10 et 13).
+
+## Étape 3 : les modèles neufs (2026-12-31)
+
+Dossiers `scripts/questions/tcomp-objectifs-densite-…` : `probabilites` (13 : n° 1 à 5), `repartition` (9 : n° 6 à 9),
+`uniforme` (10 : n° 10 à 15), `exponentielle` (10 : n° 16 à 22) et `durees` (13 : n° 23 à 27), écrits par `g1.py` à `g5.py`
+([dossier](questions/objectifs-tcomp-densite/)).
+
+- Specs vertes ; simulation de création en prod : 55 à créer, 0 refus.
+- Essai en base locale : les 133 variations vues au format iPhone, énoncé et correction, sur un tirage chacune ; aucune correction
+  trop large (440 mesures, puis 72 après retouche). La sonde de largeur n'a pas été éprouvée sur un défaut connu.
+- Les réponses n'ont pas été tapées à l'écran : elles sont jugées par les specs. Coups de pouce non vus à l'écran.
+- Corrigé après avoir vu l'écran : consigne placée après la case (O03), graduations 0,111111 et point isolé (O04), égalités
+  « 7/11 = 7/11 » (O12, O15), heures coupées en bout de ligne (O15, O26b).
+
+Création des brouillons, par David, depuis ce worktree :
+
+```bash
+cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-densite && for d in probabilites repartition uniforme exponentielle durees; do pnpm tsx scripts/create-questions.ts --dir scripts/questions/tcomp-objectifs-densite-$d --publier || break; done
+```

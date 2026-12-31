@@ -101,7 +101,7 @@
 			"correction": {
 				"steps": [
 					"Le retard suit une loi uniforme sur $[0\\,;b]$, avec $\\dfrac{ b }{ 2 }={{m}}$, donc $b={{eval:2*m}}$",
-					"$\\dfrac{ {{t}} }{ {{eval:2*m}} }={{eval:t/(2*m)}}$"
+					"$\\dfrac{ {{eval:t}} }{ {{eval:2*m}} }{{if:gcd(t,2*m)>1|={{eval:(t)/(2*m)}}|}}$"
 				]
 			},
 			"hint": "L'attente moyenne est le milieu de l'intervalle des attentes possibles : quelle est l'attente la plus longue ?"

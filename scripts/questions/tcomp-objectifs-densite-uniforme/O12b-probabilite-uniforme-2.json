@@ -62,7 +62,7 @@
 			"correction": {
 				"steps": [
 					"$X$ est entre ${{a}}$ et ${{c}}$ : la longueur est ${{eval:c-a}}$, sur une longueur totale de ${{eval:b-a}}$",
-					"$P(X\\leqslant {{c}})=\\dfrac{ {{eval:c-a}} }{ {{eval:b-a}} }={{eval:(c-a)/(b-a)}}$"
+					"$P(X\\leqslant {{c}})=\\dfrac{ {{eval:c-a}} }{ {{eval:b-a}} }{{if:gcd(c-a,b-a)>1|={{eval:(c-a)/(b-a)}}|}}$"
 				]
 			},
 			"hint": "Avec une loi uniforme, une probabilité est un quotient de deux longueurs."
@@ -109,7 +109,7 @@
 			"correction": {
 				"steps": [
 					"$X$ est entre ${{c}}$ et ${{b}}$ : la longueur est ${{eval:b-c}}$, sur une longueur totale de ${{eval:b-a}}$",
-					"$P(X\\geqslant {{c}})=\\dfrac{ {{eval:b-c}} }{ {{eval:b-a}} }={{eval:(b-c)/(b-a)}}$"
+					"$P(X\\geqslant {{c}})=\\dfrac{ {{eval:b-c}} }{ {{eval:b-a}} }{{if:gcd(b-c,b-a)>1|={{eval:(b-c)/(b-a)}}|}}$"
 				]
 			},
 			"hint": "Avec une loi uniforme, une probabilité est un quotient de deux longueurs."

@@ -66,7 +66,7 @@
 			"correction": {
 				"steps": [
 					"$[{{c}}\\,;{{d}}]$ a pour longueur ${{eval:d-c}}$, et $[{{a}}\\,;{{b}}]$ a pour longueur ${{eval:b-a}}$",
-					"$P({{c}}\\leqslant X\\leqslant {{d}})=\\dfrac{ {{eval:d-c}} }{ {{eval:b-a}} }={{eval:(d-c)/(b-a)}}$"
+					"$P({{c}}\\leqslant X\\leqslant {{d}})=\\dfrac{ {{eval:d-c}} }{ {{eval:b-a}} }{{if:gcd(d-c,b-a)>1|={{eval:(d-c)/(b-a)}}|}}$"
 				]
 			},
 			"hint": "Avec une loi uniforme, une probabilité est un quotient de deux longueurs."
@@ -117,7 +117,7 @@
 			"correction": {
 				"steps": [
 					"$[-{{c}}\\,;{{d}}]$ a pour longueur ${{eval:c+d}}$, et $[-{{n}}\\,;{{m}}]$ a pour longueur ${{eval:n+m}}$",
-					"$P(-{{c}}\\leqslant X\\leqslant {{d}})=\\dfrac{ {{eval:c+d}} }{ {{eval:n+m}} }={{eval:(c+d)/(n+m)}}$"
+					"$P(-{{c}}\\leqslant X\\leqslant {{d}})=\\dfrac{ {{eval:c+d}} }{ {{eval:n+m}} }{{if:gcd(c+d,n+m)>1|={{eval:(c+d)/(n+m)}}|}}$"
 				]
 			},
 			"hint": "Avec une loi uniforme, une probabilité est un quotient de deux longueurs."

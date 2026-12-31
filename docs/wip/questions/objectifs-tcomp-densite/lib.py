@@ -139,6 +139,7 @@ _V=V
 def lier(t):
     t=re.sub(r'(\}\}|\d)\$ €',r'\1~\\unit{€}$',re.sub(r'(\}\}|\d)\$ %',r'\1~\\%$',t))
     t=re.sub(r'« \$(\d+)\$ »',r'« \1 »',t); t=re.sub(r'(?<=[\w$»]) \?(?=\n|$)','\u00a0?',t)
+    t=re.sub(r'(?<=\d) h(?= \d)','\u00a0h\u00a0',t).replace('\u00a0h\u00a0 ','\u00a0h\u00a0'); t=re.sub(r'(?<=\d) h\b','\u00a0h',t)
     return t.replace(' :','\u00a0:').replace('« ','«\u00a0').replace(' »','\u00a0»').replace(' €','\u00a0€').replace(' %','\u00a0%')
 def V(st,vs,blanks,steps,hint,conds=(),extra=()):
     "guillemets, € et % jamais séparés de leur mot en bout de ligne"

@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un bus passe à 7 h 15 et un autre à 7 h 30. Léo arrive à l'arrêt à un instant pris au hasard entre 7 h et 7 h 30.\n\nDonne la valeur exacte. La probabilité que Léo attende **moins de** ${{w}}$ minutes est $?$.",
+			"statement": "Un bus passe à 7 h 15 et un autre à 7 h 30. Léo arrive à l'arrêt à un instant pris au hasard entre 7 h et 7 h 30.\n\nDonne la valeur exacte. La probabilité que Léo attende **moins de** ${{w}}$ minutes est $?$.",
 			"variables": [
 				{
 					"name": "w",
@@ -46,7 +46,7 @@
 						{
 							"answer": "{{eval:2*w/15}}",
 							"label": "Mauvaise longueur",
-							"message": "Léo peut arriver à tout instant entre 7 h et 7 h 30 : la longueur totale est $30$."
+							"message": "Léo peut arriver à tout instant entre 7 h et 7 h 30 : la longueur totale est $30$."
 						}
 					]
 				}
@@ -60,7 +60,7 @@
 			"hint": "Sur un segment, colorie tous les instants d'arrivée qui conviennent, puis compare les longueurs."
 		},
 		{
-			"statement": "Un tramway passe à 8 h 10 et un autre à 8 h 30. Nora arrive à l'arrêt à un instant pris au hasard entre 8 h et 8 h 30.\n\nDonne la valeur exacte. La probabilité que Nora attende **plus de** ${{w}}$ minutes est $?$.",
+			"statement": "Un tramway passe à 8 h 10 et un autre à 8 h 30. Nora arrive à l'arrêt à un instant pris au hasard entre 8 h et 8 h 30.\n\nDonne la valeur exacte. La probabilité que Nora attende **plus de** ${{w}}$ minutes est $?$.",
 			"variables": [
 				{
 					"name": "w",
@@ -85,22 +85,22 @@
 						{
 							"answer": "{{eval:(20-w)/30}}",
 							"label": "Premier tramway oublié",
-							"message": "Elle peut aussi arriver entre 8 h et 8 h 10 et attendre plus de ${{w}}$ minutes."
+							"message": "Elle peut aussi arriver entre 8 h et 8 h 10 et attendre plus de ${{w}}$ minutes."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"Avant le tramway de 8 h 10, il y a $10-{{w}}={{eval:10-w}}$ minutes qui conviennent",
-					"Avant celui de 8 h 30, il y en a $20-{{w}}={{eval:20-w}}$",
+					"Avant le tramway de 8 h 10, il y a $10-{{w}}={{eval:10-w}}$ minutes qui conviennent",
+					"Avant celui de 8 h 30, il y en a $20-{{w}}={{eval:20-w}}$",
 					"L'heure d'arrivée suit une loi uniforme sur $30$ minutes : $\\dfrac{ {{eval:30-2*w}} }{ 30 }={{eval:(30-2*w)/30}}$"
 				]
 			},
 			"hint": "Sur un segment, colorie tous les instants d'arrivée qui conviennent, puis compare les longueurs."
 		},
 		{
-			"statement": "Un tramway passe à 8 h 10 et un autre à 8 h 30. Nora arrive à l'arrêt à un instant pris au hasard entre 8 h et 8 h 30.\n\nDonne la valeur exacte. La probabilité que Nora attende **plus de** ${{w}}$ minutes est $?$.",
+			"statement": "Un tramway passe à 8 h 10 et un autre à 8 h 30. Nora arrive à l'arrêt à un instant pris au hasard entre 8 h et 8 h 30.\n\nDonne la valeur exacte. La probabilité que Nora attende **plus de** ${{w}}$ minutes est $?$.",
 			"variables": [
 				{
 					"name": "w",
@@ -115,12 +115,12 @@
 						{
 							"answer": "{{eval:(30-w)/30}}",
 							"label": "Un seul tramway",
-							"message": "Il y a deux tramways : le premier passe déjà à 8 h 10."
+							"message": "Il y a deux tramways : le premier passe déjà à 8 h 10."
 						},
 						{
 							"answer": "{{eval:(20-w)/20}}",
 							"label": "Mauvaise longueur",
-							"message": "Nora peut arriver à tout instant entre 8 h et 8 h 30 : la longueur totale est $30$."
+							"message": "Nora peut arriver à tout instant entre 8 h et 8 h 30 : la longueur totale est $30$."
 						},
 						{
 							"answer": "{{eval:1-(20-w)/30}}",
@@ -132,9 +132,9 @@
 			],
 			"correction": {
 				"steps": [
-					"Avant 8 h 10, elle attend au plus $10$ minutes : aucun instant ne convient",
-					"Entre 8 h 10 et 8 h 30, il y a $20-{{w}}={{eval:20-w}}$ minutes qui conviennent",
-					"L'heure d'arrivée suit une loi uniforme sur $30$ minutes : $\\dfrac{ {{eval:20-w}} }{ 30 }={{eval:(20-w)/30}}$"
+					"Avant 8 h 10, elle attend au plus $10$ minutes : aucun instant ne convient",
+					"Entre 8 h 10 et 8 h 30, il y a $20-{{w}}={{eval:20-w}}$ minutes qui conviennent",
+					"L'heure d'arrivée suit une loi uniforme sur $30$ minutes : $\\dfrac{ {{eval:20-w}} }{ {{eval:30}} }{{if:gcd(20-w,30)>1|={{eval:(20-w)/(30)}}|}}$"
 				]
 			},
 			"hint": "Sur un segment, colorie tous les instants d'arrivée qui conviennent, puis compare les longueurs."
@@ -185,7 +185,7 @@
 			"answers": ["\\frac{16}{15}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Léo peut arriver à tout instant entre 7 h et 7 h 30 : la longueur totale est $30$."
+				"expectedErrorMessage": "Léo peut arriver à tout instant entre 7 h et 7 h 30 : la longueur totale est $30$."
 			}
 		},
 		{
@@ -232,7 +232,7 @@
 			"answers": ["\\frac{11}{30}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Elle peut aussi arriver entre 8 h et 8 h 10 et attendre plus de $9$ minutes."
+				"expectedErrorMessage": "Elle peut aussi arriver entre 8 h et 8 h 10 et attendre plus de $9$ minutes."
 			}
 		},
 		{
@@ -255,7 +255,7 @@
 			"answers": ["\\frac{3}{5}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Il y a deux tramways : le premier passe déjà à 8 h 10."
+				"expectedErrorMessage": "Il y a deux tramways : le premier passe déjà à 8 h 10."
 			}
 		},
 		{
@@ -267,7 +267,7 @@
 			"answers": ["\\frac{2}{5}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Nora peut arriver à tout instant entre 8 h et 8 h 30 : la longueur totale est $30$."
+				"expectedErrorMessage": "Nora peut arriver à tout instant entre 8 h et 8 h 30 : la longueur totale est $30$."
 			}
 		},
 		{

@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une amie arrive à un instant pris au hasard entre 8 h et 9 h. $X$ est le nombre de minutes écoulées depuis 8 h à son arrivée.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"statement": "Une amie arrive à un instant pris au hasard entre 8 h et 9 h. $X$ est le nombre de minutes écoulées depuis 8 h à son arrivée.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Tous les instants entre 8 h et 9 h sont aussi probables : $X$ est entre $0$ et $60$.",
+					"Tous les instants entre 8 h et 9 h sont aussi probables : $X$ est entre $0$ et $60$.",
 					"$X$ suit une loi uniforme sur cet intervalle."
 				]
 			},

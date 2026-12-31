@@ -113,11 +113,11 @@
 			"hint": "Repère d'abord, sur le graphique, le domaine dont l'aire est la probabilité cherchée."
 		},
 		{
-			"statement": "$X$ prend ses valeurs dans $[0\\,;{{eval:2*c}}]$. Sa densité $f$ est formée de deux segments, et son maximum est $f({{c}})=\\dfrac{ 1 }{ {{c}} }$.\n\n```courbe\nx: -0.5 ; {{eval:2*c+1}}\ny: -0.05 ; {{eval:1/c+0.1;d}}\ngrille: 1 ; {{if:c==3|0.111111|{{eval:1/c^2;d}}}}\nf(x) = x/{{eval:c^2}} sur [0 ; {{c}}]   bleu   nom=C_f\ng(x) = ({{eval:2*c}}-x)/{{eval:c^2}} sur [{{c}} ; {{eval:2*c}}]   bleu\ntaille: moyenne\ndescription: Densité en forme de toit, de sommet ({{c}} ; 1/{{c}}).\n```\n\nDonne la valeur exacte. $P(X\\geqslant {{t}})=?$",
+			"statement": "$X$ prend ses valeurs dans $[0\\,;{{eval:2*c}}]$. Sa densité $f$ est formée de deux segments, et son maximum est $f({{c}})=\\dfrac{ 1 }{ {{c}} }$.\n\n```courbe\nx: -0.5 ; {{eval:2*c+1}}\ny: -0.05 ; {{eval:1/c+0.1;d}}\ngrille: 1 ; {{eval:1/c^2;d}}\nf(x) = x/{{eval:c^2}} sur [0 ; {{c}}]   bleu   nom=C_f\ng(x) = ({{eval:2*c}}-x)/{{eval:c^2}} sur [{{c}} ; {{eval:2*c}}]   bleu\ntaille: moyenne\ndescription: Densité en forme de toit, de sommet ({{c}} ; 1/{{c}}).\n```\n\nDonne la valeur exacte. $P(X\\geqslant {{t}})=?$",
 			"variables": [
 				{
 					"name": "c",
-					"expression": "2..4"
+					"expression": "2|4|5"
 				},
 				{
 					"name": "t",
@@ -268,10 +268,10 @@
 			"description": "réponse juste",
 			"variationIndex": 2,
 			"variables": {
-				"c": "4",
+				"c": "5",
 				"t": "3"
 			},
-			"answers": ["\\frac{23}{32}"],
+			"answers": ["\\frac{41}{50}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -280,10 +280,10 @@
 			"description": "Aire à gauche",
 			"variationIndex": 2,
 			"variables": {
-				"c": "4",
+				"c": "5",
 				"t": "3"
 			},
-			"answers": ["\\frac{9}{32}"],
+			"answers": ["\\frac{9}{50}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est $P(X\\leqslant 3)$, l'aire à gauche de $3$. On cherche l'aire à droite."
@@ -293,10 +293,10 @@
 			"description": "Proportionnalité",
 			"variationIndex": 2,
 			"variables": {
-				"c": "4",
+				"c": "5",
 				"t": "3"
 			},
-			"answers": ["\\frac{5}{8}"],
+			"answers": ["\\frac{7}{10}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "La densité n'est pas constante : la probabilité n'est pas proportionnelle à la longueur."
@@ -306,10 +306,10 @@
 			"description": "Oubli du 2",
 			"variationIndex": 2,
 			"variables": {
-				"c": "4",
+				"c": "5",
 				"t": "3"
 			},
-			"answers": ["\\frac{7}{16}"],
+			"answers": ["\\frac{16}{25}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "L'aire d'un triangle est la moitié du produit de la base par la hauteur."
