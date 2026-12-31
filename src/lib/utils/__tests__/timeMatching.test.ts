@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { findCurrentSchedule, isWeekend, getNoClassMessage } from '../timeMatching';
+import {
+	findCurrentClass,
+	findCurrentSchedule,
+	formatScheduleMatch,
+	isWeekend,
+	getNoClassMessage
+} from '../timeMatching';
 import type { WeekConfig } from '../week-config';
 import type { Class } from '#lib/types/database-helpers.ts';
 import type { Tables } from '#lib/types/database.ts';
@@ -82,6 +88,36 @@ describe('findCurrentSchedule', () => {
 		const match = findCurrentSchedule(classWithSchedules([scheduleAt(5)]), 5, '14:00:00');
 
 		expect(match).toBeNull();
+	});
+});
+
+describe('findCurrentClass : cours particuliers (M85)', () => {
+	const lycee = { id: 'lycee', name: '2DE 3', schedules: [scheduleAt(1)] };
+	const particulier = { id: 'particulier', name: 'Cours 4e', schedules: [] };
+	const lesson = { class_id: 'particulier', start_time: '08:20:00', end_time: '09:20:00' };
+
+	it('propose la classe du cours daté, sans emploi du temps et le week-end', () => {
+		const match = findCurrentClass([lycee, particulier], lesson, 6, '08:30:00');
+
+		expect(match?.class.id).toBe('particulier');
+		expect(match && formatScheduleMatch(match)).toBe('Cours 4e - (8h20-9h20)');
+	});
+
+	it('le cours daté passe avant l’emploi du temps à la même heure', () => {
+		expect(findCurrentClass([lycee, particulier], lesson, 1, '08:30:00')?.class.id).toBe(
+			'particulier'
+		);
+	});
+
+	it('sans cours daté, suit l’emploi du temps', () => {
+		expect(findCurrentClass([lycee, particulier], null, 1, '08:30:00')?.class.id).toBe('lycee');
+		expect(findCurrentClass([lycee, particulier], null, 6, '08:30:00')).toBeNull();
+	});
+
+	// Envoi vers Classroom : la liste n'a que les classes reliées. Proposer celle du lycée
+	// pendant un cours particulier enverrait le document à la mauvaise classe.
+	it('cours daté d’une classe absente de la liste : ne propose rien', () => {
+		expect(findCurrentClass([lycee], lesson, 1, '08:30:00')).toBeNull();
 	});
 });
 

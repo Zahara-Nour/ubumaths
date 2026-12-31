@@ -9,6 +9,7 @@ import {
 	addLessons,
 	addLessonsSchema,
 	cancelLesson,
+	loadCurrentLesson,
 	loadUpcomingLessons,
 	moveLesson,
 	setClassTimeZone,
@@ -229,6 +230,46 @@ describe('lire', () => {
 	it('une panne n’est pas une liste vide', async () => {
 		const { client } = createSupabase({ class_lessons: { data: null, error: { message: 'x' } } });
 		await expect(loadUpcomingLessons(client, [CLASS_ID], NOW)).rejects.toThrow();
+	});
+});
+
+describe('le cours en cours maintenant (M85)', () => {
+	const lesson = { class_id: CLASS_ID, start_time: '11:20:00', end_time: '12:20:00' };
+	const read = (data: unknown[], now = NOW) =>
+		loadCurrentLesson(createSupabase({ class_lessons: { data, error: null } }).client, now);
+
+	it('rend le cours qui a lieu à l’heure de PARIS', async () => {
+		expect(await read([{ ...lesson, class: { is_active: true } }])).toEqual(lesson);
+	});
+
+	it('début compris, fin exclue', async () => {
+		expect(await read([lesson], new Date('2027-01-13T10:20:00Z'))).toEqual(lesson);
+		expect(await read([lesson], new Date('2027-01-13T10:19:59Z'))).toBeNull();
+		expect(await read([lesson], new Date('2027-01-13T11:20:00Z'))).toBeNull();
+	});
+
+	it('demande les cours prévus du jour de Paris, dans une classe active', async () => {
+		const eq = vi.fn();
+		const chain: Record<string, unknown> = {};
+		for (const m of ['select', 'order']) chain[m] = vi.fn(() => chain);
+		chain.eq = eq.mockImplementation(() => chain);
+		chain.then = (resolve: (v: unknown) => unknown) =>
+			Promise.resolve({ data: [], error: null }).then(resolve);
+		const client = { from: () => chain } as unknown as SupabaseClient<Database>;
+		// 23 h 30 en temps universel : déjà le lendemain à Paris
+		expect(await loadCurrentLesson(client, new Date('2027-01-13T23:30:00Z'))).toBeNull();
+		expect(eq.mock.calls).toEqual(
+			expect.arrayContaining([
+				['lesson_date', '2027-01-14'],
+				['status', 'planned'],
+				['class.is_active', true]
+			])
+		);
+	});
+
+	it('une panne n’est pas « aucun cours »', async () => {
+		const { client } = createSupabase({ class_lessons: { data: null, error: { message: 'x' } } });
+		await expect(loadCurrentLesson(client, NOW)).rejects.toThrow();
 	});
 });
 

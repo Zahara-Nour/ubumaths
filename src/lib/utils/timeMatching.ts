@@ -39,7 +39,8 @@
  * ```
  */
 
-import type { Class, ClassSchedule } from '#lib/types/database-helpers.ts';
+import type { ClassSchedule } from '#lib/types/database-helpers.ts';
+import type { CurrentLesson } from './class-lessons';
 import { formatTimeDisplay, getDayName } from './schedule';
 import { getOrderedSchoolDays, type WeekConfig } from './week-config';
 
@@ -56,9 +57,23 @@ export interface CurrentTimeInfo {
 /**
  * Result of matching a schedule to current time
  */
-export interface ScheduleMatch {
-	class: Class & { schedules?: ClassSchedule[] }; // Matched class with schedules
-	schedule: ClassSchedule; // Specific schedule entry that matched
+export interface ScheduleMatch<T = { id: string; name: string }, S = MatchedTimes> {
+	class: T; // Matched class
+	schedule: S; // Specific schedule entry (or dated lesson) that matched
+}
+
+/** Heures trouvées : un créneau de la grille, ou un cours daté (sans matière ni salle) */
+export type MatchedTimes = Pick<ClassSchedule, 'start_time' | 'end_time'> &
+	Partial<Pick<ClassSchedule, 'subject' | 'room'>>;
+
+/** Ce que la recherche lit d'un créneau de la grille */
+type GridSlot = Pick<ClassSchedule, 'day_of_week' | 'start_time' | 'end_time'>;
+
+/** Ce que la recherche lit d'une classe */
+interface ClassWithGrid<S extends GridSlot = GridSlot> {
+	id: string;
+	name: string;
+	schedules?: S[];
 }
 
 /**
@@ -112,7 +127,7 @@ export function getCurrentDayAndTime(): CurrentTimeInfo {
  * isWithinTimeRange(schedule, '09:00:00'); // false (end time is exclusive)
  * isWithinTimeRange(schedule, '07:59:00'); // false (before start time)
  */
-function isWithinTimeRange(schedule: ClassSchedule, currentTime: string): boolean {
+function isWithinTimeRange(schedule: GridSlot, currentTime: string): boolean {
 	/**
 	 * Convert HH:MM:SS time string to minutes since midnight
 	 * Example: "14:30:00" → 870 minutes (14*60 + 30)
@@ -158,11 +173,11 @@ function isWithinTimeRange(schedule: ClassSchedule, currentTime: string): boolea
  *   console.log(`Found: ${match.class.name} - ${match.schedule.subject}`);
  * }
  */
-export function findCurrentSchedule(
-	classes: (Class & { schedules?: ClassSchedule[] })[],
+export function findCurrentSchedule<S extends GridSlot, T extends ClassWithGrid<S>>(
+	classes: (T & { schedules?: S[] })[],
 	currentDay?: number,
 	currentTime?: string
-): ScheduleMatch | null {
+): ScheduleMatch<T, S> | null {
 	// Use provided values or get current time from system
 	const { day, time } =
 		currentDay !== undefined && currentTime !== undefined
@@ -178,7 +193,7 @@ export function findCurrentSchedule(
 
 		// Find matching schedule for current day and time
 		const matchingSchedule = cls.schedules.find(
-			(schedule: ClassSchedule) =>
+			(schedule) =>
 				// Must match both day AND be within time range
 				schedule.day_of_week === day && isWithinTimeRange(schedule, time)
 		);
@@ -194,6 +209,28 @@ export function findCurrentSchedule(
 
 	// No matching schedule found
 	return null;
+}
+
+/**
+ * La classe en cours maintenant : le cours daté d'abord, l'emploi du temps sinon (M85)
+ *
+ * Un cours particulier est posé à cette date précise ; la grille se répète chaque semaine, même
+ * pendant les vacances. Si sa classe manque dans `classes` (écran qui n'en liste qu'une partie),
+ * rien n'est proposé : la classe de la grille serait la mauvaise.
+ *
+ * @param lesson - Cours daté en cours (`fetchCurrentLesson`), `null` s'il n'y en a pas
+ */
+export function findCurrentClass<S extends GridSlot & MatchedTimes, T extends ClassWithGrid<S>>(
+	classes: (T & { schedules?: S[] })[],
+	lesson: CurrentLesson | null,
+	currentDay?: number,
+	currentTime?: string
+): ScheduleMatch<T> | null {
+	if (lesson) {
+		const cls = classes.find((c) => c.id === lesson.class_id);
+		return cls ? { class: cls, schedule: lesson } : null;
+	}
+	return findCurrentSchedule<S, T>(classes, currentDay, currentTime);
 }
 
 /**
@@ -277,7 +314,7 @@ export function isWeekend(config: WeekConfig | null | undefined, day?: number): 
  * // Returns: "Pas de cours aujourd'hui (week-end)"
  */
 export function getNoClassMessage(
-	classes: (Class & { schedules?: ClassSchedule[] })[],
+	classes: ClassWithGrid[],
 	config: WeekConfig | null | undefined,
 	currentDay?: number
 ): string {

@@ -18,7 +18,8 @@ import {
 	lessonEndTime,
 	parisNow,
 	weeklyDates,
-	type ClassLesson
+	type ClassLesson,
+	type CurrentLesson
 } from '#lib/utils/class-lessons.ts';
 import { parseIsoDate, toIsoDate } from '#lib/utils/class-sessions.ts';
 import { LESSON_TIME_ZONES } from '#lib/utils/lesson-agenda.ts';
@@ -168,6 +169,35 @@ export async function loadUpcomingLessons(
 		}
 		if (data.length < PAGE_SIZE) return byClass;
 	}
+}
+
+/**
+ * Le cours prévu qui a lieu maintenant, début compris et fin exclue, dans une classe active.
+ * Deux cours à la même heure : le premier commencé. Panne : exception.
+ */
+export async function loadCurrentLesson(
+	supabase: SB,
+	now: Date = new Date()
+): Promise<CurrentLesson | null> {
+	const paris = parisNow(now);
+	const { data, error } = await supabase
+		.from('class_lessons')
+		.select('class_id, start_time, end_time, class:classes!inner(is_active)')
+		.eq('lesson_date', paris.date)
+		.eq('status', 'planned')
+		.eq('class.is_active', true)
+		.order('start_time')
+		.order('id');
+	if (error) throw new Error(`Cours illisibles : ${error.message}`);
+	const lesson = data.find(
+		(l) => l.start_time.slice(0, 5) <= paris.time && paris.time < l.end_time.slice(0, 5)
+	);
+	if (!lesson) return null;
+	return {
+		class_id: lesson.class_id,
+		start_time: lesson.start_time,
+		end_time: lesson.end_time
+	};
 }
 
 /** Règle le fuseau de l'élève ; les cours restent à l'heure de Paris. */

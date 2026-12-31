@@ -52,8 +52,8 @@
 	import AutosaveRecoveryDialog from './AutosaveRecoveryDialog.svelte';
 	import type { ClassForDrawer, DriveFolder } from '../types/drive';
 	import type { AutosaveInfo } from '../services/drive-sync';
-	import { findCurrentSchedule } from '#lib/utils/timeMatching.ts';
-	import type { Class, ClassSchedule as DBClassSchedule } from '#lib/types/database-helpers.ts';
+	import { findCurrentClass } from '#lib/utils/timeMatching.ts';
+	import { fetchCurrentLesson } from '#lib/utils/current-lesson.ts';
 
 	// ==========================================================================
 	// State
@@ -192,20 +192,19 @@
 
 	async function loadClasses() {
 		try {
-			const response = await fetch('/api/whiteboard/classes-for-drawer');
+			const [response, lesson] = await Promise.all([
+				fetch('/api/whiteboard/classes-for-drawer'),
+				fetchCurrentLesson()
+			]);
 			if (!response.ok) {
 				throw new Error('Failed to load classes');
 			}
 			const data = await response.json();
 			classes = data.classes || [];
 
-			// Auto-detect current class based on schedule.
-			// ClassForDrawer has the fields findCurrentSchedule uses (id, name, schedules);
-			// cast to the full DB type the function signature requires.
+			// Classe en cours : cours particulier d'abord, emploi du temps sinon
 			if (classes.length > 0) {
-				const detected = findCurrentSchedule(
-					classes as (Class & { schedules?: DBClassSchedule[] })[]
-				);
+				const detected = findCurrentClass(classes, lesson);
 				if (detected) {
 					selectedClassId = detected.class.id;
 					wasAutoDetected = true;
@@ -224,8 +223,6 @@
 		}
 	}
 
-	// Accept any object with the two fields this function actually uses, so it can be called
-	// with ClassForDrawer or with the broader Class type returned by findCurrentSchedule.
 	async function loadClassFolder(cls: { name: string; join_code: string }) {
 		isLoadingFiles = true;
 		try {

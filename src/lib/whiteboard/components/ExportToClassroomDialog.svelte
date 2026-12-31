@@ -33,6 +33,8 @@
 		FilePlus
 	} from '@lucide/svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
+	import { findCurrentClass } from '#lib/utils/timeMatching.ts';
+	import { fetchCurrentLesson } from '#lib/utils/current-lesson.ts';
 	import { exportToPdf } from '../core/pdf-export';
 
 	// ==========================================================================
@@ -225,8 +227,8 @@
 				}
 			}
 
-			// Otherwise, try auto-detection based on schedule
-			const detected = findCurrentSchedule(classesWithCourse);
+			// Classe en cours : cours particulier d'abord, emploi du temps sinon
+			const detected = findCurrentClass(classesWithCourse, await fetchCurrentLesson());
 			if (detected) {
 				selectedClassId = detected.class.id;
 				wasAutoDetected = true;
@@ -237,51 +239,6 @@
 		} finally {
 			isLoadingClasses = false;
 		}
-	}
-
-	/**
-	 * Find current class based on schedule (adapted from timeMatching.ts)
-	 */
-	function findCurrentSchedule(classes: ClassWithCourse[]): { class: ClassWithCourse } | null {
-		const now = new Date();
-		const day = now.getDay();
-		const hours = now.getHours().toString().padStart(2, '0');
-		const minutes = now.getMinutes().toString().padStart(2, '0');
-		const currentTime = `${hours}:${minutes}:00`;
-
-		for (const cls of classes) {
-			if (!cls.schedules || cls.schedules.length === 0) {
-				continue;
-			}
-
-			const matchingSchedule = cls.schedules.find(
-				(schedule) =>
-					schedule.day_of_week === day &&
-					isWithinTimeRange(schedule.start_time, schedule.end_time, currentTime)
-			);
-
-			if (matchingSchedule) {
-				return { class: cls };
-			}
-		}
-
-		return null;
-	}
-
-	/**
-	 * Check if current time is within schedule time range
-	 */
-	function isWithinTimeRange(startTime: string, endTime: string, currentTime: string): boolean {
-		const timeToMinutes = (time: string): number => {
-			const parts = time.split(':');
-			return parseInt(parts[0]) * 60 + parseInt(parts[1]);
-		};
-
-		const current = timeToMinutes(currentTime);
-		const start = timeToMinutes(startTime);
-		const end = timeToMinutes(endTime);
-
-		return current >= start && current < end;
 	}
 
 	function handleClassChange(value: string) {

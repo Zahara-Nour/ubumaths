@@ -549,8 +549,11 @@ _Vérifié le 2026-12-09._
 - `src/lib/components/ClassScheduleGrid.svelte`, `ScheduleEntryModal.svelte` : emploi du temps
   d'une classe (`class_schedules`), édité depuis `dashboard/teacher/classes/`. Cours particuliers :
   `classes/ClassLessonsCard.svelte` (`class_lessons`), même page.
-- `src/lib/utils/timeMatching.ts` : `findCurrentSchedule`, « la classe en cours maintenant »
-  (tableau de bord prof, tableau blanc).
+- `src/lib/utils/timeMatching.ts` : `findCurrentClass`, « la classe en cours maintenant »
+  (tableau de bord prof, tiroir du tableau blanc, envoi vers Classroom). Le cours particulier qui a
+  lieu maintenant passe d'abord, week-end compris ; sinon l'emploi du temps. Annulé ou sauté, un
+  cours ne compte pas. `GET /api/teacher/current-lesson` (`loadCurrentLesson`,
+  `src/lib/server/class-lessons.ts`) le lit à l'heure de Paris. _Vérifié le 2026-12-31._
 - `src/lib/utils/academic-period.ts` : `findCurrentPeriod`, `getPeriodName` (trimestres, tables
   `school_years`, `academic_periods`) ; `api/teacher/periods` les sert au tableau de bord.
 - `src/lib/server/validation/academic.ts` : schémas de l'organisation d'une école (années,
