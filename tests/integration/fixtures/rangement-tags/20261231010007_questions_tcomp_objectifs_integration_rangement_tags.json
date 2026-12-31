@@ -1,0 +1,43 @@
+{
+	"migration": "supabase/migrations/20261231010007_questions_tcomp_objectifs_integration_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "5438645b-ef3a-43af-9beb-6a053b72bbac",
+			"title": "Calculer l'intégrale d'une fonction composée : cas 4",
+			"fichier": "O10c-forme-2uu-prime.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TCOMP-276"]
+		},
+		{
+			"id": "967f4afc-c779-4e87-b188-b91053ceade4",
+			"title": "Calculer une grandeur avec une intégrale : cas 3",
+			"fichier": "O21b-quantite-finale.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": null,
+			"points": ["TCOMP-280"]
+		},
+		{
+			"id": "d8e19028-04cb-46ed-834f-545f022fda4d",
+			"title": "Calculer un indice de Gini : cas 1",
+			"fichier": "O23a-indice-de-gini.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": null,
+			"points": ["TCOMP-280"]
+		},
+		{
+			"id": "8a658adf-5341-4c1c-83df-9903a64b7c47",
+			"title": "Calculer la somme des aires des rectangles : cas 1",
+			"fichier": "O6a-somme-des-rectangles.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "méthode des rectangles",
+			"points": ["TCOMP-270"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
