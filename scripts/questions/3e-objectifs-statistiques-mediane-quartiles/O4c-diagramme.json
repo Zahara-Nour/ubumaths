@@ -160,7 +160,7 @@
 			],
 			"correction": {
 				"steps": [
-					"L'effectif total est ${{c5}}$. Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
+					"L'effectif total est ${{c5}}$. Effectifs cumulés : ${{c1}}\\,;$ ${{c2}}\\,;$ ${{c3}}\\,;$ ${{c4}}\\,;$ ${{c5}}$.",
 					"Pour $Q_1$ : $\\dfrac{ {{c5}} }{4}={{eval:c5/4;d}}$, on prend la valeur de rang ${{ra}}$, donc $Q_1={{qa}}$.",
 					"Pour $Q_3$ : $\\dfrac{ 3\\times {{c5}} }{4}={{eval:3*c5/4;d}}$, on prend la valeur de rang ${{rc}}$, donc $Q_3={{qc}}$."
 				]
@@ -314,7 +314,7 @@
 			],
 			"correction": {
 				"steps": [
-					"L'effectif total est ${{c5}}$. Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
+					"L'effectif total est ${{c5}}$. Effectifs cumulés : ${{c1}}\\,;$ ${{c2}}\\,;$ ${{c3}}\\,;$ ${{c4}}\\,;$ ${{c5}}$.",
 					"Pour $Q_1$ : $\\dfrac{ {{c5}} }{4}={{eval:c5/4;d}}$, on prend la valeur de rang ${{ra}}$, donc $Q_1={{qa}}$.",
 					"Pour $Q_3$ : $\\dfrac{ 3\\times {{c5}} }{4}={{eval:3*c5/4;d}}$, on prend la valeur de rang ${{rc}}$, donc $Q_3={{qc}}$."
 				]

@@ -104,7 +104,7 @@
 			"correction": {
 				"steps": [
 					"L'effectif total est ${{c5}}$, un nombre pair : la médiane est au milieu des valeurs de rangs ${{ra}}$ et ${{eval:ra+1}}$.",
-					"Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
+					"Effectifs cumulés : ${{c1}}\\,;$ ${{c2}}\\,;$ ${{c3}}\\,;$ ${{c4}}\\,;$ ${{c5}}$.",
 					"La valeur de rang ${{ra}}$ est ${{eval:x0+2*s}}$, la suivante est ${{eval:x0+3*s}}$.",
 					"$\\dfrac{ {{eval:x0+2*s}}+{{eval:x0+3*s}} }{2}={{eval:(x0+2*s+x0+3*s)/2;d}}$"
 				]
@@ -202,7 +202,7 @@
 			"correction": {
 				"steps": [
 					"L'effectif total est ${{c5}}$, un nombre pair : la médiane est au milieu des valeurs de rangs ${{ra}}$ et ${{eval:ra+1}}$.",
-					"Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
+					"Effectifs cumulés : ${{c1}}\\,;$ ${{c2}}\\,;$ ${{c3}}\\,;$ ${{c4}}\\,;$ ${{c5}}$.",
 					"La valeur de rang ${{ra}}$ est ${{eval:x0+1*s}}$, la suivante est ${{eval:x0+2*s}}$.",
 					"$\\dfrac{ {{eval:x0+1*s}}+{{eval:x0+2*s}} }{2}={{eval:(x0+1*s+x0+2*s)/2;d}}$"
 				]

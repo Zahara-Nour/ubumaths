@@ -23,6 +23,12 @@ def lier(t):
     return t.replace('« ', '«\u00a0').replace(' »', '\u00a0»')
 
 
+def coller(t):
+    """« ; » et « : » jamais seuls en début de ligne (listes de valeurs, choix)."""
+    # Après une formule, l'espace insécable ne retient pas la ligne : le « ; » entre dans la formule
+    return t.replace('$ ;', '\\,;$').replace(' ;', '\u00a0;').replace(' :', '\u00a0:')
+
+
 def variation(enonce, variables, cases, etapes, hint, conditions=()):
     return _variation(lier(enonce), variables, cases, [lier(e) for e in etapes], lier(hint), list(conditions))
 
@@ -70,4 +76,4 @@ def barres(titre, axes, n):
 
 
 def liste_cumuls(n):
-    return ' ; '.join('${{c%d}}$' % i for i in range(1, n + 1))
+    return coller(' ; '.join('${{c%d}}$' % i for i in range(1, n + 1)))

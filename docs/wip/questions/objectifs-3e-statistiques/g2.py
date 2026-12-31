@@ -6,7 +6,7 @@ Usage : python3 docs/wip/questions/objectifs-3e-statistiques/g2.py scripts/quest
 """
 import sys
 
-from commun import BOITE, G, case, cumuls, distinctes, effectifs, err, ev, groupe, qcm, rang, spec, val, var, variation
+from commun import BOITE, G, case, coller, cumuls, distinctes, effectifs, err, ev, groupe, qcm, rang, spec, val, var, variation
 
 modele = groupe(sys.argv[1], BOITE, G)
 CINQ = ['lo', 'qa', 'me', 'qc', 'hi']
@@ -161,10 +161,10 @@ def liste(texte, n, axe, titre, nom, x1, saut, pas=1):
     r1, r3 = (n + 3) // 4, (3 * n + 3) // 4
     milieu = f'x{(n + 1) // 2}' if n % 2 else f'(x{n // 2}+x{n // 2 + 1})/2'
     v += [var('lo', 'eval:x1'), var('qa', f'eval:x{r1}'), var('me', f'eval:{milieu}'), var('qc', f'eval:x{r3}'), var('hi', f'eval:x{n}')]
-    rangee = ' ; '.join('${{x%d}}$' % i for i in range(1, n + 1))
-    mediane = (f'La médiane est la valeur de rang ${(n + 1) // 2}$ : ${{{{me}}}}$.' if n % 2 else f'La médiane est au milieu des valeurs de rangs ${n // 2}$ et ${n // 2 + 1}$ : ${{{{me}}}}$.')
-    return variation(f'{texte}\n\n' + ' ; '.join('${{x%d}}$' % i for i in PERMUTATIONS[n]) + '\n\nConstruis la boîte à moustaches de cette série.\n\n' + a_construire(axe, titre, nom), v, [],
-                     [f'On range les ${n}$ valeurs : {rangee}.', mediane, f'$Q_1$ est la valeur de rang ${r1}$ : ${{{{qa}}}}$. $Q_3$ est la valeur de rang ${r3}$ : ${{{{qc}}}}$.', DESSIN],
+    rangee = coller(' ; '.join('${{x%d}}$' % i for i in range(1, n + 1)))
+    mediane = (f'La médiane, valeur de rang ${(n + 1) // 2}$, est ${{{{me}}}}$.' if n % 2 else f'La médiane, au milieu des valeurs de rangs ${n // 2}$ et ${n // 2 + 1}$, est ${{{{me}}}}$.')
+    return variation(f'{texte}\n\n' + coller(' ; '.join('${{x%d}}$' % i for i in PERMUTATIONS[n])) + '\n\nConstruis la boîte à moustaches de cette série.\n\n' + a_construire(axe, titre, nom), v, [],
+                     [f'On range les ${n}$ valeurs : {rangee}.', mediane, f'La valeur de rang ${r1}$ donne $Q_1={{{{qa}}}}$. La valeur de rang ${r3}$ donne $Q_3={{{{qc}}}}$.', DESSIN],
                      'Range d\'abord les valeurs dans l\'ordre croissant. Cherche ensuite la médiane et les quartiles par leurs rangs.',
                      ['qa < me', 'me < qc'] + ([] if n % 2 else [f'mod(x{n // 2}+x{n // 2 + 1},{2 * pas}) == 0']))
 
@@ -185,8 +185,8 @@ def tableau_(texte, entete, axe, titre, nom, x0):
     v += [var('ra', 'eval:floor((c6+3)/4)'), var('rb', 'eval:(c6+1)/2'), var('rc', 'eval:floor((3*c6+3)/4)'), var('lo', 'eval:x0'), var('qa', 'eval:x0+' + rang('ra', 6)), var('me', 'eval:x0+' + rang('rb', 6)),
           var('qc', 'eval:x0+' + rang('rc', 6)), var('hi', 'eval:x0+5')]
     return variation(f'{texte}\n\n{effectifs(entete, 6)}\n\nConstruis la boîte à moustaches de cette série.\n\n{a_construire(axe, titre, nom)}', v, [],
-                     ['L\'effectif total est ${{c6}}$. Effectifs cumulés : ' + ' ; '.join('${{c%d}}$' % i for i in range(1, 7)) + '.', 'La médiane est la valeur de rang ${{rb}}$ : ${{me}}$.',
-                      '$Q_1$ est la valeur de rang ${{ra}}$ : ${{qa}}$. $Q_3$ est la valeur de rang ${{rc}}$ : ${{qc}}$.', 'Le minimum est ${{lo}}$ et le maximum est ${{hi}}$.', DESSIN],
+                     ['L\'effectif total est ${{c6}}$. Effectifs cumulés : ' + coller(' ; '.join('${{c%d}}$' % i for i in range(1, 7))) + '.', 'La médiane, valeur de rang ${{rb}}$, est ${{me}}$.',
+                      'La valeur de rang ${{ra}}$ donne $Q_1={{qa}}$. La valeur de rang ${{rc}}$ donne $Q_3={{qc}}$.', 'Le minimum est ${{lo}}$ et le maximum est ${{hi}}$.', DESSIN],
                      'Calcule les effectifs cumulés. Ils aident à trouver la médiane et les quartiles ; le minimum et le maximum se lisent dans le tableau.', ['qa < me', 'me < qc'])
 
 
@@ -206,7 +206,7 @@ DEUX = 'description: Deux boîtes à moustaches, une pour chaque série.'
 def comparer(texte, axe, titre, a, b, art, pas, depart, piege):
     """`piege` : la série à la plus longue boîte (ou deux boîtes égales) n'a pas la plus grande étendue."""
     noms = [a, b]
-    options = [f'Plus grande médiane : {art}{noms[i]} ; plus grande étendue : {art}{noms[j]}' for i in (0, 1) for j in (0, 1)]
+    options = [coller(f'Plus grande médiane : {art}{noms[i]} ; plus grande étendue : {art}{noms[j]}') for i in (0, 1) for j in (0, 1)]
     return qcm(f'{texte}\n\n{boite(axe, titre, [(a[0].upper() + a[1:], "a"), (b[0].upper() + b[1:], "b")], DEUX)}\n\nQuelle réponse est juste ?', options, '{{eval:2*u+r}}',
                {'{{eval:2*u+1-r}}': ('Étendues échangées', ETENDUE), '{{eval:2*(1-u)+r}}': ('Médianes échangées', NIVEAU), '{{eval:2*(1-u)+1-r}}': ('Tout échangé', NIVEAU)},
                cinq(depart, pas, 'a') + cinq(depart, pas, 'b') + [var('u', 'eval:min(max(bme-ame,0),1)'), var('r', 'eval:min(max((bhi-blo)-(ahi-alo),0),1)')],

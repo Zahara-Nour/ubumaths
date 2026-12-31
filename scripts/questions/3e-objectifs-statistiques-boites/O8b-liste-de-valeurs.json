@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici les notes sur $20$ de $9$ élèves.\n\n${{x6}}$ ; ${{x3}}$ ; ${{x9}}$ ; ${{x1}}$ ; ${{x7}}$ ; ${{x4}}$ ; ${{x8}}$ ; ${{x2}}$ ; ${{x5}}$\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Notes\n```",
+			"statement": "Voici les notes sur $20$ de $9$ élèves.\n\n${{x6}}\\,;$ ${{x3}}\\,;$ ${{x9}}\\,;$ ${{x1}}\\,;$ ${{x7}}\\,;$ ${{x4}}\\,;$ ${{x8}}\\,;$ ${{x2}}\\,;$ ${{x5}}$\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Notes\n```",
 			"variables": [
 				{
 					"name": "x1",
@@ -108,16 +108,16 @@
 			"conditions": ["qa < me", "me < qc"],
 			"correction": {
 				"steps": [
-					"On range les $9$ valeurs : ${{x1}}$ ; ${{x2}}$ ; ${{x3}}$ ; ${{x4}}$ ; ${{x5}}$ ; ${{x6}}$ ; ${{x7}}$ ; ${{x8}}$ ; ${{x9}}$.",
-					"La médiane est la valeur de rang $5$ : ${{me}}$.",
-					"$Q_1$ est la valeur de rang $3$ : ${{qa}}$. $Q_3$ est la valeur de rang $7$ : ${{qc}}$.",
+					"On range les $9$ valeurs : ${{x1}}\\,;$ ${{x2}}\\,;$ ${{x3}}\\,;$ ${{x4}}\\,;$ ${{x5}}\\,;$ ${{x6}}\\,;$ ${{x7}}\\,;$ ${{x8}}\\,;$ ${{x9}}$.",
+					"La médiane, valeur de rang $5$, est ${{me}}$.",
+					"La valeur de rang $3$ donne $Q_1={{qa}}$. La valeur de rang $7$ donne $Q_3={{qc}}$.",
 					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum."
 				]
 			},
 			"hint": "Range d'abord les valeurs dans l'ordre croissant. Cherche ensuite la médiane et les quartiles par leurs rangs."
 		},
 		{
-			"statement": "Voici les notes sur $20$ de $11$ élèves.\n\n${{x7}}$ ; ${{x3}}$ ; ${{x10}}$ ; ${{x1}}$ ; ${{x6}}$ ; ${{x11}}$ ; ${{x4}}$ ; ${{x8}}$ ; ${{x2}}$ ; ${{x9}}$ ; ${{x5}}$\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Notes\n```",
+			"statement": "Voici les notes sur $20$ de $11$ élèves.\n\n${{x7}}\\,;$ ${{x3}}\\,;$ ${{x10}}\\,;$ ${{x1}}\\,;$ ${{x6}}\\,;$ ${{x11}}\\,;$ ${{x4}}\\,;$ ${{x8}}\\,;$ ${{x2}}\\,;$ ${{x9}}\\,;$ ${{x5}}$\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Notes\n```",
 			"variables": [
 				{
 					"name": "x1",
@@ -227,16 +227,16 @@
 			"conditions": ["qa < me", "me < qc"],
 			"correction": {
 				"steps": [
-					"On range les $11$ valeurs : ${{x1}}$ ; ${{x2}}$ ; ${{x3}}$ ; ${{x4}}$ ; ${{x5}}$ ; ${{x6}}$ ; ${{x7}}$ ; ${{x8}}$ ; ${{x9}}$ ; ${{x10}}$ ; ${{x11}}$.",
-					"La médiane est la valeur de rang $6$ : ${{me}}$.",
-					"$Q_1$ est la valeur de rang $3$ : ${{qa}}$. $Q_3$ est la valeur de rang $9$ : ${{qc}}$.",
+					"On range les $11$ valeurs : ${{x1}}\\,;$ ${{x2}}\\,;$ ${{x3}}\\,;$ ${{x4}}\\,;$ ${{x5}}\\,;$ ${{x6}}\\,;$ ${{x7}}\\,;$ ${{x8}}\\,;$ ${{x9}}\\,;$ ${{x10}}\\,;$ ${{x11}}$.",
+					"La médiane, valeur de rang $6$, est ${{me}}$.",
+					"La valeur de rang $3$ donne $Q_1={{qa}}$. La valeur de rang $9$ donne $Q_3={{qc}}$.",
 					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum."
 				]
 			},
 			"hint": "Range d'abord les valeurs dans l'ordre croissant. Cherche ensuite la médiane et les quartiles par leurs rangs."
 		},
 		{
-			"statement": "Voici la durée du trajet, en minutes, de $8$ élèves.\n\n${{x5}}$ ; ${{x2}}$ ; ${{x8}}$ ; ${{x1}}$ ; ${{x6}}$ ; ${{x3}}$ ; ${{x7}}$ ; ${{x4}}$\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 50, de 2 en 2\ntitre: Durée du trajet (min)\nTrajet = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Trajet\n```",
+			"statement": "Voici la durée du trajet, en minutes, de $8$ élèves.\n\n${{x5}}\\,;$ ${{x2}}\\,;$ ${{x8}}\\,;$ ${{x1}}\\,;$ ${{x6}}\\,;$ ${{x3}}\\,;$ ${{x7}}\\,;$ ${{x4}}$\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 50, de 2 en 2\ntitre: Durée du trajet (min)\nTrajet = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Trajet\n```",
 			"variables": [
 				{
 					"name": "x1",
@@ -322,9 +322,9 @@
 			"conditions": ["qa < me", "me < qc", "mod(x4+x5,4) == 0"],
 			"correction": {
 				"steps": [
-					"On range les $8$ valeurs : ${{x1}}$ ; ${{x2}}$ ; ${{x3}}$ ; ${{x4}}$ ; ${{x5}}$ ; ${{x6}}$ ; ${{x7}}$ ; ${{x8}}$.",
-					"La médiane est au milieu des valeurs de rangs $4$ et $5$ : ${{me}}$.",
-					"$Q_1$ est la valeur de rang $2$ : ${{qa}}$. $Q_3$ est la valeur de rang $6$ : ${{qc}}$.",
+					"On range les $8$ valeurs : ${{x1}}\\,;$ ${{x2}}\\,;$ ${{x3}}\\,;$ ${{x4}}\\,;$ ${{x5}}\\,;$ ${{x6}}\\,;$ ${{x7}}\\,;$ ${{x8}}$.",
+					"La médiane, au milieu des valeurs de rangs $4$ et $5$, est ${{me}}$.",
+					"La valeur de rang $2$ donne $Q_1={{qa}}$. La valeur de rang $6$ donne $Q_3={{qc}}$.",
 					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum."
 				]
 			},

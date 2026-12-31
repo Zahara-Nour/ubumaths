@@ -4,7 +4,7 @@ Usage : python3 docs/wip/questions/objectifs-3e-statistiques/g3.py scripts/quest
 """
 import sys
 
-from commun import G, INDICATEURS, case, distinctes, err, ev, groupe, qcm, tableau, var, variation
+from commun import G, INDICATEURS, case, coller, distinctes, err, ev, groupe, qcm, tableau, var, variation
 
 modele = groupe(sys.argv[1], INDICATEURS, G)
 PRENOMS = ['Ana', 'Bilal', 'Chloé', 'Dylan', 'Emma', 'Farid', 'Gaëlle']
@@ -43,7 +43,7 @@ NOTES7 = ('Voici les notes de sept élèves dans une feuille de calcul.', ['Él�
 DUREES = ('Voici, dans une feuille de calcul, le temps de lecture de Lina chaque jour de la semaine, en minutes.', ['Jour', 'Durée'], JOURS)
 BUTS5 = ('Voici, dans une feuille de calcul, le nombre de buts marqués par cinq joueurs.', ['Joueur', 'Buts'], PRENOMS[:5])
 ETAPE = 'Les valeurs sont dans les cellules B2 à BFIN : la plage s\'écrit B2:BFIN.'
-modele('O10a-moyenne-ou-mediane', 'Choisir la formule de tableur : cas 1', 'Moyenne ou médiane.', '3-032',
+modele('O10a-moyenne-ou-mediane', 'Choisir la formule de tableur d\'un indicateur : cas 1', 'Moyenne ou médiane.', '3-032',
        [formule(*NOTES7, 'Moyenne', 'la moyenne des notes', ['=MOYENNE(B2:BFIN)', '=MEDIANE(B2:BFIN)', '=MOYENNE(B2;BFIN)', '=SOMME(B2:BFIN)'],
                 [('Médiane', 'Cette formule calcule la médiane : on demande la moyenne.'), ('Point-virgule', PLAGE), ('Somme', 'Cette formule additionne les notes sans diviser par leur nombre.')],
                 [ETAPE, 'La fonction qui calcule une moyenne est MOYENNE.'], '5..19'),
@@ -58,7 +58,7 @@ E10B = [('Maximum seul', 'Cette formule donne la plus grande valeur : l\'étendu
         ('Ordre inversé', 'Le résultat serait négatif : on part de la plus grande valeur.')]
 O10B = ['=MAX(B2:BFIN)-MIN(B2:BFIN)', '=MAX(B2:BFIN)', '=BFIN-B2', '=MIN(B2:BFIN)-MAX(B2:BFIN)']
 S10B = [ETAPE, 'L\'étendue est l\'écart entre la plus grande valeur, donnée par MAX, et la plus petite, donnée par MIN.']
-modele('O10b-etendue', 'Choisir la formule de tableur : cas 2', 'L\'étendue.', '3-032',
+modele('O10b-etendue', 'Choisir la formule de tableur d\'un indicateur : cas 2', 'L\'étendue.', '3-032',
        [formule(*NOTES7, 'Étendue', 'l\'étendue des notes', O10B, E10B, S10B, '5..19'), formule(*DUREES, 'Étendue', 'l\'étendue des durées', O10B, E10B, S10B, '10..55')],
        [jeu(12, 8, 15, 9, 17, 11, 14), jeu(20, 35, 15, 40, 25, 50, 30)], delay=45)
 
@@ -108,7 +108,7 @@ def mediane(contexte, depart, pas):
                    [err('{{v%d}}' % c, 'Cellule du milieu', 'C\'est la cellule du milieu de la colonne : range d\'abord les valeurs dans l\'ordre croissant.'),
                     err(ev(f'x{n}-x1'), 'Étendue', 'C\'est l\'étendue : la formule calcule la médiane.'),
                     err(ev(f'round(({s})/{n})'), 'Moyenne', 'C\'est proche de la moyenne : la formule calcule la médiane.')],
-                   ['La formule calcule la médiane des valeurs des cellules B2 à B%d.' % (n + 1), 'Dans l\'ordre croissant : ' + ' ; '.join('${{x%d}}$' % i for i in range(1, n + 1)) + '.', 'La valeur du milieu est ${{x%d}}$.' % c],
+                   ['La formule calcule la médiane des valeurs des cellules B2 à B%d.' % (n + 1), 'Dans l\'ordre croissant : ' + coller(' ; '.join('${{x%d}}$' % i for i in range(1, n + 1))) + '.', 'La valeur du milieu est ${{x%d}}$.' % c],
                    'Que calcule la fonction MEDIANE ? Les valeurs de la colonne sont-elles rangées ?', distinctes(f'x{c}', f'v{c}', f'x{n}-x1', f'round(({s})/{n})'))
 
 

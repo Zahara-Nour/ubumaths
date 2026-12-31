@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résumer une série : médiane et quartiles » (3e)
 date: 2026-12-31
-status: étapes 1 et 2 validées, étape 3 (26 modèles) en cours
+status: étapes 1 et 2 validées, étape 3 — 26 modèles écrits et essayés en local, brouillons à créer
 ---
 
 # Objectifs du chapitre « Résumer une série : médiane et quartiles » (3e)
@@ -10,9 +10,11 @@ status: étapes 1 et 2 validées, étape 3 (26 modèles) en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : relevé en prod fait, liste de 11 objectifs validée par David le 2026-12-31.
-- **Prochaine action** : étape 3, écrire les 26 modèles (12, 9 et 5), essai local, puis brouillons par David.
-- **En attente de David** : rien.
+- **État** : 11 objectifs et paquets validés (2026-12-31). Les 26 modèles sont écrits, specs vertes, joués juste et faux
+  en local à l'écran (26/26), corrections relues, aucun débordement sur téléphone. Un seul tirage vu par passage, pas
+  chaque variation.
+- **Prochaine action** : après les brouillons, commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
+- **En attente de David** : la création des 26 brouillons en prod (`create-questions.ts --publier`, trois dossiers).
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
 - **Worktree** : `../ubumaths-wt-objectifs-3e-statistiques`, branche `feat/objectifs-3e-statistiques`.

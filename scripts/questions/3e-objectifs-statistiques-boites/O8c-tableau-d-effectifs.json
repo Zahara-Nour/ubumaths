@@ -112,9 +112,9 @@
 			"conditions": ["qa < me", "me < qc"],
 			"correction": {
 				"steps": [
-					"L'effectif total est ${{c6}}$. Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$ ; ${{c6}}$.",
-					"La médiane est la valeur de rang ${{rb}}$ : ${{me}}$.",
-					"$Q_1$ est la valeur de rang ${{ra}}$ : ${{qa}}$. $Q_3$ est la valeur de rang ${{rc}}$ : ${{qc}}$.",
+					"L'effectif total est ${{c6}}$. Effectifs cumulés : ${{c1}}\\,;$ ${{c2}}\\,;$ ${{c3}}\\,;$ ${{c4}}\\,;$ ${{c5}}\\,;$ ${{c6}}$.",
+					"La médiane, valeur de rang ${{rb}}$, est ${{me}}$.",
+					"La valeur de rang ${{ra}}$ donne $Q_1={{qa}}$. La valeur de rang ${{rc}}$ donne $Q_3={{qc}}$.",
 					"Le minimum est ${{lo}}$ et le maximum est ${{hi}}$.",
 					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum."
 				]
@@ -220,9 +220,9 @@
 			"conditions": ["qa < me", "me < qc"],
 			"correction": {
 				"steps": [
-					"L'effectif total est ${{c6}}$. Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$ ; ${{c6}}$.",
-					"La médiane est la valeur de rang ${{rb}}$ : ${{me}}$.",
-					"$Q_1$ est la valeur de rang ${{ra}}$ : ${{qa}}$. $Q_3$ est la valeur de rang ${{rc}}$ : ${{qc}}$.",
+					"L'effectif total est ${{c6}}$. Effectifs cumulés : ${{c1}}\\,;$ ${{c2}}\\,;$ ${{c3}}\\,;$ ${{c4}}\\,;$ ${{c5}}\\,;$ ${{c6}}$.",
+					"La médiane, valeur de rang ${{rb}}$, est ${{me}}$.",
+					"La valeur de rang ${{ra}}$ donne $Q_1={{qa}}$. La valeur de rang ${{rc}}$ donne $Q_3={{qc}}$.",
 					"Le minimum est ${{lo}}$ et le maximum est ${{hi}}$.",
 					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum."
 				]

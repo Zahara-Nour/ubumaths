@@ -130,7 +130,7 @@
 			"correction": {
 				"steps": [
 					"La formule calcule la médiane des valeurs des cellules B2 à B8.",
-					"Dans l'ordre croissant : ${{x1}}$ ; ${{x2}}$ ; ${{x3}}$ ; ${{x4}}$ ; ${{x5}}$ ; ${{x6}}$ ; ${{x7}}$.",
+					"Dans l'ordre croissant : ${{x1}}\\,;$ ${{x2}}\\,;$ ${{x3}}\\,;$ ${{x4}}\\,;$ ${{x5}}\\,;$ ${{x6}}\\,;$ ${{x7}}$.",
 					"La valeur du milieu est ${{x4}}$."
 				]
 			},
@@ -229,7 +229,7 @@
 			"correction": {
 				"steps": [
 					"La formule calcule la médiane des valeurs des cellules B2 à B6.",
-					"Dans l'ordre croissant : ${{x1}}$ ; ${{x2}}$ ; ${{x3}}$ ; ${{x4}}$ ; ${{x5}}$.",
+					"Dans l'ordre croissant : ${{x1}}\\,;$ ${{x2}}\\,;$ ${{x3}}\\,;$ ${{x4}}\\,;$ ${{x5}}$.",
 					"La valeur du milieu est ${{x3}}$."
 				]
 			},

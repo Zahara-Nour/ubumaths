@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Ces boîtes à moustaches résument les notes sur $20$ de deux classes au même contrôle.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\n3e A = {{alo}} ; {{aqa}} ; {{ame}} ; {{aqc}} ; {{ahi}}\n3e B = {{blo}} ; {{bqa}} ; {{bme}} ; {{bqc}} ; {{bhi}}\ndescription: Deux boîtes à moustaches, une pour chaque série.\n```\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- Plus grande médiane : la 3e A ; plus grande étendue : la 3e A\n- Plus grande médiane : la 3e A ; plus grande étendue : la 3e B\n- Plus grande médiane : la 3e B ; plus grande étendue : la 3e A\n- Plus grande médiane : la 3e B ; plus grande étendue : la 3e B\n```",
+			"statement": "Ces boîtes à moustaches résument les notes sur $20$ de deux classes au même contrôle.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\n3e A = {{alo}} ; {{aqa}} ; {{ame}} ; {{aqc}} ; {{ahi}}\n3e B = {{blo}} ; {{bqa}} ; {{bme}} ; {{bqc}} ; {{bhi}}\ndescription: Deux boîtes à moustaches, une pour chaque série.\n```\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- Plus grande médiane : la 3e A ; plus grande étendue : la 3e A\n- Plus grande médiane : la 3e A ; plus grande étendue : la 3e B\n- Plus grande médiane : la 3e B ; plus grande étendue : la 3e A\n- Plus grande médiane : la 3e B ; plus grande étendue : la 3e B\n```",
 			"variables": [
 				{
 					"name": "au",
@@ -141,7 +141,7 @@
 			"hint": "La médiane est le trait dans la boîte. L'étendue se lit d'un bout à l'autre des moustaches."
 		},
 		{
-			"statement": "Ces boîtes à moustaches résument la durée du trajet, en minutes, des élèves de deux collèges.\n\n```boite-a-moustaches\naxe: 0 à 50, de 2 en 2\ntitre: Durée du trajet (min)\nCollège A = {{alo}} ; {{aqa}} ; {{ame}} ; {{aqc}} ; {{ahi}}\nCollège B = {{blo}} ; {{bqa}} ; {{bme}} ; {{bqc}} ; {{bhi}}\ndescription: Deux boîtes à moustaches, une pour chaque série.\n```\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- Plus grande médiane : le collège A ; plus grande étendue : le collège A\n- Plus grande médiane : le collège A ; plus grande étendue : le collège B\n- Plus grande médiane : le collège B ; plus grande étendue : le collège A\n- Plus grande médiane : le collège B ; plus grande étendue : le collège B\n```",
+			"statement": "Ces boîtes à moustaches résument la durée du trajet, en minutes, des élèves de deux collèges.\n\n```boite-a-moustaches\naxe: 0 à 50, de 2 en 2\ntitre: Durée du trajet (min)\nCollège A = {{alo}} ; {{aqa}} ; {{ame}} ; {{aqc}} ; {{ahi}}\nCollège B = {{blo}} ; {{bqa}} ; {{bme}} ; {{bqc}} ; {{bhi}}\ndescription: Deux boîtes à moustaches, une pour chaque série.\n```\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- Plus grande médiane : le collège A ; plus grande étendue : le collège A\n- Plus grande médiane : le collège A ; plus grande étendue : le collège B\n- Plus grande médiane : le collège B ; plus grande étendue : le collège A\n- Plus grande médiane : le collège B ; plus grande étendue : le collège B\n```",
 			"variables": [
 				{
 					"name": "au",

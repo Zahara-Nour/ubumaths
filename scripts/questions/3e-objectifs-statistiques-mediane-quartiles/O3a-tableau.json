@@ -126,9 +126,9 @@
 			],
 			"correction": {
 				"steps": [
-					"L'effectif total est ${{c5}}$, un nombre impair : $\\dfrac{ {{c5}}+1 }{2}={{ra}}$, la médiane est la valeur de rang ${{ra}}$.",
-					"Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
-					"La valeur de rang ${{ra}}$ est ${{me}}$ : c'est la médiane."
+					"L'effectif total est ${{c5}}$, un nombre impair. Comme $\\dfrac{ {{c5}}+1 }{2}={{ra}}$, la médiane est la valeur de rang ${{ra}}$.",
+					"Effectifs cumulés : ${{c1}}\\,;$ ${{c2}}\\,;$ ${{c3}}\\,;$ ${{c4}}\\,;$ ${{c5}}$.",
+					"La valeur de rang ${{ra}}$ est ${{me}}$, c'est la médiane."
 				]
 			},
 			"hint": "Calcule l'effectif total, puis cherche la valeur qui est au milieu de la série rangée. Les effectifs cumulés aident à la trouver."
@@ -248,8 +248,8 @@
 			"correction": {
 				"steps": [
 					"L'effectif total est ${{c5}}$, un nombre pair : la médiane est au milieu des valeurs de rangs ${{ra}}$ et ${{eval:ra+1}}$.",
-					"Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
-					"Ces deux valeurs sont égales à ${{me}}$ : c'est la médiane."
+					"Effectifs cumulés : ${{c1}}\\,;$ ${{c2}}\\,;$ ${{c3}}\\,;$ ${{c4}}\\,;$ ${{c5}}$.",
+					"Ces deux valeurs sont égales à ${{me}}$, c'est la médiane."
 				]
 			},
 			"hint": "Calcule l'effectif total, puis cherche la valeur qui est au milieu de la série rangée. Les effectifs cumulés aident à la trouver."

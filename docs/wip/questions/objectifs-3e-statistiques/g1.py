@@ -122,9 +122,9 @@ def mediane(texte, donnees, phrase, x0, parite, s='1|1', diagramme=False):
     v = [var('x0', x0), var('s', s), var('n1', '2..10'), var('n2', '2..10'), var('n3', '2..4'), var('n4', '2..10')] + [var('h', '1..4'), var('n5', 'eval:2*h+mod(n1+n2+n3+n4+%d,2)' % parite)] + cumuls(5)
     v += [var('ra', 'eval:floor((c5+1)/2)'), var('ia', 'eval:' + rang('ra', 5)), var('ib', 'eval:' + rang('(ra+1)', 5)), var('me', 'eval:x0+ia*s'), MX, IMODE]
     milieu = MILIEU.replace('du tableau', 'du diagramme') if diagramme else MILIEU
-    e1 = ('L\'effectif total est ${{c5}}$, un nombre impair : $\\dfrac{ {{c5}}+1 }{2}={{ra}}$, la médiane est la valeur de rang ${{ra}}$.' if parite
+    e1 = ('L\'effectif total est ${{c5}}$, un nombre impair. Comme $\\dfrac{ {{c5}}+1 }{2}={{ra}}$, la médiane est la valeur de rang ${{ra}}$.' if parite
           else 'L\'effectif total est ${{c5}}$, un nombre pair : la médiane est au milieu des valeurs de rangs ${{ra}}$ et ${{eval:ra+1}}$.')
-    e3 = 'La valeur de rang ${{ra}}$ est ${{me}}$ : c\'est la médiane.' if parite else 'Ces deux valeurs sont égales à ${{me}}$ : c\'est la médiane.'
+    e3 = 'La valeur de rang ${{ra}}$ est ${{me}}$, c\'est la médiane.' if parite else 'Ces deux valeurs sont égales à ${{me}}$, c\'est la médiane.'
     return variation(f'{texte}\n\n{donnees}\n\n{phrase}', v,
                      [case('{{me}}', [err(ev(val(2)), 'Valeur du milieu', milieu), err(ev('x0+im*s'), 'Plus grand effectif', MODE), err('{{ra}}', 'Rang', RANG)])],
                      [e1, f'Effectifs cumulés : {liste_cumuls(5)}.', e3], H3,
