@@ -21,6 +21,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
+import { sansReglesEntreEleves } from '../helpers/database/profils-fermes';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
 
@@ -202,5 +203,32 @@ describe('Classement d’un tournoi de démineur : qui lit quoi', () => {
 		expect(error).toBeNull();
 		expect(data).toHaveLength(6);
 		expect(data![0]).toMatchObject({ firstname: 'Rivale', lastname: 'Nomfictif' });
+	});
+
+	describe('sans les règles de `profiles` entre élèves', () => {
+		const lire = (qui: string | null) =>
+			sansReglesEntreEleves(qui, async (pg) => {
+				const { rows } = await pg.query<{ firstname: string; lastname: string | null }>(
+					`select firstname, lastname from minesweeper_tournament_standings
+					 where tournament_id = $1 order by position`,
+					[tournoi]
+				);
+				return rows;
+			});
+
+		it('un élève lit toujours le prénom de tous les participants, sans leur nom', async () => {
+			const lignes = await lire(ids.accorde);
+			expect(lignes).toHaveLength(Object.keys(ELEVES).length + 1);
+			expect(lignes[0]).toEqual({ firstname: 'Rivale', lastname: null });
+		});
+
+		it('un élève sans consentement ne lit que sa ligne', async () => {
+			expect(await lire(ids.sansConsentement)).toHaveLength(1);
+		});
+
+		/** `finalize_tournament` lit cette vue sans session : zéro ligne = aucune récompense. */
+		it('sans session, la distribution des récompenses voit tous les participants', async () => {
+			expect(await lire(null)).toHaveLength(Object.keys(ELEVES).length + 1);
+		});
 	});
 });

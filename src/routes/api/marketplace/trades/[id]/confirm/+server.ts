@@ -4,6 +4,7 @@ import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { validateUuidParam } from '#lib/server/validation/params.ts';
 import { notifyTradeCompleted } from '#lib/server/marketplace/notifications.ts';
 import { executeTradeSchema } from '#lib/server/validation/marketplace-rpc.ts';
+import { fetchPeerProfiles, peerDisplayName } from '#lib/utils/peer-profiles.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/marketplace/trades/[id]/confirm/+server');
@@ -192,35 +193,22 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 	}
 
 	// Notify both participants of completion
-	const { data: initiatorProfile, error: initiatorProfileError } = await supabase
-		.from('profiles')
-		.select('firstname, lastname')
-		.eq('id', trade.initiator_id)
-		.single();
+	const { data: fiches, error: fichesError } = await fetchPeerProfiles(supabase, [
+		trade.initiator_id,
+		trade.partner_id
+	]);
 
 	// Le nom n'orne que la notification ; le repli « Un élève » existe déjà.
-	if (initiatorProfileError && initiatorProfileError.code !== 'PGRST116') {
-		logger.error('Nom illisible :', initiatorProfileError);
+	if (fichesError) {
+		logger.error('Noms illisibles :', fichesError);
 	}
-
-	const { data: partnerProfile, error: partnerProfileError } = await supabase
-		.from('profiles')
-		.select('firstname, lastname')
-		.eq('id', trade.partner_id)
-		.single();
-
-	// Le nom n'orne que la notification ; le repli « Un élève » existe déjà.
-	if (partnerProfileError && partnerProfileError.code !== 'PGRST116') {
-		logger.error('Nom illisible :', partnerProfileError);
-	}
-
-	const initiatorName = initiatorProfile
-		? `${initiatorProfile.firstname || ''} ${initiatorProfile.lastname || ''}`.trim() || 'Un élève'
-		: 'Un élève';
-
-	const partnerName = partnerProfile
-		? `${partnerProfile.firstname || ''} ${partnerProfile.lastname || ''}`.trim() || 'Un élève'
-		: 'Un élève';
+	const nom = (id: string) =>
+		peerDisplayName(
+			fiches?.find((fiche) => fiche.id === id),
+			'Un élève'
+		);
+	const initiatorName = nom(trade.initiator_id);
+	const partnerName = nom(trade.partner_id);
 
 	// Notify both participants
 	await notifyTradeCompleted(trade.initiator_id, trade.partner_id, partnerName, tradeId);

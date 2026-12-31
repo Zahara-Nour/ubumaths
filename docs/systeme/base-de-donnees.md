@@ -226,7 +226,11 @@ Accès :
 - **Élève** : lit son profil, ses adhésions, ses classes, et les adhésions des classes **actives** où
   il est actif (`is_classmate`). Il lit le profil d'un autre élève seulement s'il est ami, camarade,
   demandeur d'amitié en attente ou co-participant d'un tournoi (ce dernier cas : consentement parental
-  valide requis). Il modifie son profil sans pouvoir
+  valide requis). **Un écran d'élève ne lit jamais `from('profiles')` pour un autre que soi** : il
+  passe par `get_peer_profiles(ids)` (prénom, nom, avatar, rôle ; `src/lib/utils/peer-profiles.ts`),
+  `search_peer_profiles(texte)` (recherche d'amis : même école et même niveau) ou
+  `get_trade_offered_cards(échange)` (cartes offertes par l'autre), migration `20261231220828`, test
+  `tests/integration/fiches-entre-eleves.test.ts`. Il modifie son profil sans pouvoir
   changer son `role`, son `status` ni son `school_id`, ni augmenter ses `gidouilles` ou son `bonus`,
   ni toucher à son avatar (voir « Avatar » ci-dessous), à `is_test`, à son niveau (`grade`), à
   `class_ids`, à ses cartes VIP ni aux champs de consentement
@@ -1287,7 +1291,7 @@ Annonces et échanges de cartes VIP et de gidouilles. `marketplace_listings` →
 
 - **Borné à l'école** : un élève voit les annonces actives de `my_school()` ; une proposition ne vise
   qu'une annonce active de son école ; un échange direct se fait entre amis de la même école (policy
-  RESTRICTIVE `marketplace_trades_insert_friend_rules`).
+  RESTRICTIVE `marketplace_trades_insert_friend_rules`, qui vérifie l'ami par `is_student_friend`).
 - **La base garde l'échange** : `execute_trade` refuse tant que les quatre drapeaux (validations et
   confirmations des deux parties) ne sont pas vrais ; le trigger `guard_marketplace_trade_update_trg`
   fige ce qu'un élève ne doit pas toucher (sa seule moitié d'offre, délai de confirmation de 5 minutes

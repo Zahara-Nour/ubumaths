@@ -347,7 +347,7 @@ ubumark ≤ 50 000 caractères, `due_date`) ; `kanban_tags` par tableau, jonctio
 ### Invariants
 
 - **RLS** : le propriétaire gère son tableau ; un tableau de classe est lisible par le prof et
-  les **membres actifs** (`is_class_member`, actif seulement depuis
+  les **membres actifs** (leurs noms viennent de `fetchPeerProfiles` ; `is_class_member`, actif seulement depuis
   `supabase/migrations/20260915400000_is_class_member_actif_seulement.sql`) ; on n'assigne
   qu'un membre actif (`supabase/migrations/20260915420000_assignation_kanban_membre_actif.sql`).
 - La RLS échoue en silence : les routes appellent `assertBoardOwner` / `assertBoardAccess`

@@ -59,7 +59,7 @@
 
 	// Filter partner cards to only show those in the offer (not all their cards)
 	let partnerOfferedCards = $derived(
-		data.partnerCards.filter((card) =>
+		tradeRealtimeStore.partnerCards.filter((card) =>
 			tradeRealtimeStore.partnerOffer.cards.includes(card.instanceId)
 		)
 	);
@@ -88,7 +88,6 @@
 			tradeRealtimeStore.init(data.trade.id, user.id, supabase).then(() => {
 				// Set available cards in store
 				tradeRealtimeStore.myCards = data.myCards;
-				tradeRealtimeStore.partnerCards = data.partnerCards;
 			});
 		}
 
@@ -415,7 +414,7 @@
 			gidouilles: tradeRealtimeStore.myOffer.gidouilles
 		}}
 		partnerOffer={{
-			cards: data.partnerCards.filter((c) =>
+			cards: tradeRealtimeStore.partnerCards.filter((c) =>
 				tradeRealtimeStore.partnerOffer.cards.includes(c.instanceId)
 			),
 			gidouilles: tradeRealtimeStore.partnerOffer.gidouilles
@@ -424,6 +423,8 @@
 		deadline={tradeRealtimeStore.confirmationDeadline}
 		myConfirmation={tradeRealtimeStore.myConfirmation}
 		partnerConfirmation={tradeRealtimeStore.partnerConfirmation}
+		partnerCardsReady={tradeRealtimeStore.partnerCardsReady}
+		onReloadCards={() => tradeRealtimeStore.loadPartnerCards()}
 		onConfirm={handleConfirm}
 		onRefuse={handleRefuse}
 	/>

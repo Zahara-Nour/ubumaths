@@ -27,6 +27,7 @@ import type {
 	KanbanBoardMember
 } from '#lib/types/database-helpers.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { fetchPeerProfiles } from '#lib/utils/peer-profiles.ts';
 
 const logger = createServerLogger('server/kanban');
 
@@ -331,10 +332,7 @@ async function fetchBoardMembers(
 	}
 
 	const idList = [...ids];
-	const { data: profiles, error: profErr } = await supabase
-		.from('profiles')
-		.select('id, firstname, lastname, full_name, avatar_url, role')
-		.in('id', idList);
+	const { data: profiles, error: profErr } = await fetchPeerProfiles(supabase, idList);
 
 	// ⚠️ Le PROPRIÉTAIRE du tableau de classe est le professeur, et un élève ne
 	// voit pas son profil : la lecture est bornée aux camarades, amis et
@@ -342,7 +340,7 @@ async function fetchBoardMembers(
 	// sélecteur d'assignés — sur SON propre tableau.
 	//
 	// Fusionné et non substitué : l'annuaire ne contient que le personnel, les
-	// camarades continuent de venir de `profiles`.
+	// camarades continuent de venir de `fetchPeerProfiles`.
 	const annuaire = indexStaffById(await fetchStaffDirectory(supabase));
 
 	if (profErr) {

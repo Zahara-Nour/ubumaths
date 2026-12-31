@@ -4,6 +4,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import { supabaseRealtimeManager } from './supabaseRealtime.svelte';
 import { createLogger } from '#lib/utils/logger.ts';
+import { fetchPeerProfiles } from '#lib/utils/peer-profiles.ts';
 import { z } from 'zod';
 import { SvelteMap } from 'svelte/reactivity';
 
@@ -1122,6 +1123,14 @@ class ChatStore {
 		return this.annuairePersonnel?.get(id) ?? null;
 	}
 
+	/** Fiche d'un autre élève (camarade, ami). Illisible ou en panne : `null`, message sans nom. */
+	private async peerProfile(id: string | null) {
+		if (!id || !this.supabase) return null;
+		const { data, error } = await fetchPeerProfiles(this.supabase, [id]);
+		if (error) logger.warn('Fiche de l’expéditeur illisible :', error);
+		return data?.[0] ?? null;
+	}
+
 	/**
 	 * Handle incoming postgres_changes message (300ms, source of truth with JOINs)
 	 *
@@ -1188,7 +1197,10 @@ class ChatStore {
 			// au rechargement (le chargement passe, lui, par un RPC qui le rend) —
 			// une incohérence visible à l'écran.
 			const brut = Array.isArray(data.sender) ? data.sender[0] : data.sender;
-			const senderData = brut ?? (await this.staffMember(data.sender_id));
+			const senderData =
+				brut ??
+				(await this.staffMember(data.sender_id)) ??
+				(await this.peerProfile(data.sender_id));
 			const senderFirstname = senderData?.firstname ?? null;
 			const senderLastname = senderData?.lastname ?? null;
 			const senderAvatarUrl = senderData?.avatar_url ?? null;

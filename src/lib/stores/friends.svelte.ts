@@ -22,6 +22,7 @@ export type ClassWithClassmates = {
 	classmates: ClassmateInfo[];
 };
 import { presenceManager } from './presence.svelte';
+import { fetchPeerProfiles } from '#lib/utils/peer-profiles.ts';
 
 class FriendsManager {
 	private supabase: SupabaseClient<Database> | null = null;
@@ -73,10 +74,10 @@ class FriendsManager {
 			);
 
 			// Fetch friend profiles
-			const { data: profilesData, error: profilesError } = await this.supabase
-				.from('profiles')
-				.select('id, full_name, firstname, lastname, avatar_url, role')
-				.in('id', friendIds);
+			const { data: profilesData, error: profilesError } = await fetchPeerProfiles(
+				this.supabase,
+				friendIds
+			);
 
 			if (profilesError) {
 				throw profilesError;
@@ -319,48 +320,28 @@ class FriendsManager {
 	}
 
 	/**
-	 * Search for users to add as friends
+	 * Search for users to add as friends. `null` : la recherche a échoué.
 	 */
-	async searchUsers(query: string): Promise<
-		Array<{
-			id: string;
-			full_name: string | null;
-			firstname: string | null;
-			lastname: string | null;
-			avatar_url: string | null;
-			role: 'student' | 'teacher' | 'admin';
-			friendship_status?: 'pending' | 'accepted' | 'rejected' | null;
-		}>
-	> {
+	async searchUsers(query: string): Promise<Array<{
+		id: string;
+		full_name: string | null;
+		firstname: string | null;
+		lastname: string | null;
+		avatar_url: string | null;
+		role: 'student' | 'teacher' | 'admin';
+		friendship_status?: 'pending' | 'accepted' | 'rejected' | null;
+	}> | null> {
 		if (!this.supabase || !this.currentUserId) {
 			console.error('Friends manager not initialized');
-			return [];
+			return null;
 		}
 
 		try {
-			// RGPD scope: a student may only befriend a peer in the SAME school AND grade.
-			// Fetch the current user's school/grade; without both, no discovery is allowed.
-			const { data: me, error: meError } = await this.supabase
-				.from('profiles')
-				.select('school_id, grade')
-				.eq('id', this.currentUserId)
-				.single();
-
-			if (meError) throw meError;
-			if (!me?.school_id || !me?.grade) {
-				// No school/grade → cannot scope safely → return nothing.
-				return [];
-			}
-
-			// Search users by name (case insensitive), scoped to same school + grade.
-			const { data: usersData, error: usersError } = await this.supabase
-				.from('profiles')
-				.select('id, full_name, firstname, lastname, avatar_url, role')
-				.neq('id', this.currentUserId) // Exclude self
-				.eq('school_id', me.school_id) // Same school
-				.eq('grade', me.grade) // Same grade level
-				.or(`full_name.ilike.%${query}%,firstname.ilike.%${query}%,lastname.ilike.%${query}%`)
-				.limit(20);
+			// Même école ET même niveau (RGPD) : filtrés dans la base, qui ne rend ni l'un ni l'autre.
+			const { data: usersData, error: usersError } = await this.supabase.rpc(
+				'search_peer_profiles',
+				{ p_query: query }
+			);
 
 			if (usersError) {
 				throw usersError;
@@ -391,8 +372,9 @@ class FriendsManager {
 				friendship_status: friendshipMap.get(user.id) ?? null
 			}));
 		} catch (err) {
+			// `null` et non `[]` : une panne n'est pas « aucun élève trouvé ».
 			console.error('Error searching users:', err);
-			return [];
+			return null;
 		}
 	}
 
@@ -524,10 +506,10 @@ class FriendsManager {
 			const studentIds = [...new Set(allMembers.map((m) => m.student_id))];
 
 			// 5. Fetch profiles for all students
-			const { data: profiles, error: profilesError } = await this.supabase
-				.from('profiles')
-				.select('id, full_name, firstname, lastname, avatar_url, role')
-				.in('id', studentIds);
+			const { data: profiles, error: profilesError } = await fetchPeerProfiles(
+				this.supabase,
+				studentIds
+			);
 
 			if (profilesError) {
 				throw profilesError;

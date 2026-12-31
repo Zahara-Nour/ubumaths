@@ -629,6 +629,26 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		categorie: 'predicat-rls',
 		justification: 'relation entre auth.uid() et p_user_id (classe commune)'
 	},
+	'get_peer_profiles(p_user_ids uuid[])': {
+		categorie: 'predicat-rls',
+		justification: 'soi, camarade actif, ami, demandeur, co-participant de tournoi ; prof et admin'
+	},
+	'search_peer_profiles(p_query text)': {
+		categorie: 'auth-uid',
+		justification: 'école et niveau lus sur auth.uid(), parmi les élèves déjà visibles'
+	},
+	'get_trade_offered_cards(p_trade_id uuid)': {
+		categorie: 'participant',
+		justification: 'auth.uid() initiateur ou partenaire ; seules les cartes offertes par l’autre'
+	},
+	'is_student_friend(p_user_id uuid)': {
+		categorie: 'predicat-rls',
+		justification: 'amitié acceptée entre auth.uid() et p_user_id, compte élève'
+	},
+	'tournament_player_name(p_student_id uuid)': {
+		categorie: 'predicat-rls',
+		justification: 'prénom seul ; tournoi commun, camarade, ami ou demandeur de auth.uid()'
+	},
 	'can_access_assignment(p_assignment_id uuid)': {
 		categorie: 'predicat-rls',
 		justification: 'créateur ou élève visé, calculé sur auth.uid()'

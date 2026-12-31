@@ -279,6 +279,7 @@ endroit qui affiche le toast « Succès débloqué ».
   déjà affiché ou en cours de relecture n'est pas relu ; au plus `SIGNAL_REFETCH_LIMIT` = 20
   relectures par 10 s et par conversation. Un INSERT `postgres_changes` est toujours relu, puis
   remplace la ligne affichée de même id.
+  Nom de l'expéditeur : annuaire du personnel, sinon fiche d'affichage (`fetchPeerProfiles`).
 - `message_reaction` : signal `{ messageId }` → si le message est affiché, `reloadReactions` relit
   `message_reactions` (rafale regroupée, `REACTION_DEBOUNCE_MS` = 300 ms).
   `message_read` : aucun client ne l'émet ; le handler ne fait que journaliser.
@@ -313,6 +314,8 @@ endroit ouvre `trade:<id>` ; `destroy()` le ferme.
   **signaux sans contenu**, émis **après** l'écriture en base ; le destinataire relit la ligne
   `marketplace_trades` sous RLS (regroupement 300 ms, `SIGNAL_REFETCH_LIMIT` = 20 par 10 s, la
   relecture en trop est reportée, pas perdue). L'offre est écrite après `DEBOUNCE_DELAY` = 300 ms.
+  Une carte inconnue dans l'offre de l'autre → `get_trade_offered_cards` (ses cartes offertes seules).
+  Tant qu'une carte offerte n'est pas affichée, « Confirmer » est bloqué et « Réessayer » proposé.
 - `chat_message` : éphémère (rien en base) ; seul le texte est lu, l'auteur est l'autre élève de
   la ligne d'échange ; `CHAT_MESSAGE_LIMIT` = 20 par 10 s, `MAX_CHAT_MESSAGES` = 200 gardés.
 - `presence` : battement toutes les `PRESENCE_INTERVAL` = 30 s → `partnerOnline` (`$state`) ;

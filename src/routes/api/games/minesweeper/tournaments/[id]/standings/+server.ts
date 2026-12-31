@@ -109,8 +109,7 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
 		}
 
 		// Query the standings view
-		// RLS policy "Users can view tournament co-participants profiles" allows
-		// students to see names of other participants in the same tournament
+		// Le prénom des autres participants vient de `tournament_player_name`, dans la vue
 		const { data: standingsData, error: standingsError } = await locals.supabase
 			.from('minesweeper_tournament_standings')
 			.select('*')

@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
 // Supabase client is now accessed via locals.supabase
+import { fillPeerProfiles } from '#lib/server/marketplace/helpers.ts';
 import { chatMessageSchema } from '#lib/server/marketplace/validation.ts';
 import { z } from 'zod';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -65,7 +66,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 		throw error(500, 'Erreur lors de la récupération des messages');
 	}
 
-	return Response.json(messages || []);
+	return Response.json(await fillPeerProfiles(supabase, messages || []));
 };
 
 /**

@@ -77,10 +77,13 @@
 		}
 
 		isSearching = true;
-		searchResults = await friendsManager.searchUsers(searchQuery);
+		const results = await friendsManager.searchUsers(searchQuery);
+		searchResults = results ?? [];
 		isSearching = false;
 
-		if (searchResults.length === 0) {
+		if (!results) {
+			toaster.error('Recherche impossible pour le moment. Réessayer dans un instant.');
+		} else if (results.length === 0) {
 			toaster.info('Aucun utilisateur trouvé');
 		}
 	}
@@ -92,7 +95,7 @@
 			if (success) {
 				toaster.success(`Demande d'ami envoyée à ${userName}`);
 				// Refresh search results and students to update status
-				searchResults = await friendsManager.searchUsers(searchQuery);
+				searchResults = (await friendsManager.searchUsers(searchQuery)) ?? searchResults;
 				await refreshStudents();
 			} else {
 				toaster.error("Impossible d'envoyer la demande");

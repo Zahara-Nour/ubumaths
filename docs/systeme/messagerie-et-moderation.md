@@ -9,6 +9,7 @@ couvre:
   - 'src/lib/components/{AddFriend,FriendRequests,FriendsList,OnlineStatus}.svelte'
   - 'src/lib/stores/{privateMessages,notifications,hashtags}.svelte.ts'
   - 'src/lib/server/{notifications,auto-notifications,warnings,student-inbox,student-today}.ts'
+  - src/lib/utils/peer-profiles.ts
   - src/lib/utils/student-today.ts
   - src/lib/utils/daily-automatismes.ts
   - 'src/lib/server/validation/{messages,moderation,notifications,warnings}.ts'
@@ -191,8 +192,8 @@ Cette zone couvre cinq choses :
 - **Notifications** : toutes « système », écrites par le serveur ; aucune à la main.
 - **Avertissements** : quatre types (C Comportement, M Matériel, R Retard, T Travail), comptés
   par période scolaire ; note = 20 − total.
-- **Amitiés** : demandes entre élèves de la même école ; une amitié acceptée ouvre le profil de
-  l'autre et le chat à deux.
+- **Amitiés** : demandes entre élèves de la même école ; une amitié acceptée ouvre la fiche
+  d'affichage de l'autre (prénom, nom, avatar) et le chat à deux.
 
 ## Carte du code
 
@@ -457,6 +458,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 
 ### Amitiés
 
+- Recherche d'amis : `search_peer_profiles` (même école, même niveau, filtrés dans la base) ; une
+  recherche en panne affiche une erreur, pas « aucun élève ».
 - Composants : `src/lib/components/AddFriend.svelte`, `FriendRequests.svelte`,
   `FriendsList.svelte`, `OnlineStatus.svelte`. Les trois premiers passent par `friendsManager`
   (`OnlineStatus` n'affiche que l'état qu'on lui donne)

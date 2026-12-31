@@ -5,6 +5,7 @@ import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { createTradeSchema } from '#lib/server/marketplace/validation.ts';
 import { dailyTradeLimitSchema } from '#lib/server/validation/marketplace-rpc.ts';
 import {
+	fillPeerProfiles,
 	validateCardOwnership,
 	isMarketplaceEnabled,
 	verifyFriendship,
@@ -122,7 +123,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 	};
 
 	// Process trades to include only the latest offer and transform user data
-	const processedTrades = (trades || []).map((trade) => ({
+	const processedTrades = (await fillPeerProfiles(supabase, trades || [])).map((trade) => ({
 		...trade,
 		initiator: transformUser(
 			trade.initiator as {
@@ -349,10 +350,11 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		};
 	};
 
+	const [tradeWithPeers] = await fillPeerProfiles(supabase, [trade]);
 	const processedTrade = {
-		...trade,
+		...tradeWithPeers,
 		initiator: transformUserResponse(
-			trade.initiator as {
+			tradeWithPeers.initiator as {
 				id: string;
 				firstname: string;
 				lastname: string;
@@ -360,7 +362,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			} | null
 		),
 		partner: transformUserResponse(
-			trade.partner as {
+			tradeWithPeers.partner as {
 				id: string;
 				firstname: string;
 				lastname: string;

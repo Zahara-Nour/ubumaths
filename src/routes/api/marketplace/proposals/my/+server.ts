@@ -1,12 +1,10 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
-import { isMarketplaceEnabled } from '#lib/server/marketplace/helpers.ts';
+import { isMarketplaceEnabled, resolveCardInstances } from '#lib/server/marketplace/helpers.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/marketplace/proposals/my/+server');
-
-type VipCardsJson = Record<string, { cardId: string; earnedAt: string; usedAt?: string }>;
 
 interface ListingData {
 	id: string;
@@ -81,10 +79,9 @@ export const GET: RequestHandler = async ({ locals }) => {
 
 	// --- Step 1: Collect all template IDs we need names for ---
 	// For "buy" listings: wanted_card_template_ids ARE template IDs directly
-	// For "sell" listings: offered_card_ids are instance IDs → need profile resolution
+	// For "sell" listings and proposals: offered_card_ids are instance IDs → resolved below
 	const allTemplateIds = new Set<string>();
-	const userIdsForProfiles = new Set<string>();
-	let needInstanceResolution = false;
+	const instanceIds = new Set<string>();
 
 	for (const p of proposals) {
 		const rawListing = p.listing;
@@ -93,53 +90,25 @@ export const GET: RequestHandler = async ({ locals }) => {
 			: (rawListing as ListingData | null);
 		if (!listing) continue;
 
-		// Buy listing: wanted_card_template_ids are template IDs directly
-		if (listing.wanted_card_template_ids?.length) {
-			for (const id of listing.wanted_card_template_ids) allTemplateIds.add(id);
-		}
-
-		// Sell listing: need to resolve offered_card_ids via profiles
-		if (listing.offered_card_ids?.length) {
-			userIdsForProfiles.add(listing.creator_id);
-			userIdsForProfiles.add(p.proposer_id); // card might have been transferred
-			needInstanceResolution = true;
-		}
-
-		// Proposal offered cards: need profile resolution
-		if (p.offered_card_ids?.length) {
-			userIdsForProfiles.add(p.proposer_id);
-			userIdsForProfiles.add(listing.creator_id); // card might have been transferred
-			needInstanceResolution = true;
-		}
+		for (const id of listing.wanted_card_template_ids ?? []) allTemplateIds.add(id);
+		for (const id of listing.offered_card_ids ?? []) instanceIds.add(id);
+		for (const id of p.offered_card_ids ?? []) instanceIds.add(id);
 	}
 
-	// --- Step 2: Resolve instance IDs via profiles.vip_cards ---
+	// --- Step 2: Resolve instance IDs, sans lire l'inventaire de personne ---
+	const { data: resolues, error: resolutionError } = await resolveCardInstances([...instanceIds]);
+
+	// Ces cartes composent l'offre affichée à l'élève. Une carte non résolue
+	// disparaît de l'offre : mieux vaut une erreur qu'un troc falsifié.
+	if (resolutionError) {
+		logger.error('Cartes illisibles :', resolutionError);
+		throw error(500, 'Impossible de lire les cartes');
+	}
+
 	const instanceToTemplate = new Map<string, string>();
-
-	if (needInstanceResolution && userIdsForProfiles.size > 0) {
-		const { data: profiles, error: profilesError } = await supabase
-			.from('profiles')
-			.select('id, vip_cards')
-			.in('id', Array.from(userIdsForProfiles));
-
-		// Ces cartes composent l'offre affichée à l'élève. Une carte non résolue
-		// disparaît de l'offre : mieux vaut une erreur qu'un troc falsifié.
-		if (profilesError) {
-			logger.error('Cartes illisibles :', profilesError);
-			throw error(500, 'Impossible de lire les cartes');
-		}
-
-		if (profiles) {
-			for (const profile of profiles) {
-				const vipCards = profile.vip_cards as VipCardsJson | null;
-				if (vipCards) {
-					for (const [instanceId, card] of Object.entries(vipCards)) {
-						instanceToTemplate.set(instanceId, card.cardId);
-						allTemplateIds.add(card.cardId);
-					}
-				}
-			}
-		}
+	for (const ligne of resolues ?? []) {
+		instanceToTemplate.set(ligne.instance_id, ligne.card_id);
+		allTemplateIds.add(ligne.card_id);
 	}
 
 	// --- Step 3: Fetch all template names in ONE query ---
@@ -172,7 +141,6 @@ export const GET: RequestHandler = async ({ locals }) => {
 		const myParts: string[] = [];
 
 		if (p.offered_card_ids?.length) {
-			// Resolve instance IDs via profiles
 			const names: string[] = [];
 			for (const instanceId of p.offered_card_ids) {
 				const templateId = instanceToTemplate.get(instanceId);

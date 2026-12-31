@@ -1,7 +1,11 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { isMarketplaceEnabled } from '#lib/server/marketplace/helpers.ts';
+import { fetchPeerProfiles } from '#lib/utils/peer-profiles.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
 import type { VipCardInstance } from '#lib/types/vip-card.ts';
+
+const logger = createServerLogger('dashboard/student/marketplace/trade/[id]');
 
 /**
  * Page server load for the trade board
@@ -14,7 +18,6 @@ import type { VipCardInstance } from '#lib/types/vip-card.ts';
  * Returns:
  * - trade: Full trade object with initiator/partner profiles
  * - myCards: Current user's VIP cards available for trade
- * - partnerCards: Partner's VIP cards available for trade
  * - gidouillesBalance: Current user's gidouilles balance
  * - isInitiator: Whether current user is the trade initiator
  */
@@ -34,30 +37,9 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 
 	const tradeId = params.id;
 
-	// Fetch trade with relations
 	const { data: trade, error: tradeError } = await supabase
 		.from('marketplace_trades')
-		.select(
-			`
-			*,
-			initiator:profiles!marketplace_trades_initiator_id_fkey(
-				id,
-				firstname,
-				lastname,
-				avatar_url,
-				vip_cards,
-				gidouilles
-			),
-			partner:profiles!marketplace_trades_partner_id_fkey(
-				id,
-				firstname,
-				lastname,
-				avatar_url,
-				vip_cards,
-				gidouilles
-			)
-		`
-		)
+		.select('*')
 		.eq('id', tradeId)
 		.single();
 
@@ -78,14 +60,24 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		redirect(303, '/dashboard/student/marketplace?tab=exchanges');
 	}
 
-	// Transform the data for the page
-	// Handle Supabase returning single object or array
-	const initiatorData = Array.isArray(trade.initiator) ? trade.initiator[0] : trade.initiator;
-	const partnerData = Array.isArray(trade.partner) ? trade.partner[0] : trade.partner;
+	// Ma fiche entière (cartes, gidouilles) ; de l'autre, son nom et son avatar seulement.
+	// Ses cartes offertes sont lues par le store, au fil de la négociation.
+	const [mine, peers] = await Promise.all([
+		supabase.from('profiles').select('vip_cards, gidouilles').eq('id', userId).single(),
+		fetchPeerProfiles(supabase, [trade.initiator_id, trade.partner_id])
+	]);
+	if (mine.error) {
+		logger.error('Cartes illisibles :', mine.error);
+		error(500, 'Impossible de charger tes cartes');
+	}
+	if (peers.error) logger.error('Fiches des participants illisibles :', peers.error);
 
-	// Get my profile and partner profile based on role
-	const myProfile = isInitiator ? initiatorData : partnerData;
-	const theirProfile = isInitiator ? partnerData : initiatorData;
+	const player = (id: string) => {
+		const peer = peers.data?.find((p) => p.id === id);
+		if (!peer) return null;
+		const { firstname, lastname, avatar_url } = peer;
+		return { id, firstname, lastname, avatar_url };
+	};
 
 	// Parse VIP cards - filter out used cards and map to VipCardInstance
 	// vip_cards is stored as Record<instanceId, VipCardInstance> in the database
@@ -116,12 +108,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			});
 	};
 
-	// Get cards for both participants
-	const myCards = parseVipCards(myProfile?.vip_cards);
-	const partnerCards = parseVipCards(theirProfile?.vip_cards);
-
-	// Get gidouilles balance
-	const gidouillesBalance = myProfile?.gidouilles ?? 0;
+	const myCards = parseVipCards(mine.data.vip_cards);
+	const gidouillesBalance = mine.data.gidouilles ?? 0;
 
 	// Build trade info for client
 	const tradeInfo = {
@@ -135,28 +123,13 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		confirmation_started_at: trade.confirmation_started_at,
 		created_at: trade.created_at,
 		updated_at: trade.updated_at,
-		initiator: initiatorData
-			? {
-					id: initiatorData.id,
-					firstname: initiatorData.firstname,
-					lastname: initiatorData.lastname,
-					avatar_url: initiatorData.avatar_url
-				}
-			: null,
-		partner: partnerData
-			? {
-					id: partnerData.id,
-					firstname: partnerData.firstname,
-					lastname: partnerData.lastname,
-					avatar_url: partnerData.avatar_url
-				}
-			: null
+		initiator: player(trade.initiator_id),
+		partner: player(trade.partner_id)
 	};
 
 	return {
 		trade: tradeInfo,
 		myCards,
-		partnerCards,
 		gidouillesBalance,
 		isInitiator
 	};

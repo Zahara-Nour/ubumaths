@@ -544,6 +544,8 @@ du démineur affichent alors « Consentement parental requis pour voir le classe
 Le classement d'un **tournoi** suit la même règle (migration `20261228060220`) : sans consentement valide, l'élève voit
 le tournoi et ses parties, mais ni le classement, ni les parties, ni la fiche des co-participants. Les autres élèves
 y lisent le prénom seul ; la vue `minesweeper_tournament_standings` ne donne le nom qu'au prof et à l'admin.
+Le prénom vient de `tournament_player_name`. ⚠️ La vue garde aussi sa jointure directe sur `profiles` :
+`finalize_tournament` la lit sans élève connecté ; sans elle, aucune récompense ne serait distribuée.
 
 Les scores qui nourrissent ces classements s'écrivent **par le serveur** : `upsert_2048_score`
 (lot 3, Q141) et `upsert_mathemo_score` (client service depuis `20261016100400` ; garde : client
@@ -752,6 +754,10 @@ _Vérifié le 2026-12-08._
 - Annonces → propositions (`marketplace_proposals`) → `accept_proposal_atomic` ; échange direct
   entre amis → `marketplace_trades` → confirmation → `execute_trade`. Cartes engagées verrouillées
   (`marketplace_locked_cards`, `lock_cards` / `unlock_cards`, serveur seul).
+- **D'un partenaire, l'élève ne reçoit que les cartes mises dans l'offre**, jamais la collection
+  (David, 2026-12-31) : le store les lit par `get_trade_offered_cards` à chaque offre nouvelle ; « mes
+  propositions » traduit les cartes par `resolveCardInstances`. Les noms viennent de la fiche
+  d'affichage (`fillPeerProfiles`), sinon du nom pseudonymisé du marché.
 - **`execute_trade` exige les quatre drapeaux** (validation et confirmation des deux côtés) ;
   chaque élève n'écrit que **sa** moitié de l'offre. Faille du 2026-10-04 (vol de cartes et de
   gidouilles) fermée par `supabase/migrations/20261004190000_echanges_garde_base.sql`.
