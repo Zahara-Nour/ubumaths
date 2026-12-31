@@ -6,15 +6,18 @@ status: en-cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, phase 0 écrite._
+_Mis à jour le 2026-12-31, PR 1 ouverte (#4971)._
 
-- **État** : relevé fait ; règle retenue par David ; phase 0 écrite (§ Phase 0), **pas encore
-  validée** ; aucun code, aucune migration.
-- **Prochaine action** : après validation, PR 1 (tests d'intégration rouges d'abord).
-- **En attente de David** : la validation de la phase 0.
-- **Pièges** : dépôt **public** : ni recette, ni détail d'accès ici, ils se disent à David hors du
-  dépôt. Retirer une policy est aussi risqué qu'en ouvrir une (question d'accès en miroir).
-- **Worktree / branche** : `ubumaths-wt-fiches-entre-eleves` · `feat/fiches-entre-eleves`
+- **État** : phase 0 validée par David. PR 1 (#4971, additive) : code, tests, revues et vérification à
+  l'écran faits ; fusion dès la CI verte, puis `db:migrate`.
+- **Prochaine action** : PR 2 (retrait des quatre anciennes règles de lecture entre élèves), seulement
+  après le `deploy:prod` qui livre la PR 1. Expliquer à David avant tout `DROP`, coller le grep des
+  usages, ne pas merger sans son go. `profils-bornes.test.ts` est à adapter.
+- **En attente de David** : la mise en production de la PR 1.
+- **Pièges** : § PR 1 ci-dessous. Dépôt **public** : ni recette, ni détail d'accès ici, ils se disent à
+  David hors du dépôt.
+- **Worktree / branche** : `ubumaths-wt-fiches-entre-eleves` · `feat/fiches-entre-eleves`, retirés à la
+  fusion ; en créer un neuf pour la PR 2.
 
 ## Demande
 
@@ -81,3 +84,17 @@ vérifier son rôle. Sans la réécrire (PR 1), la PR 2 bloquerait la création 
 
 Tests : `tests/integration/profils-bornes.test.ts` et `security-classmate-expiry.test.ts` à étendre.
 Revue : `code-reviewer` et `security-auditor`.
+
+## PR 1 (2026-12-31)
+
+- **Choix fait en route, à confirmer par David** : la phase 0 dit « prénom seul » pour un participant du
+  même tournoi, et « mêmes résultats » pour la recherche d'amis. Retenu : la recherche le trouve par
+  son prénom et n'affiche que lui ; ses demandes d'ami envoyées restent à l'écran, avec le prénom.
+- La vue du classement de tournoi est lue sans élève connecté par `finalize_tournament` et
+  `redistribute_tournament_rewards` : elle garde sa jointure directe sur `profiles`, à ne pas retirer.
+- La règle d'insertion d'un échange entre amis ne lit plus `profiles` : elle appelle
+  `is_student_friend`. Sans cela, la PR 2 bloquerait tous les échanges.
+- Kanban de classe : lisait aussi les camarades, oublié du relevé, corrigé.
+- `tests/helpers/database/profils-fermes.ts` répète la PR 2 dans une transaction annulée.
+- Vérifier à l'écran sur la pile de test : les `.env` priment sur les variables du shell ; passer par
+  un `.env.<mode>.local` et `vite dev --mode <mode>`.
