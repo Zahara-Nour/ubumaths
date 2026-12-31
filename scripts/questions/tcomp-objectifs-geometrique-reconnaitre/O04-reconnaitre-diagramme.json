@@ -1,0 +1,441 @@
+{
+	"id": "063e83a7-5f58-4c37-b2aa-726f696d2a00",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-366"
+	},
+	"title": "Reconnaître le diagramme d'une loi géométrique",
+	"description": "Trois diagrammes : loi géométrique, écart constant, forme en cloche.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "L'un de ces trois diagrammes est celui d'une loi géométrique. Seuls les bâtons de $1$ à $5$ sont dessinés.\n\n```barres\ntitre: Diagramme 1\naxes: k ; P(X = k) en %\n1 = {{eval:u1;d}} %\n2 = {{eval:u2;d}} %\n3 = {{eval:u3;d}} %\n4 = {{eval:u4;d}} %\n5 = {{eval:u5;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n```barres\ntitre: Diagramme 2\naxes: k ; P(X = k) en %\n1 = {{eval:l1;d}} %\n2 = {{eval:l2;d}} %\n3 = {{eval:l3;d}} %\n4 = {{eval:l4;d}} %\n5 = {{eval:l5;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n```barres\ntitre: Diagramme 3\naxes: k ; P(X = k) en %\n1 = {{eval:z1;d}} %\n2 = {{eval:z2;d}} %\n3 = {{eval:z3;d}} %\n4 = {{eval:z4;d}} %\n5 = {{eval:z5;d}} %\nvaleurs: oui\ntaille: petite\n```\n\nLequel ?\n\n```choix\nmelanger: non\n- Le diagramme $1$.\n- Le diagramme $2$.\n- Le diagramme $3$.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.5|{{if:c==1|0.4|{{if:c==2|0.3|0.2}}}}}}"
+				},
+				{
+					"name": "h",
+					"expression": "{{if:c==0|0.5|{{if:c==1|0.6|{{if:c==2|0.7|0.8}}}}}}"
+				},
+				{
+					"name": "u1",
+					"expression": "{{if:c==0|50|{{if:c==1|40|{{if:c==2|30|20}}}}}}"
+				},
+				{
+					"name": "u2",
+					"expression": "{{if:c==0|25|{{if:c==1|24|{{if:c==2|21|16}}}}}}"
+				},
+				{
+					"name": "u3",
+					"expression": "{{if:c==0|12.5|{{if:c==1|14.4|{{if:c==2|14.7|12.8}}}}}}"
+				},
+				{
+					"name": "u4",
+					"expression": "{{if:c==0|6.3|{{if:c==1|8.6|{{if:c==2|10.3|10.2}}}}}}"
+				},
+				{
+					"name": "u5",
+					"expression": "{{if:c==0|3.1|{{if:c==1|5.2|{{if:c==2|7.2|8.2}}}}}}"
+				},
+				{
+					"name": "l1",
+					"expression": "{{if:c==0|36|{{if:c==1|38|{{if:c==2|30|32}}}}}}"
+				},
+				{
+					"name": "l2",
+					"expression": "{{if:c==0|28|{{if:c==1|29|{{if:c==2|25|26}}}}}}"
+				},
+				{
+					"name": "l3",
+					"expression": "{{if:c==0|20|{{if:c==1|20|{{if:c==2|20|20}}}}}}"
+				},
+				{
+					"name": "l4",
+					"expression": "{{if:c==0|12|{{if:c==1|11|{{if:c==2|15|14}}}}}}"
+				},
+				{
+					"name": "l5",
+					"expression": "{{if:c==0|4|{{if:c==1|2|{{if:c==2|10|8}}}}}}"
+				},
+				{
+					"name": "z1",
+					"expression": "{{if:c==0|6|{{if:c==1|10|{{if:c==2|12|8}}}}}}"
+				},
+				{
+					"name": "z2",
+					"expression": "{{if:c==0|25|{{if:c==1|24|{{if:c==2|23|24}}}}}}"
+				},
+				{
+					"name": "z3",
+					"expression": "{{if:c==0|38|{{if:c==1|32|{{if:c==2|30|36}}}}}}"
+				},
+				{
+					"name": "z4",
+					"expression": "{{if:c==0|25|{{if:c==1|24|{{if:c==2|23|24}}}}}}"
+				},
+				{
+					"name": "z5",
+					"expression": "{{if:c==0|6|{{if:c==1|10|{{if:c==2|12|8}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Écart constant",
+							"message": "Ces bâtons diminuent, mais toujours du même nombre : pour une loi géométrique, on **multiplie** toujours par le même nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Cloche",
+							"message": "Le bâton le plus haut est au milieu : pour une loi géométrique, c'est toujours le premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diagramme $3$ : le plus haut bâton est au milieu, ce n'est pas une loi géométrique.",
+					"Diagramme $2$ : les bâtons diminuent toujours du même nombre. Le quotient n'est pas constant.",
+					"Diagramme $1$ : chaque bâton est le précédent multiplié par ${{eval:h;d}}$ (aux arrondis près). C'est celui de la loi géométrique."
+				]
+			},
+			"hint": "Quel bâton est le plus haut ? Par combien multiplie-t-on un bâton pour obtenir le suivant ?"
+		},
+		{
+			"statement": "L'un de ces trois diagrammes est celui d'une loi géométrique. Seuls les bâtons de $1$ à $5$ sont dessinés.\n\n```barres\ntitre: Diagramme 1\naxes: k ; P(X = k) en %\n1 = {{eval:l1;d}} %\n2 = {{eval:l2;d}} %\n3 = {{eval:l3;d}} %\n4 = {{eval:l4;d}} %\n5 = {{eval:l5;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n```barres\ntitre: Diagramme 2\naxes: k ; P(X = k) en %\n1 = {{eval:u1;d}} %\n2 = {{eval:u2;d}} %\n3 = {{eval:u3;d}} %\n4 = {{eval:u4;d}} %\n5 = {{eval:u5;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n```barres\ntitre: Diagramme 3\naxes: k ; P(X = k) en %\n1 = {{eval:z1;d}} %\n2 = {{eval:z2;d}} %\n3 = {{eval:z3;d}} %\n4 = {{eval:z4;d}} %\n5 = {{eval:z5;d}} %\nvaleurs: oui\ntaille: petite\n```\n\nLequel ?\n\n```choix\nmelanger: non\n- Le diagramme $1$.\n- Le diagramme $2$.\n- Le diagramme $3$.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.5|{{if:c==1|0.4|{{if:c==2|0.3|0.2}}}}}}"
+				},
+				{
+					"name": "h",
+					"expression": "{{if:c==0|0.5|{{if:c==1|0.6|{{if:c==2|0.7|0.8}}}}}}"
+				},
+				{
+					"name": "u1",
+					"expression": "{{if:c==0|50|{{if:c==1|40|{{if:c==2|30|20}}}}}}"
+				},
+				{
+					"name": "u2",
+					"expression": "{{if:c==0|25|{{if:c==1|24|{{if:c==2|21|16}}}}}}"
+				},
+				{
+					"name": "u3",
+					"expression": "{{if:c==0|12.5|{{if:c==1|14.4|{{if:c==2|14.7|12.8}}}}}}"
+				},
+				{
+					"name": "u4",
+					"expression": "{{if:c==0|6.3|{{if:c==1|8.6|{{if:c==2|10.3|10.2}}}}}}"
+				},
+				{
+					"name": "u5",
+					"expression": "{{if:c==0|3.1|{{if:c==1|5.2|{{if:c==2|7.2|8.2}}}}}}"
+				},
+				{
+					"name": "l1",
+					"expression": "{{if:c==0|36|{{if:c==1|38|{{if:c==2|30|32}}}}}}"
+				},
+				{
+					"name": "l2",
+					"expression": "{{if:c==0|28|{{if:c==1|29|{{if:c==2|25|26}}}}}}"
+				},
+				{
+					"name": "l3",
+					"expression": "{{if:c==0|20|{{if:c==1|20|{{if:c==2|20|20}}}}}}"
+				},
+				{
+					"name": "l4",
+					"expression": "{{if:c==0|12|{{if:c==1|11|{{if:c==2|15|14}}}}}}"
+				},
+				{
+					"name": "l5",
+					"expression": "{{if:c==0|4|{{if:c==1|2|{{if:c==2|10|8}}}}}}"
+				},
+				{
+					"name": "z1",
+					"expression": "{{if:c==0|6|{{if:c==1|10|{{if:c==2|12|8}}}}}}"
+				},
+				{
+					"name": "z2",
+					"expression": "{{if:c==0|25|{{if:c==1|24|{{if:c==2|23|24}}}}}}"
+				},
+				{
+					"name": "z3",
+					"expression": "{{if:c==0|38|{{if:c==1|32|{{if:c==2|30|36}}}}}}"
+				},
+				{
+					"name": "z4",
+					"expression": "{{if:c==0|25|{{if:c==1|24|{{if:c==2|23|24}}}}}}"
+				},
+				{
+					"name": "z5",
+					"expression": "{{if:c==0|6|{{if:c==1|10|{{if:c==2|12|8}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Écart constant",
+							"message": "Ces bâtons diminuent, mais toujours du même nombre : pour une loi géométrique, on **multiplie** toujours par le même nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Cloche",
+							"message": "Le bâton le plus haut est au milieu : pour une loi géométrique, c'est toujours le premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diagramme $3$ : le plus haut bâton est au milieu, ce n'est pas une loi géométrique.",
+					"Diagramme $1$ : les bâtons diminuent toujours du même nombre. Le quotient n'est pas constant.",
+					"Diagramme $2$ : chaque bâton est le précédent multiplié par ${{eval:h;d}}$ (aux arrondis près). C'est celui de la loi géométrique."
+				]
+			},
+			"hint": "Quel bâton est le plus haut ? Par combien multiplie-t-on un bâton pour obtenir le suivant ?"
+		},
+		{
+			"statement": "L'un de ces trois diagrammes est celui d'une loi géométrique. Seuls les bâtons de $1$ à $5$ sont dessinés.\n\n```barres\ntitre: Diagramme 1\naxes: k ; P(X = k) en %\n1 = {{eval:z1;d}} %\n2 = {{eval:z2;d}} %\n3 = {{eval:z3;d}} %\n4 = {{eval:z4;d}} %\n5 = {{eval:z5;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n```barres\ntitre: Diagramme 2\naxes: k ; P(X = k) en %\n1 = {{eval:l1;d}} %\n2 = {{eval:l2;d}} %\n3 = {{eval:l3;d}} %\n4 = {{eval:l4;d}} %\n5 = {{eval:l5;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n```barres\ntitre: Diagramme 3\naxes: k ; P(X = k) en %\n1 = {{eval:u1;d}} %\n2 = {{eval:u2;d}} %\n3 = {{eval:u3;d}} %\n4 = {{eval:u4;d}} %\n5 = {{eval:u5;d}} %\nvaleurs: oui\ntaille: petite\n```\n\nLequel ?\n\n```choix\nmelanger: non\n- Le diagramme $1$.\n- Le diagramme $2$.\n- Le diagramme $3$.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.5|{{if:c==1|0.4|{{if:c==2|0.3|0.2}}}}}}"
+				},
+				{
+					"name": "h",
+					"expression": "{{if:c==0|0.5|{{if:c==1|0.6|{{if:c==2|0.7|0.8}}}}}}"
+				},
+				{
+					"name": "u1",
+					"expression": "{{if:c==0|50|{{if:c==1|40|{{if:c==2|30|20}}}}}}"
+				},
+				{
+					"name": "u2",
+					"expression": "{{if:c==0|25|{{if:c==1|24|{{if:c==2|21|16}}}}}}"
+				},
+				{
+					"name": "u3",
+					"expression": "{{if:c==0|12.5|{{if:c==1|14.4|{{if:c==2|14.7|12.8}}}}}}"
+				},
+				{
+					"name": "u4",
+					"expression": "{{if:c==0|6.3|{{if:c==1|8.6|{{if:c==2|10.3|10.2}}}}}}"
+				},
+				{
+					"name": "u5",
+					"expression": "{{if:c==0|3.1|{{if:c==1|5.2|{{if:c==2|7.2|8.2}}}}}}"
+				},
+				{
+					"name": "l1",
+					"expression": "{{if:c==0|36|{{if:c==1|38|{{if:c==2|30|32}}}}}}"
+				},
+				{
+					"name": "l2",
+					"expression": "{{if:c==0|28|{{if:c==1|29|{{if:c==2|25|26}}}}}}"
+				},
+				{
+					"name": "l3",
+					"expression": "{{if:c==0|20|{{if:c==1|20|{{if:c==2|20|20}}}}}}"
+				},
+				{
+					"name": "l4",
+					"expression": "{{if:c==0|12|{{if:c==1|11|{{if:c==2|15|14}}}}}}"
+				},
+				{
+					"name": "l5",
+					"expression": "{{if:c==0|4|{{if:c==1|2|{{if:c==2|10|8}}}}}}"
+				},
+				{
+					"name": "z1",
+					"expression": "{{if:c==0|6|{{if:c==1|10|{{if:c==2|12|8}}}}}}"
+				},
+				{
+					"name": "z2",
+					"expression": "{{if:c==0|25|{{if:c==1|24|{{if:c==2|23|24}}}}}}"
+				},
+				{
+					"name": "z3",
+					"expression": "{{if:c==0|38|{{if:c==1|32|{{if:c==2|30|36}}}}}}"
+				},
+				{
+					"name": "z4",
+					"expression": "{{if:c==0|25|{{if:c==1|24|{{if:c==2|23|24}}}}}}"
+				},
+				{
+					"name": "z5",
+					"expression": "{{if:c==0|6|{{if:c==1|10|{{if:c==2|12|8}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cloche",
+							"message": "Le bâton le plus haut est au milieu : pour une loi géométrique, c'est toujours le premier."
+						},
+						{
+							"answer": "1",
+							"label": "Écart constant",
+							"message": "Ces bâtons diminuent, mais toujours du même nombre : pour une loi géométrique, on **multiplie** toujours par le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diagramme $1$ : le plus haut bâton est au milieu, ce n'est pas une loi géométrique.",
+					"Diagramme $2$ : les bâtons diminuent toujours du même nombre. Le quotient n'est pas constant.",
+					"Diagramme $3$ : chaque bâton est le précédent multiplié par ${{eval:h;d}}$ (aux arrondis près). C'est celui de la loi géométrique."
+				]
+			},
+			"hint": "Quel bâton est le plus haut ? Par combien multiplie-t-on un bâton pour obtenir le suivant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart constant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces bâtons diminuent, mais toujours du même nombre : pour une loi géométrique, on **multiplie** toujours par le même nombre."
+			}
+		},
+		{
+			"description": "Cloche",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bâton le plus haut est au milieu : pour une loi géométrique, c'est toujours le premier."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart constant",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces bâtons diminuent, mais toujours du même nombre : pour une loi géométrique, on **multiplie** toujours par le même nombre."
+			}
+		},
+		{
+			"description": "Cloche",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bâton le plus haut est au milieu : pour une loi géométrique, c'est toujours le premier."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cloche",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bâton le plus haut est au milieu : pour une loi géométrique, c'est toujours le premier."
+			}
+		},
+		{
+			"description": "Écart constant",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces bâtons diminuent, mais toujours du même nombre : pour une loi géométrique, on **multiplie** toujours par le même nombre."
+			}
+		}
+	]
+}

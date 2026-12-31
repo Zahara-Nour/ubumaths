@@ -1,0 +1,313 @@
+{
+	"migration": "supabase/migrations/20261230194538_questions_tcomp_objectifs_geometrique_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "dea053a0-c784-4a1d-be08-0b7d1944dbb7",
+			"title": "Loi géométrique ou non : cas 1",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O01a-geometrique-ou-non-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		},
+		{
+			"id": "d5c055ea-fd4e-429b-9b1a-31b91b00f9e6",
+			"title": "Loi géométrique ou non : cas 2",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O01b-geometrique-ou-non-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		},
+		{
+			"id": "408f3f84-65d5-4b83-8560-f6f2f3ad2f88",
+			"title": "Loi géométrique ou non : cas 3",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O01c-geometrique-ou-non-3.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		},
+		{
+			"id": "db6f1713-4bdf-4b96-9b6b-9c37395576b6",
+			"title": "Binomiale, géométrique ou aucune des deux : cas 1",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O02a-quelle-loi-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		},
+		{
+			"id": "48135d09-1cff-4eb8-81c4-7d9ef90cab5f",
+			"title": "Binomiale, géométrique ou aucune des deux : cas 2",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O02b-quelle-loi-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		},
+		{
+			"id": "e78d0b73-ecc7-4cc3-bc7d-f3f55bc50611",
+			"title": "Binomiale, géométrique ou aucune des deux : cas 3",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O02c-quelle-loi-3.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		},
+		{
+			"id": "29467d9a-f550-4fc9-98d4-ee9356890e10",
+			"title": "De la phrase à la notation, pour un temps d'attente : entrainement",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O03a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "9872b8ff-d213-4480-9c7e-b12e03acd690",
+			"title": "De la phrase à la notation, pour un temps d'attente : cas 1",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O03b-phrase-notation-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "796d8282-918e-4ca4-8d22-8d195613eee8",
+			"title": "De la phrase à la notation, pour un temps d'attente : cas 2",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O03c-phrase-notation-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "063e83a7-5f58-4c37-b2aa-726f696d2a00",
+			"title": "Reconnaître le diagramme d'une loi géométrique",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O04-reconnaitre-diagramme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-366"]
+		},
+		{
+			"id": "ae90490d-7e01-42bf-9424-efcf61b76532",
+			"title": "Lire le diagramme d'une loi géométrique : cas 1",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O05a-lire-p.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-366"]
+		},
+		{
+			"id": "352e85ac-e755-4784-ae66-24996d6e2b77",
+			"title": "Lire le diagramme d'une loi géométrique : cas 2",
+			"fichier": "tcomp-objectifs-geometrique-reconnaitre/O05b-ajouter-des-batons.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-366"]
+		},
+		{
+			"id": "0569409b-542e-43b1-9394-1aa3c65c4921",
+			"title": "Exprimer P(X = k) à partir d'une situation",
+			"fichier": "tcomp-objectifs-geometrique-calculer/O06-exprimer-loi.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-364"]
+		},
+		{
+			"id": "b1aa50b3-a30a-47c5-85ff-a770d772ae7a",
+			"title": "Premier succès exactement au k-ième essai",
+			"fichier": "tcomp-objectifs-geometrique-calculer/O07-exactement-k.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "5c335c6a-2407-467e-9a4b-02be232353e9",
+			"title": "Plus de k essais, au moins k essais : cas 1",
+			"fichier": "tcomp-objectifs-geometrique-calculer/O08a-plus-de-k.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "39408aa8-d8b1-4338-b17e-dd9e5fbc6287",
+			"title": "Plus de k essais, au moins k essais : cas 2",
+			"fichier": "tcomp-objectifs-geometrique-calculer/O08b-au-moins-k.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "c62f7f83-d151-4aad-8c27-c5df3fe366a4",
+			"title": "Au plus k essais, moins de k essais : cas 1",
+			"fichier": "tcomp-objectifs-geometrique-calculer/O09a-au-plus-k.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "0271effc-19fc-4a9f-9c6e-cd2a9e63a47b",
+			"title": "Au plus k essais, moins de k essais : cas 2",
+			"fichier": "tcomp-objectifs-geometrique-calculer/O09b-moins-de-k.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "9cc96505-69f6-445e-95d2-a866f365eda5",
+			"title": "Entre a et b essais : entrainement",
+			"fichier": "tcomp-objectifs-geometrique-calculer/O10a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "5ef65660-ddd6-46c8-b3e0-b8125cd42d5d",
+			"title": "Entre a et b essais, bornes comprises",
+			"fichier": "tcomp-objectifs-geometrique-calculer/O10b-entre-a-et-b.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "26e7bbc5-a62e-4ca4-97b5-02f23548e606",
+			"title": "Retrouver p à partir du nombre moyen d'essais",
+			"fichier": "tcomp-objectifs-geometrique-esperance/O12-retrouver-p.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-365"]
+		},
+		{
+			"id": "b43820e1-e260-4967-be83-546cf9f49220",
+			"title": "Utiliser l'espérance d'une loi géométrique : entrainement",
+			"fichier": "tcomp-objectifs-geometrique-esperance/O13a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["TCOMP-300"]
+		},
+		{
+			"id": "c244980b-b9ae-4456-a8db-c900ca8d9433",
+			"title": "Utiliser l'espérance d'une loi géométrique : cas 1",
+			"fichier": "tcomp-objectifs-geometrique-esperance/O13b-cout-moyen.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["TCOMP-300"]
+		},
+		{
+			"id": "75b00351-8534-491e-a258-fbb291025092",
+			"title": "Utiliser l'espérance d'une loi géométrique : cas 2",
+			"fichier": "tcomp-objectifs-geometrique-esperance/O13c-choisir.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["TCOMP-300"]
+		},
+		{
+			"id": "58743f9d-d223-4dc9-84b9-e4eb865a6247",
+			"title": "Combien d'essais pour une probabilité donnée : cas 1",
+			"fichier": "tcomp-objectifs-geometrique-esperance/O14a-chances-de-reussir.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "0c58d4e7-5075-4726-814a-0f161c0f8601",
+			"title": "Combien d'essais pour une probabilité donnée : cas 2",
+			"fichier": "tcomp-objectifs-geometrique-esperance/O14b-risque-aucun-succes.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "710e9493-bd5e-4025-95db-7620c9269f71",
+			"title": "Calculer une probabilité après des échecs : cas 1",
+			"fichier": "tcomp-objectifs-geometrique-memoire/O15a-encore-plus-de-n.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-301"]
+		},
+		{
+			"id": "1777bc1a-60c9-4582-b503-4cf4226288f1",
+			"title": "Calculer une probabilité après des échecs : cas 2",
+			"fichier": "tcomp-objectifs-geometrique-memoire/O15b-reussir-dans-les-n.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-301"]
+		},
+		{
+			"id": "b549d761-0c3e-4b28-a3bf-70f576c17e3a",
+			"title": "Des échecs changent-ils les chances ? Cas 1",
+			"fichier": "tcomp-objectifs-geometrique-memoire/O16a-echecs-et-chances-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-294"]
+		},
+		{
+			"id": "9d703e43-c729-4ddd-8767-7ca7563a8e64",
+			"title": "Des échecs changent-ils les chances ? Cas 2",
+			"fichier": "tcomp-objectifs-geometrique-memoire/O16b-echecs-et-chances-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-294"]
+		},
+		{
+			"id": "e7fc998e-01e9-4709-8c02-11a916ac74ce",
+			"title": "Trouver la loi d'une durée de vie sans mémoire : entrainement",
+			"fichier": "tcomp-objectifs-geometrique-memoire/O17a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-301"]
+		},
+		{
+			"id": "b6f3338b-e44b-4f11-a7ca-a4e3e7e047f6",
+			"title": "Trouver la loi d'une durée de vie sans mémoire",
+			"fichier": "tcomp-objectifs-geometrique-memoire/O17b-duree-de-vie.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-301"]
+		},
+		{
+			"id": "5aca7c9d-c816-41fd-800f-56e7dd1f8af1",
+			"title": "Problème de temps d'attente : cas 1",
+			"fichier": "tcomp-objectifs-geometrique-memoire/O18a-duree-moyenne-et-idee-fausse.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		},
+		{
+			"id": "5bf9e4da-cbb2-451b-b1fa-c3f6dd876e44",
+			"title": "Problème de temps d'attente : cas 2",
+			"fichier": "tcomp-objectifs-geometrique-memoire/O18b-prevoir-puis-echecs.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

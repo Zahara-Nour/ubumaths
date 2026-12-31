@@ -1,0 +1,247 @@
+{
+	"id": "5ef65660-ddd6-46c8-b3e0-b8125cd42d5d",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-298"
+	},
+	"title": "Entre a et b essais, bornes comprises",
+	"description": "Probabilité que le premier succès arrive entre deux rangs, à partir d'une situation.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une basketteuse marque chaque lancer franc avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres. Elle lance jusqu'à son premier panier. Arrondis au millième.\n\nLa probabilité qu'il faille **entre** ${{u}}$ **et** ${{v}}$ lancers, bornes comprises, est environ $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|6"
+				},
+				{
+					"name": "u",
+					"expression": "3..4"
+				},
+				{
+					"name": "v",
+					"expression": "6..8"
+				}
+			],
+			"conditions": [
+				"floor(1000*((1-(a/10))^(u-1)-(1-(a/10))^v)) != 1000*((1-(a/10))^(u-1)-(1-(a/10))^v)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(a/10))^(u-1)-(1-(a/10))^v;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^u-(1-(a/10))^v))/1000}}",
+							"label": "Première borne oubliée",
+							"message": "Le rang ${{u}}$ compte aussi : il faut enlever les rangs jusqu'à ${{eval:u-1}}$ seulement."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(1-(a/10))^v))/1000}}",
+							"label": "Depuis 1",
+							"message": "C'est la probabilité d'en avoir au plus ${{v}}$ : enlève les rangs plus petits que ${{u}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^(u-1)-(1-(a/10))^(v-1)))/1000}}",
+							"label": "Dernière borne oubliée",
+							"message": "Le rang ${{v}}$ compte aussi."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
+					"Il en faut au moins ${{u}}$ : probabilité ${{eval:1-a/10;d}}^{ {{eval:u-1}} }$",
+					"On enlève les cas où plus de ${{v}}$ essais sont nécessaires : probabilité ${{eval:1-a/10;d}}^{ {{v}} }$",
+					"${{eval:1-a/10;d}}^{ {{eval:u-1}} }-{{eval:1-a/10;d}}^{ {{v}} }\\approx{{eval:(1-(a/10))^(u-1)-(1-(a/10))^v;a3}}$"
+				]
+			},
+			"hint": "Entre ${{u}}$ et ${{v}}$ : au moins ${{u}}$, mais pas plus de ${{v}}$."
+		},
+		{
+			"statement": "Un vendeur appelle des clients un par un. Chacun **refuse** son offre avec la probabilité ${{eval:1-a/10;d}}$, indépendamment des autres. Il s'arrête au premier client qui accepte. Arrondis au millième.\n\nLa probabilité qu'il fasse **entre** ${{u}}$ **et** ${{v}}$ appels, bornes comprises, est environ $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2|3|4"
+				},
+				{
+					"name": "u",
+					"expression": "3..5"
+				},
+				{
+					"name": "v",
+					"expression": "7..10"
+				}
+			],
+			"conditions": [
+				"floor(1000*((1-(a/10))^(u-1)-(1-(a/10))^v)) != 1000*((1-(a/10))^(u-1)-(1-(a/10))^v)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(a/10))^(u-1)-(1-(a/10))^v;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^u-(1-(a/10))^v))/1000}}",
+							"label": "Première borne oubliée",
+							"message": "Le rang ${{u}}$ compte aussi : il faut enlever les rangs jusqu'à ${{eval:u-1}}$ seulement."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(1-(a/10))^v))/1000}}",
+							"label": "Depuis 1",
+							"message": "C'est la probabilité d'en avoir au plus ${{v}}$ : enlève les rangs plus petits que ${{u}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^(u-1)-(1-(a/10))^(v-1)))/1000}}",
+							"label": "Dernière borne oubliée",
+							"message": "Le rang ${{v}}$ compte aussi."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
+					"Il en faut au moins ${{u}}$ : probabilité ${{eval:1-a/10;d}}^{ {{eval:u-1}} }$",
+					"On enlève les cas où plus de ${{v}}$ essais sont nécessaires : probabilité ${{eval:1-a/10;d}}^{ {{v}} }$",
+					"${{eval:1-a/10;d}}^{ {{eval:u-1}} }-{{eval:1-a/10;d}}^{ {{v}} }\\approx{{eval:(1-(a/10))^(u-1)-(1-(a/10))^v;a3}}$"
+				]
+			},
+			"hint": "Entre ${{u}}$ et ${{v}}$ : au moins ${{u}}$, mais pas plus de ${{v}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"u": "4",
+				"v": "6"
+			},
+			"answers": ["0{,}169"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"u": "4",
+				"v": "6"
+			},
+			"answers": ["0{,}083"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang $4$ compte aussi : il faut enlever les rangs jusqu'à $3$ seulement."
+			}
+		},
+		{
+			"description": "Depuis 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"u": "4",
+				"v": "6"
+			},
+			"answers": ["0{,}953"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir au plus $6$ : enlève les rangs plus petits que $4$."
+			}
+		},
+		{
+			"description": "Dernière borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"u": "4",
+				"v": "6"
+			},
+			"answers": ["0{,}138"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang $6$ compte aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "5",
+				"v": "7"
+			},
+			"answers": ["0{,}200"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première borne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "5",
+				"v": "7"
+			},
+			"answers": ["0{,}118"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang $5$ compte aussi : il faut enlever les rangs jusqu'à $4$ seulement."
+			}
+		},
+		{
+			"description": "Depuis 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "5",
+				"v": "7"
+			},
+			"answers": ["0{,}790"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir au plus $7$ : enlève les rangs plus petits que $5$."
+			}
+		},
+		{
+			"description": "Dernière borne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "5",
+				"v": "7"
+			},
+			"answers": ["0{,}147"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang $7$ compte aussi."
+			}
+		}
+	]
+}

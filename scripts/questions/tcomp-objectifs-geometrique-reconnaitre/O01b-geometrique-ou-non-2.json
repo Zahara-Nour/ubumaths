@@ -1,0 +1,295 @@
+{
+	"id": "d5c055ea-fd4e-429b-9b1a-31b91b00f9e6",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-368"
+	},
+	"title": "Loi géométrique ou non : cas 2",
+	"description": "Dire si X suit une loi géométrique et donner son paramètre : même question, mêmes choix.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules blanches. On tire les boules une par une, **sans les remettre**, jusqu'à tirer une boule rouge. $X$ est le nombre de tirages.\n\n$X$ suit-elle une loi géométrique ?\n\n```choix\n- Oui, de paramètre ${{eval:r/(r+b)}}$.\n- Oui, de paramètre ${{eval:b/(r+b)}}$.\n- Non : les épreuves ne sont pas identiques et indépendantes.\n- Non : $X$ n'est pas le rang du premier succès.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "La probabilité du succès change d'une épreuve à l'autre : elle ne peut pas être le paramètre d'une loi géométrique."
+						},
+						{
+							"answer": "1",
+							"label": "Loi acceptée à tort (échec)",
+							"message": "La probabilité change d'une épreuve à l'autre, et de plus tu as pris celle de l'échec."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise raison",
+							"message": "$X$ est bien le rang du premier succès : le problème vient des épreuves elles-mêmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au premier tirage, la probabilité de tirer une boule rouge est $\\dfrac{ {{r}} }{ {{eval:r+b}} }$",
+					"Après une boule blanche, il reste une boule de moins : elle devient $\\dfrac{ {{r}} }{ {{eval:r+b-1}} }$",
+					"La probabilité change : les tirages ne sont pas identiques et indépendants."
+				]
+			},
+			"hint": "Répète-t-on la même épreuve, avec la même probabilité ? $X$ est-il le rang du premier succès ?"
+		},
+		{
+			"statement": "Un gardien a ${{n}}$ clés, dont une seule ouvre la porte. Il les essaie au hasard, en **mettant de côté** celles qui n'ouvrent pas. $X$ est le nombre de clés essayées.\n\n$X$ suit-elle une loi géométrique ?\n\n```choix\n- Oui, de paramètre ${{eval:1/n}}$.\n- Oui, de paramètre ${{eval:1-1/n}}$.\n- Non : les épreuves ne sont pas identiques et indépendantes.\n- Non : $X$ n'est pas le rang du premier succès.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "La probabilité du succès change d'une épreuve à l'autre : elle ne peut pas être le paramètre d'une loi géométrique."
+						},
+						{
+							"answer": "1",
+							"label": "Loi acceptée à tort (échec)",
+							"message": "La probabilité change d'une épreuve à l'autre, et de plus tu as pris celle de l'échec."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise raison",
+							"message": "$X$ est bien le rang du premier succès : le problème vient des épreuves elles-mêmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À la première clé, la probabilité d'ouvrir est $\\dfrac{ 1 }{ {{n}} }$",
+					"Après une mauvaise clé, il n'en reste que ${{eval:n-1}}$ : la probabilité devient $\\dfrac{ 1 }{ {{eval:n-1}} }$",
+					"La probabilité change : les essais ne sont pas identiques et indépendants."
+				]
+			},
+			"hint": "Répète-t-on la même épreuve, avec la même probabilité ? $X$ est-il le rang du premier succès ?"
+		},
+		{
+			"statement": "Un sauteur réussit son premier essai avec la probabilité ${{eval:a/10;d}}$. Il progresse : après chaque essai raté, sa probabilité de réussir augmente de $0{,}1$. Il s'arrête au premier essai réussi. $X$ est le nombre d'essais.\n\n$X$ suit-elle une loi géométrique ?\n\n```choix\n- Oui, de paramètre ${{eval:a/10;d}}$.\n- Oui, de paramètre ${{eval:1-a/10;d}}$.\n- Non : les épreuves ne sont pas identiques et indépendantes.\n- Non : $X$ n'est pas le rang du premier succès.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "La probabilité du succès change d'une épreuve à l'autre : elle ne peut pas être le paramètre d'une loi géométrique."
+						},
+						{
+							"answer": "1",
+							"label": "Loi acceptée à tort (échec)",
+							"message": "La probabilité change d'une épreuve à l'autre, et de plus tu as pris celle de l'échec."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise raison",
+							"message": "$X$ est bien le rang du premier succès : le problème vient des épreuves elles-mêmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La probabilité de réussir est ${{eval:a/10;d}}$ au premier essai, puis ${{eval:(a+1)/10;d}}$ au deuxième s'il a raté le premier.",
+					"La probabilité change : les essais ne sont pas identiques et indépendants."
+				]
+			},
+			"hint": "Répète-t-on la même épreuve, avec la même probabilité ? $X$ est-il le rang du premier succès ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"b": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"b": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité du succès change d'une épreuve à l'autre : elle ne peut pas être le paramètre d'une loi géométrique."
+			}
+		},
+		{
+			"description": "Loi acceptée à tort (échec)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"b": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité change d'une épreuve à l'autre, et de plus tu as pris celle de l'échec."
+			}
+		},
+		{
+			"description": "Mauvaise raison",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"b": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ est bien le rang du premier succès : le problème vient des épreuves elles-mêmes."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité du succès change d'une épreuve à l'autre : elle ne peut pas être le paramètre d'une loi géométrique."
+			}
+		},
+		{
+			"description": "Loi acceptée à tort (échec)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité change d'une épreuve à l'autre, et de plus tu as pris celle de l'échec."
+			}
+		},
+		{
+			"description": "Mauvaise raison",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ est bien le rang du premier succès : le problème vient des épreuves elles-mêmes."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité du succès change d'une épreuve à l'autre : elle ne peut pas être le paramètre d'une loi géométrique."
+			}
+		},
+		{
+			"description": "Loi acceptée à tort (échec)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité change d'une épreuve à l'autre, et de plus tu as pris celle de l'échec."
+			}
+		},
+		{
+			"description": "Mauvaise raison",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ est bien le rang du premier succès : le problème vient des épreuves elles-mêmes."
+			}
+		}
+	]
+}

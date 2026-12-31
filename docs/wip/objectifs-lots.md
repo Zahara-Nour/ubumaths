@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 45 faits
+status: 111 chapitres, 46 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -53,7 +53,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `tcomp-binomiale`                   | T_COMP | Prévoir le nombre de succès sur plusieurs essais : la loi binomiale                                | fait (#4916, 2026-12-30)                 | `T_COMP-binomiale` · `3d30a181`                       |
 | `tcomp-logarithme`                  | T_COMP | Résoudre quand l'inconnue est en exposant : le logarithme                                          | objectifs-tcomp-logarithme (2026-12-30)  | `T_COMP-logarithme` · `4d366932`                      |
 | `tcomp-ajustement`                  | T_COMP | Chercher une loi dans un nuage de points : l'ajustement                                            | objectifs-tcomp-ajustement (2026-12-30)  | `T_COMP-ajustement` · `032b7a56`                      |
-| `tcomp-convexite`                   | T_COMP | Décrire la courbure d'une courbe : la convexité                                                    | objectifs-tcomp-convexite (2026-12-30)   | `T_COMP-convexite` · `303246f0`                       |
+| `tcomp-convexite`                   | T_COMP | Décrire la courbure d'une courbe : la convexité                                                    | fait (#4920, 2026-12-30)                 | `T_COMP-convexite` · `303246f0`                       |
 | `tcomp-geometrique`                 | T_COMP | Prévoir l'attente du premier succès : la loi géométrique                                           | objectifs-tcomp-geometrique (2026-12-30) | `T_COMP-geometrique` · `d9e62784`                     |
 | `tcomp-equa-diff`                   | T_COMP | Trouver une fonction à partir de sa vitesse de variation : primitives et équations différentielles | objectifs-tcomp-equa-diff (2026-12-30)   | `T_COMP-equa-diff` · `2032997d`                       |
 | `tcomp-integration`                 | T_COMP | Calculer une aire, une moyenne : l'intégration                                                     |                                          | `T_COMP-integration` · `9fc8063d`                     |
