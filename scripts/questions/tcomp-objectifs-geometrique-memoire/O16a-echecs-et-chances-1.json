@@ -1,0 +1,248 @@
+{
+	"id": "b549d761-0c3e-4b28-a3bf-70f576c17e3a",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > absence de mémoire",
+		"point": "TCOMP-294"
+	},
+	"title": "Des échecs changent-ils les chances ? Cas 1",
+	"description": "Essais indépendants ou tirages sans remise : même question, mêmes choix.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "À la roulette, on mise à chaque tour sur le $7$, qui sort avec la probabilité $\\dfrac{ 1 }{ 37 }$. Le $7$ n'est pas sorti depuis ${{m}}$ tours.\n\nQue dire des chances d'obtenir le $7$ au prochain tour, par rapport au premier tour ?\n\n```choix\nmelanger: non\n- Elles ont augmenté.\n- Elles ont diminué.\n- Elles n'ont pas changé.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "30..80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Succès en retard",
+							"message": "Un succès n'est jamais « en retard » : chaque essai se fait dans les mêmes conditions que le premier."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvaise série",
+							"message": "Une mauvaise série ne diminue pas les chances : chaque essai se fait dans les mêmes conditions que le premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les tours sont indépendants : la probabilité est toujours $\\dfrac{ 1 }{ 37 }$",
+					"Les échecs passés ne changent rien : la loi géométrique est sans mémoire."
+				]
+			},
+			"hint": "Après ces échecs, la situation est-elle exactement la même qu'au départ ?"
+		},
+		{
+			"statement": "On lance un dé équilibré à six faces. Les ${{m}}$ premiers lancers n'ont pas donné de $6$.\n\nQue dire des chances d'obtenir un $6$ au prochain lancer, par rapport au premier lancer ?\n\n```choix\nmelanger: non\n- Elles ont augmenté.\n- Elles ont diminué.\n- Elles n'ont pas changé.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "8..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Succès en retard",
+							"message": "Un succès n'est jamais « en retard » : chaque essai se fait dans les mêmes conditions que le premier."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvaise série",
+							"message": "Une mauvaise série ne diminue pas les chances : chaque essai se fait dans les mêmes conditions que le premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les lancers sont indépendants : la probabilité est toujours $\\dfrac{ 1 }{ 6 }$",
+					"Les échecs passés ne changent rien : la loi géométrique est sans mémoire."
+				]
+			},
+			"hint": "Après ces échecs, la situation est-elle exactement la même qu'au départ ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules blanches. On tire une boule, puis on la **remet**. Les ${{m}}$ premiers tirages ont donné des boules blanches.\n\nQue dire des chances de tirer une boule rouge au prochain tirage, par rapport au premier tirage ?\n\n```choix\nmelanger: non\n- Elles ont augmenté.\n- Elles ont diminué.\n- Elles n'ont pas changé.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				},
+				{
+					"name": "m",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Succès en retard",
+							"message": "On remet chaque boule : l'urne est exactement la même qu'au départ."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvaise série",
+							"message": "On remet chaque boule : l'urne est exactement la même qu'au départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remet la boule à chaque fois : la probabilité est toujours $\\dfrac{ {{r}} }{ {{eval:r+b}} }$",
+					"Les échecs passés ne changent rien : la loi géométrique est sans mémoire."
+				]
+			},
+			"hint": "Après ces échecs, la situation est-elle exactement la même qu'au départ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "68"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Succès en retard",
+			"variationIndex": 0,
+			"variables": {
+				"m": "68"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un succès n'est jamais « en retard » : chaque essai se fait dans les mêmes conditions que le premier."
+			}
+		},
+		{
+			"description": "Mauvaise série",
+			"variationIndex": 0,
+			"variables": {
+				"m": "68"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une mauvaise série ne diminue pas les chances : chaque essai se fait dans les mêmes conditions que le premier."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Succès en retard",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un succès n'est jamais « en retard » : chaque essai se fait dans les mêmes conditions que le premier."
+			}
+		},
+		{
+			"description": "Mauvaise série",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une mauvaise série ne diminue pas les chances : chaque essai se fait dans les mêmes conditions que le premier."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"b": "6",
+				"m": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Succès en retard",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"b": "6",
+				"m": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On remet chaque boule : l'urne est exactement la même qu'au départ."
+			}
+		},
+		{
+			"description": "Mauvaise série",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"b": "6",
+				"m": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On remet chaque boule : l'urne est exactement la même qu'au départ."
+			}
+		}
+	]
+}

@@ -1,0 +1,997 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Déterminer un ajustement exponentiel, puis prévoir",
+	"description": "Relevé de cinq valeurs, droite des moindres carrés de ln(y), puis estimation.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On a relevé le nombre $y$ de bactéries (en milliers) au bout de $x$ heures.\n\n| $x$ | Bactéries $y$ |\n| --- | --- |\n| $0$ | ${{y1}}$ |\n| $1$ | ${{y2}}$ |\n| $2$ | ${{y3}}$ |\n| $3$ | ${{y4}}$ |\n| $4$ | ${{y5}}$ |\n\nOn pose $z=\\ln(y)$, sans arrondir. La droite des moindres carrés de $z$ en $x$ a pour équation $z=ax+b$. Au centième près, $a\\approx ?$ et $b\\approx ?$.\n\nAvec ces valeurs arrondies, on estime le nombre de bactéries au bout de ${{g}}$ heures à $?$ milliers (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "B",
+					"expression": "22..30"
+				},
+				{
+					"name": "A",
+					"expression": "25..42"
+				},
+				{
+					"name": "g",
+					"expression": "6..9"
+				},
+				{
+					"name": "n1",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n2",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:round(exp(B/10+A*0/100))+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:round(exp(B/10+A*1/100))+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:round(exp(B/10+A*2/100))+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:round(exp(B/10+A*3/100))+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:round(exp(B/10+A*4/100))+n5}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:(2*ln(y5)+ln(y4)-ln(y2)-2*ln(y1))/10}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:(ln(y1)+ln(y2)+ln(y3)+ln(y4)+ln(y5))/5-2*p}}"
+				},
+				{
+					"name": "pr",
+					"expression": "{{eval:round(100*p)/100}}"
+				},
+				{
+					"name": "qr",
+					"expression": "{{eval:round(100*q)/100}}"
+				}
+			],
+			"conditions": [
+				"exp(pr*g+qr) < 999",
+				"exp(pr*g+qr) > 5",
+				"abs(exp(pr*g+qr)-round(exp(pr*g+qr))) < 0.45",
+				"abs(p) > 0.1",
+				"(round(pr*g+qr)) != (round(exp(pr*g)))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*((2*y5+y4-y2-2*y1)/10))/100}}",
+							"label": "Ajustement de y",
+							"message": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+						},
+						{
+							"answer": "{{eval:round(100*(q))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(p/ln(10)))/100}}",
+							"label": "Touche log",
+							"message": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:q;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*((y1+y2+y3+y4+y5)/5-(2*y5+y4-y2-2*y1)/5))/100}}",
+							"label": "Ajustement de y",
+							"message": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+						},
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+						},
+						{
+							"answer": "{{eval:round(100*(q/ln(10)))/100}}",
+							"label": "Touche log",
+							"message": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(exp(pr*g+qr))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(pr*g+qr)}}",
+							"label": "z au lieu de y",
+							"message": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+						},
+						{
+							"answer": "{{eval:round(exp(pr*g))}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié le terme constant dans l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute une liste avec les valeurs de $z=\\ln(y)$, puis on demande la régression linéaire de $z$ en $x$.",
+					"La calculatrice donne $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
+					"Pour $x={{g}}$ : $z\\approx{{eval:pr*g+qr;d}}$.",
+					"Donc $y\\approx \\mathrm{e}^{ {{eval:pr*g+qr;d}} }\\approx{{eval:round(exp(pr*g+qr))}}$."
+				]
+			},
+			"hint": "Ajoute dans la calculatrice une liste avec les valeurs de $\\ln(y)$. Une fois $z$ estimé, comment revenir à $y$ ?"
+		},
+		{
+			"statement": "On a relevé la concentration $y$ d'un médicament dans le sang (en mg/L) au bout de $x$ heures.\n\n| $x$ | Concentration $y$ |\n| --- | --- |\n| $0$ | ${{y1}}$ |\n| $1$ | ${{y2}}$ |\n| $2$ | ${{y3}}$ |\n| $3$ | ${{y4}}$ |\n| $4$ | ${{y5}}$ |\n\nOn pose $z=\\ln(y)$, sans arrondir. La droite des moindres carrés de $z$ en $x$ a pour équation $z=ax+b$. Au centième près, $a\\approx ?$ et $b\\approx ?$.\n\nAvec ces valeurs arrondies, on estime la concentration au bout de ${{g}}$ heures à $?$ mg/L (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "B",
+					"expression": "45..52"
+				},
+				{
+					"name": "A",
+					"expression": "-32..-15"
+				},
+				{
+					"name": "g",
+					"expression": "6..9"
+				},
+				{
+					"name": "n1",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n2",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:round(exp(B/10+A*0/100))+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:round(exp(B/10+A*1/100))+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:round(exp(B/10+A*2/100))+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:round(exp(B/10+A*3/100))+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:round(exp(B/10+A*4/100))+n5}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:(2*ln(y5)+ln(y4)-ln(y2)-2*ln(y1))/10}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:(ln(y1)+ln(y2)+ln(y3)+ln(y4)+ln(y5))/5-2*p}}"
+				},
+				{
+					"name": "pr",
+					"expression": "{{eval:round(100*p)/100}}"
+				},
+				{
+					"name": "qr",
+					"expression": "{{eval:round(100*q)/100}}"
+				}
+			],
+			"conditions": [
+				"exp(pr*g+qr) < 999",
+				"exp(pr*g+qr) > 5",
+				"abs(exp(pr*g+qr)-round(exp(pr*g+qr))) < 0.45",
+				"abs(p) > 0.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*((2*y5+y4-y2-2*y1)/10))/100}}",
+							"label": "Ajustement de y",
+							"message": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+						},
+						{
+							"answer": "{{eval:round(100*(q))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(p/ln(10)))/100}}",
+							"label": "Touche log",
+							"message": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:q;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*((y1+y2+y3+y4+y5)/5-(2*y5+y4-y2-2*y1)/5))/100}}",
+							"label": "Ajustement de y",
+							"message": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+						},
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+						},
+						{
+							"answer": "{{eval:round(100*(q/ln(10)))/100}}",
+							"label": "Touche log",
+							"message": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(exp(pr*g+qr))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(pr*g+qr)}}",
+							"label": "z au lieu de y",
+							"message": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+						},
+						{
+							"answer": "{{eval:round(exp(pr*g))}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié le terme constant dans l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute une liste avec les valeurs de $z=\\ln(y)$, puis on demande la régression linéaire de $z$ en $x$.",
+					"La calculatrice donne $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
+					"Pour $x={{g}}$ : $z\\approx{{eval:pr*g+qr;d}}$.",
+					"Donc $y\\approx \\mathrm{e}^{ {{eval:pr*g+qr;d}} }\\approx{{eval:round(exp(pr*g+qr))}}$."
+				]
+			},
+			"hint": "Ajoute dans la calculatrice une liste avec les valeurs de $\\ln(y)$. Une fois $z$ estimé, comment revenir à $y$ ?"
+		},
+		{
+			"statement": "On a relevé le nombre $y$ d'abonnés d'une chaîne (en milliers) au bout de $x$ mois.\n\n| $x$ | Abonnés $y$ |\n| --- | --- |\n| $0$ | ${{y1}}$ |\n| $1$ | ${{y2}}$ |\n| $2$ | ${{y3}}$ |\n| $3$ | ${{y4}}$ |\n| $4$ | ${{y5}}$ |\n\nOn pose $z=\\ln(y)$, sans arrondir. La droite des moindres carrés de $z$ en $x$ a pour équation $z=ax+b$. Au centième près, $a\\approx ?$ et $b\\approx ?$.\n\nAvec ces valeurs arrondies, on estime le nombre d'abonnés au bout de ${{g}}$ mois à $?$ milliers (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "B",
+					"expression": "25..35"
+				},
+				{
+					"name": "A",
+					"expression": "15..30"
+				},
+				{
+					"name": "g",
+					"expression": "7..10"
+				},
+				{
+					"name": "n1",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n2",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:round(exp(B/10+A*0/100))+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:round(exp(B/10+A*1/100))+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:round(exp(B/10+A*2/100))+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:round(exp(B/10+A*3/100))+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:round(exp(B/10+A*4/100))+n5}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:(2*ln(y5)+ln(y4)-ln(y2)-2*ln(y1))/10}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:(ln(y1)+ln(y2)+ln(y3)+ln(y4)+ln(y5))/5-2*p}}"
+				},
+				{
+					"name": "pr",
+					"expression": "{{eval:round(100*p)/100}}"
+				},
+				{
+					"name": "qr",
+					"expression": "{{eval:round(100*q)/100}}"
+				}
+			],
+			"conditions": [
+				"exp(pr*g+qr) < 999",
+				"exp(pr*g+qr) > 5",
+				"abs(exp(pr*g+qr)-round(exp(pr*g+qr))) < 0.45",
+				"abs(p) > 0.1",
+				"(round(pr*g+qr)) != (round(exp(pr*g)))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*((2*y5+y4-y2-2*y1)/10))/100}}",
+							"label": "Ajustement de y",
+							"message": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+						},
+						{
+							"answer": "{{eval:round(100*(q))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(p/ln(10)))/100}}",
+							"label": "Touche log",
+							"message": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:q;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*((y1+y2+y3+y4+y5)/5-(2*y5+y4-y2-2*y1)/5))/100}}",
+							"label": "Ajustement de y",
+							"message": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+						},
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+						},
+						{
+							"answer": "{{eval:round(100*(q/ln(10)))/100}}",
+							"label": "Touche log",
+							"message": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(exp(pr*g+qr))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(pr*g+qr)}}",
+							"label": "z au lieu de y",
+							"message": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+						},
+						{
+							"answer": "{{eval:round(exp(pr*g))}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié le terme constant dans l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute une liste avec les valeurs de $z=\\ln(y)$, puis on demande la régression linéaire de $z$ en $x$.",
+					"La calculatrice donne $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
+					"Pour $x={{g}}$ : $z\\approx{{eval:pr*g+qr;d}}$.",
+					"Donc $y\\approx \\mathrm{e}^{ {{eval:pr*g+qr;d}} }\\approx{{eval:round(exp(pr*g+qr))}}$."
+				]
+			},
+			"hint": "Ajoute dans la calculatrice une liste avec les valeurs de $\\ln(y)$. Une fois $z$ estimé, comment revenir à $y$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"B": "24",
+				"A": "27",
+				"g": "9",
+				"n1": "0",
+				"n2": "0",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "0"
+			},
+			"answers": ["0{,}27", "2{,}39", "124"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajustement de y (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "24",
+				"A": "27",
+				"g": "9",
+				"n1": "0",
+				"n2": "0",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "0"
+			},
+			"answers": ["5{,}20", "2{,}39", "124"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+			}
+		},
+		{
+			"description": "a et b échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "24",
+				"A": "27",
+				"g": "9",
+				"n1": "0",
+				"n2": "0",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "0"
+			},
+			"answers": ["2{,}39", "2{,}39", "124"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Touche log (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "24",
+				"A": "27",
+				"g": "9",
+				"n1": "0",
+				"n2": "0",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "0"
+			},
+			"answers": ["0{,}12", "2{,}39", "124"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+			}
+		},
+		{
+			"description": "Ajustement de y (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "24",
+				"A": "27",
+				"g": "9",
+				"n1": "0",
+				"n2": "0",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "0"
+			},
+			"answers": ["0{,}27", "9{,}60", "124"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+			}
+		},
+		{
+			"description": "a et b échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "24",
+				"A": "27",
+				"g": "9",
+				"n1": "0",
+				"n2": "0",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "0"
+			},
+			"answers": ["0{,}27", "0{,}27", "124"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+			}
+		},
+		{
+			"description": "Touche log (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "24",
+				"A": "27",
+				"g": "9",
+				"n1": "0",
+				"n2": "0",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "0"
+			},
+			"answers": ["0{,}27", "1{,}04", "124"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+			}
+		},
+		{
+			"description": "z au lieu de y (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "24",
+				"A": "27",
+				"g": "9",
+				"n1": "0",
+				"n2": "0",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "0"
+			},
+			"answers": ["0{,}27", "2{,}39", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+			}
+		},
+		{
+			"description": "Terme constant oublié (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "24",
+				"A": "27",
+				"g": "9",
+				"n1": "0",
+				"n2": "0",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "0"
+			},
+			"answers": ["0{,}27", "2{,}39", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant dans l'exposant."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"B": "47",
+				"A": "-27",
+				"g": "6",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1"
+			},
+			"answers": ["-0{,}28", "4{,}71", "21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajustement de y (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"B": "47",
+				"A": "-27",
+				"g": "6",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1"
+			},
+			"answers": ["-18{,}30", "4{,}71", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+			}
+		},
+		{
+			"description": "a et b échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"B": "47",
+				"A": "-27",
+				"g": "6",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1"
+			},
+			"answers": ["4{,}71", "4{,}71", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Touche log (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"B": "47",
+				"A": "-27",
+				"g": "6",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1"
+			},
+			"answers": ["-0{,}12", "4{,}71", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+			}
+		},
+		{
+			"description": "Ajustement de y (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"B": "47",
+				"A": "-27",
+				"g": "6",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1"
+			},
+			"answers": ["-0{,}28", "105{,}40", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+			}
+		},
+		{
+			"description": "a et b échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"B": "47",
+				"A": "-27",
+				"g": "6",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1"
+			},
+			"answers": ["-0{,}28", "-0{,}28", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+			}
+		},
+		{
+			"description": "Touche log (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"B": "47",
+				"A": "-27",
+				"g": "6",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1"
+			},
+			"answers": ["-0{,}28", "2{,}05", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+			}
+		},
+		{
+			"description": "z au lieu de y (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"B": "47",
+				"A": "-27",
+				"g": "6",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1"
+			},
+			"answers": ["-0{,}28", "4{,}71", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+			}
+		},
+		{
+			"description": "Terme constant oublié (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"B": "47",
+				"A": "-27",
+				"g": "6",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1"
+			},
+			"answers": ["-0{,}28", "4{,}71", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant dans l'exposant."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"B": "26",
+				"A": "30",
+				"g": "8",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "0"
+			},
+			"answers": ["0{,}32", "2{,}55", "166"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajustement de y (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"B": "26",
+				"A": "30",
+				"g": "8",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "0"
+			},
+			"answers": ["8{,}00", "2{,}55", "166"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+			}
+		},
+		{
+			"description": "a et b échangés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"B": "26",
+				"A": "30",
+				"g": "8",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "0"
+			},
+			"answers": ["2{,}55", "2{,}55", "166"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Touche log (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"B": "26",
+				"A": "30",
+				"g": "8",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "0"
+			},
+			"answers": ["0{,}14", "2{,}55", "166"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+			}
+		},
+		{
+			"description": "Ajustement de y (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"B": "26",
+				"A": "30",
+				"g": "8",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "0"
+			},
+			"answers": ["0{,}32", "10{,}80", "166"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajusté $y$ : calcule d'abord les valeurs de $z=\\ln(y)$."
+			}
+		},
+		{
+			"description": "a et b échangés (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"B": "26",
+				"A": "30",
+				"g": "8",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "0"
+			},
+			"answers": ["0{,}32", "0{,}32", "166"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+			}
+		},
+		{
+			"description": "Touche log (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"B": "26",
+				"A": "30",
+				"g": "8",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "0"
+			},
+			"answers": ["0{,}32", "1{,}11", "166"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+			}
+		},
+		{
+			"description": "z au lieu de y (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"B": "26",
+				"A": "30",
+				"g": "8",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "0"
+			},
+			"answers": ["0{,}32", "2{,}55", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+			}
+		},
+		{
+			"description": "Terme constant oublié (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"B": "26",
+				"A": "30",
+				"g": "8",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "0"
+			},
+			"answers": ["0{,}32", "2{,}55", "13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant dans l'exposant."
+			}
+		}
+	]
+}

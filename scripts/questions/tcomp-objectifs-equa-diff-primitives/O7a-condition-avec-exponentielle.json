@@ -1,0 +1,331 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TCOMP-251"
+	},
+	"title": "Trouver la primitive qui vérifie une condition : cas 3",
+	"description": "Avec eˣ, condition en 0.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\mathrm{e}^{ x }{{b;+}}$.\n\nLa primitive $F$ de $f$ sur $\\mathbb{R}$ telle que $F(0)={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != a", "a != 2*y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x{{eval:y-(a);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F(0)={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : $\\mathrm{e}^{0}=1$, pas $0$."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x{{eval:a-y;+}}",
+							"label": "Signe de la constante",
+							"message": "Écris $F(0)={{a}}+k={{y}}$, puis isole $k$ : vérifie son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto {{a}}\\mathrm{e}^{ x }{{b;+}}x+k$, avec $k$ constante.",
+					"$F(0)={{a}}\\mathrm{e}^{0}+k={{eval:a}}+k={{y}}$.",
+					"On en déduit $k={{eval:y-(a)}}$ et on conclut.",
+					"$F(x)={{a}}\\mathrm{e}^{ x }{{b;+}}x{{eval:y-(a);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\mathrm{e}^{ x }{{eval:2*b;+}}x$.\n\nLa primitive $F$ de $f$ sur $\\mathbb{R}$ telle que $F(0)={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x^2{{eval:y-(a);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x^2",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F(0)={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x^2{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : $\\mathrm{e}^{0}=1$, pas $0$."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }{{eval:2*b;+}}x^2{{eval:y-a;+}}",
+							"label": "Exposant augmenté sans diviser",
+							"message": "Une primitive de $x$ est $\\dfrac{x^2}{2}$ : dérive ton résultat pour vérifier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto {{a}}\\mathrm{e}^{ x }{{b;+}}x^2+k$, avec $k$ constante.",
+					"$F(0)={{a}}\\mathrm{e}^{0}+k={{eval:a}}+k={{y}}$.",
+					"On en déduit $k={{eval:y-(a)}}$ et on conclut.",
+					"$F(x)={{a}}\\mathrm{e}^{ x }{{b;+}}x^2{{eval:y-(a);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}-{{a}}\\mathrm{e}^{ x }$.\n\nLa primitive $F$ de $f$ sur $\\mathbb{R}$ telle que $F(0)={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != -a", "a != -2*y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}x-{{a}}\\mathrm{e}^{ x }{{eval:y-(-a);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}x-{{a}}\\mathrm{e}^{ x }",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F(0)={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "{{c}}x-{{a}}\\mathrm{e}^{ x }{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : $\\mathrm{e}^{0}=1$, pas $0$."
+						},
+						{
+							"answer": "{{c}}x-{{a}}\\mathrm{e}^{ x }{{eval:-a-y;+}}",
+							"label": "Signe de la constante",
+							"message": "Écris $F(0)=-{{a}}+k={{y}}$, puis isole $k$ : vérifie son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto {{c}}x-{{a}}\\mathrm{e}^{ x }+k$, avec $k$ constante.",
+					"$F(0)=-{{a}}\\mathrm{e}^{0}+k={{eval:-a}}+k={{y}}$.",
+					"On en déduit $k={{eval:y-(-a)}}$ et on conclut.",
+					"$F(x)={{c}}x-{{a}}\\mathrm{e}^{ x }{{eval:y-(-a);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\mathrm{e}^{ x }+2x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\mathrm{e}^{ x }+2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( 0 \\right) = 7$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\mathrm{e}^{ x }+2x+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : $\\mathrm{e}^{0}=1$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\mathrm{e}^{ x }+2x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris $F\\left( 0 \\right) = 3 + k = 7$, puis isole $k$ : vérifie son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"y": "1"
+			},
+			"answers": ["4\\mathrm{e}^{ x }+3x^2-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"y": "1"
+			},
+			"answers": ["4\\mathrm{e}^{ x }+3x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( 0 \\right) = 1$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"y": "1"
+			},
+			"answers": ["4\\mathrm{e}^{ x }+3x^2+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : $\\mathrm{e}^{0}=1$, pas $0$."
+			}
+		},
+		{
+			"description": "Exposant augmenté sans diviser",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"y": "1"
+			},
+			"answers": ["4\\mathrm{e}^{ x }+6x^2-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $x$ est $\\dfrac{x^2}{2}$ : dérive ton résultat pour vérifier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"y": "5"
+			},
+			"answers": ["3x-2\\mathrm{e}^{ x }+7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"y": "5"
+			},
+			"answers": ["3x-2\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( 0 \\right) = 5$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"y": "5"
+			},
+			"answers": ["3x-2\\mathrm{e}^{ x }+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : $\\mathrm{e}^{0}=1$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"y": "5"
+			},
+			"answers": ["3x-2\\mathrm{e}^{ x }-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris $F\\left( 0 \\right) = -2 + k = 5$, puis isole $k$ : vérifie son signe."
+			}
+		}
+	]
+}

@@ -1,0 +1,290 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > coefficient de corrélation",
+		"point": "TCOMP-322"
+	},
+	"title": "Interpréter un coefficient de corrélation : cas 1",
+	"description": "Ce que r dit du nuage : droite qui monte, droite qui descend, pas de droite.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour une série de valeurs $(x\\,;y)$, la calculatrice affiche $r\\approx {{eval:R/100;d}}$.\n\nLes points du nuage sont :\n\n```choix\nmelanger: non\n- proches d'une droite qui monte\n- proches d'une droite qui descend\n- éloignés de toute droite\n```",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "93..99"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe ignoré",
+							"message": "Regarde le signe de $r$ : il est positif."
+						},
+						{
+							"answer": "2",
+							"label": "Force ignorée",
+							"message": "$r$ est proche de $1$ : la liaison est forte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$r$ est proche de $1$ : les points sont presque alignés, et la droite monte."]
+			},
+			"hint": "Le signe de $r$ donne le sens. Que signifie un nombre proche de $1$ ou de $-1$ ? Et proche de $0$ ?"
+		},
+		{
+			"statement": "Pour une série de valeurs $(x\\,;y)$, la calculatrice affiche $r\\approx {{eval:-R/100;d}}$.\n\nLes points du nuage sont :\n\n```choix\nmelanger: non\n- proches d'une droite qui monte\n- proches d'une droite qui descend\n- éloignés de toute droite\n```",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "93..99"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe ignoré",
+							"message": "Regarde le signe de $r$ : il est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Négatif pris pour faible",
+							"message": "Un coefficient négatif peut être fort : ici, $r$ est proche de $-1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$r$ est proche de $-1$ : les points sont presque alignés, et la droite descend."]
+			},
+			"hint": "Le signe de $r$ donne le sens. Que signifie un nombre proche de $1$ ou de $-1$ ? Et proche de $0$ ?"
+		},
+		{
+			"statement": "Pour une série de valeurs $(x\\,;y)$, la calculatrice affiche $r\\approx {{eval:R/100;d}}$.\n\nLes points du nuage sont :\n\n```choix\nmelanger: non\n- proches d'une droite qui monte\n- proches d'une droite qui descend\n- éloignés de toute droite\n```",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "3..19"
+				}
+			],
+			"conditions": ["R != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Droite vue à tort",
+							"message": "$r$ est trop proche de $0$ pour que les points soient proches d'une droite."
+						},
+						{
+							"answer": "1",
+							"label": "Droite vue à tort",
+							"message": "$r$ est trop proche de $0$ pour que les points soient proches d'une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$r$ est proche de $0$ : aucune droite ne passe près de tous les points."]
+			},
+			"hint": "Le signe de $r$ donne le sens. Que signifie un nombre proche de $1$ ou de $-1$ ? Et proche de $0$ ?"
+		},
+		{
+			"statement": "Pour une série de valeurs $(x\\,;y)$, la calculatrice affiche $r\\approx {{eval:-R/100;d}}$.\n\nLes points du nuage sont :\n\n```choix\nmelanger: non\n- proches d'une droite qui monte\n- proches d'une droite qui descend\n- éloignés de toute droite\n```",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "3..19"
+				}
+			],
+			"conditions": ["R != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Droite vue à tort",
+							"message": "$r$ est trop proche de $0$ pour que les points soient proches d'une droite."
+						},
+						{
+							"answer": "1",
+							"label": "Droite vue à tort",
+							"message": "$r$ est trop proche de $0$ pour que les points soient proches d'une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$r$ est proche de $0$ : aucune droite ne passe près de tous les points."]
+			},
+			"hint": "Le signe de $r$ donne le sens. Que signifie un nombre proche de $1$ ou de $-1$ ? Et proche de $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "95"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe ignoré",
+			"variationIndex": 0,
+			"variables": {
+				"R": "95"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $r$ : il est positif."
+			}
+		},
+		{
+			"description": "Force ignorée",
+			"variationIndex": 0,
+			"variables": {
+				"R": "95"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$r$ est proche de $1$ : la liaison est forte."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "95"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe ignoré",
+			"variationIndex": 1,
+			"variables": {
+				"R": "95"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $r$ : il est négatif."
+			}
+		},
+		{
+			"description": "Négatif pris pour faible",
+			"variationIndex": 1,
+			"variables": {
+				"R": "95"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient négatif peut être fort : ici, $r$ est proche de $-1$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"R": "16"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite vue à tort",
+			"variationIndex": 2,
+			"variables": {
+				"R": "16"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$r$ est trop proche de $0$ pour que les points soient proches d'une droite."
+			}
+		},
+		{
+			"description": "Droite vue à tort",
+			"variationIndex": 2,
+			"variables": {
+				"R": "16"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$r$ est trop proche de $0$ pour que les points soient proches d'une droite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"R": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite vue à tort",
+			"variationIndex": 3,
+			"variables": {
+				"R": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$r$ est trop proche de $0$ pour que les points soient proches d'une droite."
+			}
+		},
+		{
+			"description": "Droite vue à tort",
+			"variationIndex": 3,
+			"variables": {
+				"R": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$r$ est trop proche de $0$ pour que les points soient proches d'une droite."
+			}
+		}
+	]
+}

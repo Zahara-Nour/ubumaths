@@ -1,0 +1,607 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > coefficient de corrélation",
+		"point": "TCOMP-322"
+	},
+	"title": "Déterminer un coefficient de corrélation",
+	"description": "Tableau de cinq valeurs, r à la calculatrice, arrondi au centième.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Cinq élèves ont noté leur temps de révision $x$ (en heures) et leur note $y$ au contrôle.\n\n| Révision $x$ | Note $y$ |\n| --- | --- |\n| ${{eval:x0+(-4)}}$ | ${{y1}}$ |\n| ${{eval:x0+(-2)}}$ | ${{y2}}$ |\n| ${{eval:x0+(0)}}$ | ${{y3}}$ |\n| ${{eval:x0+(1)}}$ | ${{y4}}$ |\n| ${{eval:x0+(5)}}$ | ${{y5}}$ |\n\nAvec la calculatrice, on trouve un coefficient de corrélation $r\\approx ?$, arrondi au centième.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "5..7"
+				},
+				{
+					"name": "a",
+					"expression": "1"
+				},
+				{
+					"name": "c",
+					"expression": "11..12"
+				},
+				{
+					"name": "n1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n3",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n4",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n5",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:c+(a)*(-4)+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:c+(a)*(-2)+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:c+(a)*(0)+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:c+(a)*(1)+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:c+(a)*(5)+n5}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:(y1+y2+y3+y4+y5)/5}}"
+				},
+				{
+					"name": "sxy",
+					"expression": "{{eval:((-4)*y1)+((-2)*y2)+((1)*y4)+((5)*y5)}}"
+				},
+				{
+					"name": "syy",
+					"expression": "{{eval:((y1-ym)^2)+((y2-ym)^2)+((y3-ym)^2)+((y4-ym)^2)+((y5-ym)^2)}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:sxy/46}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:ym-p*(x0)}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{eval:sxy/sqrt(46*syy)}}"
+				}
+			],
+			"conditions": [
+				"abs(r) > 0.15",
+				"abs(r) < 0.99",
+				"(round(100*(r^2))/100) != (round(100*(p))/100)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-r))/100}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : quand $x$ augmente, $y$ a-t-il tendance à augmenter ou à diminuer ?"
+						},
+						{
+							"answer": "{{eval:round(100*(r^2))/100}}",
+							"label": "r² au lieu de r",
+							"message": "C'est le carré de $r$ : certaines calculatrices affichent les deux nombres."
+						},
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "Pente de la droite",
+							"message": "C'est le coefficient directeur de la droite d'ajustement, pas le coefficient de corrélation."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On saisit les valeurs de $x$ dans une liste, celles de $y$ dans une autre.",
+					"On demande une régression linéaire : la calculatrice affiche $r\\approx{{eval:r;a2}}$.",
+					"{{if:r>0|$r$ est positif : $y$ a tendance à augmenter quand $x$ augmente.|$r$ est négatif : $y$ a tendance à diminuer quand $x$ augmente.}}"
+				]
+			},
+			"hint": "Saisis les deux listes, puis cherche $r$ dans les résultats de la régression linéaire."
+		},
+		{
+			"statement": "On a relevé l'âge $x$ (en années) et le prix $y$ (en milliers d'euros) de cinq voitures d'occasion.\n\n| Âge $x$ | Prix $y$ |\n| --- | --- |\n| ${{eval:x0+(-4)}}$ | ${{y1}}$ |\n| ${{eval:x0+(-2)}}$ | ${{y2}}$ |\n| ${{eval:x0+(0)}}$ | ${{y3}}$ |\n| ${{eval:x0+(1)}}$ | ${{y4}}$ |\n| ${{eval:x0+(5)}}$ | ${{y5}}$ |\n\nAvec la calculatrice, on trouve un coefficient de corrélation $r\\approx ?$, arrondi au centième.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "5..7"
+				},
+				{
+					"name": "a",
+					"expression": "-2"
+				},
+				{
+					"name": "c",
+					"expression": "14..16"
+				},
+				{
+					"name": "n1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n3",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n4",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n5",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:c+(a)*(-4)+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:c+(a)*(-2)+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:c+(a)*(0)+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:c+(a)*(1)+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:c+(a)*(5)+n5}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:(y1+y2+y3+y4+y5)/5}}"
+				},
+				{
+					"name": "sxy",
+					"expression": "{{eval:((-4)*y1)+((-2)*y2)+((1)*y4)+((5)*y5)}}"
+				},
+				{
+					"name": "syy",
+					"expression": "{{eval:((y1-ym)^2)+((y2-ym)^2)+((y3-ym)^2)+((y4-ym)^2)+((y5-ym)^2)}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:sxy/46}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:ym-p*(x0)}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{eval:sxy/sqrt(46*syy)}}"
+				}
+			],
+			"conditions": ["abs(r) > 0.15", "abs(r) < 0.99"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-r))/100}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : quand $x$ augmente, $y$ a-t-il tendance à augmenter ou à diminuer ?"
+						},
+						{
+							"answer": "{{eval:round(100*(r^2))/100}}",
+							"label": "r² au lieu de r",
+							"message": "C'est le carré de $r$ : certaines calculatrices affichent les deux nombres."
+						},
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "Pente de la droite",
+							"message": "C'est le coefficient directeur de la droite d'ajustement, pas le coefficient de corrélation."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On saisit les valeurs de $x$ dans une liste, celles de $y$ dans une autre.",
+					"On demande une régression linéaire : la calculatrice affiche $r\\approx{{eval:r;a2}}$.",
+					"{{if:r>0|$r$ est positif : $y$ a tendance à augmenter quand $x$ augmente.|$r$ est négatif : $y$ a tendance à diminuer quand $x$ augmente.}}"
+				]
+			},
+			"hint": "Saisis les deux listes, puis cherche $r$ dans les résultats de la régression linéaire."
+		},
+		{
+			"statement": "On a relevé la distance $x$ entre la maison et le lycée (en km) et la moyenne générale $y$ de cinq élèves.\n\n| Distance $x$ | Moyenne $y$ |\n| --- | --- |\n| ${{eval:x0+(-4)}}$ | ${{y1}}$ |\n| ${{eval:x0+(-2)}}$ | ${{y2}}$ |\n| ${{eval:x0+(0)}}$ | ${{y3}}$ |\n| ${{eval:x0+(1)}}$ | ${{y4}}$ |\n| ${{eval:x0+(5)}}$ | ${{y5}}$ |\n\nAvec la calculatrice, on trouve un coefficient de corrélation $r\\approx ?$, arrondi au centième.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "5..9"
+				},
+				{
+					"name": "a",
+					"expression": "0"
+				},
+				{
+					"name": "c",
+					"expression": "12..13"
+				},
+				{
+					"name": "n1",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n2",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n3",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n4",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n5",
+					"expression": "-4..4"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:c+(a)*(-4)+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:c+(a)*(-2)+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:c+(a)*(0)+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:c+(a)*(1)+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:c+(a)*(5)+n5}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:(y1+y2+y3+y4+y5)/5}}"
+				},
+				{
+					"name": "sxy",
+					"expression": "{{eval:((-4)*y1)+((-2)*y2)+((1)*y4)+((5)*y5)}}"
+				},
+				{
+					"name": "syy",
+					"expression": "{{eval:((y1-ym)^2)+((y2-ym)^2)+((y3-ym)^2)+((y4-ym)^2)+((y5-ym)^2)}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:sxy/46}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:ym-p*(x0)}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{eval:sxy/sqrt(46*syy)}}"
+				}
+			],
+			"conditions": [
+				"abs(r) > 0.15",
+				"abs(r) < 0.99",
+				"(round(100*(r^2))/100) != (round(100*(p))/100)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-r))/100}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : quand $x$ augmente, $y$ a-t-il tendance à augmenter ou à diminuer ?"
+						},
+						{
+							"answer": "{{eval:round(100*(r^2))/100}}",
+							"label": "r² au lieu de r",
+							"message": "C'est le carré de $r$ : certaines calculatrices affichent les deux nombres."
+						},
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "Pente de la droite",
+							"message": "C'est le coefficient directeur de la droite d'ajustement, pas le coefficient de corrélation."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On saisit les valeurs de $x$ dans une liste, celles de $y$ dans une autre.",
+					"On demande une régression linéaire : la calculatrice affiche $r\\approx{{eval:r;a2}}$.",
+					"{{if:r>0|$r$ est positif : $y$ a tendance à augmenter quand $x$ augmente.|$r$ est négatif : $y$ a tendance à diminuer quand $x$ augmente.}}"
+				]
+			},
+			"hint": "Saisis les deux listes, puis cherche $r$ dans les résultats de la régression linéaire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "7",
+				"a": "1",
+				"c": "11",
+				"n1": "-2",
+				"n2": "-2",
+				"n3": "3",
+				"n4": "2",
+				"n5": "2"
+			},
+			"answers": ["0{,}95"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "7",
+				"a": "1",
+				"c": "11",
+				"n1": "-2",
+				"n2": "-2",
+				"n3": "3",
+				"n4": "2",
+				"n5": "2"
+			},
+			"answers": ["-0{,}95"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : quand $x$ augmente, $y$ a-t-il tendance à augmenter ou à diminuer ?"
+			}
+		},
+		{
+			"description": "r² au lieu de r",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "7",
+				"a": "1",
+				"c": "11",
+				"n1": "-2",
+				"n2": "-2",
+				"n3": "3",
+				"n4": "2",
+				"n5": "2"
+			},
+			"answers": ["0{,}91"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de $r$ : certaines calculatrices affichent les deux nombres."
+			}
+		},
+		{
+			"description": "Pente de la droite",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "7",
+				"a": "1",
+				"c": "11",
+				"n1": "-2",
+				"n2": "-2",
+				"n3": "3",
+				"n4": "2",
+				"n5": "2"
+			},
+			"answers": ["1{,}52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient directeur de la droite d'ajustement, pas le coefficient de corrélation."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "7",
+				"a": "-2",
+				"c": "16",
+				"n1": "-2",
+				"n2": "1",
+				"n3": "3",
+				"n4": "-2",
+				"n5": "-2"
+			},
+			"answers": ["-0{,}95"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "7",
+				"a": "-2",
+				"c": "16",
+				"n1": "-2",
+				"n2": "1",
+				"n3": "3",
+				"n4": "-2",
+				"n5": "-2"
+			},
+			"answers": ["0{,}95"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : quand $x$ augmente, $y$ a-t-il tendance à augmenter ou à diminuer ?"
+			}
+		},
+		{
+			"description": "r² au lieu de r",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "7",
+				"a": "-2",
+				"c": "16",
+				"n1": "-2",
+				"n2": "1",
+				"n3": "3",
+				"n4": "-2",
+				"n5": "-2"
+			},
+			"answers": ["0{,}91"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de $r$ : certaines calculatrices affichent les deux nombres."
+			}
+		},
+		{
+			"description": "Pente de la droite",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "7",
+				"a": "-2",
+				"c": "16",
+				"n1": "-2",
+				"n2": "1",
+				"n3": "3",
+				"n4": "-2",
+				"n5": "-2"
+			},
+			"answers": ["-2{,}13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient directeur de la droite d'ajustement, pas le coefficient de corrélation."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "9",
+				"a": "0",
+				"c": "13",
+				"n1": "-3",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "4",
+				"n5": "2"
+			},
+			"answers": ["0{,}55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "9",
+				"a": "0",
+				"c": "13",
+				"n1": "-3",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "4",
+				"n5": "2"
+			},
+			"answers": ["-0{,}55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : quand $x$ augmente, $y$ a-t-il tendance à augmenter ou à diminuer ?"
+			}
+		},
+		{
+			"description": "r² au lieu de r",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "9",
+				"a": "0",
+				"c": "13",
+				"n1": "-3",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "4",
+				"n5": "2"
+			},
+			"answers": ["0{,}30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de $r$ : certaines calculatrices affichent les deux nombres."
+			}
+		},
+		{
+			"description": "Pente de la droite",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "9",
+				"a": "0",
+				"c": "13",
+				"n1": "-3",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "4",
+				"n5": "2"
+			},
+			"answers": ["0{,}48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient directeur de la droite d'ajustement, pas le coefficient de corrélation."
+			}
+		}
+	]
+}

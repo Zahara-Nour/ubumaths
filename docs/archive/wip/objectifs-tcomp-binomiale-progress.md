@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale » (Tle complémentaire)
 date: 2026-12-30
-status: en cours
+status: terminé le 2026-12-30
 ---
 
 # Objectifs du chapitre « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale » (Tle complémentaire)
@@ -10,18 +10,15 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : les 16 modèles neufs sont relus et publiés (David, 2026-12-30). `scripts/objectifs/chapitres/T_COMP-binomiale.json` est
-  généré : 31 objectifs, 127 modèles, simulation verte.
-- **Prochaine action** : merger la PR du fichier, faire lancer l'écriture par David, vérifier en base ; puis étape 5 (retrait des
-  séries en double) : `seriesRemplacees` est vide tant que David n'a pas choisi.
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-binomiale.json --publier`
-  depuis le dépôt principal à jour.
+- **État** : terminé le 2026-12-30. En prod : 16 modèles neufs publiés, 31 objectifs en six groupes dans « Les exercices »,
+  14 séries en double détachées du modèle de chapitre, 20 restent (vérifié en base). PR 4906, 4908, 4914, 4916.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale-fichier`, branche `feat/objectifs-tcomp-binomiale-fichier`.
+- **Worktree** : aucun.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
-[loi binomiale, Tle spé](../archive/wip/objectifs-tspe-binomiale-progress.md).
+[loi binomiale, Tle spé](objectifs-tspe-binomiale-progress.md).
 
 ## Relevé en prod (2026-12-30, lecture seule)
 
@@ -29,7 +26,7 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
   `3d30a181-6516-4df1-b270-f18f78f6e98a`, en brouillon, aucune classe liée, aucun document, aucune fiche, aucun objectif.
 - Sections : Préparation, Le cours, Les exercices, Méthodes, Résumé, Bilan.
 - 29 points du programme : 25 attendus, 4 approfondissements (démonstrations TCOMP-304, 305, 306, 369).
-- Séries : [`T_COMP-binomiale.json`](../../scripts/series/chapitres/T_COMP-binomiale.json).
+- Séries : [`T_COMP-binomiale.json`](../../../scripts/series/chapitres/T_COMP-binomiale.json).
 
 ## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
@@ -247,7 +244,7 @@ modèle entier, sans choisir ses variations : à découper pour le n° 24.
 ## Étape 3 : les modèles neufs (2026-12-30)
 
 Dossiers `scripts/questions/tcomp-objectifs-binomiale-uniforme/` (7 : n° 1, 3, 4, 5), `…-loi/` (4 : n° 6, 13, 22) et
-`…-decisions/` (5 : n° 24, 31), écrits par `g1.py`, `g2.py`, `g3.py` ([dossier](questions/objectifs-tcomp-binomiale/)). Ne plus
+`…-decisions/` (5 : n° 24, 31), écrits par `g1.py`, `g2.py`, `g3.py` ([dossier](../../wip/questions/objectifs-tcomp-binomiale/)). Ne plus
 relancer ces scripts une fois les `id` écrits.
 
 - Specs vertes ; simulation de création en prod : 16 à créer, 0 refus.
@@ -267,7 +264,13 @@ relancer ces scripts une fois les `id` écrits.
 
 ## Étape 4 : le fichier des objectifs
 
-[`gen-objectifs.mts`](questions/objectifs-tcomp-binomiale/gen-objectifs.mts) `<racine> <sortie>` écrit
+[`gen-objectifs.mts`](../../wip/questions/objectifs-tcomp-binomiale/gen-objectifs.mts) `<racine> <sortie>` écrit
 `scripts/objectifs/chapitres/T_COMP-binomiale.json`. Il met d'office les séries Applications et Problèmes dans
 `seriesRemplacees` : ce n'est qu'une proposition, à trancher avec David à l'étape 5. Son affichage liste, par série, les modèles
 qui ne sont dans aucun objectif (surtout dans les deux groupes de probabilités conditionnelles, et `fea56448`).
+
+## Étape 5 : séries retirées (validé par David le 2026-12-30)
+
+Les 14 séries Applications et Problèmes, rattachées à ce seul chapitre. Neuf de leurs modèles ne sont dans aucun objectif, mais
+restent chacun dans un Bilan : `fea56448`, `9d7c4d98`, `1cfc575d`, `0bcf9fae`, `b90cefd3`, `f3e68e4b`, `4016b05c`, `289a085b`,
+`77d6fedc`. Restent 20 séries : Préparation, Cours, Méthodes, Démonstrations, Algorithmes et Bilans.

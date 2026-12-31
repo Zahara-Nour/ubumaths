@@ -1,0 +1,834 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-327"
+	},
+	"title": "Déterminer la droite des moindres carrés",
+	"description": "Tableau de cinq valeurs, a et b arrondis au centième, par n'importe quelle méthode.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un glacier a relevé la température $x$ (en °C) et sa recette $y$ (en dizaines d'euros) pendant cinq jours.\n\n| Température $x$ | Recette $y$ |\n| --- | --- |\n| ${{eval:x0+(-4)}}$ | ${{y1}}$ |\n| ${{eval:x0+(-2)}}$ | ${{y2}}$ |\n| ${{eval:x0+(0)}}$ | ${{y3}}$ |\n| ${{eval:x0+(1)}}$ | ${{y4}}$ |\n| ${{eval:x0+(5)}}$ | ${{y5}}$ |\n\nLa droite des moindres carrés a pour équation $y=ax+b$.\n\nAu centième près, $a\\approx ?$ et $b\\approx ?$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "22..26"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "50..70"
+				},
+				{
+					"name": "n1",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n2",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n3",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n4",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n5",
+					"expression": "-4..4"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:c+(a)*(-4)+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:c+(a)*(-2)+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:c+(a)*(0)+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:c+(a)*(1)+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:c+(a)*(5)+n5}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:(y1+y2+y3+y4+y5)/5}}"
+				},
+				{
+					"name": "sxy",
+					"expression": "{{eval:((-4)*y1)+((-2)*y2)+((1)*y4)+((5)*y5)}}"
+				},
+				{
+					"name": "syy",
+					"expression": "{{eval:((y1-ym)^2)+((y2-ym)^2)+((y3-ym)^2)+((y4-ym)^2)+((y5-ym)^2)}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:sxy/46}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:ym-p*(x0)}}"
+				}
+			],
+			"conditions": ["abs(q) > 0.05", "syy > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(q))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(sxy/syy))/100}}",
+							"label": "x en fonction de y",
+							"message": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+						},
+						{
+							"answer": "{{eval:round(100*((y5-y1)/(9)))/100}}",
+							"label": "Premier et dernier points",
+							"message": "Tu as utilisé seulement le premier et le dernier point : la droite des moindres carrés tient compte de tous les points."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:q;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+						},
+						{
+							"answer": "{{eval:round(100*(ym))/100}}",
+							"label": "Ordonnée du point moyen",
+							"message": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+						},
+						{
+							"answer": "{{eval:round(100*(-q))/100}}",
+							"label": "Signe",
+							"message": "Vérifie le signe de $b$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On saisit les valeurs de $x$ dans une liste, celles de $y$ dans une autre.",
+					"On demande une régression linéaire : $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
+					"La droite passe par le point moyen, de coordonnées ${{x0}}$ et ${{eval:ym;d}}$ : cela permet de vérifier."
+				]
+			},
+			"hint": "La régression linéaire de la calculatrice donne $a$ et $b$. Dans quel ordre faut-il saisir les deux listes ?"
+		},
+		{
+			"statement": "On a relevé l'âge $x$ (en années) et l'autonomie $y$ (en km) de cinq vélos électriques.\n\n| Âge $x$ | Autonomie $y$ |\n| --- | --- |\n| ${{eval:x0+(-3)}}$ | ${{y1}}$ |\n| ${{eval:x0+(-1)}}$ | ${{y2}}$ |\n| ${{eval:x0+(0)}}$ | ${{y3}}$ |\n| ${{eval:x0+(1)}}$ | ${{y4}}$ |\n| ${{eval:x0+(3)}}$ | ${{y5}}$ |\n\nLa droite des moindres carrés a pour équation $y=ax+b$.\n\nAu centième près, $a\\approx ?$ et $b\\approx ?$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "4..6"
+				},
+				{
+					"name": "a",
+					"expression": "-8..-5"
+				},
+				{
+					"name": "c",
+					"expression": "60..75"
+				},
+				{
+					"name": "n1",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n2",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n3",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n4",
+					"expression": "-4..4"
+				},
+				{
+					"name": "n5",
+					"expression": "-4..4"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:c+(a)*(-3)+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:c+(a)*(-1)+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:c+(a)*(0)+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:c+(a)*(1)+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:c+(a)*(3)+n5}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:(y1+y2+y3+y4+y5)/5}}"
+				},
+				{
+					"name": "sxy",
+					"expression": "{{eval:((-3)*y1)+((-1)*y2)+((1)*y4)+((3)*y5)}}"
+				},
+				{
+					"name": "syy",
+					"expression": "{{eval:((y1-ym)^2)+((y2-ym)^2)+((y3-ym)^2)+((y4-ym)^2)+((y5-ym)^2)}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:sxy/20}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:ym-p*(x0)}}"
+				}
+			],
+			"conditions": ["abs(q) > 0.05", "syy > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(q))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(sxy/syy))/100}}",
+							"label": "x en fonction de y",
+							"message": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+						},
+						{
+							"answer": "{{eval:round(100*((y5-y1)/(6)))/100}}",
+							"label": "Premier et dernier points",
+							"message": "Tu as utilisé seulement le premier et le dernier point : la droite des moindres carrés tient compte de tous les points."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:q;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+						},
+						{
+							"answer": "{{eval:round(100*(ym))/100}}",
+							"label": "Ordonnée du point moyen",
+							"message": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+						},
+						{
+							"answer": "{{eval:round(100*(-q))/100}}",
+							"label": "Signe",
+							"message": "Vérifie le signe de $b$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On saisit les valeurs de $x$ dans une liste, celles de $y$ dans une autre.",
+					"On demande une régression linéaire : $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
+					"La droite passe par le point moyen, de coordonnées ${{x0}}$ et ${{eval:ym;d}}$ : cela permet de vérifier."
+				]
+			},
+			"hint": "La régression linéaire de la calculatrice donne $a$ et $b$. Dans quel ordre faut-il saisir les deux listes ?"
+		},
+		{
+			"statement": "On a relevé la surface $x$ (en m²) et le loyer $y$ (en dizaines d'euros) de cinq appartements.\n\n| Surface $x$ | Loyer $y$ |\n| --- | --- |\n| ${{eval:x0+(-4)}}$ | ${{y1}}$ |\n| ${{eval:x0+(-2)}}$ | ${{y2}}$ |\n| ${{eval:x0+(0)}}$ | ${{y3}}$ |\n| ${{eval:x0+(1)}}$ | ${{y4}}$ |\n| ${{eval:x0+(5)}}$ | ${{y5}}$ |\n\nLa droite des moindres carrés a pour équation $y=ax+b$.\n\nAu centième près, $a\\approx ?$ et $b\\approx ?$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "40..60"
+				},
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "70..90"
+				},
+				{
+					"name": "n1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n3",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n4",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n5",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:c+(a)*(-4)+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:c+(a)*(-2)+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:c+(a)*(0)+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:c+(a)*(1)+n4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "{{eval:c+(a)*(5)+n5}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:(y1+y2+y3+y4+y5)/5}}"
+				},
+				{
+					"name": "sxy",
+					"expression": "{{eval:((-4)*y1)+((-2)*y2)+((1)*y4)+((5)*y5)}}"
+				},
+				{
+					"name": "syy",
+					"expression": "{{eval:((y1-ym)^2)+((y2-ym)^2)+((y3-ym)^2)+((y4-ym)^2)+((y5-ym)^2)}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:sxy/46}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:ym-p*(x0)}}"
+				}
+			],
+			"conditions": [
+				"abs(q) > 0.05",
+				"syy > 0",
+				"(round(100*(sxy/syy))/100) != (round(100*((y5-y1)/(9)))/100)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(q))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(sxy/syy))/100}}",
+							"label": "x en fonction de y",
+							"message": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+						},
+						{
+							"answer": "{{eval:round(100*((y5-y1)/(9)))/100}}",
+							"label": "Premier et dernier points",
+							"message": "Tu as utilisé seulement le premier et le dernier point : la droite des moindres carrés tient compte de tous les points."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:q;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p))/100}}",
+							"label": "a et b échangés",
+							"message": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+						},
+						{
+							"answer": "{{eval:round(100*(ym))/100}}",
+							"label": "Ordonnée du point moyen",
+							"message": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+						},
+						{
+							"answer": "{{eval:round(100*(-q))/100}}",
+							"label": "Signe",
+							"message": "Vérifie le signe de $b$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On saisit les valeurs de $x$ dans une liste, celles de $y$ dans une autre.",
+					"On demande une régression linéaire : $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
+					"La droite passe par le point moyen, de coordonnées ${{x0}}$ et ${{eval:ym;d}}$ : cela permet de vérifier."
+				]
+			},
+			"hint": "La régression linéaire de la calculatrice donne $a$ et $b$. Dans quel ordre faut-il saisir les deux listes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "22",
+				"a": "2",
+				"c": "51",
+				"n1": "0",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "2"
+			},
+			"answers": ["2{,}09", "5{,}09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a et b échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "22",
+				"a": "2",
+				"c": "51",
+				"n1": "0",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "2"
+			},
+			"answers": ["5{,}09", "5{,}09"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+			}
+		},
+		{
+			"description": "x en fonction de y (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "22",
+				"a": "2",
+				"c": "51",
+				"n1": "0",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "2"
+			},
+			"answers": ["0{,}44", "5{,}09"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+			}
+		},
+		{
+			"description": "Premier et dernier points (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "22",
+				"a": "2",
+				"c": "51",
+				"n1": "0",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "2"
+			},
+			"answers": ["2{,}22", "5{,}09"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé seulement le premier et le dernier point : la droite des moindres carrés tient compte de tous les points."
+			}
+		},
+		{
+			"description": "a et b échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "22",
+				"a": "2",
+				"c": "51",
+				"n1": "0",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "2"
+			},
+			"answers": ["2{,}09", "2{,}09"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "22",
+				"a": "2",
+				"c": "51",
+				"n1": "0",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "2"
+			},
+			"answers": ["2{,}09", "51{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "22",
+				"a": "2",
+				"c": "51",
+				"n1": "0",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "2"
+			},
+			"answers": ["2{,}09", "-5{,}09"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $b$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"a": "-8",
+				"c": "60",
+				"n1": "1",
+				"n2": "-2",
+				"n3": "2",
+				"n4": "1",
+				"n5": "0"
+			},
+			"answers": ["-8{,}00", "100{,}40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a et b échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"a": "-8",
+				"c": "60",
+				"n1": "1",
+				"n2": "-2",
+				"n3": "2",
+				"n4": "1",
+				"n5": "0"
+			},
+			"answers": ["100{,}40", "100{,}40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+			}
+		},
+		{
+			"description": "x en fonction de y (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"a": "-8",
+				"c": "60",
+				"n1": "1",
+				"n2": "-2",
+				"n3": "2",
+				"n4": "1",
+				"n5": "0"
+			},
+			"answers": ["-0{,}12", "100{,}40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+			}
+		},
+		{
+			"description": "Premier et dernier points (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"a": "-8",
+				"c": "60",
+				"n1": "1",
+				"n2": "-2",
+				"n3": "2",
+				"n4": "1",
+				"n5": "0"
+			},
+			"answers": ["-8{,}17", "100{,}40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé seulement le premier et le dernier point : la droite des moindres carrés tient compte de tous les points."
+			}
+		},
+		{
+			"description": "a et b échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"a": "-8",
+				"c": "60",
+				"n1": "1",
+				"n2": "-2",
+				"n3": "2",
+				"n4": "1",
+				"n5": "0"
+			},
+			"answers": ["-8{,}00", "-8{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"a": "-8",
+				"c": "60",
+				"n1": "1",
+				"n2": "-2",
+				"n3": "2",
+				"n4": "1",
+				"n5": "0"
+			},
+			"answers": ["-8{,}00", "60{,}40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"a": "-8",
+				"c": "60",
+				"n1": "1",
+				"n2": "-2",
+				"n3": "2",
+				"n4": "1",
+				"n5": "0"
+			},
+			"answers": ["-8{,}00", "-100{,}40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $b$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "58",
+				"a": "2",
+				"c": "89",
+				"n1": "-2",
+				"n2": "2",
+				"n3": "3",
+				"n4": "-3",
+				"n5": "0"
+			},
+			"answers": ["2{,}02", "-28{,}26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a et b échangés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "58",
+				"a": "2",
+				"c": "89",
+				"n1": "-2",
+				"n2": "2",
+				"n3": "3",
+				"n4": "-3",
+				"n5": "0"
+			},
+			"answers": ["-28{,}26", "-28{,}26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : c'est $a$ qui multiplie $x$."
+			}
+		},
+		{
+			"description": "x en fonction de y (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "58",
+				"a": "2",
+				"c": "89",
+				"n1": "-2",
+				"n2": "2",
+				"n3": "3",
+				"n4": "-3",
+				"n5": "0"
+			},
+			"answers": ["0{,}43", "-28{,}26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux listes : ici, on exprime $y$ en fonction de $x$."
+			}
+		},
+		{
+			"description": "Premier et dernier points (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "58",
+				"a": "2",
+				"c": "89",
+				"n1": "-2",
+				"n2": "2",
+				"n3": "3",
+				"n4": "-3",
+				"n5": "0"
+			},
+			"answers": ["2{,}22", "-28{,}26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé seulement le premier et le dernier point : la droite des moindres carrés tient compte de tous les points."
+			}
+		},
+		{
+			"description": "a et b échangés (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "58",
+				"a": "2",
+				"c": "89",
+				"n1": "-2",
+				"n2": "2",
+				"n3": "3",
+				"n4": "-3",
+				"n5": "0"
+			},
+			"answers": ["2{,}02", "2{,}02"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $a$ et $b$ : $b$ est le terme constant."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "58",
+				"a": "2",
+				"c": "89",
+				"n1": "-2",
+				"n2": "2",
+				"n3": "3",
+				"n4": "-3",
+				"n5": "0"
+			},
+			"answers": ["2{,}02", "89{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée du point moyen : $b$ est l'ordonnée de la droite quand $x$ vaut $0$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "58",
+				"a": "2",
+				"c": "89",
+				"n1": "-2",
+				"n2": "2",
+				"n3": "3",
+				"n4": "-3",
+				"n5": "0"
+			},
+			"answers": ["2{,}02", "28{,}26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $b$."
+			}
+		}
+	]
+}
