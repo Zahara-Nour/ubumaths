@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Choisir la bonne écriture : développer et factoriser » (3e)
 date: 2026-12-31
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Choisir la bonne écriture : développer et factoriser » (3e)
@@ -10,17 +10,15 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : étapes 1 à 3 faites ; les 43 modèles neufs sont en brouillon en prod, rangés et tagués (PR #4950 mergée,
-  migration `20261231132055` appliquée et vérifiée en base : 43 rangés, 37 tags).
-- **Prochaine action** : une fois les modèles publiés et la PR du fichier d'objectifs mergée, simuler
-  `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/3-calcul-litteral.json` ; David le lance avec
-  `--publier`. Puis étape 5 : les 7 séries de `seriesRemplacees`, à soumettre à David avant tout retrait.
-- **En attente de David** : la publication des 43 modèles (relecture validée le 2026-12-31, simulation verte, 0 refus).
+- **État** : chantier clos le 2026-12-31. En prod : 43 modèles neufs publiés, 21 objectifs dans « Les exercices », 7 séries
+  en double retirées, 14 restent (PR #4950, #4959).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Jamais vu à l'écran par la session** : un programme assemblé pour O21a et O21b ; l'aperçu du chapitre.
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-calcul-litteral`, branche `feat/objectifs-3e-calcul-litteral-chapitre`.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-31)
 
