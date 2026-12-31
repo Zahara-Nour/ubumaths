@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": null
+	},
+	"title": "Ranger des fractions positives et négatives",
+	"description": "Deux fractions négatives, deux positives.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Range ces nombres dans l'ordre croissant.\n\n```ranger\nsigne: <\n- $-\\dfrac{ {{eval:x/gcd(x,D)}} }{ {{eval:D/gcd(x,D)}} }$\n- $-\\dfrac{ {{eval:y/gcd(y,D)}} }{ {{eval:D/gcd(y,D)}} }$\n- $\\dfrac{ {{eval:z/gcd(z,D)}} }{ {{eval:D/gcd(z,D)}} }$\n- $\\dfrac{ {{eval:w/gcd(w,D)}} }{ {{eval:D/gcd(w,D)}} }$\n```",
+			"variables": [
+				{
+					"name": "D",
+					"expression": "12"
+				},
+				{
+					"name": "x",
+					"expression": "2|3|4|6|8|9|10|14|15|16"
+				},
+				{
+					"name": "y",
+					"expression": "2|3|4|6|8|9|10|14|15|16"
+				},
+				{
+					"name": "z",
+					"expression": "2|3|4|6|8|9|10|14|15|16"
+				},
+				{
+					"name": "w",
+					"expression": "2|3|4|6|8|9|10|14|15|16"
+				}
+			],
+			"conditions": [
+				"x > y",
+				"z < w",
+				"gcd(x,D) != gcd(y,D)",
+				"gcd(z,D) != gcd(w,D)",
+				"x != z",
+				"x != w",
+				"y != z",
+				"y != w"
+			],
+			"correction": {
+				"steps": [
+					"Avec le dénominateur ${{D}}$, les numérateurs sont, dans l'ordre, $-{{x}}$, $-{{y}}$, ${{z}}$ et ${{w}}$.",
+					"Entre deux nombres négatifs, le plus petit est celui qui est le plus loin de zéro.",
+					"$-\\dfrac{ {{eval:x/gcd(x,D)}} }{ {{eval:D/gcd(x,D)}} } < -\\dfrac{ {{eval:y/gcd(y,D)}} }{ {{eval:D/gcd(y,D)}} }$.",
+					"$\\dfrac{ {{eval:z/gcd(z,D)}} }{ {{eval:D/gcd(z,D)}} } < \\dfrac{ {{eval:w/gcd(w,D)}} }{ {{eval:D/gcd(w,D)}} }$."
+				]
+			},
+			"hint": "Les nombres négatifs sont les plus petits. Compare ensuite les fractions deux par deux, avec le même dénominateur."
+		},
+		{
+			"statement": "Range ces nombres dans l'ordre croissant.\n\n```ranger\nsigne: <\n- $-\\dfrac{ {{eval:x/gcd(x,D)}} }{ {{eval:D/gcd(x,D)}} }$\n- $-\\dfrac{ {{eval:y/gcd(y,D)}} }{ {{eval:D/gcd(y,D)}} }$\n- $\\dfrac{ {{eval:z/gcd(z,D)}} }{ {{eval:D/gcd(z,D)}} }$\n- $\\dfrac{ {{eval:w/gcd(w,D)}} }{ {{eval:D/gcd(w,D)}} }$\n```",
+			"variables": [
+				{
+					"name": "D",
+					"expression": "20"
+				},
+				{
+					"name": "x",
+					"expression": "4|5|8|10|12|14|15|16|18|24|25"
+				},
+				{
+					"name": "y",
+					"expression": "4|5|8|10|12|14|15|16|18|24|25"
+				},
+				{
+					"name": "z",
+					"expression": "4|5|8|10|12|14|15|16|18|24|25"
+				},
+				{
+					"name": "w",
+					"expression": "4|5|8|10|12|14|15|16|18|24|25"
+				}
+			],
+			"conditions": [
+				"x > y",
+				"z < w",
+				"gcd(x,D) != gcd(y,D)",
+				"gcd(z,D) != gcd(w,D)",
+				"x != z",
+				"x != w",
+				"y != z",
+				"y != w"
+			],
+			"correction": {
+				"steps": [
+					"Avec le dénominateur ${{D}}$, les numérateurs sont, dans l'ordre, $-{{x}}$, $-{{y}}$, ${{z}}$ et ${{w}}$.",
+					"Entre deux nombres négatifs, le plus petit est celui qui est le plus loin de zéro.",
+					"$-\\dfrac{ {{eval:x/gcd(x,D)}} }{ {{eval:D/gcd(x,D)}} } < -\\dfrac{ {{eval:y/gcd(y,D)}} }{ {{eval:D/gcd(y,D)}} }$.",
+					"$\\dfrac{ {{eval:z/gcd(z,D)}} }{ {{eval:D/gcd(z,D)}} } < \\dfrac{ {{eval:w/gcd(w,D)}} }{ {{eval:D/gcd(w,D)}} }$."
+				]
+			},
+			"hint": "Les nombres négatifs sont les plus petits. Compare ensuite les fractions deux par deux, avec le même dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"D": "12",
+				"x": "9",
+				"y": "8",
+				"z": "3",
+				"w": "10"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatifs rangés comme des positifs",
+			"variationIndex": 0,
+			"variables": {
+				"D": "12",
+				"x": "9",
+				"y": "8",
+				"z": "3",
+				"w": "10"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Ordre décroissant",
+			"variationIndex": 0,
+			"variables": {
+				"D": "12",
+				"x": "9",
+				"y": "8",
+				"z": "3",
+				"w": "10"
+			},
+			"answers": ["2", "1", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"D": "20",
+				"x": "15",
+				"y": "14",
+				"z": "8",
+				"w": "10"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatifs rangés comme des positifs",
+			"variationIndex": 1,
+			"variables": {
+				"D": "20",
+				"x": "15",
+				"y": "14",
+				"z": "8",
+				"w": "10"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Ordre décroissant",
+			"variationIndex": 1,
+			"variables": {
+				"D": "20",
+				"x": "15",
+				"y": "14",
+				"z": "8",
+				"w": "10"
+			},
+			"answers": ["2", "1", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

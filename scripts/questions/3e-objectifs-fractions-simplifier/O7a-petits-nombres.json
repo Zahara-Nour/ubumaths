@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "3-001"
+	},
+	"title": "Écrire une fraction irréductible : cas 1",
+	"description": "Petits nombres : un seul diviseur commun premier, ou plusieurs divisions possibles.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{eval:g*p}} }{ {{eval:g*q}} }=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"gcd(p,q) == 1",
+				"g*p <= 99",
+				"g*q <= 99",
+				"(p/q) - (q/p) != 0",
+				"(p/q) - (p/(g*q)) != 0",
+				"(p/q) - (g*p/q) != 0",
+				"(q/p) - (p/(g*q)) != 0",
+				"(q/p) - (g*p/q) != 0",
+				"(p/(g*q)) - (g*p/q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q/p}}",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : le numérateur reste au numérateur."
+						},
+						{
+							"answer": "{{eval:p/(g*q)}}",
+							"label": "Numérateur seul divisé",
+							"message": "Tu as divisé le numérateur, mais pas le dénominateur : on divise les deux par le même nombre."
+						},
+						{
+							"answer": "{{eval:g*p/q}}",
+							"label": "Dénominateur seul divisé",
+							"message": "Tu as divisé le dénominateur, mais pas le numérateur : on divise les deux par le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{g}}$ divise ${{eval:g*p}}$ et ${{eval:g*q}}$ : ${{eval:g*p}}={{g}}\\times{{p}}$ et ${{eval:g*q}}={{g}}\\times{{q}}$.",
+					"$\\dfrac{ {{eval:g*p}} }{ {{eval:g*q}} }=\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Cherche un nombre qui divise à la fois le numérateur et le dénominateur, puis recommence tant que c'est possible."
+		},
+		{
+			"statement": "$$\\dfrac{ {{eval:g*p}} }{ {{eval:g*q}} }=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "4|6|8|9|10|12"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"gcd(p,q) == 1",
+				"g*p <= 99",
+				"g*q <= 99",
+				"(p/q) - (q/p) != 0",
+				"(p/q) - (p/(g*q)) != 0",
+				"(p/q) - (g*p/q) != 0",
+				"(q/p) - (p/(g*q)) != 0",
+				"(q/p) - (g*p/q) != 0",
+				"(p/(g*q)) - (g*p/q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q/p}}",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : le numérateur reste au numérateur."
+						},
+						{
+							"answer": "{{eval:p/(g*q)}}",
+							"label": "Numérateur seul divisé",
+							"message": "Tu as divisé le numérateur, mais pas le dénominateur : on divise les deux par le même nombre."
+						},
+						{
+							"answer": "{{eval:g*p/q}}",
+							"label": "Dénominateur seul divisé",
+							"message": "Tu as divisé le dénominateur, mais pas le numérateur : on divise les deux par le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{g}}$ divise ${{eval:g*p}}$ et ${{eval:g*q}}$ : ${{eval:g*p}}={{g}}\\times{{p}}$ et ${{eval:g*q}}={{g}}\\times{{q}}$.",
+					"$\\dfrac{ {{eval:g*p}} }{ {{eval:g*q}} }=\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Cherche un nombre qui divise à la fois le numérateur et le dénominateur, puis recommence tant que c'est possible."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "7",
+				"p": "9",
+				"q": "2"
+			},
+			"answers": ["\\frac{9}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"g": "7",
+				"p": "9",
+				"q": "2"
+			},
+			"answers": ["\\frac{2}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : le numérateur reste au numérateur."
+			}
+		},
+		{
+			"description": "Numérateur seul divisé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "7",
+				"p": "9",
+				"q": "2"
+			},
+			"answers": ["\\frac{9}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le numérateur, mais pas le dénominateur : on divise les deux par le même nombre."
+			}
+		},
+		{
+			"description": "Dénominateur seul divisé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "7",
+				"p": "9",
+				"q": "2"
+			},
+			"answers": ["\\frac{63}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le dénominateur, mais pas le numérateur : on divise les deux par le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "12",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 1,
+			"variables": {
+				"g": "12",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : le numérateur reste au numérateur."
+			}
+		},
+		{
+			"description": "Numérateur seul divisé",
+			"variationIndex": 1,
+			"variables": {
+				"g": "12",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\frac{1}{18}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le numérateur, mais pas le dénominateur : on divise les deux par le même nombre."
+			}
+		},
+		{
+			"description": "Dénominateur seul divisé",
+			"variationIndex": 1,
+			"variables": {
+				"g": "12",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le dénominateur, mais pas le numérateur : on divise les deux par le même nombre."
+			}
+		}
+	]
+}
