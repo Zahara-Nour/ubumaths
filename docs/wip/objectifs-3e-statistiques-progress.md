@@ -11,8 +11,8 @@ status: étape 1 validée, étape 2 (paquets) en cours
 _Mis à jour le 2026-12-31._
 
 - **État** : relevé en prod fait, liste de 11 objectifs validée par David le 2026-12-31.
-- **Prochaine action** : étape 2 (paquets), groupe par groupe : le 1 est validé (12 modèles à créer), le 2 « Boîtes à moustaches » est proposé, puis « Avec le tableur ».
-- **En attente de David** : la validation des paquets du groupe 2 (étape 2).
+- **Prochaine action** : étape 2 (paquets), groupe par groupe : 1 et 2 validés (12 et 9 modèles à créer), le 3 « Avec le tableur » est proposé (5) ; ensuite étape 3, écrire les modèles.
+- **En attente de David** : la validation des paquets du groupe 3 (étape 2).
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
 - **Worktree** : `../ubumaths-wt-objectifs-3e-statistiques`, branche `feat/objectifs-3e-statistiques`.
@@ -90,7 +90,7 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
 Écartés : `6acde723` (mêle 1 et 2 ; reste dans le Bilan) ; `7de4ad1d` et `80a36c86` (quartiles seulement, écrits pour la 2de,
 contexte de lycée) ; `82ba1365` (2de, sans contexte).
 
-**Boîtes à moustaches : proposé le 2026-12-31, à valider.** 9 modèles à créer.
+**Boîtes à moustaches : validé par David le 2026-12-31.** 9 modèles à créer.
 
 6. Lire une boîte
    - Me tester, à créer : O6a médiane, Q1 et Q3 ensemble ; O6b l'étendue. Erreurs : repères échangés, bouts de la boîte pris
@@ -109,3 +109,14 @@ contexte de lycée) ; `82ba1365` (2de, sans contexte).
 
 Écartés : `1bd7378d` (mêle 6, 7, 9 et l'écart interquartile ; reste dans le Bilan, sa variation 5 est à en ôter à l'étape 5) ;
 `ed230d35` (cours) ; `b73677c8`, `adfcb8ae`, `7703f666` (2de ; les deux premiers demandent l'écart interquartile).
+
+**Avec le tableur : proposé le 2026-12-31, à valider.** 5 modèles à créer.
+
+10. Choisir la formule
+    - Me tester, à créer : O10a moyenne ou médiane ; O10b étendue (MAX − MIN). Erreurs : `;` au lieu de `:`, fonction
+      confondue, plage fausse, MAX seul, dernière cellule moins la première.
+11. Trouver le nombre affiché
+    - Me tester, à créer : O11a `=MOYENNE(…)` ; O11b `=MEDIANE(…)`, colonne non rangée ; O11c `=MAX(…)-MIN(…)`. Erreurs :
+      somme non divisée, valeur du milieu de la colonne, dernière moins première.
+
+Écarté : `5c092e43` (quatre variations sur 10, une sur 11 ; partagé avec la 4e ; reste dans le Bilan).
