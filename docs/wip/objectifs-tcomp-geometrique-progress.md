@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : PR #4921 mergée ; 34 modèles neufs en brouillon en prod, rangés et tagués (migration `20261230194538` appliquée).
-- **Prochaine action** : après la relecture, faire publier les quatre lots (`publier-lot.ts --publier`, simulation verte), puis étape 4.
-- **En attente de David** : relire les 34 brouillons (adresse plus bas).
+- **État** : 34 modèles neufs relus et validés par David (2026-12-31) ; fichier des 18 objectifs généré.
+- **Prochaine action** : modèles publiés → simulation du fichier des objectifs (0 refus), PR, écriture par David, puis étape 5.
+- **En attente de David** : publier les quatre lots (`publier-lot.ts --publier`).
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
   la loi binomiale : ne pas les modifier sur place. Ne plus relancer `g1.py` à `g4.py` une fois les `id` écrits sans vérifier qu'ils restent.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique-suite`.
@@ -175,7 +175,14 @@ cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-geometrique && for d in re
 Brouillons créés par David le 2026-12-30 (12 + 8 + 6 + 8). Migration de rangement : test rouge sans elle, vert avec ; audit de
 sécurité non bloquant ; appliquée en prod, 34 nœuds et 34 tags relus en base.
 
-## Relecture des 34 brouillons
+## Relecture des 34 brouillons (validée par David le 2026-12-31)
 
 `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd` (Probabilités). Simulation de
 publication verte : 12 + 8 + 6 + 8.
+
+## Étape 4 : le fichier des objectifs
+
+[`gen-objectifs.mts`](questions/objectifs-tcomp-geometrique/gen-objectifs.mts) `<racine> <sortie>` écrit
+`scripts/objectifs/chapitres/T_COMP-geometrique.json` : 18 objectifs, 34 modèles neufs tous utilisés, 18 déjà publiés. Il met
+d'office les 6 séries Applications et Problèmes dans `seriesRemplacees` : une proposition, à trancher avec David à l'étape 5.
+Un seul de leurs modèles n'est dans aucun objectif, `fea56448` ; le Bilan le garde.
