@@ -1,12 +1,13 @@
 # Étape 4 : écrit le fichier des objectifs depuis les paquets du journal. À lancer depuis la racine du worktree :
 #   python3 docs/wip/questions/objectifs-3e-fonctions/objectifs.py scripts/objectifs/chapitres/3-fonctions.json
 import re,json,glob,sys
-# Séries proposées au retrait (étape 5) : accord de David à demander
+# Séries proposées au retrait (étape 5) : accord de David le 2026-12-31
 SERIES=[
     dict(id='e976abbb-9040-4b4a-8220-187138218e4a',titre='3e · Avec une formule · Applications'),
     dict(id='7f2c5fa7-ddd3-498d-99ab-d4a55964d845',titre='3e · Avec un tableau de valeurs · Applications'),
     dict(id='e5449f9b-c01a-46c1-9a78-bc817ed7c673',titre='3e · Avec une courbe · Applications'),
     dict(id='ea44ec39-ea42-47c1-af78-b29ee058b88e',titre="3e · Une grandeur en fonction d'une autre · Problèmes"),
+    dict(id='a0d0ebbe-30b4-4cc2-9466-fc24cb66428b',titre='3e · Structurer un programme · Algorithmes'),
 ]
 J=open('docs/wip/objectifs-3e-fonctions-progress.md').read()
 ex={}
