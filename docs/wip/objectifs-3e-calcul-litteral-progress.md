@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : étape 1 finie (21 objectifs validés) ; étape 2 en cours, groupes 1 à 4 validés, groupe 5 (le dernier) proposé.
-- **Prochaine action** : étape 2, proposer les deux paquets groupe par groupe.
-- **En attente de David** : les paquets du groupe « Variables dans un programme ».
+- **État** : étapes 1 et 2 finies (21 objectifs, tous les paquets validés) ; étape 3 en cours, 43 modèles à écrire.
+- **Prochaine action** : étape 3, écrire les modèles, un dossier par groupe (`scripts/questions/3e-objectifs-calcul-litteral-<groupe>/`).
+- **En attente de David** : rien.
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-calcul-litteral`, branche `feat/objectifs-3e-calcul-litteral`.
@@ -156,7 +156,7 @@ simples que `2120ce5f`), `59ab65d6` (prolongement).
     - Me tester, rien à créer, deux modèles de 2de : `50c173cb` (les deux expressions, puis oui ou non), `e86789c7` (égaux
       pour un nombre essayé, mais pas toujours).
 
-**Variables dans un programme : proposé le 2026-12-31.** 7 modèles à créer (43 en tout pour le chapitre).
+**Variables dans un programme : validé par David le 2026-12-31**, modèles de 4e compris. 7 modèles à créer (43 en tout pour le chapitre).
 
 19. Valeur d'une variable à la fin
     - M'entraîner : `20cb9b55` (4e, une variable) et le premier modèle neuf.
