@@ -11,7 +11,7 @@ status: étape 2, paquets groupe par groupe
 - **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs **validée par David le 2026-12-31**.
 - **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), groupe 1 validé,
   groupe suivant : « Tableaux de valeurs ».
-- **En attente de David** : rien.
+- **En attente de David** : paquets du groupe « Tableaux de valeurs » (proposés plus bas).
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
@@ -84,3 +84,19 @@ E = « M'entraîner », T = « Me tester ». (2de) = modèle de Seconde, repris 
 
 Écarté : `7c7b7593` mélange images et antécédents ; il reste dans la série Bilan. `6897aa8b` n'est pas dans T : une de ses
 variations demande un calcul.
+
+### Tableaux de valeurs — proposé le 2026-12-31, pas encore validé
+
+| Objectif | Modèle                                                                            | Paquets | État    |
+| -------- | --------------------------------------------------------------------------------- | ------- | ------- |
+| 5, 6     | `c519d0b8` Méthode : lire une image ou des antécédents dans un tableau de valeurs | E       | existe  |
+| 5        | O5a : lire une image, le nombre cherché figurant aussi dans la ligne de f(x)      | E, T    | à créer |
+| 6        | O6a : antécédents, cas 1 (deux ou trois antécédents)                              | E, T    | à créer |
+| 6        | O6b : antécédents, cas 2 (un seul, ou aucun)                                      | E, T    | à créer |
+| 7        | O7a : compléter un tableau, cas 1 (premier degré, nombres négatifs)               | E, T    | à créer |
+| 7        | O7b : compléter un tableau, cas 2 (formule avec x²)                               | E, T    | à créer |
+| 8        | O8a : choisir la formule, cas 1 (premier degré)                                   | E, T    | à créer |
+| 8        | O8b : choisir la formule, cas 2 (avec x²)                                         | E, T    | à créer |
+
+Écartés : `d820232a` et `6ad254b4` mélangent formule, tableau et courbe ; ils restent dans la série Bilan. `e678f1d0`,
+`7be3e611` (4e) mélangent aussi. Énoncés O6a et O6b identiques. Tableaux à vérifier à l'écran sur téléphone.
