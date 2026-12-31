@@ -12,12 +12,13 @@ _Mis à jour le 2026-12-31._
 
 - **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets des quatre groupes validés (étape 2), 16 modèles neufs écrits
   (`docs/wip/questions/objectifs-3e-fractions/lot.py` → `scripts/questions/3e-objectifs-fractions-*`), simulation verte.
-- **Prochaine action** : merger la PR des 16 modèles (joués en base locale et vus à l'écran, 39 variations sur 39), puis David crée les brouillons en prod.
-- **En attente de David** : rien.
+- **Prochaine action** : PR de la migration de rangement `20261231132010`, merge, `db:migrate` (lister avant), vérifier en prod, puis donner à David les adresses `/dev/modeles`.
+  Revue `security-auditor` faite, rien de bloquant ; O17a et O17b passés ensuite sous « fraction d'une quantité », comme les modèles voisins (test à rejouer).
+- **En attente de David** : rien. Brouillons créés le 2026-12-31, ids écrits dans les fichiers.
 - **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
   en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place. `create-questions.ts --mettre-a-jour` ignore la
   consigne d'exercice (`exercise_instruction`) : un brouillon dont la consigne change ne la reçoit pas.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-fractions`, branche `feat/objectifs-3e-fractions`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-fractions`, branche `feat/objectifs-3e-fractions-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
