@@ -8,12 +8,12 @@ status: en cours (étape 3, modèles à créer)
 
 ## Reprendre ici
 
-- **État** : étape 4. Les 13 modèles neufs sont publiés ; fichier des 23 objectifs écrit, mergé (#4929), simulation en prod sans refus.
-- **Prochaine action** : une fois l'écriture lancée par David, vérifier en base ; étape 5 (retrait des séries en double).
-- **En attente de David** : écrire les objectifs en prod (`creer-objectifs-chapitre.ts --publier`, dépôt principal à jour).
+- **État** : étape 5. Les 23 objectifs sont écrits en prod (David, 2026-12-31), relus conformes au fichier.
+- **Prochaine action** : retrait des 8 séries en double, simulé sans refus (14 restent) ; puis étape 6 (finir).
+- **En attente de David** : accord sur le retrait, puis `retirer-series-remplacees.ts --publier`.
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
-- **Worktree** : aucun (retiré au merge) ; en refaire un pour l'étape 4.
+- **Worktree** : aucun (retiré au merge) ; les étapes 5 et 6 n'en demandent pas.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé : [objectifs-tspe-equa-diff](../archive/wip/objectifs-tspe-equa-diff-progress.md).
