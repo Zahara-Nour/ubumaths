@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (21 objectifs) ; étape 2 commencée.
-- **Prochaine action** : étape 2, les paquets du groupe « Exposants négatifs ».
-- **En attente de David** : la validation des paquets « Exposants négatifs ».
+- **État** : étape 1 validée (21 objectifs) ; étape 2 : paquets du groupe 1 sur 4 validés.
+- **Prochaine action** : étape 2, les paquets du groupe « Calculer avec des puissances ».
+- **En attente de David** : la validation des paquets « Calculer avec des puissances ».
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances`.
@@ -79,7 +79,7 @@ Laissés de côté, car ils sont des points de 2de : puissance d'une puissance (
 
 Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
 
-**Exposants négatifs : proposé le 2026-12-31, à valider.** 10 modèles à créer.
+**Exposants négatifs : validé par David le 2026-12-31.** 10 modèles à créer.
 
 1. Calculer une puissance d'exposant négatif ou nul
    - M'entraîner : `62ffdd2e`, et les trois modèles neufs.
