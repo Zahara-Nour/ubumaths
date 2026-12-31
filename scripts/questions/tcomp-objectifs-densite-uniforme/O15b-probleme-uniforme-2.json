@@ -2,7 +2,7 @@
 	"id": "83250667-8ebd-49c7-9da7-2bba30522152",
 	"rangement": {
 		"noeud": "Probabilités > Autres lois > loi uniforme continue",
-		"point": "TCOMP-315"
+		"point": "TCOMP-372"
 	},
 	"title": "Problème de temps d'attente et loi uniforme : cas 2",
 	"description": "La moyenne est donnée ; retrouver l'intervalle, puis calculer une probabilité.",

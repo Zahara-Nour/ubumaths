@@ -10,9 +10,10 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : liste de 27 objectifs validée ; paquets des cinq groupes validés ; les 55 modèles neufs sont écrits et contrôlés, pas encore en prod.
-- **Prochaine action** : après la création des brouillons, commiter les `id`, écrire la migration de rangement, ouvrir la PR.
-- **En attente de David** : lancer la création des 55 brouillons (commande à l'étape 3).
+- **État** : liste de 27 objectifs validée ; paquets des cinq groupes validés ; les 55 modèles neufs sont en prod, en brouillon ; migration de rangement `20261231011308` écrite.
+- **Prochaine action** : lire l'audit de sécurité et le test d'intégration (vert avec la migration, rouge sans : lancés, résultats à
+  relever) ; commiter la migration et sa fixture ; ouvrir la PR, la merger ; `db:migrate` ; donner à David l'adresse de relecture.
+- **En attente de David** : rien avant la relecture des brouillons.
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place. Une fois les `id` écrits,
   corriger le JSON à la main : `g*.py` et `tour.sh` les effaceraient.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite`.
@@ -75,23 +76,23 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 
 ### Points du programme et objectifs
 
-| Points         | Objectifs              |
-| -------------- | ---------------------- |
-| TCOMP-308      | 1                      |
-| TCOMP-314      | 2, 3                   |
-| TCOMP-370      | 4                      |
-| TCOMP-315      | 5, 12, 15, 18 à 20, 27 |
-| TCOMP-309      | 6, 7                   |
-| TCOMP-310, 371 | 8                      |
-| TCOMP-316      | 9                      |
-| TCOMP-311      | 10, 26                 |
-| TCOMP-372      | 11                     |
-| TCOMP-373      | 13                     |
-| TCOMP-374      | 14                     |
-| TCOMP-312      | 16, 17, 23, 26         |
-| TCOMP-375      | 17 à 20, 24            |
-| TCOMP-376      | 21, 22                 |
-| TCOMP-313      | 25                     |
+| Points         | Objectifs       |
+| -------------- | --------------- |
+| TCOMP-308      | 1               |
+| TCOMP-314      | 2, 3            |
+| TCOMP-370      | 4               |
+| TCOMP-315      | 5               |
+| TCOMP-309      | 6, 7            |
+| TCOMP-310, 371 | 8               |
+| TCOMP-316      | 9               |
+| TCOMP-311      | 10, 26          |
+| TCOMP-372      | 11, 12, 15      |
+| TCOMP-373      | 13              |
+| TCOMP-374      | 14              |
+| TCOMP-312      | 16, 17, 23, 26  |
+| TCOMP-375      | 17 à 20, 24, 27 |
+| TCOMP-376      | 21, 22          |
+| TCOMP-313      | 25              |
 
 Les 16 points attendus ont chacun au moins un objectif. Sans objectif :
 
@@ -231,3 +232,8 @@ Création des brouillons, par David, depuis ce worktree :
 ```bash
 cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-densite && for d in probabilites repartition uniforme exponentielle durees; do pnpm tsx scripts/create-questions.ts --dir scripts/questions/tcomp-objectifs-densite-$d --publier || break; done
 ```
+
+Brouillons créés par David le 2026-12-31 (13 + 9 + 10 + 10 + 13).
+
+Rangement : TCOMP-315 est sur « densité et aire », la migration le refuse pour un modèle de loi uniforme ou exponentielle. Les
+O12 et O15 portent donc TCOMP-372 et les O27 TCOMP-375, comme les problèmes déjà publiés (`3d3327df`, `01a856f8`).

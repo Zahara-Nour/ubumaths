@@ -2,7 +2,7 @@
 	"id": "1fbe4e46-7dbb-44fa-bd20-654a7f8d86d6",
 	"rangement": {
 		"noeud": "Probabilités > Autres lois > loi uniforme continue",
-		"point": "TCOMP-315"
+		"point": "TCOMP-372"
 	},
 	"title": "Problème de temps d'attente et loi uniforme : cas 1",
 	"description": "Arrivée au hasard, plusieurs passages ; loi non donnée.",

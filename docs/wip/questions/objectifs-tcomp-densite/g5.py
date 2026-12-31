@@ -93,13 +93,13 @@ def L27a(obj,art,vs,un='ans'):
       [A('1-'+q,3,(q,'Contraire',"C'est la probabilité de ne pas tomber en panne pendant la garantie."),('1-exp(-g*m)','λ = E(X)',"Le paramètre est l'inverse de la durée moyenne."),('g/m','Proportionnalité',"La durée de vie ne suit pas une loi uniforme : utilise la loi exponentielle.")),
        B('{{eval:round(1000*(1-%s))}}'%q,('{{eval:round(1000*%s)}}'%q,'Contraire',"C'est le nombre d'appareils encore en marche à la fin de la garantie."),('{{eval:round(100*(1-%s))}}'%q,'Pourcentage',"C'est le nombre de pannes pour $100$ appareils."))],
       ["$\\lambda="+fr('1','{{m}}')+"$",r"$P(X\leqslant {{g}})=1-"+ex('-{{g}}/{{m}}')+r"\approx{{eval:1-%s;a3}}$"%q,"Sur $1\\,000$ : environ ${{eval:round(1000*(1-%s))}}$ pannes"%q],H27)
-M(G,'O27a-probleme-garantie',T27%1,"La durée moyenne est donnée : probabilité de panne pendant la garantie, puis nombre de pannes à prévoir.",EXP,'TCOMP-315',3,150,[
+M(G,'O27a-probleme-garantie',T27%1,"La durée moyenne est donnée : probabilité de panne pendant la garantie, puis nombre de pannes à prévoir.",EXP,'TCOMP-375',3,150,[
  L27a("d'un lave-linge","lave-linges vendus",{'m':'8..14','g':'2..3'}),L27a("d'un casque audio","casques vendus",{'m':'30|36|40|48|60','g':'6|12|18'},'mois')])
 def L27b(sit,ph1,ph2,vs,surv):
     r='(p/100)'; a='%s^(t/s)'%r if surv else '1-%s^(t/s)'%r
     P1="Au bout de ${{s}}$ ans, ${{p}}$ % "+ph1
     return V(P(sit+' '+P1,AR+' '+ph2+" est environ $?$."),vs,A(a,3,('1-(%s)'%a,'Contraire',"C'est la probabilité de l'évènement contraire."),(('%s*s/t'%r) if surv else '(1-%s)*t/s'%r,'Proportionnalité',"La probabilité n'est pas proportionnelle à la durée : cherche d'abord le paramètre de la loi."),('exp(-(-ln(%s)/s))'%r if surv else '1-exp(-(-ln(%s)/s))'%r,'Une seule année',"C'est la probabilité pour **une** année : multiplie $\\lambda$ par ${{t}}$ dans l'exposant.")),
       ["$"+ex('-{{s}}\\lambda')+"={{eval:p/100;d}}$, donc $\\lambda=-"+fr('\\ln({{eval:p/100;d}})','{{s}}')+"$","$P(X>{{t}})="+ex('-{{t}}\\lambda')+r"\approx{{eval:%s^(t/s);a3}}$"%r]+([] if surv else ["$P(X\\leqslant {{t}})=1-P(X>{{t}})\\approx{{eval:%s;a3}}$"%a]),H27,['s != t'])
-M(G,'O27b-probleme-autre-probabilite',T27%2,"Une probabilité est donnée ; en calculer une autre.",EXP,'TCOMP-315',4,150,[
+M(G,'O27b-probleme-autre-probabilite',T27%2,"Une probabilité est donnée ; en calculer une autre.",EXP,'TCOMP-375',4,150,[
  L27b("La durée de vie d'une ampoule, en années, suit une loi exponentielle.","des ampoules fonctionnent encore.","La probabilité qu'une ampoule fonctionne **encore** au bout de ${{t}}$ ans",{'s':'2..4','p':'60|70|75|80|85','t':'5..9'},True),
  L27b("La durée de vie d'une batterie, en années, suit une loi exponentielle.","des batteries fonctionnent encore.","La probabilité qu'une batterie tombe en panne **avant** ${{t}}$ ans",{'s':'2..4','p':'60|70|75|80|85','t':'5..9'},False)])

@@ -2,7 +2,7 @@
 	"id": "df57a5da-c99f-472f-98d5-11ecefb6811b",
 	"rangement": {
 		"noeud": "Probabilités > Autres lois > loi uniforme continue",
-		"point": "TCOMP-315"
+		"point": "TCOMP-372"
 	},
 	"title": "Probabilité avec une loi uniforme sur [a ; b] : cas 1",
 	"description": "P(c ≤ X ≤ d).",

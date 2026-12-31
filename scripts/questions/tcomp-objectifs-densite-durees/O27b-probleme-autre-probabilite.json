@@ -2,7 +2,7 @@
 	"id": "ffb7bbce-9db7-49a9-bc9d-6778475a9b98",
 	"rangement": {
 		"noeud": "Probabilités > Autres lois > loi exponentielle",
-		"point": "TCOMP-315"
+		"point": "TCOMP-375"
 	},
 	"title": "Problème de durée de vie : cas 2",
 	"description": "Une probabilité est donnée ; en calculer une autre.",

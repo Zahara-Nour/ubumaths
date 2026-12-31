@@ -2,7 +2,7 @@
 	"id": "40d5ed48-65da-490d-803d-0f565e02431d",
 	"rangement": {
 		"noeud": "Probabilités > Autres lois > loi exponentielle",
-		"point": "TCOMP-315"
+		"point": "TCOMP-375"
 	},
 	"title": "Problème de durée de vie : cas 1",
 	"description": "La durée moyenne est donnée : probabilité de panne pendant la garantie, puis nombre de pannes à prévoir.",
