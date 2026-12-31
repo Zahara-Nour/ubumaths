@@ -11,7 +11,7 @@ status: étape 2, paquets groupe par groupe
 - **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs **validée par David le 2026-12-31**.
 - **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), en commençant par
   « Images et antécédents ».
-- **En attente de David** : rien.
+- **En attente de David** : paquets du groupe « Images et antécédents » (proposés plus bas).
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
@@ -59,3 +59,28 @@ status: étape 2, paquets groupe par groupe
 
 17. Prévoir ce que fait un programme qui utilise un bloc personnalisé
 18. Compléter un bloc personnalisé pour qu'il fasse ce qu'on veut
+
+## Paquets (validation 2)
+
+### Images et antécédents — proposé le 2026-12-31, pas encore validé
+
+E = « M'entraîner », T = « Me tester ». (2de) = modèle de Seconde, repris tel quel, sans y toucher.
+
+| Objectif | Modèle                                                                        | Paquets | État    |
+| -------- | ----------------------------------------------------------------------------- | ------- | ------- |
+| 1        | `6897aa8b` Traduire f(a) = b avec image et antécédent                         | E       | existe  |
+| 1        | `15bffb49` Écrire une égalité f(a) = b à partir d'une phrase (2de)            | E, T    | existe  |
+| 1        | O1a : compléter « … est l'image de … », « … est un antécédent de … »          | E, T    | à créer |
+| 2        | `21340b60` Méthode : calculer une image, les étapes                           | E       | existe  |
+| 2        | O2a : formule du premier degré, nombre négatif                                | E       | à créer |
+| 2        | `b0e71751` Calculer une image avec la formule d'une fonction : cas 1 (2de)    | E, T    | existe  |
+| 2        | `6bbd1e37` Calculer une image avec la formule d'une fonction : cas 2 (2de)    | E, T    | existe  |
+| 2        | O2b : formule produit de deux parenthèses                                     | E, T    | à créer |
+| 3        | `f12528c8` Calculer l'antécédent d'un nombre : fonction affine (2de)          | E, T    | existe  |
+| 3        | `e5ef7fc4` Calculer l'antécédent d'un nombre : formule avec parenthèses (2de) | E       | existe  |
+| 4        | `c94c0a9d` Méthode : image ou antécédent, quel calcul ?                       | E       | existe  |
+| 4        | O4a : question concrète, cas 1 (image)                                        | E, T    | à créer |
+| 4        | O4b : question concrète, cas 2 (antécédent), mêmes choix que O4a              | E, T    | à créer |
+
+Écarté : `7c7b7593` mélange images et antécédents ; il reste dans la série Bilan. `6897aa8b` n'est pas dans T : une de ses
+variations demande un calcul.
