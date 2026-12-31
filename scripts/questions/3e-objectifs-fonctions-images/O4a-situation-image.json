@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Le prix d'une course en taxi de $d$ kilomètres est $P(d)={{a}}d+{{b}}$, en euros.\n\nOn cherche le prix d'une course de ${{k}}$ km. Il faut :\n\n```choix\nmelanger: non\n- calculer $P({{k}})$\n- résoudre $P(d)={{k}}$\n- calculer $P(0)$\n- résoudre $P(d)=0$\n```",
+			"statement": "Le prix d'une course en taxi de $d$ kilomètres est $P(d)={{a}}d+{{b}}$, en euros.\n\nOn cherche le prix d'une course de ${{k}}$ kilomètres. Il faut :\n\n```choix\nmelanger: non\n- calculer $P({{k}})$\n- résoudre $P(d)={{k}}$\n- calculer $P(0)$\n- résoudre $P(d)=0$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -54,7 +54,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On connaît la distance, ${{k}}$ km : c'est la valeur de $d$.",
+					"On connaît la distance, ${{k}}$ kilomètres : c'est la valeur de $d$.",
 					"On calcule $P({{k}})$ : c'est une image."
 				]
 			},

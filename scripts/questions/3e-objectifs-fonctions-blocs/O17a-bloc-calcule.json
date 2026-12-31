@@ -17,7 +17,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Ce programme utilise un bloc personnalisé « prix ».\n\n```scratch\ndéfinir prix (n)\nmettre [p v] à ((({{a}}) * (n)) + ({{b}}))\n\nquand le drapeau vert pressé\nprix ({{k}})\ndire (p)\n```\n\nLe lutin dit $?$.",
+			"statement": "Ce programme utilise un bloc personnalisé « prix ».\n\n```scratch\ndéfinir prix (n)\nmettre [p v] à ((({{a}}) * (n)) + ({{b}}))\n\nquand le drapeau vert pressé\nprix ({{k}})\ndire (p)\n```\n\nLe lutin dit $?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -64,14 +64,14 @@
 			],
 			"correction": {
 				"steps": [
-					"« prix ({{k}}) » remplace $n$ par ${{k}}$ dans la définition du bloc.",
+					"« prix ({{k}}) » remplace $n$ par ${{k}}$ dans la définition du bloc.",
 					"Le bloc calcule ${{a}}\\times{{k}}+{{b}}={{eval:a*k+b}}$, et le lutin dit ${{eval:a*k+b}}$."
 				]
 			},
 			"hint": "À chaque appel du bloc, le nombre donné remplace le paramètre dans la définition."
 		},
 		{
-			"statement": "Ce programme utilise un bloc personnalisé « f ».\n\n```scratch\ndéfinir f (x)\nmettre [r v] à (((x) * (x)) - ({{c}}))\n\nquand le drapeau vert pressé\nf ({{k}})\ndire (r)\n```\n\nLe lutin dit $?$.",
+			"statement": "Ce programme utilise un bloc personnalisé « f ».\n\n```scratch\ndéfinir f (x)\nmettre [r v] à (((x) * (x)) - ({{c}}))\n\nquand le drapeau vert pressé\nf ({{k}})\ndire (r)\n```\n\nLe lutin dit $?$.",
 			"variables": [
 				{
 					"name": "c",
@@ -114,14 +114,14 @@
 			],
 			"correction": {
 				"steps": [
-					"« f ({{k}}) » remplace $x$ par ${{k}}$ dans la définition du bloc.",
+					"« f ({{k}}) » remplace $x$ par ${{k}}$ dans la définition du bloc.",
 					"Le bloc calcule ${{k}}\\times{{k}}-{{c}}={{eval:k*k-c}}$, et le lutin dit ${{eval:k*k-c}}$."
 				]
 			},
 			"hint": "À chaque appel du bloc, le nombre donné remplace le paramètre dans la définition."
 		},
 		{
-			"statement": "Ce programme utilise un bloc personnalisé « gagne ».\n\n```scratch\ndéfinir gagne (n)\najouter ((2) * (n)) à [score v]\n\nquand le drapeau vert pressé\nmettre [score v] à ({{s}})\ngagne ({{k}})\ngagne ({{m}})\ndire (score)\n```\n\nLe lutin dit $?$.",
+			"statement": "Ce programme utilise un bloc personnalisé « gagne ».\n\n```scratch\ndéfinir gagne (n)\najouter ((2) * (n)) à [score v]\n\nquand le drapeau vert pressé\nmettre [score v] à ({{s}})\ngagne ({{k}})\ngagne ({{m}})\ndire (score)\n```\n\nLe lutin dit $?$.",
 			"variables": [
 				{
 					"name": "s",

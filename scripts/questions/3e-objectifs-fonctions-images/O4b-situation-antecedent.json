@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Le prix d'une course en taxi de $d$ kilomètres est $P(d)={{a}}d+{{b}}$, en euros.\n\nOn cherche la longueur d'une course qui coûte ${{k}}$ €. Il faut :\n\n```choix\nmelanger: non\n- calculer $P({{k}})$\n- résoudre $P(d)={{k}}$\n- calculer $P(0)$\n- résoudre $P(d)=0$\n```",
+			"statement": "Le prix d'une course en taxi de $d$ kilomètres est $P(d)={{a}}d+{{b}}$, en euros.\n\nOn cherche la longueur d'une course qui coûte ${{k}}$ euros. Il faut :\n\n```choix\nmelanger: non\n- calculer $P({{k}})$\n- résoudre $P(d)={{k}}$\n- calculer $P(0)$\n- résoudre $P(d)=0$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On connaît le prix, ${{k}}$ € : c'est le résultat $P(d)$.",
+					"On connaît le prix, ${{k}}$ euros : c'est le résultat $P(d)$.",
 					"On résout $P(d)={{k}}$ : c'est un antécédent."
 				]
 			},
@@ -120,7 +120,7 @@
 			"hint": "Le nombre ${{k}}$ remplace-t-il la lettre entre les parenthèses, ou est-il le résultat ?"
 		},
 		{
-			"statement": "Pour $n$ places de cinéma réservées en ligne, on paie $C(n)={{a}}n+{{b}}$ euros.\n\nOn cherche le nombre de places réservées par un groupe qui a payé ${{k}}$ €. Il faut :\n\n```choix\nmelanger: non\n- calculer $C({{k}})$\n- résoudre $C(n)={{k}}$\n- calculer $C(0)$\n- résoudre $C(n)=0$\n```",
+			"statement": "Pour $n$ places de cinéma réservées en ligne, on paie $C(n)={{a}}n+{{b}}$ euros.\n\nOn cherche le nombre de places réservées par un groupe qui a payé ${{k}}$ euros. Il faut :\n\n```choix\nmelanger: non\n- calculer $C({{k}})$\n- résoudre $C(n)={{k}}$\n- calculer $C(0)$\n- résoudre $C(n)=0$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -164,7 +164,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On connaît le prix, ${{k}}$ € : c'est le résultat $C(n)$.",
+					"On connaît le prix, ${{k}}$ euros : c'est le résultat $C(n)$.",
 					"On résout $C(n)={{k}}$ : c'est un antécédent."
 				]
 			},

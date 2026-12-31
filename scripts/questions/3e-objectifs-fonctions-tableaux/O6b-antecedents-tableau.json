@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:k-1}}$ | ${{k}}$ | ${{eval:k+1}}$ | ${{eval:k+2}}$ | ${{eval:k+3}}$ |\n|---|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{q}}$ | ${{r}}$ | ${{k}}$ | ${{s}}$ |\n\nL'ensemble des antécédents de ${{k}}$ par $f$ dans ce tableau est $?$. (Écris $\\varnothing$ s'il n'y en a aucun.)",
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:k-1}}$ | ${{k}}$ | ${{eval:k+1}}$ | ${{eval:k+2}}$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{q}}$ | ${{r}}$ | ${{k}}$ |\n\nL'ensemble des antécédents de ${{k}}$ par $f$ dans ce tableau est $?$. (Écris $\\varnothing$ s'il n'y en a aucun.)",
 			"variables": [
 				{
 					"name": "k",
@@ -31,13 +31,9 @@
 				{
 					"name": "r",
 					"expression": "-9..9"
-				},
-				{
-					"name": "s",
-					"expression": "-9..9"
 				}
 			],
-			"conditions": ["p != k", "q != k", "r != k", "s != k", "q != k+2"],
+			"conditions": ["p != k", "q != k", "r != k", "q != k+2"],
 			"blanks": [
 				{
 					"expectedAnswer": "\\{ {{eval:k+2}} \\}",
@@ -64,7 +60,7 @@
 			"hint": "Cherche ${{k}}$ dans la ligne de $f(x)$, d'un bout à l'autre du tableau."
 		},
 		{
-			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:k-4}}$ | ${{eval:k-3}}$ | ${{eval:k-2}}$ | ${{eval:k-1}}$ | ${{k}}$ |\n|---|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{k}}$ | ${{q}}$ | ${{r}}$ | ${{s}}$ |\n\nL'ensemble des antécédents de ${{k}}$ par $f$ dans ce tableau est $?$. (Écris $\\varnothing$ s'il n'y en a aucun.)",
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:k-3}}$ | ${{eval:k-2}}$ | ${{eval:k-1}}$ | ${{k}}$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{k}}$ | ${{q}}$ | ${{r}}$ |\n\nL'ensemble des antécédents de ${{k}}$ par $f$ dans ce tableau est $?$. (Écris $\\varnothing$ s'il n'y en a aucun.)",
 			"variables": [
 				{
 					"name": "k",
@@ -81,19 +77,15 @@
 				{
 					"name": "r",
 					"expression": "-9..9"
-				},
-				{
-					"name": "s",
-					"expression": "-9..9"
 				}
 			],
-			"conditions": ["p != k", "q != k", "r != k", "s != k", "s != k-3"],
+			"conditions": ["p != k", "q != k", "r != k", "r != k-2"],
 			"blanks": [
 				{
-					"expectedAnswer": "\\{ {{eval:k-3}} \\}",
+					"expectedAnswer": "\\{ {{eval:k-2}} \\}",
 					"expectedErrors": [
 						{
-							"answer": "\\{ {{s}} \\}",
+							"answer": "\\{ {{r}} \\}",
 							"label": "Image au lieu des antécédents",
 							"message": "Tu as cherché ${{k}}$ dans la ligne de $x$ : les antécédents se cherchent dans la ligne de $f(x)$."
 						},
@@ -108,13 +100,13 @@
 			],
 			"correction": {
 				"steps": [
-					"Dans la ligne de $f(x)$, on trouve ${{k}}$ une seule fois. Au-dessus, on lit ${{eval:k-3}}$."
+					"Dans la ligne de $f(x)$, on trouve ${{k}}$ une seule fois. Au-dessus, on lit ${{eval:k-2}}$."
 				]
 			},
 			"hint": "Cherche ${{k}}$ dans la ligne de $f(x)$, d'un bout à l'autre du tableau."
 		},
 		{
-			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:k-3}}$ | ${{eval:k-2}}$ | ${{eval:k-1}}$ | ${{k}}$ | ${{eval:k+1}}$ |\n|---|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{q}}$ | ${{r}}$ | ${{s}}$ | ${{v}}$ |\n\nL'ensemble des antécédents de ${{k}}$ par $f$ dans ce tableau est $?$. (Écris $\\varnothing$ s'il n'y en a aucun.)",
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:k-2}}$ | ${{eval:k-1}}$ | ${{k}}$ | ${{eval:k+1}}$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{q}}$ | ${{r}}$ | ${{s}}$ |\n\nL'ensemble des antécédents de ${{k}}$ par $f$ dans ce tableau est $?$. (Écris $\\varnothing$ s'il n'y en a aucun.)",
 			"variables": [
 				{
 					"name": "k",
@@ -135,26 +127,22 @@
 				{
 					"name": "s",
 					"expression": "-9..9"
-				},
-				{
-					"name": "v",
-					"expression": "-9..9"
 				}
 			],
-			"conditions": ["p != k", "q != k", "r != k", "s != k", "v != k", "s != 0"],
+			"conditions": ["p != k", "q != k", "r != k", "s != k", "r != 0"],
 			"blanks": [
 				{
 					"expectedAnswer": "\\varnothing",
 					"expectedErrors": [
 						{
-							"answer": "\\{ {{s}} \\}",
+							"answer": "\\{ {{r}} \\}",
 							"label": "Image au lieu des antécédents",
 							"message": "Tu as cherché ${{k}}$ dans la ligne de $x$ : les antécédents se cherchent dans la ligne de $f(x)$."
 						},
 						{
 							"answer": "\\{ 0 \\}",
 							"label": "0 pour « aucun »",
-							"message": "« Aucun » s'écrit $\\varnothing$ : ta réponse veut dire que $0$ convient."
+							"message": "« Aucun » s'écrit $\\varnothing$ : ta réponse veut dire que $0$ convient."
 						}
 					],
 					"answerKind": "intervalles"
@@ -176,8 +164,7 @@
 				"k": "2",
 				"p": "5",
 				"q": "-4",
-				"r": "7",
-				"s": "0"
+				"r": "7"
 			},
 			"answers": ["\\{ 4 \\}"],
 			"expected": {
@@ -191,8 +178,7 @@
 				"k": "2",
 				"p": "5",
 				"q": "-4",
-				"r": "7",
-				"s": "0"
+				"r": "7"
 			},
 			"answers": ["\\{ -4 \\}"],
 			"expected": {
@@ -207,8 +193,7 @@
 				"k": "2",
 				"p": "5",
 				"q": "-4",
-				"r": "7",
-				"s": "0"
+				"r": "7"
 			},
 			"answers": ["\\varnothing"],
 			"expected": {
@@ -223,10 +208,9 @@
 				"k": "1",
 				"p": "5",
 				"q": "-4",
-				"r": "7",
-				"s": "6"
+				"r": "7"
 			},
-			"answers": ["\\{ -2 \\}"],
+			"answers": ["\\{ -1 \\}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -238,10 +222,9 @@
 				"k": "1",
 				"p": "5",
 				"q": "-4",
-				"r": "7",
-				"s": "6"
+				"r": "7"
 			},
-			"answers": ["\\{ 6 \\}"],
+			"answers": ["\\{ 7 \\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as cherché $1$ dans la ligne de $x$ : les antécédents se cherchent dans la ligne de $f\\left( x \\right)$."
@@ -254,8 +237,7 @@
 				"k": "1",
 				"p": "5",
 				"q": "-4",
-				"r": "7",
-				"s": "6"
+				"r": "7"
 			},
 			"answers": ["\\varnothing"],
 			"expected": {
@@ -271,8 +253,7 @@
 				"p": "5",
 				"q": "3",
 				"r": "7",
-				"s": "8",
-				"v": "2"
+				"s": "8"
 			},
 			"answers": ["\\varnothing"],
 			"expected": {
@@ -287,10 +268,9 @@
 				"p": "5",
 				"q": "3",
 				"r": "7",
-				"s": "8",
-				"v": "2"
+				"s": "8"
 			},
-			"answers": ["\\{ 8 \\}"],
+			"answers": ["\\{ 7 \\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as cherché $-1$ dans la ligne de $x$ : les antécédents se cherchent dans la ligne de $f\\left( x \\right)$."
@@ -304,13 +284,12 @@
 				"p": "5",
 				"q": "3",
 				"r": "7",
-				"s": "8",
-				"v": "2"
+				"s": "8"
 			},
 			"answers": ["\\{ 0 \\}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "« Aucun » s'écrit $\\varnothing$ : ta réponse veut dire que $0$ convient."
+				"expectedErrorMessage": "« Aucun » s'écrit $\\varnothing$ : ta réponse veut dire que $0$ convient."
 			}
 		}
 	]

@@ -17,7 +17,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Ce programme utilise un bloc personnalisé « triangle ».\n\n```scratch\ndéfinir triangle (côté)\nrépéter (3) fois\navancer de (côté) pas\ntourner ↻ de (120) degrés\nfin\n\nquand le drapeau vert pressé\nstylo en position d'écriture\ntriangle ({{a}})\ntriangle ({{b}})\n```\n\nLe stylo trace en tout $?$ pas.",
+			"statement": "Ce programme utilise un bloc personnalisé « triangle ».\n\n```scratch\ndéfinir triangle (côté)\nrépéter (3) fois\navancer de (côté) pas\ntourner ↻ de (120) degrés\nfin\n\nquand le drapeau vert pressé\nstylo en position d'écriture\ntriangle ({{a}})\ntriangle ({{b}})\n```\n\nLe stylo trace en tout $?$ pas.",
 			"variables": [
 				{
 					"name": "u",
@@ -75,7 +75,7 @@
 			"hint": "Calcule d'abord la longueur tracée par un seul appel du bloc."
 		},
 		{
-			"statement": "Ce programme utilise un bloc personnalisé « marche ».\n\n```scratch\ndéfinir marche (h)\navancer de (h) pas\ntourner ↻ de (90) degrés\navancer de ({{l}}) pas\ntourner ↺ de (90) degrés\n\nquand le drapeau vert pressé\nstylo en position d'écriture\nrépéter ({{n}}) fois\nmarche ({{h}})\nfin\n```\n\nLe stylo trace en tout $?$ pas.",
+			"statement": "Ce programme utilise un bloc personnalisé « marche ».\n\n```scratch\ndéfinir marche (h)\navancer de (h) pas\ntourner ↻ de (90) degrés\navancer de ({{l}}) pas\ntourner ↺ de (90) degrés\n\nquand le drapeau vert pressé\nstylo en position d'écriture\nrépéter ({{n}}) fois\nmarche ({{h}})\nfin\n```\n\nLe stylo trace en tout $?$ pas.",
 			"variables": [
 				{
 					"name": "n",
@@ -131,14 +131,14 @@
 			],
 			"correction": {
 				"steps": [
-					"Un appel de « marche » trace ${{h}}+{{l}}={{eval:h+l}}$ pas.",
+					"Un appel de « marche » trace ${{h}}+{{l}}={{eval:h+l}}$ pas.",
 					"La boucle appelle le bloc ${{n}}$ fois : ${{n}}\\times{{eval:h+l}}={{eval:n*(h+l)}}$ pas."
 				]
 			},
 			"hint": "Calcule d'abord la longueur tracée par un seul appel du bloc."
 		},
 		{
-			"statement": "Ce programme utilise un bloc personnalisé « carré ».\n\n```scratch\ndéfinir carré (côté)\nrépéter (4) fois\navancer de (côté) pas\ntourner ↻ de (90) degrés\nfin\n\nquand le drapeau vert pressé\nstylo en position d'écriture\ncarré ({{a}})\ncarré (({{a}}) + ({{b}}))\n```\n\nLe stylo trace en tout $?$ pas.",
+			"statement": "Ce programme utilise un bloc personnalisé « carré ».\n\n```scratch\ndéfinir carré (côté)\nrépéter (4) fois\navancer de (côté) pas\ntourner ↻ de (90) degrés\nfin\n\nquand le drapeau vert pressé\nstylo en position d'écriture\ncarré ({{a}})\ncarré (({{a}}) + ({{b}}))\n```\n\nLe stylo trace en tout $?$ pas.",
 			"variables": [
 				{
 					"name": "u",

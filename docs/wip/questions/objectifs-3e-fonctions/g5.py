@@ -60,7 +60,7 @@ def ech(autre, message):
 
 
 modele('O18a-completer-bloc-calcul', 'Compléter un bloc personnalisé : cas 1', 'Le bloc calcule une grandeur.', '3-050',
-       [variation('Une place de cinéma coûte ${{p}}$ €, et on paie ${{c}}$ € de frais une seule fois. Le bloc « prix » doit calculer le prix, en euros, de $n$ places.\n\n' + scratch('définir prix (n)', 'mettre [total v] à (((a) * (n)) + (b))') + AB, [var('p', '6..12'), var('c', '1..5')],
+       [variation('Une place de cinéma coûte ${{p}}$ €, et on paie ${{c}}$ € de frais une seule fois. Le bloc « prix » doit calculer le prix, en euros, de $n$ places.\n\n' + scratch('définir prix (n)', 'mettre [total v] à (((a) * (n)) + (b))') + AB, [var('p', '6..12'), var('c', '2..5')],
                   [case('{{p}}', [ech('c', 'Les frais se paient une seule fois : ils ne sont pas multipliés par $n$.'), err('{{eval:p+c}}', 'Frais à chaque place', 'Les frais se paient une seule fois : ils ne s\'ajoutent pas au prix de chaque place.')]), case('{{c}}', [ech('p', 'Le prix d\'une place se multiplie par le nombre de places : il ne s\'ajoute pas une seule fois.')])],
                   ['On paie ${{p}}$ € par place : ce nombre multiplie $n$, donc $a={{p}}$.', 'On ajoute les frais une seule fois, donc $b={{c}}$.'], H18, differents('p', 'c', 'p+c')),
         variation('Un réservoir contient ${{v}}$ litres d\'eau et perd ${{r}}$ litres par minute. Le bloc « reste » doit calculer le volume d\'eau, en litres, au bout de $t$ minutes.\n\n' + scratch('définir reste (t)', 'mettre [volume v] à ((a) - ((b) * (t)))') + AB, [var('m', '5..20'), var('v', 'eval:10*m'), var('r', '2..9')],

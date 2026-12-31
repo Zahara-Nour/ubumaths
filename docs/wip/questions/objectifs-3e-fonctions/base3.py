@@ -30,3 +30,24 @@ def pas(base, decalage):
 def differents(*noms):
     """Conditions : noms de variables ou expressions, deux à deux différents."""
     return distinctes(*noms)  # noqa: F405
+
+
+def lier(t):
+    """Guillemets liés à leur mot. Après une formule, une espace insécable ne retient rien : unité en toutes lettres."""
+    return t.replace('« ', '«\u00a0').replace(' »', '\u00a0»').replace('$ €', '$ euros').replace('$ km', '$ kilomètres')
+
+
+_variation = variation  # noqa: F405
+
+
+def variation(enonce, variables, cases, etapes, hint, conditions=None):
+    """`variation` des autres lots, avec les espaces insécables partout, messages compris."""
+    for c in cases:
+        for e in c.get('expectedErrors', []):
+            e['message'] = lier(e['message'])
+    return _variation(lier(enonce), variables, cases, [lier(x) for x in etapes], lier(hint), conditions)
+
+
+def qcm(enonce, options, juste, erreurs, variables, etapes, hint, conditions=None, melanger=False):
+    return variation(enonce + '\n\n' + choix(options, melanger=melanger), variables,  # noqa: F405
+                     [case(str(juste), [err(str(i), *e) for i, e in erreurs.items()])], etapes, hint, conditions)  # noqa: F405

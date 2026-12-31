@@ -17,7 +17,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une place de cinéma coûte ${{p}}$ €, et on paie ${{c}}$ € de frais une seule fois. Le bloc « prix » doit calculer le prix, en euros, de $n$ places.\n\n```scratch\ndéfinir prix (n)\nmettre [total v] à (((a) * (n)) + (b))\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
+			"statement": "Une place de cinéma coûte ${{p}}$ euros, et on paie ${{c}}$ euros de frais une seule fois. Le bloc « prix » doit calculer le prix, en euros, de $n$ places.\n\n```scratch\ndéfinir prix (n)\nmettre [total v] à (((a) * (n)) + (b))\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
 			"variables": [
 				{
 					"name": "p",
@@ -25,7 +25,7 @@
 				},
 				{
 					"name": "c",
-					"expression": "1..5"
+					"expression": "2..5"
 				}
 			],
 			"conditions": ["(p) - (c) != 0", "(p) - (p+c) != 0", "(c) - (p+c) != 0"],
@@ -58,14 +58,14 @@
 			],
 			"correction": {
 				"steps": [
-					"On paie ${{p}}$ € par place : ce nombre multiplie $n$, donc $a={{p}}$.",
+					"On paie ${{p}}$ euros par place : ce nombre multiplie $n$, donc $a={{p}}$.",
 					"On ajoute les frais une seule fois, donc $b={{c}}$."
 				]
 			},
 			"hint": "Fais le calcul à la main pour un nombre simple, puis compare avec le bloc."
 		},
 		{
-			"statement": "Un réservoir contient ${{v}}$ litres d'eau et perd ${{r}}$ litres par minute. Le bloc « reste » doit calculer le volume d'eau, en litres, au bout de $t$ minutes.\n\n```scratch\ndéfinir reste (t)\nmettre [volume v] à ((a) - ((b) * (t)))\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
+			"statement": "Un réservoir contient ${{v}}$ litres d'eau et perd ${{r}}$ litres par minute. Le bloc « reste » doit calculer le volume d'eau, en litres, au bout de $t$ minutes.\n\n```scratch\ndéfinir reste (t)\nmettre [volume v] à ((a) - ((b) * (t)))\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
 			"variables": [
 				{
 					"name": "m",
@@ -112,7 +112,7 @@
 			"hint": "Fais le calcul à la main pour un nombre simple, puis compare avec le bloc."
 		},
 		{
-			"statement": "Un programme de calcul demande d'ajouter ${{c}}$ au nombre choisi, puis de multiplier le résultat par ${{p}}$. Le bloc « calcul » doit faire ce programme.\n\n```scratch\ndéfinir calcul (x)\nmettre [r v] à ((a) * ((x) + (b)))\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
+			"statement": "Un programme de calcul demande d'ajouter ${{c}}$ au nombre choisi, puis de multiplier le résultat par ${{p}}$. Le bloc « calcul » doit faire ce programme.\n\n```scratch\ndéfinir calcul (x)\nmettre [r v] à ((a) * ((x) + (b)))\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
 			"variables": [
 				{
 					"name": "c",

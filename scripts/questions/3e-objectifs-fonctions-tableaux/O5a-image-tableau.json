@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:n-1}}$ | ${{n}}$ | ${{eval:n+1}}$ | ${{eval:n+2}}$ | ${{eval:n+3}}$ |\n|---|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{y}}$ | ${{n}}$ | ${{q}}$ | ${{r}}$ |\n\nL'image de ${{n}}$ par $f$ est $?$.",
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:n-1}}$ | ${{n}}$ | ${{eval:n+1}}$ | ${{eval:n+2}}$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{y}}$ | ${{n}}$ | ${{q}}$ |\n\nL'image de ${{n}}$ par $f$ est $?$.",
 			"variables": [
 				{
 					"name": "n",
@@ -31,10 +31,6 @@
 				{
 					"name": "q",
 					"expression": "-9..9"
-				},
-				{
-					"name": "r",
-					"expression": "-9..9"
 				}
 			],
 			"conditions": [
@@ -43,10 +39,8 @@
 				"(n) - (n+1) != 0",
 				"p != n",
 				"q != n",
-				"r != n",
 				"p != y",
-				"q != y",
-				"r != y"
+				"q != y"
 			],
 			"blanks": [
 				{
@@ -74,7 +68,7 @@
 			"hint": "Le nombre de départ se cherche dans la ligne de $x$."
 		},
 		{
-			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:n-3}}$ | ${{eval:n-2}}$ | ${{eval:n-1}}$ | ${{n}}$ | ${{eval:n+1}}$ |\n|---|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{n}}$ | ${{q}}$ | ${{y}}$ | ${{r}}$ |\n\nL'image de ${{n}}$ par $f$ est $?$.",
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:n-2}}$ | ${{eval:n-1}}$ | ${{n}}$ | ${{eval:n+1}}$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{n}}$ | ${{y}}$ | ${{q}}$ |\n\nL'image de ${{n}}$ par $f$ est $?$.",
 			"variables": [
 				{
 					"name": "n",
@@ -91,29 +85,23 @@
 				{
 					"name": "q",
 					"expression": "-9..9"
-				},
-				{
-					"name": "r",
-					"expression": "-9..9"
 				}
 			],
 			"conditions": [
 				"(y) - (n) != 0",
-				"(y) - (n-2) != 0",
-				"(n) - (n-2) != 0",
+				"(y) - (n-1) != 0",
+				"(n) - (n-1) != 0",
 				"p != n",
 				"q != n",
-				"r != n",
 				"p != y",
-				"q != y",
-				"r != y"
+				"q != y"
 			],
 			"blanks": [
 				{
 					"expectedAnswer": "{{y}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:n-2}}",
+							"answer": "{{eval:n-1}}",
 							"label": "Lignes échangées",
 							"message": "Tu as cherché ${{n}}$ dans la ligne de $f(x)$ : l'image se lit en partant de la ligne de $x$."
 						},
@@ -134,7 +122,7 @@
 			"hint": "Le nombre de départ se cherche dans la ligne de $x$."
 		},
 		{
-			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:n-4}}$ | ${{eval:n-3}}$ | ${{eval:n-2}}$ | ${{eval:n-1}}$ | ${{n}}$ |\n|---|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{q}}$ | ${{n}}$ | ${{r}}$ | ${{y}}$ |\n\nL'image de ${{n}}$ par $f$ est $?$.",
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:n-3}}$ | ${{eval:n-2}}$ | ${{eval:n-1}}$ | ${{n}}$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{n}}$ | ${{p}}$ | ${{q}}$ | ${{y}}$ |\n\nL'image de ${{n}}$ par $f$ est $?$.",
 			"variables": [
 				{
 					"name": "n",
@@ -151,29 +139,23 @@
 				{
 					"name": "q",
 					"expression": "-9..9"
-				},
-				{
-					"name": "r",
-					"expression": "-9..9"
 				}
 			],
 			"conditions": [
 				"(y) - (n) != 0",
-				"(y) - (n-2) != 0",
-				"(n) - (n-2) != 0",
+				"(y) - (n-3) != 0",
+				"(n) - (n-3) != 0",
 				"p != n",
 				"q != n",
-				"r != n",
 				"p != y",
-				"q != y",
-				"r != y"
+				"q != y"
 			],
 			"blanks": [
 				{
 					"expectedAnswer": "{{y}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:n-2}}",
+							"answer": "{{eval:n-3}}",
 							"label": "Lignes échangées",
 							"message": "Tu as cherché ${{n}}$ dans la ligne de $f(x)$ : l'image se lit en partant de la ligne de $x$."
 						},
@@ -202,8 +184,7 @@
 				"n": "2",
 				"y": "-5",
 				"p": "7",
-				"q": "4",
-				"r": "9"
+				"q": "4"
 			},
 			"answers": ["-5"],
 			"expected": {
@@ -217,8 +198,7 @@
 				"n": "2",
 				"y": "-5",
 				"p": "7",
-				"q": "4",
-				"r": "9"
+				"q": "4"
 			},
 			"answers": ["3"],
 			"expected": {
@@ -233,8 +213,7 @@
 				"n": "2",
 				"y": "-5",
 				"p": "7",
-				"q": "4",
-				"r": "9"
+				"q": "4"
 			},
 			"answers": ["2"],
 			"expected": {
@@ -249,8 +228,7 @@
 				"n": "1",
 				"y": "6",
 				"p": "-3",
-				"q": "8",
-				"r": "0"
+				"q": "8"
 			},
 			"answers": ["6"],
 			"expected": {
@@ -264,10 +242,9 @@
 				"n": "1",
 				"y": "6",
 				"p": "-3",
-				"q": "8",
-				"r": "0"
+				"q": "8"
 			},
-			"answers": ["-1"],
+			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as cherché $1$ dans la ligne de $f\\left( x \\right)$ : l'image se lit en partant de la ligne de $x$."
@@ -280,8 +257,7 @@
 				"n": "1",
 				"y": "6",
 				"p": "-3",
-				"q": "8",
-				"r": "0"
+				"q": "8"
 			},
 			"answers": ["1"],
 			"expected": {
@@ -296,8 +272,7 @@
 				"n": "3",
 				"y": "-4",
 				"p": "5",
-				"q": "1",
-				"r": "-2"
+				"q": "1"
 			},
 			"answers": ["-4"],
 			"expected": {
@@ -311,10 +286,9 @@
 				"n": "3",
 				"y": "-4",
 				"p": "5",
-				"q": "1",
-				"r": "-2"
+				"q": "1"
 			},
-			"answers": ["1"],
+			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as cherché $3$ dans la ligne de $f\\left( x \\right)$ : l'image se lit en partant de la ligne de $x$."
@@ -327,8 +301,7 @@
 				"n": "3",
 				"y": "-4",
 				"p": "5",
-				"q": "1",
-				"r": "-2"
+				"q": "1"
 			},
 			"answers": ["3"],
 			"expected": {

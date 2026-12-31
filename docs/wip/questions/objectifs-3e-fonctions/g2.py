@@ -14,9 +14,9 @@ LIGNE = 'Tu as cherché ${{n}}$ dans la ligne de $f(x)$ : l\'image se lit en par
 
 
 def lire(debut, ligne, faux):
-    """`debut` : premier x, compté depuis n ; `ligne` : les cinq images ; `faux` : x au-dessus de n, compté depuis n."""
+    """`debut` : premier x, compté depuis n ; `ligne` : les quatre images ; `faux` : x au-dessus de n, compté depuis n."""
     autres = [v for v in ligne if v not in ('n', 'y')]
-    return variation(VOICI + tableau([pas('n', debut + j) for j in range(5)], ['{{%s}}' % v for v in ligne]) + '\n\nL\'image de ${{n}}$ par $f$ est $?$.',
+    return variation(VOICI + tableau([pas('n', debut + j) for j in range(4)], ['{{%s}}' % v for v in ligne]) + '\n\nL\'image de ${{n}}$ par $f$ est $?$.',
                      [var('n', '-3..3'), var('y', '-9..9')] + [var(v, '-9..9') for v in autres],
                      [case('{{y}}', [err('{{eval:n%+d}}' % faux, 'Lignes échangées', LIGNE), err('{{n}}', 'Nombre recopié', 'Tu as recopié le nombre de départ : son image est dans la ligne de $f(x)$, juste en dessous.')])],
                      ['On cherche ${{n}}$ dans la ligne de $x$, puis on lit le nombre juste en dessous : ${{y}}$.', 'Donc $f({{n}})={{y}}$.'],
@@ -24,8 +24,8 @@ def lire(debut, ligne, faux):
 
 
 modele('O5a-image-tableau', 'Lire une image dans un tableau de valeurs', 'Le nombre donné figure dans les deux lignes.', '3-039',
-       [lire(-1, ['p', 'y', 'n', 'q', 'r'], 1), lire(-3, ['p', 'n', 'q', 'y', 'r'], -2), lire(-4, ['p', 'q', 'n', 'r', 'y'], -2)],
-       [{'n': 2, 'y': -5, 'p': 7, 'q': 4, 'r': 9}, {'n': 1, 'y': 6, 'p': -3, 'q': 8, 'r': 0}, {'n': 3, 'y': -4, 'p': 5, 'q': 1, 'r': -2}], delay=30)
+       [lire(-1, ['p', 'y', 'n', 'q'], 1), lire(-2, ['p', 'n', 'y', 'q'], -1), lire(-3, ['n', 'p', 'q', 'y'], -3)],
+       [{'n': 2, 'y': -5, 'p': 7, 'q': 4}, {'n': 1, 'y': 6, 'p': -3, 'q': 8}, {'n': 3, 'y': -4, 'p': 5, 'q': 1}], delay=30)
 
 # --- O6a, O6b : antécédents dans un tableau ; k est aussi dans la ligne de x --------------------------------
 FIN = '\n\nL\'ensemble des antécédents de ${{k}}$ par $f$ dans ce tableau est $?$. (Écris $\\varnothing$ s\'il n\'y en a aucun.)'
@@ -33,7 +33,7 @@ H6 = 'Cherche ${{k}}$ dans la ligne de $f(x)$, d\'un bout à l\'autre du tableau
 
 
 def chercher(rang, ligne, oubli=None):
-    """k est le x de rang `rang` ; `ligne` : les cinq images, 'k' aux antécédents ; `oubli` : rangs d'une réponse incomplète."""
+    """k est le x de rang `rang` ; `ligne` : les quatre images, 'k' aux antécédents ; `oubli` : rangs d'une réponse incomplète."""
     x = lambda j: pas('k', j - rang)  # noqa: E731
     bons = [j for j, v in enumerate(ligne) if v == 'k']
     autres = [v for v in ligne if v != 'k']
@@ -53,16 +53,16 @@ def chercher(rang, ligne, oubli=None):
         etapes = ['Le nombre ${{k}}$ n\'est pas dans la ligne de $f(x)$ : il n\'a pas d\'antécédent dans ce tableau.']
     conditions = [f'{v} != k' for v in autres] + ([f'{ligne[rang]} != 0'] if not bons else [])
     conditions += [f'{ligne[rang]} != k{j - rang:+d}' for j in bons if len(bons) == 1]
-    return variation(VOICI + tableau([x(j) for j in range(5)], ['{{%s}}' % v for v in ligne]) + FIN, [var('k', '-3..3')] + [var(v, '-9..9') for v in autres],
+    return variation(VOICI + tableau([x(j) for j in range(4)], ['{{%s}}' % v for v in ligne]) + FIN, [var('k', '-3..3')] + [var(v, '-9..9') for v in autres],
                      [ens(ensemble(*[x(j) for j in bons]) if bons else VIDE, erreurs)], etapes, H6, conditions)
 
 
 modele('O6a-antecedents-tableau', 'Trouver des antécédents dans un tableau de valeurs : cas 1', 'Antécédents d\'un nombre présent dans les deux lignes.', '3-039',
-       [chercher(2, ['k', 'p', 'q', 'k', 'r'], [0]), chercher(1, ['k', 'p', 'k', 'q', 'k'], [0, 4]), chercher(0, ['p', 'k', 'q', 'r', 'k'], [1])],
-       [{'k': 1, 'p': 4, 'q': -2, 'r': 7}, {'k': 2, 'p': -6, 'q': 5}, {'k': -3, 'p': 8, 'q': 0, 'r': 6}], delay=40)
+       [chercher(2, ['k', 'p', 'q', 'k'], [0]), chercher(1, ['k', 'p', 'k', 'k'], [0, 3]), chercher(0, ['p', 'k', 'q', 'k'], [1])],
+       [{'k': 1, 'p': 4, 'q': -2}, {'k': 2, 'p': -6}, {'k': -3, 'p': 8, 'q': 0}], delay=40)
 modele('O6b-antecedents-tableau', 'Trouver des antécédents dans un tableau de valeurs : cas 2', 'Antécédents d\'un nombre présent dans la ligne de x.', '3-039',
-       [chercher(1, ['p', 'q', 'r', 'k', 's']), chercher(4, ['p', 'k', 'q', 'r', 's']), chercher(3, ['p', 'q', 'r', 's', 'v'])],
-       [{'k': 2, 'p': 5, 'q': -4, 'r': 7, 's': 0}, {'k': 1, 'p': 5, 'q': -4, 'r': 7, 's': 6}, {'k': -1, 'p': 5, 'q': 3, 'r': 7, 's': 8, 'v': 2}], delay=40)
+       [chercher(1, ['p', 'q', 'r', 'k']), chercher(3, ['p', 'k', 'q', 'r']), chercher(2, ['p', 'q', 'r', 's'])],
+       [{'k': 2, 'p': 5, 'q': -4, 'r': 7}, {'k': 1, 'p': 5, 'q': -4, 'r': 7}, {'k': -1, 'p': 5, 'q': 3, 'r': 7, 's': 8}], delay=40)
 
 # --- O7a, O7b : compléter un tableau avec la formule ---------------------------------------------------------
 H7 = 'Remplace $x$ par chaque nombre de la première ligne, avec des parenthèses s\'il est négatif.'

@@ -1,20 +1,24 @@
 ---
 title: Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (3e)
 date: 2026-12-31
-status: étape 3, écriture des 19 modèles
+status: étape 3, 19 modèles écrits et essayés en local, brouillons à créer en prod
 ---
 
 # Objectifs de `3e-fonctions`
 
 ## Reprendre ici
 
-- **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs **validée par David le 2026-12-31**.
-- **Prochaine action** : étape 3, écrire les 19 modèles à créer (O1a à O18b des tableaux ci-dessous), un dossier par groupe
-  `scripts/questions/3e-objectifs-fonctions-<groupe>/`. Les cinq groupes de paquets sont validés.
-- **En attente de David** : rien.
+- **État** : liste, paquets et étape 2 validés par David le 2026-12-31. Les 19 modèles sont écrits
+  (`scripts/questions/3e-objectifs-fonctions-<groupe>/`, scripts `docs/wip/questions/objectifs-3e-fonctions/`), specs vertes,
+  joués juste et faux en base locale, chaque variation regardée au format téléphone.
+- **Prochaine action** : PR mergée, puis David crée les brouillons en prod, groupe par groupe ; commiter les `id` ; migration
+  de rangement ; relecture dans `/dev/modeles`.
+- **En attente de David** : la création des brouillons (`create-questions.ts --dir … --publier`).
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
+- **Pièges du lot** : tableau d'énoncé en largeur, quatre valeurs au plus (à cinq, 15 px rognés ; mesure :
+  `largeur-enonce.ts`) ; après une formule, l'espace insécable ne retient ni « € » ni « km » : écrire l'unité en lettres.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions`, branche `feat/objectifs-3e-fonctions`.
 
 ## Le chapitre
