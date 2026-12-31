@@ -8,9 +8,9 @@ status: en cours (étape 2, paquets)
 
 ## Reprendre ici
 
-- **État** : étape 2. Liste de 23 objectifs validée par David le 2026-12-31.
-- **Prochaine action** : proposer les paquets, groupe par groupe, en commençant par « Intégrale et aire ».
-- **En attente de David** : la validation des paquets de chaque groupe.
+- **État** : étape 2. Liste de 23 objectifs et paquets du groupe 1 (« Intégrale et aire ») validés par David le 2026-12-31.
+- **Prochaine action** : paquets des groupes 3 et 4, puis étape 3 (modèles à créer).
+- **En attente de David** : la validation des paquets du groupe 2, « Calculer une intégrale ».
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
@@ -98,7 +98,7 @@ Chapitre voisin de Tle spé, à reprendre en partie :
 (vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**. Les modèles « cas N » viennent des objectifs de Tle
 spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations sont au programme.
 
-**Intégrale et aire : proposé le 2026-12-31, à valider.** 1 modèle à créer.
+**Intégrale et aire : validé par David le 2026-12-31.** 1 modèle à créer.
 
 1. Calculer une intégrale à partir de l'aire d'une figure simple
    - M'entraîner : `6ed907d7`.
@@ -122,12 +122,32 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
 
 Écarté partout : `caa5cd6f` (choix de la démarche), gardé dans sa série Méthodes.
 
-**Les trois autres groupes : brouillon, pas encore montré à David.** 2 modèles à créer.
+**Calculer une intégrale : proposé le 2026-12-31, à valider.** 1 modèle à créer, 2 en tout.
 
-- 7 : E `cbf68747`, `3edad84f` ; T `3edad84f`. 8 : E et T `87f801c1`, `fd37d5ee`, `b9cbbce0`. 9 : E et T `83c9a816` (`cdd35d07` : sin,
-  cos, non). 10 : E `b52c53d8` ; T `1f41cc57`, `e1633c5c`, à créer 2uu′ (`20479006` a u′uⁿ, u′/u², u′/√u, non).
-- 11 : E `3b396d9c` ; T `7bfdd9a1`, `1b6f0219`. 12 : E `95ee8348` ; T `a54f0df0`. 13 : E `5e702745`, `b3dd9a6d` ; T `cc0ac9ae`,
-  `b3dd9a6d`.
+7. Calculer l'intégrale d'un polynôme
+   - M'entraîner : `cbf68747` (F donnée ou à utiliser ; sa v0 est une question de cours), `3edad84f`.
+   - Me tester : `3edad84f` (degré 2 ou 3, borne du bas négative).
+8. 1/x, 1/xⁿ ou 1/√x
+   - M'entraîner et Me tester : `87f801c1` (1/x), `fd37d5ee` (1/xⁿ), `b9cbbce0` (1/√x).
+9. eˣ
+   - M'entraîner et Me tester : `83c9a816`. Son titre cite « sin x ou cos x », pas ses questions. Écartés : `cdd35d07` et
+     `1093da29` (sin, cos).
+10. Fonction composée
+    - M'entraîner : `b52c53d8` (mêle polynômes, a/x et composées).
+    - Me tester : `1f41cc57` (u′eᵘ), `e1633c5c` (u′/u) ; **à créer** : 2uu′, facteur à ajuster, comme x(x² + 3), (ln x)/x ou
+      eˣ(eˣ + 2). `20479006` (Tle spé) n'est pas pris : u′uⁿ, u′/u², u′/√u.
+11. Intégrales de la même fonction sur d'autres intervalles
+    - M'entraîner : `3b396d9c`.
+    - Me tester : `7bfdd9a1` (une soustraction), `1b6f0219` (bornes données dans l'ordre décroissant).
+12. Dérivée d'une fonction définie par une intégrale
+    - M'entraîner : `95ee8348`.
+    - Me tester : `a54f0df0`.
+13. Variations d'une fonction définie par une intégrale
+    - M'entraîner : `5e702745` (sa v1 demande F(a)), `b3dd9a6d`.
+    - Me tester : `cc0ac9ae` (expression, signe à étudier), `b3dd9a6d` (courbe).
+
+**Les deux derniers groupes : brouillon, pas encore montré à David.** 1 modèle à créer.
+
 - 14 : E `2bab4895` ; T `b1a03164`, `1a23a1c7`. 15 : E `2c643669`, `7f325b8d` ; T `7f325b8d`, `681b0b6a`. 16 : E `164edf6b` ; T
   `82cc2740`. 17 : E et T `5aaf3add`, `eb859e56`.
 - 18 : E `76843d15` ; T `809475a2`. 19 : E `b9d542d5` ; T `3ee56c96`. 20 : E `7a0b795c`, `0793afad` ; T `577feaad`, `0793afad`.
