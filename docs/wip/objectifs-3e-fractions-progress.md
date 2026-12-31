@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets du groupe « Nombres premiers » validés (étape 2).
-- **Prochaine action** : après sa validation, les paquets du groupe « Calculer avec des fractions ».
-- **En attente de David** : valider les paquets du groupe « Simplifier et comparer » (étape 2).
+- **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets des groupes « Nombres premiers » et « Simplifier et comparer » validés (étape 2).
+- **Prochaine action** : après sa validation, les paquets du groupe « Problèmes avec des fractions ».
+- **En attente de David** : valider les paquets du groupe « Calculer avec des fractions » (étape 2).
 - **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
   en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fractions`, branche `feat/objectifs-3e-fractions`.
@@ -92,7 +92,7 @@ reprennent la 4e. Sans point de 3e : 2, 4 et 5 (« Partages et rencontres », s�
 Un modèle neuf. Les modèles classés en 5e ou en 2de sont repris tels quels, sans les modifier (accord de David).
 `80eeb48a` (5e) est écarté : il mélange évènements et lots.
 
-### Simplifier et comparer (proposés le 2026-12-31, à valider)
+### Simplifier et comparer (validés par David le 2026-12-31, reprises d'autres niveaux comprises)
 
 6. Dire si une fraction est irréductible
    - M'entraîner : `f15363a0`, `37ffa268` (3e, vrai ou faux corrigé par le site).
@@ -111,3 +111,25 @@ Un modèle neuf. Les modèles classés en 5e ou en 2de sont repris tels quels, s
     - Me tester : `46131d82` (5e, ranger trois fractions), **O10a à créer** (ranger avec des fractions négatives).
 
 Quatre modèles neufs. Relevé des modèles de calcul et de problèmes fait en même temps (groupes 3 et 4 à proposer).
+
+### Calculer avec des fractions (proposés le 2026-12-31, à valider)
+
+11. Additionner et soustraire
+    - M'entraîner : `9db94233` (première étape), `5156d89b` (additionner), `bd7c6362` (soustraire), de 5e.
+    - Me tester : `67cbab0d` (2de, dénominateurs quelconques), `004e923e` (2de, un entier et une fraction).
+12. Multiplier
+    - M'entraîner : `27a04986` (par quoi commencer), `4bbe387a` (simplifier), `f705befd` (signes), de 4e.
+    - Me tester : `b0e85617` (2de, simplifier avant), **O12a à créer** (avec des signes moins), **O12b à créer** (un entier
+      par une fraction : multiplier aussi le dénominateur).
+13. Inverse
+    - M'entraîner : `3750edf5`, `62eae788`, `4115768c`, `f01928a5` (4e).
+    - Me tester : `4115768c` (entier, 1/n, fraction), `f01928a5` (nombres négatifs, dont décimaux), de 4e.
+14. Diviser
+    - M'entraîner : `88a3bb60` (que faire), `30a906e7`, `a395f569`, `fe74cce1` (signes), de 4e.
+    - Me tester : `4a06b0c3` (2de, deux fractions), `5cb79c4f` (2de, un entier et une fraction), `fe74cce1` (4e, signes).
+15. Plusieurs opérations
+    - M'entraîner : `b26f2413` (par où commencer), `a270c7aa`, `fe9bd8f6`, de 4e.
+    - Me tester : `e4ce9977` (2de, produit prioritaire), `aba0cfc9` (2de, parenthèses).
+
+Deux modèles neufs. Écartés : `2e15f34f` (2de, fractions à étages dans une expression), `c8b439d7` (3e, mélange somme,
+produit et quotient dans un seul modèle).
