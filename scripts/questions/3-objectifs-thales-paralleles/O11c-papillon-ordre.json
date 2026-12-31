@@ -1,0 +1,412 @@
+{
+	"id": "2e340aa7-7e08-435a-a653-298d40f0195f",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Droites parallèles ou non, papillon : cas 3",
+	"description": "Quotients égaux, mais points dans un autre ordre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $M$ est sur le segment $[AB]$ et le point $A$ est sur le segment $[NC]$ de la figure.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: M sur [AB], A sur [NC], segments [BC] et [MN].\n---\nA = point(5, 3.3, etiquette=\"haut-gauche\")\nB = point(9.2, 1.2, etiquette=\"bas-droite\")\nC = point(8.4, 5.8, etiquette=\"haut-droite\")\nM = point(5 + ({{p}}/{{g}})*(4.2), 3.3 + ({{p}}/{{g}})*(-2.1), etiquette=\"haut-droite\")\nN = point(5 - ({{p}}/{{g}})*(3.4), 3.3 - ({{p}}/{{g}})*(2.5), etiquette=\"bas-gauche\")\nsegment(A, B)\nsegment(N, C)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{cm}$ et $AB={{g}}~\\unit{cm}$\n- $AN={{eval:r;d}}~\\unit{cm}$ et $AC={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(MN)$ et $(BC)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Ordre des points oublié",
+							"message": "Les quotients sont égaux, mais cela ne suffit pas : M est entre A et B, alors que N n'est pas entre A et C."
+						},
+						{
+							"answer": "1",
+							"label": "Contraposée à tort",
+							"message": "Les quotients sont égaux : ce n'est pas eux qui permettent de répondre. Regarde l'ordre des points sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AM\\times AC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $AB\\times AN={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{AM}{AB}$ et $\\dfrac{AN}{AC}$ sont égaux.",
+					"Mais $M$ est entre $A$ et $B$, alors que $N$ n'est pas entre $A$ et $C$ sur la figure. Les points ne sont donc pas alignés dans le même ordre.",
+					"Les droites $(MN)$ et $(BC)$ ne sont donc pas parallèles."
+				]
+			},
+			"hint": "Regarde d'abord l'ordre des points sur les deux droites. Puis compare les quotients avec les produits en croix."
+		},
+		{
+			"statement": "Le point $U$ est sur le segment $[RS]$ et le point $R$ est sur le segment $[VT]$ de la figure.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: U sur [RS], R sur [VT], segments [ST] et [UV].\n---\nR = point(5, 3.3, etiquette=\"haut-droite\")\nS = point(1.4, 1, etiquette=\"bas-gauche\")\nT = point(2, 5.4, etiquette=\"haut-gauche\")\nU = point(5 + ({{p}}/{{g}})*(-3.6), 3.3 + ({{p}}/{{g}})*(-2.3), etiquette=\"haut-gauche\")\nV = point(5 - ({{p}}/{{g}})*(-3), 3.3 - ({{p}}/{{g}})*(2.1), etiquette=\"bas-droite\")\nsegment(R, S)\nsegment(V, T)\nsegment(S, T)\nsegment(U, V)\n```\n\nOn connaît ces longueurs :\n\n- $RU={{p}}~\\unit{cm}$ et $RS={{g}}~\\unit{cm}$\n- $RV={{eval:r;d}}~\\unit{cm}$ et $RT={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(UV)$ et $(ST)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Ordre des points oublié",
+							"message": "Les quotients sont égaux, mais cela ne suffit pas : U est entre R et S, alors que V n'est pas entre R et T."
+						},
+						{
+							"answer": "1",
+							"label": "Contraposée à tort",
+							"message": "Les quotients sont égaux : ce n'est pas eux qui permettent de répondre. Regarde l'ordre des points sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$RU\\times RT={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $RS\\times RV={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{RU}{RS}$ et $\\dfrac{RV}{RT}$ sont égaux.",
+					"Mais $U$ est entre $R$ et $S$, alors que $V$ n'est pas entre $R$ et $T$ sur la figure. Les points ne sont donc pas alignés dans le même ordre.",
+					"Les droites $(UV)$ et $(ST)$ ne sont donc pas parallèles."
+				]
+			},
+			"hint": "Regarde d'abord l'ordre des points sur les deux droites. Puis compare les quotients avec les produits en croix."
+		},
+		{
+			"statement": "Le point $F$ est sur le segment $[OK]$ et le point $O$ est sur le segment $[GL]$ de la figure.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: F sur [OK], O sur [GL], segments [KL] et [FG].\n---\nO = point(5, 3.4, etiquette=\"haut-droite\")\nK = point(2.2, 0.8, etiquette=\"bas-gauche\")\nL = point(7.4, 1, etiquette=\"bas-droite\")\nF = point(5 + ({{p}}/{{g}})*(-2.8), 3.4 + ({{p}}/{{g}})*(-2.6), etiquette=\"bas-droite\")\nG = point(5 - ({{p}}/{{g}})*(2.4), 3.4 - ({{p}}/{{g}})*(-2.4), etiquette=\"haut-gauche\")\nsegment(O, K)\nsegment(G, L)\nsegment(K, L)\nsegment(F, G)\n```\n\nOn connaît ces longueurs :\n\n- $OF={{p}}~\\unit{cm}$ et $OK={{g}}~\\unit{cm}$\n- $OG={{eval:r;d}}~\\unit{cm}$ et $OL={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(FG)$ et $(KL)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Ordre des points oublié",
+							"message": "Les quotients sont égaux, mais cela ne suffit pas : F est entre O et K, alors que G n'est pas entre O et L."
+						},
+						{
+							"answer": "1",
+							"label": "Contraposée à tort",
+							"message": "Les quotients sont égaux : ce n'est pas eux qui permettent de répondre. Regarde l'ordre des points sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$OF\\times OL={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $OK\\times OG={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{OF}{OK}$ et $\\dfrac{OG}{OL}$ sont égaux.",
+					"Mais $F$ est entre $O$ et $K$, alors que $G$ n'est pas entre $O$ et $L$ sur la figure. Les points ne sont donc pas alignés dans le même ordre.",
+					"Les droites $(FG)$ et $(KL)$ ne sont donc pas parallèles."
+				]
+			},
+			"hint": "Regarde d'abord l'ordre des points sur les deux droites. Puis compare les quotients avec les produits en croix."
+		},
+		{
+			"statement": "Le point $H$ est sur le segment $[DA]$ et le point $D$ est sur le segment $[JC]$ de la figure.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: H sur [DA], D sur [JC], segments [AC] et [HJ].\n---\nD = point(5, 3.2, etiquette=\"bas-droite\")\nA = point(3, 5.8, etiquette=\"haut-gauche\")\nC = point(7.6, 5.6, etiquette=\"haut-droite\")\nH = point(5 + ({{p}}/{{g}})*(-2), 3.2 + ({{p}}/{{g}})*(2.6), etiquette=\"haut-droite\")\nJ = point(5 - ({{p}}/{{g}})*(2.6), 3.2 - ({{p}}/{{g}})*(2.4), etiquette=\"bas-gauche\")\nsegment(D, A)\nsegment(J, C)\nsegment(A, C)\nsegment(H, J)\n```\n\nOn connaît ces longueurs :\n\n- $DH={{p}}~\\unit{cm}$ et $DA={{g}}~\\unit{cm}$\n- $DJ={{eval:r;d}}~\\unit{cm}$ et $DC={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(HJ)$ et $(AC)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Ordre des points oublié",
+							"message": "Les quotients sont égaux, mais cela ne suffit pas : H est entre D et A, alors que J n'est pas entre D et C."
+						},
+						{
+							"answer": "1",
+							"label": "Contraposée à tort",
+							"message": "Les quotients sont égaux : ce n'est pas eux qui permettent de répondre. Regarde l'ordre des points sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$DH\\times DC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $DA\\times DJ={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{DH}{DA}$ et $\\dfrac{DJ}{DC}$ sont égaux.",
+					"Mais $H$ est entre $D$ et $A$, alors que $J$ n'est pas entre $D$ et $C$ sur la figure. Les points ne sont donc pas alignés dans le même ordre.",
+					"Les droites $(HJ)$ et $(AC)$ ne sont donc pas parallèles."
+				]
+			},
+			"hint": "Regarde d'abord l'ordre des points sur les deux droites. Puis compare les quotients avec les produits en croix."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "10",
+				"p": "6",
+				"h": "3",
+				"r": "4.5",
+				"s": "7.5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des points oublié",
+			"variationIndex": 0,
+			"variables": {
+				"g": "10",
+				"p": "6",
+				"h": "3",
+				"r": "4.5",
+				"s": "7.5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les quotients sont égaux, mais cela ne suffit pas : M est entre A et B, alors que N n'est pas entre A et C."
+			}
+		},
+		{
+			"description": "Contraposée à tort",
+			"variationIndex": 0,
+			"variables": {
+				"g": "10",
+				"p": "6",
+				"h": "3",
+				"r": "4.5",
+				"s": "7.5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les quotients sont égaux : ce n'est pas eux qui permettent de répondre. Regarde l'ordre des points sur les deux droites."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "8",
+				"p": "4",
+				"h": "3",
+				"r": "3",
+				"s": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des points oublié",
+			"variationIndex": 1,
+			"variables": {
+				"g": "8",
+				"p": "4",
+				"h": "3",
+				"r": "3",
+				"s": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les quotients sont égaux, mais cela ne suffit pas : U est entre R et S, alors que V n'est pas entre R et T."
+			}
+		},
+		{
+			"description": "Contraposée à tort",
+			"variationIndex": 1,
+			"variables": {
+				"g": "8",
+				"p": "4",
+				"h": "3",
+				"r": "3",
+				"s": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les quotients sont égaux : ce n'est pas eux qui permettent de répondre. Regarde l'ordre des points sur les deux droites."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"g": "9",
+				"p": "4",
+				"h": "5",
+				"r": "5",
+				"s": "11.25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des points oublié",
+			"variationIndex": 2,
+			"variables": {
+				"g": "9",
+				"p": "4",
+				"h": "5",
+				"r": "5",
+				"s": "11.25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les quotients sont égaux, mais cela ne suffit pas : F est entre O et K, alors que G n'est pas entre O et L."
+			}
+		},
+		{
+			"description": "Contraposée à tort",
+			"variationIndex": 2,
+			"variables": {
+				"g": "9",
+				"p": "4",
+				"h": "5",
+				"r": "5",
+				"s": "11.25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les quotients sont égaux : ce n'est pas eux qui permettent de répondre. Regarde l'ordre des points sur les deux droites."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"g": "12",
+				"p": "7",
+				"h": "2",
+				"r": "3.5",
+				"s": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des points oublié",
+			"variationIndex": 3,
+			"variables": {
+				"g": "12",
+				"p": "7",
+				"h": "2",
+				"r": "3.5",
+				"s": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les quotients sont égaux, mais cela ne suffit pas : H est entre D et A, alors que J n'est pas entre D et C."
+			}
+		},
+		{
+			"description": "Contraposée à tort",
+			"variationIndex": 3,
+			"variables": {
+				"g": "12",
+				"p": "7",
+				"h": "2",
+				"r": "3.5",
+				"s": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les quotients sont égaux : ce n'est pas eux qui permettent de répondre. Regarde l'ordre des points sur les deux droites."
+			}
+		}
+	]
+}

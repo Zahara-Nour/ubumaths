@@ -1,0 +1,229 @@
+{
+	"id": "e1862fcc-0396-49d8-ae7c-3d76f0af7b23",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Calculer une longueur dans un objet avec Thalès : cas 2",
+	"description": "Deux barres parallèles, pieds croisés.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les pieds $[BM]$ et $[CN]$ d'une table à repasser se croisent en $A$. Le plateau, qui passe par $M$ et $N$, est parallèle au sol. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3.3, etiquette=\"droite\")\nB = point(2.4, 0.9, etiquette=\"bas-gauche\")\nC = point(7.6, 0.9, etiquette=\"bas-droite\")\nM = point(5 - ({{p}}/{{g}})*(-2.6), 3.3 - ({{p}}/{{g}})*(-2.4), etiquette=\"haut-droite\")\nN = point(5 - ({{p}}/{{g}})*(2.6), 3.3 - ({{p}}/{{g}})*(-2.4), etiquette=\"haut-gauche\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{cm}$ et $AB={{g}}~\\unit{cm}$\n- $BC={{s}}~\\unit{cm}$\n\nCalcule l'écart entre les pieds, sous le plateau.\n\n$MN=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "30|35|40|45|50"
+				},
+				{
+					"name": "g",
+					"expression": "50|60|70|75|80"
+				},
+				{
+					"name": "s",
+					"expression": "50|60|70|80|90"
+				}
+			],
+			"conditions": [
+				"round(100*(s*p/g)) == 100*(s*p/g)",
+				"p/g >= 0.3",
+				"p/g <= 0.8",
+				"s-(g-p) > 0",
+				"s/g >= 0.6",
+				"s/g <= 1.3",
+				"abs((s*p/g)-(s*g/p)) > 0.02",
+				"abs((s*p/g)-(s-(g-p))) > 0.02",
+				"abs((s*p/g)-(s*(g-p)/g)) > 0.02",
+				"abs((s*g/p)-(s-(g-p))) > 0.02",
+				"abs((s*g/p)-(s*(g-p)/g)) > 0.02",
+				"abs((s-(g-p))-(s*(g-p)/g)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*p/g;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(s*g/p))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+						},
+						{
+							"answer": "{{eval:round(100*(s-(g-p)))/100;d}}",
+							"label": "Différence au lieu d'un quotient",
+							"message": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+						},
+						{
+							"answer": "{{eval:round(100*(s*(g-p)/g))/100;d}}",
+							"label": "Mauvais petit côté",
+							"message": "C'est AM qu'il faut utiliser : les triangles ont le sommet A en commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plateau et le sol sont parallèles.",
+					"Les droites $(MN)$ et $(BC)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$ dans cette figure.",
+					"$MN=\\dfrac{{{p}}\\times{{s}}}{{{g}}}={{eval:s*p/g;d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Dans l'objet, repère deux triangles qui ont un sommet commun et des côtés parallèles. Puis écris l'égalité de Thalès."
+		},
+		{
+			"statement": "Les pieds $[AH]$ et $[CJ]$ d'un tabouret pliant se croisent en $D$. Le siège, tendu entre $H$ et $J$, est parallèle au sol. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (AH) et (CJ) sécantes en D, segments [AC] et [HJ].\n---\nD = point(5, 3.3, etiquette=\"droite\")\nA = point(2.4, 0.9, etiquette=\"bas-gauche\")\nC = point(7.6, 0.9, etiquette=\"bas-droite\")\nH = point(5 - ({{p}}/{{g}})*(-2.6), 3.3 - ({{p}}/{{g}})*(-2.4), etiquette=\"haut-droite\")\nJ = point(5 - ({{p}}/{{g}})*(2.6), 3.3 - ({{p}}/{{g}})*(-2.4), etiquette=\"haut-gauche\")\nsegment(A, H)\nsegment(C, J)\nsegment(A, C)\nsegment(H, J)\n```\n\nOn connaît ces longueurs :\n\n- $DH={{p}}~\\unit{cm}$ et $DA={{g}}~\\unit{cm}$\n- $HJ={{r}}~\\unit{cm}$\n\nCalcule l'écart entre les pieds au sol.\n\n$AC=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20|24|25|30|32"
+				},
+				{
+					"name": "g",
+					"expression": "30|35|40|45|50"
+				},
+				{
+					"name": "r",
+					"expression": "20|24|28|30|35|40"
+				}
+			],
+			"conditions": [
+				"round(100*(r*g/p)) == 100*(r*g/p)",
+				"p/g >= 0.3",
+				"p/g <= 0.8",
+				"r/p >= 0.6",
+				"r/p <= 1.3",
+				"abs((r*g/p)-(r*p/g)) > 0.02",
+				"abs((r*g/p)-(r+(g-p))) > 0.02",
+				"abs((r*p/g)-(r+(g-p))) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*g/p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(r*p/g))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+						},
+						{
+							"answer": "{{eval:round(100*(r+(g-p)))/100;d}}",
+							"label": "Différence au lieu d'un quotient",
+							"message": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le siège et le sol sont parallèles.",
+					"Les droites $(HJ)$ et $(AC)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{DH}{DA} = \\dfrac{HJ}{AC}$ dans cette figure.",
+					"$AC=\\dfrac{{{r}}\\times{{g}}}{{{p}}}={{eval:r*g/p;d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Dans l'objet, repère deux triangles qui ont un sommet commun et des côtés parallèles. Puis écris l'égalité de Thalès."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"g": "75",
+				"s": "70"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"g": "75",
+				"s": "70"
+			},
+			"answers": ["116.67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+			}
+		},
+		{
+			"description": "Différence au lieu d'un quotient",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"g": "75",
+				"s": "70"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+			}
+		},
+		{
+			"description": "Mauvais petit côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"g": "75",
+				"s": "70"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est AM qu'il faut utiliser : les triangles ont le sommet A en commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"g": "30",
+				"r": "28"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"g": "30",
+				"r": "28"
+			},
+			"answers": ["22.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+			}
+		},
+		{
+			"description": "Différence au lieu d'un quotient",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"g": "30",
+				"r": "28"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+			}
+		}
+	]
+}

@@ -1,0 +1,230 @@
+{
+	"id": "aaa8f277-63cf-4147-bb7f-83ee471b1ca2",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Résoudre un problème de Thalès en plusieurs étapes : cas 2",
+	"description": "Thalès, puis un périmètre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un jardin a la forme du triangle $ABC$. Une allée $[MN]$, parallèle au côté $[BC]$, le coupe en deux. On veut entourer d'une clôture la partie triangulaire $AMN$ du jardin. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(1 + ({{p}}/{{g}})*(8), 1 + ({{p}}/{{g}})*(0.6), etiquette=\"bas\")\nN = point(1 + ({{p}}/{{g}})*(5.2), 1 + ({{p}}/{{g}})*(4.6), etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{m}$ et $AB={{g}}~\\unit{m}$\n- $AC={{r}}~\\unit{m}$ et $BC={{s}}~\\unit{m}$\n\nCalcule la longueur de clôture nécessaire.\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "12|15|16|18|20|24|25"
+				},
+				{
+					"name": "g",
+					"expression": "20|24|25|30|36|40|45|50"
+				},
+				{
+					"name": "r",
+					"expression": "15..45"
+				},
+				{
+					"name": "s",
+					"expression": "15..45"
+				}
+			],
+			"conditions": [
+				"round(10*(r*p/g)) == 10*(r*p/g)",
+				"round(10*(s*p/g)) == 10*(s*p/g)",
+				"p/g >= 0.3",
+				"p/g <= 0.8",
+				"r/g >= 0.6",
+				"r/g <= 1.2",
+				"s/g >= 0.5",
+				"s/g <= 1.1",
+				"r != s",
+				"abs((p+r*p/g+s*p/g)-(g+r+s)) > 0.02",
+				"abs((p+r*p/g+s*p/g)-(r*p/g+s*p/g)) > 0.02",
+				"abs((g+r+s)-(r*p/g+s*p/g)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p+r*p/g+s*p/g;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(g+r+s))/100;d}}",
+							"label": "Mauvais triangle",
+							"message": "C'est le périmètre du grand triangle. On cherche celui du triangle AMN."
+						},
+						{
+							"answer": "{{eval:round(100*(r*p/g+s*p/g))/100;d}}",
+							"label": "Côté oublié",
+							"message": "Il manque un côté : un triangle en a trois. Ajoute aussi AM."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites $(MN)$ et $(BC)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$ dans cette figure. Ces quotients sont aussi égaux à $\\dfrac{MN}{BC}$ pour les côtés parallèles.",
+					"$AN=\\dfrac{{{p}}\\times{{r}}}{{{g}}}={{eval:r*p/g;d}}~\\unit{m}$.",
+					"$MN=\\dfrac{{{p}}\\times{{s}}}{{{g}}}={{eval:s*p/g;d}}~\\unit{m}$.",
+					"Périmètre : $AM+MN+AN={{p}}+{{eval:s*p/g;d}}+{{eval:r*p/g;d}}$, soit ${{eval:p+r*p/g+s*p/g;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Un périmètre est la somme des trois côtés. Calcule d'abord les deux côtés qui manquent avec le théorème de Thalès."
+		},
+		{
+			"statement": "Une place triangulaire $RUV$ est agrandie : elle devient le triangle $RST$, avec $(ST)$ parallèle à $(UV)$. On veut poser une guirlande tout autour de la grande place. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle RST, U sur [RS], V sur [RT], segment [UV].\n---\nR = point(5, 5.8, etiquette=\"haut\")\nS = point(1.2, 1, etiquette=\"bas-gauche\")\nT = point(8.8, 1.6, etiquette=\"droite\")\nU = point(5 + ({{p}}/{{g}})*(-3.8), 5.8 + ({{p}}/{{g}})*(-4.8), etiquette=\"haut-gauche\")\nV = point(5 + ({{p}}/{{g}})*(3.8), 5.8 + ({{p}}/{{g}})*(-4.2), etiquette=\"haut-droite\")\nsegment(R, S)\nsegment(R, T)\nsegment(S, T)\nsegment(U, V)\n```\n\nOn connaît ces longueurs :\n\n- $RU={{p}}~\\unit{m}$ et $RS={{g}}~\\unit{m}$\n- $RV={{r}}~\\unit{m}$ et $UV={{s}}~\\unit{m}$\n\nCalcule la longueur de guirlande nécessaire.\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "12|15|16|18|20|24|25"
+				},
+				{
+					"name": "g",
+					"expression": "20|24|25|30|36|40|45|50"
+				},
+				{
+					"name": "r",
+					"expression": "8..28"
+				},
+				{
+					"name": "s",
+					"expression": "8..28"
+				}
+			],
+			"conditions": [
+				"round(10*(r*g/p)) == 10*(r*g/p)",
+				"round(10*(s*g/p)) == 10*(s*g/p)",
+				"p/g >= 0.3",
+				"p/g <= 0.8",
+				"r/p >= 0.6",
+				"r/p <= 1.2",
+				"s/p >= 0.5",
+				"s/p <= 1.1",
+				"r != s",
+				"abs((g+r*g/p+s*g/p)-(p+r+s)) > 0.02",
+				"abs((g+r*g/p+s*g/p)-(r*g/p+s*g/p)) > 0.02",
+				"abs((p+r+s)-(r*g/p+s*g/p)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:g+r*g/p+s*g/p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p+r+s))/100;d}}",
+							"label": "Mauvais triangle",
+							"message": "C'est le périmètre du petit triangle. On cherche celui du triangle RST."
+						},
+						{
+							"answer": "{{eval:round(100*(r*g/p+s*g/p))/100;d}}",
+							"label": "Côté oublié",
+							"message": "Il manque un côté : un triangle en a trois. Ajoute aussi RS."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites $(UV)$ et $(ST)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{RU}{RS} = \\dfrac{RV}{RT}$ dans cette figure. Ces quotients sont aussi égaux à $\\dfrac{UV}{ST}$ pour les côtés parallèles.",
+					"$RT=\\dfrac{{{r}}\\times{{g}}}{{{p}}}={{eval:r*g/p;d}}~\\unit{m}$.",
+					"$ST=\\dfrac{{{s}}\\times{{g}}}{{{p}}}={{eval:s*g/p;d}}~\\unit{m}$.",
+					"Périmètre : $RS+ST+RT={{g}}+{{eval:s*g/p;d}}+{{eval:r*g/p;d}}$, soit ${{eval:g+r*g/p+s*g/p;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Un périmètre est la somme des trois côtés. Calcule d'abord les deux côtés qui manquent avec le théorème de Thalès."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "15",
+				"g": "25",
+				"r": "30",
+				"s": "20"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais triangle",
+			"variationIndex": 0,
+			"variables": {
+				"p": "15",
+				"g": "25",
+				"r": "30",
+				"s": "20"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre du grand triangle. On cherche celui du triangle AMN."
+			}
+		},
+		{
+			"description": "Côté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "15",
+				"g": "25",
+				"r": "30",
+				"s": "20"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un côté : un triangle en a trois. Ajoute aussi AM."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"g": "30",
+				"r": "18",
+				"s": "15"
+			},
+			"answers": ["79.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais triangle",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"g": "30",
+				"r": "18",
+				"s": "15"
+			},
+			"answers": ["53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre du petit triangle. On cherche celui du triangle RST."
+			}
+		},
+		{
+			"description": "Côté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"g": "30",
+				"r": "18",
+				"s": "15"
+			},
+			"answers": ["49.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un côté : un triangle en a trois. Ajoute aussi RS."
+			}
+		}
+	]
+}
