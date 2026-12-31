@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, entrée « Sauvegarde » au menu admin mergée (#4949)._
+_Mis à jour le 2026-12-31, page « Sauvegarde des banques » réorganisée (#4957)._
 
 - **État** : lot A mergé (#4907). Lot B1 mergé (#4940) : sauvegarde chiffrée chaque nuit, ménage
   strict à 30 jours, répétition de restauration par semaine dans la pile de test fermée au réseau.
-  Entrée « Sauvegarde » au menu admin mergée (#4949), en prod au prochain `deploy:prod`.
+  Entrée « Sauvegarde » au menu admin (#4949) et page réorganisée en deux cartes, « Sauvegarde des
+  banques » (#4957) : mergées, en prod au prochain `deploy:prod`. Pas vérifié : une vraie
+  restauration depuis la page réorganisée. À trancher : aperçu avant restauration des exercices.
   Lot B2 pas commencé. Mot de passe rangé dans le trousseau (2026-12-31). Pas encore vu : une vraie nuit lancée par launchd (trousseau ouvert à 2 h ?) : lire le premier `pnpm nuit`.
 - **Prochaine action** : lot B2, la commande de restauration réelle et la fiche « piratage »
   (phase 0 validée). Il faut un second projet Supabase vide, que David seul peut créer.
