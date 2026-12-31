@@ -171,6 +171,10 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Une réponse juste écrite autrement est refusée par défaut (`bad_form`), specs vertes. Énoncé sans forme imposée → `acceptDecimal`
   sur la case (0,5 pour 1/2 ; David, 2026-12-31) ; réponse avec e, ln ou √ → `form: off` et `spaces: off`. Contrôler le lot et les
   modèles repris : `pnpm tsx scripts/questions/sonde-ecritures.ts --dir <lot>`, puis `--chapitre <fichier>`.
+- Bloc `associer` avec des traits à relier : traits faux au verso des flash-cards (V448) ; prendre `geste: étiquettes`.
+- Virgule seule en début de ligne après une formule (énumération) : passer en liste à puces. « On a … : formule. » : la formule va
+  sur sa propre étape.
+- Conditions sur les tirages : viser au moins 10 % de tirages valides.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une

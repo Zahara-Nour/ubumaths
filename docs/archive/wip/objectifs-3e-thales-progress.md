@@ -1,25 +1,19 @@
 ---
 title: Objectifs de « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 date: 2026-12-31
-status: étape 3, écriture des 35 modèles
+status: clos
 ---
 
 # Objectifs du chapitre « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées (16 objectifs, 4 groupes de paquets). Étape 3 : les 35 modèles sont écrits
-  (`scripts/questions/3-objectifs-thales-*`), specs vertes, chacun joué juste et faux dans le navigateur, toutes les variations
-  photographiées. Les 35 brouillons sont en prod (2026-12-31), leurs `id` sont dans les JSON : ne plus relancer `g1.py` à `g4.py`.
-- **Fait** : PR #4958 mergée, migration `20261231145347` appliquée (35 modèles rangés, en brouillon).
-- **Publiés** : les 35 modèles (2026-12-31).
-- **Prochaine action** : étape 4, David lance `creer-objectifs-chapitre.ts --publier` depuis le dépôt principal (PR #4964 mergée), vérifier en
-  base ; étape 5, `retirer-series-remplacees.ts --publier` (retrait des 4 séries validé par David le 2026-12-31) ; étape 6, finir.
-- **Outils** (`docs/wip/questions/objectifs-3e-thales/`) : `essai.sh g2 <dossier> <sortie>`, `photos.sh`, `clavier.ts` (saisie en
-  majuscules au doigt), `../essai-du-lot.ts`.
-- **En attente de David** : lancer l'écriture des objectifs, puis le retrait des séries.
-- **Pièges** : traits du bloc `associer` faux au verso des flash-cards (V448) → `geste: étiquettes` ; `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales-series`.
+- **État** : clos le 2026-12-31. 16 objectifs en prod (51 modèles, dont 35 neufs), 4 séries retirées, 8 gardées (#4958, #4964, #4966).
+- **Prochaine action** : aucune.
+- **Non vu** : aucun essai sur un vrai téléphone (écran simulé seulement) ; l'aperçu du chapitre n'a pas été ouvert.
+- **À savoir** : traits du bloc `associer` faux au verso des flash-cards (V448, registre des écarts) ; `19889310` (graphique et Thalès,
+  point 3-037) sert au chapitre des fonctions linéaires.
+- **Outils** : `docs/wip/questions/objectifs-3e-thales/`.
 
 Démarche : skill `/objectifs-chapitre`.
 
