@@ -46,7 +46,7 @@ def groupe(chemin, noeud):
         f = os.path.join(chemin, nom + '.json')
         m = json.load(open(f, encoding='utf-8'))
         with open(f, 'w', encoding='utf-8') as s:
-            json.dump({k: v if k == 'title' else insecable(v) for k, v in m.items()}, s, ensure_ascii=False, indent='\t')
+            json.dump({k: v if k in ('title', 'rangement') else insecable(v) for k, v in m.items()}, s, ensure_ascii=False, indent='\t')
             s.write('\n')
     return modele
 

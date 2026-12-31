@@ -1,8 +1,8 @@
 {
 	"id": "1ad83f64-9adc-4337-895f-aa5da79e4416",
 	"rangement": {
-		"noeud": "Nombres et calculs > Puissances : calculs",
-		"point": "3-005"
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": null
 	},
 	"title": "Calculer une expression avec des puissances et d'autres opérations : cas 1",
 	"description": "Priorités, exposants positifs.",
