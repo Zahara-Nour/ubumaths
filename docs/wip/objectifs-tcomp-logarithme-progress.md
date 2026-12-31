@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résoudre quand l'inconnue est en exposant » (Tle complémentaires)
 date: 2026-12-30
-status: en cours, étape 4
+status: en cours, étape 5
 ---
 
 # Objectifs du chapitre « Résoudre quand l'inconnue est en exposant : le logarithme » (Tle complémentaires)
@@ -10,15 +10,15 @@ status: en cours, étape 4
 
 _Mis à jour le 2026-12-31._
 
-- **État** : les 6 modèles neufs sont relus et validés par David (2026-12-31). Le fichier des 23 objectifs est écrit ; sa simulation
-  ne refuse que les modèles encore en brouillon.
-- **Prochaine action** : après la publication, resimuler `creer-objectifs-chapitre.ts --fichier
-scripts/objectifs/chapitres/T_COMP-logarithme.json` (0 refus), David le lance avec `--publier`, vérifier en base. Puis étape 5.
-- **En attente de David** : publier les 6 modèles (`publier-lot.ts --dir … --publier`, dossiers
-  `scripts/questions/tcomp-objectifs-logarithme-{seuils,limites,etudier}`), puis écrire les objectifs.
+- **État** : les 6 modèles neufs sont publiés, les 23 objectifs écrits en base et relus (2026-12-31). Retrait des 12 séries
+  Applications et Problèmes validé par David ; fichier des séries à jour.
+- **Prochaine action** : après les deux commandes de David, vérifier en base (18 séries, Bilan limité), puis étape 6.
+- **En attente de David** : `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_COMP-logarithme.json --publier`, puis
+  `creer-series-chapitre.ts --fichier scripts/series/chapitres/T_COMP-logarithme.json --retoucher
+8b1f4e69-f44c-4333-aa94-060084b7ac66 --publier`.
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
-- **Worktree** : retiré au merge ; en refaire un pour l'étape 5 (branche `feat/objectifs-tcomp-logarithme-series`).
+- **Worktree** : retiré au merge.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Voisins : [Tle spé, logarithme](../archive/wip/objectifs-tspe-logarithme-progress.md),
@@ -219,8 +219,11 @@ factoriser), ni `056f5460`, `4711d0ab`, `7f3df268`, `f0d26ea3`, `10d80473` (croi
 
 `docs/wip/questions/objectifs-tcomp-logarithme/gen-objectifs.mts <racine> <sortie>` écrit
 `scripts/objectifs/chapitres/T_COMP-logarithme.json` : 23 objectifs, 81 modèles, les 6 neufs tous utilisés. Il met d'office les séries
-Applications et Problèmes dans `seriesRemplacees` : ce n'est qu'une proposition, à trancher avec David à l'étape 5.
+Applications et Problèmes dans `seriesRemplacees` : proposition validée à l'étape 5.
 
-À dire à l'étape 5 : trois modèles de ces séries ne sont dans aucun objectif, mais restent dans un Bilan : `04f3fc54` (allure des
-courbes de référence), `50feeefd` (dérivées de eᵘ, ln u, u²), `7f13ca89`. Ce dernier admet dans sa v4 la limite de (ln x)/x : dans le
-Bilan « Dériver et étudier », le limiter aux variations 0 à 3.
+## Étape 5 : séries retirées (validé par David le 2026-12-31)
+
+Les 12 séries Applications (9) et Problèmes (3), rattachées à ce seul chapitre, sans évaluation, devoir, séance ni jeu. Restent 18
+séries. Trois de leurs modèles ne sont dans aucun objectif, mais restent dans un Bilan : `04f3fc54` (allure des courbes de
+référence), `50feeefd` (dérivées de eᵘ, ln u, u²), `7f13ca89`. Ce dernier admet dans sa v4 la limite de (ln x)/x, hors programme ici :
+le Bilan « Dériver et étudier » (`8b1f4e69`) est limité à ses variations 0 à 3.
