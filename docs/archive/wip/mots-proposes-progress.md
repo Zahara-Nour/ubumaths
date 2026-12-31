@@ -1,20 +1,19 @@
 ---
 title: Mots proposés dans une case de texte (pool)
 date: 2026-12-28
-status: en cours
+status: clos
 ---
 
 # Chantier `mots-proposes` — brancher `pool` dans la case de texte
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-28, après la mise en prod (0.188.0)._
+_Clos le 2026-12-31._
 
-- **État** : fini. Outil (#4777) en prod en 0.188.0 ; modèle `b80d1619` publié par David avec ses huit mots, relu en prod.
-- **Prochaine action** : après l'essai sur l'iPhone, clore : archiver ce journal.
-- **En attente de David** : essai avec le vrai clavier de l'iPhone (`verifications-manuelles.md`, #4777).
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : retirés.
+- **État** : terminé. Outil (#4777) en prod en 0.188.0, modèle `b80d1619` publié avec ses huit mots.
+- **Essai de David sur son iPhone** : validé le 2026-12-31, sur le banc `/dev/carte-question` (serveur de dev).
+- **Doc durable** : `docs/systeme/questions.md`. Suite éventuelle : « Modèles de vocabulaire avec mots proposés »
+  dans `docs/wip/futurs-chantiers.md`.
 
 ## Constat (2026-12-28)
 
