@@ -8,10 +8,10 @@ _Mis à jour le 2026-12-30, après la PR #4907 (lot A) mergée._
   images) et des modèles de questions (rangement, points, images), restauration comprise. Pas de
   migration. Pas encore en prod : la page servira après le prochain `deploy:prod`. Lot B (sauvegarde
   de nuit du Mac mini) : phase 0 pas validée, aucun code.
-- **Prochaine action** : lot B, questions 3 puis 4, une par message, avant d'ouvrir un worktree.
-- **En attente de David** : lot B : (3) mot de passe du chiffrement (trousseau du Mac mini + une copie
-  chez David ?) ; (4) le Mac mini est-il sauvegardé (Time Machine) ? Tranché : avertissement gardé
-  (lot A), phase 0 du lot B validée, conservation 30 jours.
+- **Prochaine action** : lot B, question 4 (Time Machine), puis ouvrir le worktree.
+- **En attente de David** : lot B : (4) le Mac mini est-il sauvegardé (Time Machine) ? Tranché :
+  avertissement gardé (lot A), phase 0 du lot B validée, conservation 30 jours, mot de passe dans le
+  trousseau du Mac mini seul (copie ailleurs = futur chantier).
 - **Pièges en cours** : une restauration ne s'essaie que sur la base LOCALE, jamais en prod. Lot B :
   la procédure à trois fichiers de septembre ne suffit plus telle quelle ; la politique de
   confidentialité parle des sauvegardes (section « Recontrôlé le 2026-12-30 »).
@@ -120,7 +120,9 @@ David le jour même, journal créé à sa demande le 2026-12-24.
 1. ~~Valides-tu ces comportements ?~~ **Oui** (2026-12-30).
 2. ~~Durée de conservation des sauvegardes ?~~ **30 jours** (2026-12-31). Engagement publié : à
    écrire dans la politique de confidentialité (§ 7) et les trois registres, dans la PR du lot B.
-3. Mot de passe du chiffrement : trousseau du Mac mini + une copie chez David ?
+3. ~~Mot de passe du chiffrement ?~~ **Trousseau du Mac mini seul, pour l'instant** (2026-12-31). La
+   copie hors du Mac mini : autre chantier, inscrit dans [futurs-chantiers.md](futurs-chantiers.md).
+   Limite à écrire dans la fiche de restauration : Mac mini perdu = sauvegardes illisibles.
 4. Le Mac mini est-il lui-même sauvegardé (Time Machine) ?
 
 ## Journal
@@ -140,3 +142,5 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   Recommandations données pour le lot B, ses quatre questions restent à poser une par une.
 - 2026-12-31 — David valide la phase 0 du lot B et retient 30 jours de conservation. Restent le mot
   de passe du chiffrement et Time Machine.
+- 2026-12-31 — David : mot de passe dans le trousseau du Mac mini seul pour l'instant, la suite dans
+  un autre chantier (inscrit aux futurs chantiers).

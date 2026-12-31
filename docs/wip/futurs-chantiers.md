@@ -24,6 +24,10 @@
   suite de #4753). Commencer par un relevé, sans rien changer : quelles pages lisent quelles colonnes
   de `profiles` pour un autre que soi (chat, amis, Marché, jeux…). Puis montrer la liste à David,
   phase 0, et seulement après le code. Sujet proposé : `fiches-entre-eleves`.
+- **Sauvegardes de nuit : les faire survivre à la perte du Mac mini** (David, 2026-12-31, suite du
+  lot B de `sauvegarde`). Le mot de passe du chiffrement ne vit que dans le trousseau du Mac mini :
+  vol ou panne = sauvegardes illisibles. À faire : une copie du mot de passe hors du Mac mini, et une
+  copie des sauvegardes ailleurs. Détail : [sauvegarde](sauvegarde-progress.md) § Questions ouvertes.
 
 ## Élèves : travail et révision
 
