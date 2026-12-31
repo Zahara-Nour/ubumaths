@@ -1100,7 +1100,8 @@
 					"modele": "Établir une inégalité par les variations",
 					"templateId": "3fa3af6c-e50f-42ff-88a9-85ca0d913cef",
 					"quantity": 1,
-					"delay": 0
+					"delay": 0,
+					"variations": [0, 2]
 				},
 				{
 					"modele": "Position relative de deux courbes",

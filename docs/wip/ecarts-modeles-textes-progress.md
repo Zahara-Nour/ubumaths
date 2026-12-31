@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-30, avant toute PR._
 
-- **État** : V432, V433, V440, V441 vérifiés en prod, tous vrais. V433 corrigé dans les fichiers. V440 et V441 validés et corrigés dans les fichiers. Migration `20261231222502_questions_ecarts_modeles_textes_contenu.sql` générée, test d'intégration vert. Reste la question V432.
-- **Prochaine action** : dès les réponses, corriger `scripts/questions/ecarts-modeles-textes/*.json` et les fichiers d'origine, puis `pnpm tsx scripts/questions/migration-contenu.ts --dir scripts/questions/ecarts-modeles-textes`, test d'intégration, PR.
-- **En attente de David** : réponses de phase 0 ci-dessous.
+- **État** : phase 0 validée pour V440, V441, V432 ; les quatre écarts sont corrigés dans les fichiers, migration `20261231222502_questions_ecarts_modeles_textes_contenu.sql` prête, test d'intégration vert.
+- **Prochaine action** : PR, merge, `db:migrate`, relire les trois modèles en prod, puis clore le lot (registre, `ecarts-lots.md`, archive).
+- **En attente de David** : après le merge, l'écriture de la série Bilan en prod (V432), commande `--retoucher` ci-dessous.
 - **Pièges** : une variation publiée ne se retire ni ne se déplace ; `migration-contenu.ts` lit la PROD (`.env`) ; écriture d'une série en prod = David.
 - **Worktree** : `../ubumaths-wt-ecarts-modeles-textes`, branche `fix/ecarts-modeles-textes`.
 
@@ -23,4 +23,4 @@ _Mis à jour le 2026-12-30, avant toute PR._
 
 - **V440** (✅ validé par David le 2026-12-31, fait dans les fichiers) : mauvais choix « la valeur de f(0) » à la place du discriminant ; correction : « f(0) ne donne le signe qu'en 0 ».
 - **V441** (✅ validé par David le 2026-12-31, les deux variations, fait dans les fichiers) : à la place de « calculer le rapport », le mauvais choix « comparer seulement les numérateurs » (7 > 5, et pourtant 7/9 < 5/6). Même défaut à la variation 4 (3 × 10⁸ et 4 × 10⁹ : la différence convient aussi) : « comparer seulement 3 et 4 », avec 3 × 10⁹ et 4 × 10⁸ pour que ce soit une erreur.
-- **V432** : modèle inchangé (voulu dans le chapitre Fonction exponentielle) ; dans la série Bilan, `"variations": [0, 2]` sur 3fa3af6c (degré 3 et a²/x, plus jamais eˣ). Moyen : `scripts/series/chapitres/1_SPE-derivation.json`, puis `creer-series-chapitre.ts --retoucher d7809d6a-… --publier`, lancé par David. Le 2026-12-11, David avait gardé 3fa3af6c, variation eˣ comprise, dans les séries de la dérivation : la question revient sur ce choix.
+- **V432** (✅ validé par David le 2026-12-31, fait dans le fichier de la série) : modèle inchangé (voulu dans le chapitre Fonction exponentielle) ; dans la série Bilan, `"variations": [0, 2]` sur 3fa3af6c (degré 3 et a²/x, plus jamais eˣ). Moyen : `scripts/series/chapitres/1_SPE-derivation.json`, puis `creer-series-chapitre.ts --retoucher d7809d6a-… --publier`, lancé par David. Le 2026-12-11, David avait gardé 3fa3af6c, variation eˣ comprise, dans les séries de la dérivation : la question revient sur ce choix.
