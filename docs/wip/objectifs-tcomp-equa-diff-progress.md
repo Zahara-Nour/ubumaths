@@ -8,12 +8,11 @@ status: en cours (étape 3, modèles à créer)
 
 ## Reprendre ici
 
-- **État** : étape 3. Les 13 modèles sont en brouillon en prod, `id` commités ; migration de rangement mergée (#4924),
-  **pas encore appliquée** (`20261231000304`).
-- **Prochaine action** : après l'accord de David, lister les migrations en attente, `pnpm db:migrate` depuis le dépôt principal,
-  vérifier nœud et tag en prod, puis donner les adresses de relecture (`/dev/modeles`).
-- **En attente de David** : la question d'accès du rangement (réponse proposée : personne ne gagne d'accès). Test rouge sans la
-  migration et revue de sécurité : faits, rien de bloquant.
+- **État** : étape 3. Les 13 modèles neufs sont en brouillon en prod, rangés et tagués (#4924, appliquée le 2026-12-31).
+- **Prochaine action** : corriger ce que la relecture relève, puis simuler `publier-lot.ts` sur les trois lots ; David publie ;
+  ensuite étape 4 (fichier des objectifs).
+- **En attente de David** : relire les 13 brouillons :
+  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~aa4502ec-8825-4779-aaad-9911829c204f`
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
 - **Worktree** : aucun (retiré au merge) ; en refaire un pour l'étape 4.
@@ -192,3 +191,7 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
   donc un autre titre que leur modèle voisin de Tle spé.
 - Vu à l'écran (largeur iPhone, un tirage par variation) : 45 variations sur 45, énoncé et correction. Indices et messages
   relus dans les réponses du serveur (30 tirages par modèle), pas à l'écran.
+- Brouillons créés par David (4 + 5 + 4), puis rangement `20261231000304` : test d'intégration vert, 4 rouges sur 5 avec le SQL
+  neutralisé, revue de sécurité sans rien de bloquant. Question d'accès tranchée par David : personne ne gagne d'accès.
+- Appliquée avec `pnpm db:migrate --include-all` (une migration plus récente du logarithme était passée avant), après une
+  simulation qui ne listait qu'elle. Vérifié en base : 13 brouillons, un nœud et un point chacun, `T_COMP` seulement.
