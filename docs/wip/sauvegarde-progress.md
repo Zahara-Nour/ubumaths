@@ -8,11 +8,10 @@ _Mis à jour le 2026-12-30, après la PR #4907 (lot A) mergée._
   images) et des modèles de questions (rangement, points, images), restauration comprise. Pas de
   migration. Pas encore en prod : la page servira après le prochain `deploy:prod`. Lot B (sauvegarde
   de nuit du Mac mini) : phase 0 pas validée, aucun code.
-- **Prochaine action** : lot B, les quatre questions ouvertes, une par message, avant d'ouvrir un
-  worktree.
-- **En attente de David** : lot B : validation de la phase 0 mise à jour, durée de conservation, mot
-  de passe du chiffrement, Time Machine (section « Questions ouvertes »). La question du lot A est
-  tranchée (avertissement gardé).
+- **Prochaine action** : lot B, questions 3 puis 4, une par message, avant d'ouvrir un worktree.
+- **En attente de David** : lot B : (3) mot de passe du chiffrement (trousseau du Mac mini + une copie
+  chez David ?) ; (4) le Mac mini est-il sauvegardé (Time Machine) ? Tranché : avertissement gardé
+  (lot A), phase 0 du lot B validée, conservation 30 jours.
 - **Pièges en cours** : une restauration ne s'essaie que sur la base LOCALE, jamais en prod. Lot B :
   la procédure à trois fichiers de septembre ne suffit plus telle quelle ; la politique de
   confidentialité parle des sauvegardes (section « Recontrôlé le 2026-12-30 »).
@@ -104,7 +103,7 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   bilan. Si David préfère le refus, c'est `editorRefusal` dans `question-backup.ts` : passer de
   l'avertissement à l'échec.
 
-## Phase 0 du lot B (nuit) proposée, PAS validée par David
+## Phase 0 du lot B (nuit), validée par David le 2026-12-30
 
 - Chaque nuit (tâche de nuit du Mac mini) : structure, données, objets hors `public` et fichiers
   déposés, dans un dossier daté et chiffré hors du dépôt ; contrôle que la sauvegarde n'est pas vide
@@ -118,8 +117,9 @@ David le jour même, journal créé à sa demande le 2026-12-24.
 
 ## Questions ouvertes (à reposer, une par une)
 
-1. Valides-tu ces comportements ?
-2. Durée de conservation des sauvegardes (proposé : 30 jours) ?
+1. ~~Valides-tu ces comportements ?~~ **Oui** (2026-12-30).
+2. ~~Durée de conservation des sauvegardes ?~~ **30 jours** (2026-12-31). Engagement publié : à
+   écrire dans la politique de confidentialité (§ 7) et les trois registres, dans la PR du lot B.
 3. Mot de passe du chiffrement : trousseau du Mac mini + une copie chez David ?
 4. Le Mac mini est-il lui-même sauvegardé (Time Machine) ?
 
@@ -138,3 +138,5 @@ David le jour même, journal créé à sa demande le 2026-12-24.
 - 2026-12-30 — PR #4907 mergée (lot A). Reste la question de l'éditeur, puis le lot B.
 - 2026-12-30 — David tranche : un modèle que l'éditeur refuserait revient avec un avertissement.
   Recommandations données pour le lot B, ses quatre questions restent à poser une par une.
+- 2026-12-31 — David valide la phase 0 du lot B et retient 30 jours de conservation. Restent le mot
+  de passe du chiffrement et Time Machine.
