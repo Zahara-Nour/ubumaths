@@ -284,6 +284,124 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "$\\mathrm{e}^0=1$, et non $0$ : la valeur de la primitive en $0$ se retranche."
 			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{3\\mathrm{e}-3}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{3\\mathrm{e}}{2}-\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{3(\\mathrm{e}-1)}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1,5\\mathrm{e}-1,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{\\mathrm{e}^5-\\mathrm{e}^2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{\\mathrm{e}^5}{3}-\\frac{\\mathrm{e}^2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2-2\\mathrm{e}^{-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2-\\frac{2}{\\mathrm{e}}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2(1-\\frac{1}{\\mathrm{e}})"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{2\\mathrm{e}-2}{\\mathrm{e}}"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }

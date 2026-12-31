@@ -305,6 +305,70 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "La valeur moyenne n'est pas la moyenne des valeurs aux deux bornes : toutes les valeurs prises entre elles comptent."
 			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"n": "4"
+			},
+			"answers": ["\\frac{2}{3}\\ln  4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"n": "4"
+			},
+			"answers": ["\\frac{4\\ln  2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"n": "4"
+			},
+			"answers": ["\\frac{2\\ln  4}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{\\mathrm{e}^4}{3}-\\frac{\\mathrm{e}}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{1}{3}(\\mathrm{e}^4-\\mathrm{e})"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }
