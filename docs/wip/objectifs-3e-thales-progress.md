@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 date: 2026-12-31
-status: étape 2, paquets du groupe 1 à proposer
+status: étape 2, paquets du groupe 1 validés, groupe 2 proposé
 ---
 
 # Objectifs du chapitre « Calculer une longueur inaccessible : le théorème de Thalès » (3e)
 
 ## Reprendre ici
 
-- **État** : liste de 16 objectifs validée (étape 1), rien d'écrit en prod.
-- **Prochaine action** : les paquets, groupe par groupe (étape 2), en commençant par « Reconnaître une situation de Thalès ».
-- **En attente de David** : valider les paquets du groupe 1.
+- **État** : liste de 16 objectifs et paquets du groupe 1 validés, paquets du groupe 2 proposés, rien d'écrit en prod.
+- **Prochaine action** : après la validation du groupe 2, proposer les paquets des groupes 3 et 4 (étape 2), puis écrire les modèles.
+- **En attente de David** : valider les paquets du groupe 2.
 - **Pièges** : `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales`.
 
@@ -70,7 +70,7 @@ Démarche : skill `/objectifs-chapitre`.
 
 Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
 
-**Reconnaître une situation de Thalès : proposé le 2026-12-31, à valider.** 8 modèles à créer.
+**Reconnaître une situation de Thalès : validé par David le 2026-12-31.** 8 modèles à créer.
 
 1. Dire si on peut utiliser le théorème de Thalès dans une figure
    - M'entraîner : `f338e6ed`, `16478dab`, O1a, O1b.
@@ -91,3 +91,23 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 `AB` se lit comme une longueur dans une case (`capitalPairs`, questions.md § 3) : BA et le tactile sont à éprouver sur O3a d'abord.
 
 Pas pris : `7fc56218` (carte de cours), `c646fc38` (vrai ou faux de cours) : ils restent dans leur série.
+
+**Calculer une longueur : proposé le 2026-12-31, à valider.** 8 modèles à créer. Même énoncé partout (« Calcule … »),
+figure toujours donnée, résultats décimaux exacts, réponse avec l'unité comme dans `f55d07b0`.
+
+5. Calculer une longueur avec des triangles emboîtés
+   - M'entraîner : `064cabef` (étapes à ranger), `d5f60197` (choisir l'égalité), `f55d07b0`, O5a, O5b.
+   - Me tester, à créer : O5a, un côté du petit triangle ; O5b, un côté du grand (piège : quotient retourné).
+6. Calculer une longueur avec un papillon
+   - M'entraîner : `f55d07b0`, O6a, O6b.
+   - Me tester, à créer : O6a, un côté du petit triangle ; O6b, un côté du grand.
+7. Calculer une longueur quand un côté entier n'est pas donné
+   - M'entraîner : `335456c8` (par quoi commencer), `f55d07b0`, O7a, O7b.
+   - Me tester, à créer : O7a, triangles emboîtés, AB = AM + MB (piège : prendre MB) ; O7b, papillon, AB = BM − AM
+     (piège : prendre BM, ou additionner).
+8. Calculer la longueur d'un morceau de côté
+   - M'entraîner et me tester, à créer (aucun modèle existant) : O8a, triangles emboîtés, MB ou NC par soustraction ;
+     O8b, papillon, BM ou CN par addition (piège : s'arrêter à la longueur donnée par Thalès).
+
+`f55d07b0` mélange les deux configurations et les longueurs à calculer d'abord ; il sert à la série : pas découpé. Sa
+variation 7 (équation) n'a pas d'équivalent dans « Me tester ». Valeurs à arrondir : groupe 4.
