@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, lot B1 mergé (#4940)._
+_Mis à jour le 2026-12-31, entrée « Sauvegarde » au menu admin mergée (#4949)._
 
 - **État** : lot A mergé (#4907). Lot B1 mergé (#4940) : sauvegarde chiffrée chaque nuit, ménage
   strict à 30 jours, répétition de restauration par semaine dans la pile de test fermée au réseau.
+  Entrée « Sauvegarde » au menu admin mergée (#4949), en prod au prochain `deploy:prod`.
   Lot B2 pas commencé. Mot de passe rangé dans le trousseau (2026-12-31). Pas encore vu : une vraie nuit lancée par launchd (trousseau ouvert à 2 h ?) : lire le premier `pnpm nuit`.
 - **Prochaine action** : lot B2, la commande de restauration réelle et la fiche « piratage »
   (phase 0 validée). Il faut un second projet Supabase vide, que David seul peut créer.
-- **En attente de David** : créer le second projet Supabase vide pour B2.
+- **En attente de David** : créer le second projet Supabase vide pour B2 (« plus tard », dit le
+  2026-12-31).
 - **Pièges en cours** : `--essai` lit la base locale ; `--essai --prod` lit les vraies données,
   seulement pour une raison dite à David. La politique v1.15 n'est en ligne qu'au prochain
   `deploy:prod`. La prod a un Supabase plus récent que la pile locale (`auth.one_time_tokens`).
