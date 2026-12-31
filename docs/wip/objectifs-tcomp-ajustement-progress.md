@@ -10,11 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs en brouillon en prod,
-  rangés et reliés à leur point ; coups de pouce des deux publiés en ligne (#4919, #4925, migrations appliquées le 2026-12-31).
-- **Prochaine action** : une fois les 18 publiés, étape 4 : `gen-objectifs.mts <racine> <sortie>`, déjà essayé (24 objectifs,
-  18 neufs), simulation, PR, puis écriture par David.
-- **En attente de David** : publier les 18 modèles (3 dossiers, `publier-lot.ts --publier`), relus et validés le 2026-12-31.
+- **État** : 18 modèles neufs publiés par David le 2026-12-31 ; `T_COMP-ajustement.json` généré (24 objectifs, 43 modèles),
+  simulation en prod sans refus.
+- **Prochaine action** : PR du fichier mergée → David écrit les objectifs en prod (`creer-objectifs-chapitre.ts --publier`, depuis
+  le dépôt principal) ; vérifier en base ; puis étape 5, retrait des séries en double (9 proposées).
+- **En attente de David** : l'écriture des objectifs, après le merge.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-fichier`.
 
