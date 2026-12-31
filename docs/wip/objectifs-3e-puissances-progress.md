@@ -8,16 +8,16 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées ; étape 3 : les 41 modèles neufs sont en brouillon en prod et rangés (#4951, #4954,
-  migration `20261231132054` appliquée le 2026-12-31, 41/41 contrôlés en base).
-- **Prochaine action** : après la relecture, corriger s'il le faut (JSON, puis `create-questions --mettre-a-jour` par David),
-  simuler `publier-lot.ts` pour chacun des quatre dossiers `scripts/questions/3e-objectifs-puissances-*`, David publie ;
-  ensuite étape 4 (fichier des objectifs, généré depuis les paquets ci-dessous).
-- **En attente de David** : la relecture des 41 brouillons dans `/dev/modeles` (points 3-004, 3-005, 3-052, 3-006, 3-007 ;
-  objectif 11 sans point : recherche par titre « Calculer une expression avec des puissances »).
+- **État** : 41 modèles neufs publiés (2026-12-31). Étape 4 : `scripts/objectifs/chapitres/3-puissances.json` écrit (21 objectifs,
+  78 modèles, section « Les exercices »), simulation verte ; les 5 séries remplacées (4 Applications, 1 Problèmes) sont
+  ôtées de `scripts/series/chapitres/3-puissances.json`, mais encore rattachées en prod.
+- **Prochaine action** : PR mergée, David écrit les objectifs, contrôle en base ; puis étape 5 (retrait des 5 séries,
+  avec son accord) et étape 6.
+- **En attente de David** : lancer, depuis le dépôt principal à jour,
+  `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/3-puissances.json --publier`.
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, retiré après #4954 ; en rouvrir un pour la suite.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances-chapitre`.
 
 Démarche : skill `/objectifs-chapitre`.
 

@@ -1,0 +1,607 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Simplifier pour mieux calculer : les fractions",
+		"id": "87b2f192-2acb-4780-93b8-39d086e98fbe"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "38698fa9-f1af-4cea-aa80-3f0f5e5fddd6",
+			"titre": "3e · Nombres premiers et décomposition · Applications"
+		},
+		{
+			"id": "b5ab9328-be7c-4788-9afc-4adc7a4b1377",
+			"titre": "3e · Partages et rencontres · Problèmes"
+		},
+		{
+			"id": "3dee3717-c714-448b-b6c9-bab96683ef38",
+			"titre": "3e · Fraction irréductible · Applications"
+		},
+		{
+			"id": "8ba85b5f-949e-4523-adc1-ec116b7728b1",
+			"titre": "3e · Calculer avec des fractions · Applications"
+		},
+		{
+			"id": "8503ee90-aa8d-4b17-903e-de5107e7e9be",
+			"titre": "3e · Problèmes avec des fractions · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Utiliser les critères de divisibilité par 2, 3, 5 et 9",
+			"group_name": "Nombres premiers",
+			"entrainer": [
+				{
+					"templateId": "3dcfdeca-abc1-440d-9587-ade09ced94e2",
+					"modele": "Méthode : quel critère de divisibilité regarder ?"
+				},
+				{
+					"templateId": "3d0ef077-13a4-4a7e-8f94-43619063317e",
+					"modele": "Par quels nombres est-il divisible ?"
+				},
+				{
+					"templateId": "f7d51551-3e17-4930-87aa-61835ed9692e",
+					"modele": "Trouver un chiffre pour que le nombre soit divisible"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f5a8efa6-7531-4786-b4e8-9854d176e364",
+					"modele": "Critères de divisibilité par 2, 3, 5 et 9"
+				},
+				{
+					"templateId": "4f726d9f-d5e6-4fb4-8605-085d9fc91465",
+					"modele": "Utiliser les critères de divisibilité : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un nombre entier est premier",
+			"group_name": "Nombres premiers",
+			"entrainer": [
+				{
+					"templateId": "2539c3fc-d6ec-4130-8f36-adff5447cb39",
+					"modele": "Méthode : jusqu'où chercher un diviseur pour savoir si un nombre est premier"
+				},
+				{
+					"templateId": "415db113-8612-4bef-87b7-9006a863e057",
+					"modele": "Reconnaître un nombre premier"
+				},
+				{
+					"templateId": "00f35c55-d3a1-47e1-aada-08908b4e9615",
+					"modele": "Le labyrinthe des nombres premiers"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8443ff2e-292b-445e-815e-66f90c80fa85",
+					"modele": "Dire si un nombre est premier : cas 1"
+				},
+				{
+					"templateId": "391b9111-6530-4a25-8a10-96d55eaed410",
+					"modele": "Dire si un nombre est premier : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Décomposer un nombre entier en produit de facteurs premiers",
+			"group_name": "Nombres premiers",
+			"entrainer": [
+				{
+					"templateId": "afe95ea0-f236-4a46-b0fe-c385e2633233",
+					"modele": "Méthode : par quoi commencer une décomposition en facteurs premiers"
+				},
+				{
+					"templateId": "6458af89-eee0-494c-bcc7-25bbd267aaaf",
+					"modele": "Méthode : décomposer 360 par divisions successives"
+				},
+				{
+					"templateId": "77ab770d-f591-4ad9-89e9-a03f6b413591",
+					"modele": "Décomposer en facteurs premiers"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1550954d-ed8b-4ffd-b4b7-83ced8ec7dbd",
+					"modele": "Décomposer un entier en facteurs premiers, sans aide"
+				}
+			]
+		},
+		{
+			"content": "Trouver le plus grand nombre de lots identiques",
+			"group_name": "Nombres premiers",
+			"entrainer": [
+				{
+					"templateId": "57519bba-20e1-4245-acdb-92d49ea396dd",
+					"modele": "Problème : partager sans reste"
+				},
+				{
+					"templateId": "49a3d8ad-6467-45d1-8ee6-729241538c05",
+					"modele": "Problème de partage en lots identiques"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "34eaf30b-ebe4-499b-8c4c-f9486be49c58",
+					"modele": "Problème de partage sans reste : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Trouver quand deux évènements réguliers se reproduisent ensemble",
+			"group_name": "Nombres premiers",
+			"entrainer": [
+				{
+					"templateId": "967a9f5b-d319-4b36-bfdc-2a87ea099d2a",
+					"modele": "Méthode : trouver un multiple commun"
+				},
+				{
+					"templateId": "f4a88e1a-9c84-4a40-ae1d-6095d771a134",
+					"modele": "Engrenages et évènements qui reviennent ensemble"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b4e64f7e-7e30-46e4-b8c9-2acfea588971",
+					"modele": "Deux évènements qui se reproduisent ensemble : cas 1"
+				},
+				{
+					"templateId": "8ef5755b-5fb9-4c0b-95a9-1d7146a570ef",
+					"modele": "Deux évènements qui se reproduisent ensemble : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une fraction est irréductible",
+			"group_name": "Simplifier et comparer",
+			"entrainer": [
+				{
+					"templateId": "f15363a0-4a14-4e49-99e0-b4b68c8878bf",
+					"modele": "Méthode : vérifier qu'une fraction est irréductible"
+				},
+				{
+					"templateId": "37ffa268-c00c-4c29-b8c1-1fd52f01ebfd",
+					"modele": "Cours : cette fraction est-elle irréductible ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a3e32301-d07e-49f7-b76c-2230ad9d3497",
+					"modele": "Dire si une fraction est irréductible"
+				}
+			]
+		},
+		{
+			"content": "Rendre une fraction irréductible",
+			"group_name": "Simplifier et comparer",
+			"entrainer": [
+				{
+					"templateId": "13f6fed9-c3ef-422a-9b6c-352954edfd21",
+					"modele": "Méthode : simplifier une fraction, que faire ?"
+				},
+				{
+					"templateId": "4f4a5c94-b162-4250-bc7c-255f9951c365",
+					"modele": "Simplifier une fraction"
+				},
+				{
+					"templateId": "acbd2280-4fc8-4842-8474-8693975e6019",
+					"modele": "Simplifier une fraction"
+				},
+				{
+					"templateId": "c9d6c5db-e067-4056-9db9-4130485cb16a",
+					"modele": "Simplifier une fraction"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "37b14dc2-d110-430b-96e0-c1e7f8e637df",
+					"modele": "Écrire une fraction irréductible : cas 1"
+				},
+				{
+					"templateId": "88290914-f587-402a-a9a8-37d229422fb1",
+					"modele": "Écrire une fraction irréductible : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Rendre irréductible une fraction avec de grands nombres",
+			"group_name": "Simplifier et comparer",
+			"entrainer": [
+				{
+					"templateId": "cd02a2c3-d737-4cfa-a32e-558c2f08e6f7",
+					"modele": "Méthode : rendre une fraction irréductible avec les décompositions"
+				},
+				{
+					"templateId": "9ffa1a39-edda-44a7-9fa7-08912c1e8303",
+					"modele": "Méthode : rendre 84/126 irréductible, étape par étape"
+				},
+				{
+					"templateId": "90dca27a-fc58-4821-9648-9cdc406b263f",
+					"modele": "Simplifier une fraction"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a3043683-7108-4a2b-85e3-07f3db043f95",
+					"modele": "Rendre une fraction irréductible : cas 1"
+				},
+				{
+					"templateId": "29bdaa0e-3f56-4f34-a055-82897623acce",
+					"modele": "Rendre une fraction irréductible : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Mettre deux fractions au même dénominateur",
+			"group_name": "Simplifier et comparer",
+			"entrainer": [
+				{
+					"templateId": "7d31c5f5-27da-46f3-bb0a-12b1b954c4dc",
+					"modele": "Méthode : les étapes pour mettre deux fractions au même dénominateur"
+				},
+				{
+					"templateId": "58af1504-5724-4853-bc10-ea419eccc608",
+					"modele": "Le plus petit dénominateur commun de deux fractions"
+				},
+				{
+					"templateId": "65512a4b-adc1-437c-a759-985c33b4426b",
+					"modele": "Écrire deux fractions avec un dénominateur commun donné"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d3f38a1c-5253-4c67-9276-e3d9e2bed87d",
+					"modele": "Écrire deux fractions avec le plus petit dénominateur commun"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux fractions",
+			"group_name": "Simplifier et comparer",
+			"entrainer": [
+				{
+					"templateId": "afcce2a3-b376-412a-b0e4-d2cb52d7896e",
+					"modele": "Méthode : choisir comment comparer deux fractions"
+				},
+				{
+					"templateId": "bc4a0af5-ea7b-4966-93fb-5d4d1c5fb41c",
+					"modele": "Méthode : les étapes pour comparer deux fractions"
+				},
+				{
+					"templateId": "80751843-19aa-4f52-b261-d51a053a32c4",
+					"modele": "Comparer deux fractions de dénominateurs quelconques"
+				},
+				{
+					"templateId": "3326ea25-4329-40a9-a3e9-536de7abbb47",
+					"modele": "Comparer deux fractions"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "46131d82-cf84-4eaa-aff0-17d9cee45f8d",
+					"modele": "Ranger des fractions de dénominateurs différents"
+				},
+				{
+					"templateId": "b9411e13-7805-43ef-bba0-869a90daabb2",
+					"modele": "Ranger des fractions positives et négatives"
+				}
+			]
+		},
+		{
+			"content": "Additionner et soustraire des fractions",
+			"group_name": "Calculer avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "9db94233-fd37-4b04-b4f6-c6c55e68027d",
+					"modele": "Méthode : la première étape d'une somme de fractions"
+				},
+				{
+					"templateId": "5156d89b-ce07-40ba-9e85-ddd6cbabc6fb",
+					"modele": "Additionner deux fractions de dénominateurs quelconques"
+				},
+				{
+					"templateId": "bd7c6362-b20a-403a-974b-fbd602720fbd",
+					"modele": "Soustraire deux fractions de dénominateurs quelconques"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "67cbab0d-d5ed-49cb-ad3d-50a17c7c9213",
+					"modele": "Additionner et soustraire des fractions : cas 1"
+				},
+				{
+					"templateId": "004e923e-bdc6-4f63-be3f-5354b38e0bd5",
+					"modele": "Additionner et soustraire des fractions : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Multiplier des fractions",
+			"group_name": "Calculer avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "27a04986-3c78-42bc-9e47-2d68f0cc3d6c",
+					"modele": "Méthode : produit de fractions, par quoi commencer ?"
+				},
+				{
+					"templateId": "4bbe387a-6577-437f-8ae5-58619f22c115",
+					"modele": "Calculer un produit"
+				},
+				{
+					"templateId": "f705befd-9b37-45a9-8ee5-1f431e99b884",
+					"modele": "Calculer un produit"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0e85617-6f10-4241-8e73-1e70f7c2198d",
+					"modele": "Multiplier et diviser des fractions : cas 1"
+				},
+				{
+					"templateId": "7ecd6ebe-6638-4847-a270-6c6928b9ee0b",
+					"modele": "Multiplier des fractions : cas 1"
+				},
+				{
+					"templateId": "5235bf8a-8914-4916-8477-681dce3926d6",
+					"modele": "Multiplier des fractions : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner l'inverse d'un nombre",
+			"group_name": "Calculer avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "3750edf5-5ad2-458c-b448-f7004151dc5f",
+					"modele": "Méthode : trouver l'inverse d'un nombre, que faire ?"
+				},
+				{
+					"templateId": "62eae788-7844-4b17-a9fa-9b938d566dc7",
+					"modele": "L'inverse d'un nombre"
+				},
+				{
+					"templateId": "4115768c-ddd5-4ecd-9436-ae3228dd9eed",
+					"modele": "Calculer l'inverse d'un nombre"
+				},
+				{
+					"templateId": "f01928a5-f336-40e0-ae92-73ad763befd8",
+					"modele": "Inverse d'un nombre négatif"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4115768c-ddd5-4ecd-9436-ae3228dd9eed",
+					"modele": "Calculer l'inverse d'un nombre"
+				},
+				{
+					"templateId": "f01928a5-f336-40e0-ae92-73ad763befd8",
+					"modele": "Inverse d'un nombre négatif"
+				}
+			]
+		},
+		{
+			"content": "Diviser des fractions",
+			"group_name": "Calculer avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "88a3bb60-eff4-413c-a766-7e724e084f91",
+					"modele": "Méthode : diviser par une fraction, que faire ?"
+				},
+				{
+					"templateId": "30a906e7-b128-437c-9cc8-55361a50db36",
+					"modele": "Calculer un quotient"
+				},
+				{
+					"templateId": "a395f569-1fa7-4d07-a85d-5c2a45edde3c",
+					"modele": "Calculer un quotient"
+				},
+				{
+					"templateId": "fe74cce1-3e5a-45a9-85b2-19abcf35e196",
+					"modele": "Diviser des fractions avec des signes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4a06b0c3-b8a9-44f0-a3e7-7dd7ac8f6bbe",
+					"modele": "Multiplier et diviser des fractions : cas 2"
+				},
+				{
+					"templateId": "5cb79c4f-63ef-4747-b081-7e90b872f3a0",
+					"modele": "Multiplier et diviser des fractions : cas 3"
+				},
+				{
+					"templateId": "fe74cce1-3e5a-45a9-85b2-19abcf35e196",
+					"modele": "Diviser des fractions avec des signes"
+				}
+			]
+		},
+		{
+			"content": "Calculer une expression avec plusieurs opérations sur des fractions",
+			"group_name": "Calculer avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "b26f2413-d682-44ec-a175-f3cc874a44ab",
+					"modele": "Méthode : expression avec des fractions, par où commencer ?"
+				},
+				{
+					"templateId": "a270c7aa-6760-443e-bc1f-647486c33565",
+					"modele": "Enchaîner des calculs de fractions"
+				},
+				{
+					"templateId": "fe9bd8f6-abfb-4af4-ac9f-689aee861dfb",
+					"modele": "Expression avec une division de fractions"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e4ce9977-80a3-4cd5-8bfe-75ee0a610c10",
+					"modele": "Calculer une expression avec des fractions en respectant les priorités : cas 1"
+				},
+				{
+					"templateId": "aba0cfc9-3be4-4afb-93a8-4a095d0a8598",
+					"modele": "Calculer une expression avec des fractions en respectant les priorités : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir le calcul qui résout un problème de fractions",
+			"group_name": "Problèmes avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "13c81b90-0035-4fa5-9160-76acd583e991",
+					"modele": "Méthode : quelle opération pour un problème de fractions"
+				},
+				{
+					"templateId": "077c297a-4f06-4ae4-b754-36a587464ebf",
+					"modele": "Méthode : fraction d'une fraction, quel calcul ?"
+				},
+				{
+					"templateId": "74a3e618-7b97-4336-8eeb-7c8dd2ff5d85",
+					"modele": "Méthode : quel calcul pour un problème de parts"
+				},
+				{
+					"templateId": "c848b5a4-e80a-4dea-a1d6-aafe90784872",
+					"modele": "Méthode : quel calcul pour un problème de fractions"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "079a0162-421f-470a-be62-882a161df6b5",
+					"modele": "Choisir le calcul d'un problème de fractions : cas 1"
+				},
+				{
+					"templateId": "dbbd2a43-7409-4f97-bbc6-b3e1ef9309d9",
+					"modele": "Choisir le calcul d'un problème de fractions : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une fraction d'une quantité ou d'une autre fraction",
+			"group_name": "Problèmes avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "a635df43-313d-47f7-a445-2020867ed2e4",
+					"modele": "Fraction d'une fraction"
+				},
+				{
+					"templateId": "eede19fb-a23a-4a94-af93-3f3163370155",
+					"modele": "Une partie d'une partie"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "996c8feb-4679-4097-abbb-a171aff23013",
+					"modele": "Calculer une fraction d'une quantité ou d'une fraction : cas 1"
+				},
+				{
+					"templateId": "c542e485-6068-4e89-abe5-17128b0a3df7",
+					"modele": "Calculer une fraction d'une quantité ou d'une fraction : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la fraction qui reste",
+			"group_name": "Problèmes avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "92d75bb7-6025-46bf-bc75-77cf5b933c18",
+					"modele": "Méthode : la fraction qui reste pour « les autres »"
+				},
+				{
+					"templateId": "ac63bdae-faee-48e1-9d89-e496d42b4844",
+					"modele": "Ce qui reste de la tarte"
+				},
+				{
+					"templateId": "5e29a5ed-3d0e-4cf2-8750-e73f781e9b8f",
+					"modele": "Problème : ce qui reste après trois parts"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5b4e87ce-b1c2-4604-bf7b-306c39851cde",
+					"modele": "Résoudre un problème avec des fractions : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème avec une fraction du reste",
+			"group_name": "Problèmes avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "845e4c44-55cf-441e-8ebb-c68eee11846d",
+					"modele": "Méthode : prendre une fraction du reste"
+				},
+				{
+					"templateId": "1764d709-57a0-45aa-bd29-c430454e95a5",
+					"modele": "Une partie, puis une partie du reste"
+				},
+				{
+					"templateId": "46b95c39-fc13-4e8d-a013-50799dbfd666",
+					"modele": "Problème : une fraction du reste"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1764d709-57a0-45aa-bd29-c430454e95a5",
+					"modele": "Une partie, puis une partie du reste"
+				},
+				{
+					"templateId": "ee2d3659-dbba-4687-8b00-8f4d41c0ee01",
+					"modele": "Résoudre un problème avec des fractions : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver une quantité quand on en connaît une fraction",
+			"group_name": "Problèmes avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "13c81b90-0035-4fa5-9160-76acd583e991",
+					"modele": "Méthode : quelle opération pour un problème de fractions"
+				},
+				{
+					"templateId": "74478dca-391f-4283-bb96-87ad30a3fd12",
+					"modele": "Méthode : les étapes pour retrouver une quantité"
+				},
+				{
+					"templateId": "0ba0fb3e-bfac-48ab-8663-52c25c4f0a91",
+					"modele": "Retrouver une quantité quand on en connaît une fraction : cas 1"
+				},
+				{
+					"templateId": "19f6f84c-acae-450d-8394-e96a04b565d6",
+					"modele": "Retrouver une quantité quand on en connaît une fraction : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0ba0fb3e-bfac-48ab-8663-52c25c4f0a91",
+					"modele": "Retrouver une quantité quand on en connaît une fraction : cas 1"
+				},
+				{
+					"templateId": "19f6f84c-acae-450d-8394-e96a04b565d6",
+					"modele": "Retrouver une quantité quand on en connaît une fraction : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver combien de parts on peut faire dans une quantité",
+			"group_name": "Problèmes avec des fractions",
+			"entrainer": [
+				{
+					"templateId": "91523a16-becf-429e-a638-792b350aa25a",
+					"modele": "Écrire la division qui donne le nombre de parts"
+				},
+				{
+					"templateId": "01f5f300-149a-465e-bb0b-671d00b69125",
+					"modele": "Trouver combien de parts on peut faire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "01f5f300-149a-465e-bb0b-671d00b69125",
+					"modele": "Trouver combien de parts on peut faire"
+				}
+			]
+		}
+	]
+}
