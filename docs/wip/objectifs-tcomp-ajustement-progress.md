@@ -10,11 +10,12 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs écrits et
-  contrôlés (specs, formules, photos de toutes les variations sur téléphone), mergés (#4919).
-- **Prochaine action** : David crée les 18 brouillons en prod (3 dossiers, simulation verte), puis commiter les `id`, migration de rangement et
-  migration des deux coups de pouce (`a6cc7712`, `860f59fc`, dossier `tcomp-objectifs-ajustement-publies`).
-- **En attente de David** : la création des 18 brouillons en prod.
+- **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs mergés (#4919) et
+  créés en brouillon en prod par David. Migrations `20261231000414` (coups de pouce de deux publiés) et `20261231000417`
+  (rangement des 18) écrites, revue de sécurité sans rien de bloquant.
+- **Prochaine action** : tests d'intégration des deux migrations, PR, merge, `db:migrate` ; puis relecture de David dans
+  `/dev/modeles`, publication, et étape 4 (`gen-objectifs.mts <racine> <sortie>`, déjà essayé : 24 objectifs, 18 neufs).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-rangement`.
 
@@ -194,3 +195,5 @@ Dans aucun paquet : `17f35a67` (mélange les n° 20 à 23), `50bf587d`, `68ee10e
   photographiées (énoncé et correction) et relues, 144 mesures de largeur sans débordement.
 - `tcomp-objectifs-ajustement-publies` : les deux modèles publiés, exportés de la prod, avec leur coup de pouce
   (`coups-de-pouce.py`). Pas encore appliqué en prod.
+- Étape 5, à proposer : `gen-objectifs.mts` met dans `seriesRemplacees` les 9 séries Applications et Problèmes, sauf celles des
+  déciles et du rapport interdécile (approfondissements sans objectif, elles restent).
