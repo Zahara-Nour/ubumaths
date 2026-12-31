@@ -11,8 +11,8 @@ status: étape 1 validée, étape 2 (paquets) en cours
 _Mis à jour le 2026-12-31._
 
 - **État** : relevé en prod fait, liste de 11 objectifs validée par David le 2026-12-31.
-- **Prochaine action** : étape 2 (paquets), groupe par groupe, en commençant par « Effectifs cumulés, médiane et quartiles ».
-- **En attente de David** : la validation des paquets du premier groupe (étape 2).
+- **Prochaine action** : étape 2 (paquets), groupe par groupe : le 1 est validé (12 modèles à créer), le 2 « Boîtes à moustaches » est proposé, puis « Avec le tableur ».
+- **En attente de David** : la validation des paquets du groupe 2 (étape 2).
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
 - **Worktree** : `../ubumaths-wt-objectifs-3e-statistiques`, branche `feat/objectifs-3e-statistiques`.
@@ -67,7 +67,7 @@ extrême (4e, dans « Préparation ») ; écart interquartile (2de).
 
 Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
 
-**Effectifs cumulés, médiane et quartiles : proposé le 2026-12-31, à valider.** 12 modèles à créer.
+**Effectifs cumulés, médiane et quartiles : validé par David le 2026-12-31.** 12 modèles à créer.
 
 1. Effectifs cumulés croissants
    - Me tester, à créer : O1a depuis un tableau, plusieurs cumuls à donner ; O1b depuis un diagramme en barres. Erreurs :
@@ -89,3 +89,23 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
 
 Écartés : `6acde723` (mêle 1 et 2 ; reste dans le Bilan) ; `7de4ad1d` et `80a36c86` (quartiles seulement, écrits pour la 2de,
 contexte de lycée) ; `82ba1365` (2de, sans contexte).
+
+**Boîtes à moustaches : proposé le 2026-12-31, à valider.** 9 modèles à créer.
+
+6. Lire une boîte
+   - Me tester, à créer : O6a médiane, Q1 et Q3 ensemble ; O6b l'étendue. Erreurs : repères échangés, bouts de la boîte pris
+     pour les bouts des moustaches.
+7. Part des valeurs entre deux repères
+   - M'entraîner : `8d89ae4e` (sélection par le premier quartile).
+   - Me tester, à créer : O7a le pourcentage (« environ ») ; O7b le nombre d'élèves, l'effectif total étant donné. Erreurs :
+     partie longue prise pour une partie nombreuse, une part comptée en trop ou en moins.
+8. Construire
+   - M'entraîner : `9a9026fc` (indicateurs, liste, tableau), `c2dec3b3` (les étapes).
+   - Me tester, à créer : O8a les cinq indicateurs donnés dans le désordre ; O8b une liste de valeurs ; O8c un tableau
+     d'effectifs.
+9. Comparer deux séries
+   - Me tester, à créer : O9a la plus grande médiane et la plus grande étendue ; O9b dans quelle classe au moins la moitié (ou
+     les trois quarts) des élèves ont 12 ou plus.
+
+Écartés : `1bd7378d` (mêle 6, 7, 9 et l'écart interquartile ; reste dans le Bilan, sa variation 5 est à en ôter à l'étape 5) ;
+`ed230d35` (cours) ; `b73677c8`, `adfcb8ae`, `7703f666` (2de ; les deux premiers demandent l'écart interquartile).
