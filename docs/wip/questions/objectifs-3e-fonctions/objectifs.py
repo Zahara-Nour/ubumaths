@@ -9,7 +9,7 @@ SERIES=[
     dict(id='ea44ec39-ea42-47c1-af78-b29ee058b88e',titre="3e · Une grandeur en fonction d'une autre · Problèmes"),
     dict(id='a0d0ebbe-30b4-4cc2-9466-fc24cb66428b',titre='3e · Structurer un programme · Algorithmes'),
 ]
-J=open('docs/wip/objectifs-3e-fonctions-progress.md').read()
+J=open('docs/archive/wip/objectifs-3e-fonctions-progress.md').read()
 ex={}
 for l in open('docs/wip/questions/objectifs-3e-fonctions/modeles-repris.txt').read().split('\n'):
     if l.strip():

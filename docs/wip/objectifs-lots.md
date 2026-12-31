@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 53 faits
+status: 111 chapitres, 54 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -82,7 +82,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `3e-puissances`                     | 3      | Écrire l'infiniment grand et petit : les puissances                                                | objectifs-3e-puissances (2026-12-31)   | `3-puissances` · `b2604d73`                           |
 | `3e-thales`                         | 3      | Calculer une longueur inaccessible : le théorème de Thalès                                         | objectifs-3e-thales (2026-12-31)       | `3-thales` · `983853af`                               |
 | `3e-calcul-litteral`                | 3      | Choisir la bonne écriture : développer et factoriser                                               | fait (#4959, 2026-12-31)               | `3-calcul-litteral` · `c2d943de`                      |
-| `3e-fonctions`                      | 3      | Décrire une dépendance : la notion de fonction                                                     | objectifs-3e-fonctions (2026-12-31)    | `3-fonctions` · `c6382096`                            |
+| `3e-fonctions`                      | 3      | Décrire une dépendance : la notion de fonction                                                     | fait (#4961, 2026-12-31)               | `3-fonctions` · `c6382096`                            |
 | `3e-statistiques`                   | 3      | Résumer une série : médiane et quartiles                                                           | objectifs-3e-statistiques (2026-12-31) | `3-statistiques` · `927de39e`                         |
 | `3e-fonctions-lineaires`            | 3      | Modéliser la proportionnalité : les fonctions linéaires                                            |                                        | `3-fonctions-lineaires` · `71427326`                  |
 | `3e-equations`                      | 3      | Trouver toutes les solutions : équations et inéquations                                            |                                        | `3-equations` · `d5d46267`                            |

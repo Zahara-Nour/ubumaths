@@ -106,6 +106,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   coefficients tirés, « −1x » et « 1t » passent les specs : écrire le cas 1 à part (`{{if:k==1|…}}`).
 - PR de plus de 20 000 lignes : `pnpm pr:merger` la refuse (HTTP 406) ; `gh pr merge <n> --merge` une fois la CI verte.
 - Tableau de relevés dans un énoncé : l'écrire en hauteur ; en largeur, la 4e valeur est cachée sur téléphone.
+- Tableau de valeurs d'une fonction, en largeur : quatre valeurs au plus avec des négatifs. Le mesurer :
+  `docs/wip/questions/objectifs-3e-fonctions/largeur-enonce.ts <port> <dossier>`.
 - Tableau d'effectifs dans un énoncé : le mettre en colonne ; en ligne, il est coupé à droite sur téléphone. Vérifier aussi
   les tableaux croisés à longs libellés.
 - Nuage dans un bloc `courbe` : chaque point de `points:` doit porter un nom (`A(2 ; 5)`).
@@ -149,13 +151,14 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Variable `i` réservée aussi (nombre complexe) : un tableau de cas `{{if:i==0|…}}` tombe toujours sur le dernier.
 - Bloc `barres` à lire à l'unité : `valeurs: oui`, sinon la hauteur est illisible ; au plus 7 bâtons, la dernière étiquette est coupée au-delà.
 - Escalier à construire (`construire 3`) : u₁, u₂, u₃ doivent rester bien séparés à l'écran (pente de 2/3 et u₀ loin du point
-  fixe). `docs/wip/questions/essai-du-lot.ts` joue ce geste au clavier, le bloc `associer`, et les
+  fixe). `docs/wip/questions/essai-du-lot.ts` joue ce geste au clavier, les points à placer, le bloc `associer`, et les
   signes et flèches d'un tableau de variations.
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.
 - Formule suivie de « . », « , » ou « : » en bout de ligne : la ponctuation passe seule à la ligne sur téléphone (V443) ; finir la phrase
   par un mot. Deux fractions dans une même colonne de coordonnées se chevauchent : une seule par vecteur.
 - Guillemet « » » seul en début de ligne sur téléphone : lier les guillemets à leur mot par une espace insécable
   (`docs/wip/questions/objectifs-2de-tableaux-croises/commun.py`).
+- Après une formule, l'espace insécable ne retient ni « € » ni « km » : écrire l'unité en lettres (« euros »).
 - Essai local refait après correction : `create-questions.ts --mettre-a-jour --publier`, sinon l'écran montre l'ancien texte.
 - Deux nombres autour de « : » dans une correction (« Exactement 4 : 3 échecs ») se lisent comme un rapport : écrire une phrase.
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
@@ -172,6 +175,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   plus récente → horodatage neuf (fichier et fixture), pour rester dans l'ordre.
 - Titre déjà pris à la même difficulté, même pour une autre année (modèle voisin de Tle spé) : `create-questions.ts` refuse tout
   le lot ; choisir un autre titre dès l'écriture.
+- Sessions en parallèle : deux migrations générées à la même seconde ont le même horodatage. Avant de commiter, comparer avec
+  `ls ../ubumaths*/supabase/migrations` ; collision → renommer le fichier, la fixture et l'horodatage écrit dedans.
 - `db:migrate` refusé (« inserted before the last migration ») : `pnpm db:migrate --dry-run --include-all`, vérifier que seule la
   nôtre est listée, puis `pnpm db:migrate --include-all`.
 - PR de migration : le pre-push réclame `base-de-donnees.md` ; mettre dans un commit `Doc-inchangée: migrations de contenu, ni schéma

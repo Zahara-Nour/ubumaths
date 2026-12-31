@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g5.py (objectifs de la notion de fonction, 3e).
 
-Paquets : docs/wip/objectifs-3e-fonctions-progress.md. Reprend les briques des objectifs de Seconde.
+Paquets : docs/archive/wip/objectifs-3e-fonctions-progress.md. Reprend les briques des objectifs de Seconde.
 """
 import os
 import sys

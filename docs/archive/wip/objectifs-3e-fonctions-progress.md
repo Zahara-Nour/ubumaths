@@ -1,26 +1,23 @@
 ---
 title: Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (3e)
 date: 2026-12-31
-status: étape 3, étape 4, 19 modèles publiés, fichier des 18 objectifs prêt à écrire
+status: terminé
 ---
 
 # Objectifs de `3e-fonctions`
 
 ## Reprendre ici
 
-- **État** : relecture validée par David et 19 modèles publiés en prod le 2026-12-31 (#4953). Le fichier des 18 objectifs,
-  `scripts/objectifs/chapitres/3-fonctions.json`, est simulé : 0 refus ; `sonde-ecritures --chapitre` : 0 refusée.
-- **Prochaine action** : une fois les deux commandes lancées par David, vérifier en base (18 objectifs, groupes, ordre, section,
-  cinq séries retirées, huit restantes) ; puis étape 6.
-- **En attente de David** (depuis le dépôt principal, dans cet ordre, `--fichier scripts/objectifs/chapitres/3-fonctions.json`) :
-  `creer-objectifs-chapitre.ts --publier`, puis `retirer-series-remplacees.ts --publier`. Retrait accordé le 2026-12-31 : les trois
-  Applications, « Une grandeur… · Problèmes » et « Structurer un programme · Algorithmes ».
-- **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
-  le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
-  découper ni à y retoucher sur place.
-- **Pièges du lot** : tableau d'énoncé en largeur, quatre valeurs au plus (à cinq, 15 px rognés ; mesure :
-  `largeur-enonce.ts`) ; après une formule, l'espace insécable ne retient ni « € » ni « km » : écrire l'unité en lettres.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions`, branche `feat/objectifs-3e-fonctions-fichier` (retiré au merge).
+**Chantier fini le 2026-12-31.** 19 modèles publiés (#4953), 18 objectifs en base, 5 séries en double retirées du modèle de
+chapitre (#4961), 8 séries restent ; le tout relu en base. Aucun worktree.
+
+- Aucune classe liée au modèle de chapitre, encore en brouillon.
+- `e678f1d0` (4e, « Formule, tableau et graphique ») ne sert plus dans ce chapitre ; `7c7b7593`, `6ad254b4` et `d820232a` ne
+  servent plus que dans le Bilan.
+- Non vus à l'écran : la page d'aperçu du chapitre avec ses objectifs, les coups de pouce et les messages des erreurs prévues.
+- Générateurs et outils du lot : `docs/wip/questions/objectifs-3e-fonctions/`.
+
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Le chapitre
 
