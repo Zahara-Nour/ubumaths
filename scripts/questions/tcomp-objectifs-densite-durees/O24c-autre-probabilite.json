@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-375"
+	},
+	"title": "Trouver une durée à partir d'une probabilité : cas 2",
+	"description": "Part d'appareils en panne, ou encore en marche, autre que la moitié.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La durée de vie $X$ d'un appareil, en années, suit la loi exponentielle de paramètre $\\lambda={{eval:k/100;d}}$.\n\nArrondis au centième. ${{p}}~\\%$ des appareils sont **en panne** au bout d'environ $?$ ans.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8|12|15|18|24"
+				},
+				{
+					"name": "p",
+					"expression": "5|10|20|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-ln(1-p/100)/(k/100);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-ln(1-(1-p/100))/(k/100)))/100}}",
+							"label": "Contraire",
+							"message": "Relis la phrase : cherche-t-on $P(X\\leqslant t)$ ou $P(X>t)$ ?"
+						},
+						{
+							"answer": "{{eval:round(100*(ln(1-p/100)/(k/100)))/100}}",
+							"label": "Signe",
+							"message": "Une durée est positive : ne perds pas le signe moins."
+						},
+						{
+							"answer": "{{eval:round(100*(-ln(1-p/100)*(k/100)))/100}}",
+							"label": "Multiplié par λ",
+							"message": "À la fin, on divise par $\\lambda$, on ne multiplie pas."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $t$ tel que $P(X\\leqslant t)={{eval:p/100;d}}$",
+					"$1-\\mathrm{e}^{-{{eval:k/100;d}}t}={{eval:p/100;d}}$, donc $\\mathrm{e}^{-{{eval:k/100;d}}t}={{eval:1-p/100;d}}$",
+					"$-{{eval:k/100;d}}t=\\ln({{eval:1-p/100;d}})$",
+					"$t=-\\dfrac{ \\ln({{eval:1-p/100;d}}) }{ {{eval:k/100;d}} }\\approx{{eval:-ln(1-p/100)/(k/100);a2}}$"
+				]
+			},
+			"hint": "Écris une équation d'inconnue $t$, puis utilise le logarithme."
+		},
+		{
+			"statement": "La durée de vie $X$ d'un appareil, en années, suit la loi exponentielle de paramètre $\\lambda={{eval:k/100;d}}$.\n\nArrondis au centième. ${{p}}~\\%$ des appareils fonctionnent **encore** au bout d'environ $?$ ans.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8|12|15|18|24"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|30|80|90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-ln(p/100)/(k/100);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-ln(1-(p/100))/(k/100)))/100}}",
+							"label": "Contraire",
+							"message": "Relis la phrase : cherche-t-on $P(X\\leqslant t)$ ou $P(X>t)$ ?"
+						},
+						{
+							"answer": "{{eval:round(100*(ln(p/100)/(k/100)))/100}}",
+							"label": "Signe",
+							"message": "Une durée est positive : ne perds pas le signe moins."
+						},
+						{
+							"answer": "{{eval:round(100*(-ln(p/100)*(k/100)))/100}}",
+							"label": "Multiplié par λ",
+							"message": "À la fin, on divise par $\\lambda$, on ne multiplie pas."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $t$ tel que $P(X>t)={{eval:p/100;d}}$",
+					"$\\mathrm{e}^{-{{eval:k/100;d}}t}={{eval:p/100;d}}$",
+					"$-{{eval:k/100;d}}t=\\ln({{eval:p/100;d}})$",
+					"$t=-\\dfrac{ \\ln({{eval:p/100;d}}) }{ {{eval:k/100;d}} }\\approx{{eval:-ln(p/100)/(k/100);a2}}$"
+				]
+			},
+			"hint": "Écris une équation d'inconnue $t$, puis utilise le logarithme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"p": "5"
+			},
+			"answers": ["0{,}34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"p": "5"
+			},
+			"answers": ["19{,}97"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : cherche-t-on $P(X\\leqslant t)$ ou $P \\left( X > t \\right)$ ?"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"p": "5"
+			},
+			"answers": ["-0{,}34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une durée est positive : ne perds pas le signe moins."
+			}
+		},
+		{
+			"description": "Multiplié par λ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"p": "5"
+			},
+			"answers": ["0{,}01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À la fin, on divise par $\\lambda$, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"p": "90"
+			},
+			"answers": ["0{,}70"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"p": "90"
+			},
+			"answers": ["15{,}35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : cherche-t-on $P(X\\leqslant t)$ ou $P \\left( X > t \\right)$ ?"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"p": "90"
+			},
+			"answers": ["-0{,}70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une durée est positive : ne perds pas le signe moins."
+			}
+		},
+		{
+			"description": "Multiplié par λ",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"p": "90"
+			},
+			"answers": ["0{,}02"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À la fin, on divise par $\\lambda$, on ne multiplie pas."
+			}
+		}
+	]
+}

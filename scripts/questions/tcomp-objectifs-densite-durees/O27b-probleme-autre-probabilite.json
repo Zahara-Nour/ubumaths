@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-315"
+	},
+	"title": "Problème de durée de vie : cas 2",
+	"description": "Une probabilité est donnée ; en calculer une autre.",
+	"grades": ["T_COMP"],
+	"level": 4,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La durée de vie d'une ampoule, en années, suit une loi exponentielle. Au bout de ${{s}}$ ans, ${{p}}~\\%$ des ampoules fonctionnent encore.\n\nArrondis au millième. La probabilité qu'une ampoule fonctionne **encore** au bout de ${{t}}$ ans est environ $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "60|70|75|80|85"
+				},
+				{
+					"name": "t",
+					"expression": "5..9"
+				}
+			],
+			"conditions": ["s != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p/100)^(t/s);a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-((p/100)^(t/s))))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*((p/100)*s/t))/1000}}",
+							"label": "Proportionnalité",
+							"message": "La probabilité n'est pas proportionnelle à la durée : cherche d'abord le paramètre de la loi."
+						},
+						{
+							"answer": "{{eval:round(1000*(exp(-(-ln((p/100))/s))))/1000}}",
+							"label": "Une seule année",
+							"message": "C'est la probabilité pour **une** année : multiplie $\\lambda$ par ${{t}}$ dans l'exposant."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{-{{s}}\\lambda}={{eval:p/100;d}}$, donc $\\lambda=-\\dfrac{ \\ln({{eval:p/100;d}}) }{ {{s}} }$",
+					"$P(X>{{t}})=\\mathrm{e}^{-{{t}}\\lambda}\\approx{{eval:(p/100)^(t/s);a3}}$"
+				]
+			},
+			"hint": "Commence par trouver le paramètre de la loi."
+		},
+		{
+			"statement": "La durée de vie d'une batterie, en années, suit une loi exponentielle. Au bout de ${{s}}$ ans, ${{p}}~\\%$ des batteries fonctionnent encore.\n\nArrondis au millième. La probabilité qu'une batterie tombe en panne **avant** ${{t}}$ ans est environ $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "60|70|75|80|85"
+				},
+				{
+					"name": "t",
+					"expression": "5..9"
+				}
+			],
+			"conditions": ["s != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(p/100)^(t/s);a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-(1-(p/100)^(t/s))))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(p/100))*t/s))/1000}}",
+							"label": "Proportionnalité",
+							"message": "La probabilité n'est pas proportionnelle à la durée : cherche d'abord le paramètre de la loi."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-exp(-(-ln((p/100))/s))))/1000}}",
+							"label": "Une seule année",
+							"message": "C'est la probabilité pour **une** année : multiplie $\\lambda$ par ${{t}}$ dans l'exposant."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{-{{s}}\\lambda}={{eval:p/100;d}}$, donc $\\lambda=-\\dfrac{ \\ln({{eval:p/100;d}}) }{ {{s}} }$",
+					"$P(X>{{t}})=\\mathrm{e}^{-{{t}}\\lambda}\\approx{{eval:(p/100)^(t/s);a3}}$",
+					"$P(X\\leqslant {{t}})=1-P(X>{{t}})\\approx{{eval:1-(p/100)^(t/s);a3}}$"
+				]
+			},
+			"hint": "Commence par trouver le paramètre de la loi."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "4",
+				"p": "75",
+				"t": "6"
+			},
+			"answers": ["0{,}650"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"s": "4",
+				"p": "75",
+				"t": "6"
+			},
+			"answers": ["0{,}350"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 0,
+			"variables": {
+				"s": "4",
+				"p": "75",
+				"t": "6"
+			},
+			"answers": ["0{,}500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité n'est pas proportionnelle à la durée : cherche d'abord le paramètre de la loi."
+			}
+		},
+		{
+			"description": "Une seule année",
+			"variationIndex": 0,
+			"variables": {
+				"s": "4",
+				"p": "75",
+				"t": "6"
+			},
+			"answers": ["0{,}931"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité pour **une** année : multiplie $\\lambda$ par $6$ dans l'exposant."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"p": "60",
+				"t": "6"
+			},
+			"answers": ["0{,}535"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"p": "60",
+				"t": "6"
+			},
+			"answers": ["0{,}465"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"p": "60",
+				"t": "6"
+			},
+			"answers": ["0{,}600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité n'est pas proportionnelle à la durée : cherche d'abord le paramètre de la loi."
+			}
+		},
+		{
+			"description": "Une seule année",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"p": "60",
+				"t": "6"
+			},
+			"answers": ["0{,}120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité pour **une** année : multiplie $\\lambda$ par $6$ dans l'exposant."
+			}
+		}
+	]
+}

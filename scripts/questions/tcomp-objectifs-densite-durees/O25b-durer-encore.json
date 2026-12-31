@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > absence de mémoire",
+		"point": "TCOMP-313"
+	},
+	"title": "Durer encore, sachant la durée déjà écoulée",
+	"description": "Situation concrète ; la probabilité conditionnelle n'est pas écrite.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La durée de vie d'une ampoule, en années, suit la loi exponentielle de paramètre $\\lambda={{eval:k/100;d}}$. Une ampoule fonctionne depuis ${{s}}$ ans.\n\nArrondis au millième. La probabilité qu'elle dure **encore plus de** ${{t}}$ ans est environ $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8|12|15|18|24"
+				},
+				{
+					"name": "s",
+					"expression": "2..7"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"s != t",
+				"(round(1000*(exp(-k*(s+t)/100)))/1000) != (round(1000*(1-(exp(-k*t/100))))/1000)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:exp(-k*t/100);a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(exp(-k*(s+t)/100)))/1000}}",
+							"label": "Depuis le départ",
+							"message": "Tu as compté depuis le départ : on sait déjà que les ${{s}}$ premières unités de temps sont passées."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(exp(-k*t/100))))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*(exp(-k*s/100)))/1000}}",
+							"label": "Durée passée",
+							"message": "C'est la probabilité d'avoir duré jusqu'ici : cela est déjà acquis."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi exponentielle est sans mémoire : la durée déjà écoulée ne compte pas.",
+					"On cherche la probabilité de durer plus de ${{t}}$, comme au départ.",
+					"$\\mathrm{e}^{-{{eval:k/100;d}}\\times {{t}}}\\approx{{eval:exp(-k*t/100);a3}}$"
+				]
+			},
+			"hint": "L'appareil a-t-il « vieilli » ? Que dit l'absence de mémoire ?"
+		},
+		{
+			"statement": "La durée de vie d'une batterie, en années, suit la loi exponentielle de paramètre $\\lambda={{eval:k/100;d}}$. Une batterie fonctionne depuis ${{s}}$ ans.\n\nArrondis au millième. La probabilité qu'elle tombe en panne **au cours des** ${{t}}$ **prochaines** années est environ $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8|12|15|18|24"
+				},
+				{
+					"name": "s",
+					"expression": "2..7"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"s != t",
+				"(round(1000*(1-exp(-k*(s+t)/100)))/1000) != (round(1000*(1-(1-exp(-k*t/100))))/1000)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-exp(-k*t/100);a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-exp(-k*(s+t)/100)))/1000}}",
+							"label": "Depuis le départ",
+							"message": "Tu as compté depuis le départ : on sait déjà que les ${{s}}$ premières unités de temps sont passées."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(1-exp(-k*t/100))))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*(exp(-k*s/100)))/1000}}",
+							"label": "Durée passée",
+							"message": "C'est la probabilité d'avoir duré jusqu'ici : cela est déjà acquis."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi exponentielle est sans mémoire : la durée déjà écoulée ne compte pas.",
+					"On cherche la probabilité de durer moins de ${{t}}$, comme au départ.",
+					"$1-\\mathrm{e}^{-{{eval:k/100;d}}\\times {{t}}}\\approx{{eval:1-exp(-k*t/100);a3}}$"
+				]
+			},
+			"hint": "L'appareil a-t-il « vieilli » ? Que dit l'absence de mémoire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"s": "7",
+				"t": "3"
+			},
+			"answers": ["0{,}787"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Depuis le départ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"s": "7",
+				"t": "3"
+			},
+			"answers": ["0{,}449"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté depuis le départ : on sait déjà que les $7$ premières unités de temps sont passées."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"s": "7",
+				"t": "3"
+			},
+			"answers": ["0{,}213"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Durée passée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"s": "7",
+				"t": "3"
+			},
+			"answers": ["0{,}571"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'avoir duré jusqu'ici : cela est déjà acquis."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["0{,}302"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Depuis le départ",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["0{,}451"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté depuis le départ : on sait déjà que les $2$ premières unités de temps sont passées."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["0{,}698"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Durée passée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["0{,}787"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'avoir duré jusqu'ici : cela est déjà acquis."
+			}
+		}
+	]
+}

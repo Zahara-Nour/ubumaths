@@ -119,7 +119,7 @@
 				},
 				{
 					"name": "b",
-					"expression": "6|9|12"
+					"expression": "6|12"
 				},
 				{
 					"name": "s",
@@ -274,7 +274,7 @@
 			"variationIndex": 2,
 			"variables": {
 				"r": "1",
-				"b": "12"
+				"b": "6"
 			},
 			"answers": ["\\frac{1}{2}"],
 			"expected": {
@@ -286,12 +286,12 @@
 			"variationIndex": 2,
 			"variables": {
 				"r": "1",
-				"b": "12"
+				"b": "6"
 			},
 			"answers": ["\\frac{3}{4}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est $F\\left( 8 \\right)$ : retranche $F\\left( 4 \\right)$, la probabilité d'être à gauche de $4$."
+				"expectedErrorMessage": "C'est $F\\left( 4 \\right)$ : retranche $F\\left( 2 \\right)$, la probabilité d'être à gauche de $2$."
 			}
 		},
 		{
@@ -299,12 +299,12 @@
 			"variationIndex": 2,
 			"variables": {
 				"r": "1",
-				"b": "12"
+				"b": "6"
 			},
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "On ne fait pas la somme : la probabilité est la différence $F\\left( 8 \\right) - F\\left( 4 \\right)$."
+				"expectedErrorMessage": "On ne fait pas la somme : la probabilité est la différence $F\\left( 4 \\right) - F\\left( 2 \\right)$."
 			}
 		},
 		{
@@ -312,7 +312,7 @@
 			"variationIndex": 2,
 			"variables": {
 				"r": "1",
-				"b": "12"
+				"b": "6"
 			},
 			"answers": ["-\\frac{1}{2}"],
 			"expected": {

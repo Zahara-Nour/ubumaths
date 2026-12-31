@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-375"
+	},
+	"title": "Écrire la fonction de répartition d'une loi exponentielle",
+	"description": "Paramètre entier ou décimal.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi exponentielle de paramètre $\\lambda={{n}}$. On note $F$ sa fonction de répartition.\n\nPour $x\\geqslant 0$, $F(x)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1-\\mathrm{e}^{-{{n}}x}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{-{{n}}x}",
+							"label": "Contraire",
+							"message": "C'est $P(X>x)$ : $F(x)=P(X\\leqslant x)$ doit valoir $0$ en $0$."
+						},
+						{
+							"answer": "{{n}}\\mathrm{e}^{-{{n}}x}",
+							"label": "Densité",
+							"message": "C'est la densité : $F(x)$ est l'aire sous la densité entre $0$ et $x$."
+						},
+						{
+							"answer": "1-\\mathrm{e}^{ {{n}}x}",
+							"label": "Signe",
+							"message": "L'exposant est négatif : $F(x)$ reste entre $0$ et $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F(x)=P(X\\leqslant x)=1-\\mathrm{e}^{-\\lambda x}$",
+					"$F(x)=1-\\mathrm{e}^{-{{n}}x}$, et $F(0)=0$"
+				]
+			},
+			"hint": "$F$ croît de $0$ vers $1$. Quelle expression vaut $0$ quand $x=0$ ?"
+		},
+		{
+			"statement": "$X$ suit la loi exponentielle de paramètre $\\lambda={{eval:k/10;d}}$. On note $F$ sa fonction de répartition.\n\nPour $x\\geqslant 0$, $F(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1-\\mathrm{e}^{-{{eval:k/10;d}}x}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{-{{eval:k/10;d}}x}",
+							"label": "Contraire",
+							"message": "C'est $P(X>x)$ : $F(x)=P(X\\leqslant x)$ doit valoir $0$ en $0$."
+						},
+						{
+							"answer": "{{eval:k/10;d}}\\mathrm{e}^{-{{eval:k/10;d}}x}",
+							"label": "Densité",
+							"message": "C'est la densité : $F(x)$ est l'aire sous la densité entre $0$ et $x$."
+						},
+						{
+							"answer": "1-\\mathrm{e}^{ {{eval:k/10;d}}x}",
+							"label": "Signe",
+							"message": "L'exposant est négatif : $F(x)$ reste entre $0$ et $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F(x)=P(X\\leqslant x)=1-\\mathrm{e}^{-\\lambda x}$",
+					"$F(x)=1-\\mathrm{e}^{-{{eval:k/10;d}}x}$, et $F(0)=0$"
+				]
+			},
+			"hint": "$F$ croît de $0$ vers $1$. Quelle expression vaut $0$ quand $x=0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["1-\\mathrm{e}^{-5x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["\\mathrm{e}^{-5x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > x \\right)$ : $F(x)=P(X\\leqslant x)$ doit valoir $0$ en $0$."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5\\mathrm{e}^{-5x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la densité : $F\\left( x \\right)$ est l'aire sous la densité entre $0$ et $x$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["1-\\mathrm{e}^{ 5x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : $F\\left( x \\right)$ reste entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1-\\mathrm{e}^{-0{,}5x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\mathrm{e}^{-0{,}5x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > x \\right)$ : $F(x)=P(X\\leqslant x)$ doit valoir $0$ en $0$."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["0{,}5\\mathrm{e}^{-0{,}5x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la densité : $F\\left( x \\right)$ est l'aire sous la densité entre $0$ et $x$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1-\\mathrm{e}^{ 0{,}5x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : $F\\left( x \\right)$ reste entre $0$ et $1$."
+			}
+		}
+	]
+}

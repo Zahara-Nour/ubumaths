@@ -1,0 +1,198 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-376"
+	},
+	"title": "Retrouver le paramètre à partir de la durée moyenne",
+	"description": "Situation concrète ; piège de λ égal à la durée moyenne.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La durée de vie d'une ampoule, en heures, suit une loi exponentielle. Une ampoule dure ${{m}}$ heures en moyenne.\n\nDonne la valeur exacte. Le paramètre de cette loi est $\\lambda=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "500|800|1000|1250|2000|2500"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/m;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m}}",
+							"label": "λ = E(X)",
+							"message": "Tu as confondu le paramètre et la durée moyenne : l'un est l'inverse de l'autre."
+						},
+						{
+							"answer": "{{eval:10/m}}",
+							"label": "Virgule",
+							"message": "Vérifie la place de la virgule : le paramètre fois la durée moyenne vaut $1$."
+						},
+						{
+							"answer": "{{eval:round(1000000*ln(2)/m)/1000000}}",
+							"label": "Durée médiane",
+							"message": "Le facteur $\\ln(2)$ sert pour la durée médiane, pas pour la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=\\dfrac{ 1 }{ \\lambda }={{m}}$",
+					"$\\lambda=\\dfrac{ 1 }{ {{m}} }={{eval:1/m;d}}$"
+				]
+			},
+			"hint": "Pour une loi exponentielle, $E(X)=\\dfrac{1}{\\lambda}$."
+		},
+		{
+			"statement": "Le temps qui sépare deux clients, en minutes, suit une loi exponentielle. Il s'écoule en moyenne ${{m}}$ minutes entre deux clients.\n\nDonne la valeur exacte. Le paramètre de cette loi est $\\lambda=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|4|5|8|10|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/m;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m}}",
+							"label": "λ = E(X)",
+							"message": "Tu as confondu le paramètre et la durée moyenne : l'un est l'inverse de l'autre."
+						},
+						{
+							"answer": "{{eval:10/m}}",
+							"label": "Virgule",
+							"message": "Vérifie la place de la virgule : le paramètre fois la durée moyenne vaut $1$."
+						},
+						{
+							"answer": "{{eval:round(1000000*ln(2)/m)/1000000}}",
+							"label": "Durée médiane",
+							"message": "Le facteur $\\ln(2)$ sert pour la durée médiane, pas pour la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=\\dfrac{ 1 }{ \\lambda }={{m}}$",
+					"$\\lambda=\\dfrac{ 1 }{ {{m}} }={{eval:1/m;d}}$"
+				]
+			},
+			"hint": "Pour une loi exponentielle, $E(X)=\\dfrac{1}{\\lambda}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "500"
+			},
+			"answers": ["0{,}002"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "λ = E(X)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "500"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu le paramètre et la durée moyenne : l'un est l'inverse de l'autre."
+			}
+		},
+		{
+			"description": "Virgule",
+			"variationIndex": 0,
+			"variables": {
+				"m": "500"
+			},
+			"answers": ["\\frac{1}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la place de la virgule : le paramètre fois la durée moyenne vaut $1$."
+			}
+		},
+		{
+			"description": "Durée médiane",
+			"variationIndex": 0,
+			"variables": {
+				"m": "500"
+			},
+			"answers": ["\\frac{693}{500000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $\\ln(2)$ sert pour la durée médiane, pas pour la moyenne."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "λ = E(X)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu le paramètre et la durée moyenne : l'un est l'inverse de l'autre."
+			}
+		},
+		{
+			"description": "Virgule",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la place de la virgule : le paramètre fois la durée moyenne vaut $1$."
+			}
+		},
+		{
+			"description": "Durée médiane",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\frac{173287}{500000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $\\ln(2)$ sert pour la durée médiane, pas pour la moyenne."
+			}
+		}
+	]
+}

@@ -1,0 +1,7 @@
+{
+	"Compare avec $\\lambda\\mathrm{e}^{-\\lambda x}$ : diviser par $8$, c'est multiplier par $\\dfrac{1}{ 8 }$.": "Compare avec $\\lambda\\mathrm{e}^{-\\lambda x}$ : diviser par $8$, c'est multiplier par $\\dfrac{1}{8}$.",
+	"C'est la fonction de répartition $F(x)$ : on demande la densité.": "C'est la fonction de répartition $F\\left( x \\right)$ : on demande la densité.",
+	"C'est $P(X>x)$ : $F(x)=P(X\\leqslant x)$ doit valoir $0$ en $0$.": "C'est $P \\left( X > x \\right)$ : $F(x)=P(X\\leqslant x)$ doit valoir $0$ en $0$.",
+	"C'est la densité : $F(x)$ est l'aire sous la densité entre $0$ et $x$.": "C'est la densité : $F\\left( x \\right)$ est l'aire sous la densité entre $0$ et $x$.",
+	"L'exposant est négatif : $F(x)$ reste entre $0$ et $1$.": "L'exposant est négatif : $F\\left( x \\right)$ reste entre $0$ et $1$."
+}

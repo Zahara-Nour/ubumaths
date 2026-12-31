@@ -1,0 +1,224 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-375"
+	},
+	"title": "Trouver une durée à partir d'une probabilité : entrainement",
+	"description": "P(X ≤ t) ou P(X > t) donnée, autre que 1/2.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi exponentielle de paramètre $\\lambda={{eval:k/100;d}}$.\n\nArrondis au centième. $P(X\\leqslant t)={{eval:p/100;d}}$ pour $t\\approx ?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "10|20|25|40"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|30|40|60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-ln(1-p/100)/(k/100);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-ln(1-(1-p/100))/(k/100)))/100}}",
+							"label": "Contraire",
+							"message": "Relis la phrase : cherche-t-on $P(X\\leqslant t)$ ou $P(X>t)$ ?"
+						},
+						{
+							"answer": "{{eval:round(100*(ln(1-p/100)/(k/100)))/100}}",
+							"label": "Signe",
+							"message": "Une durée est positive : ne perds pas le signe moins."
+						},
+						{
+							"answer": "{{eval:round(100*(-ln(1-p/100)*(k/100)))/100}}",
+							"label": "Multiplié par λ",
+							"message": "À la fin, on divise par $\\lambda$, on ne multiplie pas."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1-\\mathrm{e}^{-{{eval:k/100;d}}t}={{eval:p/100;d}}$, donc $\\mathrm{e}^{-{{eval:k/100;d}}t}={{eval:1-p/100;d}}$",
+					"$-{{eval:k/100;d}}t=\\ln({{eval:1-p/100;d}})$",
+					"$t=-\\dfrac{ \\ln({{eval:1-p/100;d}}) }{ {{eval:k/100;d}} }\\approx{{eval:-ln(1-p/100)/(k/100);a2}}$"
+				]
+			},
+			"hint": "Écris une équation d'inconnue $t$, puis utilise le logarithme."
+		},
+		{
+			"statement": "$X$ suit la loi exponentielle de paramètre $\\lambda={{eval:k/100;d}}$.\n\nArrondis au centième. $P(X>t)={{eval:p/100;d}}$ pour $t\\approx ?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "10|20|25|40"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|30|40|60|80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-ln(p/100)/(k/100);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-ln(1-(p/100))/(k/100)))/100}}",
+							"label": "Contraire",
+							"message": "Relis la phrase : cherche-t-on $P(X\\leqslant t)$ ou $P(X>t)$ ?"
+						},
+						{
+							"answer": "{{eval:round(100*(ln(p/100)/(k/100)))/100}}",
+							"label": "Signe",
+							"message": "Une durée est positive : ne perds pas le signe moins."
+						},
+						{
+							"answer": "{{eval:round(100*(-ln(p/100)*(k/100)))/100}}",
+							"label": "Multiplié par λ",
+							"message": "À la fin, on divise par $\\lambda$, on ne multiplie pas."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{-{{eval:k/100;d}}t}={{eval:p/100;d}}$",
+					"$-{{eval:k/100;d}}t=\\ln({{eval:p/100;d}})$",
+					"$t=-\\dfrac{ \\ln({{eval:p/100;d}}) }{ {{eval:k/100;d}} }\\approx{{eval:-ln(p/100)/(k/100);a2}}$"
+				]
+			},
+			"hint": "Écris une équation d'inconnue $t$, puis utilise le logarithme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "20",
+				"p": "30"
+			},
+			"answers": ["1{,}78"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "20",
+				"p": "30"
+			},
+			"answers": ["6{,}02"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : cherche-t-on $P(X\\leqslant t)$ ou $P \\left( X > t \\right)$ ?"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "20",
+				"p": "30"
+			},
+			"answers": ["-1{,}78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une durée est positive : ne perds pas le signe moins."
+			}
+		},
+		{
+			"description": "Multiplié par λ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "20",
+				"p": "30"
+			},
+			"answers": ["0{,}07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À la fin, on divise par $\\lambda$, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"p": "10"
+			},
+			"answers": ["23{,}03"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"p": "10"
+			},
+			"answers": ["1{,}05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : cherche-t-on $P(X\\leqslant t)$ ou $P \\left( X > t \\right)$ ?"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"p": "10"
+			},
+			"answers": ["-23{,}03"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une durée est positive : ne perds pas le signe moins."
+			}
+		},
+		{
+			"description": "Multiplié par λ",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"p": "10"
+			},
+			"answers": ["0{,}23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À la fin, on divise par $\\lambda$, on ne multiplie pas."
+			}
+		}
+	]
+}

@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-312"
+	},
+	"title": "Trouver le paramètre d'une loi exponentielle : cas 1",
+	"description": "Densité donnée par sa formule, parfois avec x/n dans l'exposant.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ a pour densité la fonction $f$ définie sur $[0\\,;+\\infty[$ par $f(x)=\\dfrac{ \\mathrm{e}^{-x/{{n}}} }{ {{n}} }$.\n\n$X$ suit la loi exponentielle de paramètre $\\lambda=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n}}",
+							"label": "Inverse",
+							"message": "C'est l'inverse du paramètre, c'est-à-dire l'espérance de $X$."
+						},
+						{
+							"answer": "{{eval:-1/n}}",
+							"label": "Signe",
+							"message": "Le paramètre est toujours positif : le signe moins fait partie de la formule."
+						},
+						{
+							"answer": "{{eval:1}}",
+							"label": "Coefficient de x",
+							"message": "Compare avec $\\lambda\\mathrm{e}^{-\\lambda x}$ : diviser par ${{n}}$, c'est multiplier par $\\dfrac{1}{ {{n}} }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par ${{n}}$, c'est multiplier par $\\dfrac{ 1 }{ {{n}} }$ : $f(x)=\\dfrac{ 1 }{ {{n}} }\\mathrm{e}^{-\\frac{1}{ {{n}} }x}$",
+					"On reconnaît $\\lambda\\mathrm{e}^{-\\lambda x}$ avec $\\lambda={{eval:1/n}}$"
+				]
+			},
+			"hint": "La densité s'écrit $f(x)=\\lambda\\mathrm{e}^{-\\lambda x}$ : compare terme à terme."
+		},
+		{
+			"statement": "$X$ a pour densité la fonction $f$ définie sur $[0\\,;+\\infty[$ par $f(x)={{eval:k/100;d}}\\mathrm{e}^{-{{eval:k/100;d}}x}$.\n\n$X$ suit la loi exponentielle de paramètre $\\lambda=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100/k}}",
+							"label": "Inverse",
+							"message": "C'est l'inverse du paramètre, c'est-à-dire l'espérance de $X$."
+						},
+						{
+							"answer": "{{eval:-k/100}}",
+							"label": "Signe",
+							"message": "Le paramètre est toujours positif : le signe moins fait partie de la formule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On reconnaît $\\lambda\\mathrm{e}^{-\\lambda x}$", "$\\lambda={{eval:k/100;d}}$"]
+			},
+			"hint": "La densité s'écrit $f(x)=\\lambda\\mathrm{e}^{-\\lambda x}$ : compare terme à terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'inverse du paramètre, c'est-à-dire l'espérance de $X$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["-\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le paramètre est toujours positif : le signe moins fait partie de la formule."
+			}
+		},
+		{
+			"description": "Coefficient de x",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec $\\lambda\\mathrm{e}^{-\\lambda x}$ : diviser par $8$, c'est multiplier par $\\dfrac{1}{8}$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "70"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "70"
+			},
+			"answers": ["\\frac{10}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'inverse du paramètre, c'est-à-dire l'espérance de $X$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "70"
+			},
+			"answers": ["-\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le paramètre est toujours positif : le signe moins fait partie de la formule."
+			}
+		}
+	]
+}
