@@ -8,12 +8,13 @@ status: en cours, étape 3
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30._
+_Mis à jour le 2026-12-31._
 
-- **État** : liste et paquets validés ; les 6 modèles neufs sont écrits et essayés en local, simulation verte en prod.
-- **Prochaine action** : une fois les brouillons créés par David (leurs `id` s'écrivent dans ce worktree), générer la migration de
-  rangement, ouvrir la PR (fichiers, ids et migration ensemble), merger, `db:migrate`, relecture dans `/dev/modeles`.
-- **En attente de David** : créer les 6 brouillons en prod (commande dans « Étape 3 »).
+- **État** : les 6 modèles neufs sont en prod, en brouillon ; leurs `id` et la migration de rangement
+  (`20261231000419`) sont dans la même PR.
+- **Prochaine action** : une fois la PR mergée, `db:migrate` depuis le dépôt principal (lister avant ce qui attend), puis donner à David
+  les adresses de relecture dans `/dev/modeles`, simuler `publier-lot.ts`. Ensuite l'étape 4.
+- **En attente de David** : rien avant la relecture.
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
@@ -208,5 +209,7 @@ factoriser), ni `056f5460`, `4711d0ab`, `7f3df268`, `f0d26ea3`, `10d80473` (croi
 - Contrôles : specs vertes ; 120 réponses de O11 et O22 recalculées sans les formules du générateur (`recalcul.py`) ; les 24
   variations vues au format iPhone, question et correction ; 48 mesures de largeur, rien ne dépasse ; une réponse juste et une fausse
   jouées à l'écran pour chaque modèle. `essai-du-lot.ts` sait maintenant remplir les signes et les flèches d'un tableau.
-- Création des brouillons en prod, par David, depuis le dépôt principal : `create-questions.ts --dir <chemin absolu> --publier` pour
-  chacun des trois dossiers.
+- Brouillons créés en prod par David le 2026-12-31 : O11 `8ea51154`, O16d `99db6bda`, O21d `79c2469c`, O21e `5e884521`,
+  O22c `b44b6d6b`, O22d `b9ece38d`.
+- Migration de rangement : question d'accès sans objet nouveau (ni règle, ni statut ne changent, un brouillon reste invisible des
+  élèves).
