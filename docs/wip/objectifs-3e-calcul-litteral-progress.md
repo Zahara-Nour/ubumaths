@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : étape 1 finie (21 objectifs validés) ; étape 2 en cours, groupe 1 validé, groupe « Développer » proposé.
+- **État** : étape 1 finie (21 objectifs validés) ; étape 2 en cours, groupes 1 et 2 validés, groupe « Factoriser » proposé.
 - **Prochaine action** : étape 2, proposer les deux paquets groupe par groupe.
-- **En attente de David** : les paquets du groupe « Développer ».
+- **En attente de David** : les paquets du groupe « Factoriser ».
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-calcul-litteral`, branche `feat/objectifs-3e-calcul-litteral`.
@@ -99,7 +99,7 @@ comptée à partir de 0)
 Dans aucun paquet : `df63e462`, `cd6f36e3` (vrai ou faux de cours), `08a3f943` (5e, couvert par `93a5f7a9`),
 `34e569e7` (2de).
 
-**Développer : proposé le 2026-12-31.** 8 modèles à créer.
+**Développer : validé par David le 2026-12-31.** 8 modèles à créer.
 
 7. Produit de deux parenthèses
    - M'entraîner : `62528060` (tableau), `1703620c` (que des +), `9fefb94c` (tous signes).
@@ -117,3 +117,24 @@ Dans aucun paquet : `df63e462`, `cd6f36e3` (vrai ou faux de cours), `08a3f943` (
 
 Dans aucun paquet : `2c1401ae`, `e5c75a82` (cartes de cours), `7017fb8b`, `9480a395` (vrai ou faux de cours), `839cc34b`
 (nombres fixes, reste dans la série Méthodes).
+
+**Factoriser : proposé le 2026-12-31.** 8 modèles à créer, 4 modèles de 2de repris.
+
+11. Facteur commun
+    - M'entraîner : `2120ce5f` (4e), `c86f2b5e`, `50b73c29`, `dcaabf69`.
+    - Me tester, à créer : 6x² − 9x ; (x + 3)(2x − 1) + (x + 3)(x + 5) ; (2x − 1)(x + 4) − (2x − 1)(3x − 2), signes après
+      le − ; (x + 2)² + (x + 2)(3x − 1), carré ; (x + 3)(2x + 5) + (x + 3), le 1 oublié.
+12. Différence de deux carrés
+    - M'entraîner : `ff8082bd`, `ff9bb2fb`.
+    - Me tester, à créer : un modèle, 9x² − 25 et 16 − 9x² en variations.
+13. Expression comme x² + 6x + 9
+    - M'entraîner : `eef988e6`, `60720d45`.
+    - Me tester, à créer : factoriser 9x² + 12x + 4 ou x² − 10x + 25 (variations) ; cocher, parmi quatre expressions, celles
+      qui sont le carré d'une somme ou d'une différence (piège : x² + 6x + 4).
+14. Choisir la méthode
+    - M'entraîner : `70b88da1`, `1ea30a49` (2de).
+    - Me tester, rien à créer, les quatre modèles de 2de, mêmes quatre choix : `3db7c66c` (facteur commun), `449c5001`
+      (deux carrés ; v1 est (x + 2)² − 9), `d8ff76a3` (carré), `36952adc` (aucune).
+
+Dans aucun paquet : `0bac8c02` (carte), `1708007c` (vrai ou faux de cours), `d7f2568a`, `11607586`, `dac2e771` (4e, plus
+simples que `2120ce5f`), `59ab65d6` (prolongement).
