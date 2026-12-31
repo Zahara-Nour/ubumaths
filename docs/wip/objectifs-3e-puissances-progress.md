@@ -9,7 +9,7 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 validée (21 objectifs) ; étape 2 : paquets du groupe 1 sur 4 validés.
-- **Prochaine action** : étape 2, les paquets du groupe « Calculer avec des puissances ».
+- **Prochaine action** : étape 2, après l’accord de David, les paquets de « Notation scientifique » ; à valider, ceux du groupe « Calculer avec des puissances ».
 - **En attente de David** : la validation des paquets « Calculer avec des puissances ».
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
@@ -103,3 +103,35 @@ Sans `3` dans leurs niveaux : `2d8e7948` (4e), `f6d63dfa` (2de).
 
 Écartés : `15368b02` (mêle 1 et 3, et sert en 2de ; reste dans les Bilans) ; `747d5773` (2de, mêle entiers, décimaux et
 fractions).
+
+**Calculer avec des puissances : proposé le 2026-12-31, à valider.** 11 modèles à créer.
+
+6. Multiplier des puissances d'un même nombre
+   - M'entraîner : `27d0361f` (exposants positifs), `5b627bb7`, `bb9cff7b`, et les deux modèles neufs.
+   - Me tester, à créer, puissance entière à écrire : deux exposants dont un négatif (3⁵ × 3⁻² ; erreurs : 3⁻¹⁰, 9³) ; un
+     facteur sans exposant (5 × 5⁻³ ; erreur : 5⁻³).
+7. Diviser des puissances d'un même nombre
+   - M'entraîner : `8b213d74`, `743c0809`, `18761148`, et les deux modèles neufs.
+   - Me tester, à créer : exposants positifs, résultat d'exposant parfois négatif (2³/2⁷ ; erreur : 2⁴) ; exposant négatif
+     au dénominateur (3⁴/3⁻² ; erreur : 3²).
+8. Multiplier des puissances de même exposant
+   - M'entraîner : `2e9b26b0`, `58e55361`, et les deux modèles neufs.
+   - Me tester, à créer : écrire une seule puissance (2⁵ × 3⁵ ; erreurs : 6¹⁰, 5⁵) ; calculer sans calculatrice
+     (2⁴ × 5⁴, 4³ × 25³).
+9. Calcul plus long, une seule puissance
+   - M'entraîner : `69b33e85`, `8ac99be4`, `dc68386c`, et les deux modèles neufs.
+   - Me tester, à créer : produit et quotient ((3⁵ × 3⁻²)/3⁴) ; un nombre à écrire d'abord comme une puissance
+     ((2⁵ × 8)/2⁴).
+10. Choisir la règle
+    - M'entraîner : `78029184`, `31f959ed`, et le modèle neuf.
+    - Me tester, à créer : associer quatre calculs tirés au sort à « ajouter les exposants », « soustraire les exposants »,
+      « multiplier les bases », « aucune règle » (2³ + 2⁵, 2³ × 3²).
+11. Expression qui mélange des puissances et d'autres opérations
+    - M'entraîner : `9d9b2301`, `fbb2d0da`, et les deux modèles neufs.
+    - Me tester, à créer : priorités (3 + 2 × (−3)² ; erreur : calculer 2 × (−3) d'abord) ; exposant négatif ou nul
+      (6 × 2⁻¹ + 5⁰).
+
+Sans `3` dans leurs niveaux : `27d0361f`, `2e9b26b0` (4e), `9d9b2301` (5e), `fbb2d0da` (2de).
+
+Écartés : `1db08bdc` (fait double emploi avec `743c0809`) ; `d27844d5`, `bfcb17aa`, `634b55b8` (2de ; les modèles neufs
+couvrent ces cas). Valeur d'une expression littérale : laissée au chapitre de calcul littéral.
