@@ -846,7 +846,10 @@ export function readSauvegarde(value: unknown, status: number | null): Step<Sauv
 	}
 	return {
 		ok: false,
-		failure: `aucun résultat (${status === null ? 'arrêtée au délai' : `code ${status}`})`
+		failure:
+			status === null
+				? 'aucun résultat (arrêtée au délai) ; si la répétition tournait, la pile de test contient peut-être les données restaurées : pnpm db:test:reset'
+				: `aucun résultat (code ${status})`
 	};
 }
 

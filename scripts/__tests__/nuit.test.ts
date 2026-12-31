@@ -452,7 +452,8 @@ describe('sauvegarde de la base : la première étape de la nuit', () => {
 		});
 		expect(readSauvegarde(null, null)).toEqual({
 			ok: false,
-			failure: 'aucun résultat (arrêtée au délai)'
+			failure:
+				'aucun résultat (arrêtée au délai) ; si la répétition tournait, la pile de test contient peut-être les données restaurées : pnpm db:test:reset'
 		});
 		expect(readSauvegarde({ ok: true, lignes: ['a'] }, 1)).toEqual({
 			ok: false,

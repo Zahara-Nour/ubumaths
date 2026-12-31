@@ -265,7 +265,10 @@ _Vérifié le 2026-12-08._
   mini du responsable de traitement (disque chiffré, mot de passe dans son trousseau), gardée
   30 jours ; répétition de restauration chaque semaine
   ([sauvegarde-de-nuit.md](../../pratiques/sauvegarde-de-nuit.md)). Aucune sauvegarde côté Supabase
-  (offre gratuite). Limite connue : une seule copie, sur une seule machine.
+  (offre gratuite). Limites connues : une seule copie, sur une seule machine ; le chiffrement protège
+  une copie sortie de la machine, pas une compromission du compte de la machine (le mot de passe
+  se lit dans le trousseau sans invite) ; pendant la répétition, la base de test est fermée au
+  réseau avant de recevoir les données (mots de passe aléatoires, services arrêtés).
 - **Journalisation** : `audit_logs` trace les écritures (insertion, modification, suppression), pas
   les lectures, gardé 60 jours ; logs d'accès de Vercel et Supabase (non vérifié le 2026-12-08).
 - **Signalement** d'un message du chat : menu « ⋮ » → « Signaler » (motif + détails), traité par

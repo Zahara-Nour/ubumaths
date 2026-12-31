@@ -200,7 +200,7 @@ const FAILLES_BRANCH = 'chore/failles-';
 /** Téléchargement de navigateurs après une montée de Playwright (~100 Mo chacun). */
 const BROWSERS_MINUTES = 15;
 /** Sauvegarde de la base, et sa répétition de restauration une fois par semaine. */
-const SAUVEGARDE_MINUTES = 90;
+const SAUVEGARDE_MINUTES = 150;
 const USAGE = 'Usage : pnpm nuit [--lancer [--essai]]';
 
 // ============================================================================

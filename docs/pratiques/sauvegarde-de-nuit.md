@@ -16,7 +16,7 @@ verifie: 2026-12-31
 ```bash
 pnpm sauvegarde                     # l'état : sauvegardes gardées, dernière répétition
 pnpm sauvegarde --lancer            # la sauvegarde du jour (ce que la tâche de nuit lance)
-pnpm sauvegarde --lancer --essai    # tout le parcours, dans un dossier d'essai effacé à la fin
+pnpm sauvegarde --lancer --essai    # tout le parcours sur la base LOCALE, dossier d'essai effacé à la fin
 pnpm sauvegarde repeter             # rejoue la répétition sur la dernière sauvegarde
 ```
 
@@ -34,16 +34,16 @@ copie complète de la base du site et la range, chiffrée, dans un dossier daté
 - la liste des tâches automatiques de la base et celle des migrations déjà jouées ;
 - tous les fichiers déposés (images des questions et des exercices, documents de chapitre…).
 
-Elle ne fait que **lire** le site en ligne, jamais écrire. Rien n'est écrit en clair sur le disque :
+Elle ne fait que **lire** le site en ligne, jamais écrire. Aucun fichier en clair n'est gardé :
 tout est chiffré au fil de la lecture.
 
 Avant d'être gardée, la sauvegarde est **contrôlée** : elle doit contenir des comptes et des
 profils, et ne pas avoir fondu depuis la veille. Les sauvegardes de plus de 30 jours sont ensuite
 supprimées.
 
-Une fois par semaine, la nuit fait en plus une **répétition** : elle remet la sauvegarde dans la
-base de test du Mac mini, compte les lignes de chaque table, les compare à celles de la sauvegarde,
-puis reconstruit la base de test de zéro. Une sauvegarde qu'on n'a jamais restaurée ne prouve rien.
+Une fois par semaine, la nuit fait en plus une **répétition** : elle ferme la base de test du Mac
+mini au réseau, y remet la sauvegarde, compte les lignes de chaque table, les compare à celles de la
+sauvegarde, puis reconstruit la base de test de zéro. Une sauvegarde qu'on n'a jamais restaurée ne prouve rien.
 
 Exemple : l'essai du 2026-12-31 sur les vraies données a pris 2 min 38. 99 comptes, 314 tables,
 104 104 lignes et 409 fichiers ont été sauvegardés (64 Mo chiffrés), puis 313 tables ont été
@@ -65,8 +65,8 @@ retrouvées à l'identique dans la base de test. La 314ᵉ, une table technique 
 
 - ne lit jamais le contenu d'une sauvegarde et ne recopie aucun fichier hors de son dossier : ce
   sont les données d'élèves mineurs ;
-- essaie un changement par `SAUVEGARDE_SOURCE=local pnpm sauvegarde --lancer --essai`, qui
-  sauvegarde la base locale de dev, jamais par une vraie sauvegarde ;
+- essaie un changement par `pnpm sauvegarde --lancer --essai`, qui sauvegarde la base locale de
+  dev ; `--essai --prod` lit les vraies données et ne se lance que pour une raison dite à David ;
 - ne touche pas au dossier `~/Sauvegardes/chiphre/`.
 
 ### Les décisions et pourquoi
@@ -80,18 +80,29 @@ retrouvées à l'identique dans la base de test. La 314ᵉ, une table technique 
   [politique de confidentialité](<../../src/routes/(public)/legal/confidentialite/+page.svelte>) (§ 7).
 - **La sauvegarde en premier dans la nuit** : les tests à l'écran durent des heures et ont déjà tué
   des nuits ; une nuit qui meurt ensuite a quand même sa sauvegarde.
-- **Le ménage seulement après une sauvegarde saine** : tant que la sauvegarde échoue ou paraît
-  vide, les anciennes restent, même au-delà de 30 jours. Ce sont peut-être les seules bonnes.
+- **Le ménage seulement après une sauvegarde saine, et une répétition réussie** : tant que la
+  sauvegarde échoue, paraît vide ou ne se restaure pas, les anciennes restent, même au-delà de
+  30 jours. Ce sont peut-être les seules bonnes.
 - **Une sauvegarde suspecte est gardée, pas jetée** : après un effacement voulu (purge de fin
   d'année), c'est elle qui devient la référence de la nuit suivante, sans geste de plus.
 - **La répétition dans la base de test existante** (David, 2026-12-31) : aucun service de plus sur
   une machine déjà chargée la nuit. Les données réelles y passent quelques minutes, puis la base est
   reconstruite de zéro.
+- **La base de test est fermée au réseau avant de recevoir les données** (audit de sécurité du
+  2026-12-31) : comme toute pile Supabase locale, elle publie son port sur toutes les interfaces de
+  la machine, avec les identifiants par défaut de Supabase. La répétition arrête ses services, change tous ses mots de passe pour un mot de
+  passe tiré au hasard, puis vérifie que l'ancien est refusé ; sinon elle ne restaure rien.
 
 ### Ce qu'on pourrait améliorer
 
 - **Une seule copie, sur une seule machine** : Mac mini volé ou en panne, les sauvegardes et leur mot
   de passe sont perdus ensemble.
+- **Le chiffrement protège une copie qui sortirait de la machine, pas un compte piraté** : tout
+  programme lancé par David sur le Mac mini peut lire le mot de passe dans le trousseau sans
+  qu'aucune fenêtre ne le demande.
+- **Pendant la lecture, la base passe en clair par le journal de Docker** : la commande de Supabase
+  lit la base depuis un conteneur, retiré à la fin avec son journal. Ce n'est pas un fichier gardé,
+  mais ce n'est pas « jamais sur le disque ».
 - **La restauration sur le site en ligne n'a pas encore sa commande** ni sa fiche pas à pas
   (maintenance, changement de toutes les clés, restauration, vérification, déclaration à la CNIL) :
   suite du chantier. La répétition prouve que la sauvegarde se restaure dans une base locale, pas
@@ -169,26 +180,40 @@ ménage n'est pas fait, la répétition non plus, et la nuit est en panne.
 
 ## Le ménage
 
-Après une sauvegarde saine, les dossiers datés de **30 jours et plus** sont supprimés
-(`dossiersPerimes`) : avec une sauvegarde par nuit, il en reste 30. Rien d'autre n'est touché dans
-le dossier.
+Après une sauvegarde saine, et après la répétition quand elle est due, les dossiers datés de
+**30 jours et plus** sont supprimés (`dossiersPerimes`) : avec une sauvegarde par nuit, il en reste 30. Rien d'autre n'est touché dans le dossier. Pas de ménage tant que la dernière répétition jouée a
+échoué (`menagePermis`) ; elle est alors rejouée dès la nuit suivante.
 
 ## La répétition de restauration
 
 Due quand la dernière réussie a 7 jours (`repetitionDue`), jouée juste après la sauvegarde :
 
-1. `scripts/pile-de-test.sh lancer …` prend le verrou `supabase-test` et prépare la pile de test.
+1. Un marqueur `repetition-en-cours` est posé dans le dossier des sauvegardes. Il n'est retiré
+   qu'une fois la pile reconstruite : s'il est encore là au lancement suivant (nuit tuée au délai,
+   redémarrage), la pile est reconstruite avant tout, et le bilan le dit.
+2. `scripts/pile-de-test.sh lancer …` prend le verrou `supabase-test` et prépare la pile de test.
    Verrou pris par une autre session : la répétition est **reportée** à la nuit suivante ; au bout
    de 14 jours sans répétition, c'est une panne.
-2. L'empreinte de la pile est effacée **d'abord** : même si la commande est tuée ensuite, la pile
-   sera reconstruite de zéro à son prochain usage.
 3. Les empreintes des fichiers chiffrés sont comparées au manifeste.
-4. Dans un seul `psql` (`ON_ERROR_STOP`, rôle `postgres`, comme en prod) : `public` remis à nu, la
+4. **La pile est fermée** (`fermerLaPile`) : son empreinte est effacée (elle sera reconstruite de
+   zéro à son prochain usage, même si la commande est tuée ensuite), tous ses conteneurs sauf la
+   base sont arrêtés, chaque rôle qui peut se connecter reçoit un mot de passe aléatoire jamais
+   écrit, les connexions ouvertes sont coupées, et une connexion avec le mot de passe connu doit
+   être **refusée**. Tout le reste passe par `docker exec`, sans port ni mot de passe.
+5. Dans un seul `psql` (`ON_ERROR_STOP`, rôle `postgres`, comme en prod) : `public` remis à nu, la
    structure, les objets hors `public`, les tables hors `public` vidées, puis les données.
-5. Les lignes de chaque table sont comptées et comparées (`ecarts`), ainsi que le nombre de
+6. Les lignes de chaque table sont comptées et comparées (`ecarts`), ainsi que le nombre de
    déclencheurs et de règles d'accès, de fichiers par compartiment, de tâches et de migrations.
-6. La pile de test est **reconstruite de zéro** (`pile-de-test.sh reset`, six essais). Si elle ne
+7. La pile de test est **reconstruite de zéro** (`pile-de-test.sh reset`, six essais). Si elle ne
    l'est pas, le bilan le dit : elle contient encore les données restaurées, `pnpm db:test:reset`.
+
+Preuve du 2026-12-31 : une sonde a interrogé la base de test par l'adresse Wi-Fi du Mac mini,
+chaque seconde, pendant une répétition sur la prod. Elle a vu les 3 comptes de test avant, un mot
+de passe refusé pendant la restauration, puis de nouveau les 3 comptes de test : jamais les 99
+comptes restaurés.
+
+Le mot de passe du chiffrement est relu par la restauration elle-même (trousseau ; fichier du
+dossier d'essai pour un essai) : il ne traverse pas les autres commandes de la pile.
 
 Deux adaptations, trouvées à l'essai sur la base d'aujourd'hui :
 
@@ -198,13 +223,14 @@ Deux adaptations, trouvées à l'essai sur la base d'aujourd'hui :
   (`tablesIncompatibles` : table absente, ou colonne de la prod inconnue ici) ; le bilan la nomme.
   Sauf `auth.users` et `auth.identities` : sans les comptes, la répétition est un échec.
 
-Les messages d'erreur de `psql` ne gardent que leur ligne `ERROR` : les lignes `DETAIL` et `CONTEXT`
-citent les données de la ligne fautive.
+Les messages d'erreur de `psql` ne gardent que leur ligne `ERROR`, sans la valeur qu'elle cite
+(`masquerLaValeur`) : les lignes `DETAIL` et `CONTEXT`, et la fin de certaines lignes `ERROR`,
+portent les données de la ligne fautive.
 
 ## Dans la tâche de nuit
 
 La nuit lance `pnpm sauvegarde --lancer --json=…` depuis le dépôt principal, avant de préparer son
-worktree, avec un délai de 90 minutes, et relit le résultat (`readSauvegarde`,
+worktree, avec un délai de 150 minutes (plus long que la somme des délais internes de la commande), et relit le résultat (`readSauvegarde`,
 `scripts/nuit/logique.ts`). Le bilan :
 
 ```
@@ -219,14 +245,15 @@ les 7 jours. Le message dit combien de rouges, jamais quoi. La sauvegarde n'est 
 ## Essayer
 
 ```bash
-SAUVEGARDE_SOURCE=local SAUVEGARDE_DOSSIER=/chemin/d/essai pnpm sauvegarde --lancer --essai
+SAUVEGARDE_DOSSIER=/chemin/d/essai pnpm sauvegarde --lancer --essai
 ```
 
-`--essai` : mot de passe tiré au hasard et jamais écrit, dossier `essai-…` effacé à la fin,
-répétition toujours jouée, ni ménage ni trace dans `repetitions.json`. `SAUVEGARDE_SOURCE=local` :
-la base locale de dev et son stockage (`.env.local`) à la place de la prod. `SAUVEGARDE_DOSSIER` : un
-autre dossier que `~/Sauvegardes/chiphre`. Sans `SAUVEGARDE_SOURCE`, un essai lit la prod : c'est
-l'essai du 2026-12-31.
+`--essai` : la **base locale de dev** et son stockage (`.env.local`), un mot de passe tiré au hasard
+(gardé dans le dossier d'essai, effacé avec lui), un dossier `essai-…` effacé à la fin, la
+répétition toujours jouée, ni ménage ni trace dans `repetitions.json`. `--essai --prod` : le même
+parcours sur les vraies données, comme l'essai du 2026-12-31. `SAUVEGARDE_DOSSIER` : un autre dossier
+que `~/Sauvegardes/chiphre`. Une seule sauvegarde à la fois (fichier `verrou`) : un essai lancé
+pendant la nuit est refusé.
 
 Code : `scripts/sauvegarde/` (`regles.ts` décide, `index.ts` lit, chiffre et écrit ; lus par le
 typecheck), tests `scripts/__tests__/sauvegarde.test.ts` (règles) et `scripts/__tests__/nuit.test.ts`

@@ -67,7 +67,7 @@ export interface Resultat {
 
 export type Args =
 	| { commande: 'etat' }
-	| { commande: 'lancer'; essai: boolean; json: string | null }
+	| { commande: 'lancer'; essai: boolean; prod: boolean; json: string | null }
 	| { commande: 'repeter' }
 	| { commande: 'dans-la-pile'; dossier: string };
 
@@ -322,7 +322,10 @@ export function controler(m: Manifeste, precedent: Manifeste | null): string[] {
 }
 
 export function estUnJour(nom: string): boolean {
-	return JOUR.test(nom) && !Number.isNaN(Date.parse(nom));
+	if (!JOUR.test(nom)) return false;
+	const instant = Date.parse(nom);
+	// `Date.parse('2026-02-30')` rend le 2 mars : un jour n'est bon que s'il se relit à l'identique.
+	return !Number.isNaN(instant) && new Date(instant).toISOString().slice(0, 10) === nom;
 }
 
 function joursEntre(de: string, a: string): number {
@@ -343,10 +346,37 @@ export function dernierJour(noms: readonly string[], avant?: string): string | n
 	return jours.at(-1) ?? null;
 }
 
-/** Une répétition est due quand la dernière réussie a 7 jours au moins (ou qu'il n'y en a pas). */
+/**
+ * Une répétition est due quand la dernière réussie a 7 jours au moins (ou qu'il n'y en a pas), et
+ * dès la nuit suivante quand la dernière a échoué.
+ */
 export function repetitionDue(repetitions: readonly Repetition[], aujourdhui: string): boolean {
 	const reussie = derniereReussie(repetitions);
-	return reussie === null || joursEntre(reussie, aujourdhui) >= JOURS_ENTRE_REPETITIONS;
+	return (
+		!menagePermis(repetitions) ||
+		reussie === null ||
+		joursEntre(reussie, aujourdhui) >= JOURS_ENTRE_REPETITIONS
+	);
+}
+
+/**
+ * Le ménage n'est fait que si la dernière répétition jouée a réussi (ou qu'aucune n'a encore été
+ * jouée) : tant que les sauvegardes récentes ne se restaurent pas, les anciennes restent.
+ */
+export function menagePermis(repetitions: readonly Repetition[]): boolean {
+	const derniere = [...repetitions].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+	return derniere === undefined || derniere.ok;
+}
+
+/**
+ * Un message d'erreur de Postgres sans la valeur qu'il cite : `invalid input syntax for type
+ * uuid: "…"` porte une donnée de la ligne fautive. Les noms (`column "x" of relation "y"`) restent.
+ */
+export function masquerLaValeur(ligne: string): string {
+	return ligne
+		.trim()
+		.replace(/: ".*$/, ' : (valeur masquée)')
+		.slice(0, 300);
 }
 
 /** Répétition reportée (pile de test occupée) : une panne seulement quand le retard dure. */
@@ -433,8 +463,15 @@ export function tablesIncompatibles(
 		.sort();
 }
 
-export function sqlDeComptage(table: string): string {
-	return `select count(*)::bigint as n from ${nomSql(table)}`;
+/** Une seule requête qui compte les lignes de chaque table : `nom`, `n`. */
+export function sqlDeComptages(tables: readonly string[]): string {
+	if (tables.length === 0) return `select null::text as nom, 0 as n where false`;
+	return tables
+		.map(
+			(table) =>
+				`select '${table.replaceAll("'", "''")}' as nom, (select count(*) from ${nomSql(table)}) as n`
+		)
+		.join('\nunion all\n');
 }
 
 /**
@@ -588,12 +625,16 @@ export function lireLesArguments(args: readonly string[]): Args | null {
 	}
 	if (premier !== '--lancer') return null;
 	let essai = false;
+	let prod = false;
 	let json: string | null = null;
 	for (const arg of reste) {
 		if (arg === '--essai') essai = true;
+		else if (arg === '--prod') prod = true;
 		else if (arg.startsWith('--json=') && arg.length > '--json='.length) {
 			json = arg.slice('--json='.length);
 		} else return null;
 	}
-	return { commande: 'lancer', essai, json };
+	// `--prod` ne vaut que pour un essai : la vraie sauvegarde lit toujours la prod.
+	if (prod && !essai) return null;
+	return { commande: 'lancer', essai, prod, json };
 }

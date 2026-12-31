@@ -63,6 +63,8 @@ import {
 	lignesDeRequete,
 	lireLesArguments,
 	lireLesRepetitions,
+	masquerLaValeur,
+	menagePermis,
 	phraseDeReussite,
 	repetitionDue,
 	repetitionEnRetard,
@@ -73,7 +75,7 @@ import {
 	SQL_TACHES,
 	SQL_TACHES_PRESENTES,
 	sqlAvantLesDonnees,
-	sqlDeComptage,
+	sqlDeComptages,
 	tablesIncompatibles,
 	tablesVides,
 	type Compartiment,
@@ -102,7 +104,7 @@ const ICI = dirname(fileURLToPath(import.meta.url));
 const CODE = resolve(ICI, '../..');
 const RACINE = process.env.SAUVEGARDE_DOSSIER ?? join(homedir(), 'Sauvegardes/chiphre');
 /** `local` : la base de dev du poste, pour essayer sans lire la prod. */
-const SOURCE: 'prod' | 'local' = process.env.SAUVEGARDE_SOURCE === 'local' ? 'local' : 'prod';
+let SOURCE: 'prod' | 'local' = process.env.SAUVEGARDE_SOURCE === 'local' ? 'local' : 'prod';
 const CLI = join(CODE, 'node_modules/.bin/supabase');
 const TSX = join(CODE, 'node_modules/.bin/tsx');
 const PILE_DE_TEST = join(CODE, 'scripts/pile-de-test.sh');
@@ -113,13 +115,25 @@ const EN_COURS = '.en-cours';
 const ESSAI = 'essai-';
 const REPETITIONS_GARDEES = 30;
 const MINUTE = 60_000;
-const DUMP_MINUTES = 30;
-const REPETITION_MINUTES = 40;
+/**
+ * Délais internes. Leur somme (deux dumps, requêtes, fichiers, répétition, effacement de la pile)
+ * reste sous le délai que la nuit donne à la commande (`SAUVEGARDE_MINUTES`, scripts/nuit/index.ts).
+ */
+const DUMP_MINUTES = 20;
+const REPETITION_MINUTES = 30;
 const RESET_ESSAIS = 6;
 const RESET_PAUSE_MS = 30_000;
 const VERROU_PRIS = 2;
 const MARQUE_DU_RESULTAT = 'RESULTAT ';
 const TAMPON = 64 * 1024 * 1024;
+const APRES_LA_SORTIE_MS = 2000;
+const REQUETE_MINUTES = 2;
+const FICHIERS_MINUTES = 20;
+const VERROU = 'verrou';
+/** Posé avant une répétition, retiré quand la pile de test est reconstruite. */
+const REPETITION_EN_COURS = 'repetition-en-cours';
+/** Mot de passe tiré au hasard d'un essai, dans son dossier d'essai (effacé avec lui). */
+const SECRET_D_ESSAI = 'mot-de-passe-d-essai';
 /** launchd part d'un `PATH` minimal : gpg (Homebrew) et docker n'y sont pas. */
 const ENV = {
 	...process.env,
@@ -164,14 +178,34 @@ function cause(sortie: string): string {
  */
 function erreurDePsql(sortie: string): string {
 	const erreur = sortie.split('\n').find((l) => /\bERROR:/.test(l));
-	return (erreur ?? 'psql arrêté sans message d’erreur').trim().slice(0, 300);
+	return masquerLaValeur(erreur ?? 'psql arrêté sans message d’erreur');
 }
 
+/**
+ * La fin d'un processus. `close` attend que ses tuyaux soient fermés ; un petit-enfant resté en vie
+ * les garde ouverts et `close` n'arriverait jamais : passé un court délai après `exit`, on rend la
+ * main quand même.
+ */
 function fini(enfant: ChildProcess): Promise<number> {
 	return new Promise((rendre) => {
 		enfant.once('error', () => rendre(127));
 		enfant.once('close', (code) => rendre(code ?? 1));
+		enfant.once('exit', (code) => setTimeout(() => rendre(code ?? 1), APRES_LA_SORTIE_MS));
 	});
+}
+
+/**
+ * Arrête un processus lancé avec `detached` et toute sa descendance (même groupe). La CLI Supabase
+ * et `pile-de-test.sh` passent par plusieurs processus : tuer le premier seul laisserait les autres
+ * tenir les tuyaux, et le délai ne servirait à rien.
+ */
+function arreter(enfant: ChildProcess): void {
+	if (enfant.pid === undefined) return;
+	try {
+		process.kill(-enfant.pid, 'SIGKILL');
+	} catch {
+		enfant.kill('SIGKILL');
+	}
 }
 
 /** Le dépôt principal : c'est lui qui porte le lien vers le projet Supabase et le `.env` de la prod. */
@@ -287,23 +321,39 @@ async function chiffrer(
 	stderr.on('data', (morceau: Buffer) => {
 		erreurs = `${erreurs}${morceau.toString('utf8')}`.slice(-2000);
 	});
-	const ecrit = new Promise<void>((rendre, refuser) => {
+	// L'échec de l'écriture (disque plein) : gardé, puis dit après la fin de gpg. Sans ce
+	// gestionnaire posé tout de suite, Node arrêterait le processus sans donner la cause.
+	let refus: string | null = null;
+	const ecrit = new Promise<void>((rendre) => {
 		fichier.once('finish', () => rendre());
-		fichier.once('error', refuser);
+		fichier.once('error', (erreur: NodeJS.ErrnoException) => {
+			refus = erreur.code ?? 'erreur';
+			enfant.kill('SIGKILL');
+			rendre();
+		});
 	});
-	const sorti = fini(enfant);
+	let sortiDeja = false;
+	const sorti = fini(enfant).then((code) => {
+		sortiDeja = true;
+		return code;
+	});
 	stdin.on('error', () => {});
 	try {
 		for await (const morceau of source) {
+			// gpg mort en route : son entrée ne se videra plus, on n'attend pas `drain` sans fin.
+			if (sortiDeja) break;
 			const tampon = Buffer.isBuffer(morceau) ? morceau : Buffer.from(morceau as string);
 			voir?.(tampon);
-			if (!stdin.write(tampon)) await new Promise<void>((rendre) => stdin.once('drain', rendre));
+			if (!stdin.write(tampon)) {
+				await Promise.race([new Promise<void>((rendre) => stdin.once('drain', rendre)), sorti]);
+			}
 		}
 	} finally {
 		stdin.end();
 	}
 	const code = await sorti;
 	await ecrit;
+	if (refus !== null) throw new Echec(`écriture de la sauvegarde en échec (${refus})`);
 	if (code !== 0) throw new Echec(`chiffrement en échec (gpg, code ${code}) : ${cause(erreurs)}`);
 	return { octets, sha256: empreinte.digest('hex') };
 }
@@ -348,6 +398,7 @@ async function dumper(
 }> {
 	const enfant = spawn(CLI, ['db', 'dump', ...cible(), ...options], {
 		cwd: CODE,
+		detached: true,
 		stdio: ['ignore', 'pipe', 'pipe'],
 		env: ENV
 	});
@@ -355,7 +406,12 @@ async function dumper(
 	enfant.stderr.on('data', (morceau: Buffer) => {
 		erreurs = `${erreurs}${morceau.toString('utf8')}`.slice(-4000);
 	});
-	const delai = setTimeout(() => enfant.kill('SIGKILL'), DUMP_MINUTES * MINUTE);
+	const debut = Date.now();
+	let horsDelai = false;
+	const delai = setTimeout(() => {
+		horsDelai = true;
+		arreter(enfant);
+	}, DUMP_MINUTES * MINUTE);
 	const sorti = fini(enfant);
 	const compteur = new CompteurDeLignes();
 	const decodeur = new StringDecoder('utf8');
@@ -366,13 +422,49 @@ async function dumper(
 		compteur.ajouter(decodeur.end());
 		compteur.terminer();
 		const code = await sorti;
+		if (horsDelai) throw new Echec(`lecture de la base arrêtée au bout de ${DUMP_MINUTES} minutes`);
 		if (code !== 0)
 			throw new Echec(`lecture de la base en échec (code ${code}) : ${cause(erreurs)}`);
 		if (!compteur.complet) throw new Echec('lecture de la base coupée avant la fin du dump');
 		return { chiffre, tables: compteur.tables, colonnes: compteur.colonnes };
 	} finally {
 		clearTimeout(delai);
+		// Le chiffrement a levé : la lecture ne doit pas rester en vie, bloquée sur un tuyau plein.
+		if (enfant.exitCode === null && enfant.signalCode === null) arreter(enfant);
+		if (horsDelai || enfant.exitCode !== 0) retirerLesConteneursDeDump(debut);
 	}
+}
+
+/**
+ * `supabase db dump` lance `pg_dump` dans un conteneur sans nom à lui, retiré à la fin, et lit sa
+ * sortie par le journal de Docker : le dump y passe en clair le temps de la lecture. Si la CLI est
+ * tuée (délai, échec), le conteneur et son journal resteraient : on retire les conteneurs de
+ * l'image Postgres de Supabase nés depuis le début de cette lecture et qui ne sont pas ceux d'une pile.
+ */
+function retirerLesConteneursDeDump(depuis: number): void {
+	const r = spawnSync(
+		'docker',
+		['ps', '-a', '--format', '{{.ID}}\t{{.Names}}\t{{.Image}}\t{{.CreatedAt}}'],
+		{
+			encoding: 'utf8',
+			env: ENV
+		}
+	);
+	if (r.status !== 0) return;
+	const restes = r.stdout
+		.split('\n')
+		.map((ligne) => ligne.split('\t'))
+		.filter(
+			([id, nom, image, cree]) =>
+				id !== undefined &&
+				!nom?.startsWith('supabase_') &&
+				/supabase\/postgres/.test(image ?? '') &&
+				Date.parse((cree ?? '').replace(/ ([+-]\d{4}) .*$/, '$1').replace(' ', 'T')) >=
+					depuis - 5000
+		)
+		.map(([id]) => id);
+	if (restes.length > 0)
+		spawnSync('docker', ['rm', '-f', ...restes], { stdio: 'ignore', env: ENV });
 }
 
 function requete(sql: string): Record<string, unknown>[] {
@@ -380,6 +472,8 @@ function requete(sql: string): Record<string, unknown>[] {
 		cwd: CODE,
 		encoding: 'utf8',
 		maxBuffer: TAMPON,
+		timeout: REQUETE_MINUTES * MINUTE,
+		killSignal: 'SIGKILL',
 		env: ENV
 	});
 	if (r.status !== 0) throw new Echec(`requête en échec : ${cause(`${r.stdout}\n${r.stderr}`)}`);
@@ -466,6 +560,12 @@ async function sauverLesFichiers(
 		const chemins = await listerUnCompartiment(client, name, '');
 		let octets = 0;
 		for (const chemin of chemins) {
+			// Un nom qui sortirait du dossier à la décompression n'entre pas dans l'archive.
+			if (chemin.startsWith('/') || chemin.split('/').includes('..')) {
+				throw new Echec(
+					`nom de fichier refusé dans le compartiment ${name} (chemin relatif « .. »)`
+				);
+			}
 			const { data, error: refus } = await client.storage.from(name).download(chemin);
 			if (refus) throw new Echec(`fichier illisible dans ${name} : ${refus.message}`);
 			const contenu = Buffer.from(await data.arrayBuffer());
@@ -528,7 +628,16 @@ async function ecrireLaSauvegarde(
 	await texte(FICHIER_MIGRATIONS, texteDe(migrations, 'ligne'));
 
 	dire('▶ Fichiers déposés…');
-	const deposes = await sauverLesFichiers(join(dossier, FICHIER_DEPOSES), secret);
+	let minuteur: NodeJS.Timeout | undefined;
+	const deposes = await Promise.race([
+		sauverLesFichiers(join(dossier, FICHIER_DEPOSES), secret),
+		new Promise<never>((_, refuser) => {
+			minuteur = setTimeout(
+				() => refuser(new Echec(`fichiers déposés pas lus en ${FICHIERS_MINUTES} minutes`)),
+				FICHIERS_MINUTES * MINUTE
+			);
+		})
+	]).finally(() => clearTimeout(minuteur));
 	chiffres[FICHIER_DEPOSES] = deposes.chiffre;
 
 	return {
@@ -571,20 +680,23 @@ async function lancer(essai: boolean): Promise<Resultat> {
 	if (!essai && existsSync(final)) {
 		throw new Echec(`la sauvegarde du ${date} est déjà faite (${final})`);
 	}
-	// Restes d'une sauvegarde tuée en route : des fichiers chiffrés incomplets, à nous seuls.
-	for (const nom of nomsDeLaRacine()) {
-		if (nom.endsWith(EN_COURS) || nom.startsWith(ESSAI)) {
-			rmSync(join(RACINE, nom), { recursive: true, force: true });
-		}
-	}
-	const secret = motDePasse(essai);
-	const travail = essai ? mkdtempSync(join(RACINE, ESSAI)) : `${final}${EN_COURS}`;
-	if (!essai) mkdirSync(travail, { mode: 0o700 });
-
+	const liberer = prendreLeVerrou();
+	let travail: string | null = null;
 	try {
+		// Restes d'une sauvegarde tuée en route : des fichiers chiffrés incomplets, à nous seuls
+		// (le verrou est pris : aucune autre sauvegarde n'écrit dans ces dossiers).
+		for (const nom of nomsDeLaRacine()) {
+			if (nom.endsWith(EN_COURS) || nom.startsWith(ESSAI)) {
+				rmSync(join(RACINE, nom), { recursive: true, force: true });
+			}
+		}
+		const secret = motDePasse(essai);
+		const reste = await effacerUnReste();
+		travail = essai ? mkdtempSync(join(RACINE, ESSAI)) : `${final}${EN_COURS}`;
+		if (!essai) mkdirSync(travail, { mode: 0o700 });
+
 		const manifeste = await ecrireLaSauvegarde(travail, date, secret);
-		const veille = essai ? null : dernierJour(nomsDeLaRacine(), date);
-		const precedent = veille === null ? null : lireLeManifeste(join(RACINE, veille));
+		const precedent = essai ? null : manifestePrecedent(date);
 		manifeste.suspect = controler(manifeste, precedent);
 		writeFileSync(join(travail, FICHIER_MANIFESTE), `${JSON.stringify(manifeste, null, '\t')}\n`, {
 			mode: 0o600
@@ -592,7 +704,7 @@ async function lancer(essai: boolean): Promise<Resultat> {
 		const dossier = essai ? travail : final;
 		if (!essai) renameSync(travail, final);
 
-		const lignes = [resume(manifeste)];
+		const lignes = [...(reste === null ? [] : [reste]), resume(manifeste)];
 		if (manifeste.suspect.length > 0) {
 			// Gardée telle quelle, sans ménage : les sauvegardes d'avant sont peut-être les seules saines.
 			return {
@@ -601,24 +713,77 @@ async function lancer(essai: boolean): Promise<Resultat> {
 				echec: `sauvegarde suspecte, gardée sans ménage : ${manifeste.suspect.join(' ; ')}`
 			};
 		}
-		if (!essai) {
+		// La répétition d'abord : une sauvegarde qui ne se restaure pas ne doit pas faire supprimer
+		// les anciennes, qui sont peut-être les dernières à se restaurer.
+		const repetitions = lireLesRepetitionsDuDisque();
+		let issue: IssueDeRepetition | null = null;
+		if (essai || repetitionDue(repetitions, date)) {
+			if (essai) writeFileSync(join(dossier, SECRET_D_ESSAI), `${secret}\n`, { mode: 0o600 });
+			issue = await repeter(dossier);
+			if (!essai && issue.etat !== 'reportee') {
+				noterLaRepetition({
+					date,
+					sauvegarde: date,
+					ok: issue.etat === 'ok',
+					detail: issue.detail
+				});
+			}
+		}
+		if (!essai && menagePermis(lireLesRepetitionsDuDisque())) {
 			const perimes = dossiersPerimes(nomsDeLaRacine(), date);
 			for (const nom of perimes) rmSync(join(RACINE, nom), { recursive: true, force: true });
 			if (perimes.length > 0) {
 				lignes.push(`supprimées (${JOURS_GARDES} jours passés) : ${perimes.join(', ')}`);
 			}
 		}
-
-		const repetitions = lireLesRepetitionsDuDisque();
-		if (!essai && !repetitionDue(repetitions, date)) return { ok: true, lignes };
-		const issue = await repeter(dossier, secret);
-		if (!essai && issue.etat !== 'reportee') {
-			noterLaRepetition({ date, sauvegarde: date, ok: issue.etat === 'ok', detail: issue.detail });
-		}
-		return conclure(lignes, issue, repetitions, date);
+		return issue === null ? { ok: true, lignes } : conclure(lignes, issue, repetitions, date);
 	} finally {
-		if (essai || existsSync(travail)) rmSync(travail, { recursive: true, force: true });
+		if (travail !== null && (essai || existsSync(travail))) {
+			rmSync(travail, { recursive: true, force: true });
+		}
+		liberer();
 	}
+}
+
+/** Le manifeste lisible le plus récent avant `date` : une veille abîmée ne fait pas sauter le contrôle. */
+function manifestePrecedent(date: string): Manifeste | null {
+	const jours = nomsDeLaRacine()
+		.filter((nom) => estUnJour(nom) && nom < date)
+		.sort()
+		.reverse();
+	for (const jour of jours) {
+		const manifeste = lireLeManifeste(join(RACINE, jour));
+		if (manifeste !== null) return manifeste;
+	}
+	return null;
+}
+
+/**
+ * Une seule sauvegarde à la fois dans `RACINE` (un essai lancé pendant la nuit effacerait son
+ * dossier en cours). Le verrou d'un processus disparu est repris. Rend de quoi le relâcher.
+ */
+function prendreLeVerrou(): () => void {
+	const fichier = join(RACINE, VERROU);
+	if (existsSync(fichier)) {
+		const pid = Number(readFileSync(fichier, 'utf8').trim());
+		let vivant = false;
+		if (Number.isInteger(pid) && pid > 0) {
+			try {
+				process.kill(pid, 0);
+				vivant = true;
+			} catch {
+				// Processus disparu : verrou périmé.
+			}
+		}
+		if (vivant) throw new Echec(`une autre sauvegarde tourne déjà (processus ${pid})`);
+		rmSync(fichier, { force: true });
+	}
+	try {
+		writeFileSync(fichier, `${process.pid}\n`, { flag: 'wx', mode: 0o600 });
+	} catch {
+		throw new Echec('une autre sauvegarde tourne déjà');
+	}
+	return () => rmSync(fichier, { force: true });
 }
 
 function conclure(
@@ -645,14 +810,12 @@ function conclure(
 // Fonctions : la répétition (côté lanceur)
 // ============================================================================
 
-function lancerSousLaPile(
-	args: string[],
-	secret: string | null
-): Promise<{ code: number; sortie: string }> {
+function lancerSousLaPile(args: string[]): Promise<{ code: number; sortie: string }> {
 	return new Promise((rendre) => {
 		const enfant = spawn('bash', [PILE_DE_TEST, ...args], {
 			cwd: CODE,
-			stdio: ['pipe', 'pipe', 'pipe'],
+			detached: true,
+			stdio: ['ignore', 'pipe', 'pipe'],
 			env: ENV
 		});
 		let sortie = '';
@@ -661,9 +824,7 @@ function lancerSousLaPile(
 		};
 		enfant.stdout.on('data', garder);
 		enfant.stderr.on('data', garder);
-		enfant.stdin.on('error', () => {});
-		enfant.stdin.end(secret === null ? '' : `${secret}\n`);
-		const delai = setTimeout(() => enfant.kill('SIGKILL'), REPETITION_MINUTES * MINUTE);
+		const delai = setTimeout(() => arreter(enfant), REPETITION_MINUTES * MINUTE);
 		void fini(enfant).then((code) => {
 			clearTimeout(delai);
 			rendre({ code, sortie });
@@ -678,7 +839,7 @@ function lancerSousLaPile(
 async function effacerLaPile(): Promise<string | null> {
 	let derniere = '';
 	for (let essai = 0; essai < RESET_ESSAIS; essai += 1) {
-		const r = await lancerSousLaPile(['reset'], null);
+		const r = await lancerSousLaPile(['reset']);
 		if (r.code === 0) return null;
 		derniere = cause(r.sortie);
 		await new Promise((rendre) => setTimeout(rendre, RESET_PAUSE_MS));
@@ -686,17 +847,36 @@ async function effacerLaPile(): Promise<string | null> {
 	return derniere;
 }
 
+/**
+ * Une répétition d'avant a-t-elle été tuée en route (délai de la nuit, redémarrage) ? Son marqueur
+ * est resté : la pile de test contient peut-être encore les données restaurées. On la reconstruit
+ * avant toute autre chose, et on le dit. Rend la ligne du bilan, ou `null`.
+ */
+async function effacerUnReste(): Promise<string | null> {
+	const marqueur = join(RACINE, REPETITION_EN_COURS);
+	if (!existsSync(marqueur)) return null;
+	const reste = await effacerLaPile();
+	if (reste !== null) {
+		throw new Echec(
+			`une répétition interrompue a laissé les données restaurées dans la pile de test, et elle n’a pas pu être effacée : pnpm db:test:reset (${reste})`
+		);
+	}
+	rmSync(marqueur, { force: true });
+	return '⚠️ une répétition interrompue avait laissé les données restaurées dans la pile de test : pile reconstruite';
+}
+
 /** Restaure la sauvegarde de `dossier` dans la pile de test, compare, puis efface la pile. */
-async function repeter(dossier: string, secret: string): Promise<IssueDeRepetition> {
+async function repeter(dossier: string): Promise<IssueDeRepetition> {
 	dire('▶ Répétition de restauration dans la pile de test…');
-	const r = await lancerSousLaPile(
-		['lancer', TSX, join(ICI, 'index.ts'), 'dans-la-pile', dossier],
-		secret
-	);
+	const marqueur = join(RACINE, REPETITION_EN_COURS);
+	writeFileSync(marqueur, `${new Date().toISOString()}\n`, { mode: 0o600 });
+	const r = await lancerSousLaPile(['lancer', TSX, join(ICI, 'index.ts'), 'dans-la-pile', dossier]);
 	if (r.code === VERROU_PRIS && !r.sortie.includes(MARQUE_DU_RESULTAT)) {
+		rmSync(marqueur, { force: true });
 		return { etat: 'reportee', detail: 'pile de test occupée par une autre session' };
 	}
 	const reste = await effacerLaPile();
+	if (reste === null) rmSync(marqueur, { force: true });
 	if (reste !== null) {
 		return {
 			etat: 'echec',
@@ -722,33 +902,116 @@ async function repeter(dossier: string, secret: string): Promise<IssueDeRepetiti
 // Fonctions : la répétition (dans la pile de test, sous son verrou)
 // ============================================================================
 
-function lireLEntree(): Promise<string> {
-	return new Promise((rendre) => {
-		let texte = '';
-		process.stdin.setEncoding('utf8');
-		process.stdin.on('data', (morceau: string) => (texte += morceau));
-		process.stdin.on('end', () => rendre(texte.replace(/\n$/, '')));
+/**
+ * Une commande SQL dans le conteneur de la pile de test, par son socket local (aucun mot de passe,
+ * aucun port). `role` : `postgres` comme en prod, ou `supabase_admin` pour ce que seul le
+ * super-utilisateur peut faire (changer les mots de passe). Le SQL passe par l'entrée standard.
+ */
+function dansLeConteneur(role: 'postgres' | 'supabase_admin', sql: string): string {
+	const r = spawnSync(
+		'docker',
+		[
+			'exec',
+			'-i',
+			CONTENEUR_DE_TEST,
+			'psql',
+			'-X',
+			'-q',
+			'-At',
+			'-U',
+			role,
+			'-d',
+			'postgres',
+			'-v',
+			'ON_ERROR_STOP=1'
+		],
+		{ input: sql, encoding: 'utf8', maxBuffer: TAMPON, timeout: REQUETE_MINUTES * MINUTE, env: ENV }
+	);
+	if (r.status !== 0)
+		throw new Echec(`commande refusée par la pile de test : ${erreurDePsql(r.stderr ?? '')}`);
+	return r.stdout;
+}
+
+/** Les lignes d'une requête dans la pile de test, en JSON (une seule valeur en sortie). */
+function interroger<T>(sql: string): T[] {
+	const sortie = dansLeConteneur(
+		'postgres',
+		`select coalesce(json_agg(t), '[]'::json) from (${sql}) t;`
+	);
+	return JSON.parse(sortie) as T[];
+}
+
+/** Le mot de passe connu de la pile de test ouvre-t-il encore sa base par le réseau ? */
+async function motDePasseConnuAccepte(): Promise<boolean> {
+	const db = new pg.Client({
+		host: '127.0.0.1',
+		port: PORT_DB,
+		user: 'postgres',
+		password: 'postgres',
+		database: 'postgres',
+		connectionTimeoutMillis: 10_000
 	});
-}
-
-/** Les colonnes de chaque table hors `public` de la base de test. */
-async function colonnesDeLaBase(db: pg.Client): Promise<Map<string, Set<string>>> {
-	const { rows } = await db.query<{ nom: string; colonne: string }>(
-		`select table_schema || '.' || table_name as nom, column_name as colonne
-		 from information_schema.columns where table_schema <> 'public'`
-	);
-	const colonnes = new Map<string, Set<string>>();
-	for (const { nom, colonne } of rows) {
-		colonnes.set(nom, (colonnes.get(nom) ?? new Set<string>()).add(colonne));
+	try {
+		await db.connect();
+		return true;
+	} catch {
+		return false;
+	} finally {
+		await db.end().catch(() => {});
 	}
-	return colonnes;
 }
 
-async function tablesDeLaBase(db: pg.Client): Promise<Set<string>> {
-	const { rows } = await db.query<{ nom: string }>(
-		`select table_schema || '.' || table_name as nom from information_schema.tables where table_type = 'BASE TABLE'`
+/**
+ * Ferme la pile de test avant d'y mettre les données réelles. Comme toute pile Supabase locale,
+ * elle publie ses ports sur toutes les interfaces de la machine, avec les mots de passe et les
+ * clés d'API par défaut de Supabase (audit du 2026-12-31) : sans cela, les données seraient
+ * lisibles du réseau pendant la répétition.
+ * 1. l'empreinte de la pile est effacée : elle sera reconstruite de zéro à son prochain usage,
+ *    même si cette commande est tuée en route ;
+ * 2. tous ses conteneurs sauf la base sont arrêtés (plus d'API) ;
+ * 3. chaque rôle qui peut se connecter reçoit un mot de passe aléatoire, jamais écrit, et les
+ *    connexions ouvertes sont coupées ;
+ * 4. on vérifie que le mot de passe connu est refusé ; sinon, rien n'est restauré.
+ */
+async function fermerLaPile(): Promise<void> {
+	dansLeConteneur('postgres', `delete from ${TABLE_EMPREINTES};`);
+	const liste = spawnSync(
+		'docker',
+		['ps', '--filter', `name=_${PROJET}`, '--format', '{{.Names}}'],
+		{
+			encoding: 'utf8',
+			env: ENV
+		}
 	);
-	return new Set(rows.map((r) => r.nom));
+	if (liste.status !== 0) throw new Echec('conteneurs de la pile de test illisibles (docker ps)');
+	const autres = liste.stdout
+		.split('\n')
+		.map((nom) => nom.trim())
+		.filter((nom) => nom.endsWith(`_${PROJET}`) && nom !== CONTENEUR_DE_TEST);
+	if (autres.length > 0) {
+		const arret = spawnSync('docker', ['stop', '-t', '5', ...autres], {
+			stdio: 'ignore',
+			env: ENV
+		});
+		if (arret.status !== 0)
+			throw new Echec('services de la pile de test pas arrêtés (docker stop)');
+	}
+	const hasard = randomBytes(32).toString('hex');
+	dansLeConteneur(
+		'supabase_admin',
+		`do $$ declare r record; begin
+			for r in select rolname from pg_roles where rolcanlogin loop
+				execute format('alter role %I password %L', r.rolname, '${hasard}');
+			end loop;
+		end $$;
+		select count(pg_terminate_backend(pid)) from pg_stat_activity
+		where pid <> pg_backend_pid() and backend_type = 'client backend';`
+	);
+	if (await motDePasseConnuAccepte()) {
+		throw new Echec(
+			'la pile de test accepte encore son mot de passe connu : rien n’est restauré (base joignable du réseau)'
+		);
+	}
 }
 
 /** Rejoue dans `psql` (conteneur de la pile de test) la suite de la restauration, d'un seul trait. */
@@ -815,7 +1078,9 @@ async function rejouer(
 
 /**
  * La restauration elle-même, lancée par `pile-de-test.sh lancer` : la pile est démarrée, à nous
- * (verrou `supabase-test`). Le mot de passe arrive par l'entrée standard.
+ * (verrou `supabase-test`). Le mot de passe du chiffrement est relu ici (trousseau, ou fichier du
+ * dossier d'essai) : il ne passe ni par les arguments ni par une entrée standard que d'autres
+ * commandes de la pile hériteraient.
  */
 async function restaurerDansLaPile(dossier: string): Promise<number> {
 	if (
@@ -824,11 +1089,13 @@ async function restaurerDansLaPile(dossier: string): Promise<number> {
 	) {
 		throw new Echec('`dans-la-pile` ne se lance que par scripts/pile-de-test.sh (pile de test)');
 	}
-	const secret = await lireLEntree();
+	const fichierDEssai = join(dossier, SECRET_D_ESSAI);
+	const secret = existsSync(fichierDEssai)
+		? readFileSync(fichierDEssai, 'utf8').trim()
+		: motDePasse(false);
 	const manifeste = lireLeManifeste(dossier);
 	if (manifeste === null) throw new Echec(`manifeste absent ou illisible dans ${dossier}`);
 	const problemes: string[] = [];
-	let incompatibles: string[] = [];
 
 	for (const [nom, attendu] of Object.entries(manifeste.chiffres)) {
 		const fichier = join(dossier, nom);
@@ -842,60 +1109,56 @@ async function restaurerDansLaPile(dossier: string): Promise<number> {
 		return 0;
 	}
 
-	const db = new pg.Client({
-		host: '127.0.0.1',
-		port: PORT_DB,
-		user: 'postgres',
-		password: 'postgres',
-		database: 'postgres'
-	});
-	await db.connect();
-	try {
-		// D'abord : sans son empreinte, la pile est reconstruite de zéro à son prochain usage,
-		// même si cette commande est tuée en route.
-		await db.query(`delete from ${TABLE_EMPREINTES}`);
-		const avant = await tablesDeLaBase(db);
-		incompatibles = tablesIncompatibles(manifeste, await colonnesDeLaBase(db));
-		await rejouer(
-			[
-				SQL_AVANT_LA_STRUCTURE,
-				() => dechiffrer(join(dossier, FICHIER_STRUCTURE), secret),
-				() => dechiffrer(join(dossier, FICHIER_HORS_PUBLIC), secret),
-				sqlAvantLesDonnees(manifeste.tables, avant, incompatibles),
-				() => dechiffrer(join(dossier, FICHIER_DONNEES), secret)
-			],
-			new Set([...tablesVides(manifeste.tables), ...incompatibles])
-		);
+	// Avant toute donnée réelle : la pile n'est plus joignable que par son conteneur.
+	await fermerLaPile();
 
-		const apres = await tablesDeLaBase(db);
-		const restaures: Record<string, number | null> = {};
-		for (const table of Object.keys(manifeste.tables)) {
-			if (!apres.has(table)) {
-				restaures[table] = null;
-				continue;
-			}
-			const { rows } = await db.query<{ n: string }>(sqlDeComptage(table));
-			restaures[table] = Number(rows[0].n);
-		}
-		problemes.push(...ecarts(manifeste.tables, restaures, incompatibles));
-
-		const { rows: objets } = await db.query<{ genre: string }>(
-			`select genre from (${SQL_HORS_PUBLIC}) objets`
+	const tables = (): Set<string> =>
+		new Set(
+			interroger<{ nom: string }>(
+				`select table_schema || '.' || table_name as nom from information_schema.tables where table_type = 'BASE TABLE'`
+			).map((l) => l.nom)
 		);
-		const declencheurs = objets.filter((o) => o.genre === 'declencheur').length;
-		const regles = objets.filter((o) => o.genre === 'regle').length;
-		if (declencheurs !== manifeste.horsPublic.declencheurs) {
-			problemes.push(
-				`déclencheurs sur auth et storage : ${manifeste.horsPublic.declencheurs} sauvegardés, ${declencheurs} après restauration`
-			);
-		}
-		if (regles !== manifeste.horsPublic.regles) {
-			problemes.push(
-				`règles d’accès du stockage : ${manifeste.horsPublic.regles} sauvegardées, ${regles} après restauration`
-			);
-		}
-	} finally {
-		await db.end().catch(() => {});
+	const colonnesIci = new Map<string, Set<string>>();
+	for (const { nom, colonne } of interroger<{ nom: string; colonne: string }>(
+		`select table_schema || '.' || table_name as nom, column_name as colonne
+		 from information_schema.columns where table_schema <> 'public'`
+	)) {
+		colonnesIci.set(nom, (colonnesIci.get(nom) ?? new Set<string>()).add(colonne));
+	}
+	const avant = tables();
+	const incompatibles = tablesIncompatibles(manifeste, colonnesIci);
+	await rejouer(
+		[
+			SQL_AVANT_LA_STRUCTURE,
+			() => dechiffrer(join(dossier, FICHIER_STRUCTURE), secret),
+			() => dechiffrer(join(dossier, FICHIER_HORS_PUBLIC), secret),
+			sqlAvantLesDonnees(manifeste.tables, avant, incompatibles),
+			() => dechiffrer(join(dossier, FICHIER_DONNEES), secret)
+		],
+		new Set([...tablesVides(manifeste.tables), ...incompatibles])
+	);
+
+	const apres = tables();
+	const presentes = Object.keys(manifeste.tables).filter((table) => apres.has(table));
+	const restaures: Record<string, number | null> = {};
+	for (const table of Object.keys(manifeste.tables)) restaures[table] = null;
+	for (const { nom, n } of interroger<{ nom: string; n: number }>(sqlDeComptages(presentes))) {
+		restaures[nom] = Number(n);
+	}
+	problemes.push(...ecarts(manifeste.tables, restaures, incompatibles));
+
+	const objets = interroger<{ genre: string }>(`select genre from (${SQL_HORS_PUBLIC}) objets`);
+	const declencheurs = objets.filter((o) => o.genre === 'declencheur').length;
+	const regles = objets.filter((o) => o.genre === 'regle').length;
+	if (declencheurs !== manifeste.horsPublic.declencheurs) {
+		problemes.push(
+			`déclencheurs sur auth et storage : ${manifeste.horsPublic.declencheurs} sauvegardés, ${declencheurs} après restauration`
+		);
+	}
+	if (regles !== manifeste.horsPublic.regles) {
+		problemes.push(
+			`règles d’accès du stockage : ${manifeste.horsPublic.regles} sauvegardées, ${regles} après restauration`
+		);
 	}
 
 	const archive = await JSZip.loadAsync(
@@ -917,8 +1180,9 @@ async function restaurerDansLaPile(dossier: string): Promise<number> {
 			.split('\n')
 			.filter((l) => l !== '').length;
 		const attendu = nom === FICHIER_TACHES ? manifeste.taches : manifeste.migrations;
-		if (lignes !== attendu)
+		if (lignes !== attendu) {
 			problemes.push(`${nom} : ${attendu} lignes sauvegardées, ${lignes} relues`);
+		}
 	}
 
 	const detail =
@@ -961,18 +1225,22 @@ function etat(): void {
 async function repeterLaDerniere(): Promise<Resultat> {
 	const jour = dernierJour(nomsDeLaRacine());
 	if (jour === null) throw new Echec(`aucune sauvegarde à restaurer (${RACINE})`);
-	const issue = await repeter(join(RACINE, jour), motDePasse(false));
+	const avant = await effacerUnReste();
+	motDePasse(false);
+	const issue = await repeter(join(RACINE, jour));
 	const date = aujourdhui();
 	if (issue.etat !== 'reportee') {
 		noterLaRepetition({ date, sauvegarde: jour, ok: issue.etat === 'ok', detail: issue.detail });
 	}
-	return conclure([], issue, [], date);
+	return conclure(avant === null ? [] : [avant], issue, [], date);
 }
 
 async function main(): Promise<number> {
 	const args = lireLesArguments(process.argv.slice(2));
 	if (args === null) {
-		console.error('Usage : pnpm sauvegarde [--lancer [--essai] [--json=<fichier>] | repeter]');
+		console.error(
+			'Usage : pnpm sauvegarde [--lancer [--essai [--prod]] [--json=<fichier>] | repeter]'
+		);
 		return 2;
 	}
 	if (args.commande === 'etat') {
@@ -984,6 +1252,8 @@ async function main(): Promise<number> {
 	const json = args.commande === 'lancer' ? args.json : null;
 	let resultat: Resultat;
 	try {
+		// Un essai lit la base locale de dev, sauf demande explicite (`--prod`).
+		if (args.commande === 'lancer' && args.essai) SOURCE = args.prod ? 'prod' : 'local';
 		resultat = args.commande === 'lancer' ? await lancer(args.essai) : await repeterLaDerniere();
 	} catch (erreur) {
 		const detail = erreur instanceof Error ? premiereLigne(erreur.message) : String(erreur);

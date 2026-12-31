@@ -8,18 +8,21 @@ import {
 	dernierJour,
 	dossiersPerimes,
 	ecarts,
+	estUnJour,
 	estUnManifeste,
 	estUnResultat,
 	FiltreDeTables,
 	lignesDeRequete,
 	lireLesArguments,
 	lireLesRepetitions,
+	masquerLaValeur,
+	menagePermis,
 	phraseDeReussite,
 	repetitionDue,
 	repetitionEnRetard,
 	resume,
 	sqlAvantLesDonnees,
-	sqlDeComptage,
+	sqlDeComptages,
 	tablesIncompatibles,
 	tablesVides,
 	type Manifeste
@@ -233,6 +236,12 @@ describe('ménage', () => {
 		expect(noms.filter((n) => !perimes.has(n))).toHaveLength(30);
 	});
 
+	it('refuse un jour impossible', () => {
+		expect(estUnJour('2026-02-28')).toBe(true);
+		expect(estUnJour('2026-02-30')).toBe(false);
+		expect(estUnJour('2026-12-31.en-cours')).toBe(false);
+	});
+
 	it('trouve la sauvegarde d’avant', () => {
 		const noms = ['2026-12-29', '2026-12-31', 'essai-x', '2026-12-30'];
 		expect(dernierJour(noms, '2026-12-31')).toBe('2026-12-30');
@@ -250,6 +259,18 @@ describe('répétition', () => {
 		expect(repetitionDue([ratee], '2026-12-31')).toBe(true);
 		expect(repetitionDue([reussie], '2026-12-26')).toBe(false);
 		expect(repetitionDue([reussie, ratee], '2026-12-27')).toBe(true);
+	});
+
+	it('est due dès la nuit suivante après un échec, et le ménage attend une réussite', () => {
+		const hier = { date: '2026-12-30', sauvegarde: '2026-12-30', ok: false, detail: 'écart' };
+		const avantHier = { date: '2026-12-29', sauvegarde: '2026-12-29', ok: true, detail: '' };
+		expect(repetitionDue([avantHier, hier], '2026-12-31')).toBe(true);
+		expect(menagePermis([avantHier, hier])).toBe(false);
+		expect(menagePermis([hier, avantHier])).toBe(false);
+		expect(menagePermis([avantHier])).toBe(true);
+		expect(menagePermis([])).toBe(true);
+		const rattrapee = { date: '2026-12-31', sauvegarde: '2026-12-31', ok: true, detail: '' };
+		expect(menagePermis([avantHier, hier, rattrapee])).toBe(true);
 	});
 
 	it('n’est en retard qu’au bout de 14 jours', () => {
@@ -340,8 +361,25 @@ describe('restauration de répétition', () => {
 		]);
 	});
 
+	it('retire d’une erreur de Postgres la valeur qu’elle cite, pas les noms', () => {
+		expect(
+			masquerLaValeur('psql:<stdin>:12: ERROR:  invalid input syntax for type uuid: "abc-def"')
+		).toBe('psql:<stdin>:12: ERROR:  invalid input syntax for type uuid : (valeur masquée)');
+		expect(
+			masquerLaValeur(
+				'ERROR:  column "link_token_hash" of relation "one_time_tokens" does not exist'
+			)
+		).toBe('ERROR:  column "link_token_hash" of relation "one_time_tokens" does not exist');
+		expect(masquerLaValeur('ERROR:  permission denied for table buckets_vectors')).toBe(
+			'ERROR:  permission denied for table buckets_vectors'
+		);
+	});
+
 	it('protège les noms de table', () => {
-		expect(sqlDeComptage('public.a"b')).toBe('select count(*)::bigint as n from "public"."a""b"');
+		expect(sqlDeComptages(['public.a"b', "auth.c'd"])).toBe(
+			`select 'public.a"b' as nom, (select count(*) from "public"."a""b") as n\nunion all\nselect 'auth.c''d' as nom, (select count(*) from "auth"."c'd") as n`
+		);
+		expect(sqlDeComptages([])).toContain('where false');
 	});
 
 	it('dit chaque table qui ne revient pas à l’identique', () => {
@@ -395,13 +433,23 @@ describe('lectures', () => {
 		expect(lireLesArguments(['--lancer'])).toEqual({
 			commande: 'lancer',
 			essai: false,
+			prod: false,
 			json: null
 		});
 		expect(lireLesArguments(['--lancer', '--essai', '--json=/x/r.json'])).toEqual({
 			commande: 'lancer',
 			essai: true,
+			prod: false,
 			json: '/x/r.json'
 		});
+		expect(lireLesArguments(['--lancer', '--essai', '--prod'])).toEqual({
+			commande: 'lancer',
+			essai: true,
+			prod: true,
+			json: null
+		});
+		// Hors essai, `--prod` n'a pas de sens : la vraie sauvegarde lit toujours la prod.
+		expect(lireLesArguments(['--lancer', '--prod'])).toBeNull();
 		expect(lireLesArguments(['repeter'])).toEqual({ commande: 'repeter' });
 		expect(lireLesArguments(['dans-la-pile', '/x'])).toEqual({
 			commande: 'dans-la-pile',

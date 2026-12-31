@@ -140,7 +140,7 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
 
 - **Sauvegarde de la base** (2026-12-31) : jouée **en premier**, pour qu'une nuit qui meurt ensuite
   ait quand même la sienne, et depuis le dépôt principal (il porte le lien vers le projet Supabase).
-  Délai : 90 minutes. Son bilan tient en une ou deux lignes, des nombres seulement (« Sauvegarde de
+  Délai : 150 minutes. Son bilan tient en une ou deux lignes, des nombres seulement (« Sauvegarde de
   la base : … »). Un échec, une sauvegarde suspecte ou une répétition de restauration ratée est une
   **panne** : notifiée la première nuit, rappelée tous les 7 jours. Jamais jouée en `--essai`, ni
   quand `NUIT_ETAT` est posé (tests du script), ni avec `NUIT_SAUVEGARDE=non` : seule la vraie nuit
