@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : étape 1, liste de 21 objectifs proposée, pas encore validée.
-- **Prochaine action** : après la validation, étape 2 (les deux paquets, groupe par groupe).
-- **En attente de David** : la liste ci-dessous.
+- **État** : étape 1 finie (21 objectifs validés) ; étape 2 en cours, groupe « Réduire une expression ».
+- **Prochaine action** : étape 2, proposer les deux paquets groupe par groupe.
+- **En attente de David** : rien.
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-calcul-litteral`, branche `feat/objectifs-3e-calcul-litteral`.
@@ -25,7 +25,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
   liée.
 - 7 points du programme reliés, tous attendus : 3-011, 3-012, 3-013, 3-054, 3-016, 3-058, 3-047.
 
-## Étape 1 : la liste (proposée le 2026-12-31, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-31, telle quelle)
 
 **Réduire une expression**
 
