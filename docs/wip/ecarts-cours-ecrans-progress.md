@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, avant toute PR._
+_Mis à jour le 2026-12-31, PR de V434._
 
-- **État** : lot V434, M85 ouvert ; les deux écarts vérifiés dans le code, V434 aussi à l'écran. Rien codé
-- **Prochaine action** : réponse de David à Q1 (V434), puis lui poser Q2 (M85), puis tests d'abord
-- **En attente de David** : Q1
+- **État** : V434 corrigé (ligne des chapitres par #4881, autre session ; en-tête ici), PR à merger.
+  M85 vérifié dans le code, rien codé
+- **Prochaine action** : poser Q2 (M85) à David, puis tests d'abord
+- **En attente de David** : Q2
 - **Pièges** : la base locale contient des classes au nom de prénoms ; regarder l'écran sur « Seconde
   Locale » (`44444444-4444-4444-8444-444444444444`) seulement
 - **Worktree / branche** : `../ubumaths-wt-ecarts-cours-ecrans`, `fix/ecarts-cours-ecrans`, port 5176
@@ -37,8 +38,15 @@ l'appareil. Un cours annulé ou sauté (`status`) ne compte pas.
 **Q1 (V434), posée le 2026-12-30.** Sur téléphone : le titre du chapitre s'affiche en entier, sur
 plusieurs lignes s'il le faut, numéro rond à gauche ; les boutons passent dessous, toujours
 visibles ; les deux boutons de l'en-tête passent sous le nom de la classe. Sur ordinateur à la
-souris : rien ne change. Réponse : _en attente_.
+souris : rien ne change. Réponse (2026-12-31) : **oui**.
 
 **Q2 (M85), à poser après Q1.** Pendant un cours daté, sa classe est proposée sur les trois écrans,
 samedi et dimanche compris ; cours annulé ou sauté : non proposé. À trancher : si une classe du
 lycée a cours à la même heure, laquelle proposer ? Réponse : _pas encore posée_.
+
+## Journal
+
+- 2026-12-31, V434 : #4881 avait déjà rendu le titre lisible et les boutons visibles au doigt. Restait
+  l'en-tête (« Nouveau chapitre » finissait à 596 px pour 390) : boutons sous le nom de la classe.
+  Test `e2e/verifs/cours-classe-telephone.spec.ts`, rouge avant, vert après (Chrome, Android) ;
+  rendu iPhone regardé par `pnpm voir`.
