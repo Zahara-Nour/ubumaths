@@ -10,10 +10,11 @@ status: étape 3, étape 4, 19 modèles publiés, fichier des 18 objectifs prêt
 
 - **État** : relecture validée par David et 19 modèles publiés en prod le 2026-12-31 (#4953). Le fichier des 18 objectifs,
   `scripts/objectifs/chapitres/3-fonctions.json`, est simulé : 0 refus ; `sonde-ecritures --chapitre` : 0 refusée.
-- **Prochaine action** : une fois les objectifs écrits, les vérifier en base (nombre, groupes, ordre, section) ; puis étape 5,
-  retrait des séries en double, à ôter aussi de `scripts/series/chapitres/3-fonctions.json`.
-- **En attente de David** : `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/3-fonctions.json --publier` depuis
-  le dépôt principal ; puis son accord sur le retrait des trois séries Applications et de « Une grandeur… · Problèmes ».
+- **Prochaine action** : une fois les deux commandes lancées par David, vérifier en base (18 objectifs, groupes, ordre, section,
+  cinq séries retirées, huit restantes) ; puis étape 6.
+- **En attente de David** (depuis le dépôt principal, dans cet ordre, `--fichier scripts/objectifs/chapitres/3-fonctions.json`) :
+  `creer-objectifs-chapitre.ts --publier`, puis `retirer-series-remplacees.ts --publier`. Retrait accordé le 2026-12-31 : les trois
+  Applications, « Une grandeur… · Problèmes » et « Structurer un programme · Algorithmes ».
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
