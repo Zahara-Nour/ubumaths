@@ -8,14 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées ; étape 3 : les 41 modèles neufs sont écrits et essayés en base locale, dans
-  `scripts/questions/3e-objectifs-puissances-{exposants,calculer,notation,problemes}/` (10, 11, 11, 9).
-- **Prochaine action** : PR des modèles, puis David crée les brouillons en prod (`create-questions.ts --dir … --publier`,
-  un dossier à la fois), puis migration de rangement et relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant le merge.
+- **État** : étapes 1 et 2 validées ; étape 3 : les 41 modèles neufs sont mergés (#4951), pas encore créés en prod.
+- **Prochaine action** : une fois les brouillons créés, les `id` sont dans les JSON de CE worktree : les commiter, écrire
+  la migration de rangement (nœud et point de chaque modèle, table des points plus bas) et son test, PR, `db:migrate`,
+  puis donner à David les adresses de `/dev/modeles`.
+- **En attente de David** : lancer la création des brouillons en prod (`create-questions.ts --publier`, quatre dossiers
+  `scripts/questions/3e-objectifs-puissances-*`, chemin absolu de ce worktree).
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances-rangement`.
 
 Démarche : skill `/objectifs-chapitre`.
 
