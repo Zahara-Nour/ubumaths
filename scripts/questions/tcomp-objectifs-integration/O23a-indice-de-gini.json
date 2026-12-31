@@ -13,6 +13,7 @@
 	"shared": {
 		"cleanCoefficients": true
 	},
+	"options": {},
 	"variations": [
 		{
 			"statement": "On range la population d'un pays du plus pauvre au plus riche. $L(x)$ est la part du revenu total que reçoit la proportion $x$ la plus pauvre : la courbe de $L$ est la **courbe de Lorenz**.\n\nL'**indice de Gini** du pays est $G=1-2\\displaystyle\\int_{ 0 }^{ 1 }L(x)\\,\\mathrm{d}x$.\n\nDans ce pays, $L(x)=x^{ {{k}} }$ pour tout $x$ de $\\left[0\\,;1\\right]$, donc $G=?$ (valeur exacte).",
@@ -42,7 +43,8 @@
 							"label": "1 oublié",
 							"message": "C'est le double de l'intégrale : relis la formule de $G$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -81,7 +83,8 @@
 							"label": "1 oublié",
 							"message": "C'est le double de l'intégrale : relis la formule de $G$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -124,7 +127,8 @@
 							"label": "1 oublié",
 							"message": "C'est le double de l'intégrale : relis la formule de $G$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -304,11 +308,5 @@
 				"status": "correct"
 			}
 		}
-	],
-	"options": {
-		"constraints": {
-			"form": "off",
-			"spaces": "off"
-		}
-	}
+	]
 }

@@ -57,7 +57,8 @@
 							"label": "Signe",
 							"message": "Soustrais dans le même ordre en haut et en bas."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -117,6 +118,20 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Soustrais dans le même ordre en haut et en bas."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"h": "5",
+				"n": "9",
+				"y": "9"
+			},
+			"answers": ["1{,}8"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

@@ -41,7 +41,8 @@
 							"label": "Division oubliée",
 							"message": "Il reste à diviser par ${{a}}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -88,7 +89,8 @@
 							"label": "Division oubliée",
 							"message": "Il reste à diviser par ${{a}}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -131,7 +133,8 @@
 							"label": "Quotient inversé",
 							"message": "On divise par le coefficient de $y$ : c'est ${{a}}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -286,6 +289,18 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "On divise par le coefficient de $y$ : c'est $2$."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

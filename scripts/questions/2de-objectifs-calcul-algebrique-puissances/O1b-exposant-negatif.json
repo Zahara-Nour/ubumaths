@@ -47,7 +47,8 @@
 							"label": "Signe de l'exposant oublié",
 							"message": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -86,7 +87,8 @@
 							"label": "Signe de l'exposant oublié",
 							"message": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -195,6 +197,29 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as calculé la puissance d'exposant positif : il reste à prendre l'inverse."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "3"
+			},
+			"answers": ["0{,}125"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-0{,}125"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]
