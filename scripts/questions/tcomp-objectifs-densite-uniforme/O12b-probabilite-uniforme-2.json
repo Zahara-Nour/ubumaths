@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-315"
+	},
+	"title": "Probabilité avec une loi uniforme sur [a ; b] : cas 2",
+	"description": "P(X ≤ c) ou P(X ≥ c), a non nul.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi uniforme sur $[{{a}}\\,;{{b}}]$.\n\nDonne la valeur exacte. $P(X\\leqslant {{c}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "9..15"
+				},
+				{
+					"name": "c",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c-a)/(b-a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b-c)/(b-a)}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "{{eval:c/b}}",
+							"label": "a oublié",
+							"message": "L'intervalle commence en ${{a}}$, pas en $0$ : utilise des longueurs."
+						},
+						{
+							"answer": "{{eval:c-a}}",
+							"label": "Division oubliée",
+							"message": "Une probabilité ne dépasse pas $1$ : divise par la longueur de $[{{a}}\\,;{{b}}]$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ est entre ${{a}}$ et ${{c}}$ : la longueur est ${{eval:c-a}}$, sur une longueur totale de ${{eval:b-a}}$",
+					"$P(X\\leqslant {{c}})=\\dfrac{ {{eval:c-a}} }{ {{eval:b-a}} }={{eval:(c-a)/(b-a)}}$"
+				]
+			},
+			"hint": "Avec une loi uniforme, une probabilité est un quotient de deux longueurs."
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[{{a}}\\,;{{b}}]$.\n\nDonne la valeur exacte. $P(X\\geqslant {{c}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "9..15"
+				},
+				{
+					"name": "c",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b-c)/(b-a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(c-a)/(b-a)}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "{{eval:1-c/b}}",
+							"label": "a oublié",
+							"message": "L'intervalle commence en ${{a}}$, pas en $0$ : utilise des longueurs."
+						},
+						{
+							"answer": "{{eval:b-c}}",
+							"label": "Division oubliée",
+							"message": "Une probabilité ne dépasse pas $1$ : divise par la longueur de $[{{a}}\\,;{{b}}]$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ est entre ${{c}}$ et ${{b}}$ : la longueur est ${{eval:b-c}}$, sur une longueur totale de ${{eval:b-a}}$",
+					"$P(X\\geqslant {{c}})=\\dfrac{ {{eval:b-c}} }{ {{eval:b-a}} }={{eval:(b-c)/(b-a)}}$"
+				]
+			},
+			"hint": "Avec une loi uniforme, une probabilité est un quotient de deux longueurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "14",
+				"c": "5"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "14",
+				"c": "5"
+			},
+			"answers": ["\\frac{9}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "a oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "14",
+				"c": "5"
+			},
+			"answers": ["\\frac{5}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle commence en $4$, pas en $0$ : utilise des longueurs."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "14",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité ne dépasse pas $1$ : divise par la longueur de $[4\\,;14]$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "11",
+				"c": "7"
+			},
+			"answers": ["\\frac{4}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "11",
+				"c": "7"
+			},
+			"answers": ["\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "a oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "11",
+				"c": "7"
+			},
+			"answers": ["\\frac{4}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle commence en $4$, pas en $0$ : utilise des longueurs."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "11",
+				"c": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité ne dépasse pas $1$ : divise par la longueur de $[4\\,;11]$."
+			}
+		}
+	]
+}

@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-315"
+	},
+	"title": "Probabilité avec une loi uniforme sur [a ; b] : cas 1",
+	"description": "P(c ≤ X ≤ d).",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi uniforme sur $[{{a}}\\,;{{b}}]$.\n\nDonne la valeur exacte. $P({{c}}\\leqslant X\\leqslant {{d}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "10..16"
+				},
+				{
+					"name": "c",
+					"expression": "5..6"
+				},
+				{
+					"name": "d",
+					"expression": "8..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(d-c)/(b-a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-c}}",
+							"label": "Division oubliée",
+							"message": "Une probabilité ne dépasse pas $1$ : divise par la longueur de $[{{a}}\\,;{{b}}]$."
+						},
+						{
+							"answer": "{{eval:(d-c)/b}}",
+							"label": "Divisé par b",
+							"message": "La longueur totale est ${{b}}-{{a}}$, pas ${{b}}$."
+						},
+						{
+							"answer": "{{eval:(d-a)/(b-a)}}",
+							"label": "Depuis a",
+							"message": "C'est $P(X\\leqslant {{d}})$ : on part ici de ${{c}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[{{c}}\\,;{{d}}]$ a pour longueur ${{eval:d-c}}$, et $[{{a}}\\,;{{b}}]$ a pour longueur ${{eval:b-a}}$",
+					"$P({{c}}\\leqslant X\\leqslant {{d}})=\\dfrac{ {{eval:d-c}} }{ {{eval:b-a}} }={{eval:(d-c)/(b-a)}}$"
+				]
+			},
+			"hint": "Avec une loi uniforme, une probabilité est un quotient de deux longueurs."
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[-{{n}}\\,;{{m}}]$.\n\nDonne la valeur exacte. $P(-{{c}}\\leqslant X\\leqslant {{d}})=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..7"
+				},
+				{
+					"name": "m",
+					"expression": "5..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["((d+n)/(n+m)) != ((c+d)/m)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c+d)/(n+m)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+d}}",
+							"label": "Division oubliée",
+							"message": "Une probabilité ne dépasse pas $1$ : divise par la longueur de $[-{{n}}\\,;{{m}}]$."
+						},
+						{
+							"answer": "{{eval:(d+n)/(n+m)}}",
+							"label": "Depuis a",
+							"message": "C'est $P(X\\leqslant {{d}})$ : on part ici de $-{{c}}$."
+						},
+						{
+							"answer": "{{eval:(c+d)/m}}",
+							"label": "Divisé par b",
+							"message": "La longueur totale est ${{m}}-(-{{n}})$, pas ${{m}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[-{{c}}\\,;{{d}}]$ a pour longueur ${{eval:c+d}}$, et $[-{{n}}\\,;{{m}}]$ a pour longueur ${{eval:n+m}}$",
+					"$P(-{{c}}\\leqslant X\\leqslant {{d}})=\\dfrac{ {{eval:c+d}} }{ {{eval:n+m}} }={{eval:(c+d)/(n+m)}}$"
+				]
+			},
+			"hint": "Avec une loi uniforme, une probabilité est un quotient de deux longueurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"c": "5",
+				"d": "8"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"c": "5",
+				"d": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité ne dépasse pas $1$ : divise par la longueur de $[4\\,;10]$."
+			}
+		},
+		{
+			"description": "Divisé par b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"c": "5",
+				"d": "8"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur totale est $10 - 4$, pas $10$."
+			}
+		},
+		{
+			"description": "Depuis a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"c": "5",
+				"d": "8"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P(X\\leqslant 8)$ : on part ici de $5$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"m": "6",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"m": "6",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité ne dépasse pas $1$ : divise par la longueur de $[-6\\,;6]$."
+			}
+		},
+		{
+			"description": "Depuis a",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"m": "6",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P(X\\leqslant 4)$ : on part ici de $-3$."
+			}
+		},
+		{
+			"description": "Divisé par b",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"m": "6",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["\\frac{7}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur totale est $6 - \\left( -6 \\right)$, pas $6$."
+			}
+		}
+	]
+}

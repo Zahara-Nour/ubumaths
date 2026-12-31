@@ -1,0 +1,294 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > espérance et variance",
+		"point": "TCOMP-310"
+	},
+	"title": "Écrire l'espérance avec une intégrale",
+	"description": "L'élève complète l'intégrale, sans la calculer.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ 3x^2 }{ {{eval:b^3}} }$.\n\nComplète, sans calculer l'intégrale : $E(X)=\\displaystyle\\int_{ 0 }^{ {{b}} }\\,?\\,\\mathrm{d}x$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ 3x^3 }{ {{eval:b^3}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ 3x^2 }{ {{eval:b^3}} }",
+							"label": "Densité seule",
+							"message": "L'intégrale de la densité seule vaut $1$ : dans l'espérance, on intègre $xf(x)$."
+						},
+						{
+							"answer": "x",
+							"label": "x seul",
+							"message": "Tu as oublié la densité : on intègre $xf(x)$."
+						},
+						{
+							"answer": "\\dfrac{ 3x^4 }{ {{eval:b^3}} }",
+							"label": "x²",
+							"message": "C'est l'espérance de $X^2$ : multiplie la densité par $x$, une seule fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre $xf(x)=x\\times\\dfrac{ 3x^2 }{ {{eval:b^3}} }$",
+					"$E(X)=\\displaystyle\\int_{ 0 }^{ {{b}} }\\dfrac{ 3x^3 }{ {{eval:b^3}} }\\,\\mathrm{d}x$"
+				]
+			},
+			"hint": "Pense à $E(X)=\\sum x_ip_i$ : la valeur $x$ est multipliée par $f(x)$."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[{{a}}\\,;{{b}}]$ par $f(x)=\\dfrac{ 2x }{ {{eval:b^2-a^2}} }$.\n\nComplète, sans calculer l'intégrale : $E(X)=\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\,?\\,\\mathrm{d}x$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["a < b-1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ 2x^2 }{ {{eval:b^2-a^2}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ 2x }{ {{eval:b^2-a^2}} }",
+							"label": "Densité seule",
+							"message": "L'intégrale de la densité seule vaut $1$ : dans l'espérance, on intègre $xf(x)$."
+						},
+						{
+							"answer": "x",
+							"label": "x seul",
+							"message": "Tu as oublié la densité : on intègre $xf(x)$."
+						},
+						{
+							"answer": "\\dfrac{ 2x^3 }{ {{eval:b^2-a^2}} }",
+							"label": "x²",
+							"message": "C'est l'espérance de $X^2$ : multiplie la densité par $x$, une seule fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre $xf(x)=x\\times\\dfrac{ 2x }{ {{eval:b^2-a^2}} }$",
+					"$E(X)=\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\dfrac{ 2x^2 }{ {{eval:b^2-a^2}} }\\,\\mathrm{d}x$"
+				]
+			},
+			"hint": "Pense à $E(X)=\\sum x_ip_i$ : la valeur $x$ est multipliée par $f(x)$."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[{{a}}\\,;{{eval:a+1}}]$ par $f(x)=\\dfrac{ {{eval:a*(a+1)}} }{ x^2 }$.\n\nComplète, sans calculer l'intégrale : $E(X)=\\displaystyle\\int_{ {{a}} }^{ {{eval:a+1}} }\\,?\\,\\mathrm{d}x$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{eval:a*(a+1)}} }{ x }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:a*(a+1)}} }{ x^2 }",
+							"label": "Densité seule",
+							"message": "L'intégrale de la densité seule vaut $1$ : dans l'espérance, on intègre $xf(x)$."
+						},
+						{
+							"answer": "x",
+							"label": "x seul",
+							"message": "Tu as oublié la densité : on intègre $xf(x)$."
+						},
+						{
+							"answer": "{{eval:a*(a+1)}}",
+							"label": "x²",
+							"message": "C'est l'espérance de $X^2$ : multiplie la densité par $x$, une seule fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre $xf(x)=x\\times\\dfrac{ {{eval:a*(a+1)}} }{ x^2 }$",
+					"$E(X)=\\displaystyle\\int_{ {{a}} }^{ {{eval:a+1}} }\\dfrac{ {{eval:a*(a+1)}} }{ x }\\,\\mathrm{d}x$"
+				]
+			},
+			"hint": "Pense à $E(X)=\\sum x_ip_i$ : la valeur $x$ est multipliée par $f(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["\\dfrac{ 3x^3 }{ 64 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Densité seule",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["\\dfrac{ 3x^2 }{ 64 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intégrale de la densité seule vaut $1$ : dans l'espérance, on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "x seul",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la densité : on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "x²",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["\\dfrac{ 3x^4 }{ 64 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de $X^2$ : multiplie la densité par $x$, une seule fois."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 2x^2 }{ 21 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Densité seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 2x }{ 21 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intégrale de la densité seule vaut $1$ : dans l'espérance, on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "x seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la densité : on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "x²",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 2x^3 }{ 21 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de $X^2$ : multiplie la densité par $x$, une seule fois."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\dfrac{ 30 }{ x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Densité seule",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\dfrac{ 30 }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intégrale de la densité seule vaut $1$ : dans l'espérance, on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "x seul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la densité : on intègre $x f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "x²",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de $X^2$ : multiplie la densité par $x$, une seule fois."
+			}
+		}
+	]
+}

@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > fonction de répartition",
+		"point": "TCOMP-309"
+	},
+	"title": "Probabilité par la fonction de répartition : cas 1",
+	"description": "P(X > t), F donnée par sa formule ou par sa courbe.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit une loi à densité. Sa fonction de répartition est donnée, pour $x$ dans $[0\\,;{{b}}]$, par $F(x)=\\dfrac{ x^2 }{ {{eval:b^2}} }$.\n\nDonne la valeur exacte. $P(X>{{t}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5|7|9"
+				},
+				{
+					"name": "t",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["t < b", "(t^2/b^2) != (2*t/b^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t^2/b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t^2/b^2}}",
+							"label": "F(t) seul",
+							"message": "C'est $F({{t}})$, la probabilité d'être **au plus** égal à ${{t}}$ : prends l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:1-t/b}}",
+							"label": "Proportionnalité",
+							"message": "Remplace $x$ par ${{t}}$ dans la formule de $F$, carré compris."
+						},
+						{
+							"answer": "{{eval:2*t/b^2}}",
+							"label": "Densité",
+							"message": "Tu as dérivé $F$ : c'est la densité, pas une probabilité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X>{{t}})=1-F({{t}})$",
+					"$=1-\\dfrac{ {{eval:t^2}} }{ {{eval:b^2}} }={{eval:1-t^2/b^2}}$"
+				]
+			},
+			"hint": "$F(x)=P(X\\leqslant x)$ : à quelle partie de l'axe correspond la probabilité cherchée ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit une loi à densité. Sa fonction de répartition est donnée, pour $x$ dans $[1\\,;+\\infty[$, par $F(x)=1-\\dfrac{ 1 }{ x^2 }$.\n\nDonne la valeur exacte. $P(X>{{t}})=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/t^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-1/t^2}}",
+							"label": "F(t) seul",
+							"message": "C'est $F({{t}})$, la probabilité d'être **au plus** égal à ${{t}}$ : prends l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:1/t}}",
+							"label": "Carré oublié",
+							"message": "Le dénominateur est $x^2$ : n'oublie pas le carré."
+						},
+						{
+							"answer": "{{eval:2/t^3}}",
+							"label": "Densité",
+							"message": "Tu as dérivé $F$ : c'est la densité, pas une probabilité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X>{{t}})=1-F({{t}})$",
+					"$=1-\\left(1-\\dfrac{ 1 }{ {{eval:t^2}} }\\right)={{eval:1/t^2}}$"
+				]
+			},
+			"hint": "$F(x)=P(X\\leqslant x)$ : à quelle partie de l'axe correspond la probabilité cherchée ?"
+		},
+		{
+			"statement": "$X$ prend ses valeurs dans $[0\\,;{{b}}]$. La courbe de sa fonction de répartition $F$ est tracée ci-dessous.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.1 ; 1.2\ngrille: 1 ; 0.25\nF(x) = (sin(pi*x/{{eval:2*b}}))^2 sur [0 ; {{b}}]   bleu   nom=C_F\npoints: A({{t}} ; {{if:r==0|0.25|{{if:r==1|0.5|0.75}}}})\ntaille: moyenne\ndescription: Courbe croissante de 0 à 1, avec le point A d'abscisse {{t}}.\n```\n\n$P(X>{{t}})=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "0..2"
+				},
+				{
+					"name": "b",
+					"expression": "6|9|12"
+				},
+				{
+					"name": "t",
+					"expression": "{{eval:b*(r+2)/6}}"
+				}
+			],
+			"conditions": ["t != 0", "((r+1)/4) != (1-t/b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(3-r)/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(r+1)/4}}",
+							"label": "F(t) seul",
+							"message": "C'est $F({{t}})$, la probabilité d'être **au plus** égal à ${{t}}$ : prends l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:1-t/b}}",
+							"label": "Proportionnalité",
+							"message": "Lis $F({{t}})$ sur la courbe : la probabilité n'est pas proportionnelle à la longueur."
+						},
+						{
+							"answer": "{{eval:0}}",
+							"label": "Au bout",
+							"message": "$P(X>{{b}})$ vaut $0$, mais on demande $P(X>{{t}})$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $F({{t}})={{eval:(r+1)/4;d}}$",
+					"$P(X>{{t}})=1-F({{t}})=1-{{eval:(r+1)/4;d}}={{eval:(3-r)/4;d}}$"
+				]
+			},
+			"hint": "$F(x)=P(X\\leqslant x)$ : à quelle partie de l'axe correspond la probabilité cherchée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"t": "4"
+			},
+			"answers": ["\\frac{65}{81}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "F(t) seul",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"t": "4"
+			},
+			"answers": ["\\frac{16}{81}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $F\\left( 4 \\right)$, la probabilité d'être **au plus** égal à $4$ : prends l'évènement contraire."
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"t": "4"
+			},
+			"answers": ["\\frac{5}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $4$ dans la formule de $F$, carré compris."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"t": "4"
+			},
+			"answers": ["\\frac{8}{81}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé $F$ : c'est la densité, pas une probabilité."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "9"
+			},
+			"answers": ["\\frac{1}{81}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "F(t) seul",
+			"variationIndex": 1,
+			"variables": {
+				"t": "9"
+			},
+			"answers": ["\\frac{80}{81}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $F\\left( 9 \\right)$, la probabilité d'être **au plus** égal à $9$ : prends l'évènement contraire."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "9"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est $x^2$ : n'oublie pas le carré."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 1,
+			"variables": {
+				"t": "9"
+			},
+			"answers": ["\\frac{2}{729}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé $F$ : c'est la densité, pas une probabilité."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "0",
+				"b": "6"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "F(t) seul",
+			"variationIndex": 2,
+			"variables": {
+				"r": "0",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $F\\left( 2 \\right)$, la probabilité d'être **au plus** égal à $2$ : prends l'évènement contraire."
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 2,
+			"variables": {
+				"r": "0",
+				"b": "6"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis $F\\left( 2 \\right)$ sur la courbe : la probabilité n'est pas proportionnelle à la longueur."
+			}
+		},
+		{
+			"description": "Au bout",
+			"variationIndex": 2,
+			"variables": {
+				"r": "0",
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P \\left( X > 6 \\right)$ vaut $0$, mais on demande $P \\left( X > 2 \\right)$."
+			}
+		}
+	]
+}

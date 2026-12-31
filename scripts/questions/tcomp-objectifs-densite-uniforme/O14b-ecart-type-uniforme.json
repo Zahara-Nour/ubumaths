@@ -1,0 +1,219 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-374"
+	},
+	"title": "Calculer l'écart type d'une loi uniforme",
+	"description": "Valeur exacte ou arrondie, sur [a ; b].",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi uniforme sur $[{{a}}\\,;{{eval:a+6*k}}]$.\n\nDonne la valeur exacte. $\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["(3*k^2) != (a+3*k)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==1|\\sqrt{3}|{{k}}\\sqrt{3}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*k^2}}",
+							"label": "Variance",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						},
+						{
+							"answer": "{{eval:k/2}}",
+							"label": "Carré et racine oubliés",
+							"message": "Calcule d'abord la variance $\\dfrac{(b-a)^2}{12}$, puis prends sa racine carrée."
+						},
+						{
+							"answer": "{{eval:a+3*k}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance, le milieu de l'intervalle : on demande l'écart type."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur de l'intervalle est ${{eval:6*k}}$",
+					"$V(X)=\\dfrac{ {{eval:6*k}}^2 }{ 12 }={{eval:3*k^2}}$",
+					"$\\sigma(X)=\\sqrt{ {{eval:3*k^2}} }{{if:k==1||={{k}}\\sqrt{3}}}$"
+				]
+			},
+			"hint": "Calcule d'abord la variance, puis pense au lien entre variance et écart type."
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[{{a}}\\,;{{eval:a+l}}]$.\n\nArrondis au centième. $\\sigma(X)\\approx ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "l",
+					"expression": "4|5|7|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:l/sqrt(12);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(l^2/12))/100}}",
+							"label": "Variance",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						},
+						{
+							"answer": "{{eval:round(100*(l/12))/100}}",
+							"label": "Racine oubliée",
+							"message": "Calcule d'abord la variance $\\dfrac{(b-a)^2}{12}$, puis prends sa racine carrée."
+						},
+						{
+							"answer": "{{eval:round(100*(a+l/2))/100}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance, le milieu de l'intervalle : on demande l'écart type."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(X)=\\dfrac{ {{l}}^2 }{ 12 }={{eval:l^2/12}}$",
+					"$\\sigma(X)=\\sqrt{V(X)}\\approx{{eval:l/sqrt(12);a2}}$"
+				]
+			},
+			"hint": "Calcule d'abord la variance, puis pense au lien entre variance et écart type."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["2\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Carré et racine oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord la variance $\\dfrac{(b-a)^2}{12}$, puis prends sa racine carrée."
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance, le milieu de l'intervalle : on demande l'écart type."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"l": "7"
+			},
+			"answers": ["2{,}02"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"l": "7"
+			},
+			"answers": ["4{,}08"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"l": "7"
+			},
+			"answers": ["0{,}58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord la variance $\\dfrac{(b-a)^2}{12}$, puis prends sa racine carrée."
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"l": "7"
+			},
+			"answers": ["4{,}50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance, le milieu de l'intervalle : on demande l'écart type."
+			}
+		}
+	]
+}

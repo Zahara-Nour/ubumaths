@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-373"
+	},
+	"title": "Espérance d'une loi uniforme sur [a ; b] : entrainement",
+	"description": "Bornes positives, puis borne de gauche négative.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi uniforme sur $[{{a}}\\,;{{eval:a+l}}]$.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "l",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+l/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l/2}}",
+							"label": "Demi-longueur",
+							"message": "C'est la moitié de la longueur : le milieu se trouve en ajoutant les bornes, puis en divisant par $2$."
+						},
+						{
+							"answer": "{{eval:2*a+l}}",
+							"label": "Somme",
+							"message": "Tu as ajouté les bornes : il reste à diviser par $2$."
+						},
+						{
+							"answer": "{{eval:1/l}}",
+							"label": "Densité",
+							"message": "C'est la densité : on demande la valeur moyenne de $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$E(X)=\\dfrac{ {{a}}+{{eval:a+l}} }{ 2 }={{eval:a+l/2}}$"]
+			},
+			"hint": "L'espérance d'une loi uniforme est le milieu de l'intervalle."
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[-{{n}}\\,;{{m}}]$.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..6"
+				},
+				{
+					"name": "m",
+					"expression": "3..12"
+				}
+			],
+			"conditions": ["m != n", "((m+n)/2) != (m-n)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(m-n)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(m+n)/2}}",
+							"label": "Signe",
+							"message": "La borne de gauche est négative : on ajoute $-{{n}}$, pas ${{n}}$."
+						},
+						{
+							"answer": "{{eval:m-n}}",
+							"label": "Somme",
+							"message": "Tu as ajouté les bornes : il reste à diviser par $2$."
+						},
+						{
+							"answer": "{{eval:1/(n+m)}}",
+							"label": "Densité",
+							"message": "C'est la densité : on demande la valeur moyenne de $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$E(X)=\\dfrac{ -{{n}}+{{m}} }{ 2 }={{eval:(m-n)/2}}$"]
+			},
+			"hint": "L'espérance d'une loi uniforme est le milieu de l'intervalle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "9"
+			},
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-longueur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "9"
+			},
+			"answers": ["\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur : le milieu se trouve en ajoutant les bornes, puis en divisant par $2$."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "9"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les bornes : il reste à diviser par $2$."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "9"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la densité : on demande la valeur moyenne de $X$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"m": "6"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"m": "6"
+			},
+			"answers": ["\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche est négative : on ajoute $-3$, pas $3$."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"m": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les bornes : il reste à diviser par $2$."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"m": "6"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la densité : on demande la valeur moyenne de $X$."
+			}
+		}
+	]
+}

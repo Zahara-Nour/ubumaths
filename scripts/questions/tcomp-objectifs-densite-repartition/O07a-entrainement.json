@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > fonction de répartition",
+		"point": "TCOMP-309"
+	},
+	"title": "Trouver la fonction de répartition : entrainement",
+	"description": "Primitive de la densité sur [0 ; b], nulle en 0.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ 2x }{ {{eval:b^2}} }$.\n\nOn note $F$ sa fonction de répartition. Pour $x$ dans $[0\\,;{{b}}]$, $F(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ x^2 }{ {{eval:b^2}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ 2x }{ {{eval:b^2}} }",
+							"label": "Densité",
+							"message": "Tu as recopié la densité : $F$ en est une primitive."
+						},
+						{
+							"answer": "\\dfrac{ 2 }{ {{eval:b^2}} }",
+							"label": "Dérivée",
+							"message": "Tu as dérivé la densité : il faut en chercher une primitive."
+						},
+						{
+							"answer": "\\dfrac{ 2x^2 }{ {{eval:b^2}} }",
+							"label": "Oubli du 2",
+							"message": "Une primitive de $2x$ est $x^2$, pas $2x^2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $f$ est $\\dfrac{ x^2 }{ {{eval:b^2}} }$ : elle vaut bien $0$ en $0$",
+					"$F(x)=\\dfrac{ x^2 }{ {{eval:b^2}} }$, et $F({{b}})=1$"
+				]
+			},
+			"hint": "$F(x)$ est l'aire sous la densité entre le début de l'intervalle et $x$ : c'est la primitive de $f$ qui vaut $0$ au début de l'intervalle."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ 3x^2 }{ {{eval:b^3}} }$.\n\nOn note $F$ sa fonction de répartition. Pour $x$ dans $[0\\,;{{b}}]$, $F(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ x^3 }{ {{eval:b^3}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ 3x^2 }{ {{eval:b^3}} }",
+							"label": "Densité",
+							"message": "Tu as recopié la densité : $F$ en est une primitive."
+						},
+						{
+							"answer": "\\dfrac{ 6x }{ {{eval:b^3}} }",
+							"label": "Dérivée",
+							"message": "Tu as dérivé la densité : il faut en chercher une primitive."
+						},
+						{
+							"answer": "\\dfrac{ 3x^3 }{ {{eval:b^3}} }",
+							"label": "Oubli du 3",
+							"message": "Une primitive de $3x^2$ est $x^3$, pas $3x^3$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $f$ est $\\dfrac{ x^3 }{ {{eval:b^3}} }$ : elle vaut bien $0$ en $0$",
+					"$F(x)=\\dfrac{ x^3 }{ {{eval:b^3}} }$, et $F({{b}})=1$"
+				]
+			},
+			"hint": "$F(x)$ est l'aire sous la densité entre le début de l'intervalle et $x$ : c'est la primitive de $f$ qui vaut $0$ au début de l'intervalle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["\\dfrac{ x^2 }{ 9 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["\\dfrac{ 2x }{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la densité : $F$ en est une primitive."
+			}
+		},
+		{
+			"description": "Dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["\\dfrac{ 2 }{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé la densité : il faut en chercher une primitive."
+			}
+		},
+		{
+			"description": "Oubli du 2",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["\\dfrac{ 2x^2 }{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $2 x$ est $x^2$, pas $2 x^2$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ x^3 }{ 125 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 3x^2 }{ 125 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la densité : $F$ en est une primitive."
+			}
+		},
+		{
+			"description": "Dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 6x }{ 125 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé la densité : il faut en chercher une primitive."
+			}
+		},
+		{
+			"description": "Oubli du 3",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 3x^3 }{ 125 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $3 x^2$ est $x^3$, pas $3 x^3$."
+			}
+		}
+	]
+}

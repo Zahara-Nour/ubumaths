@@ -1,0 +1,276 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > espérance et variance",
+		"point": "TCOMP-371"
+	},
+	"title": "Écrire la variance avec une intégrale",
+	"description": "Espérance donnée ; l'élève complète l'intégrale, sans la calculer.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ 3x^2 }{ {{eval:b^3}} }$. Son espérance est $E(X)={{eval:3*b/4}}$.\n\nComplète, sans calculer l'intégrale : $V(X)=\\displaystyle\\int_{ 0 }^{ {{b}} }\\,?\\,\\mathrm{d}x$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left(x-{{eval:3*b/4}}\\right)^2\\times \\dfrac{ 3x^2 }{ {{eval:b^3}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\left(x-{{eval:3*b/4}}\\right)\\times \\dfrac{ 3x^2 }{ {{eval:b^3}} }",
+							"label": "Carré oublié",
+							"message": "Il manque le carré : la variance mesure les écarts à l'espérance, élevés au carré."
+						},
+						{
+							"answer": "\\left(x-{{eval:3*b/4}}\\right)^2",
+							"label": "Densité oubliée",
+							"message": "Tu as oublié la densité : chaque écart au carré est multiplié par $f(x)$."
+						},
+						{
+							"answer": "x^2\\times \\dfrac{ 3x^2 }{ {{eval:b^3}} }",
+							"label": "Espérance oubliée",
+							"message": "C'est l'écart à l'espérance qu'on élève au carré, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La variance est la moyenne des écarts à l'espérance, au carré",
+					"On intègre $\\left(x-E(X)\\right)^2f(x)$",
+					"$V(X)=\\displaystyle\\int_{ 0 }^{ {{b}} }\\left(x-{{eval:3*b/4}}\\right)^2\\times \\dfrac{ 3x^2 }{ {{eval:b^3}} }\\,\\mathrm{d}x$"
+				]
+			},
+			"hint": "Quel écart élève-t-on au carré ? Par quoi le multiplie-t-on ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;1]$ par $f(x)=6x(1-x)$. Son espérance est $E(X)=\\dfrac{ 1 }{ 2 }$.\n\nComplète, sans calculer l'intégrale : $V(X)=\\displaystyle\\int_{ 0 }^{ 1 }\\,?\\,\\mathrm{d}x$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left(x-\\dfrac{ 1 }{ 2 }\\right)^2\\times 6x(1-x)",
+					"expectedErrors": [
+						{
+							"answer": "\\left(x-\\dfrac{ 1 }{ 2 }\\right)\\times 6x(1-x)",
+							"label": "Carré oublié",
+							"message": "Il manque le carré : la variance mesure les écarts à l'espérance, élevés au carré."
+						},
+						{
+							"answer": "\\left(x-\\dfrac{ 1 }{ 2 }\\right)^2",
+							"label": "Densité oubliée",
+							"message": "Tu as oublié la densité : chaque écart au carré est multiplié par $f(x)$."
+						},
+						{
+							"answer": "x^2\\times 6x(1-x)",
+							"label": "Espérance oubliée",
+							"message": "C'est l'écart à l'espérance qu'on élève au carré, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La variance est la moyenne des écarts à l'espérance, au carré",
+					"On intègre $\\left(x-E(X)\\right)^2f(x)$",
+					"$V(X)=\\displaystyle\\int_{ 0 }^{ 1 }\\left(x-\\dfrac{ 1 }{ 2 }\\right)^2\\times 6x(1-x)\\,\\mathrm{d}x$"
+				]
+			},
+			"hint": "Quel écart élève-t-on au carré ? Par quoi le multiplie-t-on ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ {{b}}-x }{ {{eval:b^2/2}} }$. Son espérance est $E(X)={{eval:b/3}}$.\n\nComplète, sans calculer l'intégrale : $V(X)=\\displaystyle\\int_{ 0 }^{ {{b}} }\\,?\\,\\mathrm{d}x$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "6|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left(x-{{eval:b/3}}\\right)^2\\times \\dfrac{ {{b}}-x }{ {{eval:b^2/2}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\left(x-{{eval:b/3}}\\right)\\times \\dfrac{ {{b}}-x }{ {{eval:b^2/2}} }",
+							"label": "Carré oublié",
+							"message": "Il manque le carré : la variance mesure les écarts à l'espérance, élevés au carré."
+						},
+						{
+							"answer": "\\left(x-{{eval:b/3}}\\right)^2",
+							"label": "Densité oubliée",
+							"message": "Tu as oublié la densité : chaque écart au carré est multiplié par $f(x)$."
+						},
+						{
+							"answer": "x^2\\times \\dfrac{ {{b}}-x }{ {{eval:b^2/2}} }",
+							"label": "Espérance oubliée",
+							"message": "C'est l'écart à l'espérance qu'on élève au carré, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La variance est la moyenne des écarts à l'espérance, au carré",
+					"On intègre $\\left(x-E(X)\\right)^2f(x)$",
+					"$V(X)=\\displaystyle\\int_{ 0 }^{ {{b}} }\\left(x-{{eval:b/3}}\\right)^2\\times \\dfrac{ {{b}}-x }{ {{eval:b^2/2}} }\\,\\mathrm{d}x$"
+				]
+			},
+			"hint": "Quel écart élève-t-on au carré ? Par quoi le multiplie-t-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["\\left(x-3\\right)^2\\times \\dfrac{ 3x^2 }{ 64 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["\\left(x-3\\right)\\times \\dfrac{ 3x^2 }{ 64 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le carré : la variance mesure les écarts à l'espérance, élevés au carré."
+			}
+		},
+		{
+			"description": "Densité oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["\\left(x-3\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la densité : chaque écart au carré est multiplié par $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Espérance oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["x^2\\times \\dfrac{ 3x^2 }{ 64 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart à l'espérance qu'on élève au carré, pas $x$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\left(x-\\dfrac{ 1 }{ 2 }\\right)^2\\times 6x(1-x)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\left(x-\\dfrac{ 1 }{ 2 }\\right)\\times 6x(1-x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le carré : la variance mesure les écarts à l'espérance, élevés au carré."
+			}
+		},
+		{
+			"description": "Densité oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\left(x-\\dfrac{ 1 }{ 2 }\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la densité : chaque écart au carré est multiplié par $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Espérance oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^2\\times 6x(1-x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart à l'espérance qu'on élève au carré, pas $x$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "12"
+			},
+			"answers": ["\\left(x-4\\right)^2\\times \\dfrac{ 12-x }{ 72 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 2,
+			"variables": {
+				"b": "12"
+			},
+			"answers": ["\\left(x-4\\right)\\times \\dfrac{ 12-x }{ 72 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le carré : la variance mesure les écarts à l'espérance, élevés au carré."
+			}
+		},
+		{
+			"description": "Densité oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"b": "12"
+			},
+			"answers": ["\\left(x-4\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la densité : chaque écart au carré est multiplié par $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Espérance oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"b": "12"
+			},
+			"answers": ["x^2\\times \\dfrac{ 12-x }{ 72 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart à l'espérance qu'on élève au carré, pas $x$."
+			}
+		}
+	]
+}
