@@ -100,6 +100,7 @@
 	async function refreshStats() {
 		try {
 			const response = await fetch('/api/admin/exercises/backup-stats');
+			// Le nombre d'images, lui, vient du chargement de la page : il ne bouge qu'en la rouvrant
 			if (response.ok) stats = await response.json();
 		} catch {
 			// Les comptes affichés restent ceux d'avant : le bilan dit déjà ce qui a changé
@@ -164,10 +165,21 @@
 		}
 	}
 
+	/** Archive .zip (avec images) ou fichier .json (exercices seuls), sans égard à la casse */
+	function isArchive(file: File): boolean {
+		return file.name.toLowerCase().endsWith('.zip');
+	}
+
 	function chooseFile(event: Event) {
 		const target = event.target as HTMLInputElement;
 		const file = target.files?.[0];
 		if (!file) return;
+		// Le sélecteur laisse passer « tous les fichiers » : refuser ici, avant le mot à retaper
+		if (!isArchive(file) && !file.name.toLowerCase().endsWith('.json')) {
+			toaster.error('Seuls une archive .zip ou un fichier .json sont acceptés');
+			target.value = '';
+			return;
+		}
 		importFile = file;
 		restoreResult = null;
 		imageSummary = null;
@@ -193,7 +205,7 @@
 			// Une archive porte aussi les images ; un fichier JSON, les exercices seuls
 			let backup: unknown;
 			let images: ArchiveImage[] = [];
-			if (importFile.name.endsWith('.zip')) {
+			if (isArchive(importFile)) {
 				const archive = await readBankArchive(importFile, 'exercises');
 				backup = archive.data;
 				images = archive.images;
