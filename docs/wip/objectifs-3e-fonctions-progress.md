@@ -9,9 +9,9 @@ status: étape 2, paquets groupe par groupe
 ## Reprendre ici
 
 - **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs **validée par David le 2026-12-31**.
-- **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), groupes 1 et 2
-  validés, groupe suivant : « Courbes ».
-- **En attente de David** : paquets du groupe « Courbes » (proposés plus bas).
+- **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), groupes 1 à 3
+  validés, groupe suivant : « Une grandeur en fonction d'une autre ».
+- **En attente de David** : rien.
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
@@ -101,7 +101,7 @@ variations demande un calcul.
 Écartés : `d820232a` et `6ad254b4` mélangent formule, tableau et courbe ; ils restent dans la série Bilan. `e678f1d0`,
 `7be3e611` (4e) mélangent aussi. Énoncés O6a et O6b identiques. Tableaux à vérifier à l'écran sur téléphone.
 
-### Courbes — proposé le 2026-12-31, pas encore validé
+### Courbes — validé par David (2026-12-31), reprise des cinq modèles de Seconde comprise
 
 | Objectif | Modèle                                                                          | Paquets | État    |
 | -------- | ------------------------------------------------------------------------------- | ------- | ------- |
