@@ -10,13 +10,15 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : étapes 1 et 2 finies ; les 43 modèles neufs sont écrits, vérifiés et essayés en base locale. Aucun n'est en prod.
-- **Prochaine action** : David crée les brouillons en prod (commande au § Étape 3), puis je commite les `id`, migration de
-  rangement, et merge de la PR #4950.
-- **En attente de David** : la création des brouillons.
+- **État** : étapes 1 à 3 faites ; les 43 modèles neufs sont en brouillon en prod, rangés et tagués (PR #4950 mergée,
+  migration `20261231132055` appliquée et vérifiée en base : 43 rangés, 37 tags).
+- **Prochaine action** : après la relecture, corriger, simuler `publier-lot.ts` sur les cinq dossiers, David publie. Puis
+  étape 4 : `python3 docs/wip/questions/objectifs-3e-calcul-litteral/objectifs.py scripts/objectifs/chapitres/3-calcul-litteral.json`
+  (déjà simulé : seul refus, « pas publié »).
+- **En attente de David** : la relecture des 43 brouillons (adresses au § Étape 3).
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-calcul-litteral`, branche `feat/objectifs-3e-calcul-litteral`.
+- **Worktree** : aucun ; en refaire un depuis `main` pour les corrections et l'étape 4.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
@@ -192,6 +194,7 @@ Choix de rédaction :
   sans développer ».
 - O21 : le site ne juge que ce que le programme affiche ; un programme sans variable reste accepté.
 
-Création des brouillons, par David, **depuis ce worktree et avant le merge de la PR #4950** (les `id` s'écrivent dans les
-fichiers, à commiter sur la branche) : `pnpm tsx scripts/create-questions.ts --dir <dossier> --publier`, pour les cinq
-dossiers.
+Brouillons créés par David le 2026-12-31. Relecture :
+
+- calcul littéral (36) : `https://www.chiph.re/dev/modeles?noeud=3~ce9818ba-e994-4b63-bd17-80833260506d&statut=draft`
+- variables (7) : `https://www.chiph.re/dev/modeles?noeud=3~506c3771-9751-41eb-9608-6a318fc7c280&statut=draft`
