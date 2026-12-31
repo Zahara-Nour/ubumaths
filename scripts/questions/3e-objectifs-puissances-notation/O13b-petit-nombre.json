@@ -1,0 +1,183 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Écrire un nombre en notation scientifique : cas 2",
+	"description": "Nombre plus petit que 1.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Écris ce nombre en notation scientifique.\n\n$${{eval:N*10^(-p-1);d}}=?$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"(-p) - (p) != 0",
+				"(-p) - (-p-1) != 0",
+				"(-p) - (1-p) != 0",
+				"(p) - (-p-1) != 0",
+				"(p) - (1-p) != 0",
+				"(-p-1) - (1-p) != 0",
+				"(-p) != 0",
+				"(-p) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N/10;d}}\\times10^{ {{eval:-p}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ {{eval:p}} }",
+							"label": "Signe de l'exposant",
+							"message": "Le nombre est plus petit que un : l'exposant est négatif."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ {{eval:-p-1}} }",
+							"label": "Un rang de trop",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						},
+						{
+							"answer": "{{eval:N/10;d}}\\times10^{ {{eval:1-p}} }",
+							"label": "Un rang de moins",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend ${{eval:N/10;d}}$ comme nombre devant.",
+					"La virgule se déplace de ${{p}}$ rangs vers la droite : l'exposant est $-{{p}}$.",
+					"La notation scientifique est ${{eval:N/10;d}}\\times10^{ {{eval:-p}} }$."
+				]
+			},
+			"hint": "Place la virgule juste après le premier chiffre différent de zéro. De combien de rangs s'est-elle déplacée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4"
+			},
+			"answers": ["3.2\\times10^{ -4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4"
+			},
+			"answers": ["3.2\\times10^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre est plus petit que un : l'exposant est négatif."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4"
+			},
+			"answers": ["3.2\\times10^{ -5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4"
+			},
+			"answers": ["3.2\\times10^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "58",
+				"p": "2"
+			},
+			"answers": ["5.8\\times10^{ -2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"N": "58",
+				"p": "2"
+			},
+			"answers": ["5.8\\times10^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre est plus petit que un : l'exposant est négatif."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"N": "58",
+				"p": "2"
+			},
+			"answers": ["5.8\\times10^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 0,
+			"variables": {
+				"N": "58",
+				"p": "2"
+			},
+			"answers": ["5.8\\times10^{ -1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		}
+	]
+}

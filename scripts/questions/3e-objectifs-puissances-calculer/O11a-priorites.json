@@ -1,0 +1,357 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "3-005"
+	},
+	"title": "Calculer une expression avec des puissances et d'autres opérations : cas 1",
+	"description": "Priorités, exposants positifs.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{a}}+{{b}}\\times(-{{c}})^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(a+b*c^2) - (a+(b*c)^2) != 0",
+				"(a+b*c^2) - ((a+b)*c^2) != 0",
+				"(a+b*c^2) - (a-b*c^2) != 0",
+				"(a+(b*c)^2) - ((a+b)*c^2) != 0",
+				"(a+(b*c)^2) - (a-b*c^2) != 0",
+				"((a+b)*c^2) - (a-b*c^2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b*c^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+(b*c)^2}}",
+							"label": "Exposant porté sur le produit",
+							"message": "L'exposant ne porte que sur le nombre juste à sa gauche, pas sur le produit."
+						},
+						{
+							"answer": "{{eval:(a+b)*c^2}}",
+							"label": "Calcul de gauche à droite",
+							"message": "La multiplication passe avant l'addition et la soustraction."
+						},
+						{
+							"answer": "{{eval:a-b*c^2}}",
+							"label": "Erreur de signe",
+							"message": "Le carré d'un nombre négatif est positif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-{{c}})^2={{eval:c^2}}$.",
+					"${{b}}\\times{{eval:c^2}}={{eval:b*c^2}}$.",
+					"${{a}}+{{eval:b*c^2}}={{eval:a+b*c^2}}$."
+				]
+			},
+			"hint": "La puissance se calcule d'abord, puis la multiplication, puis l'addition ou la soustraction."
+		},
+		{
+			"statement": "$${{b}}\\times{{c}}^3-{{a}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [
+				"(b*c^3-a) - ((b*c)^3-a) != 0",
+				"(b*c^3-a) - (b*3*c-a) != 0",
+				"(b*c^3-a) - (b*(c^3-a)) != 0",
+				"((b*c)^3-a) - (b*3*c-a) != 0",
+				"((b*c)^3-a) - (b*(c^3-a)) != 0",
+				"(b*3*c-a) - (b*(c^3-a)) != 0",
+				"b != c"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*c^3-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b*c)^3-a}}",
+							"label": "Exposant porté sur le produit",
+							"message": "L'exposant ne porte que sur le nombre juste à sa gauche, pas sur le produit."
+						},
+						{
+							"answer": "{{eval:b*3*c-a}}",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						},
+						{
+							"answer": "{{eval:b*(c^3-a)}}",
+							"label": "Soustraction trop tôt",
+							"message": "La multiplication passe avant l'addition et la soustraction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}^3={{eval:c^3}}$.",
+					"${{b}}\\times{{eval:c^3}}={{eval:b*c^3}}$.",
+					"${{eval:b*c^3}}-{{a}}={{eval:b*c^3-a}}$."
+				]
+			},
+			"hint": "La puissance se calcule d'abord, puis la multiplication, puis l'addition ou la soustraction."
+		},
+		{
+			"statement": "$${{a}}-{{c}}^2\\times{{b}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [
+				"(a-b*c^2) - ((a-c^2)*b) != 0",
+				"(a-b*c^2) - ((a-c)^2*b) != 0",
+				"(a-b*c^2) - (a-2*c*b) != 0",
+				"((a-c^2)*b) - ((a-c)^2*b) != 0",
+				"((a-c^2)*b) - (a-2*c*b) != 0",
+				"((a-c)^2*b) - (a-2*c*b) != 0",
+				"a != c"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-b*c^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a-c^2)*b}}",
+							"label": "Calcul de gauche à droite",
+							"message": "La multiplication passe avant l'addition et la soustraction."
+						},
+						{
+							"answer": "{{eval:(a-c)^2*b}}",
+							"label": "Soustraction trop tôt",
+							"message": "L'exposant ne porte que sur un nombre : la puissance se calcule d'abord."
+						},
+						{
+							"answer": "{{eval:a-2*c*b}}",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}^2={{eval:c^2}}$.",
+					"${{eval:c^2}}\\times{{b}}={{eval:b*c^2}}$.",
+					"${{a}}-{{eval:b*c^2}}={{eval:a-b*c^2}}$."
+				]
+			},
+			"hint": "La puissance se calcule d'abord, puis la multiplication, puis l'addition ou la soustraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant porté sur le produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne porte que sur le nombre juste à sa gauche, pas sur le produit."
+			}
+		},
+		{
+			"description": "Calcul de gauche à droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication passe avant l'addition et la soustraction."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["33"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant porté sur le produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["993"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne porte que sur le nombre juste à sa gauche, pas sur le produit."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Soustraction trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication passe avant l'addition et la soustraction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul de gauche à droite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication passe avant l'addition et la soustraction."
+			}
+		},
+		{
+			"description": "Soustraction trop tôt",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne porte que sur un nombre : la puissance se calcule d'abord."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		}
+	]
+}

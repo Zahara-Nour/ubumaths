@@ -1,0 +1,244 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > multiplication",
+		"point": null
+	},
+	"title": "Multiplier des fractions : cas 2",
+	"description": "Un entier par une fraction.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$${{n}}\\times\\dfrac{ {{a}} }{ {{b}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"mod(n*a,b) != 0",
+				"(n*a/b) - (a/b) != 0",
+				"(n*a/b) - (a/(n*b)) != 0",
+				"(n*a/b) - (n+a/b) != 0",
+				"(a/b) - (a/(n*b)) != 0",
+				"(a/b) - (n+a/b) != 0",
+				"(a/(n*b)) - (n+a/b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*a/b}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b}}",
+							"label": "Dénominateur multiplié aussi",
+							"message": "Tu as multiplié le numérateur et le dénominateur : la fraction n'a pas changé. Seul le numérateur est multiplié."
+						},
+						{
+							"answer": "{{eval:a/(n*b)}}",
+							"label": "Dénominateur multiplié",
+							"message": "Tu as multiplié le dénominateur : c'est le numérateur qu'il faut multiplier."
+						},
+						{
+							"answer": "{{eval:n+a/b}}",
+							"label": "Addition au lieu du produit",
+							"message": "Tu as additionné : ici, on multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}=\\dfrac{ {{n}} }{1}$ : on multiplie le numérateur par ${{n}}$, le dénominateur ne change pas.",
+					"$\\dfrac{ {{n}}\\times{{a}} }{ {{b}} }={{eval:n*a/b}}$."
+				]
+			},
+			"hint": "Un entier est une fraction de dénominateur $1$."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{b}} }\\times{{n}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"mod(n*a,b) != 0",
+				"(n*a/b) - (a/b) != 0",
+				"(n*a/b) - (a/(n*b)) != 0",
+				"(n*a/b) - (n+a/b) != 0",
+				"(a/b) - (a/(n*b)) != 0",
+				"(a/b) - (n+a/b) != 0",
+				"(a/(n*b)) - (n+a/b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*a/b}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b}}",
+							"label": "Dénominateur multiplié aussi",
+							"message": "Tu as multiplié le numérateur et le dénominateur : la fraction n'a pas changé. Seul le numérateur est multiplié."
+						},
+						{
+							"answer": "{{eval:a/(n*b)}}",
+							"label": "Dénominateur multiplié",
+							"message": "Tu as multiplié le dénominateur : c'est le numérateur qu'il faut multiplier."
+						},
+						{
+							"answer": "{{eval:n+a/b}}",
+							"label": "Addition au lieu du produit",
+							"message": "Tu as additionné : ici, on multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}=\\dfrac{ {{n}} }{1}$ : on multiplie le numérateur par ${{n}}$, le dénominateur ne change pas.",
+					"$\\dfrac{ {{n}}\\times{{a}} }{ {{b}} }={{eval:n*a/b}}$."
+				]
+			},
+			"hint": "Un entier est une fraction de dénominateur $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["\\frac{6}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur multiplié aussi",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le numérateur et le dénominateur : la fraction n'a pas changé. Seul le numérateur est multiplié."
+			}
+		},
+		{
+			"description": "Dénominateur multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["\\frac{2}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le dénominateur : c'est le numérateur qu'il faut multiplier."
+			}
+		},
+		{
+			"description": "Addition au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["\\frac{23}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : ici, on multiplie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["\\frac{6}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur multiplié aussi",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le numérateur et le dénominateur : la fraction n'a pas changé. Seul le numérateur est multiplié."
+			}
+		},
+		{
+			"description": "Dénominateur multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["\\frac{2}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le dénominateur : c'est le numérateur qu'il faut multiplier."
+			}
+		},
+		{
+			"description": "Addition au lieu du produit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["\\frac{23}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : ici, on multiplie."
+			}
+		}
+	]
+}

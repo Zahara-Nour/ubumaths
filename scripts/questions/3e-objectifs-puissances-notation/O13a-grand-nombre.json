@@ -1,0 +1,260 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Écrire un nombre en notation scientifique : cas 1",
+	"description": "Grand nombre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Écris ce nombre en notation scientifique.\n\n$${{if:p==3|{{a}}\\,{{b}}{{c}}0|{{if:p==4|{{a}}{{b}}\\,{{c}}00|{{if:p==5|{{a}}{{b}}{{c}}\\,000|{{if:p==6|{{a}}\\,{{b}}{{c}}0\\,000|{{a}}{{b}}\\,{{c}}00\\,000}}}}}}}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "0..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "M",
+					"expression": "eval:100*a+10*b+c"
+				},
+				{
+					"name": "p",
+					"expression": "3..7"
+				}
+			],
+			"conditions": [
+				"(p) - (-p) != 0",
+				"(p) - (p+1) != 0",
+				"(p) - (p-1) != 0",
+				"(p) - (p-2) != 0",
+				"(-p) - (p+1) != 0",
+				"(-p) - (p-1) != 0",
+				"(-p) - (p-2) != 0",
+				"(p+1) - (p-1) != 0",
+				"(p+1) - (p-2) != 0",
+				"(p-1) - (p-2) != 0",
+				"(p) != 0",
+				"(p) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:M/100;d}}\\times10^{ {{eval:p}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:-p}} }",
+							"label": "Signe de l'exposant",
+							"message": "Le nombre est plus grand que dix : l'exposant est positif."
+						},
+						{
+							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:p+1}} }",
+							"label": "Un rang de trop",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						},
+						{
+							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:p-1}} }",
+							"label": "Un rang de moins",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						},
+						{
+							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:p-2}} }",
+							"label": "Zéros comptés",
+							"message": "On compte les rangs de la virgule, pas les zéros."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend ${{eval:M/100;d}}$ comme nombre devant.",
+					"La virgule se déplace de ${{p}}$ rangs vers la gauche : l'exposant est ${{p}}$.",
+					"La notation scientifique est ${{eval:M/100;d}}\\times10^{ {{eval:p}} }$."
+				]
+			},
+			"hint": "Place la virgule juste après le premier chiffre différent de zéro. De combien de rangs s'est-elle déplacée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "2",
+				"p": "4",
+				"M": "452"
+			},
+			"answers": ["4.52\\times10^{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "2",
+				"p": "4",
+				"M": "452"
+			},
+			"answers": ["4.52\\times10^{ -4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre est plus grand que dix : l'exposant est positif."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "2",
+				"p": "4",
+				"M": "452"
+			},
+			"answers": ["4.52\\times10^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "2",
+				"p": "4",
+				"M": "452"
+			},
+			"answers": ["4.52\\times10^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Zéros comptés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "2",
+				"p": "4",
+				"M": "452"
+			},
+			"answers": ["4.52\\times10^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte les rangs de la virgule, pas les zéros."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "0",
+				"c": "3",
+				"p": "6",
+				"M": "703"
+			},
+			"answers": ["7.03\\times10^{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "0",
+				"c": "3",
+				"p": "6",
+				"M": "703"
+			},
+			"answers": ["7.03\\times10^{ -6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre est plus grand que dix : l'exposant est positif."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "0",
+				"c": "3",
+				"p": "6",
+				"M": "703"
+			},
+			"answers": ["7.03\\times10^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "0",
+				"c": "3",
+				"p": "6",
+				"M": "703"
+			},
+			"answers": ["7.03\\times10^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Zéros comptés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "0",
+				"c": "3",
+				"p": "6",
+				"M": "703"
+			},
+			"answers": ["7.03\\times10^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte les rangs de la virgule, pas les zéros."
+			}
+		}
+	]
+}
