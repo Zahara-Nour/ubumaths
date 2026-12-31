@@ -1,26 +1,24 @@
 ---
 title: Objectifs de « Simplifier pour mieux calculer : les fractions » (3e)
 date: 2026-12-31
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Simplifier pour mieux calculer : les fractions » (3e)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31._
+**Chantier fini le 2026-12-31.** 16 modèles neufs publiés (#4948, rangés par #4956), 21 objectifs en base (#4962), 5 séries (3 Applications,
+2 Problèmes) retirées du modèle de chapitre, 9 séries restent ; le tout relu en base. Aucun worktree.
 
-- **État** : étapes 1 à 4 finies : les 21 objectifs sont écrits en prod par David le 2026-12-31 (#4962), relus « conformes » par le script.
-- **Prochaine action** : après le retrait par David, relancer la simulation (rien à retirer), vérifier en base que 9 séries restent, puis étape 6
-  (`objectifs-lots.md` à « fait », journal archivé).
-- **En attente de David** : retrait des 5 séries **accordé le 2026-12-31**, « Partages et rencontres » comprise ; il lui reste à lancer
-  `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/3-fractions.json --publier`.
-- **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
-  en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place. `create-questions.ts --mettre-a-jour` ignore la
-  consigne d'exercice (`exercise_instruction`) : un brouillon dont la consigne change ne la reçoit pas.
-- **Worktree** : aucun (retiré après #4962). Les 5 séries à retirer ne servent que dans ce chapitre (ni classe, ni évaluation, ni devoir).
+- Aucune classe liée au modèle de chapitre, encore en brouillon.
+- `86b80159` (addition à trou, 4e) et `3527eaae` (quotient, 4e) ne sont plus tirés dans ce chapitre ; ils restent publiés.
+- `c8b439d7` et `93998734`, écartés des paquets (ils mélangent plusieurs objectifs), servent encore dans le Bilan « Fractions ».
+- Écart relevé en route : V449 (`create-questions.ts --mettre-a-jour` ignore la consigne d'exercice).
+- Non vu à l'écran : la page d'aperçu du chapitre avec ses objectifs.
+- Générateur du lot : `docs/wip/questions/objectifs-3e-fractions/lot.py`.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-31)
 
