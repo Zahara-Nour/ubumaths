@@ -174,3 +174,4 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   fermeture au réseau : David tranche, **rien à déclarer**. Question close.
 - 2026-12-31 — Mot de passe du chiffrement rangé par David dans le trousseau du Mac mini (élément
   vérifié présent, contenu non lu).
+- 2026-12-31 — David ne trouve pas la page dans l'administration : elle n'a jamais eu d'entrée au menu. Entrée « Sauvegarde » ajoutée au menu admin (`dashboard-nav.ts`), vue à l'écran ; en prod au prochain `deploy:prod`.
