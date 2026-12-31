@@ -55,7 +55,8 @@
 			"correction": {
 				"steps": [
 					"Largeur de chaque rectangle : ${{eval:1/2}}$",
-					"Hauteurs à {{if:s>0|gauche|droite}}, pour $x$ égal à {{if:s>0|${{eval:a+0/2;d}}$, ${{eval:a+1/2;d}}$, ${{eval:a+2/2;d}}$ et ${{eval:a+3/2;d}}$|${{eval:a+1/2;d}}$, ${{eval:a+2/2;d}}$, ${{eval:a+3/2;d}}$ et ${{eval:a+4/2;d}}$}} : {{if:s>0|${{eval:(a+0/2)^2+c;d}}$, ${{eval:(a+1/2)^2+c;d}}$, ${{eval:(a+2/2)^2+c;d}}$ et ${{eval:(a+3/2)^2+c;d}}$|${{eval:(a+1/2)^2+c;d}}$, ${{eval:(a+2/2)^2+c;d}}$, ${{eval:(a+3/2)^2+c;d}}$ et ${{eval:(a+4/2)^2+c;d}}$}}",
+					"Valeurs de $x$, à {{if:s>0|gauche|droite}} : {{if:s>0|${{eval:a+0/2;d}}$ ; ${{eval:a+1/2;d}}$ ; ${{eval:a+2/2;d}}$ ; ${{eval:a+3/2;d}}$|${{eval:a+1/2;d}}$ ; ${{eval:a+2/2;d}}$ ; ${{eval:a+3/2;d}}$ ; ${{eval:a+4/2;d}}$}}",
+					"Hauteurs : {{if:s>0|${{eval:(a+0/2)^2+c;d}}$ ; ${{eval:(a+1/2)^2+c;d}}$ ; ${{eval:(a+2/2)^2+c;d}}$ ; ${{eval:(a+3/2)^2+c;d}}$|${{eval:(a+1/2)^2+c;d}}$ ; ${{eval:(a+2/2)^2+c;d}}$ ; ${{eval:(a+3/2)^2+c;d}}$ ; ${{eval:(a+4/2)^2+c;d}}$}}",
 					"Somme des hauteurs : ${{if:s>0|{{eval:(4*a^2+6*a+7/2+4*c)}}|{{eval:(4*a^2+10*a+15/2+4*c)}}}}$",
 					"Somme des aires : ${{eval:1/2}}\\times{{if:s>0|{{eval:(4*a^2+6*a+7/2+4*c)}}|{{eval:(4*a^2+10*a+15/2+4*c)}}}}={{if:s>0|{{eval:(1/2)*(4*a^2+6*a+7/2+4*c)}}|{{eval:(1/2)*(4*a^2+10*a+15/2+4*c)}}}}$"
 				]
@@ -100,7 +101,8 @@
 			"correction": {
 				"steps": [
 					"Largeur de chaque rectangle : ${{eval:2}}$",
-					"Hauteurs à {{if:s>0|gauche|droite}}, pour $x$ égal à {{if:s>0|$2$, $4$ et $6$|$4$, $6$ et $8$}} : {{if:s>0|${{eval:k/2;d}}$, ${{eval:k/4;d}}$ et ${{eval:k/6;d}}$|${{eval:k/4;d}}$, ${{eval:k/6;d}}$ et ${{eval:k/8;d}}$}}",
+					"Valeurs de $x$, à {{if:s>0|gauche|droite}} : {{if:s>0|$2$ ; $4$ ; $6$|$4$ ; $6$ ; $8$}}",
+					"Hauteurs : {{if:s>0|${{eval:k/2;d}}$ ; ${{eval:k/4;d}}$ ; ${{eval:k/6;d}}$|${{eval:k/4;d}}$ ; ${{eval:k/6;d}}$ ; ${{eval:k/8;d}}$}}",
 					"Somme des hauteurs : ${{if:s>0|{{eval:(k/2+k/4+k/6)}}|{{eval:(k/4+k/6+k/8)}}}}$",
 					"Somme des aires : ${{eval:2}}\\times{{if:s>0|{{eval:(k/2+k/4+k/6)}}|{{eval:(k/4+k/6+k/8)}}}}={{if:s>0|{{eval:(2)*(k/2+k/4+k/6)}}|{{eval:(2)*(k/4+k/6+k/8)}}}}$"
 				]
@@ -165,7 +167,8 @@
 			"correction": {
 				"steps": [
 					"Largeur de chaque rectangle : ${{eval:h}}$",
-					"Hauteurs à {{if:s>0|gauche|droite}}, pour $x$ égal à {{if:s>0|$0$, ${{eval:1*h}}$, ${{eval:2*h}}$ et ${{eval:3*h}}$|${{eval:1*h}}$, ${{eval:2*h}}$, ${{eval:3*h}}$ et ${{eval:4*h}}$}} : {{if:s>0|${{y0}}$, ${{y1}}$, ${{y2}}$ et ${{y3}}$|${{y1}}$, ${{y2}}$, ${{y3}}$ et ${{y4}}$}}",
+					"Valeurs de $x$, à {{if:s>0|gauche|droite}} : {{if:s>0|$0$ ; ${{eval:1*h}}$ ; ${{eval:2*h}}$ ; ${{eval:3*h}}$|${{eval:1*h}}$ ; ${{eval:2*h}}$ ; ${{eval:3*h}}$ ; ${{eval:4*h}}$}}",
+					"Hauteurs : {{if:s>0|${{y0}}$ ; ${{y1}}$ ; ${{y2}}$ ; ${{y3}}$|${{y1}}$ ; ${{y2}}$ ; ${{y3}}$ ; ${{y4}}$}}",
 					"Somme des hauteurs : ${{if:s>0|{{eval:(y0+y1+y2+y3)}}|{{eval:(y1+y2+y3+y4)}}}}$",
 					"Somme des aires : ${{eval:h}}\\times{{if:s>0|{{eval:(y0+y1+y2+y3)}}|{{eval:(y1+y2+y3+y4)}}}}={{if:s>0|{{eval:(h)*(y0+y1+y2+y3)}}|{{eval:(h)*(y1+y2+y3+y4)}}}}$"
 				]

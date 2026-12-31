@@ -9,7 +9,7 @@ status: en cours (étape 3, modèles à créer)
 ## Reprendre ici
 
 - **État** : étape 3. Liste de 23 objectifs et paquets des 4 groupes validés par David le 2026-12-31.
-- **Prochaine action** : écrire les 4 modèles neufs (O6, O10, O21, O23), les essayer en local, puis les brouillons.
+- **Prochaine action** : PR des 4 modèles neufs mergée, puis brouillons créés par David, rangement par migration, relecture.
 - **En attente de David** : rien.
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
@@ -187,3 +187,14 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
 
 `ef513335` mêle grandeurs (v0, v2), moyennes (v1, v3) et indice de Gini (v4) : il sert à l'entraînement de 21 et de 22. Écartés :
 `c537dba8` et `3e7d47c6`, questions de cours.
+
+## Étape 3 : les 4 modèles neufs (2026-12-31)
+
+- `scripts/questions/tcomp-objectifs-integration/` : O6a (rectangles), O10c (2uu′), O21b (quantité finale), O23a (Gini). Un seul
+  dossier, puisqu'il n'y en a que quatre. Générateur : [gen.py](questions/objectifs-tcomp-integration/gen.py), par `tour.sh`.
+- Specs vertes, 557 formules sans problème, 40 tirages par modèle. Vu à l'écran (largeur iPhone, un tirage par variation) :
+  13 variations sur 13, énoncé et correction ; 32 mesures de largeur, aucune correction coupée. Coups de pouce et messages
+  d'erreur non vus à l'écran, seulement dans les specs.
+- `form: off` sur O10c et O21b : sans lui, une réponse développée juste était refusée pour sa forme.
+- Trouvé en sondant les modèles publiés repris dans les paquets (inscrit au registre des écarts) : `1f41cc57`, `e1633c5c` (v0) et
+  `809475a2` (v1, v2) refusent des écritures justes pour leur forme ; `e1633c5c` (v1) juge fausse 2ln(e + 3) − 2ln 4.

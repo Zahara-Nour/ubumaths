@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une cuve contient ${{N}}$ litres d'eau à l'instant $t=0$. On la remplit : à l'instant $t$, en minutes, la vitesse de variation du volume est ${{eval:2*k}}t+{{c}}$, en litres par minute.\n\nVolume d'eau à l'instant $t={{T}}$ : $?$ L",
+			"statement": "Une cuve contient ${{N}}$ litres d'eau à l'instant $t=0$. On la remplit : à l'instant $t$ (en minutes), la vitesse de variation du volume est ${{eval:2*k}}t+{{c}}$, en litres par minute.\n\nVolume d'eau à l'instant $t={{T}}$ : $?$ L",
 			"variables": [
 				{
 					"name": "N",
@@ -67,7 +67,7 @@
 			"hint": "L'intégrale de la vitesse de variation donne la **variation** de la quantité. Que faut-il en faire pour trouver la quantité finale ?"
 		},
 		{
-			"statement": "Un réservoir contient ${{N}}$ litres à l'instant $t=0$. Il se vide : à l'instant $t$, en minutes, la vitesse de variation du volume est ${{eval:2*k}}t-{{c}}$, en litres par minute.\n\nVolume restant à l'instant $t={{T}}$ : $?$ L",
+			"statement": "Un réservoir contient ${{N}}$ litres à l'instant $t=0$. Il se vide : à l'instant $t$ (en minutes), la vitesse de variation du volume est ${{eval:2*k}}t-{{c}}$, en litres par minute.\n\nVolume restant à l'instant $t={{T}}$ : $?$ L",
 			"variables": [
 				{
 					"name": "N",
@@ -120,7 +120,7 @@
 			"hint": "L'intégrale de la vitesse de variation donne la **variation** de la quantité. Que faut-il en faire pour trouver la quantité finale ?"
 		},
 		{
-			"statement": "Une citerne contient ${{N}}$ litres à l'instant $t=0$. On la remplit de moins en moins vite : à l'instant $t$, en heures, la vitesse de variation du volume est ${{a}}\\mathrm{e}^{ -t }$, en litres par heure.\n\nVolume à l'instant $t={{T}}$ (valeur exacte) : $?$ L",
+			"statement": "Une citerne contient ${{N}}$ litres à l'instant $t=0$. On la remplit de moins en moins vite : à l'instant $t$ (en heures), la vitesse de variation du volume est ${{a}}\\mathrm{e}^{ -t }$, en litres par heure.\n\nVolume à l'instant $t={{T}}$ : $?$ L (valeur exacte)",
 			"variables": [
 				{
 					"name": "N",

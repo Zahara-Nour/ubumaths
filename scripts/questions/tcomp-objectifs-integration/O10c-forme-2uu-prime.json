@@ -102,7 +102,7 @@
 					"Avec $u(x)=\\ln x$ et $u'(x)=\\dfrac{1}{x}$, on reconnaît la forme $2uu'$, à un facteur près.",
 					"Une primitive de la fonction est $x\\mapsto \\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\left(\\ln x\\right)^2 }{ 2 }$.",
 					"L'intégrale est $\\left[\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\left(\\ln x\\right)^2 }{ 2 }\\right]_{ 1 }^{ \\mathrm{e}^{ {{p}} } }$.",
-					"Elle vaut $\\dfrac{ {{eval:a*p^2}} }{ 2 }-0$, c'est-à-dire ${{eval:a*p^2/2}}$."
+					"Elle vaut ${{eval:a*p^2/2}}$."
 				]
 			},
 			"hint": "Pose $u(x)=\\ln x$. Quel est $u'(x)$ ? Une primitive de $2uu'$ est $u^2$ : ajuste ensuite le facteur."
