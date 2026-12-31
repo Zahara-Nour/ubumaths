@@ -870,3 +870,22 @@ registre des traitements (`docs/systeme/conformite/registre-traitements.md`) à 
   `releve-web-vitals.test.ts` (script, 16), `env.test.ts` (+4).
 - Docs : `core-web-vitals.md` (réécrite autour de notre table), `surveillance-des-erreurs.md`,
   `environnement-de-dev.md`, registre des traitements T8 (le relevé publié), `.env.example`.
+
+## Piste 6 — `/cours/[token]` lent sur mobile (diagnostic, 2026-12-31)
+
+Choisie par David le 2026-12-31 dans la liste du relevé #4362.
+
+- Mesures, 30 jours, p75 : bureau FCP 1,7 s, TTFB 171 ms (106 mesures) ; **mobile FCP 3,9 s,
+  TTFB 741 ms** (76 mesures). Seul le mobile est lent. Sur mobile, `/auth/login` a un FCP de
+  1,4 s avec la même feuille de style : la page elle-même est en cause, ou ses visiteurs.
+- Répartition du FCP mobile : deux groupes, ~40 mesures entre 0 et 2 s, ~25 entre 3,5 et 5 s ;
+  le TTFB reste toujours sous 2 s. Une partie des visites perd ~3 s **après** la réponse du serveur.
+- Labo (Playwright, iPhone, « Slow 4G » + CPU ×4, cache vide, prod) : `/auth/login` FCP 0,8 s,
+  `/glossaire/nombre` 0,7 s. Feuille bloquante `0.*.css` 349 Ko (50 Ko compressés), polices en
+  `swap` (ne bloquent pas). Le poids du site n'explique pas les 3,9 s.
+- `chiph.re` → `www.chiph.re` : redirection 308, mais le lien du cours est construit sur
+  `page.url.origin` (www) : pas de redirection, sauf si le lien est recopié à la main.
+- Pas encore mesuré : la taille du HTML d'un vrai cours (le rôle MCP en lecture seule ne peut pas
+  appeler `get_class_course_by_share_token`). Hypothèses restantes : HTML lourd d'un gros cours
+  (tous les chapitres rendus en HTML, puis leurs données sérialisées pour le navigateur), navigateur intégré à une appli (ENT, messagerie)
+  qui démarre à froid, téléphones lents.
