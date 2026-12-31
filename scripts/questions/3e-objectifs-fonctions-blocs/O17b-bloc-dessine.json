@@ -1,0 +1,375 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > blocs personnalisés",
+		"point": "3-050"
+	},
+	"title": "Prévoir ce que fait un bloc personnalisé : cas 2",
+	"description": "Le bloc dessine une figure.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Ce programme utilise un bloc personnalisé « triangle ».\n\n```scratch\ndéfinir triangle (côté)\nrépéter (3) fois\navancer de (côté) pas\ntourner ↻ de (120) degrés\nfin\n\nquand le drapeau vert pressé\nstylo en position d'écriture\ntriangle ({{a}})\ntriangle ({{b}})\n```\n\nLe stylo trace en tout $?$ pas.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..6"
+				},
+				{
+					"name": "w",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "eval:10*u"
+				},
+				{
+					"name": "b",
+					"expression": "eval:10*w"
+				}
+			],
+			"conditions": [
+				"(3*a+3*b) - (a+b) != 0",
+				"(3*a+3*b) - (3*a) != 0",
+				"(3*a+3*b) - (3*b) != 0",
+				"(a+b) - (3*a) != 0",
+				"(a+b) - (3*b) != 0",
+				"(3*a) - (3*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*a+3*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Un côté par triangle",
+							"message": "Tu as compté un seul côté par triangle : le bloc en trace trois."
+						},
+						{
+							"answer": "{{eval:3*a}}",
+							"label": "Premier triangle seul",
+							"message": "Le bloc est appelé deux fois : compte les deux triangles."
+						},
+						{
+							"answer": "{{eval:3*b}}",
+							"label": "Second triangle seul",
+							"message": "Le bloc est appelé deux fois : compte les deux triangles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier triangle mesure $3\\times{{a}}={{eval:3*a}}$ pas de tour, le second mesure $3\\times{{b}}={{eval:3*b}}$ pas.",
+					"En tout, le stylo trace ${{eval:3*a}}+{{eval:3*b}}={{eval:3*a+3*b}}$ pas."
+				]
+			},
+			"hint": "Calcule d'abord la longueur tracée par un seul appel du bloc."
+		},
+		{
+			"statement": "Ce programme utilise un bloc personnalisé « marche ».\n\n```scratch\ndéfinir marche (h)\navancer de (h) pas\ntourner ↻ de (90) degrés\navancer de ({{l}}) pas\ntourner ↺ de (90) degrés\n\nquand le drapeau vert pressé\nstylo en position d'écriture\nrépéter ({{n}}) fois\nmarche ({{h}})\nfin\n```\n\nLe stylo trace en tout $?$ pas.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "eval:10*u"
+				},
+				{
+					"name": "l",
+					"expression": "eval:10*w"
+				}
+			],
+			"conditions": [
+				"h != l",
+				"(n*(h+l)) - (h+l) != 0",
+				"(n*(h+l)) - (n*h) != 0",
+				"(n*(h+l)) - (n*h+l) != 0",
+				"(h+l) - (n*h) != 0",
+				"(h+l) - (n*h+l) != 0",
+				"(n*h) - (n*h+l) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(h+l)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h+l}}",
+							"label": "Une seule marche",
+							"message": "C'est la longueur d'une seule marche : la boucle appelle le bloc ${{n}}$ fois."
+						},
+						{
+							"answer": "{{eval:n*h}}",
+							"label": "Moitié de la marche",
+							"message": "Dans le bloc, le lutin avance deux fois : compte les deux longueurs."
+						},
+						{
+							"answer": "{{eval:n*h+l}}",
+							"label": "Seconde longueur comptée une fois",
+							"message": "Les deux longueurs du bloc sont tracées à chaque appel."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un appel de « marche » trace ${{h}}+{{l}}={{eval:h+l}}$ pas.",
+					"La boucle appelle le bloc ${{n}}$ fois : ${{n}}\\times{{eval:h+l}}={{eval:n*(h+l)}}$ pas."
+				]
+			},
+			"hint": "Calcule d'abord la longueur tracée par un seul appel du bloc."
+		},
+		{
+			"statement": "Ce programme utilise un bloc personnalisé « carré ».\n\n```scratch\ndéfinir carré (côté)\nrépéter (4) fois\navancer de (côté) pas\ntourner ↻ de (90) degrés\nfin\n\nquand le drapeau vert pressé\nstylo en position d'écriture\ncarré ({{a}})\ncarré (({{a}}) + ({{b}}))\n```\n\nLe stylo trace en tout $?$ pas.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "eval:10*u"
+				},
+				{
+					"name": "b",
+					"expression": "5|10|15"
+				}
+			],
+			"conditions": [
+				"(8*a+4*b) - (2*a+b) != 0",
+				"(8*a+4*b) - (4*a+4*b) != 0",
+				"(8*a+4*b) - (8*a) != 0",
+				"(2*a+b) - (4*a+4*b) != 0",
+				"(2*a+b) - (8*a) != 0",
+				"(4*a+4*b) - (8*a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:8*a+4*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a+b}}",
+							"label": "Un côté par carré",
+							"message": "Tu as compté un seul côté par carré : le bloc en trace quatre."
+						},
+						{
+							"answer": "{{eval:4*a+4*b}}",
+							"label": "Second carré seul",
+							"message": "Le bloc est appelé deux fois : compte les deux carrés."
+						},
+						{
+							"answer": "{{eval:8*a}}",
+							"label": "Même côté pour les deux",
+							"message": "Le second carré est plus grand : son côté est ${{a}}+{{b}}$ pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier carré a un côté de ${{a}}$ pas : il mesure $4\\times{{a}}={{eval:4*a}}$ pas de tour.",
+					"Le second a un côté de ${{a}}+{{b}}={{eval:a+b}}$ pas : il mesure $4\\times{{eval:a+b}}={{eval:4*(a+b)}}$ pas de tour.",
+					"En tout, le stylo trace ${{eval:4*a}}+{{eval:4*(a+b)}}={{eval:8*a+4*b}}$ pas."
+				]
+			},
+			"hint": "Calcule d'abord la longueur tracée par un seul appel du bloc."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "5",
+				"a": "30",
+				"b": "50"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un côté par triangle",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "5",
+				"a": "30",
+				"b": "50"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un seul côté par triangle : le bloc en trace trois."
+			}
+		},
+		{
+			"description": "Premier triangle seul",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "5",
+				"a": "30",
+				"b": "50"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc est appelé deux fois : compte les deux triangles."
+			}
+		},
+		{
+			"description": "Second triangle seul",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "5",
+				"a": "30",
+				"b": "50"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc est appelé deux fois : compte les deux triangles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"u": "2",
+				"w": "3",
+				"h": "20",
+				"l": "30"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule marche",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"u": "2",
+				"w": "3",
+				"h": "20",
+				"l": "30"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur d'une seule marche : la boucle appelle le bloc $5$ fois."
+			}
+		},
+		{
+			"description": "Moitié de la marche",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"u": "2",
+				"w": "3",
+				"h": "20",
+				"l": "30"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le bloc, le lutin avance deux fois : compte les deux longueurs."
+			}
+		},
+		{
+			"description": "Seconde longueur comptée une fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"u": "2",
+				"w": "3",
+				"h": "20",
+				"l": "30"
+			},
+			"answers": ["130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs du bloc sont tracées à chaque appel."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"b": "10",
+				"a": "30"
+			},
+			"answers": ["280"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un côté par carré",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"b": "10",
+				"a": "30"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un seul côté par carré : le bloc en trace quatre."
+			}
+		},
+		{
+			"description": "Second carré seul",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"b": "10",
+				"a": "30"
+			},
+			"answers": ["160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc est appelé deux fois : compte les deux carrés."
+			}
+		},
+		{
+			"description": "Même côté pour les deux",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"b": "10",
+				"a": "30"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second carré est plus grand : son côté est $30 + 10$ pas."
+			}
+		}
+	]
+}

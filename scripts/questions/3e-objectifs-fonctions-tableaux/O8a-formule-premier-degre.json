@@ -1,0 +1,296 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-039"
+	},
+	"title": "Trouver la formule d'un tableau de valeurs : cas 1",
+	"description": "Formules du premier degré.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | $1$ | $2$ | $3$ | $5$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{eval:a+b}}$ | ${{eval:2*a+b}}$ | ${{eval:3*a+b}}$ | ${{eval:5*a+b}}$ |\n\nUne formule qui convient pour tout le tableau est :\n\n```choix\n- $f(x)={{a}}x+{{b}}$\n- $f(x)={{b}}x+{{a}}$\n- $f(x)={{eval:a+b}}x$\n- $f(x)=x+{{eval:a+b-1}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombres échangés",
+							"message": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+						},
+						{
+							"answer": "2",
+							"label": "Proportionnalité",
+							"message": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+						},
+						{
+							"answer": "3",
+							"label": "Addition seule",
+							"message": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quatre formules donnent ${{eval:a+b}}$ pour $x=1$ : il faut tester une autre colonne.",
+					"Pour $x=2$, seule la formule ${{a}}x+{{b}}$ donne $2\\times{{a}}+{{b}}={{eval:2*a+b}}$.",
+					"Elle convient aussi pour les autres colonnes : $f(x)={{a}}x+{{b}}$."
+				]
+			},
+			"hint": "Une formule peut donner le bon résultat pour une colonne et pas pour les autres : teste chaque formule sur plusieurs colonnes."
+		},
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | $1$ | $2$ | $3$ | $4$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{eval:b-a}}$ | ${{eval:b-2*a}}$ | ${{eval:b-3*a}}$ | ${{eval:b-4*a}}$ |\n\nUne formule qui convient pour tout le tableau est :\n\n```choix\n- $f(x)={{b}}-{{a}}x$\n- $f(x)={{eval:b-a}}x$\n- $f(x)=x+{{eval:b-a-1}}$\n- $f(x)={{a}}x{{eval:b-2*a;+}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "8..15"
+				}
+			],
+			"conditions": ["b-a >= 3", "b-2*a != 0", "b-a != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Proportionnalité",
+							"message": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+						},
+						{
+							"answer": "2",
+							"label": "Addition seule",
+							"message": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+						},
+						{
+							"answer": "3",
+							"label": "Sens de variation",
+							"message": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quatre formules donnent ${{eval:b-a}}$ pour $x=1$ : il faut tester une autre colonne.",
+					"Pour $x=2$, seule la formule ${{b}}-{{a}}x$ donne ${{b}}-{{a}}\\times2={{eval:b-2*a}}$.",
+					"Elle convient aussi pour les autres colonnes : $f(x)={{b}}-{{a}}x$."
+				]
+			},
+			"hint": "Une formule peut donner le bon résultat pour une colonne et pas pour les autres : teste chaque formule sur plusieurs colonnes."
+		},
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | $1$ | $2$ | $4$ | $5$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{a}}$ | ${{eval:2*a}}$ | ${{eval:4*a}}$ | ${{eval:5*a}}$ |\n\nUne formule qui convient pour tout le tableau est :\n\n```choix\n- $f(x)={{a}}x$\n- $f(x)=x+{{eval:a-1}}$\n- $f(x)={{eval:a-1}}x+1$\n- $f(x)={{eval:a+1}}x-1$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Addition seule",
+							"message": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+						},
+						{
+							"answer": "2",
+							"label": "Terme constant en trop",
+							"message": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+						},
+						{
+							"answer": "3",
+							"label": "Terme constant en trop",
+							"message": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quatre formules donnent ${{a}}$ pour $x=1$ : il faut tester une autre colonne.",
+					"Pour $x=2$, seule la formule ${{a}}x$ donne ${{a}}\\times2={{eval:2*a}}$.",
+					"Elle convient aussi pour les autres colonnes : $f(x)={{a}}x$."
+				]
+			},
+			"hint": "Une formule peut donner le bon résultat pour une colonne et pas pour les autres : teste chaque formule sur plusieurs colonnes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+			}
+		},
+		{
+			"description": "Addition seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+			}
+		},
+		{
+			"description": "Addition seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition seule",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+			}
+		},
+		{
+			"description": "Terme constant en trop",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+			}
+		},
+		{
+			"description": "Terme constant en trop",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour la première colonne, mais pas pour toutes les autres."
+			}
+		}
+	]
+}

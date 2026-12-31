@@ -1,0 +1,340 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-039"
+	},
+	"title": "Lire une image dans un tableau de valeurs",
+	"description": "Le nombre donné figure dans les deux lignes.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:n-1}}$ | ${{n}}$ | ${{eval:n+1}}$ | ${{eval:n+2}}$ | ${{eval:n+3}}$ |\n|---|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{y}}$ | ${{n}}$ | ${{q}}$ | ${{r}}$ |\n\nL'image de ${{n}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y",
+					"expression": "-9..9"
+				},
+				{
+					"name": "p",
+					"expression": "-9..9"
+				},
+				{
+					"name": "q",
+					"expression": "-9..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"(y) - (n) != 0",
+				"(y) - (n+1) != 0",
+				"(n) - (n+1) != 0",
+				"p != n",
+				"q != n",
+				"r != n",
+				"p != y",
+				"q != y",
+				"r != y"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Lignes échangées",
+							"message": "Tu as cherché ${{n}}$ dans la ligne de $f(x)$ : l'image se lit en partant de la ligne de $x$."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié le nombre de départ : son image est dans la ligne de $f(x)$, juste en dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche ${{n}}$ dans la ligne de $x$, puis on lit le nombre juste en dessous : ${{y}}$.",
+					"Donc $f({{n}})={{y}}$."
+				]
+			},
+			"hint": "Le nombre de départ se cherche dans la ligne de $x$."
+		},
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:n-3}}$ | ${{eval:n-2}}$ | ${{eval:n-1}}$ | ${{n}}$ | ${{eval:n+1}}$ |\n|---|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{n}}$ | ${{q}}$ | ${{y}}$ | ${{r}}$ |\n\nL'image de ${{n}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y",
+					"expression": "-9..9"
+				},
+				{
+					"name": "p",
+					"expression": "-9..9"
+				},
+				{
+					"name": "q",
+					"expression": "-9..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"(y) - (n) != 0",
+				"(y) - (n-2) != 0",
+				"(n) - (n-2) != 0",
+				"p != n",
+				"q != n",
+				"r != n",
+				"p != y",
+				"q != y",
+				"r != y"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-2}}",
+							"label": "Lignes échangées",
+							"message": "Tu as cherché ${{n}}$ dans la ligne de $f(x)$ : l'image se lit en partant de la ligne de $x$."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié le nombre de départ : son image est dans la ligne de $f(x)$, juste en dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche ${{n}}$ dans la ligne de $x$, puis on lit le nombre juste en dessous : ${{y}}$.",
+					"Donc $f({{n}})={{y}}$."
+				]
+			},
+			"hint": "Le nombre de départ se cherche dans la ligne de $x$."
+		},
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:n-4}}$ | ${{eval:n-3}}$ | ${{eval:n-2}}$ | ${{eval:n-1}}$ | ${{n}}$ |\n|---|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{q}}$ | ${{n}}$ | ${{r}}$ | ${{y}}$ |\n\nL'image de ${{n}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y",
+					"expression": "-9..9"
+				},
+				{
+					"name": "p",
+					"expression": "-9..9"
+				},
+				{
+					"name": "q",
+					"expression": "-9..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"(y) - (n) != 0",
+				"(y) - (n-2) != 0",
+				"(n) - (n-2) != 0",
+				"p != n",
+				"q != n",
+				"r != n",
+				"p != y",
+				"q != y",
+				"r != y"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-2}}",
+							"label": "Lignes échangées",
+							"message": "Tu as cherché ${{n}}$ dans la ligne de $f(x)$ : l'image se lit en partant de la ligne de $x$."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié le nombre de départ : son image est dans la ligne de $f(x)$, juste en dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche ${{n}}$ dans la ligne de $x$, puis on lit le nombre juste en dessous : ${{y}}$.",
+					"Donc $f({{n}})={{y}}$."
+				]
+			},
+			"hint": "Le nombre de départ se cherche dans la ligne de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"y": "-5",
+				"p": "7",
+				"q": "4",
+				"r": "9"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lignes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"y": "-5",
+				"p": "7",
+				"q": "4",
+				"r": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché $2$ dans la ligne de $f\\left( x \\right)$ : l'image se lit en partant de la ligne de $x$."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"y": "-5",
+				"p": "7",
+				"q": "4",
+				"r": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre de départ : son image est dans la ligne de $f\\left( x \\right)$, juste en dessous."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"y": "6",
+				"p": "-3",
+				"q": "8",
+				"r": "0"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lignes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"y": "6",
+				"p": "-3",
+				"q": "8",
+				"r": "0"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché $1$ dans la ligne de $f\\left( x \\right)$ : l'image se lit en partant de la ligne de $x$."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"y": "6",
+				"p": "-3",
+				"q": "8",
+				"r": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre de départ : son image est dans la ligne de $f\\left( x \\right)$, juste en dessous."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"y": "-4",
+				"p": "5",
+				"q": "1",
+				"r": "-2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lignes échangées",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"y": "-4",
+				"p": "5",
+				"q": "1",
+				"r": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché $3$ dans la ligne de $f\\left( x \\right)$ : l'image se lit en partant de la ligne de $x$."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"y": "-4",
+				"p": "5",
+				"q": "1",
+				"r": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre de départ : son image est dans la ligne de $f\\left( x \\right)$, juste en dessous."
+			}
+		}
+	]
+}

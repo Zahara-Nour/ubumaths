@@ -1,0 +1,280 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-039"
+	},
+	"title": "Trouver la formule d'un tableau de valeurs : cas 2",
+	"description": "Formules avec ou sans carré.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | $-1$ | $0$ | $2$ | $3$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{eval:1+c}}$ | ${{c}}$ | ${{eval:4+c}}$ | ${{eval:9+c}}$ |\n\nUne formule qui convient pour tout le tableau est :\n\n```choix\n- $f(x)=x^2+{{c}}$\n- $f(x)=2x+{{c}}$\n- $f(x)=x+{{c}}$\n- $f(x)={{c}}-x^2$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Double au lieu du carré",
+							"message": "Cette formule convient pour $0$ et pour $2$, mais pas pour $3$."
+						},
+						{
+							"answer": "2",
+							"label": "Carré oublié",
+							"message": "Cette formule convient pour $0$, mais pas pour $2$."
+						},
+						{
+							"answer": "3",
+							"label": "Signe du carré",
+							"message": "Cette formule convient pour $0$, mais pas pour $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On teste les formules sur plusieurs colonnes. Pour $x=0$, elles donnent toutes ${{c}}$.",
+					"Pour $x=3$, seule la formule $x^2+{{c}}$ donne $9+{{c}}={{eval:9+c}}$.",
+					"Elle convient aussi pour les autres colonnes : $f(x)=x^2+{{c}}$."
+				]
+			},
+			"hint": "Une formule peut donner le bon résultat pour une colonne et pas pour les autres : teste chaque formule sur plusieurs colonnes."
+		},
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | $-1$ | $0$ | $1$ | $2$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{a}}$ | $0$ | ${{a}}$ | ${{eval:4*a}}$ |\n\nUne formule qui convient pour tout le tableau est :\n\n```choix\n- $f(x)={{a}}x^2$\n- $f(x)={{a}}x$\n- $f(x)={{eval:2*a}}x$\n- $f(x)={{eval:a*a}}x^2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Carré oublié",
+							"message": "Cette formule convient pour $0$ et pour $1$, mais pas pour $2$."
+						},
+						{
+							"answer": "2",
+							"label": "Double au lieu du carré",
+							"message": "Cette formule convient pour $0$ et pour $2$, mais pas pour $1$."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficient mis au carré",
+							"message": "Cette formule convient pour $0$, mais pas pour $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On teste les formules sur plusieurs colonnes. Pour $x=0$, elles donnent toutes $0$.",
+					"Pour $x=-1$, seule la formule ${{a}}x^2$ donne ${{a}}\\times(-1)^2={{a}}$.",
+					"Elle convient aussi pour les autres colonnes : $f(x)={{a}}x^2$."
+				]
+			},
+			"hint": "Une formule peut donner le bon résultat pour une colonne et pas pour les autres : teste chaque formule sur plusieurs colonnes."
+		},
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | $0$ | $2$ | $3$ | $5$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{c}}$ | ${{eval:4+c}}$ | ${{eval:6+c}}$ | ${{eval:10+c}}$ |\n\nUne formule qui convient pour tout le tableau est :\n\n```choix\n- $f(x)=2x+{{c}}$\n- $f(x)=x^2+{{c}}$\n- $f(x)=x+{{c}}$\n- $f(x)=3x+{{c}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Carré au lieu du double",
+							"message": "Cette formule convient pour $0$ et pour $2$, mais pas pour $3$."
+						},
+						{
+							"answer": "2",
+							"label": "Double oublié",
+							"message": "Cette formule convient pour $0$, mais pas pour $2$."
+						},
+						{
+							"answer": "3",
+							"label": "Triple au lieu du double",
+							"message": "Cette formule convient pour $0$, mais pas pour $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On teste les formules sur plusieurs colonnes. Pour $x=0$, elles donnent toutes ${{c}}$.",
+					"Pour $x=3$, seule la formule $2x+{{c}}$ donne $2\\times3+{{c}}={{eval:6+c}}$.",
+					"Elle convient aussi pour les autres colonnes : $f(x)=2x+{{c}}$."
+				]
+			},
+			"hint": "Une formule peut donner le bon résultat pour une colonne et pas pour les autres : teste chaque formule sur plusieurs colonnes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour $0$ et pour $2$, mais pas pour $3$."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour $0$, mais pas pour $2$."
+			}
+		},
+		{
+			"description": "Signe du carré",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour $0$, mais pas pour $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour $0$ et pour $1$, mais pas pour $2$."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour $0$ et pour $2$, mais pas pour $1$."
+			}
+		},
+		{
+			"description": "Coefficient mis au carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour $0$, mais pas pour $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré au lieu du double",
+			"variationIndex": 2,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour $0$ et pour $2$, mais pas pour $3$."
+			}
+		},
+		{
+			"description": "Double oublié",
+			"variationIndex": 2,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour $0$, mais pas pour $2$."
+			}
+		},
+		{
+			"description": "Triple au lieu du double",
+			"variationIndex": 2,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule convient pour $0$, mais pas pour $2$."
+			}
+		}
+	]
+}

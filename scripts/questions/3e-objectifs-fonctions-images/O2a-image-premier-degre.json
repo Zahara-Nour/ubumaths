@@ -1,0 +1,237 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-040"
+	},
+	"title": "Calculer une image : formule du premier degré",
+	"description": "Image d'un nombre négatif.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-6..-2"
+				}
+			],
+			"conditions": [
+				"(a*n+b) - (-a*n+b) != 0",
+				"(a*n+b) - (a*n) != 0",
+				"(a*n+b) - (a*(n+b)) != 0",
+				"(-a*n+b) - (a*n) != 0",
+				"(-a*n+b) - (a*(n+b)) != 0",
+				"(a*n) - (a*(n+b)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*n+b}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit : ${{a}}$ est multiplié par un nombre négatif."
+						},
+						{
+							"answer": "{{eval:a*n}}",
+							"label": "Terme constant oublié",
+							"message": "Ton produit est juste ; il reste à ajouter ${{b}}$."
+						},
+						{
+							"answer": "{{eval:a*(n+b)}}",
+							"label": "Priorités",
+							"message": "La multiplication passe avant l'addition : calcule le produit d'abord."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{n}}$ : $f({{n}})={{a}}\\times({{n}}){{b;+}}$.",
+					"$f({{n}})={{eval:a*n}}{{b;+}}={{eval:a*n+b}}$."
+				]
+			},
+			"hint": "Remplace $x$ par $({{n}})$, avec les parenthèses ; calcule le produit d'abord."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{b}}{{a;+}}x$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-6..-2"
+				}
+			],
+			"conditions": [
+				"(a*n+b) - (-a*n+b) != 0",
+				"(a*n+b) - (a*n) != 0",
+				"(a*n+b) - ((a+b)*n) != 0",
+				"(-a*n+b) - (a*n) != 0",
+				"(-a*n+b) - ((a+b)*n) != 0",
+				"(a*n) - ((a+b)*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*n+b}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit : ${{a}}$ est multiplié par un nombre négatif."
+						},
+						{
+							"answer": "{{eval:a*n}}",
+							"label": "Terme constant oublié",
+							"message": "Ton produit est juste ; il reste à ajouter ${{b}}$."
+						},
+						{
+							"answer": "{{eval:(a+b)*n}}",
+							"label": "Priorités",
+							"message": "La multiplication passe avant l'addition : seul ${{a}}$ est multiplié par $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{n}}$ : $f({{n}})={{b}}{{a;+}}\\times({{n}})$.",
+					"$f({{n}})={{b}}{{eval:a*n;+}}={{eval:a*n+b}}$."
+				]
+			},
+			"hint": "Remplace $x$ par $({{n}})$, avec les parenthèses ; calcule le produit d'abord."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"n": "-2"
+			},
+			"answers": ["-11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"n": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit : $3$ est multiplié par un nombre négatif."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"n": "-2"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à ajouter $-5$."
+			}
+		},
+		{
+			"description": "Priorités",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"n": "-2"
+			},
+			"answers": ["-21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication passe avant l'addition : calcule le produit d'abord."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"b": "7",
+				"n": "-3"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"b": "7",
+				"n": "-3"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit : $-4$ est multiplié par un nombre négatif."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"b": "7",
+				"n": "-3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à ajouter $7$."
+			}
+		},
+		{
+			"description": "Priorités",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"b": "7",
+				"n": "-3"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication passe avant l'addition : seul $-4$ est multiplié par $x$."
+			}
+		}
+	]
+}

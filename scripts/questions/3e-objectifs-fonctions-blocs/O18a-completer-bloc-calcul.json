@@ -1,0 +1,290 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > blocs personnalisés",
+		"point": "3-050"
+	},
+	"title": "Compléter un bloc personnalisé : cas 1",
+	"description": "Le bloc calcule une grandeur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Une place de cinéma coûte ${{p}}$ €, et on paie ${{c}}$ € de frais une seule fois. Le bloc « prix » doit calculer le prix, en euros, de $n$ places.\n\n```scratch\ndéfinir prix (n)\nmettre [total v] à (((a) * (n)) + (b))\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "6..12"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				}
+			],
+			"conditions": ["(p) - (c) != 0", "(p) - (p+c) != 0", "(c) - (p+c) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Nombres échangés",
+							"message": "Les frais se paient une seule fois : ils ne sont pas multipliés par $n$."
+						},
+						{
+							"answer": "{{eval:p+c}}",
+							"label": "Frais à chaque place",
+							"message": "Les frais se paient une seule fois : ils ne s'ajoutent pas au prix de chaque place."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Nombres échangés",
+							"message": "Le prix d'une place se multiplie par le nombre de places : il ne s'ajoute pas une seule fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On paie ${{p}}$ € par place : ce nombre multiplie $n$, donc $a={{p}}$.",
+					"On ajoute les frais une seule fois, donc $b={{c}}$."
+				]
+			},
+			"hint": "Fais le calcul à la main pour un nombre simple, puis compare avec le bloc."
+		},
+		{
+			"statement": "Un réservoir contient ${{v}}$ litres d'eau et perd ${{r}}$ litres par minute. Le bloc « reste » doit calculer le volume d'eau, en litres, au bout de $t$ minutes.\n\n```scratch\ndéfinir reste (t)\nmettre [volume v] à ((a) - ((b) * (t)))\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..20"
+				},
+				{
+					"name": "v",
+					"expression": "eval:10*m"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(v) - (r) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Nombres échangés",
+							"message": "On part du volume de départ, puis on retire l'eau perdue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Nombres échangés",
+							"message": "Ce qui se multiplie par le temps, c'est l'eau perdue chaque minute."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de ${{v}}$ litres, donc $a={{v}}$.",
+					"On retire ${{r}}$ litres par minute : ce nombre multiplie $t$, donc $b={{r}}$."
+				]
+			},
+			"hint": "Fais le calcul à la main pour un nombre simple, puis compare avec le bloc."
+		},
+		{
+			"statement": "Un programme de calcul demande d'ajouter ${{c}}$ au nombre choisi, puis de multiplier le résultat par ${{p}}$. Le bloc « calcul » doit faire ce programme.\n\n```scratch\ndéfinir calcul (x)\nmettre [r v] à ((a) * ((x) + (b)))\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(c) - (p) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Nombres échangés",
+							"message": "Dans le bloc, $a$ multiplie toute la somme : relis l'ordre des calculs."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Nombres échangés",
+							"message": "Dans le bloc, $b$ s'ajoute au nombre choisi : relis l'ordre des calculs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute d'abord ${{c}}$ au nombre choisi, donc $b={{c}}$.",
+					"On multiplie ensuite toute la somme par ${{p}}$, donc $a={{p}}$."
+				]
+			},
+			"hint": "Fais le calcul à la main pour un nombre simple, puis compare avec le bloc."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "2"
+			},
+			"answers": ["7", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "2"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les frais se paient une seule fois : ils ne sont pas multipliés par $n$."
+			}
+		},
+		{
+			"description": "Frais à chaque place",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "2"
+			},
+			"answers": ["9", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les frais se paient une seule fois : ils ne s'ajoutent pas au prix de chaque place."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "2"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le prix d'une place se multiplie par le nombre de places : il ne s'ajoute pas une seule fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"r": "4",
+				"v": "120"
+			},
+			"answers": ["120", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"r": "4",
+				"v": "120"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On part du volume de départ, puis on retire l'eau perdue."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"r": "4",
+				"v": "120"
+			},
+			"answers": ["120", "120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce qui se multiplie par le temps, c'est l'eau perdue chaque minute."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"p": "3"
+			},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"p": "3"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le bloc, $a$ multiplie toute la somme : relis l'ordre des calculs."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"p": "3"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le bloc, $b$ s'ajoute au nombre choisi : relis l'ordre des calculs."
+			}
+		}
+	]
+}

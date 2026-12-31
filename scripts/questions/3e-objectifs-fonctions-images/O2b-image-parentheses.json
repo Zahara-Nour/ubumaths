@@ -1,0 +1,228 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-040"
+	},
+	"title": "Calculer une image : formule avec deux parenthèses",
+	"description": "Produit de deux parenthèses.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=({{a}}x{{b;+}})(x{{c;+}})$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "-4..-1"
+				}
+			],
+			"conditions": [
+				"a*n+b != 0",
+				"n+c != 0",
+				"((a*n+b)*(n+c)) - ((a*n+b)+(n+c)) != 0",
+				"((a*n+b)*(n+c)) - ((-a*n+b)*(n+c)) != 0",
+				"((a*n+b)*(n+c)) - (a*n*n+b*c) != 0",
+				"((a*n+b)+(n+c)) - ((-a*n+b)*(n+c)) != 0",
+				"((a*n+b)+(n+c)) - (a*n*n+b*c) != 0",
+				"((-a*n+b)*(n+c)) - (a*n*n+b*c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*n+b)*(n+c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*n+b)+(n+c)}}",
+							"label": "Somme au lieu du produit",
+							"message": "Les deux parenthèses se multiplient : fais leur produit, pas leur somme."
+						},
+						{
+							"answer": "{{eval:(-a*n+b)*(n+c)}}",
+							"label": "Signe du produit",
+							"message": "Recalcule la première parenthèse : ${{a}}$ est multiplié par un nombre négatif."
+						},
+						{
+							"answer": "{{eval:a*n*n+b*c}}",
+							"label": "Produits oubliés",
+							"message": "Il manque des produits. Calcule plutôt chaque parenthèse, puis multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{n}}$ : $f({{n}})=\\left({{a}}\\times({{n}}){{b;+}}\\right)\\left({{n}}{{c;+}}\\right)$.",
+					"La première parenthèse vaut ${{eval:a*n+b}}$, la seconde vaut ${{eval:n+c}}$.",
+					"$f({{n}})={{eval:a*n+b;()}}\\times{{eval:n+c;()}}={{eval:(a*n+b)*(n+c)}}$."
+				]
+			},
+			"hint": "Remplace $x$ par $({{n}})$ dans chaque parenthèse, calcule chacune, puis multiplie."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=(x{{b;+}})({{c}}-x)$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "-5..-1"
+				}
+			],
+			"conditions": [
+				"n+b != 0",
+				"((n+b)*(c-n)) - ((n+b)+(c-n)) != 0",
+				"((n+b)*(c-n)) - ((n+b)*(c+n)) != 0",
+				"((n+b)+(c-n)) - ((n+b)*(c+n)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+b)*(c-n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+b)+(c-n)}}",
+							"label": "Somme au lieu du produit",
+							"message": "Les deux parenthèses se multiplient : fais leur produit, pas leur somme."
+						},
+						{
+							"answer": "{{eval:(n+b)*(c+n)}}",
+							"label": "Soustraire un négatif",
+							"message": "Dans la seconde parenthèse, on soustrait un nombre négatif : cela revient à ajouter son opposé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{n}}$ : $f({{n}})=\\left({{n}}{{b;+}}\\right)\\left({{c}}-({{n}})\\right)$.",
+					"La première parenthèse vaut ${{eval:n+b}}$, la seconde vaut ${{eval:c-n}}$.",
+					"$f({{n}})={{eval:n+b;()}}\\times{{eval:c-n;()}}={{eval:(n+b)*(c-n)}}$."
+				]
+			},
+			"hint": "Remplace $x$ par $({{n}})$ dans chaque parenthèse, calcule chacune, puis multiplie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3",
+				"n": "-2"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3",
+				"n": "-2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux parenthèses se multiplient : fais leur produit, pas leur somme."
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3",
+				"n": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule la première parenthèse : $2$ est multiplié par un nombre négatif."
+			}
+		},
+		{
+			"description": "Produits oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3",
+				"n": "-2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des produits. Calcule plutôt chaque parenthèse, puis multiplie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"n": "-2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"n": "-2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux parenthèses se multiplient : fais leur produit, pas leur somme."
+			}
+		},
+		{
+			"description": "Soustraire un négatif",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"n": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la seconde parenthèse, on soustrait un nombre négatif : cela revient à ajouter son opposé."
+			}
+		}
+	]
+}

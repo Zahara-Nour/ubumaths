@@ -1,0 +1,343 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-040"
+	},
+	"title": "Compléter une phrase avec image et antécédent",
+	"description": "À partir d'une égalité comme f(3) = 7.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que $f({{a}})={{b}}$.\n\nL'image de $?$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["(a) - (b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Image et antécédent échangés",
+							"message": "Ce nombre est le résultat, donc l'image : ici, on attend l'antécédent."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Image et antécédent échangés",
+							"message": "Ce nombre est entre les parenthèses, c'est l'antécédent : ici, on attend l'image."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ est entre les parenthèses : c'est l'antécédent. ${{b}}$ est le résultat : c'est l'image.",
+					"L'image de ${{a}}$ par $f$ est ${{b}}$."
+				]
+			},
+			"hint": "Dans $f(3)=7$, le nombre entre parenthèses est le nombre de départ ; après le signe égal, on lit son image."
+		},
+		{
+			"statement": "On sait que $g({{a}})={{b}}$.\n\nUn antécédent de $?$ par $g$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["(a) - (b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Image et antécédent échangés",
+							"message": "Ce nombre est entre les parenthèses, c'est l'antécédent : ici, on attend l'image."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Image et antécédent échangés",
+							"message": "Ce nombre est le résultat, donc l'image : ici, on attend l'antécédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ est entre les parenthèses : c'est l'antécédent. ${{b}}$ est le résultat : c'est l'image.",
+					"Un antécédent de ${{b}}$ par $g$ est ${{a}}$."
+				]
+			},
+			"hint": "Dans $f(3)=7$, le nombre entre parenthèses est le nombre de départ ; après le signe égal, on lit son image."
+		},
+		{
+			"statement": "On sait que $h({{a}})={{b}}$.\n\n$?$ est l'image de $?$ par $h$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["(a) - (b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Image et antécédent échangés",
+							"message": "Ce nombre est entre les parenthèses, c'est l'antécédent : ici, on attend l'image."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Image et antécédent échangés",
+							"message": "Ce nombre est le résultat, donc l'image : ici, on attend l'antécédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ est entre les parenthèses : c'est l'antécédent. ${{b}}$ est le résultat : c'est l'image.",
+					"${{b}}$ est l'image de ${{a}}$ par $h$."
+				]
+			},
+			"hint": "Dans $f(3)=7$, le nombre entre parenthèses est le nombre de départ ; après le signe égal, on lit son image."
+		},
+		{
+			"statement": "On sait que $f({{a}})={{b}}$.\n\n$?$ est un antécédent de $?$ par $f$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["(a) - (b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Image et antécédent échangés",
+							"message": "Ce nombre est le résultat, donc l'image : ici, on attend l'antécédent."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Image et antécédent échangés",
+							"message": "Ce nombre est entre les parenthèses, c'est l'antécédent : ici, on attend l'image."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ est entre les parenthèses : c'est l'antécédent. ${{b}}$ est le résultat : c'est l'image.",
+					"${{a}}$ est un antécédent de ${{b}}$ par $f$."
+				]
+			},
+			"hint": "Dans $f(3)=7$, le nombre entre parenthèses est le nombre de départ ; après le signe égal, on lit son image."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est le résultat, donc l'image : ici, on attend l'antécédent."
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est entre les parenthèses, c'est l'antécédent : ici, on attend l'image."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["5", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est entre les parenthèses, c'est l'antécédent : ici, on attend l'image."
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est le résultat, donc l'image : ici, on attend l'antécédent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["5", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est entre les parenthèses, c'est l'antécédent : ici, on attend l'image."
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est le résultat, donc l'image : ici, on attend l'antécédent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est le résultat, donc l'image : ici, on attend l'antécédent."
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est entre les parenthèses, c'est l'antécédent : ici, on attend l'image."
+			}
+		}
+	]
+}
