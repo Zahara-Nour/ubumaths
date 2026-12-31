@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets des trois premiers groupes validés (étape 2).
-- **Prochaine action** : après sa validation, écrire les 16 modèles neufs (étape 3).
-- **En attente de David** : valider les paquets du groupe « Problèmes avec des fractions » (étape 2).
+- **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets des quatre groupes validés (étape 2).
+- **Prochaine action** : écrire les 16 modèles neufs (étape 3), un dossier par groupe `scripts/questions/3e-objectifs-fractions-<groupe>/`.
+- **En attente de David** : rien.
 - **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
   en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fractions`, branche `feat/objectifs-3e-fractions`.
@@ -134,7 +134,7 @@ Quatre modèles neufs. Relevé des modèles de calcul et de problèmes fait en m
 Deux modèles neufs. Écartés : `2e15f34f` (2de, fractions à étages dans une expression), `c8b439d7` (3e, mélange somme,
 produit et quotient dans un seul modèle).
 
-### Problèmes avec des fractions (proposés le 2026-12-31, à valider)
+### Problèmes avec des fractions (validés par David le 2026-12-31, reprises d'autres niveaux comprises)
 
 16. Choisir le calcul
     - M'entraîner : `13c81b90` (3e), `077c297a` (4e), `74a3e618` (5e), `c848b5a4` (6e).
