@@ -12,12 +12,12 @@ status: étape 3, écriture des 35 modèles
   (`scripts/questions/3-objectifs-thales-*`), specs vertes, chacun joué juste et faux dans le navigateur, toutes les variations
   photographiées. Les 35 brouillons sont en prod (2026-12-31), leurs `id` sont dans les JSON : ne plus relancer `g1.py` à `g4.py`.
 - **Fait** : PR #4958 mergée, migration `20261231145347` appliquée (35 modèles rangés, en brouillon).
-- **Prochaine action** : corrections de David, mise à jour des brouillons, publication lot par lot ; puis étape 4 avec
-  `scripts/objectifs/chapitres/3-thales.json` (prêt, seuls refus : modèles non publiés) ; étape 5, retrait des séries.
+- **Publiés** : les 35 modèles (2026-12-31).
+- **Prochaine action** : étape 4, merger la PR du fichier `scripts/objectifs/chapitres/3-thales.json` (simulation verte), David lance
+  `--publier`, vérifier en base ; étape 5, retrait de 4 séries (3 Applications, 1 Problèmes ; tous leurs modèles sont dans les objectifs).
 - **Outils** (`docs/wip/questions/objectifs-3e-thales/`) : `essai.sh g2 <dossier> <sortie>`, `photos.sh`, `clavier.ts` (saisie en
   majuscules au doigt), `../essai-du-lot.ts`.
-- **En attente de David** : relecture sur `/dev/modeles?statut=draft&noeud=3~cef797b1-4c6f-4796-8a20-8273fc381e9a` (O5a, O5b, O6a, O6b
-  mis à jour en prod le 2026-12-31).
+- **En attente de David** : lancer l'écriture des objectifs ; accord pour le retrait des 4 séries.
 - **Pièges** : traits du bloc `associer` faux au verso des flash-cards (V448) → `geste: étiquettes` ; `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales-ecriture`.
 
