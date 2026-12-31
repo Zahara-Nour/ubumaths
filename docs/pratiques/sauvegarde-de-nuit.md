@@ -80,9 +80,11 @@ retrouvées à l'identique dans la base de test. La 314ᵉ, une table technique 
   [politique de confidentialité](<../../src/routes/(public)/legal/confidentialite/+page.svelte>) (§ 7).
 - **La sauvegarde en premier dans la nuit** : les tests à l'écran durent des heures et ont déjà tué
   des nuits ; une nuit qui meurt ensuite a quand même sa sauvegarde.
-- **Le ménage seulement après une sauvegarde saine, et une répétition réussie** : tant que la
-  sauvegarde échoue, paraît vide ou ne se restaure pas, les anciennes restent, même au-delà de
-  30 jours. Ce sont peut-être les seules bonnes.
+- **Ménage strict à 30 jours** (décision de David, 2026-12-31) : chaque nuit, avant la sauvegarde,
+  tout dossier de 30 jours et plus est supprimé, même si la sauvegarde du jour échoue ensuite, même
+  si elle est coupée (`NUIT_SAUVEGARDE=non`). La politique de confidentialité promet 30 jours sans
+  condition. Le prix : après 30 nuits d'échecs sans réaction, il ne reste aucune sauvegarde ; la
+  panne est notifiée dès la première nuit.
 - **Une sauvegarde suspecte est gardée, pas jetée** : après un effacement voulu (purge de fin
   d'année), c'est elle qui devient la référence de la nuit suivante, sans geste de plus.
 - **La répétition dans la base de test existante** (David, 2026-12-31) : aucun service de plus sur
@@ -180,9 +182,12 @@ ménage n'est pas fait, la répétition non plus, et la nuit est en panne.
 
 ## Le ménage
 
-Après une sauvegarde saine, et après la répétition quand elle est due, les dossiers datés de
-**30 jours et plus** sont supprimés (`dossiersPerimes`) : avec une sauvegarde par nuit, il en reste 30. Rien d'autre n'est touché dans le dossier. Pas de ménage tant que la dernière répétition jouée a
-échoué (`menagePermis`) ; elle est alors rejouée dès la nuit suivante.
+Au début de chaque lancement, avant la sauvegarde, les dossiers datés de **30 jours et plus** sont
+supprimés (`dossiersPerimes`, `faireLeMenage`). Rien d'autre n'est touché dans le dossier. Le ménage
+ne dépend ni de la sauvegarde du jour ni de la répétition ; `pnpm sauvegarde --menage` le fait seul
+(la nuit le lance quand la sauvegarde est coupée). Limite : Mac mini éteint, rien ne tourne, donc
+rien n'est supprimé avant son rallumage. Une répétition qui échoue est rejouée dès la nuit suivante
+(`derniereJoueeReussie`).
 
 ## La répétition de restauration
 
@@ -240,7 +245,7 @@ Sauvegarde de la base : 2026-12-31 : 99 comptes, 314 tables, 104104 lignes, 409 
 
 Un échec est une **panne** de la nuit (clé `sauvegarde`) : notifiée la première fois, rappelée tous
 les 7 jours. Le message dit combien de rouges, jamais quoi. La sauvegarde n'est jouée ni en
-`--essai`, ni quand `NUIT_ETAT` est posé (tests du script), ni avec `NUIT_SAUVEGARDE=non`.
+`--essai`, ni quand `NUIT_ETAT` est posé (tests du script), ni avec `NUIT_SAUVEGARDE=non` (la nuit lance alors le ménage seul, `pnpm sauvegarde --menage`).
 
 ## Essayer
 

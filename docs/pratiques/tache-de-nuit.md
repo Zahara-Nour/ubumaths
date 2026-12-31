@@ -401,7 +401,7 @@ ne sert jamais de veille. `NUIT_REF` : le commit joué (`origin/main` par défau
 arguments de Playwright en plus, pour ne jouer qu'un fichier ; s'il nomme des projets
 (`--project=iphone`), ils remplacent ceux de la nuit. Aussi `NUIT_ETAT` (dossier des
 bilans), `NUIT_WORKTREE`, `NUIT_PORT`, `NUIT_TMUX` (session tmux du tri du matin, `main`),
-`NUIT_TRI=non` (pas de tri du matin), `NUIT_SAUVEGARDE=non` (pas de sauvegarde de la base). `NUIT_FAILLES_FORCER=1` : joue la PR des failles un autre jour
+`NUIT_TRI=non` (pas de tri du matin), `NUIT_SAUVEGARDE=non` (pas de sauvegarde de la base ; le ménage des 30 jours reste fait). `NUIT_FAILLES_FORCER=1` : joue la PR des failles un autre jour
 que le lundi (avec `--essai` : voir ce que `audit --fix` changerait, sans rien ouvrir).
 `NUIT_SEULEMENT=failles`, avec `--essai` seulement : ne joue que l'étape des failles (les trois autres
 sont dites « sautées ») ; ex. `NUIT_SEULEMENT=failles NUIT_FAILLES_FORCER=1 pnpm nuit --lancer --essai`.

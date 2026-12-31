@@ -16,7 +16,7 @@ import {
 	lireLesArguments,
 	lireLesRepetitions,
 	masquerLaValeur,
-	menagePermis,
+	derniereJoueeReussie,
 	phraseDeReussite,
 	repetitionDue,
 	repetitionEnRetard,
@@ -261,16 +261,16 @@ describe('répétition', () => {
 		expect(repetitionDue([reussie, ratee], '2026-12-27')).toBe(true);
 	});
 
-	it('est due dès la nuit suivante après un échec, et le ménage attend une réussite', () => {
+	it('est due dès la nuit suivante après un échec', () => {
 		const hier = { date: '2026-12-30', sauvegarde: '2026-12-30', ok: false, detail: 'écart' };
 		const avantHier = { date: '2026-12-29', sauvegarde: '2026-12-29', ok: true, detail: '' };
 		expect(repetitionDue([avantHier, hier], '2026-12-31')).toBe(true);
-		expect(menagePermis([avantHier, hier])).toBe(false);
-		expect(menagePermis([hier, avantHier])).toBe(false);
-		expect(menagePermis([avantHier])).toBe(true);
-		expect(menagePermis([])).toBe(true);
+		expect(derniereJoueeReussie([avantHier, hier])).toBe(false);
+		expect(derniereJoueeReussie([hier, avantHier])).toBe(false);
+		expect(derniereJoueeReussie([avantHier])).toBe(true);
+		expect(derniereJoueeReussie([])).toBe(true);
 		const rattrapee = { date: '2026-12-31', sauvegarde: '2026-12-31', ok: true, detail: '' };
-		expect(menagePermis([avantHier, hier, rattrapee])).toBe(true);
+		expect(derniereJoueeReussie([avantHier, hier, rattrapee])).toBe(true);
 	});
 
 	it('n’est en retard qu’au bout de 14 jours', () => {
@@ -451,6 +451,8 @@ describe('lectures', () => {
 		// Hors essai, `--prod` n'a pas de sens : la vraie sauvegarde lit toujours la prod.
 		expect(lireLesArguments(['--lancer', '--prod'])).toBeNull();
 		expect(lireLesArguments(['repeter'])).toEqual({ commande: 'repeter' });
+		expect(lireLesArguments(['--menage'])).toEqual({ commande: 'menage' });
+		expect(lireLesArguments(['--menage', '--essai'])).toBeNull();
 		expect(lireLesArguments(['dans-la-pile', '/x'])).toEqual({
 			commande: 'dans-la-pile',
 			dossier: '/x'

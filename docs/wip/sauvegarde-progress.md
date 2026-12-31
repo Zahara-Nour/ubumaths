@@ -2,20 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, lot B1 revu et corrigé, PR pas encore ouverte (une question attend David)._
+_Mis à jour le 2026-12-31, lot B1 revu et corrigé, PR ouverte._
 
 - **État** : lot A mergé (#4907). Lot B1 (sauvegarde de nuit + répétition hebdomadaire) codé, revu
-  (`code-reviewer` et `security-auditor`, tout traité sauf la question ci-dessous), deux commits sur
-  la branche, **rien de poussé**. Essai complet réussi sur la prod en lecture seule, base de test
+  (`code-reviewer` et `security-auditor`, tout traité). Essai complet réussi sur la prod en lecture seule, base de test
   fermée au réseau pendant la répétition (prouvé par une sonde). Lot B2 pas commencé.
-- **Prochaine action** : appliquer la réponse de David à la question (1), pousser, ouvrir la PR,
-  `pnpm pr:merger`. Puis poser la question (2). Puis B2 (commande de restauration réelle + fiche
-  « piratage »), phase 0 déjà validée.
-- **En attente de David** : (1) les 30 jours publiés peuvent être dépassés, car le ménage attend
-  une sauvegarde saine et une répétition réussie : ménage strict à 30 jours quoi qu'il arrive, ou
-  texte de la politique ajusté ? (2) Trois essais de la nuit du 2026-12-31 ont restauré les vraies
+- **Prochaine action** : PR de B1 ouverte, la merger dès la CI verte (`pnpm pr:merger`), puis poser
+  la question (1). Puis B2 (commande de restauration réelle + fiche « piratage »), phase 0 validée.
+- **En attente de David** : (1) trois essais de la nuit du 2026-12-31 ont restauré les vraies
   données dans la base de test avant qu'elle soit fermée au réseau : l'inscrire ou non comme
-  incident (critères : `docs/systeme/conformite/violation-de-donnees.md`). (3) Après le merge :
+  incident (critères : `docs/systeme/conformite/violation-de-donnees.md`). (2) Après le merge :
   ranger le mot de passe dans le trousseau
   (`security add-generic-password -a chiphre -s chiphre-sauvegarde -w`, 16 caractères au moins).
 - **Pièges en cours** : `--essai` lit la base locale ; `--essai --prod` lit les vraies données,
@@ -176,3 +172,5 @@ David le jour même, journal créé à sa demande le 2026-12-24.
 - 2026-12-31 — Revues de B1 traitées : blocages et délais des processus, ménage après la répétition,
   verrou, base de test fermée au réseau avant de recevoir les données (trouvé par l'audit), essai
   local par défaut. Reste la question des 30 jours, posée à David.
+- 2026-12-31 — David tranche : **ménage strict à 30 jours**, quoi qu'il arrive (avant la sauvegarde,
+  et seul quand elle est coupée). La politique garde « gardées 30 jours ».

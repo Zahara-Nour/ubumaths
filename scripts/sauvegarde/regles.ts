@@ -69,6 +69,7 @@ export type Args =
 	| { commande: 'etat' }
 	| { commande: 'lancer'; essai: boolean; prod: boolean; json: string | null }
 	| { commande: 'repeter' }
+	| { commande: 'menage' }
 	| { commande: 'dans-la-pile'; dossier: string };
 
 // ============================================================================
@@ -353,17 +354,17 @@ export function dernierJour(noms: readonly string[], avant?: string): string | n
 export function repetitionDue(repetitions: readonly Repetition[], aujourdhui: string): boolean {
 	const reussie = derniereReussie(repetitions);
 	return (
-		!menagePermis(repetitions) ||
+		!derniereJoueeReussie(repetitions) ||
 		reussie === null ||
 		joursEntre(reussie, aujourdhui) >= JOURS_ENTRE_REPETITIONS
 	);
 }
 
 /**
- * Le ménage n'est fait que si la dernière répétition jouée a réussi (ou qu'aucune n'a encore été
- * jouée) : tant que les sauvegardes récentes ne se restaurent pas, les anciennes restent.
+ * La dernière répétition jouée a-t-elle réussi (ou aucune n'a-t-elle encore été jouée) ? Sinon elle
+ * est rejouée dès la nuit suivante.
  */
-export function menagePermis(repetitions: readonly Repetition[]): boolean {
+export function derniereJoueeReussie(repetitions: readonly Repetition[]): boolean {
 	const derniere = [...repetitions].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
 	return derniere === undefined || derniere.ok;
 }
@@ -620,6 +621,7 @@ export function lireLesArguments(args: readonly string[]): Args | null {
 	if (args.length === 0) return { commande: 'etat' };
 	const [premier, ...reste] = args;
 	if (premier === 'repeter' && reste.length === 0) return { commande: 'repeter' };
+	if (premier === '--menage' && reste.length === 0) return { commande: 'menage' };
 	if (premier === 'dans-la-pile' && reste.length === 1) {
 		return { commande: 'dans-la-pile', dossier: reste[0] };
 	}

@@ -375,7 +375,10 @@ function today(): string {
  * `undefined` : pas jouée (essai, tests du script, `NUIT_SAUVEGARDE=non`).
  */
 async function sauvegardeStep(trial: boolean): Promise<Step<SauvegardeData> | undefined> {
-	if (trial || process.env.NUIT_ETAT !== undefined || process.env.NUIT_SAUVEGARDE === 'non') {
+	if (trial || process.env.NUIT_ETAT !== undefined) return undefined;
+	if (process.env.NUIT_SAUVEGARDE === 'non') {
+		// Sauvegarde coupée, mais pas le ménage : les 30 jours publiés tiennent quand même.
+		await run('pnpm', ['--silent', 'sauvegarde', '--menage'], ROOT, { minutes: 5 }).catch(() => {});
 		return undefined;
 	}
 	try {

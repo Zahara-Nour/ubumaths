@@ -64,7 +64,6 @@ import {
 	lireLesArguments,
 	lireLesRepetitions,
 	masquerLaValeur,
-	menagePermis,
 	phraseDeReussite,
 	repetitionDue,
 	repetitionEnRetard,
@@ -130,6 +129,8 @@ const APRES_LA_SORTIE_MS = 2000;
 const REQUETE_MINUTES = 2;
 const FICHIERS_MINUTES = 20;
 const VERROU = 'verrou';
+/** Ce que le ménage de ce lancement a supprimé : dit dans le bilan même si la suite échoue. */
+let lignesDuMenage: string[] = [];
 /** Posé avant une répétition, retiré quand la pile de test est reconstruite. */
 const REPETITION_EN_COURS = 'repetition-en-cours';
 /** Mot de passe tiré au hasard d'un essai, dans son dossier d'essai (effacé avec lui). */
@@ -690,6 +691,9 @@ async function lancer(essai: boolean): Promise<Resultat> {
 				rmSync(join(RACINE, nom), { recursive: true, force: true });
 			}
 		}
+		// Le ménage d'abord, et quoi qu'il arrive ensuite (mot de passe absent, prod injoignable) :
+		// la politique de confidentialité promet 30 jours, pas « 30 jours si tout va bien ».
+		if (!essai) lignesDuMenage = faireLeMenage(date);
 		const secret = motDePasse(essai);
 		const reste = await effacerUnReste();
 		travail = essai ? mkdtempSync(join(RACINE, ESSAI)) : `${final}${EN_COURS}`;
@@ -704,7 +708,7 @@ async function lancer(essai: boolean): Promise<Resultat> {
 		const dossier = essai ? travail : final;
 		if (!essai) renameSync(travail, final);
 
-		const lignes = [...(reste === null ? [] : [reste]), resume(manifeste)];
+		const lignes = [...lignesDuMenage, ...(reste === null ? [] : [reste]), resume(manifeste)];
 		if (manifeste.suspect.length > 0) {
 			// Gardée telle quelle, sans ménage : les sauvegardes d'avant sont peut-être les seules saines.
 			return {
@@ -729,18 +733,34 @@ async function lancer(essai: boolean): Promise<Resultat> {
 				});
 			}
 		}
-		if (!essai && menagePermis(lireLesRepetitionsDuDisque())) {
-			const perimes = dossiersPerimes(nomsDeLaRacine(), date);
-			for (const nom of perimes) rmSync(join(RACINE, nom), { recursive: true, force: true });
-			if (perimes.length > 0) {
-				lignes.push(`supprimées (${JOURS_GARDES} jours passés) : ${perimes.join(', ')}`);
-			}
-		}
 		return issue === null ? { ok: true, lignes } : conclure(lignes, issue, repetitions, date);
 	} finally {
 		if (travail !== null && (essai || existsSync(travail))) {
 			rmSync(travail, { recursive: true, force: true });
 		}
+		liberer();
+	}
+}
+
+/**
+ * Supprime les sauvegardes de 30 jours et plus. Strict (décision de David, 2026-12-31) : il ne
+ * dépend ni de la sauvegarde du jour ni de la répétition. Rend la ligne du bilan, s'il y en a une.
+ */
+function faireLeMenage(date: string): string[] {
+	const perimes = dossiersPerimes(nomsDeLaRacine(), date);
+	for (const nom of perimes) rmSync(join(RACINE, nom), { recursive: true, force: true });
+	return perimes.length === 0
+		? []
+		: [`supprimées (${JOURS_GARDES} jours passés) : ${perimes.join(', ')}`];
+}
+
+/** Le ménage seul, sous le verrou : pour une nuit où la sauvegarde est coupée. */
+function menageSeul(): Resultat {
+	if (!existsSync(RACINE)) return { ok: true, lignes: [] };
+	const liberer = prendreLeVerrou();
+	try {
+		return { ok: true, lignes: faireLeMenage(aujourdhui()) };
+	} finally {
 		liberer();
 	}
 }
@@ -1239,7 +1259,7 @@ async function main(): Promise<number> {
 	const args = lireLesArguments(process.argv.slice(2));
 	if (args === null) {
 		console.error(
-			'Usage : pnpm sauvegarde [--lancer [--essai [--prod]] [--json=<fichier>] | repeter]'
+			'Usage : pnpm sauvegarde [--lancer [--essai [--prod]] [--json=<fichier>] | --menage | repeter]'
 		);
 		return 2;
 	}
@@ -1254,10 +1274,15 @@ async function main(): Promise<number> {
 	try {
 		// Un essai lit la base locale de dev, sauf demande explicite (`--prod`).
 		if (args.commande === 'lancer' && args.essai) SOURCE = args.prod ? 'prod' : 'local';
-		resultat = args.commande === 'lancer' ? await lancer(args.essai) : await repeterLaDerniere();
+		resultat =
+			args.commande === 'menage'
+				? menageSeul()
+				: args.commande === 'lancer'
+					? await lancer(args.essai)
+					: await repeterLaDerniere();
 	} catch (erreur) {
 		const detail = erreur instanceof Error ? premiereLigne(erreur.message) : String(erreur);
-		resultat = { ok: false, lignes: [], echec: detail };
+		resultat = { ok: false, lignes: lignesDuMenage, echec: detail };
 	}
 	for (const ligne of resultat.lignes) dire(ligne);
 	if (!resultat.ok) console.error(`⛔ ${resultat.echec ?? 'échec'}`);
