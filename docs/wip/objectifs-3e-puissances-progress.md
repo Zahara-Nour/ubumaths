@@ -8,16 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 41 modèles neufs publiés (2026-12-31). Étape 4 : `scripts/objectifs/chapitres/3-puissances.json` écrit (21 objectifs,
-  78 modèles, section « Les exercices »), simulation verte ; les 5 séries remplacées (4 Applications, 1 Problèmes) sont
-  ôtées de `scripts/series/chapitres/3-puissances.json`, mais encore rattachées en prod.
-- **Prochaine action** : PR mergée, David écrit les objectifs, contrôle en base ; puis étape 5 (retrait des 5 séries,
-  avec son accord) et étape 6.
-- **En attente de David** : lancer, depuis le dépôt principal à jour,
-  `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/3-puissances.json --publier`.
+- **État** : étape 4 finie (2026-12-31, #4960) : 21 objectifs écrits en prod et conformes au fichier. Étape 5 simulée : 5 séries
+  à retirer, 10 restent.
+- **Prochaine action** : après le retrait, contrôle en base, puis étape 6 (lots à « fait », piège « : » dans le skill, archive).
+- **En attente de David** : accord pour retirer les 5 séries, puis
+  `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/3-puissances.json --publier`.
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances-chapitre`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, retiré après #4960.
 
 Démarche : skill `/objectifs-chapitre`.
 
