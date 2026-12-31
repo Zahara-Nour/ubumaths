@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 date: 2026-12-31
-status: en cours (étape 1, liste à valider)
+status: en cours (étape 2, paquets)
 ---
 
 # Objectifs du chapitre « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 1. Relevé fait, liste de 23 objectifs proposée, pas encore validée.
-- **Prochaine action** : après validation, étape 2 (les paquets, groupe par groupe).
-- **En attente de David** : la validation de la liste (objectifs 3, 6 et 23 compris).
+- **État** : étape 2. Liste de 23 objectifs validée par David le 2026-12-31.
+- **Prochaine action** : proposer les paquets, groupe par groupe, en commençant par « Intégrale et aire ».
+- **En attente de David** : la validation des paquets de chaque groupe.
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
@@ -30,7 +30,7 @@ Chapitre voisin de Tle spé, à reprendre en partie :
 - BO : formes 2uu′, u′eᵘ et u′/u seulement. Ni intégration par parties, ni suites d'intégrales, ni linéarité citée ; ni sinus
   ni cosinus.
 
-## Étape 1 : la liste (proposée le 2026-12-31, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-31, telle quelle, 3, 6 et 23 compris)
 
 **Intégrale et aire**
 
@@ -92,3 +92,44 @@ Chapitre voisin de Tle spé, à reprendre en partie :
   rectangles), 356 (trapèzes), 284 (Monte-Carlo). Leurs séries restent.
 - 3 : aucun point ne le demande mot pour mot. 6 : le calcul à la main est un attendu (270), seul le programme est un
   approfondissement (283). 23 vient du thème « Répartition des richesses, inégalités » du BO.
+
+## Étape 2 : les deux paquets
+
+(vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**. Les modèles « cas N » viennent des objectifs de Tle
+spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations sont au programme.
+
+**Intégrale et aire : proposé le 2026-12-31, à valider.** 1 modèle à créer.
+
+1. Calculer une intégrale à partir de l'aire d'une figure simple
+   - M'entraîner : `6ed907d7`.
+   - Me tester : `bc4350df` (fonction affine, trapèze), `2a01c24d` (figure à découper).
+2. Calculer une intégrale à partir d'aires quand la fonction change de signe
+   - M'entraîner : `a32e6d38` (sa v1 demande l'aire, pas l'intégrale).
+   - Me tester : `76565bc6` (aires à calculer), `5cde8be1` (trois aires données).
+3. Trouver le signe d'une intégrale
+   - M'entraîner et Me tester : `b5923d5d` (expression, bornes croissantes), `2e59aaf9` (bornes décroissantes), `94df82e3`
+     (courbe). Écarté : `74da1cd6`, dont v1 compare deux intégrales (pas au programme ici) et v0 est une question de cours.
+4. Estimer graphiquement une intégrale
+   - M'entraîner : `affbbde3`.
+   - Me tester : `ceef1f2a` (un carreau vaut 1), `912a0792` (un carreau ne vaut pas 1).
+5. Encadrer une intégrale à partir d'un encadrement de la fonction
+   - M'entraîner : `dd0ee69a`.
+   - Me tester : `df513cae` (encadrement donné), `54554fef` (f monotone, valeurs aux bornes à calculer).
+6. Calculer la somme des aires des rectangles qui approche une intégrale
+   - M'entraîner : `822d0318`, et le modèle neuf avec son coup de pouce.
+   - Me tester, **à créer**, hauteurs prises à gauche ou à droite, intervalle qui ne commence pas toujours à 0 : f donnée par son
+     expression ; f donnée par un tableau de valeurs. Les erreurs : le mauvais côté, un rectangle de trop, la largeur oubliée.
+
+Écarté partout : `caa5cd6f` (choix de la démarche), gardé dans sa série Méthodes.
+
+**Les trois autres groupes : brouillon, pas encore montré à David.** 2 modèles à créer.
+
+- 7 : E `cbf68747`, `3edad84f` ; T `3edad84f`. 8 : E et T `87f801c1`, `fd37d5ee`, `b9cbbce0`. 9 : E et T `83c9a816` (`cdd35d07` : sin,
+  cos, non). 10 : E `b52c53d8` ; T `1f41cc57`, `e1633c5c`, à créer 2uu′ (`20479006` a u′uⁿ, u′/u², u′/√u, non).
+- 11 : E `3b396d9c` ; T `7bfdd9a1`, `1b6f0219`. 12 : E `95ee8348` ; T `a54f0df0`. 13 : E `5e702745`, `b3dd9a6d` ; T `cc0ac9ae`,
+  `b3dd9a6d`.
+- 14 : E `2bab4895` ; T `b1a03164`, `1a23a1c7`. 15 : E `2c643669`, `7f325b8d` ; T `7f325b8d`, `681b0b6a`. 16 : E `164edf6b` ; T
+  `82cc2740`. 17 : E et T `5aaf3add`, `eb859e56`.
+- 18 : E `76843d15` ; T `809475a2`. 19 : E `b9d542d5` ; T `3ee56c96`. 20 : E `7a0b795c`, `0793afad` ; T `577feaad`, `0793afad`.
+- 21 : E `f26151ff`, `ef513335` ; T `99b5f784`, `0e4c6696`. 22 : E `298e2335`, `ef513335` ; T `5ea93b9e`. 23 : E `fdbc6cb0`
+  (Tle spé, v0 et v3 : reconnaître et lire une courbe de Lorenz) ; T à créer, calcul de l'indice (tiré de ses v1 et v2).
