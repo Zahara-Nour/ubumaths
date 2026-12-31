@@ -8,8 +8,8 @@ status: en cours (étape 3, modèles à créer)
 
 ## Reprendre ici
 
-- **État** : étape 4. Les 13 modèles neufs sont publiés ; fichier des 23 objectifs écrit, simulation en prod sans refus.
-- **Prochaine action** : fichier mergé → David lance l'écriture ; vérifier en base ; étape 5 (retrait des séries en double).
+- **État** : étape 4. Les 13 modèles neufs sont publiés ; fichier des 23 objectifs écrit, mergé (#4929), simulation en prod sans refus.
+- **Prochaine action** : une fois l'écriture lancée par David, vérifier en base ; étape 5 (retrait des séries en double).
 - **En attente de David** : écrire les objectifs en prod (`creer-objectifs-chapitre.ts --publier`, dépôt principal à jour).
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
