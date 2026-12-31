@@ -96,58 +96,20 @@ export const KNOWN_FORM_DIFF: Readonly<Record<string, string>> = {
 	'loga-10 @ commande': '2 x \\ln\\left( 2 \\right) \\times 2^{x^2}',
 	'loga-10 @ bouton': '2 x \\ln\\left( 2 \\right) \\times 2^{x^2}',
 	'loga-10 @ carte': '2 x \\ln\\left( 2 \\right) \\times 2^{x^2}',
-	'trig-03 @ latex-péda': '\\dfrac{1}{\\cos\\left( x \\right)^2}',
-	'trig-03 @ commande': '\\dfrac{1}{\\cos\\left( x \\right)^2}',
-	'trig-03 @ bouton': '\\dfrac{1}{\\cos\\left( x \\right)^2}',
-	'trig-03 @ carte': '\\dfrac{1}{\\cos\\left( x \\right)^2}',
-	'trig-11 @ latex-péda': '3 \\cos\\left( x \\right) \\sin\\left( x \\right)^2',
-	'trig-11 @ commande': '3 \\cos\\left( x \\right) \\sin\\left( x \\right)^2',
-	'trig-11 @ bouton': '3 \\cos\\left( x \\right) \\sin\\left( x \\right)^2',
-	'trig-11 @ carte': '3 \\cos\\left( x \\right) \\sin\\left( x \\right)^2',
-	'trig-12 @ latex-péda': '-3 \\cos\\left( x \\right)^2 \\sin\\left( x \\right)',
-	'trig-18 @ latex-péda': '\\dfrac{2}{\\cos\\left( 2 x \\right)^2}',
-	'trig-18 @ commande': '\\dfrac{2}{\\cos\\left( 2 x \\right)^2}',
-	'trig-18 @ bouton': '\\dfrac{2}{\\cos\\left( 2 x \\right)^2}',
-	'trig-18 @ carte': '\\dfrac{2}{\\cos\\left( 2 x \\right)^2}',
 	'trig-19 @ latex-péda': '\\dfrac{2 \\tan\\left( x \\right)}{\\cos\\left( x \\right)^2}',
 	'trig-19 @ commande': '\\dfrac{2 \\tan\\left( x \\right)}{\\cos\\left( x \\right)^2}',
 	'trig-19 @ bouton': '\\dfrac{2 \\tan\\left( x \\right)}{\\cos\\left( x \\right)^2}',
 	'trig-19 @ carte': '\\dfrac{2 \\tan\\left( x \\right)}{\\cos\\left( x \\right)^2}',
-	'trig-21 @ latex-péda': '\\cos\\left( x \\right)^2 - \\sin\\left( x \\right)^2',
-	'trig-21 @ commande': '\\cos\\left( x \\right)^2 - \\sin\\left( x \\right)^2',
-	'trig-21 @ bouton': '\\cos\\left( x \\right)^2 - \\sin\\left( x \\right)^2',
-	'trig-21 @ carte': '\\cos\\left( x \\right)^2 - \\sin\\left( x \\right)^2',
-	'trig-22 @ latex-péda': '\\dfrac{\\sin\\left( x \\right)}{\\cos\\left( x \\right)^2}',
-	'trig-22 @ commande': '\\dfrac{\\sin\\left( x \\right)}{\\cos\\left( x \\right)^2}',
-	'trig-22 @ bouton': '\\dfrac{\\sin\\left( x \\right)}{\\cos\\left( x \\right)^2}',
-	'trig-22 @ carte': '\\dfrac{\\sin\\left( x \\right)}{\\cos\\left( x \\right)^2}',
 	'trig-25 @ latex-péda': '\\dfrac{\\cos\\left( \\dfrac{x}{2} \\right)}{2}',
 	'trig-25 @ commande': '\\dfrac{\\cos\\left( \\dfrac{x}{2} \\right)}{2}',
 	'trig-25 @ bouton': '\\dfrac{\\cos\\left( \\dfrac{x}{2} \\right)}{2}',
 	'trig-25 @ carte': '\\dfrac{\\cos\\left( \\dfrac{x}{2} \\right)}{2}',
-	'trig-29 @ latex-péda': '\\cos\\left( x \\right)^2 - \\sin\\left( x \\right)^2',
 	'inv-08 @ latex-péda': '\\dfrac{\\dfrac{-1}{x^2}}{1 + \\dfrac{1}{x^2}}',
 	'inv-08 @ commande': '\\dfrac{\\dfrac{-1}{x^2}}{1 + \\dfrac{1}{x^2}}',
 	'inv-08 @ bouton': '\\dfrac{\\dfrac{-1}{x^2}}{1 + \\dfrac{1}{x^2}}',
 	'inv-08 @ carte': '\\dfrac{\\dfrac{-1}{x^2}}{1 + \\dfrac{1}{x^2}}',
-	'quot-07 @ latex-péda':
-		'\\dfrac{-\\sin\\left( x \\right)^2 - \\cos\\left( x \\right)^2}{\\sin\\left( x \\right)^2}',
-	'quot-07 @ commande':
-		'\\dfrac{-\\sin\\left( x \\right)^2 - \\cos\\left( x \\right)^2}{\\sin\\left( x \\right)^2}',
-	'quot-07 @ bouton':
-		'\\dfrac{-\\sin\\left( x \\right)^2 - \\cos\\left( x \\right)^2}{\\sin\\left( x \\right)^2}',
-	'quot-07 @ carte':
-		'\\dfrac{-\\sin\\left( x \\right)^2 - \\cos\\left( x \\right)^2}{\\sin\\left( x \\right)^2}',
 	// quot-08 (2x/√x) : sorti le 2026-12-13, la dérivée rend 1/√x depuis que le
 	// moteur pédagogique simplifie x/√x (chantier fusion-moteurs, § 3.15)
-	'quot-13 @ latex-péda':
-		'\\dfrac{\\ln\\left( x \\right) - 1}{\\left( \\ln\\left( x \\right) \\right)^2}',
-	'quot-13 @ commande':
-		'\\dfrac{\\ln\\left( x \\right) - 1}{\\left( \\ln\\left( x \\right) \\right)^2}',
-	'quot-13 @ bouton':
-		'\\dfrac{\\ln\\left( x \\right) - 1}{\\left( \\ln\\left( x \\right) \\right)^2}',
-	'quot-13 @ carte':
-		'\\dfrac{\\ln\\left( x \\right) - 1}{\\left( \\ln\\left( x \\right) \\right)^2}',
 	'comp-12 @ latex-péda': '\\dfrac{e^x}{1 + \\left( e^x \\right)^2}',
 	'comp-12 @ commande': '\\dfrac{\\exponentialE^x}{1 + \\left( \\exponentialE^x \\right)^2}',
 	'comp-12 @ bouton': '\\dfrac{\\exponentialE^x}{1 + \\left( \\exponentialE^x \\right)^2}',
@@ -158,7 +120,5 @@ export const KNOWN_FORM_DIFF: Readonly<Record<string, string>> = {
 	'lit-25 @ commande': '\\dfrac{\\dfrac{1}{a}}{1 + \\dfrac{x^2}{a^2}}',
 	'lit-30 @ latex-péda': 'a e^{-k x} - a k x e^{-k x}',
 	'lit-30 @ commande': 'a \\exponentialE^{-k x} - a k x \\exponentialE^{-k x}',
-	'lit-33 @ commande': '-ω \\sin\\left( t ω \\right)',
-	'lit-51 @ latex-péda': '\\dfrac{a}{\\cos\\left( a x \\right)^2}',
-	'lit-51 @ commande': '\\dfrac{a}{\\cos\\left( a x \\right)^2}'
+	'lit-33 @ commande': '-ω \\sin\\left( t ω \\right)'
 };

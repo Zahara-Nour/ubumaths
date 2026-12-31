@@ -11,7 +11,7 @@ status: en cours — corrigé, revue puis PR
 _Mis à jour le 2026-12-31, avant toute PR._
 
 - **État** : phase 0 validée par David le 2026-12-31 ; les trois écarts corrigés, tests et doc écrits.
-- **Prochaine action** : PR, merge, puis clore le lot (registre, `ecarts-lots.md`, journal archivé).
+- **Prochaine action** : merger #4965, puis clore le lot (registre, `ecarts-lots.md`, journal archivé).
 - **En attente de David** : rien.
 - **Pièges en cours** : V437 est dans mathAST (`transforms.ts`) : pas en même temps qu'un autre lot mathAST (aucun en cours le 2026-12-30). Revue `code-reviewer` en `opus` (correction des réponses, mathAST).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-questions-reponses-arrondi-vecteur`, `fix/ecarts-questions-reponses-arrondi-vecteur`.
@@ -48,3 +48,4 @@ Même constat pour cos et tan (comme sin), log et exp (comme ln).
 - Revue `code-reviewer` (opus) : rien de bloquant ; types d'erreur devinés perdus sur une case à arrondir, corrigé (`exactAnswerLatex`).
 - Laissés, sans cas réel connu : `(\arctan x)^2` et les autres fonctions hors liste (jugées comme avant) ; `\log_2^3(x)` mauvaise forme face à lui-même ; arrondi à la centaine (`digits: -2`) refusé par le juge.
 - Vu à l'écran (`/dev/correction-simple`, trois cas ajoutés). Relevé hors lot : V451 (colonne encadrée sur une ligne).
+- Oracles des dérivées et des primitives : 36 écarts de forme connus éteints par V437 (`cos(x)²` affiché, `cos²(x)` écrit en classe), retirés de leurs listes. CI rouge une fois pour cela : jouer **tout** `src/lib/mathAST` quand `checkForm` change.
