@@ -345,7 +345,7 @@ def polygone(nom, sommets, couleur='bleu', opacite='0.3'):
 T17 = 'Exprimer une aire en fonction de x'
 UNITE = '$?~\\unit{cm^2}$'
 FIG17A = figure('Rectangle dont on a retiré un carré dans le coin en haut à droite.',
-                polygone('P', [(1.8, 1.2), (9, 1.2), (9, 4.2), (7.2, 4.2), (7.2, 6), (1.8, 6)]) + ['texte(5.4, 0.6, "x + {{a}}")', 'texte(0.9, 3.6, "x + {{b}}")', 'texte(8.1, 4.7, "{{c}}")', 'texte(7.7, 5.2, "{{c}}")'])
+                polygone('P', [(1.8, 1.2), (9, 1.2), (9, 4.2), (7.2, 4.2), (7.2, 6), (1.8, 6)]) + ['texte(5.4, 0.6, "x + {{a}}")', 'texte(0.9, 3.6, "x + {{b}}")', 'texte(8.3, 4.6, "{{c}}")', 'texte(7.55, 5.4, "{{c}}")'])
 R17 = 'x^2+%sx+%s' % (ev('a+b'), ev('a*b-c^2'))
 modele('O17a-rectangle-moins-carre', titre(T17, 1), 'Rectangle dont on retire un carré.', '3-013',
        [variation('Dans un rectangle, on découpe un carré de ${{c}}$ cm de côté. Les longueurs sont en centimètres. La figure n\'est pas à l\'échelle.\n\n' + FIG17A + '\n\nL\'aire de la partie colorée, sous forme développée et réduite, est ' + UNITE + '.', [var('a', '4..9'), var('b', '4..9'), var('c', '2..3')],
@@ -411,7 +411,7 @@ modele('O19c-echange', titre(T19, 3), 'Un échange de valeurs, réussi ou non.',
 # --- 20 : résultat en fonction de x
 T20 = 'Écrire en fonction de x le résultat d\'un programme'
 H20 = 'Écris, après chaque instruction, ce que contient la variable en fonction de $x$.'
-S20 = 'La variable $x$ contient un nombre. On exécute ce programme.\n\n%s\n\nÀ la fin, sous forme développée et réduite, $y=?$.'
+S20 = 'La variable $x$ contient un nombre. On exécute ce programme.\n\n%s\n\nÉcris la valeur finale de $y$ sous forme développée et réduite.\n\n$$y=?$$'
 
 
 def carre20(s):

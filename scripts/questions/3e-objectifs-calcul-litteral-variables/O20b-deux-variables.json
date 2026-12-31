@@ -17,7 +17,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [a v] à ((x) + ({{p}}))\nmettre [b v] à ((x) - ({{q}}))\nmettre [y v] à ((a) * (b))\n```\n\nÀ la fin, sous forme développée et réduite, $y=?$.",
+			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [a v] à ((x) + ({{p}}))\nmettre [b v] à ((x) - ({{q}}))\nmettre [y v] à ((a) * (b))\n```\n\nÉcris la valeur finale de $y$ sous forme développée et réduite.\n\n$$y=?$$",
 			"variables": [
 				{
 					"name": "p",

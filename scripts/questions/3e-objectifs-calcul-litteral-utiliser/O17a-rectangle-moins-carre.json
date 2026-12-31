@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Dans un rectangle, on découpe un carré de ${{c}}$ cm de côté. Les longueurs sont en centimètres. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Rectangle dont on a retiré un carré dans le coin en haut à droite.\n---\nP0 = point(1.8, 1.2, visible=faux)\nP1 = point(9, 1.2, visible=faux)\nP2 = point(9, 4.2, visible=faux)\nP3 = point(7.2, 4.2, visible=faux)\nP4 = point(7.2, 6, visible=faux)\nP5 = point(1.8, 6, visible=faux)\npolygone(P0, P1, P2, P3, P4, P5, couleur=\"noir\", remplissage=\"bleu\", opacite_fond=0.3)\ntexte(5.4, 0.6, \"x + {{a}}\")\ntexte(0.9, 3.6, \"x + {{b}}\")\ntexte(8.1, 4.7, \"{{c}}\")\ntexte(7.7, 5.2, \"{{c}}\")\n```\n\nL'aire de la partie colorée, sous forme développée et réduite, est $?~\\unit{cm^2}$.",
+			"statement": "Dans un rectangle, on découpe un carré de ${{c}}$ cm de côté. Les longueurs sont en centimètres. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Rectangle dont on a retiré un carré dans le coin en haut à droite.\n---\nP0 = point(1.8, 1.2, visible=faux)\nP1 = point(9, 1.2, visible=faux)\nP2 = point(9, 4.2, visible=faux)\nP3 = point(7.2, 4.2, visible=faux)\nP4 = point(7.2, 6, visible=faux)\nP5 = point(1.8, 6, visible=faux)\npolygone(P0, P1, P2, P3, P4, P5, couleur=\"noir\", remplissage=\"bleu\", opacite_fond=0.3)\ntexte(5.4, 0.6, \"x + {{a}}\")\ntexte(0.9, 3.6, \"x + {{b}}\")\ntexte(8.3, 4.6, \"{{c}}\")\ntexte(7.55, 5.4, \"{{c}}\")\n```\n\nL'aire de la partie colorée, sous forme développée et réduite, est $?~\\unit{cm^2}$.",
 			"variables": [
 				{
 					"name": "a",

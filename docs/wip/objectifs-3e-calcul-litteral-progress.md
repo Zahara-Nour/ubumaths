@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : étapes 1 et 2 finies (21 objectifs, tous les paquets validés) ; étape 3 en cours, 43 modèles à écrire.
-- **Prochaine action** : étape 3, écrire les modèles, un dossier par groupe (`scripts/questions/3e-objectifs-calcul-litteral-<groupe>/`).
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 finies ; les 43 modèles neufs sont écrits, vérifiés et essayés en base locale. Aucun n'est en prod.
+- **Prochaine action** : David crée les brouillons en prod (commande au § Étape 3), puis migration de rangement.
+- **En attente de David** : la création des brouillons.
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-calcul-litteral`, branche `feat/objectifs-3e-calcul-litteral`.
@@ -172,3 +172,24 @@ simples que `2120ce5f`), `59ab65d6` (prolongement).
 
 Dans aucun paquet : `962da675` : quatre variations sur sept font trouver le nombre à saisir (Thalès, équation, produit nul,
 Pythagore) ; les trois autres restent dans la série Algorithmes si elle est gardée.
+
+## Étape 3 : les 43 modèles neufs (écrits le 2026-12-31)
+
+Cinq dossiers `scripts/questions/3e-objectifs-calcul-litteral-<groupe>/` : `reduire` (12), `developper` (8),
+`factoriser` (8), `utiliser` (8), `variables` (7). Générateur : `docs/wip/questions/objectifs-3e-calcul-litteral/modeles.py`
+(ne plus le relancer une fois les `id` écrits). Les titres finissent par « (3e) » : les mêmes existent en 2de.
+
+Contrôles : specs vertes sur les 43 ; simulation de création contre la prod sans homonyme ; écritures équivalentes
+sondées ; figures sans problème sur 300 tirages ; 41 modèles joués à l'écran d'un téléphone (une réponse juste, une
+fausse). Les deux programmes à écrire en blocs (O21) : énoncé et espace de blocs vus, mais **pas de programme assemblé à
+l'écran** ; leur correction n'est vérifiée que par les specs. Une seule variation par modèle a été regardée.
+
+Choix de rédaction :
+
+- O3 : « Réduis l'expression ; si ce n'est pas possible, recopie-la », pour que l'élève ait quelque chose à écrire.
+- O4 : un quotient encore simplifiable (8x/6) est « partiel », avec un message, pas juste. O4c demande « un seul quotient,
+  sans développer ».
+- O21 : le site ne juge que ce que le programme affiche ; un programme sans variable reste accepté.
+
+Création des brouillons, par David, depuis le dépôt principal à jour, un dossier après l'autre :
+`pnpm tsx scripts/create-questions.ts --dir scripts/questions/3e-objectifs-calcul-litteral-<groupe> --publier`

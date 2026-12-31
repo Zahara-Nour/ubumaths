@@ -17,7 +17,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [y v] à ((x) + ({{a}}))\nmettre [y v] à ((y) * (y))\nmettre [y v] à ((y) - ({{b}}))\n```\n\nÀ la fin, sous forme développée et réduite, $y=?$.",
+			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [y v] à ((x) + ({{a}}))\nmettre [y v] à ((y) * (y))\nmettre [y v] à ((y) - ({{b}}))\n```\n\nÉcris la valeur finale de $y$ sous forme développée et réduite.\n\n$$y=?$$",
 			"variables": [
 				{
 					"name": "a",
@@ -56,7 +56,7 @@
 			"hint": "Écris, après chaque instruction, ce que contient la variable en fonction de $x$."
 		},
 		{
-			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [y v] à ((x) - ({{a}}))\nmettre [y v] à ((y) * (y))\nmettre [y v] à ((y) - ({{b}}))\n```\n\nÀ la fin, sous forme développée et réduite, $y=?$.",
+			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [y v] à ((x) - ({{a}}))\nmettre [y v] à ((y) * (y))\nmettre [y v] à ((y) - ({{b}}))\n```\n\nÉcris la valeur finale de $y$ sous forme développée et réduite.\n\n$$y=?$$",
 			"variables": [
 				{
 					"name": "a",
