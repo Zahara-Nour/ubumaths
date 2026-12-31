@@ -10,14 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : étapes 1 et 2 validées ; étape 3 : 16 modèles neufs en brouillon en prod (#4948), rangés et tagués par la migration
-  `20261231132010` (#4956, appliquée et vérifiée le 2026-12-31).
-- **Prochaine action** : après la relecture, simuler `scripts/questions/publier-lot.ts` sur les quatre dossiers `scripts/questions/3e-objectifs-fractions-*`,
-  que David publie ; puis étape 4 (`scripts/objectifs/chapitres/3-fractions.json`, section « Les exercices » à proposer).
-- **En attente de David** : relire les 16 brouillons (aucun autre brouillon mêlé) :
-  - divisibilité (1) : `https://www.chiph.re/dev/modeles?statut=draft&noeud=3~0437884a-1089-4db7-8d0e-135585b00995`
-  - écritures et comparaison (4) : `https://www.chiph.re/dev/modeles?statut=draft&noeud=3~df0b929e-ea8b-4f76-a7e3-8c19c7886184`
-  - calculs et problèmes (11) : `https://www.chiph.re/dev/modeles?statut=draft&noeud=3~20b2daba-a64f-4020-96a7-8b13cad55139`
+- **État** : étapes 1 et 2 validées ; étape 3 : 16 modèles neufs en brouillon en prod (#4948), rangés et tagués (#4956),
+  **relus et validés par David le 2026-12-31**, sans correction.
+- **Prochaine action** : simulation de `publier-lot.ts` verte (16 sur 16, 2026-12-31), commande `--publier` donnée à David ; puis étape 4
+  (`scripts/objectifs/chapitres/3-fractions.json`, section « Les exercices » à proposer).
+- **En attente de David** : lancer la publication des 16 modèles (compter en base : 16 `published` = fait).
 - **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
   en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place. `create-questions.ts --mettre-a-jour` ignore la
   consigne d'exercice (`exercise_instruction`) : un brouillon dont la consigne change ne la reçoit pas.
