@@ -11,15 +11,15 @@ status: en cours
 _Mis à jour le 2026-12-31._
 
 - **État** : étapes 1 à 3 finies : les 16 modèles neufs sont **publiés** par David le 2026-12-31. Étape 4 : fichier
-  `scripts/objectifs/chapitres/3-fractions.json` écrit, simulation sans refus (21 objectifs, 94 modèles, les 16 neufs utilisés).
-- **Prochaine action** : après le merge et l'écriture par David, vérifier en base (21 objectifs, 4 groupes, une section), relancer la
+  `scripts/objectifs/chapitres/3-fractions.json` mergé (#4962), simulation sans refus (21 objectifs, 94 modèles, les 16 neufs utilisés).
+- **Prochaine action** : après l'écriture par David, vérifier en base (21 objectifs, 4 groupes, une section), relancer la
   simulation (« conformes »), puis étape 5 : `retirer-series-remplacees.ts` (5 séries : 3 Applications, 2 Problèmes).
 - **En attente de David** : `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/3-fractions.json --publier`, depuis le dépôt
   principal à jour ; puis son accord pour retirer les 5 séries, dont « Partages et rencontres », qu'il avait gardée le 2026-12-12.
 - **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
   en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place. `create-questions.ts --mettre-a-jour` ignore la
   consigne d'exercice (`exercise_instruction`) : un brouillon dont la consigne change ne la reçoit pas.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-fractions`, branche `feat/objectifs-3e-fractions-fichier`, retiré au merge.
+- **Worktree** : aucun (retiré après #4962). Les 5 séries à retirer ne servent que dans ce chapitre (ni classe, ni évaluation, ni devoir).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
