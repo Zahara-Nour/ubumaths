@@ -12,12 +12,11 @@ _Mis à jour le 2026-12-31._
 
 - **État** : 27 objectifs et paquets validés ; les 55 modèles neufs sont publiés (2026-12-31) ; fichier des objectifs écrit,
   simulation verte (27 objectifs, 78 modèles, 0 refus).
-- **Prochaine action** : merger la PR du fichier ; David lance `creer-objectifs-chapitre.ts --publier` ; vérifier en base ; étape 5 : ôter
-  les séries retirées de `scripts/series/chapitres/T_COMP-densite.json`, puis David lance `retirer-series-remplacees.ts --publier`.
-- **En attente de David** : écrire les objectifs en prod, après le merge ; accord sur le retrait des 7 séries (étape 5).
+- **Prochaine action** : une fois les objectifs écrits, les vérifier en base ; merger la PR des séries ; puis étape 6 (finir).
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis `retirer-series-remplacees.ts --publier`.
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place. Une fois les `id` écrits,
   corriger le JSON à la main : `g*.py` et `tour.sh` les effaceraient.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite-objectifs` (étape 4).
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite-series`, branche `chore/objectifs-tcomp-densite-series` (étape 5).
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [loi géométrique, Tle complémentaire](../archive/wip/objectifs-tcomp-geometrique-progress.md).
@@ -255,7 +254,8 @@ cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-densite && for d in probab
 
 Simulation du 2026-12-31, après publication : 27 objectifs, 78 modèles, 0 refus.
 
-## Étape 5 : séries à retirer (proposition, à valider par David)
+## Étape 5 : séries retirées (validé par David le 2026-12-31)
 
-Les 5 séries Applications et les 2 séries Problèmes : tous leurs modèles sont dans un objectif. Resteraient 13 séries : Préparation,
+Les 5 séries Applications et les 2 séries Problèmes : tous leurs modèles sont dans un objectif. Elles ne servent qu'à ce chapitre,
+sans évaluation, devoir ni jeu, et sont ôtées de `scripts/series/chapitres/T_COMP-densite.json`. Restent 13 séries : Préparation,
 5 Cours, Méthodes, 3 Algorithmes et 3 Bilans.
