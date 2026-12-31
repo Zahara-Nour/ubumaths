@@ -1,20 +1,15 @@
 ---
 title: Lot d'écarts questions-reponses-arrondi-vecteur (V435, V436, V437) — journal
 date: 2026-12-30
-status: en cours — corrigé, revue puis PR
+status: clos (#4965, 2026-12-31)
 ---
 
 # Lot `questions-reponses-arrondi-vecteur` : V435, V436, V437
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, avant toute PR._
-
-- **État** : phase 0 validée par David le 2026-12-31 ; les trois écarts corrigés, tests et doc écrits.
-- **Prochaine action** : merger #4965, puis clore le lot (registre, `ecarts-lots.md`, journal archivé).
-- **En attente de David** : rien.
-- **Pièges en cours** : V437 est dans mathAST (`transforms.ts`) : pas en même temps qu'un autre lot mathAST (aucun en cours le 2026-12-30). Revue `code-reviewer` en `opus` (correction des réponses, mathAST).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-questions-reponses-arrondi-vecteur`, `fix/ecarts-questions-reponses-arrondi-vecteur`.
+- **État** : clos. V435, V436, V437 corrigés, #4965 mergée le 2026-12-31 ; en ligne au prochain `deploy:prod`.
+- **Hors lot** : V451 (colonne d'un vecteur encadrée affichée sur une ligne), au registre, à ranger.
 
 ## Constats (sonde du 2026-12-30, vrai générateur et vrai juge)
 
