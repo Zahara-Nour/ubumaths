@@ -10,13 +10,14 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs écrits et
-  contrôlés (specs, formules, photos de toutes les variations sur téléphone), PR des fichiers ouverte.
-- **Prochaine action** : PR mergée → David crée les 18 brouillons en prod (3 dossiers), puis migration de rangement et
-  migration des deux coups de pouce (`a6cc7712`, `860f59fc`, dossier `tcomp-objectifs-ajustement-publies`).
-- **En attente de David** : la création des brouillons, après le merge.
+- **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs mergés (#4919) et
+  créés en brouillon en prod par David. Migrations `20261231000414` (coups de pouce de deux publiés) et `20261231000417`
+  (rangement des 18) écrites, revue de sécurité sans rien de bloquant.
+- **Prochaine action** : tests d’intégration verts (13) ; PR, merge, `db:migrate` ; puis relecture de David dans
+  `/dev/modeles`, publication, et étape 4 (`gen-objectifs.mts <racine> <sortie>`, déjà essayé : 24 objectifs, 18 neufs).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [ajustement affine, 1re générale](../archive/wip/objectifs-1gen-ajustement-progress.md).
@@ -194,3 +195,6 @@ Dans aucun paquet : `17f35a67` (mélange les n° 20 à 23), `50bf587d`, `68ee10e
   photographiées (énoncé et correction) et relues, 144 mesures de largeur sans débordement.
 - `tcomp-objectifs-ajustement-publies` : les deux modèles publiés, exportés de la prod, avec leur coup de pouce
   (`coups-de-pouce.py`). Pas encore appliqué en prod.
+- Étape 5, à proposer : `gen-objectifs.mts` met dans `seriesRemplacees` les 9 séries Applications et Problèmes, sauf celles des
+  déciles et du rapport interdécile (approfondissements sans objectif, elles restent).
+- Migrations `20261231000414` et `20261231000417` : données de contenu seulement, schéma et accès inchangés.
