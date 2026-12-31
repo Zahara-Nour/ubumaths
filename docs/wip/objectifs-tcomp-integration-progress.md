@@ -8,9 +8,9 @@ status: en cours (étape 2, paquets)
 
 ## Reprendre ici
 
-- **État** : étape 2. Liste de 23 objectifs et paquets des groupes 1 et 2 validés par David le 2026-12-31.
-- **Prochaine action** : paquets du groupe 4, puis étape 3 (modèles à créer).
-- **En attente de David** : la validation des paquets du groupe 3, « Calculer une aire ».
+- **État** : étape 2. Liste de 23 objectifs et paquets des groupes 1 à 3 validés par David le 2026-12-31.
+- **Prochaine action** : après validation du groupe 4, étape 3 (4 modèles à créer).
+- **En attente de David** : la validation des paquets du groupe 4, « Valeur moyenne et problèmes ».
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
@@ -146,7 +146,7 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
     - M'entraîner : `5e702745` (sa v1 demande F(a)), `b3dd9a6d`.
     - Me tester : `cc0ac9ae` (expression, signe à étudier), `b3dd9a6d` (courbe).
 
-**Calculer une aire : proposé le 2026-12-31, à valider.** Aucun modèle à créer, 2 en tout.
+**Calculer une aire : validé par David le 2026-12-31.** Aucun modèle à créer, 2 en tout.
 
 14. Écrire une aire à l'aide d'intégrales
     - M'entraîner : `2bab4895`.
@@ -161,8 +161,29 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
     - M'entraîner et Me tester : `5aaf3add` (domaine fermé, intersections à trouver), `eb859e56` (courbes qui se croisent dans
       l'intervalle).
 
-**Le dernier groupe : brouillon, pas encore montré à David.** 1 modèle à créer.
+**Valeur moyenne et problèmes : proposé le 2026-12-31, à valider.** 2 modèles à créer, 4 en tout.
 
-- 18 : E `76843d15` ; T `809475a2`. 19 : E `b9d542d5` ; T `3ee56c96`. 20 : E `7a0b795c`, `0793afad` ; T `577feaad`, `0793afad`.
-- 21 : E `f26151ff`, `ef513335` ; T `99b5f784`, `0e4c6696`. 22 : E `298e2335`, `ef513335` ; T `5ea93b9e`. 23 : E `fdbc6cb0`
-  (Tle spé, v0 et v3 : reconnaître et lire une courbe de Lorenz) ; T à créer, calcul de l'indice (tiré de ses v1 et v2).
+18. Valeur moyenne d'une fonction
+    - M'entraîner : `76843d15`.
+    - Me tester : `809475a2`.
+19. Estimer graphiquement une valeur moyenne
+    - M'entraîner : `b9d542d5`.
+    - Me tester : `3ee56c96`.
+20. Encadrer une valeur moyenne
+    - M'entraîner : `7a0b795c` (f croissante), `0793afad`.
+    - Me tester : `577feaad` (f monotone, donnée par son expression), `0793afad` (f non monotone).
+21. Grandeur à l'aide d'une intégrale
+    - M'entraîner : `f26151ff`, `ef513335`.
+    - Me tester : `99b5f784` (quantité accumulée) ; **à créer** : quantité finale à partir d'une quantité initiale et d'une vitesse
+      de variation (tiré de `0e4c6696`, sans sa v2, qui demande une primitive de √t ; avec une exponentielle à la place).
+22. Grandeur moyenne
+    - M'entraîner : `298e2335`, `ef513335`.
+    - Me tester : `5ea93b9e`.
+23. Indice de Gini
+    - M'entraîner : `fdbc6cb0` (v0 et v3 : reconnaître et lire une courbe de Lorenz ; déjà dans deux séries du chapitre Convexité de
+      Tle complémentaires).
+    - Me tester, **à créer** : L donnée par son expression, formule de l'indice rappelée (tiré de ses v1 et v2). Les erreurs :
+      l'intégrale seule, le facteur 2 oublié.
+
+`ef513335` mêle grandeurs (v0, v2), moyennes (v1, v3) et indice de Gini (v4) : il sert à l'entraînement de 21 et de 22. Écartés :
+`c537dba8` et `3e7d47c6`, questions de cours.
