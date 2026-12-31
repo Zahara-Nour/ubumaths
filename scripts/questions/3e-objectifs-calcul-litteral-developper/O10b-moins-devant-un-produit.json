@@ -1,0 +1,132 @@
+{
+	"id": "f9c422a0-2c9e-43a6-ac56-623d2135ec4c",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "3-013"
+	},
+	"title": "Développer et réduire une expression : cas 2 (3e)",
+	"description": "Signe moins devant un produit.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$A={{d}}-({{a}}x-{{b}})(x+{{c}})$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..7"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["abs(b-a*c) > 1", "(d+b*c) != 0", "d != b*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a}}x^2{{eval:b-a*c;+}}x{{eval:d+b*c;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}x^2{{eval:a*c-b;+}}x{{eval:d-b*c;+}}",
+							"label": "Un seul signe changé",
+							"message": "Le signe moins porte sur tout le produit : développe-le entre parenthèses, puis change tous les signes."
+						},
+						{
+							"answer": "{{eval:-a}}x^2{{eval:b-a*c;+}}x{{eval:d-b*c;+}}",
+							"label": "Dernier signe oublié",
+							"message": "Le signe moins porte sur tout le produit : développe-le entre parenthèses, puis change tous les signes."
+						},
+						{
+							"answer": "{{eval:a}}x^2{{eval:a*c-b;+}}x{{eval:d-b*c;+}}",
+							"label": "Aucun signe changé",
+							"message": "Le signe moins porte sur tout le produit : développe-le entre parenthèses, puis change tous les signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde des parenthèses : $A={{d}}-({{a}}x^2{{eval:a*c-b;+}}x-{{eval:b*c}})$.",
+					"Chaque terme change de signe : $A={{d}}-{{a}}x^2{{eval:b-a*c;+}}x+{{eval:b*c}}$.",
+					"Le résultat est ${{eval:-a}}x^2{{eval:b-a*c;+}}x{{eval:d+b*c;+}}$."
+				]
+			},
+			"hint": "Développe d'abord le produit en gardant des parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"d": "7"
+			},
+			"answers": ["-2x^2-5x+10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"d": "7"
+			},
+			"answers": ["-2x^2+5x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur tout le produit : développe-le entre parenthèses, puis change tous les signes."
+			}
+		},
+		{
+			"description": "Dernier signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"d": "7"
+			},
+			"answers": ["-2x^2-5x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur tout le produit : développe-le entre parenthèses, puis change tous les signes."
+			}
+		},
+		{
+			"description": "Aucun signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"d": "7"
+			},
+			"answers": ["2x^2+5x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur tout le produit : développe-le entre parenthèses, puis change tous les signes."
+			}
+		}
+	]
+}

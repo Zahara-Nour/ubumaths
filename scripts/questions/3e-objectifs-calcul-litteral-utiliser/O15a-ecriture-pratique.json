@@ -1,0 +1,119 @@
+{
+	"id": "e9df6d70-95b2-45d4-8088-5830b4a34591",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": null
+	},
+	"title": "Choisir l'écriture la plus pratique : cas 1 (3e)",
+	"description": "Pour x = 0.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On donne deux écritures de la même expression $A$.\n\n- Forme factorisée : $A=(x-{{p}})(x+{{q}})$\n- Forme développée : $A=x^2{{eval:q-p;+}}x-{{eval:p*q}}$\n\nPour calculer $A$ sans calculatrice quand $x=0$, l'écriture la plus pratique est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée\n```\n\nPour $x=0$, $A=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["abs(q-p) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Écriture moins pratique",
+							"message": "Dans la forme développée, les termes en $x$ valent $0$ : il ne reste rien à calculer."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-{{eval:p*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*q}}",
+							"label": "Erreur de signe",
+							"message": "Garde le signe écrit devant le nombre seul."
+						},
+						{
+							"answer": "0",
+							"label": "Nombre seul oublié",
+							"message": "Les termes en $x$ valent $0$, mais pas le nombre seul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la forme développée, $x^2$ et le terme en $x$ valent $0$ : il ne reste que le nombre seul.",
+					"Pour $x=0$, $A=-{{eval:p*q}}$."
+				]
+			},
+			"hint": "Imagine le calcul avec chaque écriture : laquelle demande le moins d'opérations ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["1", "-15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écriture moins pratique",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["0", "-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la forme développée, les termes en $x$ valent $0$ : il ne reste rien à calculer."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["1", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe écrit devant le nombre seul."
+			}
+		},
+		{
+			"description": "Nombre seul oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes en $x$ valent $0$, mais pas le nombre seul."
+			}
+		}
+	]
+}

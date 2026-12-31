@@ -1,0 +1,186 @@
+{
+	"id": "5cbac4c0-e94c-4603-bc80-b2bcf6b89430",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "3-047"
+	},
+	"title": "Trouver la valeur d'une variable à la fin d'un programme : cas 3 (3e)",
+	"description": "Un échange de valeurs, réussi ou non.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nmettre [a v] à ({{n}})\nmettre [b v] à ({{m}})\nmettre [c v] à (a)\nmettre [a v] à (b)\nmettre [b v] à (c)\n```\n\nÀ la fin du programme, $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..12"
+				},
+				{
+					"name": "m",
+					"expression": "2..12"
+				}
+			],
+			"conditions": ["n != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Valeur du départ",
+							"message": "La valeur de cette variable a changé pendant le programme."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Ancienne valeur de a perdue",
+							"message": "La variable $c$ a gardé la première valeur de $a$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$c$ garde la valeur de $a$ : $c={{n}}$.",
+					"Puis $a$ prend la valeur de $b$ : $a={{m}}$.",
+					"Enfin $b$ prend la valeur de $c$ : $b={{n}}$. Les deux valeurs sont échangées."
+				]
+			},
+			"hint": "Suis le programme ligne par ligne, et note la valeur de chaque variable après chaque instruction."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nmettre [a v] à ({{n}})\nmettre [b v] à ({{m}})\nmettre [a v] à (b)\nmettre [b v] à (a)\n```\n\nÀ la fin du programme, $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..12"
+				},
+				{
+					"name": "m",
+					"expression": "2..12"
+				}
+			],
+			"conditions": ["n != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Valeur du départ",
+							"message": "La valeur de cette variable a changé pendant le programme."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Échange supposé",
+							"message": "Quand $b$ prend la valeur de $a$, la première valeur de $a$ a déjà été effacée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a$ prend la valeur de $b$ : $a={{m}}$. L'ancienne valeur ${{n}}$ est perdue.",
+					"Puis $b$ prend la valeur de $a$ : $b={{m}}$. Les valeurs ne sont pas échangées."
+				]
+			},
+			"hint": "Suis le programme ligne par ligne, et note la valeur de chaque variable après chaque instruction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "9"
+			},
+			"answers": ["9", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur du départ",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "9"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur de cette variable a changé pendant le programme."
+			}
+		},
+		{
+			"description": "Ancienne valeur de a perdue",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "9"
+			},
+			"answers": ["9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable $c$ a gardé la première valeur de $a$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"m": "9"
+			},
+			"answers": ["9", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur du départ",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"m": "9"
+			},
+			"answers": ["4", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur de cette variable a changé pendant le programme."
+			}
+		},
+		{
+			"description": "Échange supposé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"m": "9"
+			},
+			"answers": ["9", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $b$ prend la valeur de $a$, la première valeur de $a$ a déjà été effacée."
+			}
+		}
+	]
+}
