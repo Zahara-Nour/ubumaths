@@ -1,7 +1,7 @@
 {
 	"id": "b752e9ac-634a-45f8-84b5-e8a51f4edd24",
 	"title": "Méthode : comparer par une différence ou par un rapport",
-	"description": "Choisir la comparaison : « de plus » → différence, « fois plus » → rapport, fractions → différence, puissances → rapport, x² + 9 et 6x → différence (pièges : l'autre comparaison, somme, produit)",
+	"description": "Choisir la comparaison : « de plus » → différence, « fois plus » → rapport, fractions → différence, puissances → rapport, x² + 9 et 6x → différence (pièges : l'autre comparaison, numérateurs seuls, facteurs 3 et 4 seuls, somme, produit)",
 	"grades": ["2"],
 	"level": 2,
 	"delay": 45,
@@ -50,12 +50,13 @@
 					"expectedAnswer": "0"
 				}
 			],
-			"statement": "On veut comparer $\\dfrac{7}{9}$ et $\\dfrac{5}{6}$. Quelle comparaison choisir ?\n\n```choix\n- calculer la différence\n- calculer le rapport\n- calculer la somme\n- calculer le produit\n```",
+			"statement": "On veut comparer $\\dfrac{7}{9}$ et $\\dfrac{5}{6}$. Quelle comparaison choisir ?\n\n```choix\n- calculer la différence\n- comparer seulement les numérateurs\n- calculer la somme\n- calculer le produit\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"Le signe de la différence se lit après réduction au même dénominateur : $\\dfrac{7}{9}-\\dfrac{5}{6}=\\dfrac{14-15}{18}=-\\dfrac{1}{18}<0$, donc $\\textcolor{{{color:primary.0}}}{\\dfrac{7}{9}<\\dfrac{5}{6}}$."
+					"Le signe de la différence se lit après réduction au même dénominateur : $\\dfrac{7}{9}-\\dfrac{5}{6}=\\dfrac{14-15}{18}=-\\dfrac{1}{18}<0$, donc $\\textcolor{{{color:primary.0}}}{\\dfrac{7}{9}<\\dfrac{5}{6}}$.",
+					"Comparer seulement les numérateurs trompe : $7>5$, et pourtant $\\dfrac{7}{9}<\\dfrac{5}{6}$."
 				]
 			}
 		},
@@ -66,12 +67,13 @@
 					"expectedAnswer": "0"
 				}
 			],
-			"statement": "On veut comparer $3\\times10^{8}$ et $4\\times10^{9}$. Quelle comparaison choisir ?\n\n```choix\n- calculer le rapport\n- calculer la différence\n- calculer la somme\n- calculer le produit\n```",
+			"statement": "On veut comparer $3\\times10^{9}$ et $4\\times10^{8}$. Quelle comparaison choisir ?\n\n```choix\n- calculer le rapport\n- comparer seulement $3$ et $4$\n- calculer la somme\n- calculer le produit\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"Avec des puissances, le rapport se simplifie : $\\dfrac{4\\times10^{9}}{3\\times10^{8}}=\\dfrac{40}{3}>1$, donc $\\textcolor{{{color:primary.0}}}{4\\times10^{9}>3\\times10^{8}}$, plus de $13$ fois plus grand."
+					"Avec des puissances, le rapport se simplifie : $\\dfrac{3\\times10^{9}}{4\\times10^{8}}=\\dfrac{30}{4}=7{,}5>1$, donc $\\textcolor{{{color:primary.0}}}{3\\times10^{9}>4\\times10^{8}}$ : $3\\times10^{9}$ est $7{,}5$ fois plus grand.",
+					"Comparer seulement $3$ et $4$ trompe : $3<4$, mais les puissances de $10$ ne sont pas les mêmes."
 				]
 			}
 		},
@@ -181,7 +183,7 @@
 				"status": "incorrect"
 			},
 			"variables": {},
-			"description": "Erreur : rapport",
+			"description": "Erreur : numérateurs seulement",
 			"variationIndex": 2
 		},
 		{
@@ -217,7 +219,7 @@
 				"status": "incorrect"
 			},
 			"variables": {},
-			"description": "Erreur : différence",
+			"description": "Erreur : 3 et 4 seulement",
 			"variationIndex": 3
 		},
 		{
