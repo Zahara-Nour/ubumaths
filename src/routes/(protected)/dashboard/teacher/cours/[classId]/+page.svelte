@@ -269,10 +269,10 @@
 <main class="container mx-auto max-w-5xl px-4 py-6">
 	<BackLink href="/dashboard/teacher/cours" label="Retour aux cours" />
 
-	<!-- Header -->
-	<div class="mb-8 flex items-start justify-between gap-4">
+	<!-- Header : boutons sous le nom de la classe sur téléphone, à droite sinon -->
+	<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
 		<div class="flex items-center gap-3">
-			<div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+			<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
 				<Book class="h-6 w-6 text-primary" />
 			</div>
 			<div>
@@ -282,7 +282,7 @@
 				</p>
 			</div>
 		</div>
-		<div class="flex gap-2">
+		<div class="flex flex-wrap gap-2">
 			{#if data.templates.length > 0}
 				<Button variant="outline" onclick={() => (showTemplateDialog = true)}>
 					<Copy class="mr-2 h-4 w-4" />

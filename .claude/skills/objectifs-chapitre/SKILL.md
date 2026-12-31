@@ -156,10 +156,13 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.
 - Formule suivie de « . », « , » ou « : » en bout de ligne : la ponctuation passe seule à la ligne sur téléphone (V443) ; finir la phrase
   par un mot. Deux fractions dans une même colonne de coordonnées se chevauchent : une seule par vecteur.
+- « : » seul en début de ligne sur téléphone : espace insécable devant, posée par script sur les textes, jamais sur `title` ni
+  `rangement` (chemin du nœud introuvable, lot refusé) : `insecable`, `docs/wip/questions/objectifs-3e-puissances/commun.py`.
 - Guillemet « » » seul en début de ligne sur téléphone : lier les guillemets à leur mot par une espace insécable
   (`docs/wip/questions/objectifs-2de-tableaux-croises/commun.py`).
 - Après une formule, l'espace insécable ne retient ni « € » ni « km » : écrire l'unité en lettres (« euros »).
 - Essai local refait après correction : `create-questions.ts --mettre-a-jour --publier`, sinon l'écran montre l'ancien texte.
+  La consigne d'exercice (`exercise_instruction`) n'est pas mise à jour (V449) : la vérifier en base.
 - Deux nombres autour de « : » dans une correction (« Exactement 4 : 3 échecs ») se lisent comme un rapport : écrire une phrase.
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
 - Correction qui réduit une fraction : `= …` seulement si `gcd(n,d)>1`, sinon l'élève lit « 7/11 = 7/11 ». Heure « 7 h 30 » : espaces
@@ -169,6 +172,10 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Une réponse juste écrite autrement est refusée par défaut (`bad_form`), specs vertes. Énoncé sans forme imposée → `acceptDecimal`
   sur la case (0,5 pour 1/2 ; David, 2026-12-31) ; réponse avec e, ln ou √ → `form: off` et `spaces: off`. Contrôler le lot et les
   modèles repris : `pnpm tsx scripts/questions/sonde-ecritures.ts --dir <lot>`, puis `--chapitre <fichier>`.
+- Bloc `associer` avec des traits à relier : traits faux au verso des flash-cards (V448) ; prendre `geste: étiquettes`.
+- Virgule seule en début de ligne après une formule (énumération) : passer en liste à puces. « On a … : formule. » : la formule va
+  sur sa propre étape.
+- Conditions sur les tirages : viser au moins 10 % de tirages valides.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une

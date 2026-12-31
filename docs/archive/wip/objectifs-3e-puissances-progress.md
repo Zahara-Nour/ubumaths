@@ -1,18 +1,16 @@
 ---
 title: Objectifs de « Écrire l'infiniment grand et petit : les puissances » (3e)
 date: 2026-12-31
-status: en cours
+status: clos
 ---
 
 # Objectifs du chapitre « Écrire l'infiniment grand et petit : les puissances » (3e)
 
 ## Reprendre ici
 
-- **État** : étape 4 finie (2026-12-31, #4960) : 21 objectifs écrits en prod et conformes au fichier. Étape 5 simulée : 5 séries
-  à retirer, 10 restent.
-- **Prochaine action** : après le retrait, contrôle en base, puis étape 6 (lots à « fait », piège « : » dans le skill, archive).
-- **En attente de David** : accord pour retirer les 5 séries, puis
-  `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/3-puissances.json --publier`.
+- **État** : clos le 2026-12-31. 21 objectifs en prod (41 modèles neufs, 37 repris), 5 séries retirées, 10 gardées (#4951, #4954, #4960).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, retiré après #4960.
@@ -24,7 +22,7 @@ Démarche : skill `/objectifs-chapitre`.
 - Un seul modèle de chapitre en 3e : `b2604d73-b9ca-4269-9411-52d42af5529d`, en brouillon, aucune classe liée, aucun
   document, aucun objectif. Section « Les exercices » présente.
 - 5 points du programme, tous attendus, aucun approfondissement.
-- 15 séries : [`3-puissances.json`](../../scripts/series/chapitres/3-puissances.json).
+- 15 séries : [`3-puissances.json`](../../../scripts/series/chapitres/3-puissances.json).
 
 ## Étape 1 : la liste (validée par David le 2026-12-31, telle quelle)
 

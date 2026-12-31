@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résumer une série : médiane et quartiles » (3e)
 date: 2026-12-31
-status: étapes 1 et 2 validées, étape 3 — objectifs écrits en prod, séries en double à retirer
+status: étapes 1 et 2 validées, étape 3 — objectifs écrits en prod, retrait des séries en double accordé
 ---
 
 # Objectifs du chapitre « Résumer une série : médiane et quartiles » (3e)
@@ -15,10 +15,10 @@ _Mis à jour le 2026-12-31._
 - **Publication** : les 26 modèles relus et publiés par David le 2026-12-31.
 - **Étape 4** : `scripts/objectifs/chapitres/3-statistiques.json` (#4963) écrit en prod par David le 2026-12-31 : 11
   objectifs, 35 modèles, relus en base.
-- **Prochaine action** : étape 5, faire valider le retrait des 5 séries Applications et
-  de « Comparer deux séries · Problèmes » (aucune évaluation, devoir, jeu ni autre chapitre). Avec elles partent du chapitre
-  `410c104b` (variations 1 et 2) et `3afa8d97` (1 et 2), modèles de 4e. Ôter aussi du Bilan la variation 5 de `1bd7378d`.
-- **En attente de David** : son accord sur le retrait des six séries.
+- **Étape 5** : retrait des six séries accordé par David le 2026-12-31, préparé dans les deux fichiers (PR de retrait).
+- **Prochaine action** : David lance `retirer-series-remplacees.ts --fichier … --publier` ; vérifier en base (8 séries
+  restent), puis étape 6. Trancher aussi la variation 5 de `1bd7378d` au Bilan (écart interquartile, hors programme de 3e).
+- **En attente de David** : la commande de retrait ; son avis sur la variation 5 du Bilan.
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
 - **Worktree** : aucun (retiré au merge) ; en ouvrir un pour l'étape 5.

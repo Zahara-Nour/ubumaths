@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g4.py (objectifs du théorème de Thalès, 3e).
 
-Paquets : docs/wip/objectifs-3e-thales-progress.md. Un cas = une variation, avec ses lettres et sa figure écrites en clair.
+Paquets : docs/archive/wip/objectifs-3e-thales-progress.md. Un cas = une variation, avec ses lettres et sa figure écrites en clair.
 Lettres d'une figure : (sommet commun, B, C, M, N), M sur (AB) et N sur (AC).
 """
 import math
