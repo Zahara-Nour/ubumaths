@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : étape 1 finie (21 objectifs validés) ; étape 2 en cours, groupes 1 et 2 validés, groupe « Factoriser » proposé.
+- **État** : étape 1 finie (21 objectifs validés) ; étape 2 en cours, groupes 1 à 3 validés, groupe 4 proposé.
 - **Prochaine action** : étape 2, proposer les deux paquets groupe par groupe.
-- **En attente de David** : les paquets du groupe « Factoriser ».
+- **En attente de David** : les paquets du groupe « Utiliser le calcul littéral ».
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-calcul-litteral`, branche `feat/objectifs-3e-calcul-litteral`.
@@ -118,7 +118,7 @@ Dans aucun paquet : `df63e462`, `cd6f36e3` (vrai ou faux de cours), `08a3f943` (
 Dans aucun paquet : `2c1401ae`, `e5c75a82` (cartes de cours), `7017fb8b`, `9480a395` (vrai ou faux de cours), `839cc34b`
 (nombres fixes, reste dans la série Méthodes).
 
-**Factoriser : proposé le 2026-12-31.** 8 modèles à créer, 4 modèles de 2de repris.
+**Factoriser : validé par David le 2026-12-31**, modèles de 2de compris. 8 modèles à créer, 4 modèles de 2de repris.
 
 11. Facteur commun
     - M'entraîner : `2120ce5f` (4e), `c86f2b5e`, `50b73c29`, `dcaabf69`.
@@ -138,3 +138,20 @@ Dans aucun paquet : `2c1401ae`, `e5c75a82` (cartes de cours), `7017fb8b`, `9480a
 
 Dans aucun paquet : `0bac8c02` (carte), `1708007c` (vrai ou faux de cours), `d7f2568a`, `11607586`, `dac2e771` (4e, plus
 simples que `2120ce5f`), `59ab65d6` (prolongement).
+
+**Utiliser le calcul littéral : proposé le 2026-12-31.** 8 modèles à créer, 2 modèles de 2de repris.
+
+15. Écriture la plus pratique pour calculer une valeur (aucun modèle de 3e ; ceux de 2de écrivent f(x), pas encore vu)
+    - M'entraîner et Me tester, mêmes trois modèles à créer (choisir l'écriture, puis calculer) : A = (x − 3)(x + 5)
+      = x² + 2x − 15 pour x = 0 ; la même pour x = 3 ; B = x² + 3x = x(x + 3) pour x = 97.
+16. Calculer sans calculatrice
+    - M'entraîner : `ea76da91` (la décomposition est donnée), `b3f6aaf8`.
+    - Me tester, à créer, sans donner la décomposition : 103² ou 98² ; 52 × 48 ; 27² − 23².
+17. Exprimer une aire
+    - M'entraîner : `8def23f0`, `b3df9a4b`.
+    - Me tester, à créer, avec figure : rectangle dont on retire un carré, aire développée et réduite ; carré de côté x
+      dont on retire un carré de côté 3, aire factorisée.
+18. Deux programmes de calcul
+    - M'entraîner : `bfbd40fc`.
+    - Me tester, rien à créer, deux modèles de 2de : `50c173cb` (les deux expressions, puis oui ou non), `e86789c7` (égaux
+      pour un nombre essayé, mais pas toujours).
