@@ -1,27 +1,28 @@
 ---
 title: Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (3e)
 date: 2026-12-31
-status: étape 3, 19 brouillons en prod, rangement par migration puis relecture de David
+status: étape 3, 19 brouillons rangés en prod (#4953), relecture de David en cours
 ---
 
 # Objectifs de `3e-fonctions`
 
 ## Reprendre ici
 
-- **État** : liste, paquets et étape 2 validés par David le 2026-12-31. Les 19 modèles sont écrits
-  (`scripts/questions/3e-objectifs-fonctions-<groupe>/`, scripts `docs/wip/questions/objectifs-3e-fonctions/`), specs vertes,
-  joués juste et faux en base locale, chaque variation regardée au format téléphone.
-- **Prochaine action** : PR (modèles, `id`, migration `20261231132231`), merge, `db:migrate` ; donner les adresses de relecture
-  dans `/dev/modeles` ; puis étape 4 : `docs/wip/questions/objectifs-3e-fonctions/objectifs.py` écrit le
-  fichier des objectifs (essayé : seuls refus, les 19 brouillons). Les 19 brouillons sont en prod depuis
-  le 2026-12-31 : ne plus relancer les scripts Python, ils effacent l'`id`.
-- **En attente de David** : la relecture des 19 modèles, puis leur publication (`publier-lot.ts --publier`).
+- **État** : liste et paquets validés par David le 2026-12-31. Les 19 modèles sont en brouillon en prod, rangés (#4953,
+  migration `20261231132231` appliquée) ; la simulation de `publier-lot.ts` passe pour les cinq groupes.
+- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger dans les JSON (ne plus relancer les scripts
+  Python, ils effacent l'`id`), faire publier ; puis étape 4 : `docs/wip/questions/objectifs-3e-fonctions/objectifs.py` écrit
+  `scripts/objectifs/chapitres/3-fonctions.json` (essayé : seuls refus, les 19 brouillons).
+- **En attente de David** : la relecture, puis la publication (`publier-lot.ts --publier`, cinq dossiers
+  `scripts/questions/3e-objectifs-fonctions-{images,tableaux,courbes,grandeurs,blocs}`). Adresses :
+  - fonctions (15) : `https://www.chiph.re/dev/modeles?noeud=3~acb6a17e-fce8-4647-86bc-972dfdad0c8f&statut=draft`
+  - blocs (4) : `https://www.chiph.re/dev/modeles?noeud=3~262c14e2-07ed-4a8f-bf2d-f565351f07cf&statut=draft`
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
 - **Pièges du lot** : tableau d'énoncé en largeur, quatre valeurs au plus (à cinq, 15 px rognés ; mesure :
   `largeur-enonce.ts`) ; après une formule, l'espace insécable ne retient ni « € » ni « km » : écrire l'unité en lettres.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions`, branche `feat/objectifs-3e-fonctions`.
+- **Worktree** : retiré au merge de #4953 ; en rouvrir un depuis `origin/main` pour l'étape 4.
 
 ## Le chapitre
 
