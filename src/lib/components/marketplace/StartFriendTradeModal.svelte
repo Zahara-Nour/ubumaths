@@ -22,6 +22,7 @@
 	import OnlineStatus from '#lib/components/OnlineStatus.svelte';
 	import { Search, ArrowLeftRight, UserPlus, Loader2 } from '@lucide/svelte';
 	import type { SupabaseClient } from '@supabase/supabase-js';
+	import { fetchPeerProfiles } from '#lib/utils/peer-profiles.ts';
 	import { presenceManager } from '#lib/stores/presence.svelte.ts';
 	import { marketplaceStore } from '#lib/stores/marketplace.svelte.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -91,10 +92,7 @@
 			);
 
 			// Load friend profiles
-			const { data: profiles, error: profilesError } = await supabase
-				.from('profiles')
-				.select('id, firstname, lastname, avatar_url')
-				.in('id', friendIds);
+			const { data: profiles, error: profilesError } = await fetchPeerProfiles(supabase, friendIds);
 
 			if (profilesError) {
 				console.error('Error loading profiles:', profilesError);

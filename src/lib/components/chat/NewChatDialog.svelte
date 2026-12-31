@@ -25,6 +25,8 @@
 	import UserAvatar from '#lib/components/UserAvatar.svelte';
 	import { Search, MessageSquare } from '@lucide/svelte';
 	import type { SupabaseClient } from '@supabase/supabase-js';
+	import { fetchPeerProfiles } from '#lib/utils/peer-profiles.ts';
+	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { presenceManager } from '#lib/stores/presence.svelte.ts';
 
 	// Component Props
@@ -85,13 +87,11 @@
 			);
 
 			// Load friend profiles
-			const { data: profiles, error: profilesError } = await supabase
-				.from('profiles')
-				.select('id, firstname, lastname, avatar_url')
-				.in('id', friendIds);
+			const { data: profiles, error: profilesError } = await fetchPeerProfiles(supabase, friendIds);
 
 			if (profilesError) {
 				console.error('Error loading profiles:', profilesError);
+				toaster.error('Erreur lors du chargement des profils');
 				return;
 			}
 

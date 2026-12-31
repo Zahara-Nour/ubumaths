@@ -4,7 +4,9 @@ import type { Database } from '#lib/types/database.ts';
 import type { MarketplaceTrade } from '#lib/types/marketplace.ts';
 import type { VipCardInstance } from '#lib/types/vip-card.ts';
 import { supabaseRealtimeManager } from './supabaseRealtime.svelte';
+import { toaster } from '#lib/stores/toaster.svelte.ts';
 import { createLogger } from '#lib/utils/logger.ts';
+import { fetchPeerProfiles } from '#lib/utils/peer-profiles.ts';
 import { z } from 'zod';
 
 const logger = createLogger('tradeRealtime.svelte.ts');
@@ -55,6 +57,9 @@ const TRADE_SIGNAL_EVENTS = [
 // =============================================================================
 // TYPES
 // =============================================================================
+
+/** Carte offerte dans l'échange : son modèle, et l'instance échangée. */
+type OfferedCard = VipCardInstance & { instanceId: string };
 
 /**
  * Offer structure for trade
@@ -234,7 +239,7 @@ class TradeRealtimeStore {
 	/**
 	 * Partner's available cards for trade
 	 */
-	partnerCards = $state<VipCardInstance[]>([]);
+	partnerCards = $state<OfferedCard[]>([]);
 
 	// =========================================================================
 	// MUTUAL VALIDATION
@@ -488,23 +493,7 @@ class TradeRealtimeStore {
 		// Fetch trade with relations
 		const { data: trade, error } = await this.supabase
 			.from('marketplace_trades')
-			.select(
-				`
-				*,
-				initiator:profiles!marketplace_trades_initiator_id_fkey(
-					id,
-					firstname,
-					lastname,
-					avatar_url
-				),
-				partner:profiles!marketplace_trades_partner_id_fkey(
-					id,
-					firstname,
-					lastname,
-					avatar_url
-				)
-			`
-			)
+			.select('*')
 			.eq('id', this.tradeId)
 			.single();
 
@@ -525,9 +514,14 @@ class TradeRealtimeStore {
 			throw new Error('Accès réservé aux participants de cet échange');
 		}
 
-		// Transform initiator data
-		const initiatorData = Array.isArray(trade.initiator) ? trade.initiator[0] : trade.initiator;
-		const partnerData = Array.isArray(trade.partner) ? trade.partner[0] : trade.partner;
+		// Nom et avatar des deux élèves
+		const { data: fiches, error: fichesError } = await fetchPeerProfiles(this.supabase, [
+			trade.initiator_id,
+			trade.partner_id
+		]);
+		if (fichesError) logger.warn('Fiches des participants illisibles :', fichesError);
+		const initiatorData = fiches?.find((fiche) => fiche.id === trade.initiator_id);
+		const partnerData = fiches?.find((fiche) => fiche.id === trade.partner_id);
 
 		// Build MarketplaceTrade object
 		this.trade = {
@@ -563,6 +557,7 @@ class TradeRealtimeStore {
 			const offers = parseCurrentOffer(trade.current_offer);
 			this.myOffer = this.myRole === 'initiator' ? offers.initiator : offers.partner;
 			this.partnerOffer = this.myRole === 'initiator' ? offers.partner : offers.initiator;
+			await this.loadPartnerCards();
 		}
 
 		// Check if confirmation modal should be shown
@@ -1493,6 +1488,41 @@ class TradeRealtimeStore {
 	}
 
 	/**
+	 * Lit les cartes que l'AUTRE élève a mises dans son offre — jamais sa collection.
+	 * Rien à lire si elles sont déjà toutes connues. En panne : message à l'écran, et
+	 * nouvelle lecture au prochain signal.
+	 */
+	private async loadPartnerCards(): Promise<void> {
+		const { supabase, tradeId } = this;
+		if (!supabase || !tradeId) return;
+		const known = new Set(this.partnerCards.map((card) => card.instanceId));
+		if (this.partnerOffer.cards.every((id) => known.has(id))) return;
+
+		const { data, error } = await supabase.rpc('get_trade_offered_cards', {
+			p_trade_id: tradeId
+		});
+		// Store détruit ou passé à un autre échange pendant la lecture
+		if (this.tradeId !== tradeId) return;
+		if (error) {
+			logger.error('Cartes offertes illisibles :', error);
+			toaster.error('Cartes du partenaire illisibles. Recharger la page.');
+			return;
+		}
+
+		// Ajout, jamais remplacement : une lecture plus ancienne peut arriver en dernier.
+		const cards = new Map(this.partnerCards.map((card) => [card.instanceId, card]));
+		for (const { instance_id, card_id } of data ?? []) {
+			cards.set(instance_id, {
+				instanceId: instance_id,
+				cardId: card_id,
+				earnedAt: '',
+				usedAt: null
+			});
+		}
+		this.partnerCards = [...cards.values()];
+	}
+
+	/**
 	 * Applique la ligne relue : offre, validation et confirmation de l'AUTRE
 	 * élève, statut de l'échange, refus de confirmation.
 	 *
@@ -1508,6 +1538,7 @@ class TradeRealtimeStore {
 
 		const offers = parseCurrentOffer(row.current_offer);
 		this.partnerOffer = partnerIsInitiator ? offers.initiator : offers.partner;
+		void this.loadPartnerCards();
 		this.partnerValidation = partnerIsInitiator
 			? row.validated_by_initiator
 			: row.validated_by_partner;

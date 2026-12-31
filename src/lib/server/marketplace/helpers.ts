@@ -4,6 +4,7 @@ import { insertSystemNotification } from '#lib/server/notifications.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { completerParticipant, fetchParticipants } from './participants';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { fetchPeerProfiles } from '#lib/utils/peer-profiles.ts';
 
 const logger = createServerLogger('server/marketplace/helpers');
 
@@ -65,6 +66,41 @@ const CLES_PARTICIPANTS = {
 } as const;
 
 /**
+ * Pose la fiche (prénom, nom, avatar) des élèves que la jointure n'a pas rendus et que
+ * l'appelant a le droit de voir : camarade, ami. Les autres restent sans fiche.
+ *
+ * Une panne dégrade l'affichage du nom, elle ne ferme pas la page.
+ */
+export async function fillPeerProfiles<T extends Record<string, unknown>>(
+	supabase: SupabaseClient<Database>,
+	records: T[]
+): Promise<T[]> {
+	const relations = Object.entries(CLES_PARTICIPANTS);
+	const manquants = records.flatMap((record) =>
+		relations.flatMap(([cle, cleId]) => {
+			const id = record[cleId];
+			return !record[cle] && typeof id === 'string' ? [id] : [];
+		})
+	);
+	const { data, error } = await fetchPeerProfiles(supabase, manquants);
+	if (error) logger.error('Fiches des participants illisibles :', error);
+	const fiches = new Map((data ?? []).map((fiche) => [fiche.id, fiche]));
+	if (fiches.size === 0) return records;
+
+	return records.map((record) => {
+		const sortie: Record<string, unknown> = { ...record };
+		for (const [cle, cleId] of relations) {
+			const fiche = sortie[cle] ? undefined : fiches.get(String(sortie[cleId]));
+			if (fiche) {
+				const { id, firstname, lastname, avatar_url } = fiche;
+				sortie[cle] = { id, firstname, lastname, avatar_url };
+			}
+		}
+		return sortie as T;
+	});
+}
+
+/**
  * Comme `enrichWithUsernames`, mais comble ce que la RLS a masqué.
  *
  * ⚠️ Le marché est à l'échelle de l'ÉCOLE, alors qu'un élève ne lit plus que
@@ -75,15 +111,16 @@ const CLES_PARTICIPANTS = {
  * Mesuré avant d'écrire ceci : 949 couples annonce × élève sur 1040, et 10
  * propositions sur 31.
  *
- * La jointure garde la PRIORITÉ : quand elle réussit, elle rend l'état civil
- * que l'intéressé a déjà le droit de voir. La fonction bornée ne sert qu'aux
- * trous, et elle rend un nom pseudonymisé.
+ * Priorité à la jointure, puis à la fiche (camarade, ami) : elles rendent le nom
+ * que l'intéressé a déjà le droit de voir. La fonction bornée du marché ne sert
+ * qu'aux trous restants, et elle rend un nom pseudonymisé.
  */
 export async function enrichWithParticipants<T extends Record<string, unknown>>(
 	supabase: SupabaseClient<Database>,
-	records: T[]
+	rows: T[]
 ): Promise<T[]> {
-	if (records.length === 0) return records;
+	if (rows.length === 0) return rows;
+	const records = await fillPeerProfiles(supabase, rows);
 
 	const manquants: string[] = [];
 	for (const record of records) {

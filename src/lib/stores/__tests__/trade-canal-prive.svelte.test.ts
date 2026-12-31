@@ -12,6 +12,7 @@
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { tradeRealtimeStore } from '../tradeRealtime.svelte';
+import { toaster } from '#lib/stores/toaster.svelte.ts';
 import { supabaseRealtimeManager } from '../supabaseRealtime.svelte';
 import type { SupabaseClient, RealtimeChannel } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
@@ -107,7 +108,7 @@ function dbRow(overrides: Partial<TradeRow> = {}): TradeRow {
  * Faux client : `marketplace_trades` rend `state.row` (null = zéro ligne,
  * comme un refus RLS). `delayMs` simule une lecture lente.
  */
-function fakeClient(state: { row: TradeRow | null; delayMs?: number }) {
+function fakeClient(state: { row: TradeRow | null; delayMs?: number; cardsError?: boolean }) {
 	const setAuth = vi.fn(() => Promise.resolve());
 	const reads = vi.fn();
 	const from = vi.fn(() => ({
@@ -131,12 +132,19 @@ function fakeClient(state: { row: TradeRow | null; delayMs?: number }) {
 			)
 		}))
 	}));
+	// La base ne rend que les cartes mises dans l'offre par l'autre élève
+	const rpc = vi.fn(async () =>
+		state.cardsError
+			? { data: null, error: { message: 'panne' } }
+			: { data: [{ instance_id: DB_CARD, card_id: 'modele-1' }], error: null }
+	);
 	const client = {
 		from,
+		rpc,
 		realtime: { setAuth },
 		removeChannel: vi.fn()
 	} as unknown as SupabaseClient<Database>;
-	return { client, setAuth, reads };
+	return { client, setAuth, reads, rpc };
 }
 
 /** Prépare le store : je suis l'initiateur, l'autre élève est le partenaire. */
@@ -202,6 +210,39 @@ describe('Échanges : canal privé, le broadcast ne sert que de signal', () => {
 
 		await vi.advanceTimersByTimeAsync(400);
 		expect(tradeRealtimeStore.partnerOffer).toEqual({ cards: [DB_CARD], gidouilles: 5 });
+	});
+
+	it('les cartes offertes par l’autre sont lues à l’arrivée de l’offre, une seule fois', async () => {
+		const { client, rpc } = fakeClient({ row: dbRow() });
+		await setup(client);
+		expect(tradeRealtimeStore.partnerCards).toEqual([]);
+
+		fake.emit('offer_updated', {});
+		await vi.advanceTimersByTimeAsync(400);
+		expect(rpc).toHaveBeenCalledWith('get_trade_offered_cards', { p_trade_id: TRADE });
+		expect(tradeRealtimeStore.partnerCards).toEqual([
+			{ instanceId: DB_CARD, cardId: 'modele-1', earnedAt: '', usedAt: null }
+		]);
+
+		fake.emit('offer_updated', {});
+		await vi.advanceTimersByTimeAsync(400);
+		expect(rpc).toHaveBeenCalledTimes(1);
+	});
+
+	it('cartes illisibles : message à l’écran, puis nouvelle lecture au signal suivant', async () => {
+		const erreur = vi.spyOn(toaster, 'error').mockReturnValue('');
+		const state = { row: dbRow(), cardsError: true };
+		const { client } = fakeClient(state);
+		await setup(client);
+
+		fake.emit('offer_updated', {});
+		await vi.advanceTimersByTimeAsync(400);
+		expect(erreur).toHaveBeenCalledTimes(1);
+
+		state.cardsError = false;
+		fake.emit('offer_updated', {});
+		await vi.advanceTimersByTimeAsync(400);
+		expect(tradeRealtimeStore.partnerCards).toHaveLength(1);
 	});
 
 	it('validation et confirmation : la valeur relue en base s’affiche, jamais celle du payload', async () => {

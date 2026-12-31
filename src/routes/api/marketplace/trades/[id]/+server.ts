@@ -5,7 +5,8 @@ import { requireAuth } from '#lib/server/middleware/auth.ts';
 import {
 	unlockCardsForEntity,
 	createMarketplaceNotification,
-	enrichWithUsernames
+	enrichWithUsernames,
+	fillPeerProfiles
 } from '#lib/server/marketplace/helpers.ts';
 import { z } from 'zod';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -112,7 +113,19 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 		);
 	}
 
-	return Response.json(enrichWithUsernames(trade));
+	const [offers, chatMessages, [tradeWithPeers]] = await Promise.all([
+		fillPeerProfiles(supabase, trade.offers ?? []),
+		fillPeerProfiles(supabase, trade.chat_messages ?? []),
+		fillPeerProfiles(supabase, [trade])
+	]);
+
+	return Response.json(
+		enrichWithUsernames({
+			...tradeWithPeers,
+			offers: trade.offers && offers,
+			chat_messages: trade.chat_messages && chatMessages
+		})
+	);
 };
 
 /**

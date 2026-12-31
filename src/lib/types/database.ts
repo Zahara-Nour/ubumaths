@@ -18919,6 +18919,17 @@ export type Database = {
 				Args: { p_riddle_id: string; p_student_id: string };
 				Returns: number;
 			};
+			get_peer_profiles: {
+				Args: { p_user_ids: string[] };
+				Returns: {
+					avatar_url: string;
+					firstname: string;
+					full_name: string;
+					id: string;
+					lastname: string;
+					role: Database['public']['Enums']['user_role'];
+				}[];
+			};
 			get_pending_reports_count: { Args: Record<PropertyKey, never>; Returns: number };
 			get_private_lesson_invitation: { Args: { p_token: string }; Returns: Json };
 			get_private_messages_unread_count: { Args: { p_user_id: string }; Returns: number };
@@ -19157,6 +19168,13 @@ export type Database = {
 					top_x_games: number;
 				}[];
 			};
+			get_trade_offered_cards: {
+				Args: { p_trade_id: string };
+				Returns: {
+					card_id: string;
+					instance_id: string;
+				}[];
+			};
 			get_unread_count: { Args: { p_conversation_id: string; p_user_id: string }; Returns: number };
 			get_user_conversations: {
 				Args: { p_user_id?: string };
@@ -19340,6 +19358,7 @@ export type Database = {
 			is_riddle_of_the_day: { Args: { p_riddle_id: string }; Returns: boolean };
 			is_series_owner: { Args: { p_series_id: string }; Returns: boolean };
 			is_student: { Args: Record<PropertyKey, never>; Returns: boolean };
+			is_student_friend: { Args: { p_user_id: string }; Returns: boolean };
 			is_student_in_class: { Args: { p_class_id: string }; Returns: boolean };
 			is_teacher: { Args: Record<PropertyKey, never>; Returns: boolean };
 			is_teacher_for_shared_coursework: {
@@ -19826,6 +19845,17 @@ export type Database = {
 				}[];
 			};
 			search_fold: { Args: { p_text: string }; Returns: string };
+			search_peer_profiles: {
+				Args: { p_query: string };
+				Returns: {
+					avatar_url: string;
+					firstname: string;
+					full_name: string;
+					id: string;
+					lastname: string;
+					role: Database['public']['Enums']['user_role'];
+				}[];
+			};
 			search_private_messages: {
 				Args: {
 					p_date_from?: string;
@@ -20073,6 +20103,13 @@ export type Database = {
 			teacher_owns_riddle: { Args: { p_riddle_id: string }; Returns: boolean };
 			toggle_message_star: { Args: { p_message_id: string; p_user_id: string }; Returns: boolean };
 			toggle_reaction: { Args: { p_emoji: string; p_message_id: string }; Returns: boolean };
+			tournament_player_name: {
+				Args: { p_student_id: string };
+				Returns: {
+					firstname: string;
+					id: string;
+				}[];
+			};
 			trace_answer_parts_valid: { Args: { p_parts: string[] }; Returns: boolean };
 			trace_answers_cutoff: { Args: { p_today: string }; Returns: string };
 			unaccent: { Args: { '': string }; Returns: string };
