@@ -34,7 +34,9 @@ for (const [f, ou] of vus) {
 		for (const m of g.matchAll(/\\dfrac\{\s*(\d+)x?\s*\}\{\s*(\d+)\s*\}/g))
 			if (pgcd(+m[1], +m[2]) > 1) dire('fraction non réduite', f, ou);
 	// Bornes d'intégrale ou de crochet : un « ^{ 1 } » y est normal
-	const h = g.replace(/(\\int|\\right\])_\{[^{}]*\}\^\{[^{}]*\}/g, '$1').replace(/\\right\]_0\^1/g, '\\right]');
+	const h = g
+		.replace(/(\\int|\\right\])_\{[^{}]*\}\^\{[^{}]*\}/g, '$1')
+		.replace(/\\right\]_0\^1/g, '\\right]');
 	if (
 		/[+-]\s*\\dfrac\{\s*-|(?<![\d.,])1(x|t|\\mathrm|\\left\()|\+\s*-|-\s*-|\+\s*\+|\^\{\s*1\s*\}|\^1(?!\d)|\{\{|eval|undefined|NaN|\\dfrac\{\s*[^{}]*\}\{\s*1\s*\}|(?<!\d)0x/.test(
 			h
