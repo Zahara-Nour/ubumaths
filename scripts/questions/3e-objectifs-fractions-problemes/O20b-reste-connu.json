@@ -1,0 +1,279 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "3-003"
+	},
+	"title": "Retrouver une quantité quand on en connaît une fraction : cas 2",
+	"description": "On connaît ce qui reste.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Inès dépense les $\\dfrac{ {{a}} }{ {{b}} }$ de son argent. Il lui reste ${{R}}$ €.\n\nAu départ, Inès avait $?$ €.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				},
+				{
+					"name": "q",
+					"expression": "eval:b-a"
+				},
+				{
+					"name": "R",
+					"expression": "eval:k*q"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"a < b",
+				"q >= 2",
+				"q != a",
+				"(k*b) - (R*b/a) != 0",
+				"(k*b) - (R*q/b) != 0",
+				"(k*b) - (k) != 0",
+				"(R*b/a) - (R*q/b) != 0",
+				"(R*b/a) - (k) != 0",
+				"(R*q/b) - (k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*b/a}}",
+							"label": "Partie confondue avec le reste",
+							"message": "La quantité donnée est ce qui reste : ce n'est pas la partie déjà prise."
+						},
+						{
+							"answer": "{{eval:R*q/b}}",
+							"label": "Produit au lieu de la division",
+							"message": "Tu as pris une fraction de la quantité donnée : la quantité cherchée est plus grande."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Une seule part",
+							"message": "C'est la valeur d'une seule part : le tout en compte ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste $1-\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{q}} }{ {{b}} }$ du tout.",
+					"${{q}}$ parts valent ${{R}}$, donc une part vaut ${{R}}\\div{{q}}={{k}}$.",
+					"Le tout compte ${{b}}$ parts : ${{b}}\\times{{k}}={{eval:k*b}}$."
+				]
+			},
+			"hint": "Quelle fraction du tout reste-t-il ?"
+		},
+		{
+			"statement": "Un cycliste a déjà parcouru les $\\dfrac{ {{a}} }{ {{b}} }$ de son trajet. Il lui reste ${{R}}$ kilomètres à parcourir.\n\nLe trajet entier mesure $?$ kilomètres.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				},
+				{
+					"name": "q",
+					"expression": "eval:b-a"
+				},
+				{
+					"name": "R",
+					"expression": "eval:k*q"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"a < b",
+				"q >= 2",
+				"q != a",
+				"(k*b) - (R*b/a) != 0",
+				"(k*b) - (R*q/b) != 0",
+				"(k*b) - (k) != 0",
+				"(R*b/a) - (R*q/b) != 0",
+				"(R*b/a) - (k) != 0",
+				"(R*q/b) - (k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*b/a}}",
+							"label": "Partie confondue avec le reste",
+							"message": "La quantité donnée est ce qui reste : ce n'est pas la partie déjà prise."
+						},
+						{
+							"answer": "{{eval:R*q/b}}",
+							"label": "Produit au lieu de la division",
+							"message": "Tu as pris une fraction de la quantité donnée : la quantité cherchée est plus grande."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Une seule part",
+							"message": "C'est la valeur d'une seule part : le tout en compte ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste $1-\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{q}} }{ {{b}} }$ du tout.",
+					"${{q}}$ parts valent ${{R}}$, donc une part vaut ${{R}}\\div{{q}}={{k}}$.",
+					"Le tout compte ${{b}}$ parts : ${{b}}\\times{{k}}={{eval:k*b}}$."
+				]
+			},
+			"hint": "Quelle fraction du tout reste-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "6",
+				"q": "3",
+				"R": "18"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie confondue avec le reste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "6",
+				"q": "3",
+				"R": "18"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité donnée est ce qui reste : ce n'est pas la partie déjà prise."
+			}
+		},
+		{
+			"description": "Produit au lieu de la division",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "6",
+				"q": "3",
+				"R": "18"
+			},
+			"answers": ["\\frac{54}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une fraction de la quantité donnée : la quantité cherchée est plus grande."
+			}
+		},
+		{
+			"description": "Une seule part",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "6",
+				"q": "3",
+				"R": "18"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur d'une seule part : le tout en compte $5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "7",
+				"q": "5",
+				"R": "35"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie confondue avec le reste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "7",
+				"q": "5",
+				"R": "35"
+			},
+			"answers": ["\\frac{280}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité donnée est ce qui reste : ce n'est pas la partie déjà prise."
+			}
+		},
+		{
+			"description": "Produit au lieu de la division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "7",
+				"q": "5",
+				"R": "35"
+			},
+			"answers": ["\\frac{175}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une fraction de la quantité donnée : la quantité cherchée est plus grande."
+			}
+		},
+		{
+			"description": "Une seule part",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "7",
+				"q": "5",
+				"R": "35"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur d'une seule part : le tout en compte $8$."
+			}
+		}
+	]
+}

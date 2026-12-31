@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
+		"point": "3-052"
+	},
+	"title": "Diviser des puissances d'un même nombre : cas 2",
+	"description": "Quotient avec un exposant négatif au dénominateur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ -{{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"(m+n) != 0",
+				"(m+n) != 1",
+				"(m+n) - (m-n) != 0",
+				"(m+n) - (-m*n) != 0",
+				"(m-n) - (-m*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m+n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m-n}} }",
+							"label": "Signe oublié",
+							"message": "Soustraire un nombre négatif, c'est ajouter son opposé."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:-m*n}} }",
+							"label": "Exposants multipliés",
+							"message": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : ${{m}}-(-{{n}})={{m}}+{{n}}={{eval:m+n}}$.",
+					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ -{{n}} } }={{a}}^{ {{eval:m+n}} }$."
+				]
+			},
+			"hint": "Pour un quotient, on soustrait l'exposant du dénominateur à celui du numérateur. Soustraire un nombre négatif, c'est ajouter son opposé."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}}^{ -{{m}} } }{ {{a}}^{ -{{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [
+				"(n-m) != 0",
+				"(n-m) != 1",
+				"(n-m) - (-m-n) != 0",
+				"(n-m) - (m-n) != 0",
+				"(-m-n) - (m-n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:n-m}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:-m-n}} }",
+							"label": "Exposants ajoutés",
+							"message": "Soustraire un nombre négatif, c'est ajouter son opposé."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m-n}} }",
+							"label": "Soustraction dans le mauvais sens",
+							"message": "C'est l'exposant du dénominateur que l'on soustrait."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : $-{{m}}-(-{{n}})=-{{m}}+{{n}}={{eval:n-m}}$.",
+					"$\\dfrac{ {{a}}^{ -{{m}} } }{ {{a}}^{ -{{n}} } }={{a}}^{ {{eval:n-m}} }$."
+				]
+			},
+			"hint": "Pour un quotient, on soustrait l'exposant du dénominateur à celui du numérateur. Soustraire un nombre négatif, c'est ajouter son opposé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "2"
+			},
+			"answers": ["3^{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "2"
+			},
+			"answers": ["3^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustraire un nombre négatif, c'est ajouter son opposé."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "2"
+			},
+			"answers": ["3^{ -8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["7^{ -3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["7^{ -7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustraire un nombre négatif, c'est ajouter son opposé."
+			}
+		},
+		{
+			"description": "Soustraction dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["7^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant du dénominateur que l'on soustrait."
+			}
+		}
+	]
+}

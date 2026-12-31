@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Résoudre un problème avec de très grands ou de très petits nombres : cas 1",
+	"description": "Un total à calculer.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un millimètre cube de sang contient environ $5\\times10^6$ globules rouges. Un tube contient ${{b}}\\times10^3~\\unit{mm^3}$ de sang.\n\nIl y a environ $?$ globules rouges dans ce tube (en notation scientifique).",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3|5|7|9"
+				}
+			],
+			"conditions": [
+				"(10+0*b) - (9+0*b) != 0",
+				"(10+0*b) - (19+0*b) != 0",
+				"(9+0*b) - (19+0*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*b/10;d}}\\times10^{ {{eval:10+0*b}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*b/10;d}}\\times10^{ {{eval:9+0*b}} }",
+							"label": "Exposant pas corrigé",
+							"message": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:5*b/10;d}}\\times10^{ {{eval:19+0*b}} }",
+							"label": "Exposants multipliés",
+							"message": "Pour un produit de puissances de dix, on ajoute les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie : $5\\times{{b}}={{eval:5*b}}$ et $10^6\\times10^3=10^9$.",
+					"${{eval:5*b}}={{eval:5*b/10;d}}\\times10^1$, donc l'exposant augmente de $1$.",
+					"Le résultat est ${{eval:5*b/10;d}}\\times10^{ {{eval:10+0*b}} }$."
+				]
+			},
+			"hint": "La même quantité est répétée : multiplie les nombres devant, puis les puissances de $10$."
+		},
+		{
+			"statement": "Un grain de sable a une masse de ${{a}}\\times10^{ -{{m}} }~\\unit{kg}$. Une dune contient ${{b}}\\times10^{ {{n}} }$ grains.\n\nLa masse de la dune est $?~\\unit{kg}$ (en notation scientifique).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "6..7"
+				},
+				{
+					"name": "n",
+					"expression": "11..13"
+				}
+			],
+			"conditions": [
+				"a*b > 10",
+				"mod(a*b,10) != 0",
+				"(n-m+1) - (n-m) != 0",
+				"(n-m+1) - (n-m-1) != 0",
+				"(n-m+1) - (n+m+1) != 0",
+				"(n-m) - (n-m-1) != 0",
+				"(n-m) - (n+m+1) != 0",
+				"(n-m-1) - (n+m+1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n-m+1}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n-m}} }",
+							"label": "Exposant pas corrigé",
+							"message": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n-m-1}} }",
+							"label": "Exposant corrigé dans le mauvais sens",
+							"message": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n+m+1}} }",
+							"label": "Signe moins oublié",
+							"message": "Un des exposants est négatif : garde son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie : ${{a}}\\times{{b}}={{eval:a*b}}$ et $10^{ -{{m}} }\\times10^{ {{n}} }=10^{ {{eval:n-m}} }$.",
+					"${{eval:a*b}}={{eval:a*b/10;d}}\\times10^1$, donc l'exposant augmente de $1$.",
+					"Le résultat est ${{eval:a*b/10;d}}\\times10^{ {{eval:n-m+1}} }$."
+				]
+			},
+			"hint": "La même quantité est répétée : multiplie les nombres devant, puis les puissances de $10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["1.5\\times10^{ 10 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["1.5\\times10^{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["1.5\\times10^{ 19 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de puissances de dix, on ajoute les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"m": "7",
+				"n": "12"
+			},
+			"answers": ["3.2\\times10^{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"m": "7",
+				"n": "12"
+			},
+			"answers": ["3.2\\times10^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"m": "7",
+				"n": "12"
+			},
+			"answers": ["3.2\\times10^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"m": "7",
+				"n": "12"
+			},
+			"answers": ["3.2\\times10^{ 20 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des exposants est négatif : garde son signe."
+			}
+		}
+	]
+}

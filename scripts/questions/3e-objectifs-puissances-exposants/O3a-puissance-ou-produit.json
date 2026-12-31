@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Écrire une fraction comme une puissance d'exposant négatif : cas 1",
+	"description": "Dénominateur écrit comme une puissance ou un produit.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ 1 }{ {{a}}^{ {{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|10"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ -{{n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{n}} }",
+							"label": "Signe moins oublié",
+							"message": "La puissance est au dénominateur : l'exposant est négatif."
+						},
+						{
+							"answer": "-{{a}}^{ {{n}} }",
+							"label": "Moins devant la puissance",
+							"message": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est l'inverse de ${{a}}^{ {{n}} }$ : on change le signe de l'exposant.",
+					"$\\dfrac{ 1 }{ {{a}}^{ {{n}} } }={{a}}^{ -{{n}} }$."
+				]
+			},
+			"hint": "Écris le dénominateur comme une puissance. L'inverse de $a^n$ s'écrit $a^{-n}$."
+		},
+		{
+			"statement": "$$\\dfrac{ 1 }{ {{a}}\\times{{a}}\\times{{a}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ -3 }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ 3 }",
+							"label": "Signe moins oublié",
+							"message": "La puissance est au dénominateur : l'exposant est négatif."
+						},
+						{
+							"answer": "-{{a}}^{ 3 }",
+							"label": "Moins devant la puissance",
+							"message": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur a trois facteurs égaux : c'est ${{a}}^3$.",
+					"$\\dfrac{ 1 }{ {{a}}\\times{{a}}\\times{{a}} }={{a}}^{ -3 }$."
+				]
+			},
+			"hint": "Écris le dénominateur comme une puissance. L'inverse de $a^n$ s'écrit $a^{-n}$."
+		},
+		{
+			"statement": "$$\\dfrac{ 1 }{ {{a}}\\times{{a}}\\times{{a}}\\times{{a}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ -4 }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ 4 }",
+							"label": "Signe moins oublié",
+							"message": "La puissance est au dénominateur : l'exposant est négatif."
+						},
+						{
+							"answer": "-{{a}}^{ 4 }",
+							"label": "Moins devant la puissance",
+							"message": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur a quatre facteurs égaux : c'est ${{a}}^4$.",
+					"$\\dfrac{ 1 }{ {{a}}\\times{{a}}\\times{{a}}\\times{{a}} }={{a}}^{ -4 }$."
+				]
+			},
+			"hint": "Écris le dénominateur comme une puissance. L'inverse de $a^n$ s'écrit $a^{-n}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["5^{ -3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["5^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
+			}
+		},
+		{
+			"description": "Moins devant la puissance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["-5^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5^{ -3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
+			}
+		},
+		{
+			"description": "Moins devant la puissance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["-5^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2^{ -4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est au dénominateur : l'exposant est négatif."
+			}
+		},
+		{
+			"description": "Moins devant la puissance",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-2^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins va sur l'exposant, pas devant le nombre : cette fraction est positive."
+			}
+		}
+	]
+}

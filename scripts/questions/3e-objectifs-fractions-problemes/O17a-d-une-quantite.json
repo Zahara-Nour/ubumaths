@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "3-003"
+	},
+	"title": "Calculer une fraction d'une quantité ou d'une fraction : cas 1",
+	"description": "Fraction d'une quantité.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un collège compte ${{N}}$ élèves de troisième. Les $\\dfrac{ {{a}} }{ {{b}} }$ d'entre eux viennent à vélo.\n\nLe nombre d'élèves de troisième qui viennent à vélo est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "4..15"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*b"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"a < b",
+				"(k*a) - (k) != 0",
+				"(k*a) - (N-k*a) != 0",
+				"(k*a) - (N*b/a) != 0",
+				"(k) - (N-k*a) != 0",
+				"(k) - (N*b/a) != 0",
+				"(N-k*a) - (N*b/a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Une seule part",
+							"message": "C'est la valeur d'une seule part : il en faut ${{a}}$."
+						},
+						{
+							"answer": "{{eval:N-k*a}}",
+							"label": "Reste",
+							"message": "C'est ce qui reste, pas la partie demandée."
+						},
+						{
+							"answer": "{{eval:N*b/a}}",
+							"label": "Division par la fraction",
+							"message": "Tu as divisé par la fraction : le résultat est plus grand que le tout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage ${{N}}$ en ${{b}}$ parts égales : ${{N}}\\div{{b}}={{k}}$.",
+					"On prend ${{a}}$ parts : ${{a}}\\times{{k}}={{eval:k*a}}$."
+				]
+			},
+			"hint": "Prendre une fraction d'une quantité, c'est multiplier la quantité par la fraction."
+		},
+		{
+			"statement": "Un film dure ${{N}}$ minutes. Awa en a déjà regardé les $\\dfrac{ {{a}} }{ {{b}} }$.\n\nAwa a déjà regardé $?$ minutes du film.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "4..15"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*b"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"a < b",
+				"(k*a) - (k) != 0",
+				"(k*a) - (N-k*a) != 0",
+				"(k*a) - (N*b/a) != 0",
+				"(k) - (N-k*a) != 0",
+				"(k) - (N*b/a) != 0",
+				"(N-k*a) - (N*b/a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Une seule part",
+							"message": "C'est la valeur d'une seule part : il en faut ${{a}}$."
+						},
+						{
+							"answer": "{{eval:N-k*a}}",
+							"label": "Reste",
+							"message": "C'est ce qui reste, pas la partie demandée."
+						},
+						{
+							"answer": "{{eval:N*b/a}}",
+							"label": "Division par la fraction",
+							"message": "Tu as divisé par la fraction : le résultat est plus grand que le tout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage ${{N}}$ en ${{b}}$ parts égales : ${{N}}\\div{{b}}={{k}}$.",
+					"On prend ${{a}}$ parts : ${{a}}\\times{{k}}={{eval:k*a}}$."
+				]
+			},
+			"hint": "Prendre une fraction d'une quantité, c'est multiplier la quantité par la fraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "12",
+				"N": "60"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule part",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "12",
+				"N": "60"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur d'une seule part : il en faut $2$."
+			}
+		},
+		{
+			"description": "Reste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "12",
+				"N": "60"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui reste, pas la partie demandée."
+			}
+		},
+		{
+			"description": "Division par la fraction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "12",
+				"N": "60"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la fraction : le résultat est plus grand que le tout."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "15",
+				"N": "120"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule part",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "15",
+				"N": "120"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur d'une seule part : il en faut $3$."
+			}
+		},
+		{
+			"description": "Reste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "15",
+				"N": "120"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui reste, pas la partie demandée."
+			}
+		},
+		{
+			"description": "Division par la fraction",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "15",
+				"N": "120"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la fraction : le résultat est plus grand que le tout."
+			}
+		}
+	]
+}
