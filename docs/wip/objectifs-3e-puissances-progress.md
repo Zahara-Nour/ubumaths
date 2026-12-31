@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : relevé fait ; liste de 21 objectifs proposée, **pas encore validée**.
-- **Prochaine action** : après l'accord de David sur la liste, étape 2, les paquets du groupe « Exposants négatifs ».
-- **En attente de David** : la validation de la liste (étape 1).
+- **État** : étape 1 validée (21 objectifs) ; étape 2 commencée.
+- **Prochaine action** : étape 2, les paquets du groupe « Exposants négatifs ».
+- **En attente de David** : la validation des paquets « Exposants négatifs ».
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances`.
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`.
 - 5 points du programme, tous attendus, aucun approfondissement.
 - 15 séries : [`3-puissances.json`](../../scripts/series/chapitres/3-puissances.json).
 
-## Étape 1 : la liste (proposée le 2026-12-31, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-31, telle quelle)
 
 **Exposants négatifs**
 
