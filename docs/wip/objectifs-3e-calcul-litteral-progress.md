@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-31._
 
 - **État** : étape 1 finie (21 objectifs validés) ; étape 2 en cours, groupe « Réduire une expression ».
 - **Prochaine action** : étape 2, proposer les deux paquets groupe par groupe.
-- **En attente de David** : rien.
+- **En attente de David** : les paquets du groupe « Réduire une expression ».
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-calcul-litteral`, branche `feat/objectifs-3e-calcul-litteral`.
@@ -69,3 +69,32 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 - Sans point relié : 1 (automatisme du BO de 3e) ; 3 (acquis de 5e et 4e, nécessaire partout) ; 15, 17, 18 (emplois du
   calcul littéral ; 15 porte le titre du chapitre).
 - Laissés à d'autres chapitres : équation produit nul (« Trouver toutes les solutions »), nombres pairs et impairs (4e).
+
+## Étape 2 : les deux paquets de chaque objectif
+
+Aucun modèle publié n'est découpé ni modifié : les « Me tester » sont des modèles neufs, à côté. (vN = variation N,
+comptée à partir de 0)
+
+**Réduire une expression : proposé le 2026-12-31.** 12 modèles à créer.
+
+1. Somme ou produit
+   - M'entraîner : `ee9256c0`, `39f4bee0` (tous deux de 5e ; le premier est déjà dans une Préparation du chapitre).
+   - Me tester, à créer : cocher les produits parmi cinq expressions ((x + 3)(x − 2), (x + 3)², 5 − (x + 1)(x + 2)…).
+2. Réduire un produit
+   - M'entraîner : `93a5f7a9`.
+   - Me tester, à créer : 3x² × (−2x) ; −4ab × 2b, deux lettres ; (−3x)².
+3. Réduire une somme
+   - M'entraîner : `77b82211`, `378f7535` (5e).
+   - Me tester, à créer, même énoncé « Réduis, si c'est possible » : 5x² − 3x + 2 − x² + 7x ; 3x² + 4x (rien à regrouper).
+4. Simplifier un quotient
+   - M'entraîner : `9282919f` (nombres fixes) et le premier modèle neuf.
+   - Me tester, à créer : 8x²/(6x) ; 15x/(10x²), la lettre reste en bas ; 6(x + 2)/9, facteur entre parenthèses.
+5. Opposé sans parenthèses
+   - M'entraîner : `aeb86af9`, `843c3186`.
+   - Me tester, à créer : un modèle, −(5 − 4x) et −(2x² − 3x + 1) en variations.
+6. Supprimer les parenthèses, puis réduire
+   - M'entraîner : `c32ebff9`.
+   - Me tester, à créer : 3x − (2x − 5) ; 4x + (2 − x) − (3x − 5), un + et un − à la suite.
+
+Dans aucun paquet : `df63e462`, `cd6f36e3` (vrai ou faux de cours), `08a3f943` (5e, couvert par `93a5f7a9`),
+`34e569e7` (2de).
