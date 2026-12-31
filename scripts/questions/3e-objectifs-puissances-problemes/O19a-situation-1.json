@@ -1,0 +1,342 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Choisir l'opération d'un problème avec des puissances de 10 : cas 1",
+	"description": "Une même quantité répétée.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un sac contient $A={{a}}\\times10^{ {{p}} }$ grains de sable. Un grain a une masse de $B={{b}}\\times10^{ {{eval:-8+q}} }~\\unit{kg}$.\n\nLa masse du sable, en kilogrammes, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "5..7"
+				},
+				{
+					"name": "q",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quotient de A par B",
+							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient de B par A",
+							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+						},
+						{
+							"answer": "3",
+							"label": "Somme",
+							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La masse d'un grain est répétée $A$ fois : la masse du sable est $A\\times B$."]
+			},
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+		},
+		{
+			"statement": "Un signal parcourt $A=3\\times10^5~\\unit{km}$ par seconde. Il voyage pendant $B={{b}}\\times10^{ {{eval:p-3}} }~\\unit{s}$.\n\nLa distance parcourue, en kilomètres, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "5..7"
+				},
+				{
+					"name": "q",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quotient de A par B",
+							"message": "Diviser donnerait une distance plus petite que celle d'une seconde."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient de B par A",
+							"message": "Diviser une durée par une vitesse ne donne pas une distance."
+						},
+						{
+							"answer": "3",
+							"label": "Somme",
+							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La même distance est parcourue à chaque seconde, $B$ fois : la distance est $A\\times B$."
+				]
+			},
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+		},
+		{
+			"statement": "Une feuille a une épaisseur de $A={{a}}\\times10^{-5}~\\unit{m}$. On empile $B={{b}}\\times10^{ {{eval:p-3}} }$ feuilles.\n\nLa hauteur de la pile, en mètres, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "5..7"
+				},
+				{
+					"name": "q",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quotient de A par B",
+							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient de B par A",
+							"message": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+						},
+						{
+							"answer": "3",
+							"label": "Somme",
+							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["L'épaisseur d'une feuille est répétée $B$ fois : la hauteur est $A\\times B$."]
+			},
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient de A par B",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+			}
+		},
+		{
+			"description": "Quotient de B par A",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient de A par B",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser donnerait une distance plus petite que celle d'une seconde."
+			}
+		},
+		{
+			"description": "Quotient de B par A",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser une durée par une vitesse ne donne pas une distance."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient de A par B",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+			}
+		},
+		{
+			"description": "Quotient de B par A",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser donnerait une part, pas un total : ici la même quantité est répétée."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+			}
+		}
+	]
+}

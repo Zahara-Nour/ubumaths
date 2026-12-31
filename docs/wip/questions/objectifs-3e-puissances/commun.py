@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..'))
@@ -56,10 +57,15 @@ def positions(chemin, nom, jeux, faux):
     f = os.path.join(chemin, nom + '.json')
     m = json.load(open(f, encoding='utf-8'))
     m['testSpecs'] = []
-    for vi, jeu in enumerate(jeux):
-        jeu = {k: str(v) for k, v in jeu.items()}
-        r = subprocess.run(['pnpm', '-s', 'exec', 'tsx', 'docs/wip/questions/positions-ranger.ts', f, str(vi), json.dumps(jeu)], capture_output=True, text=True, check=True)
-        justes = json.loads(r.stdout.strip().split('\n')[-1])
+    jeux = [{k: str(v) for k, v in jeu.items()} for jeu in jeux]
+
+    def lire(vi):
+        r = subprocess.run(['pnpm', '-s', 'exec', 'tsx', 'docs/wip/questions/positions-ranger.ts', f, str(vi), json.dumps(jeux[vi])], capture_output=True, text=True, check=True)
+        return json.loads(r.stdout.strip().split('\n')[-1])
+
+    with ThreadPoolExecutor(3) as pool:
+        toutes = list(pool.map(lire, range(len(jeux))))
+    for vi, (jeu, justes) in enumerate(zip(jeux, toutes)):
         m['testSpecs'].append(spec('juste', vi, justes, 'correct', jeu))
         m['testSpecs'] += [spec(n, vi, fn(justes), 'incorrect', jeu) for n, fn in faux]
     with open(f, 'w', encoding='utf-8') as s:

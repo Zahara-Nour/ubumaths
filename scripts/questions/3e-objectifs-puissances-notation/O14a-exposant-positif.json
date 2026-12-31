@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Donner l'écriture décimale d'un nombre en notation scientifique : cas 1",
+	"description": "Exposant positif.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne l'écriture décimale.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{eval:N/10;d}}\\times10^{ {{eval:p}} }=?$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "T",
+					"expression": "eval:floor(N/10)"
+				},
+				{
+					"name": "U",
+					"expression": "eval:N-10*T"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*10^(p-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N*10^p}}",
+							"label": "Zéros ajoutés sans compter la virgule",
+							"message": "L'exposant dit de combien de rangs la virgule avance, pas combien de zéros on écrit."
+						},
+						{
+							"answer": "{{eval:N*10^(p-2);d}}",
+							"label": "Un rang de moins",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						},
+						{
+							"answer": "{{eval:N*10^(-p-1);d}}",
+							"label": "Virgule déplacée dans le mauvais sens",
+							"message": "L'exposant est positif : le nombre est plus grand que dix."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exposant est ${{p}}$ : la virgule se déplace de ${{p}}$ rangs vers la droite.",
+					"Le premier rang prend le chiffre après la virgule, les autres prennent un zéro.",
+					"${{eval:N/10;d}}\\times10^{ {{eval:p}} }={{if:p==2|{{N}}0|{{if:p==3|{{T}}\\,{{U}}00|{{if:p==4|{{N}}\\,000|{{if:p==5|{{N}}0\\,000|{{T}}\\,{{U}}00\\,000}}}}}}}}$."
+				]
+			},
+			"hint": "De quel côté et de combien de rangs la virgule se déplace-t-elle quand on multiplie par $10^{ {{p}} }$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4",
+				"T": "3",
+				"U": "2"
+			},
+			"answers": ["32000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéros ajoutés sans compter la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4",
+				"T": "3",
+				"U": "2"
+			},
+			"answers": ["320000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant dit de combien de rangs la virgule avance, pas combien de zéros on écrit."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4",
+				"T": "3",
+				"U": "2"
+			},
+			"answers": ["3200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Virgule déplacée dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"p": "4",
+				"T": "3",
+				"U": "2"
+			},
+			"answers": ["0.00032"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est positif : le nombre est plus grand que dix."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "75",
+				"p": "2",
+				"T": "7",
+				"U": "5"
+			},
+			"answers": ["750"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéros ajoutés sans compter la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"N": "75",
+				"p": "2",
+				"T": "7",
+				"U": "5"
+			},
+			"answers": ["7500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant dit de combien de rangs la virgule avance, pas combien de zéros on écrit."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 0,
+			"variables": {
+				"N": "75",
+				"p": "2",
+				"T": "7",
+				"U": "5"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Virgule déplacée dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"N": "75",
+				"p": "2",
+				"T": "7",
+				"U": "5"
+			},
+			"answers": ["0.075"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est positif : le nombre est plus grand que dix."
+			}
+		}
+	]
+}

@@ -1,0 +1,429 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Choisir l'opération d'un problème avec des puissances de 10 : cas 2",
+	"description": "Une part, une durée ou un nombre de fois.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une planète est à $A={{a}}\\times10^{ {{eval:p+2}} }~\\unit{km}$ de son étoile. La lumière parcourt $B=3\\times10^5~\\unit{km}$ par seconde.\n\nLe temps que met la lumière de l'étoile pour l'atteindre, en secondes, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "5..7"
+				},
+				{
+					"name": "q",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Produit",
+							"message": "Multiplier donnerait un nombre encore plus grand : ici on cherche combien de fois l'un contient l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient de B par A",
+							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+						},
+						{
+							"answer": "3",
+							"label": "Somme",
+							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche combien de fois la distance d'une seconde tient dans $A$ : c'est $A\\div B$."
+				]
+			},
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+		},
+		{
+			"statement": "Une bactérie a une longueur de $A={{a}}\\times10^{-6}~\\unit{m}$. On en aligne sur une longueur de $B={{b}}\\times10^{-2}~\\unit{m}$.\n\nLe nombre de bactéries alignées est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "5..7"
+				},
+				{
+					"name": "q",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Produit",
+							"message": "Multiplier deux longueurs ne donne pas un nombre de bactéries."
+						},
+						{
+							"answer": "1",
+							"label": "Quotient de A par B",
+							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+						},
+						{
+							"answer": "3",
+							"label": "Somme",
+							"message": "Ajouter donnerait une longueur, pas un nombre de bactéries."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche combien de fois la longueur d'une bactérie tient dans $B$ : c'est $B\\div A$."
+				]
+			},
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+		},
+		{
+			"statement": "Un atome a une masse de $A={{a}}\\times10^{-26}~\\unit{kg}$. Un grain de métal a une masse de $B={{b}}\\times10^{ {{eval:-8+q}} }~\\unit{kg}$.\n\nLe nombre d'atomes dans ce grain est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "5..7"
+				},
+				{
+					"name": "q",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Produit",
+							"message": "Multiplier deux masses ne donne pas un nombre d'atomes."
+						},
+						{
+							"answer": "1",
+							"label": "Quotient de A par B",
+							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+						},
+						{
+							"answer": "3",
+							"label": "Somme",
+							"message": "Ajouter donnerait une masse, pas un nombre d'atomes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche combien de fois la masse d'un atome tient dans $B$ : c'est $B\\div A$."
+				]
+			},
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+		},
+		{
+			"statement": "Une bouteille contient $A={{eval:3*b}}\\times10^{-1}~\\unit{kg}$ d'eau, soit $B={{b}}\\times10^{25}$ molécules.\n\nLa masse d'une molécule, en kilogrammes, est :\n\n```choix\nmelanger: non\n- $A\\times B$\n- $A\\div B$\n- $B\\div A$\n- $A+B$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Produit",
+							"message": "Multiplier donnerait une masse plus grande que celle de la bouteille."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient de B par A",
+							"message": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+						},
+						{
+							"answer": "3",
+							"label": "Somme",
+							"message": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On partage la masse de l'eau entre les $B$ molécules : c'est $A\\div B$."]
+			},
+			"hint": "Imagine le même problème avec des nombres simples, comme $2$ et $10$ : quelle opération ferais-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier donnerait un nombre encore plus grand : ici on cherche combien de fois l'un contient l'autre."
+			}
+		},
+		{
+			"description": "Quotient de B par A",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier deux longueurs ne donne pas un nombre de bactéries."
+			}
+		},
+		{
+			"description": "Quotient de A par B",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter donnerait une longueur, pas un nombre de bactéries."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier deux masses ne donne pas un nombre d'atomes."
+			}
+		},
+		{
+			"description": "Quotient de A par B",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"p": "6",
+				"q": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter donnerait une masse, pas un nombre d'atomes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier donnerait une masse plus grande que celle de la bouteille."
+			}
+		},
+		{
+			"description": "Quotient de B par A",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La division est dans le mauvais sens : vérifie avec des nombres simples."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter ces deux grandeurs n'a pas de sens : elles n'ont pas la même unité."
+			}
+		}
+	]
+}

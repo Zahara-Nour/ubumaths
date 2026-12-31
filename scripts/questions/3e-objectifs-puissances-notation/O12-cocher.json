@@ -1,0 +1,273 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Cocher les nombres écrits en notation scientifique",
+	"description": "Cinq écritures, deux bonnes.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les nombres écrits en notation scientifique.\n\n```choix\nplusieurs: oui\n- ${{eval:a/10;d}}\\times10^{ -{{m}} }$\n- ${{c}}\\times10^{ {{n}} }$\n- ${{d}}\\times10^{ {{m}} }$\n- $0{,}{{k}}\\times10^{ {{n}} }$\n- ${{eval:d/10;d}}\\times{{c}}^{ {{m}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..98!m(10)"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "11..98!m(10)"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["m != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre devant trop grand",
+							"message": "Le nombre devant doit être plus petit que dix."
+						},
+						{
+							"answer": "3",
+							"label": "Nombre devant trop petit",
+							"message": "Le nombre devant doit être au moins égal à un."
+						},
+						{
+							"answer": "4",
+							"label": "Pas une puissance de 10",
+							"message": "La notation scientifique utilise toujours une puissance de dix."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a/10;d}}$ et ${{c}}$ sont entre $1$ et $10$, et ils sont multipliés par une puissance de $10$.",
+					"${{d}}$ est plus grand que $10$ et $0{,}{{k}}$ est plus petit que $1$.",
+					"${{c}}^{ {{m}} }$ n'est pas une puissance de $10$."
+				]
+			},
+			"hint": "Deux conditions : un nombre devant compris entre $1$ et $10$ ($10$ exclu), et une puissance de $10$."
+		},
+		{
+			"statement": "Coche les nombres écrits en notation scientifique.\n\n```choix\nplusieurs: oui\n- ${{eval:a/10;d}}\\times10^{ {{n}} }$\n- ${{c}}\\times10^{ -{{m}} }$\n- $10\\times10^{ {{n}} }$\n- ${{eval:d/100;d}}\\times10^{ -{{n}} }$\n- ${{eval:d/10;d}}\\times{{k}}^{ {{n}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..98!m(10)"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "11..98!m(10)"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["m != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre devant trop grand",
+							"message": "Le nombre devant doit être plus petit que dix."
+						},
+						{
+							"answer": "3",
+							"label": "Nombre devant trop petit",
+							"message": "Le nombre devant doit être au moins égal à un."
+						},
+						{
+							"answer": "4",
+							"label": "Pas une puissance de 10",
+							"message": "La notation scientifique utilise toujours une puissance de dix."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a/10;d}}$ et ${{c}}$ sont entre $1$ et $10$, et ils sont multipliés par une puissance de $10$.",
+					"Le nombre devant ne peut pas être $10$, ni ${{eval:d/100;d}}$, qui est plus petit que $1$.",
+					"${{k}}^{ {{n}} }$ n'est pas une puissance de $10$."
+				]
+			},
+			"hint": "Deux conditions : un nombre devant compris entre $1$ et $10$ ($10$ exclu), et une puissance de $10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"c": "7",
+				"d": "12",
+				"m": "5",
+				"n": "4",
+				"k": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre devant trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"c": "7",
+				"d": "12",
+				"m": "5",
+				"n": "4",
+				"k": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant doit être plus petit que dix."
+			}
+		},
+		{
+			"description": "Nombre devant trop petit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"c": "7",
+				"d": "12",
+				"m": "5",
+				"n": "4",
+				"k": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant doit être au moins égal à un."
+			}
+		},
+		{
+			"description": "Pas une puissance de 10",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"c": "7",
+				"d": "12",
+				"m": "5",
+				"n": "4",
+				"k": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La notation scientifique utilise toujours une puissance de dix."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"c": "7",
+				"d": "12",
+				"m": "5",
+				"n": "4",
+				"k": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre devant trop grand",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"c": "7",
+				"d": "12",
+				"m": "5",
+				"n": "4",
+				"k": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant doit être plus petit que dix."
+			}
+		},
+		{
+			"description": "Nombre devant trop petit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"c": "7",
+				"d": "12",
+				"m": "5",
+				"n": "4",
+				"k": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant doit être au moins égal à un."
+			}
+		},
+		{
+			"description": "Pas une puissance de 10",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"c": "7",
+				"d": "12",
+				"m": "5",
+				"n": "4",
+				"k": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La notation scientifique utilise toujours une puissance de dix."
+			}
+		}
+	]
+}

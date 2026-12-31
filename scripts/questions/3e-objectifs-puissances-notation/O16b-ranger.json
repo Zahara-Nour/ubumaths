@@ -1,0 +1,161 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Ranger quatre nombres en notation scientifique",
+	"description": "Exposants négatifs, positifs, et deux exposants égaux.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Range ces nombres du plus petit au plus grand.\n\n```ranger\nsigne: <\n- ${{eval:b/10;d}}\\times10^{ {{eval:-n-1}} }$\n- ${{eval:a/10;d}}\\times10^{ {{eval:-n}} }$\n- ${{eval:b/10;d}}\\times10^{ {{eval:-n}} }$\n- ${{eval:a/10;d}}\\times10^{ {{eval:n-1}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..49!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "51..89!m(10)"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..7"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On range d'abord les exposants : ${{eval:-n-1}}<-{{n}}<{{eval:n-1}}$.",
+					"Deux nombres ont l'exposant $-{{n}}$ : on compare les nombres devant, ${{eval:a/10;d}}<{{eval:b/10;d}}$."
+				]
+			},
+			"hint": "Compare d'abord les exposants de $10$. Les nombres devant ne servent que si les exposants sont égaux."
+		},
+		{
+			"statement": "Range ces nombres du plus petit au plus grand.\n\n```ranger\nsigne: <\n- ${{eval:b/10;d}}\\times10^{ {{eval:-n}} }$\n- ${{eval:b/10;d}}\\times10^{ {{eval:n-1}} }$\n- ${{eval:a/10;d}}\\times10^{ {{eval:n}} }$\n- ${{eval:b/10;d}}\\times10^{ {{eval:n}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..49!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "51..89!m(10)"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..7"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On range d'abord les exposants : $-{{n}}<{{eval:n-1}}<{{n}}$.",
+					"Deux nombres ont l'exposant ${{n}}$ : on compare les nombres devant, ${{eval:a/10;d}}<{{eval:b/10;d}}$."
+				]
+			},
+			"hint": "Compare d'abord les exposants de $10$. Les nombres devant ne servent que si les exposants sont égaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"b": "75",
+				"d": "3",
+				"n": "4"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "exposants mal rangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"b": "75",
+				"d": "3",
+				"n": "4"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "nombres devant mal comparés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"b": "75",
+				"d": "3",
+				"n": "4"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "75",
+				"d": "3",
+				"n": "4"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "exposants mal rangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "75",
+				"d": "3",
+				"n": "4"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "nombres devant mal comparés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "75",
+				"d": "3",
+				"n": "4"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
