@@ -1,15 +1,15 @@
 {
-	"calculeLe": "2026-12-30",
+	"calculeLe": "2026-12-31",
 	"docs": [
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 313
+			"count": 334
 		},
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 272
+			"count": 273
 		},
 		{
 			"doc": "systeme/ubumark.md",
@@ -19,7 +19,7 @@
 		{
 			"doc": "systeme/mathast/README.md",
 			"verifie": "2026-12-08",
-			"count": 267
+			"count": 268
 		},
 		{
 			"doc": "systeme/jeux-et-economie.md",
@@ -42,14 +42,14 @@
 			"count": 132
 		},
 		{
+			"doc": "systeme/comptes-classes-ecoles.md",
+			"verifie": "2026-12-11",
+			"count": 117
+		},
+		{
 			"doc": "systeme/atelier.md",
 			"verifie": "2026-12-08",
 			"count": 116
-		},
-		{
-			"doc": "systeme/comptes-classes-ecoles.md",
-			"verifie": "2026-12-11",
-			"count": 106
 		},
 		{
 			"doc": "systeme/exercices.md",
