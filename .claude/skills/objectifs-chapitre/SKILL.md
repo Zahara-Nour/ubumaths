@@ -168,6 +168,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   le lot ; choisir un autre titre dès l'écriture.
 - `db:migrate` refusé (« inserted before the last migration ») : `pnpm db:migrate --dry-run --include-all`, vérifier que seule la
   nôtre est listée, puis `pnpm db:migrate --include-all`.
+- PR de migration : le pre-push réclame `base-de-donnees.md` ; mettre dans un commit `Doc-inchangée: migrations de contenu, ni schéma
+  ni accès modifiés`, sur une seule ligne d'au plus 100 caractères.
 - David publie, lot par lot (`publier-lot.ts --publier`), après ma simulation de chacun.
   « Modification non enregistrée » peut être faux (L287) : seule compte la ligne « n/n publiés (statut relu en base) ».
 

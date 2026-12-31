@@ -1,24 +1,23 @@
 ---
 title: Objectifs de « Chercher une loi dans un nuage de points » (Tle complémentaire, ajustement)
 date: 2026-12-30
-status: en cours
+status: terminé
 ---
 
 # Chantier `objectifs-tcomp-ajustement`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30._
+_Mis à jour le 2026-12-31._
 
-- **État** : 24 objectifs écrits en prod par David le 2026-12-31 (#4928), « conformes » à la relecture.
-- **Prochaine action** : PR du fichier des séries mergée → David lance `retirer-series-remplacees.ts --publier`, vérifier (20
-  séries restent), puis étape 6 : `objectifs-lots.md`, journal archivé.
-- **En attente de David** : le retrait des 9 séries en prod, après le merge (accord donné le 2026-12-31).
-- **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-retrait`.
+- **État** : terminé. 24 objectifs en prod (18 modèles neufs, deux publiés dotés d'un coup de pouce), 9 séries retirées, 20 restent.
+  PR #4919, #4925, #4928, #4932.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. Le modèle de chapitre est en brouillon et lié à aucune classe.
+- **Worktree** : aucun.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
-[ajustement affine, 1re générale](../archive/wip/objectifs-1gen-ajustement-progress.md).
+[ajustement affine, 1re générale](objectifs-1gen-ajustement-progress.md).
 
 ## Relevé en prod (2026-12-30, lecture seule)
 
@@ -26,7 +25,7 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
   `032b7a56-c274-4140-8dec-555f481c11e1`, brouillon, 0 classe liée, 0 document, 0 fiche, 0 exercice, 0 objectif, 29 séries.
 - 13 points reliés : 10 attendus (TCOMP-319 à 328), 3 approfondissements (202 déciles, 331 rapport interdécile,
   329 démonstration de la droite des moindres carrés).
-- Séries : [`T_COMP-ajustement.json`](../../scripts/series/chapitres/T_COMP-ajustement.json).
+- Séries : [`T_COMP-ajustement.json`](../../../scripts/series/chapitres/T_COMP-ajustement.json).
 
 ## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 

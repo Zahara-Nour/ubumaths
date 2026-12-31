@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 48 faits
+status: 111 chapitres, 49 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -52,7 +52,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `tcomp-continuite`                  | T_COMP | Résoudre f(x) = k sans formule : continuité et variations                                          | fait (#4915, 2026-12-30)                 | `T_COMP-continuite` · `d6391a1e`                      |
 | `tcomp-binomiale`                   | T_COMP | Prévoir le nombre de succès sur plusieurs essais : la loi binomiale                                | fait (#4916, 2026-12-30)                 | `T_COMP-binomiale` · `3d30a181`                       |
 | `tcomp-logarithme`                  | T_COMP | Résoudre quand l'inconnue est en exposant : le logarithme                                          | objectifs-tcomp-logarithme (2026-12-30)  | `T_COMP-logarithme` · `4d366932`                      |
-| `tcomp-ajustement`                  | T_COMP | Chercher une loi dans un nuage de points : l'ajustement                                            | objectifs-tcomp-ajustement (2026-12-30)  | `T_COMP-ajustement` · `032b7a56`                      |
+| `tcomp-ajustement`                  | T_COMP | Chercher une loi dans un nuage de points : l'ajustement                                            | fait (#4932, 2026-12-31)                 | `T_COMP-ajustement` · `032b7a56`                      |
 | `tcomp-convexite`                   | T_COMP | Décrire la courbure d'une courbe : la convexité                                                    | fait (#4920, 2026-12-30)                 | `T_COMP-convexite` · `303246f0`                       |
 | `tcomp-geometrique`                 | T_COMP | Prévoir l'attente du premier succès : la loi géométrique                                           | fait (#4923, 2026-12-31)                 | `T_COMP-geometrique` · `d9e62784`                     |
 | `tcomp-equa-diff`                   | T_COMP | Trouver une fonction à partir de sa vitesse de variation : primitives et équations différentielles | fait (#4929, 2026-12-31)                 | `T_COMP-equa-diff` · `2032997d`                       |
