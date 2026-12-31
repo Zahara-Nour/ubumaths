@@ -2,21 +2,25 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, lot B1 codé et essayé sur la prod, avant sa PR._
+_Mis à jour le 2026-12-31, lot B1 revu et corrigé, PR pas encore ouverte (une question attend David)._
 
-- **État** : lot A mergé (#4907). Lot B1 (sauvegarde de nuit + répétition hebdomadaire) codé dans le
-  worktree, essai complet réussi sur la prod en lecture seule (2 min 38, 313 tables identiques).
-  Reste de B1 : revues, PR, merge. Lot B2 pas commencé : commande de restauration réelle et fiche
-  « piratage ».
-- **Prochaine action** : finir B1 (revues `code-reviewer` + `security-auditor`, PR, `pnpm pr:merger`).
-  Puis B2, phase 0 déjà validée (section « Phase 0 du lot B »).
-- **En attente de David** : après le merge de B1, ranger le mot de passe dans le trousseau du Mac
-  mini (`security add-generic-password -a chiphre -s chiphre-sauvegarde -w`, 16 caractères au
-  moins) : sans lui la nuit signale une panne. La politique de confidentialité (v1.15, « 30 jours »)
-  n'est en ligne qu'au prochain `deploy:prod`.
-- **Pièges en cours** : une restauration ne s'essaie que dans la pile de TEST, jamais en prod. Un
-  essai sans `SAUVEGARDE_SOURCE=local` lit la prod. La prod a un Supabase plus récent que la pile
-  locale (`auth.one_time_tokens` pas rejouée).
+- **État** : lot A mergé (#4907). Lot B1 (sauvegarde de nuit + répétition hebdomadaire) codé, revu
+  (`code-reviewer` et `security-auditor`, tout traité sauf la question ci-dessous), deux commits sur
+  la branche, **rien de poussé**. Essai complet réussi sur la prod en lecture seule, base de test
+  fermée au réseau pendant la répétition (prouvé par une sonde). Lot B2 pas commencé.
+- **Prochaine action** : appliquer la réponse de David à la question (1), pousser, ouvrir la PR,
+  `pnpm pr:merger`. Puis poser la question (2). Puis B2 (commande de restauration réelle + fiche
+  « piratage »), phase 0 déjà validée.
+- **En attente de David** : (1) les 30 jours publiés peuvent être dépassés, car le ménage attend
+  une sauvegarde saine et une répétition réussie : ménage strict à 30 jours quoi qu'il arrive, ou
+  texte de la politique ajusté ? (2) Trois essais de la nuit du 2026-12-31 ont restauré les vraies
+  données dans la base de test avant qu'elle soit fermée au réseau : l'inscrire ou non comme
+  incident (critères : `docs/systeme/conformite/violation-de-donnees.md`). (3) Après le merge :
+  ranger le mot de passe dans le trousseau
+  (`security add-generic-password -a chiphre -s chiphre-sauvegarde -w`, 16 caractères au moins).
+- **Pièges en cours** : `--essai` lit la base locale ; `--essai --prod` lit les vraies données,
+  seulement pour une raison dite à David. La politique v1.15 n'est en ligne qu'au prochain
+  `deploy:prod`. La prod a un Supabase plus récent que la pile locale (`auth.one_time_tokens`).
 - **Worktree / branche** : `../ubumaths-wt-sauvegarde-nuit` · `feat/sauvegarde-nuit` (lot B1).
 
 ## Pourquoi
@@ -169,3 +173,6 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   tranchées, worktree `ubumaths-wt-sauvegarde-nuit` ouvert.
 - 2026-12-31 — David : répétition dans la pile de test existante. Lot B1 codé, essai complet réussi
   sur la base locale puis sur la prod en lecture seule.
+- 2026-12-31 — Revues de B1 traitées : blocages et délais des processus, ménage après la répétition,
+  verrou, base de test fermée au réseau avant de recevoir les données (trouvé par l'audit), essai
+  local par défaut. Reste la question des 30 jours, posée à David.
