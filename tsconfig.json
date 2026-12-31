@@ -10,5 +10,12 @@
 			"#tests/*": ["./tests/*"]
 		}
 	},
-	"include": ["src", "vite.config.ts", "playwright.config.ts", "tests", "scripts/nuit"]
+	"include": [
+		"src",
+		"vite.config.ts",
+		"playwright.config.ts",
+		"tests",
+		"scripts/nuit",
+		"scripts/sauvegarde"
+	]
 }

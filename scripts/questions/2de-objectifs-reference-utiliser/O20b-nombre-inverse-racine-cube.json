@@ -1,0 +1,477 @@
+{
+	"id": "deb74fbd-5438-4d30-9a97-2854e4b99a06",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Dire combien de solutions a une équation f(x) = k : cas 2",
+	"description": "Inverse, racine carrée ou cube.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $\\dfrac{1}{x}={{k}}$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Il y en a une : cherche quel nombre convient."
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, deux nombres opposés n'ont pas la même image."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Il y a une seule solution : l'inverse de ${{k}}$."]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $\\dfrac{1}{x}=-{{k}}$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Un nombre négatif a un inverse, négatif lui aussi."
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, deux nombres opposés n'ont pas la même image."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Il y a une seule solution : l'inverse de $-{{k}}$."]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $\\dfrac{1}{x}=0$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule solution",
+							"message": "Un quotient dont le numérateur est 1 peut-il être égal à 0 ?"
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Un quotient dont le numérateur est 1 peut-il être égal à 0 ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe de la fonction inverse ne coupe pas l'axe des abscisses : un inverse n'est jamais nul. Il n'y a aucune solution."
+				]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $\\sqrt{x}={{k}}$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Il y en a une : cherche quel nombre convient."
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Un nombre négatif n'a pas de racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Il y a une seule solution : le carré de ${{k}}$."]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $\\sqrt{x}=-{{k}}$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule solution",
+							"message": "Une racine carrée peut-elle être négative ?"
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Une racine carrée peut-elle être négative ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Une racine carrée n'est jamais négative : il n'y a aucune solution."]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $x^3={{k}}$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Il y en a une : cherche quel nombre convient."
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, deux nombres opposés n'ont pas la même image."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante et sa courbe coupe une seule fois la droite $y={{k}}$ : il y a une seule solution."
+				]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $x^3=-{{k}}$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Contrairement au carré, un cube peut être négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, deux nombres opposés n'ont pas la même image."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante et sa courbe coupe une seule fois la droite $y=-{{k}}$ : il y a une seule solution."
+				]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y en a une : cherche quel nombre convient."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, deux nombres opposés n'ont pas la même image."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif a un inverse, négatif lui aussi."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, deux nombres opposés n'ont pas la même image."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un quotient dont le numérateur est 1 peut-il être égal à 0 ?"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un quotient dont le numérateur est 1 peut-il être égal à 0 ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 3,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y en a une : cherche quel nombre convient."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 3,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 4,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée peut-elle être négative ?"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 4,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée peut-elle être négative ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 5,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y en a une : cherche quel nombre convient."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 5,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, deux nombres opposés n'ont pas la même image."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 6,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, un cube peut être négatif."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 6,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, deux nombres opposés n'ont pas la même image."
+			}
+		}
+	]
+}

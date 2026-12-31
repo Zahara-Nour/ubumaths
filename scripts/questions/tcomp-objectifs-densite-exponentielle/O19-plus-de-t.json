@@ -1,0 +1,223 @@
+{
+	"id": "39782ac9-f158-4ba9-98f7-0f11dae93b95",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-375"
+	},
+	"title": "Loi exponentielle : après une date donnée",
+	"description": "P(X > t) à partir d'une situation, arrondie au millième.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La durée de vie $X$ d'un appareil, en années, suit la loi exponentielle de paramètre $\\lambda={{eval:k/100;d}}$.\n\nArrondis au millième. La probabilité que l'appareil fonctionne **encore** au bout de ${{t}}$ ans est environ $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8|12|15|18|24|25"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:exp(-k*t/100);a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-exp(-k*t/100)))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*(k/100*exp(-k*t/100)))/1000}}",
+							"label": "Densité",
+							"message": "Tu as calculé la densité $\\lambda\\mathrm{e}^{-\\lambda t}$ : ce n'est pas une probabilité."
+						},
+						{
+							"answer": "{{eval:round(1000*(exp(-k/(100*t))))/1000}}",
+							"label": "Division",
+							"message": "Dans l'exposant, on multiplie $\\lambda$ par ${{t}}$, on ne divise pas."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $P(X>{{t}})=\\mathrm{e}^{-\\lambda\\times {{t}}}$",
+					"$\\mathrm{e}^{-{{eval:k*t/100;d}}}\\approx{{eval:exp(-k*t/100);a3}}$"
+				]
+			},
+			"hint": "Traduis la phrase : cherche-t-on $P(X\\leqslant {{t}})$ ou $P(X>{{t}})$ ?"
+		},
+		{
+			"statement": "La durée $X$ d'un appel, en minutes, suit la loi exponentielle de paramètre $\\lambda={{eval:k/100;d}}$.\n\nArrondis au millième. La probabilité que l'appel dure **plus de** ${{t}}$ minutes est environ $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "15|18|25|35|45"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:exp(-k*t/100);a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-exp(-k*t/100)))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*(k/100*exp(-k*t/100)))/1000}}",
+							"label": "Densité",
+							"message": "Tu as calculé la densité $\\lambda\\mathrm{e}^{-\\lambda t}$ : ce n'est pas une probabilité."
+						},
+						{
+							"answer": "{{eval:round(1000*(exp(-k/(100*t))))/1000}}",
+							"label": "Division",
+							"message": "Dans l'exposant, on multiplie $\\lambda$ par ${{t}}$, on ne divise pas."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $P(X>{{t}})=\\mathrm{e}^{-\\lambda\\times {{t}}}$",
+					"$\\mathrm{e}^{-{{eval:k*t/100;d}}}\\approx{{eval:exp(-k*t/100);a3}}$"
+				]
+			},
+			"hint": "Traduis la phrase : cherche-t-on $P(X\\leqslant {{t}})$ ou $P(X>{{t}})$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "18",
+				"t": "2"
+			},
+			"answers": ["0{,}698"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "18",
+				"t": "2"
+			},
+			"answers": ["0{,}302"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 0,
+			"variables": {
+				"k": "18",
+				"t": "2"
+			},
+			"answers": ["0{,}126"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la densité $\\lambda\\mathrm{e}^{-\\lambda t}$ : ce n'est pas une probabilité."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"k": "18",
+				"t": "2"
+			},
+			"answers": ["0{,}914"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans l'exposant, on multiplie $\\lambda$ par $2$, on ne divise pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"t": "5"
+			},
+			"answers": ["0{,}472"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"t": "5"
+			},
+			"answers": ["0{,}528"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"t": "5"
+			},
+			"answers": ["0{,}071"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la densité $\\lambda\\mathrm{e}^{-\\lambda t}$ : ce n'est pas une probabilité."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"t": "5"
+			},
+			"answers": ["0{,}970"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans l'exposant, on multiplie $\\lambda$ par $5$, on ne divise pas."
+			}
+		}
+	]
+}

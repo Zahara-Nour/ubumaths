@@ -1,0 +1,345 @@
+{
+	"id": "dba4bc55-ef6e-4963-bc9d-9487e30678f3",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs",
+		"point": "2-493"
+	},
+	"title": "Dire si un point est sur un cercle ou sur une médiatrice : cas 2",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:mx-p}}\\,;\\,{{eval:my-q}})$ et $B({{eval:mx+p}}\\,;\\,{{eval:my+q}})$.\n\nCoche **tous** les points qui sont sur la médiatrice du segment $[AB]$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $C({{eval:mx+(2*p)}}\\,;\\,{{eval:my+(2*q)}})$\n- $D({{eval:mx+(-q)}}\\,;\\,{{eval:my+(p)}})$\n- $E({{eval:mx+(q)}}\\,;\\,{{eval:my+(p)}})$\n- $F({{eval:mx+(0)}}\\,;\\,{{eval:my+(0)}})$\n- $G({{eval:mx+(-q)}}\\,;\\,{{eval:my+(p+1)}})$\n```",
+			"variables": [
+				{
+					"name": "mx",
+					"expression": "-3..3"
+				},
+				{
+					"name": "my",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["abs(p) != abs(q)"],
+			"blanks": [
+				{
+					"expectedAnswer": "1;3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sur la droite du segment",
+							"message": "Ce point est aligné avec $A$ et $B$ : il est plus près de l'un que de l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Vérifie les deux distances : elles ne sont pas égales."
+						},
+						{
+							"answer": "4",
+							"label": "Presque",
+							"message": "Ce point est tout près de la médiatrice, mais ses deux distances sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un point est sur la médiatrice quand il est à la même distance de $A$ et de $B$.",
+					"$CA^2={{eval:((mx-p)-(mx+(2*p)))^2+((my-q)-(my+(2*q)))^2}}$ et $CB^2={{eval:((mx+p)-(mx+(2*p)))^2+((my+q)-(my+(2*q)))^2}}$.",
+					"$DA^2={{eval:((mx-p)-(mx+(-q)))^2+((my-q)-(my+(p)))^2}}$ et $DB^2={{eval:((mx+p)-(mx+(-q)))^2+((my+q)-(my+(p)))^2}}$.",
+					"$EA^2={{eval:((mx-p)-(mx+(q)))^2+((my-q)-(my+(p)))^2}}$ et $EB^2={{eval:((mx+p)-(mx+(q)))^2+((my+q)-(my+(p)))^2}}$.",
+					"$FA^2={{eval:((mx-p)-(mx+(0)))^2+((my-q)-(my+(0)))^2}}$ et $FB^2={{eval:((mx+p)-(mx+(0)))^2+((my+q)-(my+(0)))^2}}$.",
+					"$GA^2={{eval:((mx-p)-(mx+(-q)))^2+((my-q)-(my+(p+1)))^2}}$ et $GB^2={{eval:((mx+p)-(mx+(-q)))^2+((my+q)-(my+(p+1)))^2}}$.",
+					"Les points cherchés sont $D$ et $F$."
+				]
+			},
+			"hint": "Pour chaque point, calcule les carrés de ses distances à $A$ et à $B$, puis compare-les."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:mx-p}}\\,;\\,{{eval:my-q}})$ et $B({{eval:mx+p}}\\,;\\,{{eval:my+q}})$.\n\nCoche **tous** les points qui sont sur la médiatrice du segment $[AB]$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $C({{eval:mx+(q)}}\\,;\\,{{eval:my+(-p)}})$\n- $D({{eval:mx+(-q)}}\\,;\\,{{eval:my+(p+1)}})$\n- $E({{eval:mx+(2*p)}}\\,;\\,{{eval:my+(2*q)}})$\n- $F({{eval:mx+(-2*q)}}\\,;\\,{{eval:my+(2*p)}})$\n- $G({{eval:mx+(q)}}\\,;\\,{{eval:my+(p)}})$\n```",
+			"variables": [
+				{
+					"name": "mx",
+					"expression": "-3..3"
+				},
+				{
+					"name": "my",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["abs(p) != abs(q)"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Presque",
+							"message": "Ce point est tout près de la médiatrice, mais ses deux distances sont différentes."
+						},
+						{
+							"answer": "2",
+							"label": "Sur la droite du segment",
+							"message": "Ce point est aligné avec $A$ et $B$ : il est plus près de l'un que de l'autre."
+						},
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Vérifie les deux distances : elles ne sont pas égales."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un point est sur la médiatrice quand il est à la même distance de $A$ et de $B$.",
+					"$CA^2={{eval:((mx-p)-(mx+(q)))^2+((my-q)-(my+(-p)))^2}}$ et $CB^2={{eval:((mx+p)-(mx+(q)))^2+((my+q)-(my+(-p)))^2}}$.",
+					"$DA^2={{eval:((mx-p)-(mx+(-q)))^2+((my-q)-(my+(p+1)))^2}}$ et $DB^2={{eval:((mx+p)-(mx+(-q)))^2+((my+q)-(my+(p+1)))^2}}$.",
+					"$EA^2={{eval:((mx-p)-(mx+(2*p)))^2+((my-q)-(my+(2*q)))^2}}$ et $EB^2={{eval:((mx+p)-(mx+(2*p)))^2+((my+q)-(my+(2*q)))^2}}$.",
+					"$FA^2={{eval:((mx-p)-(mx+(-2*q)))^2+((my-q)-(my+(2*p)))^2}}$ et $FB^2={{eval:((mx+p)-(mx+(-2*q)))^2+((my+q)-(my+(2*p)))^2}}$.",
+					"$GA^2={{eval:((mx-p)-(mx+(q)))^2+((my-q)-(my+(p)))^2}}$ et $GB^2={{eval:((mx+p)-(mx+(q)))^2+((my+q)-(my+(p)))^2}}$.",
+					"Les points cherchés sont $C$ et $F$."
+				]
+			},
+			"hint": "Pour chaque point, calcule les carrés de ses distances à $A$ et à $B$, puis compare-les."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:mx-p}}\\,;\\,{{eval:my-q}})$ et $B({{eval:mx+p}}\\,;\\,{{eval:my+q}})$.\n\nCoche **tous** les points qui sont sur la médiatrice du segment $[AB]$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $C({{eval:mx+(q)}}\\,;\\,{{eval:my+(p)}})$\n- $D({{eval:mx+(0)}}\\,;\\,{{eval:my+(0)}})$\n- $E({{eval:mx+(2*q)}}\\,;\\,{{eval:my+(-2*p)}})$\n- $F({{eval:mx+(-q)}}\\,;\\,{{eval:my+(p+1)}})$\n- $G({{eval:mx+(-q)}}\\,;\\,{{eval:my+(p)}})$\n```",
+			"variables": [
+				{
+					"name": "mx",
+					"expression": "-3..3"
+				},
+				{
+					"name": "my",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["abs(p) != abs(q)"],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2;4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe",
+							"message": "Vérifie les deux distances : elles ne sont pas égales."
+						},
+						{
+							"answer": "3",
+							"label": "Presque",
+							"message": "Ce point est tout près de la médiatrice, mais ses deux distances sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un point est sur la médiatrice quand il est à la même distance de $A$ et de $B$.",
+					"$CA^2={{eval:((mx-p)-(mx+(q)))^2+((my-q)-(my+(p)))^2}}$ et $CB^2={{eval:((mx+p)-(mx+(q)))^2+((my+q)-(my+(p)))^2}}$.",
+					"$DA^2={{eval:((mx-p)-(mx+(0)))^2+((my-q)-(my+(0)))^2}}$ et $DB^2={{eval:((mx+p)-(mx+(0)))^2+((my+q)-(my+(0)))^2}}$.",
+					"$EA^2={{eval:((mx-p)-(mx+(2*q)))^2+((my-q)-(my+(-2*p)))^2}}$ et $EB^2={{eval:((mx+p)-(mx+(2*q)))^2+((my+q)-(my+(-2*p)))^2}}$.",
+					"$FA^2={{eval:((mx-p)-(mx+(-q)))^2+((my-q)-(my+(p+1)))^2}}$ et $FB^2={{eval:((mx+p)-(mx+(-q)))^2+((my+q)-(my+(p+1)))^2}}$.",
+					"$GA^2={{eval:((mx-p)-(mx+(-q)))^2+((my-q)-(my+(p)))^2}}$ et $GB^2={{eval:((mx+p)-(mx+(-q)))^2+((my+q)-(my+(p)))^2}}$.",
+					"Les points cherchés sont $D$, $E$ et $G$."
+				]
+			},
+			"hint": "Pour chaque point, calcule les carrés de ses distances à $A$ et à $B$, puis compare-les."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur la droite du segment",
+			"variationIndex": 0,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["1;3;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est aligné avec $A$ et $B$ : il est plus près de l'un que de l'autre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["1;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux distances : elles ne sont pas égales."
+			}
+		},
+		{
+			"description": "Presque",
+			"variationIndex": 0,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["1;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est tout près de la médiatrice, mais ses deux distances sont différentes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Presque",
+			"variationIndex": 1,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["0;3;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est tout près de la médiatrice, mais ses deux distances sont différentes."
+			}
+		},
+		{
+			"description": "Sur la droite du segment",
+			"variationIndex": 1,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["0;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est aligné avec $A$ et $B$ : il est plus près de l'un que de l'autre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["0;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux distances : elles ne sont pas égales."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["1;2;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["1;2;4;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux distances : elles ne sont pas égales."
+			}
+		},
+		{
+			"description": "Presque",
+			"variationIndex": 2,
+			"variables": {
+				"mx": "1",
+				"my": "-2",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["1;2;4;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est tout près de la médiatrice, mais ses deux distances sont différentes."
+			}
+		}
+	]
+}

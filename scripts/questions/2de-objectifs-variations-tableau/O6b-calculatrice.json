@@ -1,0 +1,426 @@
+{
+	"id": "b163e2b7-77a7-4fbb-b51e-deebcccaf92a",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-351"
+	},
+	"title": "Trouver les variations avec la calculatrice : cas 2",
+	"description": "Deux changements de sens.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie sur $\\left[{{a}}\\,;{{d}}\\right]$ par $f(x)=x^3{{eval:-3*(b+c)/2;+}}x^2{{eval:3*b*c;+}}x{{k;+}}$.\n\nUtilise ta calculatrice.\n\n$f$ semble décroissante sur $?$. De gauche à droite, $f$ semble croissante sur $?$ et sur $?$. (Écris les bornes comprises.)",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "-4..1!0"
+				},
+				{
+					"name": "l",
+					"expression": "2|4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+l"
+				},
+				{
+					"name": "g",
+					"expression": "1..3"
+				},
+				{
+					"name": "h",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:b-g"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+h"
+				},
+				{
+					"name": "k",
+					"expression": "-5..5!0"
+				}
+			],
+			"conditions": ["b+c != 0", "c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{b}};{{c}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};{{d}}]",
+							"label": "Tout l'intervalle",
+							"message": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+						},
+						{
+							"answer": "[{{a}};{{b}}]",
+							"label": "Mauvais sens",
+							"message": "Affiche un tableau de valeurs : sur cet intervalle, $f(x)$ augmente quand $x$ augmente."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[{{a}};{{b}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};{{d}}]",
+							"label": "Tout l'intervalle",
+							"message": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+						},
+						{
+							"answer": "[{{b}};{{c}}]",
+							"label": "Mauvais sens",
+							"message": "Affiche un tableau de valeurs : sur cet intervalle, $f(x)$ diminue quand $x$ augmente."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[{{c}};{{d}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{b}};{{d}}]",
+							"label": "Changement de sens oublié",
+							"message": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la courbe ou dans le tableau de valeurs, $f(x)$ change de sens deux fois : en $x={{b}}$ et en $x={{c}}$.",
+					"$f$ semble croissante sur $\\left[{{a}}\\,;{{b}}\\right]$ et sur $\\left[{{c}}\\,;{{d}}\\right]$, et décroissante sur $\\left[{{b}}\\,;{{c}}\\right]$."
+				]
+			},
+			"hint": "Trace la courbe avec ta calculatrice, en réglant la fenêtre sur cet intervalle, ou affiche un tableau de valeurs avec un petit pas."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $\\left[{{a}}\\,;{{d}}\\right]$ par $f(x)=-x^3{{eval:3*(b+c)/2;+}}x^2{{eval:-3*b*c;+}}x{{k;+}}$.\n\nUtilise ta calculatrice.\n\n$f$ semble croissante sur $?$. De gauche à droite, $f$ semble décroissante sur $?$ et sur $?$. (Écris les bornes comprises.)",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "-4..1!0"
+				},
+				{
+					"name": "l",
+					"expression": "2|4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+l"
+				},
+				{
+					"name": "g",
+					"expression": "1..3"
+				},
+				{
+					"name": "h",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:b-g"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+h"
+				},
+				{
+					"name": "k",
+					"expression": "-5..5!0"
+				}
+			],
+			"conditions": ["b+c != 0", "c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{b}};{{c}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};{{d}}]",
+							"label": "Tout l'intervalle",
+							"message": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+						},
+						{
+							"answer": "[{{a}};{{b}}]",
+							"label": "Mauvais sens",
+							"message": "Affiche un tableau de valeurs : sur cet intervalle, $f(x)$ diminue quand $x$ augmente."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[{{a}};{{b}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};{{d}}]",
+							"label": "Tout l'intervalle",
+							"message": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+						},
+						{
+							"answer": "[{{b}};{{c}}]",
+							"label": "Mauvais sens",
+							"message": "Affiche un tableau de valeurs : sur cet intervalle, $f(x)$ augmente quand $x$ augmente."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[{{c}};{{d}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{b}};{{d}}]",
+							"label": "Changement de sens oublié",
+							"message": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la courbe ou dans le tableau de valeurs, $f(x)$ change de sens deux fois : en $x={{b}}$ et en $x={{c}}$.",
+					"$f$ semble décroissante sur $\\left[{{a}}\\,;{{b}}\\right]$ et sur $\\left[{{c}}\\,;{{d}}\\right]$, et croissante sur $\\left[{{b}}\\,;{{c}}\\right]$."
+				]
+			},
+			"hint": "Trace la courbe avec ta calculatrice, en réglant la fenêtre sur cet intervalle, ou affiche un tableau de valeurs avec un petit pas."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-1;3]", "[-3;-1]", "[3;6]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-3;6]", "[-3;-1]", "[3;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-3;-1]", "[-3;-1]", "[3;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Affiche un tableau de valeurs : sur cet intervalle, $f\\left( x \\right)$ augmente quand $x$ augmente."
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-1;3]", "[-3;6]", "[3;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-1;3]", "[-1;3]", "[3;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Affiche un tableau de valeurs : sur cet intervalle, $f\\left( x \\right)$ diminue quand $x$ augmente."
+			}
+		},
+		{
+			"description": "Changement de sens oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-1;3]", "[-3;-1]", "[-1;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-1;3]", "[-3;-1]", "[3;6]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-3;6]", "[-3;-1]", "[3;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-3;-1]", "[-3;-1]", "[3;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Affiche un tableau de valeurs : sur cet intervalle, $f\\left( x \\right)$ diminue quand $x$ augmente."
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-1;3]", "[-3;6]", "[3;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-1;3]", "[-1;3]", "[3;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Affiche un tableau de valeurs : sur cet intervalle, $f\\left( x \\right)$ augmente quand $x$ augmente."
+			}
+		},
+		{
+			"description": "Changement de sens oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-1",
+				"l": "4",
+				"g": "2",
+				"h": "3",
+				"k": "2",
+				"c": "3",
+				"a": "-3",
+				"d": "6"
+			},
+			"answers": ["[-1;3]", "[-3;-1]", "[-1;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe change de sens dans cet intervalle : cherche l'abscisse exacte du changement."
+			}
+		}
+	]
+}

@@ -1,0 +1,310 @@
+{
+	"id": "ad878585-0c2f-4f07-8a53-ea984a69ca21",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Résoudre un problème de Thalès en plusieurs étapes : cas 1",
+	"description": "Pythagore, puis Thalès.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une rampe droite $[AC]$ monte jusqu'à un quai de hauteur $BC$. Un poteau $[MN]$ la soutient. Le poteau et le mur $[BC]$ sont perpendiculaires au sol $(AB)$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1, etiquette=\"bas-droite\")\nC = point(9, 5.6, etiquette=\"haut-droite\")\nM = point(1 + ({{f}}/10)*(8), 1 + ({{f}}/10)*(0), etiquette=\"bas\")\nN = point(1 + ({{f}}/10)*(8), 1 + ({{f}}/10)*(4.6), etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\nangle(A, B, C, marque=\"carre\")\nangle(A, M, N, marque=\"carre\")\n```\n\nOn connaît ces longueurs :\n\n- $AB={{g}}~\\unit{m}$ et $BC={{s}}~\\unit{m}$\n- $AM={{eval:p;d}}~\\unit{m}$\n\nCalcule la longueur de rampe entre le bas et le poteau.\n\n$AN=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2|3"
+				},
+				{
+					"name": "w",
+					"expression": "1|2|3|4"
+				},
+				{
+					"name": "f",
+					"expression": "3..8"
+				},
+				{
+					"name": "g",
+					"expression": "eval:2*u*(u-1)*w"
+				},
+				{
+					"name": "s",
+					"expression": "eval:(2*u-1)*w"
+				},
+				{
+					"name": "z",
+					"expression": "eval:(2*u*u-2*u+1)*w"
+				},
+				{
+					"name": "p",
+					"expression": "eval:g*f/10"
+				}
+			],
+			"conditions": [
+				"g <= 24",
+				"round(100*(p*z/g)) == 100*(p*z/g)",
+				"abs((p*z/g)-(p*s/g)) > 0.02",
+				"abs((p*z/g)-(z)) > 0.02",
+				"abs((p*z/g)-(z-p)) > 0.02",
+				"abs((p*s/g)-(z)) > 0.02",
+				"abs((p*s/g)-(z-p)) > 0.02",
+				"abs((z)-(z-p)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*z/g;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p*s/g))/100;d}}",
+							"label": "Mauvais côté",
+							"message": "Tu as calculé MN. Pour trouver AN, il faut la longueur AC."
+						},
+						{
+							"answer": "{{eval:round(100*(z))/100;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la longueur AC. Il reste à utiliser le théorème de Thalès pour trouver AN."
+						},
+						{
+							"answer": "{{eval:round(100*(z-p))/100;d}}",
+							"label": "Soustraction",
+							"message": "AM et AC ne sont pas sur la même droite : il faut utiliser le théorème de Thalès."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle $ABC$ est rectangle en $B$ : on utilise le théorème de Pythagore.",
+					"$AC^2={{g}}^2+{{s}}^2={{eval:z*z}}$, donc $AC={{z}}~\\unit{m}$.",
+					"Les droites $(MN)$ et $(BC)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$ dans cette figure.",
+					"$AN=\\dfrac{{{eval:p;d}}\\times{{z}}}{{{g}}}={{eval:p*z/g;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Il manque une longueur pour écrire l'égalité de Thalès : l'angle droit permet de la calculer avec le théorème de Pythagore."
+		},
+		{
+			"statement": "Une guirlande est tendue du point $R$ au sol jusqu'au sommet $T$ d'une tour. Un piquet $[UV]$ touche la guirlande en $V$. Le piquet et la tour $[ST]$ sont perpendiculaires au sol $(RS)$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle RST, U sur [RS], V sur [RT], segment [UV].\n---\nR = point(1, 1, etiquette=\"gauche\")\nS = point(9, 1, etiquette=\"bas-droite\")\nT = point(9, 5.6, etiquette=\"haut-droite\")\nU = point(1 + ({{f}}/10)*(8), 1 + ({{f}}/10)*(0), etiquette=\"bas\")\nV = point(1 + ({{f}}/10)*(8), 1 + ({{f}}/10)*(4.6), etiquette=\"haut-gauche\")\nsegment(R, S)\nsegment(R, T)\nsegment(S, T)\nsegment(U, V)\nangle(R, S, T, marque=\"carre\")\nangle(R, U, V, marque=\"carre\")\n```\n\nOn connaît ces longueurs :\n\n- $RS={{g}}~\\unit{m}$ et $ST={{s}}~\\unit{m}$\n- $RU={{eval:p;d}}~\\unit{m}$\n\nCalcule la longueur de guirlande entre le sol et le piquet.\n\n$RV=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2|3"
+				},
+				{
+					"name": "w",
+					"expression": "1|2|3|4"
+				},
+				{
+					"name": "f",
+					"expression": "3..8"
+				},
+				{
+					"name": "g",
+					"expression": "eval:2*u*(u-1)*w"
+				},
+				{
+					"name": "s",
+					"expression": "eval:(2*u-1)*w"
+				},
+				{
+					"name": "z",
+					"expression": "eval:(2*u*u-2*u+1)*w"
+				},
+				{
+					"name": "p",
+					"expression": "eval:g*f/10"
+				}
+			],
+			"conditions": [
+				"g <= 24",
+				"round(100*(p*z/g)) == 100*(p*z/g)",
+				"abs((p*z/g)-(p*s/g)) > 0.02",
+				"abs((p*z/g)-(z)) > 0.02",
+				"abs((p*z/g)-(z-p)) > 0.02",
+				"abs((p*s/g)-(z)) > 0.02",
+				"abs((p*s/g)-(z-p)) > 0.02",
+				"abs((z)-(z-p)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*z/g;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(p*s/g))/100;d}}",
+							"label": "Mauvais côté",
+							"message": "Tu as calculé UV. Pour trouver RV, il faut la longueur RT."
+						},
+						{
+							"answer": "{{eval:round(100*(z))/100;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la longueur RT. Il reste à utiliser le théorème de Thalès pour trouver RV."
+						},
+						{
+							"answer": "{{eval:round(100*(z-p))/100;d}}",
+							"label": "Soustraction",
+							"message": "RU et RT ne sont pas sur la même droite : il faut utiliser le théorème de Thalès."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle $RST$ est rectangle en $S$ : on utilise le théorème de Pythagore.",
+					"$RT^2={{g}}^2+{{s}}^2={{eval:z*z}}$, donc $RT={{z}}~\\unit{m}$.",
+					"Les droites $(UV)$ et $(ST)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{RU}{RS} = \\dfrac{RV}{RT}$ dans cette figure.",
+					"$RV=\\dfrac{{{eval:p;d}}\\times{{z}}}{{{g}}}={{eval:p*z/g;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Il manque une longueur pour écrire l'égalité de Thalès : l'angle droit permet de la calculer avec le théorème de Pythagore."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"w": "2",
+				"f": "6",
+				"g": "8",
+				"s": "6",
+				"z": "10",
+				"p": "4.8"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"w": "2",
+				"f": "6",
+				"g": "8",
+				"s": "6",
+				"z": "10",
+				"p": "4.8"
+			},
+			"answers": ["3.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé MN. Pour trouver AN, il faut la longueur AC."
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"w": "2",
+				"f": "6",
+				"g": "8",
+				"s": "6",
+				"z": "10",
+				"p": "4.8"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur AC. Il reste à utiliser le théorème de Thalès pour trouver AN."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"w": "2",
+				"f": "6",
+				"g": "8",
+				"s": "6",
+				"z": "10",
+				"p": "4.8"
+			},
+			"answers": ["5.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "AM et AC ne sont pas sur la même droite : il faut utiliser le théorème de Thalès."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "1",
+				"f": "5",
+				"g": "12",
+				"s": "5",
+				"z": "13",
+				"p": "6"
+			},
+			"answers": ["6.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "1",
+				"f": "5",
+				"g": "12",
+				"s": "5",
+				"z": "13",
+				"p": "6"
+			},
+			"answers": ["2.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé UV. Pour trouver RV, il faut la longueur RT."
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "1",
+				"f": "5",
+				"g": "12",
+				"s": "5",
+				"z": "13",
+				"p": "6"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur RT. Il reste à utiliser le théorème de Thalès pour trouver RV."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "1",
+				"f": "5",
+				"g": "12",
+				"s": "5",
+				"z": "13",
+				"p": "6"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "RU et RT ne sont pas sur la même droite : il faut utiliser le théorème de Thalès."
+			}
+		}
+	]
+}

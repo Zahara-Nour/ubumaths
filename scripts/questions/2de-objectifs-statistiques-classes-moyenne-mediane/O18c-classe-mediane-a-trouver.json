@@ -1,0 +1,330 @@
+{
+	"id": "5d943d3d-70db-403a-8507-bbb63439f0e8",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "2-482"
+	},
+	"title": "Estimer la médiane d'une série en classes",
+	"description": "La classe médiane est à trouver d'abord.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la durée, en minutes, des consultations d'un médecin.\n\n| Classe | Effectif |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{n1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{n2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{n3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{n4}}$ |\n\nDans chaque classe, on suppose que les valeurs sont réparties uniformément.\n\nLa médiane des durées est estimée à $?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "n1",
+					"expression": "2..12"
+				},
+				{
+					"name": "n2",
+					"expression": "10..20"
+				},
+				{
+					"name": "n3",
+					"expression": "2..12"
+				},
+				{
+					"name": "n4",
+					"expression": "2..12"
+				},
+				{
+					"name": "N",
+					"expression": "eval:n1+n2+n3+n4"
+				},
+				{
+					"name": "A",
+					"expression": "eval:n1"
+				}
+			],
+			"conditions": [
+				"mod(N,2) == 0",
+				"A < N/2",
+				"A+n2 > N/2",
+				"mod(10*h*(N/2-A),n2) == 0",
+				"((x0+1*h)+h*(N/2-A)/n2) - ((x0+1*h)+h/2) != 0",
+				"((x0+1*h)+h*(N/2-A)/n2) - ((x0+1*h)+N/2-A) != 0",
+				"((x0+1*h)+h*(N/2-A)/n2) - ((x0+2*h)-h*(N/2-A)/n2) != 0",
+				"((x0+1*h)+h/2) - ((x0+1*h)+N/2-A) != 0",
+				"((x0+1*h)+h/2) - ((x0+2*h)-h*(N/2-A)/n2) != 0",
+				"((x0+1*h)+N/2-A) - ((x0+2*h)-h*(N/2-A)/n2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(x0+1*h)+h*(N/2-A)/n2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(x0+1*h)+h/2}}",
+							"label": "Centre de la classe",
+							"message": "C'est le centre de la classe médiane : calcule plutôt à quelle fraction de la classe on atteint la moitié de l'effectif."
+						},
+						{
+							"answer": "{{eval:(x0+1*h)+N/2-A;d}}",
+							"label": "Amplitude oubliée",
+							"message": "Tu as ajouté un nombre d'individus à une borne : transforme-le d'abord en une part de l'amplitude de la classe."
+						},
+						{
+							"answer": "{{eval:(x0+2*h)-h*(N/2-A)/n2;d}}",
+							"label": "Compté depuis la droite",
+							"message": "Tu es parti de la borne de droite : les effectifs se cumulent depuis la gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{N}}$ : la médiane est atteinte après ${{eval:N/2}}$ valeurs.",
+					"Il y a ${{A}}$ valeurs avant la classe $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$, et ${{eval:A+n2}}$ avec elle : c'est la classe médiane.",
+					"Il manque ${{eval:N/2}}-{{A}}={{eval:N/2-A}}$ valeurs sur les ${{n2}}$ de cette classe.",
+					"${{eval:(x0+1*h)}}+\\dfrac{ {{eval:N/2-A}} }{ {{n2}} }\\times{{h}}={{eval:(x0+1*h)+h*(N/2-A)/n2;d}}$."
+				]
+			},
+			"hint": "Cherche d'abord dans quelle classe on atteint la moitié de l'effectif, puis à quelle fraction de cette classe."
+		},
+		{
+			"statement": "Voici la masse, en kilogrammes, des colis d'un entrepôt.\n\n| Classe | Effectif |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{n1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{n2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{n3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{n4}}$ |\n\nDans chaque classe, on suppose que les valeurs sont réparties uniformément.\n\nLa masse médiane est estimée à $?~\\unit{kg}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "n1",
+					"expression": "2..12"
+				},
+				{
+					"name": "n2",
+					"expression": "2..12"
+				},
+				{
+					"name": "n3",
+					"expression": "10..20"
+				},
+				{
+					"name": "n4",
+					"expression": "2..12"
+				},
+				{
+					"name": "N",
+					"expression": "eval:n1+n2+n3+n4"
+				},
+				{
+					"name": "A",
+					"expression": "eval:n1+n2"
+				}
+			],
+			"conditions": [
+				"mod(N,2) == 0",
+				"A < N/2",
+				"A+n3 > N/2",
+				"mod(10*h*(N/2-A),n3) == 0",
+				"((x0+2*h)+h*(N/2-A)/n3) - ((x0+2*h)+h/2) != 0",
+				"((x0+2*h)+h*(N/2-A)/n3) - ((x0+2*h)+N/2-A) != 0",
+				"((x0+2*h)+h*(N/2-A)/n3) - ((x0+3*h)-h*(N/2-A)/n3) != 0",
+				"((x0+2*h)+h/2) - ((x0+2*h)+N/2-A) != 0",
+				"((x0+2*h)+h/2) - ((x0+3*h)-h*(N/2-A)/n3) != 0",
+				"((x0+2*h)+N/2-A) - ((x0+3*h)-h*(N/2-A)/n3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(x0+2*h)+h*(N/2-A)/n3;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(x0+2*h)+h/2}}",
+							"label": "Centre de la classe",
+							"message": "C'est le centre de la classe médiane : calcule plutôt à quelle fraction de la classe on atteint la moitié de l'effectif."
+						},
+						{
+							"answer": "{{eval:(x0+2*h)+N/2-A;d}}",
+							"label": "Amplitude oubliée",
+							"message": "Tu as ajouté un nombre d'individus à une borne : transforme-le d'abord en une part de l'amplitude de la classe."
+						},
+						{
+							"answer": "{{eval:(x0+3*h)-h*(N/2-A)/n3;d}}",
+							"label": "Compté depuis la droite",
+							"message": "Tu es parti de la borne de droite : les effectifs se cumulent depuis la gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{N}}$ : la médiane est atteinte après ${{eval:N/2}}$ valeurs.",
+					"Il y a ${{A}}$ valeurs avant la classe $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$, et ${{eval:A+n3}}$ avec elle : c'est la classe médiane.",
+					"Il manque ${{eval:N/2}}-{{A}}={{eval:N/2-A}}$ valeurs sur les ${{n3}}$ de cette classe.",
+					"${{eval:(x0+2*h)}}+\\dfrac{ {{eval:N/2-A}} }{ {{n3}} }\\times{{h}}={{eval:(x0+2*h)+h*(N/2-A)/n3;d}}$."
+				]
+			},
+			"hint": "Cherche d'abord dans quelle classe on atteint la moitié de l'effectif, puis à quelle fraction de cette classe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "11",
+				"n2": "20",
+				"n3": "7",
+				"n4": "8",
+				"N": "46",
+				"A": "11"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Centre de la classe",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "11",
+				"n2": "20",
+				"n3": "7",
+				"n4": "8",
+				"N": "46",
+				"A": "11"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le centre de la classe médiane : calcule plutôt à quelle fraction de la classe on atteint la moitié de l'effectif."
+			}
+		},
+		{
+			"description": "Amplitude oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "11",
+				"n2": "20",
+				"n3": "7",
+				"n4": "8",
+				"N": "46",
+				"A": "11"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un nombre d'individus à une borne : transforme-le d'abord en une part de l'amplitude de la classe."
+			}
+		},
+		{
+			"description": "Compté depuis la droite",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "11",
+				"n2": "20",
+				"n3": "7",
+				"n4": "8",
+				"N": "46",
+				"A": "11"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti de la borne de droite : les effectifs se cumulent depuis la gauche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "20",
+				"n1": "4",
+				"n2": "8",
+				"n3": "16",
+				"n4": "8",
+				"N": "36",
+				"A": "12"
+			},
+			"answers": ["57.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Centre de la classe",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "20",
+				"n1": "4",
+				"n2": "8",
+				"n3": "16",
+				"n4": "8",
+				"N": "36",
+				"A": "12"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le centre de la classe médiane : calcule plutôt à quelle fraction de la classe on atteint la moitié de l'effectif."
+			}
+		},
+		{
+			"description": "Amplitude oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "20",
+				"n1": "4",
+				"n2": "8",
+				"n3": "16",
+				"n4": "8",
+				"N": "36",
+				"A": "12"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un nombre d'individus à une borne : transforme-le d'abord en une part de l'amplitude de la classe."
+			}
+		},
+		{
+			"description": "Compté depuis la droite",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "20",
+				"n1": "4",
+				"n2": "8",
+				"n3": "16",
+				"n4": "8",
+				"N": "36",
+				"A": "12"
+			},
+			"answers": ["62.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti de la borne de droite : les effectifs se cumulent depuis la gauche."
+			}
+		}
+	]
+}

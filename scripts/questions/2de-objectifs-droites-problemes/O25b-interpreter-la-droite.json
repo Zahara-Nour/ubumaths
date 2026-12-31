@@ -1,0 +1,390 @@
+{
+	"id": "2712069b-c42e-440e-a002-d49c4d710c27",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-315"
+	},
+	"title": "Représenter une situation par une droite et s'en servir : cas 2",
+	"description": "Dire ce que représentent la pente et l'ordonnée à l'origine.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite ci-dessous donne le prix d'une course de taxi, en euros, en fonction de la distance, en kilomètres.\n\n```courbe\nx: 0 ; 8\ny: 0 ; 24\ngrille: 1 ; 2\naxes: x = Distance (km) ; y = Prix (€)\nf(x) = {{m}}*x+{{p}} sur [0 ; 8]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nLa pente de cette droite donne :\n\n```choix\nmelanger: non\n- ${{m}}$ €, le prix d'un kilomètre\n- ${{p}}$ €, le prix d'un kilomètre\n- ${{p}}$ €, la somme payée au départ\n- ${{m}}$ €, la somme payée au départ\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1|2"
+				},
+				{
+					"name": "p",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombre mal lu",
+							"message": "L'interprétation est la bonne, mais pas le nombre : relis le graphique."
+						},
+						{
+							"answer": "2",
+							"label": "Ordonnée à l'origine",
+							"message": "Ça, c'est la valeur pour x = 0 : la pente dit de combien on change quand x augmente de 1."
+						},
+						{
+							"answer": "3",
+							"label": "Ordonnée à l'origine",
+							"message": "Ça, c'est la valeur pour x = 0 : la pente dit de combien on change quand x augmente de 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand la distance augmente de $1$ km, le prix augmente de ${{m}}$ € : la pente est le prix d'un kilomètre."
+				]
+			},
+			"hint": "La pente dit de combien $y$ change quand $x$ augmente de $1$ ; l'ordonnée à l'origine est la valeur de $y$ pour $x=0$."
+		},
+		{
+			"statement": "La droite ci-dessous donne le prix d'une course de taxi, en euros, en fonction de la distance, en kilomètres.\n\n```courbe\nx: 0 ; 8\ny: 0 ; 24\ngrille: 1 ; 2\naxes: x = Distance (km) ; y = Prix (€)\nf(x) = {{m}}*x+{{p}} sur [0 ; 8]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nL'ordonnée à l'origine de cette droite donne :\n\n```choix\nmelanger: non\n- ${{m}}$ €, le prix d'un kilomètre\n- ${{p}}$ €, le prix d'un kilomètre\n- ${{p}}$ €, la somme payée au départ\n- ${{m}}$ €, la somme payée au départ\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1|2"
+				},
+				{
+					"name": "p",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pente",
+							"message": "Ça, c'est ce qui change quand x augmente de 1 : l'ordonnée à l'origine est la valeur pour x = 0."
+						},
+						{
+							"answer": "1",
+							"label": "Pente",
+							"message": "Ça, c'est ce qui change quand x augmente de 1 : l'ordonnée à l'origine est la valeur pour x = 0."
+						},
+						{
+							"answer": "3",
+							"label": "Nombre mal lu",
+							"message": "L'interprétation est la bonne, mais pas le nombre : relis le graphique."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une distance de $0$ km, le prix est déjà ${{p}}$ € : c'est la somme payée au départ."
+				]
+			},
+			"hint": "La pente dit de combien $y$ change quand $x$ augmente de $1$ ; l'ordonnée à l'origine est la valeur de $y$ pour $x=0$."
+		},
+		{
+			"statement": "La droite ci-dessous donne le volume d'eau d'une cuve qui se vide, en litres, en fonction du temps, en minutes.\n\n```courbe\nx: 0 ; 10\ny: 0 ; 120\ngrille: 1 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = {{p}}-{{m}}*x sur [0 ; {{eval:p/m}}]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nLa pente de cette droite donne :\n\n```choix\nmelanger: non\n- ${{m}}$ L, le volume qui s'écoule chaque minute\n- ${{p}}$ L, le volume qui s'écoule chaque minute\n- ${{p}}$ L, le volume au départ\n- ${{m}}$ L, le volume au départ\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10|20"
+				},
+				{
+					"name": "p",
+					"expression": "60|80|100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombre mal lu",
+							"message": "L'interprétation est la bonne, mais pas le nombre : relis le graphique."
+						},
+						{
+							"answer": "2",
+							"label": "Ordonnée à l'origine",
+							"message": "Ça, c'est la valeur pour x = 0 : la pente dit de combien on change quand x augmente de 1."
+						},
+						{
+							"answer": "3",
+							"label": "Ordonnée à l'origine",
+							"message": "Ça, c'est la valeur pour x = 0 : la pente dit de combien on change quand x augmente de 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque minute, le volume baisse de ${{m}}$ L : la pente est ${{eval:-m}}$, elle donne le volume qui s'écoule chaque minute."
+				]
+			},
+			"hint": "La pente dit de combien $y$ change quand $x$ augmente de $1$ ; l'ordonnée à l'origine est la valeur de $y$ pour $x=0$."
+		},
+		{
+			"statement": "La droite ci-dessous donne le volume d'eau d'une cuve qui se vide, en litres, en fonction du temps, en minutes.\n\n```courbe\nx: 0 ; 10\ny: 0 ; 120\ngrille: 1 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = {{p}}-{{m}}*x sur [0 ; {{eval:p/m}}]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nL'ordonnée à l'origine de cette droite donne :\n\n```choix\nmelanger: non\n- ${{m}}$ L, le volume qui s'écoule chaque minute\n- ${{p}}$ L, le volume qui s'écoule chaque minute\n- ${{p}}$ L, le volume au départ\n- ${{m}}$ L, le volume au départ\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10|20"
+				},
+				{
+					"name": "p",
+					"expression": "60|80|100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pente",
+							"message": "Ça, c'est ce qui change quand x augmente de 1 : l'ordonnée à l'origine est la valeur pour x = 0."
+						},
+						{
+							"answer": "1",
+							"label": "Pente",
+							"message": "Ça, c'est ce qui change quand x augmente de 1 : l'ordonnée à l'origine est la valeur pour x = 0."
+						},
+						{
+							"answer": "3",
+							"label": "Nombre mal lu",
+							"message": "L'interprétation est la bonne, mais pas le nombre : relis le graphique."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Au temps $0$, la cuve contient ${{p}}$ L : c'est le volume au départ."]
+			},
+			"hint": "La pente dit de combien $y$ change quand $x$ augmente de $1$ ; l'ordonnée à l'origine est la valeur de $y$ pour $x=0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre mal lu",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'interprétation est la bonne, mais pas le nombre : relis le graphique."
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est la valeur pour x = 0 : la pente dit de combien on change quand x augmente de 1."
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est la valeur pour x = 0 : la pente dit de combien on change quand x augmente de 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"p": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"p": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est ce qui change quand x augmente de 1 : l'ordonnée à l'origine est la valeur pour x = 0."
+			}
+		},
+		{
+			"description": "Pente",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"p": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est ce qui change quand x augmente de 1 : l'ordonnée à l'origine est la valeur pour x = 0."
+			}
+		},
+		{
+			"description": "Nombre mal lu",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"p": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'interprétation est la bonne, mais pas le nombre : relis le graphique."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"p": "80"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre mal lu",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"p": "80"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'interprétation est la bonne, mais pas le nombre : relis le graphique."
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"p": "80"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est la valeur pour x = 0 : la pente dit de combien on change quand x augmente de 1."
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"p": "80"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est la valeur pour x = 0 : la pente dit de combien on change quand x augmente de 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "10",
+				"p": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente",
+			"variationIndex": 3,
+			"variables": {
+				"m": "10",
+				"p": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est ce qui change quand x augmente de 1 : l'ordonnée à l'origine est la valeur pour x = 0."
+			}
+		},
+		{
+			"description": "Pente",
+			"variationIndex": 3,
+			"variables": {
+				"m": "10",
+				"p": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est ce qui change quand x augmente de 1 : l'ordonnée à l'origine est la valeur pour x = 0."
+			}
+		},
+		{
+			"description": "Nombre mal lu",
+			"variationIndex": 3,
+			"variables": {
+				"m": "10",
+				"p": "60"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'interprétation est la bonne, mais pas le nombre : relis le graphique."
+			}
+		}
+	]
+}

@@ -1,0 +1,981 @@
+{
+	"id": "fb1351d7-2309-4a2b-bd16-d37917ec1a88",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré",
+		"point": "2-280"
+	},
+	"title": "Résoudre une inéquation ax + b < cx + d : cas 2",
+	"description": "Des x dans les deux membres.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x{{b;+}}< {{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c-t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "d != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:(d-b)/(a-c)}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:(d-b)/(a-c)}}[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "[{{eval:(d-b)/(a-c)}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]{{eval:(d+b)/(a-c)}};+\\infty[",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x< {{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$, négatif : le sens change. $x> {{eval:(d-b)/(a-c)}}$.",
+					"$S=\\left]{{eval:(d-b)/(a-c)}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}\\leqslant {{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c-t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "d != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:(d-b)/(a-c)}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:(d-b)/(a-c)}}]",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "]{{eval:(d-b)/(a-c)}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "[{{eval:(d+b)/(a-c)}};+\\infty[",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x\\leqslant {{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$, négatif : le sens change. $x\\geqslant {{eval:(d-b)/(a-c)}}$.",
+					"$S=\\left[{{eval:(d-b)/(a-c)}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}> {{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c-t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "d != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:(d-b)/(a-c)}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:(d-b)/(a-c)}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(d-b)/(a-c)}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:(d+b)/(a-c)}}[",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x> {{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$, négatif : le sens change. $x< {{eval:(d-b)/(a-c)}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:(d-b)/(a-c)}}\\right[$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}\\geqslant {{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c-t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "d != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:(d-b)/(a-c)}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:(d-b)/(a-c)}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(d-b)/(a-c)}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:(d+b)/(a-c)}}]",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x\\geqslant {{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$, négatif : le sens change. $x\\leqslant {{eval:(d-b)/(a-c)}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:(d-b)/(a-c)}}\\right]$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}< {{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c+t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "d != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:(d-b)/(a-c)}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:(d-b)/(a-c)}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(d-b)/(a-c)}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:(d+b)/(a-c)}}[",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x< {{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$, positif : le sens ne change pas. $x< {{eval:(d-b)/(a-c)}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:(d-b)/(a-c)}}\\right[$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}\\leqslant {{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c+t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "d != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:(d-b)/(a-c)}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:(d-b)/(a-c)}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(d-b)/(a-c)}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:(d+b)/(a-c)}}]",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x\\leqslant {{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$, positif : le sens ne change pas. $x\\leqslant {{eval:(d-b)/(a-c)}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:(d-b)/(a-c)}}\\right]$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}> {{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c+t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "d != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:(d-b)/(a-c)}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:(d-b)/(a-c)}}[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "[{{eval:(d-b)/(a-c)}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]{{eval:(d+b)/(a-c)}};+\\infty[",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x> {{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$, positif : le sens ne change pas. $x> {{eval:(d-b)/(a-c)}}$.",
+					"$S=\\left]{{eval:(d-b)/(a-c)}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}\\geqslant {{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c+t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "d != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:(d-b)/(a-c)}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:(d-b)/(a-c)}}]",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]{{eval:(d-b)/(a-c)}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "[{{eval:(d+b)/(a-c)}};+\\infty[",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x\\geqslant {{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$, positif : le sens ne change pas. $x\\geqslant {{eval:(d-b)/(a-c)}}$.",
+					"$S=\\left[{{eval:(d-b)/(a-c)}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["[-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["[-3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["[-\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{7}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 3,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["[-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 3,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 3,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{7}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 4,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 4,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 4,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]-\\infty;\\frac{7}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 5,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 5,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 5,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]-\\infty;\\frac{7}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["[3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 7,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 7,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 7,
+			"variables": {
+				"c": "5",
+				"t": "3",
+				"b": "-1",
+				"d": "8",
+				"a": "8"
+			},
+			"answers": ["[\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		}
+	]
+}

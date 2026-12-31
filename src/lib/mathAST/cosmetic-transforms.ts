@@ -13,7 +13,7 @@
  * @module mathAST/cosmetic-transforms
  */
 
-import type { MathNode } from './types';
+import type { FunctionNode, MathNode } from './types';
 import {
 	number,
 	opposite,
@@ -670,6 +670,53 @@ export function unifyEulerNotationAST(ast: MathNode): MathNode {
 	});
 }
 
+/** Fonctions dont la puissance s'écrit de trois façons (`\sin^3(x)`, `(\sin x)^3`, `\sin(x)^3`) */
+const POWER_NOTATION_FUNCTIONS: ReadonlySet<string> = new Set([
+	'sin',
+	'cos',
+	'tan',
+	'ln',
+	'log',
+	'exp'
+]);
+
+function isPowerNotationFunction(node: MathNode): node is FunctionNode {
+	return node.type === 'function' && POWER_NOTATION_FUNCTIONS.has(node.name);
+}
+
+/** Exposant −1 : `\sin^{-1}` peut dire arcsin, jamais réuni à `(\sin x)^{-1}` */
+function isMinusOne(node: MathNode): boolean {
+	return isOpposite(node) && isNumber(node.operand) && node.operand.value === '1';
+}
+
+/**
+ * Une seule écriture de la puissance d'une fonction pour comparer les formes :
+ * `\sin^3(x)` et `(\sin x)^3` deviennent `\sin(x)^3`. Ce sont des notations, pas des
+ * formes : aucune pénalité, et les parenthèses de `(\sin x)^3` ne sont pas inutiles
+ * (sans elles, on lirait sin(x³)) ; décision de David du 2026-12-31, écart V437. Des
+ * parenthèses en double (`((\sin x))^3`) restent signalées par `brackets`. Placée
+ * AVANT `unifyEulerNotationAST`, qui ne lit pas la puissance portée par `\exp`.
+ */
+function unifyFunctionPowerNotationAST(ast: MathNode): MathNode {
+	return mapNode(ast, (node) => {
+		if (isPowerNotationFunction(node) && node.power && !isMinusOne(node.power)) {
+			const { power, ...bare } = node;
+			return superscript(bare, power);
+		}
+		if (
+			node.type === 'superscript' &&
+			!isMinusOne(node.superscript) &&
+			node.base.type === 'delimiter' &&
+			node.base.delimiters === 'parentheses' &&
+			isPowerNotationFunction(node.base.content) &&
+			!node.base.content.power
+		) {
+			return superscript(node.base.content, node.superscript, node.metadata);
+		}
+		return node;
+	});
+}
+
 /**
  * `+\infty` et `\infty` sont la même écriture : le `+` devant l'infini est la
  * notation standard du lycée, pas un signe superflu (sonde du 2026-10-04 :
@@ -1215,6 +1262,7 @@ function unifyAbsoluteOppositeAST(ast: MathNode): MathNode {
 function buildASTPipeline(options: CheckFormOptions = {}): TransformerStep[] {
 	return [
 		{ transform: unifySegmentNotationAST, constraintId: null }, // notation, pas forme
+		{ transform: unifyFunctionPowerNotationAST, constraintId: null }, // notation, pas forme
 		{ transform: unifyEulerNotationAST, constraintId: null }, // notation, pas forme
 		{ transform: unifyInfinityNotationAST, constraintId: null }, // notation, pas forme
 		{ transform: unifyPiAngleNotationAST, constraintId: null }, // notation, pas forme

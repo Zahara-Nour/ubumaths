@@ -41,7 +41,8 @@
 							"label": "Cosinus et sinus échangés",
 							"message": "C'est le sinus de $\\dfrac{\\pi}{ {{k}} }$ : on demande le cosinus."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -79,7 +80,8 @@
 							"label": "Cosinus et sinus échangés",
 							"message": "C'est le cosinus de $\\dfrac{\\pi}{ {{k}} }$ : on demande le sinus."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -166,6 +168,30 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est le cosinus de $\\dfrac{\\pi}{ 3 }$ : on demande le sinus."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "-5"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"b": "-6"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

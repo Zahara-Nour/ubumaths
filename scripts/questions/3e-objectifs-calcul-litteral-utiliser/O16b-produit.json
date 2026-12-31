@@ -1,0 +1,119 @@
+{
+	"id": "844cada9-8f8f-4a06-b137-618d37074aa5",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-016"
+	},
+	"title": "Calculer sans calculatrice avec une identité remarquable : cas 2 (3e)",
+	"description": "Produit de deux nombres autour d'un nombre rond.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Calcule sans calculatrice, avec une identité remarquable.\n\n$${{eval:A+b}}\\times{{eval:A-b}}=?$$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "30|40|50|60|100"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:A^2-b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A^2+b^2}}",
+							"label": "Erreur de signe",
+							"message": "Le second carré se soustrait."
+						},
+						{
+							"answer": "{{eval:A^2-b}}",
+							"label": "Second nombre non élevé au carré",
+							"message": "On soustrait le carré du petit nombre."
+						},
+						{
+							"answer": "{{eval:A^2}}",
+							"label": "Second carré oublié",
+							"message": "Il manque le carré du petit nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:A+b}}={{A}}+{{b}}$ et ${{eval:A-b}}={{A}}-{{b}}$.",
+					"Le produit vaut ${{A}}^2-{{b}}^2={{eval:A^2}}-{{eval:b^2}}={{eval:A^2-b^2}}$."
+				]
+			},
+			"hint": "Quel nombre rond est juste au milieu des deux facteurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"A": "50",
+				"b": "2"
+			},
+			"answers": ["2496"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"A": "50",
+				"b": "2"
+			},
+			"answers": ["2504"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second carré se soustrait."
+			}
+		},
+		{
+			"description": "Second nombre non élevé au carré",
+			"variationIndex": 0,
+			"variables": {
+				"A": "50",
+				"b": "2"
+			},
+			"answers": ["2498"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait le carré du petit nombre."
+			}
+		},
+		{
+			"description": "Second carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "50",
+				"b": "2"
+			},
+			"answers": ["2500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le carré du petit nombre."
+			}
+		}
+	]
+}

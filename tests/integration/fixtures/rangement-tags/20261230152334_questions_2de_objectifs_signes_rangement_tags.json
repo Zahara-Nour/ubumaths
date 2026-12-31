@@ -1,0 +1,340 @@
+{
+	"migration": "supabase/migrations/20261230152334_questions_2de_objectifs_signes_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "22633ea2-cc82-4192-80b1-62ad7424b501",
+			"title": "Dresser le tableau de signes d'une expression du premier degré : cas 1",
+			"fichier": "2de-objectifs-signes-dresser/O1a-signe-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "variations et signe",
+			"points": ["2-328"]
+		},
+		{
+			"id": "bf68d833-d561-4bd9-927f-635ff1b5a2db",
+			"title": "Dresser le tableau de signes d'une expression du premier degré : cas 2",
+			"fichier": "2de-objectifs-signes-dresser/O1b-signe-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "variations et signe",
+			"points": ["2-328"]
+		},
+		{
+			"id": "c5f23db6-c8f0-4d26-9856-a48bfc0bdad5",
+			"title": "Donner le signe d'un produit ou d'un quotient pour une valeur de x : cas 1",
+			"fichier": "2de-objectifs-signes-dresser/O2a-signe-valeur.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-268"]
+		},
+		{
+			"id": "52fc84de-7a28-441d-b126-8165eadd6062",
+			"title": "Donner le signe d'un produit ou d'un quotient pour une valeur de x : cas 2",
+			"fichier": "2de-objectifs-signes-dresser/O2b-signe-valeur.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-426"]
+		},
+		{
+			"id": "8a86a556-208f-493b-973d-e5dac0aee5c9",
+			"title": "Dresser le tableau de signes d'un produit : cas 1",
+			"fichier": "2de-objectifs-signes-dresser/O3a-tableau-produit.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-330"]
+		},
+		{
+			"id": "e0d75ac5-11d1-4b25-be99-4b33c0481046",
+			"title": "Dresser le tableau de signes d'un produit : cas 2",
+			"fichier": "2de-objectifs-signes-dresser/O3b-tableau-produit.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-330"]
+		},
+		{
+			"id": "45f1e162-26b8-4a72-b249-548b6b5c5dc1",
+			"title": "Dresser le tableau de signes d'un produit de trois facteurs : cas 1",
+			"fichier": "2de-objectifs-signes-dresser/O4a-nombre-devant.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-330"]
+		},
+		{
+			"id": "0b1a38ef-0592-41e1-80fd-4489ce1979a0",
+			"title": "Dresser le tableau de signes d'un produit de trois facteurs : cas 2",
+			"fichier": "2de-objectifs-signes-dresser/O4b-carre.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-330"]
+		},
+		{
+			"id": "927fa56a-e002-4476-89cc-46b55b6c5261",
+			"title": "Factoriser pour dresser un tableau de signes : cas 1",
+			"fichier": "2de-objectifs-signes-dresser/O5a-difference-de-carres.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-330"]
+		},
+		{
+			"id": "7e83f1d4-994a-4fec-9c10-723f07305723",
+			"title": "Factoriser pour dresser un tableau de signes : cas 2",
+			"fichier": "2de-objectifs-signes-dresser/O5b-facteur-commun.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-330"]
+		},
+		{
+			"id": "419520a7-db82-4d2a-8a3a-c5809fdc9a30",
+			"title": "Dresser le tableau de signes d'un quotient : cas 1",
+			"fichier": "2de-objectifs-signes-dresser/O6a-tableau-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-446"]
+		},
+		{
+			"id": "39092ca3-9c14-416c-a9d9-be676bf4e25a",
+			"title": "Dresser le tableau de signes d'un quotient : cas 2",
+			"fichier": "2de-objectifs-signes-dresser/O6b-numerateur-constant.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-446"]
+		},
+		{
+			"id": "04ef804e-dd99-4049-911a-198d61d44483",
+			"title": "Retrouver l'expression qui correspond à un tableau de signes : cas 1",
+			"fichier": "2de-objectifs-signes-dresser/O7a-retrouver-expression.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-330"]
+		},
+		{
+			"id": "1944eb70-0df5-4cdc-bea4-e68f637ae36b",
+			"title": "Retrouver l'expression qui correspond à un tableau de signes : cas 2",
+			"fichier": "2de-objectifs-signes-dresser/O7b-retrouver-expression.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-446"]
+		},
+		{
+			"id": "775d2f03-05b4-44bb-8870-2a932bdeec72",
+			"title": "Résoudre une inéquation avec un carré ou trois facteurs : cas 1",
+			"fichier": "2de-objectifs-signes-produit/O10a-carre.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "4843464c-d747-4fe0-a61b-a0aa9f9cce84",
+			"title": "Résoudre une inéquation avec un carré ou trois facteurs : cas 2",
+			"fichier": "2de-objectifs-signes-produit/O10b-trois-facteurs.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "09857a23-396a-4881-aadf-c723b3d6b11e",
+			"title": "Résoudre une inéquation en factorisant : cas 1",
+			"fichier": "2de-objectifs-signes-produit/O11a-x-en-facteur.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "4642029c-51ad-4999-be1d-89e927e29ed7",
+			"title": "Résoudre une inéquation en factorisant : cas 2",
+			"fichier": "2de-objectifs-signes-produit/O11b-parenthese-en-facteur.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "2933b207-49fd-47ba-b97d-e60773c5f3f8",
+			"title": "Résoudre une inéquation en factorisant : cas 3",
+			"fichier": "2de-objectifs-signes-produit/O11c-difference-de-carres.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "93f8e761-980b-4a8b-ab4f-e25580c5b02d",
+			"title": "Résoudre un problème avec une inéquation à factoriser",
+			"fichier": "2de-objectifs-signes-produit/O12a-probleme-a-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "4e309a58-8a07-48ac-8511-f32a42d4360e",
+			"title": "Lire les solutions dans un tableau de signes : cas 1",
+			"fichier": "2de-objectifs-signes-produit/O8a-lire-tableau.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "77ee8bf8-2a6a-4a57-834b-d6031d1ab08f",
+			"title": "Lire les solutions dans un tableau de signes : cas 2",
+			"fichier": "2de-objectifs-signes-produit/O8b-lire-tableau.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-451"]
+		},
+		{
+			"id": "ca9ada6d-13bd-4e49-ab36-489cbc492e26",
+			"title": "Résoudre une inéquation produit : cas 1",
+			"fichier": "2de-objectifs-signes-produit/O9a-un-intervalle.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "31bcbd6d-e037-42a7-a1f7-be5ea2615ac3",
+			"title": "Résoudre une inéquation produit : cas 2",
+			"fichier": "2de-objectifs-signes-produit/O9b-reunion.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "a4666289-25e6-4b49-ba65-a0f2bcaf043c",
+			"title": "Résoudre une équation avec un quotient nul : cas 1",
+			"fichier": "2de-objectifs-signes-quotient/O14a-quotient-nul.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "équation quotient",
+			"points": ["2-269"]
+		},
+		{
+			"id": "6ab55c33-168d-428c-aa77-c82369eedb62",
+			"title": "Résoudre une équation avec un quotient nul : cas 2",
+			"fichier": "2de-objectifs-signes-quotient/O14b-quotient-nul.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "équation quotient",
+			"points": ["2-269"]
+		},
+		{
+			"id": "1e18fa87-3940-4802-9141-10168e4e0bf2",
+			"title": "Résoudre une équation avec un quotient : cas 1",
+			"fichier": "2de-objectifs-signes-quotient/O15a-quotient-nombre.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "équation quotient",
+			"points": ["2-269"]
+		},
+		{
+			"id": "5e6540b4-9cb3-46ce-a781-9987309ed64b",
+			"title": "Résoudre une équation avec un quotient : cas 2",
+			"fichier": "2de-objectifs-signes-quotient/O15b-deux-quotients.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "équation quotient",
+			"points": ["2-269"]
+		},
+		{
+			"id": "68106624-7a7e-4616-8b75-2a33eb7c8858",
+			"title": "Résoudre une inéquation quotient : cas 1",
+			"fichier": "2de-objectifs-signes-quotient/O16a-un-intervalle.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-451"]
+		},
+		{
+			"id": "d3101300-896f-4dee-b3c7-56e09c4fd58b",
+			"title": "Résoudre une inéquation quotient : cas 2",
+			"fichier": "2de-objectifs-signes-quotient/O16b-reunion.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-451"]
+		},
+		{
+			"id": "ac9b5d46-a70e-4e44-aeaa-29a2ab37ff6b",
+			"title": "Résoudre une inéquation avec un quotient et un nombre : cas 1",
+			"fichier": "2de-objectifs-signes-quotient/O17a-numerateur-en-x.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-451"]
+		},
+		{
+			"id": "601c3e76-951a-4143-9520-97f3a24ee4ed",
+			"title": "Résoudre une inéquation avec un quotient et un nombre : cas 2",
+			"fichier": "2de-objectifs-signes-quotient/O17b-numerateur-constant.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-451"]
+		},
+		{
+			"id": "e658bd47-f0b3-4e3f-bc93-ea23fa63c1bc",
+			"title": "Résoudre un problème avec une inéquation quotient à écrire",
+			"fichier": "2de-objectifs-signes-quotient/O18a-probleme-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-451"]
+		},
+		{
+			"id": "40a67d9b-1bf7-4dcd-b5fa-4d389ae2a395",
+			"title": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 1",
+			"fichier": "2de-objectifs-signes-quotient/O19a-premiere-etape.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "c8b43429-0c6f-4eff-ad91-2f5f11843878",
+			"title": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 2",
+			"fichier": "2de-objectifs-signes-quotient/O19b-premiere-etape.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "008a45e4-8b6e-404f-a8b5-43b3c0463f9d",
+			"title": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 3",
+			"fichier": "2de-objectifs-signes-quotient/O19c-premiere-etape.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-451"]
+		},
+		{
+			"id": "9ecda0a1-f95f-4aa9-bfc9-2d86410a5d9e",
+			"title": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 4",
+			"fichier": "2de-objectifs-signes-quotient/O19d-premiere-etape.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "équation quotient",
+			"points": ["2-269"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,352 @@
+{
+	"id": "68efae3b-f6dd-4c78-a093-6a9b11c6e457",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Estimer une valeur après un changement de variable : cas 1",
+	"description": "Ajustement de ln(y) : calculer z, puis revenir à y.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On a relevé le nombre $y$ de bactéries (en milliers) au bout de $x$ heures. On pose $z=\\ln(y)$. La calculatrice donne l'ajustement $z={{eval:A/100;d}}x{{if:B>0|+|-}}{{eval:abs(B)/100;d}}$.\n\nAu bout de ${{g}}$ heures, on estime le nombre de bactéries à $?$ milliers (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "21..49"
+				},
+				{
+					"name": "B",
+					"expression": "111..249"
+				},
+				{
+					"name": "g",
+					"expression": "6..12"
+				}
+			],
+			"conditions": [
+				"mod(A,10) != 0",
+				"exp(A*g/100+B/100) > 15",
+				"exp(A*g/100+B/100) < 999",
+				"abs(exp(A*g/100+B/100)-round(exp(A*g/100+B/100))) < 0.45",
+				"(round(A*g/100+B/100)) != (round(exp(A*g/100)))",
+				"(round(exp(A*g/100))) != (round(exp(A/100)*g+exp(B/100)))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(exp(A*g/100+B/100))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(A*g/100+B/100)}}",
+							"label": "z au lieu de y",
+							"message": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+						},
+						{
+							"answer": "{{eval:round(exp(A*g/100))}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié le terme constant dans l'exposant."
+						},
+						{
+							"answer": "{{eval:round(exp(A/100)*g+exp(B/100))}}",
+							"label": "Exponentielle de chaque nombre",
+							"message": "Calcule d'abord $z$, puis prends l'exponentielle du résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{g}}$ : $z={{eval:A/100;d}}\\times{{g}}{{if:B>0|+|-}}{{eval:abs(B)/100;d}}={{eval:A*g/100+B/100;d}}$.",
+					"Puisque $z=\\ln(y)$, on a $y=\\mathrm{e}^{ {{eval:A*g/100+B/100;d}} }\\approx{{eval:round(exp(A*g/100+B/100))}}$."
+				]
+			},
+			"hint": "Calcule d'abord $z$. Comment revenir ensuite de $z=\\ln(y)$ à $y$ ?"
+		},
+		{
+			"statement": "On a relevé la concentration $y$ d'un médicament dans le sang (en mg/L) au bout de $x$ heures. On pose $z=\\ln(y)$. La calculatrice donne l'ajustement $z={{eval:A/100;d}}x{{if:B>0|+|-}}{{eval:abs(B)/100;d}}$.\n\nAu bout de ${{g}}$ heures, on estime la concentration à $?$ mg/L (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "-29..-11"
+				},
+				{
+					"name": "B",
+					"expression": "421..519"
+				},
+				{
+					"name": "g",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [
+				"mod(A,10) != 0",
+				"exp(A*g/100+B/100) > 15",
+				"exp(A*g/100+B/100) < 999",
+				"abs(exp(A*g/100+B/100)-round(exp(A*g/100+B/100))) < 0.45"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(exp(A*g/100+B/100))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(A*g/100+B/100)}}",
+							"label": "z au lieu de y",
+							"message": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+						},
+						{
+							"answer": "{{eval:round(exp(A*g/100))}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié le terme constant dans l'exposant."
+						},
+						{
+							"answer": "{{eval:round(exp(A/100)*g+exp(B/100))}}",
+							"label": "Exponentielle de chaque nombre",
+							"message": "Calcule d'abord $z$, puis prends l'exponentielle du résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{g}}$ : $z={{eval:A/100;d}}\\times{{g}}{{if:B>0|+|-}}{{eval:abs(B)/100;d}}={{eval:A*g/100+B/100;d}}$.",
+					"Puisque $z=\\ln(y)$, on a $y=\\mathrm{e}^{ {{eval:A*g/100+B/100;d}} }\\approx{{eval:round(exp(A*g/100+B/100))}}$."
+				]
+			},
+			"hint": "Calcule d'abord $z$. Comment revenir ensuite de $z=\\ln(y)$ à $y$ ?"
+		},
+		{
+			"statement": "On a relevé le nombre $y$ d'abonnés d'une chaîne (en milliers) au bout de $x$ mois. On pose $z=\\ln(y)$. La calculatrice donne l'ajustement $z={{eval:A/100;d}}x{{if:B>0|+|-}}{{eval:abs(B)/100;d}}$.\n\nAu bout de ${{g}}$ mois, on estime le nombre d'abonnés à $?$ milliers (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..29"
+				},
+				{
+					"name": "B",
+					"expression": "151..289"
+				},
+				{
+					"name": "g",
+					"expression": "8..15"
+				}
+			],
+			"conditions": [
+				"mod(A,10) != 0",
+				"exp(A*g/100+B/100) > 15",
+				"exp(A*g/100+B/100) < 999",
+				"abs(exp(A*g/100+B/100)-round(exp(A*g/100+B/100))) < 0.45",
+				"(round(A*g/100+B/100)) != (round(exp(A*g/100)))",
+				"(round(exp(A*g/100))) != (round(exp(A/100)*g+exp(B/100)))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(exp(A*g/100+B/100))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(A*g/100+B/100)}}",
+							"label": "z au lieu de y",
+							"message": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+						},
+						{
+							"answer": "{{eval:round(exp(A*g/100))}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié le terme constant dans l'exposant."
+						},
+						{
+							"answer": "{{eval:round(exp(A/100)*g+exp(B/100))}}",
+							"label": "Exponentielle de chaque nombre",
+							"message": "Calcule d'abord $z$, puis prends l'exponentielle du résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{g}}$ : $z={{eval:A/100;d}}\\times{{g}}{{if:B>0|+|-}}{{eval:abs(B)/100;d}}={{eval:A*g/100+B/100;d}}$.",
+					"Puisque $z=\\ln(y)$, on a $y=\\mathrm{e}^{ {{eval:A*g/100+B/100;d}} }\\approx{{eval:round(exp(A*g/100+B/100))}}$."
+				]
+			},
+			"hint": "Calcule d'abord $z$. Comment revenir ensuite de $z=\\ln(y)$ à $y$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"A": "47",
+				"B": "163",
+				"g": "9"
+			},
+			"answers": ["351"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "z au lieu de y",
+			"variationIndex": 0,
+			"variables": {
+				"A": "47",
+				"B": "163",
+				"g": "9"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "47",
+				"B": "163",
+				"g": "9"
+			},
+			"answers": ["69"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant dans l'exposant."
+			}
+		},
+		{
+			"description": "Exponentielle de chaque nombre",
+			"variationIndex": 0,
+			"variables": {
+				"A": "47",
+				"B": "163",
+				"g": "9"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord $z$, puis prends l'exponentielle du résultat."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-13",
+				"B": "477",
+				"g": "9"
+			},
+			"answers": ["37"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "z au lieu de y",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-13",
+				"B": "477",
+				"g": "9"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-13",
+				"B": "477",
+				"g": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant dans l'exposant."
+			}
+		},
+		{
+			"description": "Exponentielle de chaque nombre",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-13",
+				"B": "477",
+				"g": "9"
+			},
+			"answers": ["126"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord $z$, puis prends l'exponentielle du résultat."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"A": "28",
+				"B": "224",
+				"g": "14"
+			},
+			"answers": ["473"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "z au lieu de y",
+			"variationIndex": 2,
+			"variables": {
+				"A": "28",
+				"B": "224",
+				"g": "14"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $z$, c'est-à-dire $\\ln(y)$ : il reste à revenir à $y$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 2,
+			"variables": {
+				"A": "28",
+				"B": "224",
+				"g": "14"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant dans l'exposant."
+			}
+		},
+		{
+			"description": "Exponentielle de chaque nombre",
+			"variationIndex": 2,
+			"variables": {
+				"A": "28",
+				"B": "224",
+				"g": "14"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord $z$, puis prends l'exponentielle du résultat."
+			}
+		}
+	]
+}

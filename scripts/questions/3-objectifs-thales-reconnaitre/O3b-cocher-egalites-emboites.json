@@ -1,0 +1,312 @@
+{
+	"id": "9bcd4fb8-8199-4175-859f-ccc907364c73",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-059"
+	},
+	"title": "Écrire l'égalité de Thalès, triangles emboîtés : cas 2",
+	"description": "Égalités justes à cocher.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points $M$ et $N$ sont sur les segments $[AB]$ et $[AC]$ tracés ci-dessous. Les droites $(MN)$ et $(BC)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 5.6, etiquette=\"gauche\")\nB = point(9, 5, etiquette=\"droite\")\nC = point(6.2, 1, etiquette=\"bas\")\nM = point(1 + (0.6)*(8), 5.6 + (0.6)*(-0.6), etiquette=\"haut\")\nN = point(1 + (0.6)*(5.2), 5.6 + (0.6)*(-4.6), etiquette=\"bas-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\nD'après le théorème de Thalès :\n\n```choix\nplusieurs: oui\n- $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$\n- $\\dfrac{AB}{AM} = \\dfrac{AC}{AN}$\n- $\\dfrac{AM}{MB} = \\dfrac{MN}{BC}$\n- $\\dfrac{AN}{AC} = \\dfrac{BC}{MN}$\n- $\\dfrac{AM}{AC} = \\dfrac{AN}{AB}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Morceau pris pour un côté",
+							"message": "MB n'est pas un côté du triangle ABC : c'est AB qui correspond à AM."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient retourné",
+							"message": "Un des quotients est à l'envers : à gauche, le côté de AMN est en haut ; à droite, il est en bas."
+						},
+						{
+							"answer": "4",
+							"label": "Côtés échangés",
+							"message": "AM et AC ne se correspondent pas : ils ne sont pas sur la même droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le théorème de Thalès donne $\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}$. On peut aussi retourner tous les quotients : $\\dfrac{AB}{AM} = \\dfrac{AC}{AN} = \\dfrac{BC}{MN}$.",
+					"Parmi les propositions, $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$ et $\\dfrac{AB}{AM} = \\dfrac{AC}{AN}$ sont donc justes."
+				]
+			},
+			"hint": "Écris d'abord les trois quotients avec les côtés de $AMN$ en haut et ceux de $ABC$ en bas, puis compare."
+		},
+		{
+			"statement": "Les points $U$ et $V$ sont sur les segments $[RS]$ et $[RT]$ tracés ci-dessous. Les droites $(UV)$ et $(ST)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle RST, U sur [RS], V sur [RT], segment [UV].\n---\nR = point(9, 1.2, etiquette=\"droite\")\nS = point(1, 1.6, etiquette=\"gauche\")\nT = point(3.6, 5.8, etiquette=\"haut\")\nU = point(9 + (0.6)*(-8), 1.2 + (0.6)*(0.4), etiquette=\"bas\")\nV = point(9 + (0.6)*(-5.4), 1.2 + (0.6)*(4.6), etiquette=\"haut-droite\")\nsegment(R, S)\nsegment(R, T)\nsegment(S, T)\nsegment(U, V)\n```\n\nD'après le théorème de Thalès :\n\n```choix\nplusieurs: oui\n- $\\dfrac{RV}{RT} = \\dfrac{UV}{ST}$\n- $\\dfrac{RT}{RV} = \\dfrac{RS}{RU}$\n- $\\dfrac{RV}{VT} = \\dfrac{UV}{ST}$\n- $\\dfrac{RU}{RS} = \\dfrac{ST}{UV}$\n- $\\dfrac{RV}{RS} = \\dfrac{RU}{RT}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Morceau pris pour un côté",
+							"message": "VT n'est pas un côté du triangle RST : c'est RT qui correspond à RV."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient retourné",
+							"message": "Un des quotients est à l'envers : à gauche, le côté de RUV est en haut ; à droite, il est en bas."
+						},
+						{
+							"answer": "4",
+							"label": "Côtés échangés",
+							"message": "RV et RS ne se correspondent pas : ils ne sont pas sur la même droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le théorème de Thalès donne $\\dfrac{RU}{RS} = \\dfrac{RV}{RT} = \\dfrac{UV}{ST}$. On peut aussi retourner tous les quotients : $\\dfrac{RS}{RU} = \\dfrac{RT}{RV} = \\dfrac{ST}{UV}$.",
+					"Parmi les propositions, $\\dfrac{RV}{RT} = \\dfrac{UV}{ST}$ et $\\dfrac{RT}{RV} = \\dfrac{RS}{RU}$ sont donc justes."
+				]
+			},
+			"hint": "Écris d'abord les trois quotients avec les côtés de $RUV$ en haut et ceux de $RST$ en bas, puis compare."
+		},
+		{
+			"statement": "Les points $F$ et $G$ sont sur les segments $[OK]$ et $[OL]$ tracés ci-dessous. Les droites $(FG)$ et $(KL)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle OKL, F sur [OK], G sur [OL], segment [FG].\n---\nO = point(1, 1, etiquette=\"gauche\")\nK = point(9, 1.6, etiquette=\"droite\")\nL = point(6.2, 5.6, etiquette=\"haut\")\nF = point(1 + (0.6)*(8), 1 + (0.6)*(0.6), etiquette=\"bas\")\nG = point(1 + (0.6)*(5.2), 1 + (0.6)*(4.6), etiquette=\"haut-gauche\")\nsegment(O, K)\nsegment(O, L)\nsegment(K, L)\nsegment(F, G)\n```\n\nD'après le théorème de Thalès :\n\n```choix\nplusieurs: oui\n- $\\dfrac{OF}{OK} = \\dfrac{FG}{KL}$\n- $\\dfrac{OK}{OF} = \\dfrac{OL}{OG}$\n- $\\dfrac{OF}{FK} = \\dfrac{FG}{KL}$\n- $\\dfrac{OG}{OL} = \\dfrac{KL}{FG}$\n- $\\dfrac{OF}{OL} = \\dfrac{OG}{OK}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Morceau pris pour un côté",
+							"message": "FK n'est pas un côté du triangle OKL : c'est OK qui correspond à OF."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient retourné",
+							"message": "Un des quotients est à l'envers : à gauche, le côté de OFG est en haut ; à droite, il est en bas."
+						},
+						{
+							"answer": "4",
+							"label": "Côtés échangés",
+							"message": "OF et OL ne se correspondent pas : ils ne sont pas sur la même droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le théorème de Thalès donne $\\dfrac{OF}{OK} = \\dfrac{OG}{OL} = \\dfrac{FG}{KL}$. On peut aussi retourner tous les quotients : $\\dfrac{OK}{OF} = \\dfrac{OL}{OG} = \\dfrac{KL}{FG}$.",
+					"Parmi les propositions, $\\dfrac{OF}{OK} = \\dfrac{FG}{KL}$ et $\\dfrac{OK}{OF} = \\dfrac{OL}{OG}$ sont donc justes."
+				]
+			},
+			"hint": "Écris d'abord les trois quotients avec les côtés de $OFG$ en haut et ceux de $OKL$ en bas, puis compare."
+		},
+		{
+			"statement": "Les points $H$ et $J$ sont sur les segments $[DA]$ et $[DC]$ tracés ci-dessous. Les droites $(HJ)$ et $(AC)$ sont parallèles.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle DAC, H sur [DA], J sur [DC], segment [HJ].\n---\nD = point(5, 5.8, etiquette=\"haut\")\nA = point(1.2, 1, etiquette=\"bas-gauche\")\nC = point(8.8, 1.6, etiquette=\"droite\")\nH = point(5 + (0.6)*(-3.8), 5.8 + (0.6)*(-4.8), etiquette=\"haut-gauche\")\nJ = point(5 + (0.6)*(3.8), 5.8 + (0.6)*(-4.2), etiquette=\"haut-droite\")\nsegment(D, A)\nsegment(D, C)\nsegment(A, C)\nsegment(H, J)\n```\n\nD'après le théorème de Thalès :\n\n```choix\nplusieurs: oui\n- $\\dfrac{DJ}{DC} = \\dfrac{HJ}{AC}$\n- $\\dfrac{DC}{DJ} = \\dfrac{DA}{DH}$\n- $\\dfrac{DJ}{JC} = \\dfrac{HJ}{AC}$\n- $\\dfrac{DH}{DA} = \\dfrac{AC}{HJ}$\n- $\\dfrac{DJ}{DA} = \\dfrac{DH}{DC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Morceau pris pour un côté",
+							"message": "JC n'est pas un côté du triangle DAC : c'est DC qui correspond à DJ."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient retourné",
+							"message": "Un des quotients est à l'envers : à gauche, le côté de DHJ est en haut ; à droite, il est en bas."
+						},
+						{
+							"answer": "4",
+							"label": "Côtés échangés",
+							"message": "DJ et DA ne se correspondent pas : ils ne sont pas sur la même droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le théorème de Thalès donne $\\dfrac{DH}{DA} = \\dfrac{DJ}{DC} = \\dfrac{HJ}{AC}$. On peut aussi retourner tous les quotients : $\\dfrac{DA}{DH} = \\dfrac{DC}{DJ} = \\dfrac{AC}{HJ}$.",
+					"Parmi les propositions, $\\dfrac{DJ}{DC} = \\dfrac{HJ}{AC}$ et $\\dfrac{DC}{DJ} = \\dfrac{DA}{DH}$ sont donc justes."
+				]
+			},
+			"hint": "Écris d'abord les trois quotients avec les côtés de $DHJ$ en haut et ceux de $DAC$ en bas, puis compare."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "MB n'est pas un côté du triangle ABC : c'est AB qui correspond à AM."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des quotients est à l'envers : à gauche, le côté de AMN est en haut ; à droite, il est en bas."
+			}
+		},
+		{
+			"description": "Côtés échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "AM et AC ne se correspondent pas : ils ne sont pas sur la même droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "VT n'est pas un côté du triangle RST : c'est RT qui correspond à RV."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des quotients est à l'envers : à gauche, le côté de RUV est en haut ; à droite, il est en bas."
+			}
+		},
+		{
+			"description": "Côtés échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "RV et RS ne se correspondent pas : ils ne sont pas sur la même droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "FK n'est pas un côté du triangle OKL : c'est OK qui correspond à OF."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des quotients est à l'envers : à gauche, le côté de OFG est en haut ; à droite, il est en bas."
+			}
+		},
+		{
+			"description": "Côtés échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "OF et OL ne se correspondent pas : ils ne sont pas sur la même droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "JC n'est pas un côté du triangle DAC : c'est DC qui correspond à DJ."
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des quotients est à l'envers : à gauche, le côté de DHJ est en haut ; à droite, il est en bas."
+			}
+		},
+		{
+			"description": "Côtés échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "DJ et DA ne se correspondent pas : ils ne sont pas sur la même droite."
+			}
+		}
+	]
+}

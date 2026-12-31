@@ -1,0 +1,689 @@
+{
+	"id": "94571dbd-2852-492d-a6e3-67095ee2d78b",
+	"rangement": {
+		"noeud": "Fonctions > Fonction inverse > 1/x = k, 1/x < k",
+		"point": "2-466"
+	},
+	"title": "Résoudre une inéquation 1/x < k : cas 1",
+	"description": "Un seul intervalle.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{1}{x}>{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;\\frac{1}{ {{k}} }[",
+					"expectedErrors": [
+						{
+							"answer": "]\\frac{1}{ {{k}} };+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[0;\\frac{1}{ {{k}} }[",
+							"label": "0 compris",
+							"message": "0 n'a pas d'inverse : il n'est jamais solution."
+						},
+						{
+							"answer": "]0;\\frac{1}{ {{k}} }]",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "]0;{{k}}[",
+							"label": "Inverse oublié",
+							"message": "La borne est l'inverse du second membre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x$ est négatif, son inverse est négatif : il ne convient pas.",
+					"Si $x$ est positif : la fonction inverse est décroissante et $\\dfrac{1}{x}={{k}}$ pour $x=\\dfrac{1}{ {{k}} }$. On garde les abscisses des points de la courbe situés strictement au-dessus de la droite.",
+					"```courbe\nx: -3 ; 3\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = 1/x sur ]0 ; 1/{{k}}[   vert\nt(x) = 0 sur ]0 ; 1/{{k}}[   vert\ntaille: moyenne\ndescription: Hyperbole de la fonction inverse, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]0\\,;\\frac{1}{ {{k}} }\\right[$"
+				]
+			},
+			"hint": "Imagine les deux branches de la courbe et la droite horizontale $y=k$. Que se passe-t-il pour $x<0$ ? Pour $x>0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}\\geqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;\\frac{1}{ {{k}} }]",
+					"expectedErrors": [
+						{
+							"answer": "[\\frac{1}{ {{k}} };+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[0;\\frac{1}{ {{k}} }]",
+							"label": "0 compris",
+							"message": "0 n'a pas d'inverse : il n'est jamais solution."
+						},
+						{
+							"answer": "]0;\\frac{1}{ {{k}} }[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "]0;{{k}}]",
+							"label": "Inverse oublié",
+							"message": "La borne est l'inverse du second membre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x$ est négatif, son inverse est négatif : il ne convient pas.",
+					"Si $x$ est positif : la fonction inverse est décroissante et $\\dfrac{1}{x}={{k}}$ pour $x=\\dfrac{1}{ {{k}} }$. On garde les abscisses des points de la courbe situés au-dessus de la droite, points communs compris.",
+					"```courbe\nx: -3 ; 3\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = 1/x sur ]0 ; 1/{{k}}]   vert\nt(x) = 0 sur ]0 ; 1/{{k}}]   vert\ntaille: moyenne\ndescription: Hyperbole de la fonction inverse, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]0\\,;\\frac{1}{ {{k}} }\\right]$"
+				]
+			},
+			"hint": "Imagine les deux branches de la courbe et la droite horizontale $y=k$. Que se passe-t-il pour $x<0$ ? Pour $x>0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}<-{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\frac{1}{ {{k}} };0[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;-\\frac{1}{ {{k}} }[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\frac{1}{ {{k}} };0]",
+							"label": "0 compris",
+							"message": "0 n'a pas d'inverse : il n'est jamais solution."
+						},
+						{
+							"answer": "[-\\frac{1}{ {{k}} };0[",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "]-{{k}};0[",
+							"label": "Inverse oublié",
+							"message": "La borne est l'inverse du second membre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x$ est positif, son inverse est positif : il ne convient pas.",
+					"Si $x$ est négatif : la fonction inverse est décroissante et $\\dfrac{1}{x}=-{{k}}$ pour $x=-\\dfrac{1}{ {{k}} }$. On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
+					"```courbe\nx: -3 ; 3\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\ng(x) = -{{k}}   rouge   pointillé\nh(x) = 1/x sur ]-1/{{k}} ; 0[   vert\nt(x) = 0 sur ]-1/{{k}} ; 0[   vert\ntaille: moyenne\ndescription: Hyperbole de la fonction inverse, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-\\frac{1}{ {{k}} }\\,;0\\right[$"
+				]
+			},
+			"hint": "Imagine les deux branches de la courbe et la droite horizontale $y=k$. Que se passe-t-il pour $x<0$ ? Pour $x>0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}\\leqslant -{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[-\\frac{1}{ {{k}} };0[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;-\\frac{1}{ {{k}} }]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[-\\frac{1}{ {{k}} };0]",
+							"label": "0 compris",
+							"message": "0 n'a pas d'inverse : il n'est jamais solution."
+						},
+						{
+							"answer": "]-\\frac{1}{ {{k}} };0[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "[-{{k}};0[",
+							"label": "Inverse oublié",
+							"message": "La borne est l'inverse du second membre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x$ est positif, son inverse est positif : il ne convient pas.",
+					"Si $x$ est négatif : la fonction inverse est décroissante et $\\dfrac{1}{x}=-{{k}}$ pour $x=-\\dfrac{1}{ {{k}} }$. On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
+					"```courbe\nx: -3 ; 3\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\ng(x) = -{{k}}   rouge   pointillé\nh(x) = 1/x sur [-1/{{k}} ; 0[   vert\nt(x) = 0 sur [-1/{{k}} ; 0[   vert\ntaille: moyenne\ndescription: Hyperbole de la fonction inverse, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left[-\\frac{1}{ {{k}} }\\,;0\\right[$"
+				]
+			},
+			"hint": "Imagine les deux branches de la courbe et la droite horizontale $y=k$. Que se passe-t-il pour $x<0$ ? Pour $x>0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}<0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;0[",
+					"expectedErrors": [
+						{
+							"answer": "]0;+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "]-\\infty;0]",
+							"label": "0 compris",
+							"message": "0 n'a pas d'inverse : il n'est jamais solution."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre et son inverse ont le même signe : il faut que $x$ soit négatif. $0$ n'a pas d'inverse, il est exclu.",
+					"$S=\\left]-\\infty\\,;0\\right[$"
+				]
+			},
+			"hint": "Un nombre et son inverse ont-ils le même signe ? Et le nombre $0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}\\leqslant 0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;0[",
+					"expectedErrors": [
+						{
+							"answer": "]0;+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "]-\\infty;0]",
+							"label": "0 compris",
+							"message": "0 n'a pas d'inverse : il n'est jamais solution."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre et son inverse ont le même signe : il faut que $x$ soit négatif. $0$ n'a pas d'inverse, il est exclu.",
+					"$S=\\left]-\\infty\\,;0\\right[$"
+				]
+			},
+			"hint": "Un nombre et son inverse ont-ils le même signe ? Et le nombre $0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}>0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;0[",
+							"label": "Mauvais côté",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "[0;+\\infty[",
+							"label": "0 compris",
+							"message": "0 n'a pas d'inverse : il n'est jamais solution."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre et son inverse ont le même signe : il faut que $x$ soit positif. $0$ n'a pas d'inverse, il est exclu.",
+					"$S=\\left]0\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Un nombre et son inverse ont-ils le même signe ? Et le nombre $0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}\\geqslant 0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;0[",
+							"label": "Mauvais côté",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "[0;+\\infty[",
+							"label": "0 compris",
+							"message": "0 n'a pas d'inverse : il n'est jamais solution."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre et son inverse ont le même signe : il faut que $x$ soit positif. $0$ n'a pas d'inverse, il est exclu.",
+					"$S=\\left]0\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Un nombre et son inverse ont-ils le même signe ? Et le nombre $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]0;\\frac{1}{ 2 }["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]\\frac{1}{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "0 compris",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["[0;\\frac{1}{ 2 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 n'a pas d'inverse : il n'est jamais solution."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]0;\\frac{1}{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Inverse oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]0;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne est l'inverse du second membre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]0;\\frac{1}{ 2 }]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["[\\frac{1}{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "0 compris",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["[0;\\frac{1}{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 n'a pas d'inverse : il n'est jamais solution."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]0;\\frac{1}{ 2 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Inverse oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]0;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne est l'inverse du second membre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\frac{1}{ 2 };0["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{ 2 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "0 compris",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\frac{1}{ 2 };0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 n'a pas d'inverse : il n'est jamais solution."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["[-\\frac{1}{ 2 };0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Inverse oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-2;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne est l'inverse du second membre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["[-\\frac{1}{ 2 };0["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "0 compris",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["[-\\frac{1}{ 2 };0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 n'a pas d'inverse : il n'est jamais solution."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\frac{1}{ 2 };0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Inverse oublié",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["[-2;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne est l'inverse du second membre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["]-\\infty;0["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "0 compris",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["]-\\infty;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 n'a pas d'inverse : il n'est jamais solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["]-\\infty;0["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "0 compris",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["]-\\infty;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 n'a pas d'inverse : il n'est jamais solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["]-\\infty;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "0 compris",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 n'a pas d'inverse : il n'est jamais solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["]-\\infty;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "0 compris",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 n'a pas d'inverse : il n'est jamais solution."
+			}
+		}
+	]
+}

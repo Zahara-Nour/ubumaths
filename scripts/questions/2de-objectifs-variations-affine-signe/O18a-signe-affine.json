@@ -1,0 +1,374 @@
+{
+	"id": "c7ac22d9-1011-4005-8c17-844f855f2830",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > variations et signe",
+		"point": "2-352"
+	},
+	"title": "Dire où une fonction affine est positive, négative : cas 1",
+	"description": "Avec la formule.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{m}}x{{p;+}}$.\n\n$f(x)>0$ sur $?$ et $f(x)<0$ sur $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9!0"
+				},
+				{
+					"name": "m",
+					"expression": "eval:k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:-m*r"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}[",
+							"label": "Signes échangés",
+							"message": "Regarde le signe du nombre qui multiplie $x$ : la fonction est-elle croissante ou décroissante ?"
+						},
+						{
+							"answer": "]{{eval:-r}};+\\infty[",
+							"label": "Signe de la solution",
+							"message": "Vérifie la solution de $f(x)=0$ : remplace $x$ par ta valeur."
+						},
+						{
+							"answer": "[{{r}};+\\infty[",
+							"label": "Borne comprise",
+							"message": "Les inégalités sont strictes : en ${{r}}$, $f(x)$ est nul, cette borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "]-\\infty;{{r}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};+\\infty[",
+							"label": "Signes échangés",
+							"message": "Regarde le signe du nombre qui multiplie $x$ : la fonction est-elle croissante ou décroissante ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:-r}}[",
+							"label": "Signe de la solution",
+							"message": "Vérifie la solution de $f(x)=0$ : remplace $x$ par ta valeur."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]",
+							"label": "Borne comprise",
+							"message": "Les inégalités sont strictes : en ${{r}}$, $f(x)$ est nul, cette borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $f(x)=0$ : ${{m}}x={{eval:-p}}$, donc $x={{r}}$.",
+					"Le nombre ${{m}}$ est positif, $f$ est croissante : $f(x)>0$ sur $\\left]{{r}}\\,;+\\infty\\right[$ et $f(x)<0$ sur $\\left]-\\infty\\,;{{r}}\\right[$."
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ a-t-on $f(x)=0$ ? Ensuite, $f$ est-elle croissante ou décroissante ?"
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{m}}x{{p;+}}$.\n\n$f(x)>0$ sur $?$ et $f(x)<0$ sur $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9!0"
+				},
+				{
+					"name": "m",
+					"expression": "eval:-k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:-m*r"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{r}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};+\\infty[",
+							"label": "Signes échangés",
+							"message": "Regarde le signe du nombre qui multiplie $x$ : la fonction est-elle croissante ou décroissante ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:-r}}[",
+							"label": "Signe de la solution",
+							"message": "Vérifie la solution de $f(x)=0$ : remplace $x$ par ta valeur."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]",
+							"label": "Borne comprise",
+							"message": "Les inégalités sont strictes : en ${{r}}$, $f(x)$ est nul, cette borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "]{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}[",
+							"label": "Signes échangés",
+							"message": "Regarde le signe du nombre qui multiplie $x$ : la fonction est-elle croissante ou décroissante ?"
+						},
+						{
+							"answer": "]{{eval:-r}};+\\infty[",
+							"label": "Signe de la solution",
+							"message": "Vérifie la solution de $f(x)=0$ : remplace $x$ par ta valeur."
+						},
+						{
+							"answer": "[{{r}};+\\infty[",
+							"label": "Borne comprise",
+							"message": "Les inégalités sont strictes : en ${{r}}$, $f(x)$ est nul, cette borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $f(x)=0$ : ${{m}}x={{eval:-p}}$, donc $x={{r}}$.",
+					"Le nombre ${{m}}$ est négatif, $f$ est décroissante : $f(x)>0$ sur $\\left]-\\infty\\,;{{r}}\\right[$ et $f(x)<0$ sur $\\left]{{r}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ a-t-on $f(x)=0$ ? Ensuite, $f$ est-elle croissante ou décroissante ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "2",
+				"m": "3",
+				"p": "-6"
+			},
+			"answers": ["]2;+\\infty[", "]-\\infty;2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "2",
+				"m": "3",
+				"p": "-6"
+			},
+			"answers": ["]-\\infty;2[", "]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du nombre qui multiplie $x$ : la fonction est-elle croissante ou décroissante ?"
+			}
+		},
+		{
+			"description": "Signe de la solution",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "2",
+				"m": "3",
+				"p": "-6"
+			},
+			"answers": ["]-2;+\\infty[", "]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la solution de $f\\left( x \\right) = 0$ : remplace $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "2",
+				"m": "3",
+				"p": "-6"
+			},
+			"answers": ["[2;+\\infty[", "]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les inégalités sont strictes : en $2$, $f\\left( x \\right)$ est nul, cette borne est exclue."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "2",
+				"m": "3",
+				"p": "-6"
+			},
+			"answers": ["]2;+\\infty[", "]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du nombre qui multiplie $x$ : la fonction est-elle croissante ou décroissante ?"
+			}
+		},
+		{
+			"description": "Signe de la solution",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "2",
+				"m": "3",
+				"p": "-6"
+			},
+			"answers": ["]2;+\\infty[", "]-\\infty;-2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la solution de $f\\left( x \\right) = 0$ : remplace $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "2",
+				"m": "3",
+				"p": "-6"
+			},
+			"answers": ["]2;+\\infty[", "]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les inégalités sont strictes : en $2$, $f\\left( x \\right)$ est nul, cette borne est exclue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"r": "-3",
+				"m": "-4",
+				"p": "-12"
+			},
+			"answers": ["]-\\infty;-3[", "]-3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"r": "-3",
+				"m": "-4",
+				"p": "-12"
+			},
+			"answers": ["]-3;+\\infty[", "]-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du nombre qui multiplie $x$ : la fonction est-elle croissante ou décroissante ?"
+			}
+		},
+		{
+			"description": "Signe de la solution",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"r": "-3",
+				"m": "-4",
+				"p": "-12"
+			},
+			"answers": ["]-\\infty;3[", "]-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la solution de $f\\left( x \\right) = 0$ : remplace $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"r": "-3",
+				"m": "-4",
+				"p": "-12"
+			},
+			"answers": ["]-\\infty;-3]", "]-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les inégalités sont strictes : en $-3$, $f\\left( x \\right)$ est nul, cette borne est exclue."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"r": "-3",
+				"m": "-4",
+				"p": "-12"
+			},
+			"answers": ["]-\\infty;-3[", "]-\\infty;-3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du nombre qui multiplie $x$ : la fonction est-elle croissante ou décroissante ?"
+			}
+		},
+		{
+			"description": "Signe de la solution",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"r": "-3",
+				"m": "-4",
+				"p": "-12"
+			},
+			"answers": ["]-\\infty;-3[", "]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la solution de $f\\left( x \\right) = 0$ : remplace $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"r": "-3",
+				"m": "-4",
+				"p": "-12"
+			},
+			"answers": ["]-\\infty;-3[", "[-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les inégalités sont strictes : en $-3$, $f\\left( x \\right)$ est nul, cette borne est exclue."
+			}
+		}
+	]
+}

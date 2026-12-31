@@ -1,0 +1,327 @@
+{
+	"id": "2d6f4524-7d82-4141-b815-128bb00b206f",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": null
+	},
+	"title": "Calculer une expression avec des puissances et d'autres opérations : cas 2",
+	"description": "Exposants négatifs et nuls.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{eval:k*b}}\\times{{b}}^{ -1 }+{{c}}^0=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Puissance d'exposant zéro",
+							"message": "Une puissance d'exposant zéro vaut un, pas zéro."
+						},
+						{
+							"answer": "{{eval:k+c}}",
+							"label": "Exposant zéro ignoré",
+							"message": "L'exposant est zéro, pas un."
+						},
+						{
+							"answer": "{{eval:1-k*b^2}}",
+							"label": "Opposé au lieu d'inverse",
+							"message": "L'exposant moins un donne l'inverse, pas l'opposé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}}^{ -1 }=\\dfrac{ 1 }{ {{b}} }$ et ${{c}}^0=1$.",
+					"${{eval:k*b}}\\times\\dfrac{ 1 }{ {{b}} }={{k}}$.",
+					"${{k}}+1={{eval:k+1}}$."
+				]
+			},
+			"hint": "Remplace d'abord chaque puissance d'exposant négatif ou nul par sa valeur."
+		},
+		{
+			"statement": "$${{c}}+{{eval:k*b^2}}\\times{{b}}^{ -2 }=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c+k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c-k*b^4}}",
+							"label": "Opposé au lieu d'inverse",
+							"message": "Un exposant négatif donne l'inverse, pas l'opposé."
+						},
+						{
+							"answer": "{{eval:c+k*b^4}}",
+							"label": "Signe de l'exposant oublié",
+							"message": "L'exposant est négatif : on multiplie par l'inverse du carré, donc on divise."
+						},
+						{
+							"answer": "{{eval:c-2*k*b^3}}",
+							"label": "Produit par l'exposant",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}}^{ -2 }=\\dfrac{ 1 }{ {{b}}^2 }=\\dfrac{ 1 }{ {{eval:b^2}} }$.",
+					"${{eval:k*b^2}}\\times\\dfrac{ 1 }{ {{eval:b^2}} }={{k}}$.",
+					"${{c}}+{{k}}={{eval:c+k}}$."
+				]
+			},
+			"hint": "Remplace d'abord chaque puissance d'exposant négatif ou nul par sa valeur."
+		},
+		{
+			"statement": "$${{b}}^0-{{eval:10*k}}\\times10^{ -1 }=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k}}",
+							"label": "Puissance d'exposant zéro",
+							"message": "Une puissance d'exposant zéro vaut un, pas zéro."
+						},
+						{
+							"answer": "{{eval:b-k}}",
+							"label": "Exposant zéro ignoré",
+							"message": "L'exposant est zéro, pas un."
+						},
+						{
+							"answer": "{{eval:1+100*k}}",
+							"label": "Opposé au lieu d'inverse",
+							"message": "L'exposant moins un donne l'inverse, pas l'opposé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}}^0=1$ et $10^{ -1 }=\\dfrac{ 1 }{ 10 }$.",
+					"${{eval:10*k}}\\times\\dfrac{ 1 }{ 10 }={{k}}$.",
+					"$1-{{k}}={{eval:1-k}}$."
+				]
+			},
+			"hint": "Remplace d'abord chaque puissance d'exposant négatif ou nul par sa valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance d'exposant zéro",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance d'exposant zéro vaut un, pas zéro."
+			}
+		},
+		{
+			"description": "Exposant zéro ignoré",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est zéro, pas un."
+			}
+		},
+		{
+			"description": "Opposé au lieu d'inverse",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant moins un donne l'inverse, pas l'opposé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé au lieu d'inverse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["-236"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif donne l'inverse, pas l'opposé."
+			}
+		},
+		{
+			"description": "Signe de l'exposant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : on multiplie par l'inverse du carré, donc on divise."
+			}
+		},
+		{
+			"description": "Produit par l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["-155"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance d'exposant zéro",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance d'exposant zéro vaut un, pas zéro."
+			}
+		},
+		{
+			"description": "Exposant zéro ignoré",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est zéro, pas un."
+			}
+		},
+		{
+			"description": "Opposé au lieu d'inverse",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["401"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant moins un donne l'inverse, pas l'opposé."
+			}
+		}
+	]
+}

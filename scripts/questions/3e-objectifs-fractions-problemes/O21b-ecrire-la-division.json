@@ -1,0 +1,274 @@
+{
+	"id": "91523a16-becf-429e-a638-792b350aa25a",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "3-003"
+	},
+	"title": "Écrire la division qui donne le nombre de parts",
+	"description": "La division, le produit par l'inverse, le résultat.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On coupe une corde de ${{N}}$ mètres en morceaux de $\\dfrac{ {{a}} }{ {{b}} }$ de mètre.\n\nComplète le calcul du nombre de morceaux.\n\n$${{N}}\\div\\,?={{N}}\\times\\,?$$\n\nOn obtient $?$ morceaux.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..8"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*a"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "a < b", "(k*b) - (N*a/b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{a}} }{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{b}} }{ {{a}} }",
+							"label": "Diviseur renversé",
+							"message": "Ici, on divise par la longueur d'un morceau, telle qu'elle est donnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\frac{ {{b}} }{ {{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{a}} }{ {{b}} }",
+							"label": "Fraction non inversée",
+							"message": "Diviser par une fraction, c'est multiplier par son inverse."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N*a/b}}",
+							"label": "Produit au lieu de la division",
+							"message": "Tu as multiplié : on cherche combien de fois une part tient dans la quantité, donc on divise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche combien de fois $\\dfrac{ {{a}} }{ {{b}} }$ tient dans ${{N}}$ : on divise.",
+					"Diviser par $\\dfrac{ {{a}} }{ {{b}} }$, c'est multiplier par $\\dfrac{ {{b}} }{ {{a}} }$.",
+					"On obtient ${{eval:k*b}}$ morceaux."
+				]
+			},
+			"hint": "Diviser par une fraction, c'est multiplier par son inverse."
+		},
+		{
+			"statement": "On coupe un ruban de $\\dfrac{ {{p}} }{ {{q}} }$ de mètre en morceaux de $\\dfrac{ {{a}} }{ {{b}} }$ de mètre.\n\nComplète le calcul du nombre de morceaux.\n\n$$\\dfrac{ {{p}} }{ {{q}} }\\div\\,?=\\dfrac{ {{p}} }{ {{q}} }\\times\\,?$$\n\nOn obtient $?$ morceaux.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "8|10|15|16|20"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "p",
+					"expression": "eval:m*a/gcd(m*a,b)"
+				},
+				{
+					"name": "q",
+					"expression": "eval:b/gcd(m*a,b)"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "p < q", "q != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{a}} }{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{b}} }{ {{a}} }",
+							"label": "Diviseur renversé",
+							"message": "Ici, on divise par la longueur d'un morceau, telle qu'elle est donnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\frac{ {{b}} }{ {{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{a}} }{ {{b}} }",
+							"label": "Fraction non inversée",
+							"message": "Diviser par une fraction, c'est multiplier par son inverse."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*a/(q*b)}}",
+							"label": "Produit au lieu de la division",
+							"message": "Tu as multiplié : on cherche combien de fois une part tient dans la quantité, donc on divise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche combien de fois $\\dfrac{ {{a}} }{ {{b}} }$ tient dans $\\dfrac{ {{p}} }{ {{q}} }$ : on divise.",
+					"Diviser par $\\dfrac{ {{a}} }{ {{b}} }$, c'est multiplier par $\\dfrac{ {{b}} }{ {{a}} }$.",
+					"On obtient ${{m}}$ morceaux."
+				]
+			},
+			"hint": "Diviser par une fraction, c'est multiplier par son inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2",
+				"N": "6"
+			},
+			"answers": ["\\frac{ 3 }{ 4 }", "\\frac{ 4 }{ 3 }", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2",
+				"N": "6"
+			},
+			"answers": ["\\frac{ 4 }{ 3 }", "\\frac{ 4 }{ 3 }", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on divise par la longueur d'un morceau, telle qu'elle est donnée."
+			}
+		},
+		{
+			"description": "Fraction non inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2",
+				"N": "6"
+			},
+			"answers": ["\\frac{ 3 }{ 4 }", "\\frac{ 3 }{ 4 }", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par une fraction, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Produit au lieu de la division",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2",
+				"N": "6"
+			},
+			"answers": ["\\frac{ 3 }{ 4 }", "\\frac{ 4 }{ 3 }", "\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : on cherche combien de fois une part tient dans la quantité, donc on divise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "20",
+				"m": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{ 3 }{ 20 }", "\\frac{ 20 }{ 3 }", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur renversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "20",
+				"m": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{ 20 }{ 3 }", "\\frac{ 20 }{ 3 }", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on divise par la longueur d'un morceau, telle qu'elle est donnée."
+			}
+		},
+		{
+			"description": "Fraction non inversée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "20",
+				"m": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{ 3 }{ 20 }", "\\frac{ 3 }{ 20 }", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par une fraction, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Produit au lieu de la division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "20",
+				"m": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{ 3 }{ 20 }", "\\frac{ 20 }{ 3 }", "\\frac{9}{80}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : on cherche combien de fois une part tient dans la quantité, donc on divise."
+			}
+		}
+	]
+}

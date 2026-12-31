@@ -1,0 +1,279 @@
+{
+	"id": "f824c16e-372e-4a7e-aa3d-2c310e7244a1",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "2-297"
+	},
+	"title": "Simplifier une somme avec la relation de Chasles : cas 1",
+	"description": "Somme à remettre dans l'ordre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Simplifie.",
+	"variations": [
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$$\n\n```choix\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$\n- $\\vec{0}$\n- on ne peut pas simplifier\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+						},
+						{
+							"answer": "2",
+							"label": "Lettres lues sans remettre en ordre",
+							"message": "Remets d'abord les vecteurs dans l'ordre : chaque extrémité doit être l'origine du suivant."
+						},
+						{
+							"answer": "3",
+							"label": "Pas simplifié",
+							"message": "On peut simplifier : change l'ordre des termes, ou remplace « enlever un vecteur » par « ajouter son opposé »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$",
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$"
+				]
+			},
+			"hint": "Remets les vecteurs dans l'ordre : l'extrémité de l'un doit être l'origine du suivant."
+		},
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$$\n\n```choix\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$\n- $\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$\n- $\\vec{0}$\n- $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+						},
+						{
+							"answer": "2",
+							"label": "Lettres lues sans remettre en ordre",
+							"message": "Remets d'abord les vecteurs dans l'ordre : chaque extrémité doit être l'origine du suivant."
+						},
+						{
+							"answer": "3",
+							"label": "Un vecteur oublié",
+							"message": "Tu as oublié un vecteur : la somme en compte trois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$",
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$"
+				]
+			},
+			"hint": "Remets les vecteurs dans l'ordre : l'extrémité de l'un doit être l'origine du suivant."
+		},
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$$\n\n```choix\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$\n- $\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$\n- $\\vec{0}$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+						},
+						{
+							"answer": "2",
+							"label": "Lettres lues sans remettre en ordre",
+							"message": "Remets d'abord les vecteurs dans l'ordre : chaque extrémité doit être l'origine du suivant."
+						},
+						{
+							"answer": "3",
+							"label": "Un vecteur oublié",
+							"message": "Tu as oublié un vecteur : la somme en compte trois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$",
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$"
+				]
+			},
+			"hint": "Remets les vecteurs dans l'ordre : l'extrémité de l'un doit être l'origine du suivant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+			}
+		},
+		{
+			"description": "Lettres lues sans remettre en ordre",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remets d'abord les vecteurs dans l'ordre : chaque extrémité doit être l'origine du suivant."
+			}
+		},
+		{
+			"description": "Pas simplifié",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On peut simplifier : change l'ordre des termes, ou remplace « enlever un vecteur » par « ajouter son opposé »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+			}
+		},
+		{
+			"description": "Lettres lues sans remettre en ordre",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remets d'abord les vecteurs dans l'ordre : chaque extrémité doit être l'origine du suivant."
+			}
+		},
+		{
+			"description": "Un vecteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un vecteur : la somme en compte trois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+			}
+		},
+		{
+			"description": "Lettres lues sans remettre en ordre",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remets d'abord les vecteurs dans l'ordre : chaque extrémité doit être l'origine du suivant."
+			}
+		},
+		{
+			"description": "Un vecteur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un vecteur : la somme en compte trois."
+			}
+		}
+	]
+}

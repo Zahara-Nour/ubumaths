@@ -1,0 +1,297 @@
+{
+	"id": "8b6f984a-1717-4684-a43d-73e4a5fe44bf",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-039"
+	},
+	"title": "Trouver des antécédents dans un tableau de valeurs : cas 2",
+	"description": "Antécédents d'un nombre présent dans la ligne de x.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:k-1}}$ | ${{k}}$ | ${{eval:k+1}}$ | ${{eval:k+2}}$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{q}}$ | ${{r}}$ | ${{k}}$ |\n\nL'ensemble des antécédents de ${{k}}$ par $f$ dans ce tableau est $?$. (Écris $\\varnothing$ s'il n'y en a aucun.)",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "-9..9"
+				},
+				{
+					"name": "q",
+					"expression": "-9..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["p != k", "q != k", "r != k", "q != k+2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:k+2}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{q}} \\}",
+							"label": "Image au lieu des antécédents",
+							"message": "Tu as cherché ${{k}}$ dans la ligne de $x$ : les antécédents se cherchent dans la ligne de $f(x)$."
+						},
+						{
+							"answer": "\\varnothing",
+							"label": "Aucun",
+							"message": "Cherche ${{k}}$ dans la ligne de $f(x)$ : il y est."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la ligne de $f(x)$, on trouve ${{k}}$ une seule fois. Au-dessus, on lit ${{eval:k+2}}$."
+				]
+			},
+			"hint": "Cherche ${{k}}$ dans la ligne de $f(x)$, d'un bout à l'autre du tableau."
+		},
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:k-3}}$ | ${{eval:k-2}}$ | ${{eval:k-1}}$ | ${{k}}$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{k}}$ | ${{q}}$ | ${{r}}$ |\n\nL'ensemble des antécédents de ${{k}}$ par $f$ dans ce tableau est $?$. (Écris $\\varnothing$ s'il n'y en a aucun.)",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "-9..9"
+				},
+				{
+					"name": "q",
+					"expression": "-9..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["p != k", "q != k", "r != k", "r != k-2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:k-2}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{r}} \\}",
+							"label": "Image au lieu des antécédents",
+							"message": "Tu as cherché ${{k}}$ dans la ligne de $x$ : les antécédents se cherchent dans la ligne de $f(x)$."
+						},
+						{
+							"answer": "\\varnothing",
+							"label": "Aucun",
+							"message": "Cherche ${{k}}$ dans la ligne de $f(x)$ : il y est."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la ligne de $f(x)$, on trouve ${{k}}$ une seule fois. Au-dessus, on lit ${{eval:k-2}}$."
+				]
+			},
+			"hint": "Cherche ${{k}}$ dans la ligne de $f(x)$, d'un bout à l'autre du tableau."
+		},
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$.\n\n| $x$ | ${{eval:k-2}}$ | ${{eval:k-1}}$ | ${{k}}$ | ${{eval:k+1}}$ |\n|---|---|---|---|---|\n| $f(x)$ | ${{p}}$ | ${{q}}$ | ${{r}}$ | ${{s}}$ |\n\nL'ensemble des antécédents de ${{k}}$ par $f$ dans ce tableau est $?$. (Écris $\\varnothing$ s'il n'y en a aucun.)",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "-9..9"
+				},
+				{
+					"name": "q",
+					"expression": "-9..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9"
+				},
+				{
+					"name": "s",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["p != k", "q != k", "r != k", "s != k", "r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{r}} \\}",
+							"label": "Image au lieu des antécédents",
+							"message": "Tu as cherché ${{k}}$ dans la ligne de $x$ : les antécédents se cherchent dans la ligne de $f(x)$."
+						},
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "0 pour « aucun »",
+							"message": "« Aucun » s'écrit $\\varnothing$ : ta réponse veut dire que $0$ convient."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre ${{k}}$ n'est pas dans la ligne de $f(x)$ : il n'a pas d'antécédent dans ce tableau."
+				]
+			},
+			"hint": "Cherche ${{k}}$ dans la ligne de $f(x)$, d'un bout à l'autre du tableau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "5",
+				"q": "-4",
+				"r": "7"
+			},
+			"answers": ["\\{ 4 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image au lieu des antécédents",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "5",
+				"q": "-4",
+				"r": "7"
+			},
+			"answers": ["\\{ -4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché $2$ dans la ligne de $x$ : les antécédents se cherchent dans la ligne de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "5",
+				"q": "-4",
+				"r": "7"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche $2$ dans la ligne de $f\\left( x \\right)$ : il y est."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"p": "5",
+				"q": "-4",
+				"r": "7"
+			},
+			"answers": ["\\{ -1 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image au lieu des antécédents",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"p": "5",
+				"q": "-4",
+				"r": "7"
+			},
+			"answers": ["\\{ 7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché $1$ dans la ligne de $x$ : les antécédents se cherchent dans la ligne de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"p": "5",
+				"q": "-4",
+				"r": "7"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche $1$ dans la ligne de $f\\left( x \\right)$ : il y est."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-1",
+				"p": "5",
+				"q": "3",
+				"r": "7",
+				"s": "8"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image au lieu des antécédents",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-1",
+				"p": "5",
+				"q": "3",
+				"r": "7",
+				"s": "8"
+			},
+			"answers": ["\\{ 7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché $-1$ dans la ligne de $x$ : les antécédents se cherchent dans la ligne de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "0 pour « aucun »",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-1",
+				"p": "5",
+				"q": "3",
+				"r": "7",
+				"s": "8"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Aucun » s'écrit $\\varnothing$ : ta réponse veut dire que $0$ convient."
+			}
+		}
+	]
+}

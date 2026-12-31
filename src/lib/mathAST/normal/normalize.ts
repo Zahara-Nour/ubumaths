@@ -12,7 +12,14 @@
  */
 
 import type { MathNode } from '../types';
-import type { NormalForm, NormalTerm, Rational, NormalizationStep, SymbolicFactor } from './types';
+import type {
+	AlgebraicTerm,
+	NormalForm,
+	NormalTerm,
+	Rational,
+	NormalizationStep,
+	SymbolicFactor
+} from './types';
 import { type Verbosity, shouldIncludeStep } from '../common/verbosity.js';
 import { inverseNotationAsFunction, isInverseNotation } from '../common/function-power.js';
 import {
@@ -81,7 +88,7 @@ import {
 	parseRational,
 	ZERO
 } from './rational';
-import { simplifyRadical, integerNthRoot, reduceRadicalIndex } from './radical';
+import { simplifyRadical, integerNthRoot, reduceRadicalIndex, equalRadicals } from './radical';
 import { preprocess, expandTrigDefinitions, expandCommensurableArcs } from './rules/index.js';
 import { denormalize, denormalizeMonomial } from './denormalize';
 import { tryUnivariateGcd, dividePolynomials } from './univariate-gcd';
@@ -187,6 +194,12 @@ export interface NormalizeContext {
 	 * `denormalize`, et l'écriture de l'élève (`x^{1.5}`, `\ln(0.1)`) doit rester.
 	 */
 	readonly canonicalOpaquePowers?: boolean;
+	/**
+	 * Facteur numérique k > 0 sorti d'un logarithme : `ln(k·u) = ln k + ln u` (V447).
+	 * Posé par `equivalenceForm` seul : à l'affichage, `x ln(2x) − x` deviendrait
+	 * `x ln(x) + x ln(2) − x` (primitives de l'Atelier).
+	 */
+	readonly splitLogNumericFactors?: boolean;
 }
 
 /**
@@ -2525,7 +2538,9 @@ export function equivalenceForm(node: MathNode, ctx?: NormalizeContext): NormalF
 	const form = canonicalizeDenominatorExponentials(
 		promoteEulerPowers(
 			mergeNegativeBasePowers(
-				rationalizeNthRootDenominator(normalize(withArcs, { ...ctx, canonicalOpaquePowers: true })),
+				rationalizeNthRootDenominator(
+					normalize(withArcs, { ...ctx, canonicalOpaquePowers: true, splitLogNumericFactors: true })
+				),
 				ctx
 			)
 		),
@@ -2993,7 +3008,11 @@ export function equivalenceForms(
 		return [equivalenceForm(a, ctx), equivalenceForm(b, ctx)];
 	} catch (error) {
 		if (error instanceof PythagoreanReductionError) {
-			const comparisonCtx: NormalizeContext = { ...ctx, canonicalOpaquePowers: true };
+			const comparisonCtx: NormalizeContext = {
+				...ctx,
+				canonicalOpaquePowers: true,
+				splitLogNumericFactors: true
+			};
 			return [normalize(a, comparisonCtx), normalize(b, comparisonCtx)];
 		}
 		throw error;
@@ -4358,6 +4377,122 @@ function expandLogRational(
 	return subNormalForms(logN, logD);
 }
 
+/** Un nombre k > 0 (`rational` fois les `radicals`) et ce qu'il multiplie */
+interface PositiveNumericFactor {
+	readonly rational: Rational;
+	readonly radicals: AlgebraicTerm['radicals'];
+	readonly rest: NormalForm;
+}
+
+/**
+ * Facteur numérique k > 0 mis en évidence dans un polynôme : `2x + 2 = 2(x + 1)`,
+ * `(e + 3)/4 = (1/4)(e + 3)`, `2√3 = 2·√3·1`. Le signe reste dans le facteur
+ * restant (`−2x = 2·(−x)`). `null` s'il n'y a rien à sortir, sur un nombre
+ * négatif (`ln(−2)` reste écrit) et avec i.
+ */
+function extractPositiveNumericFactor(form: NormalForm): PositiveNumericFactor | null {
+	if (form.numerator.length === 0 || !isOnePolynomial(form.denominator)) return null;
+	const algebraicTerms = form.numerator.flatMap((term) => term.coefficient.terms);
+	if (algebraicTerms.some((t) => t.hasImaginaryUnit)) return null;
+
+	let n = 0n;
+	let d = 1n;
+	for (const { rational: r } of algebraicTerms) {
+		n = gcdBigInt(n, r.n < 0n ? -r.n : r.n);
+		d = lcmBigInt(d, r.d);
+	}
+	// Une racine ne sort que si elle est écrite dans tous les termes
+	const [first] = algebraicTerms;
+	const sameRadicals = algebraicTerms.every(
+		(t) =>
+			t.radicals.length === first.radicals.length &&
+			t.radicals.every((radical, i) => equalRadicals(radical, first.radicals[i]))
+	);
+	const radicals = sameRadicals ? first.radicals : [];
+	const content: Rational = { n, d };
+	if (isOneRational(content) && radicals.length === 0) return null;
+
+	const rest = normalFormFromPolynomial(
+		form.numerator.map((term) => ({
+			...term,
+			coefficient: {
+				terms: term.coefficient.terms.map((t) => ({
+					...t,
+					rational: divRational(t.rational, content),
+					radicals: sameRadicals ? [] : t.radicals
+				}))
+			}
+		}))
+	);
+	const restValue = extractPureRational(rest);
+	if (restValue !== null) {
+		if (restValue.n < 0n) return null;
+		// Nombre rationnel seul : déjà traité, ou au-delà de FACTORIZATION_LIMIT
+		if (radicals.length === 0) return null;
+	}
+	return { rational: content, radicals, rest };
+}
+
+/**
+ * Le facteur numérique à sortir de l'argument d'un logarithme : le sien, ou celui
+ * de `u` quand l'argument est `|u|` (`|2x + 2| = 2·|x + 1|`). Sans ce second cas,
+ * `ln((2x + 2)²)` et `2 ln|2x + 2|` auraient deux formes.
+ */
+function logArgumentNumericFactor(
+	argForm: NormalForm,
+	ctx?: NormalizeContext
+): PositiveNumericFactor | null {
+	const direct = extractPositiveNumericFactor(argForm);
+	if (direct !== null) return direct;
+
+	const single = extractSimplePower(argForm);
+	if (single === null || !isOneRational(single.exponent)) return null;
+	const { base } = single;
+	if (base.type !== 'function' || base.name !== 'abs' || base.args.length !== 1) return null;
+	const inner = extractPositiveNumericFactor(normalizeNode(base.args[0], ctx));
+	if (inner === null) return null;
+	return {
+		...inner,
+		rest: normalizeNode({ type: 'function', name: 'abs', args: [denormalize(inner.rest)] }, ctx)
+	};
+}
+
+/**
+ * Expands log(k·u) = log(k) + log(u) pour un nombre k > 0 en facteur (V447) :
+ * vrai partout où log(k·u) existe, le domaine ne change pas.
+ */
+function expandLogNumericFactor(
+	factor: PositiveNumericFactor,
+	logName: LogFunctionName,
+	base?: MathNode,
+	ctx?: NormalizeContext
+): NormalForm {
+	const logOf = (argument: MathNode): NormalForm => {
+		const logNode: MathNode & { type: 'function'; base?: MathNode } = {
+			type: 'function',
+			name: logName,
+			args: [argument]
+		};
+		if (base) logNode.base = base;
+		return normalizeNode(logNode, ctx);
+	};
+
+	let result = addNormalForms(
+		expandLogRational(factor.rational.n, factor.rational.d, logName, base),
+		logOf(denormalize(factor.rest))
+	);
+	for (const { radicand, index } of factor.radicals) {
+		result = addNormalForms(
+			result,
+			mulNormalForms(
+				normalFormFromRational({ n: 1n, d: index }),
+				logOf({ type: 'number', value: radicand.toString() })
+			)
+		);
+	}
+	return result;
+}
+
 /**
  * Expands log(a/b) = log(a) - log(b)
  */
@@ -5001,7 +5136,11 @@ function normalizeFunction(
 	if (asRoot !== null) return normalizeSqrt(asRoot, ctx);
 
 	// 3. Canonicalize arguments for other functions
-	const canonicalNode = canonicalizeFunctionNode(node, ctx);
+	// Exposant : ln(k·u) y reste entier (V447). Découpé, e^{½ ln(2x)} deviendrait
+	// √2·x^{1/2}, que rien ne relie à √(2x) ; les bases, elles, gardent `ctx`.
+	const argCtx =
+		name === 'exp' && ctx?.splitLogNumericFactors ? { ...ctx, splitLogNumericFactors: false } : ctx;
+	const canonicalNode = canonicalizeFunctionNode(node, argCtx);
 	const canonicalArgs = canonicalNode.args;
 
 	// 4. Handle trigonometric functions
@@ -5130,6 +5269,14 @@ function normalizeFunction(
 				return expandLogRational(ratVal.n, ratVal.d, 'ln');
 			}
 
+			// ln(k·u) = ln(k) + ln(u), k nombre > 0 (avant le carré : 2x² + 4x + 2)
+			const numericFactor = ctx?.splitLogNumericFactors
+				? logArgumentNumericFactor(argForm, ctx)
+				: null;
+			if (numericFactor !== null) {
+				return expandLogNumericFactor(numericFactor, 'ln', undefined, ctx);
+			}
+
 			// ln(a² ± 2ab + b²) = 2·ln|a ± b|
 			const squareBase = perfectSquareTrinomialBase(argForm, ctx);
 			if (squareBase !== null) {
@@ -5188,6 +5335,14 @@ function normalizeFunction(
 				return expandLogRational(ratVal.n, ratVal.d, 'log', logBase);
 			}
 
+			// log(k·u) = log(k) + log(u), k nombre > 0 (avant le carré : 2x² + 4x + 2)
+			const numericFactor = ctx?.splitLogNumericFactors
+				? logArgumentNumericFactor(argForm, ctx)
+				: null;
+			if (numericFactor !== null) {
+				return expandLogNumericFactor(numericFactor, 'log', logBase, ctx);
+			}
+
 			// log(a² ± 2ab + b²) = 2·log|a ± b|
 			const squareBase = perfectSquareTrinomialBase(argForm, ctx);
 			if (squareBase !== null) {
@@ -5237,7 +5392,7 @@ function normalizeFunction(
 		}
 
 		const arg = canonicalArgs[0];
-		const argForm = normalizeNode(arg, ctx);
+		const argForm = normalizeNode(arg, argCtx);
 
 		// exp(0) = 1 (use isZeroNormalForm to handle both ZERO_NORMAL_FORM and explicit 0)
 		if (isZeroNormalForm(argForm)) {

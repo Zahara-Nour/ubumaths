@@ -1,0 +1,413 @@
+{
+	"id": "86ba5698-b937-49ec-9666-0b1eae49c870",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-448"
+	},
+	"title": "Résoudre une inéquation comme 2x² + 3 < 11 : cas 2",
+	"description": "Avec √x ou x³, coefficient positif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}\\sqrt{x}{{c;+}}\\leqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{eval:r^2}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:r^2}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[0;{{eval:r^2}}[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "]-\\infty;{{eval:r^2}}]",
+							"label": "x ⩾ 0 oublié",
+							"message": "Un nombre négatif n'a pas de racine carrée : il n'est pas solution."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\sqrt{x}\\leqslant {{eval:k-c}}$",
+					"On divise par ${{a}}$, positif : le sens ne change pas. $\\sqrt{x}\\leqslant {{eval:r}}$",
+					"$S=\\left[0\\,;{{eval:r^2}}\\right]$"
+				]
+			},
+			"hint": "Isole le terme qui contient $x$. Quand on divise par un nombre négatif, que devient le sens de l'inégalité ?"
+		},
+		{
+			"statement": "$${{a}}\\sqrt{x}{{c;+}}>{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:r^2}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{eval:r^2}}[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[{{eval:r^2}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\sqrt{x}>{{eval:k-c}}$",
+					"On divise par ${{a}}$, positif : le sens ne change pas. $\\sqrt{x}>{{eval:r}}$",
+					"$S=\\left]{{eval:r^2}}\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Isole le terme qui contient $x$. Quand on divise par un nombre négatif, que devient le sens de l'inégalité ?"
+		},
+		{
+			"statement": "$${{a}}x^3{{c;+}}<{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r^3+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{r}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^3<{{eval:k-c}}$",
+					"On divise par ${{a}}$, positif : le sens ne change pas. $x^3<{{eval:r^3}}$",
+					"$S=\\left]-\\infty\\,;{{r}}\\right[$"
+				]
+			},
+			"hint": "Isole le terme qui contient $x$. Quand on divise par un nombre négatif, que devient le sens de l'inégalité ?"
+		},
+		{
+			"statement": "$${{a}}x^3{{c;+}}\\geqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r^3+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]{{r}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^3\\geqslant {{eval:k-c}}$",
+					"On divise par ${{a}}$, positif : le sens ne change pas. $x^3\\geqslant {{eval:r^3}}$",
+					"$S=\\left[{{r}}\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Isole le terme qui contient $x$. Quand on divise par un nombre négatif, que devient le sens de l'inégalité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["[0;4]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["[4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["[0;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "x ⩾ 0 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["]-\\infty;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée : il n'est pas solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["]4;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["[0;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["[4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "19"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "19"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "19"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "19"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "19"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "19"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		}
+	]
+}

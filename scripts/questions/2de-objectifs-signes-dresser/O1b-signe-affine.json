@@ -1,0 +1,412 @@
+{
+	"id": "bf68d833-d561-4bd9-927f-635ff1b5a2db",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > variations et signe",
+		"point": "2-328"
+	},
+	"title": "Dresser le tableau de signes d'une expression du premier degré : cas 2",
+	"description": "La valeur est une fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète le tableau de signes de $f(x)={{n}}x-{{k}}$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:k/n}}: ?-\n  {{eval:k/n}}: ?z\n  {{eval:k/n}},+inf: ?+\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["mod(k,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(k/n)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:n/k}}",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}x-{{k}}=0$ pour $x={{eval:k/n}}$.",
+					"Le nombre qui multiplie $x$ est positif : $f(x)$ est négatif, puis positif.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:k/n}}: -\n  {{eval:k/n}}: z\n  {{eval:k/n}},+inf: +\n```"
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ l'expression est-elle nulle ? Ensuite, essaie un nombre plus grand que cette valeur."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)={{n}}x+{{k}}$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-k/n}}: ?-\n  {{eval:-k/n}}: ?z\n  {{eval:-k/n}},+inf: ?+\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["mod(k,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(-k/n)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:-n/k}}",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}x+{{k}}=0$ pour $x={{eval:-k/n}}$.",
+					"Le nombre qui multiplie $x$ est positif : $f(x)$ est négatif, puis positif.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-k/n}}: -\n  {{eval:-k/n}}: z\n  {{eval:-k/n}},+inf: +\n```"
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ l'expression est-elle nulle ? Ensuite, essaie un nombre plus grand que cette valeur."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=-{{n}}x+{{k}}$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:k/n}}: ?+\n  {{eval:k/n}}: ?z\n  {{eval:k/n}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["mod(k,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(k/n)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:n/k}}",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{n}}x+{{k}}=0$ pour $x={{eval:k/n}}$.",
+					"Le nombre qui multiplie $x$ est négatif : $f(x)$ est positif, puis négatif.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:k/n}}: +\n  {{eval:k/n}}: z\n  {{eval:k/n}},+inf: -\n```"
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ l'expression est-elle nulle ? Ensuite, essaie un nombre plus grand que cette valeur."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=-{{n}}x-{{k}}$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-k/n}}: ?+\n  {{eval:-k/n}}: ?z\n  {{eval:-k/n}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["mod(k,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(-k/n)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:-n/k}}",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{n}}x-{{k}}=0$ pour $x={{eval:-k/n}}$.",
+					"Le nombre qui multiplie $x$ est négatif : $f(x)$ est positif, puis négatif.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-k/n}}: +\n  {{eval:-k/n}}: z\n  {{eval:-k/n}},+inf: -\n```"
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ l'expression est-elle nulle ? Ensuite, essaie un nombre plus grand que cette valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "5"
+			},
+			"answers": ["\\frac{5}{2}", "-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "5"
+			},
+			"answers": ["-\\frac{5}{2}", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "5"
+			},
+			"answers": ["\\frac{2}{5}", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"k": "4"
+			},
+			"answers": ["-\\frac{4}{3}", "-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"k": "4"
+			},
+			"answers": ["\\frac{4}{3}", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"k": "4"
+			},
+			"answers": ["-\\frac{3}{4}", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{5}", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["-\\frac{3}{5}", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["\\frac{5}{3}", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["-\\frac{7}{2}", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["\\frac{7}{2}", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 3,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["-\\frac{2}{7}", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "5"
+			},
+			"answers": ["\\frac{5}{2}", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"k": "4"
+			},
+			"answers": ["-\\frac{4}{3}", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{5}", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 3,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["-\\frac{7}{2}", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,46 @@
+{
+	"id": "f33ed512-4b5d-4108-873d-09bbf81d3bce",
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-234"
+	},
+	"title": "Écrire une fonction Python qui simule une expérience : cas 2",
+	"description": "Avec random et une probabilité donnée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "`random()` renvoie un nombre au hasard entre $0$ et $1$.\n\nUne expérience réussit avec la probabilité `p`. Complète la fonction `essai(p)` : elle renvoie $1$ en cas de succès, $0$ sinon. Le succès correspond aux petites valeurs de `u`. Garde la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: essai\ndepart: |\n  from random import random\n\n  def essai(p):\n      u = random()\n      ...\nsolution: |\n  from random import random\n\n  def essai(p):\n      u = random()\n      if u < p:\n          return 1\n      else:\n          return 0\nessais: essai(0.05) ; essai(0.1) ; essai(0.2) ; essai(0.3) ; essai(0.4) ; essai(0.5) ; essai(0.6) ; essai(0.7) ; essai(0.8) ; essai(0.84) ; essai(0.85) ; essai(0.9) ; essai(0.95)\ntolérance: 1e-9\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`u` est plus petit que `p` avec la probabilité `p`.",
+					"Donc `if u < p:`, `return 1` ; sinon, `return 0`."
+				]
+			},
+			"hint": "Quelle condition sur `u` est vraie avec la probabilité `p` ?"
+		},
+		{
+			"statement": "`random()` renvoie un nombre au hasard entre $0$ et $1$.\n\nUne basketteuse réussit un tir avec la probabilité `p`. Un tir réussi rapporte `m` points, un tir manqué $0$ point.\n\nComplète la fonction `tir(p, m)`, qui renvoie le nombre de points. Un tir réussi correspond aux petites valeurs de `u`. Garde la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: tir\ndepart: |\n  from random import random\n\n  def tir(p, m):\n      u = random()\n      ...\nsolution: |\n  from random import random\n\n  def tir(p, m):\n      u = random()\n      if u < p:\n          return m\n      else:\n          return 0\nessais: tir(0.05, 2) ; tir(0.1, 3) ; tir(0.2, 2) ; tir(0.3, 3) ; tir(0.4, 2) ; tir(0.5, 3) ; tir(0.6, 2) ; tir(0.7, 3) ; tir(0.8, 2) ; tir(0.84, 3) ; tir(0.85, 2) ; tir(0.9, 3) ; tir(0.95, 2)\ntolérance: 1e-9\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`u` est plus petit que `p` avec la probabilité `p`.",
+					"Donc `if u < p:`, `return m` ; sinon, `return 0`."
+				]
+			},
+			"hint": "Quelle condition sur `u` est vraie avec la probabilité `p` ?"
+		}
+	],
+	"testSpecs": []
+}

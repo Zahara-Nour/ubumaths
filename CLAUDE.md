@@ -40,6 +40,7 @@ pnpm outils [lancer | reserver <lot>] [--essai]   # lots des outils manquants �
 pnpm classiques [lancer | reserver <lot>] [--essai]   # chapitres des grands classiques → skill /classiques-chapitre
 pnpm objectifs [<niveau> | lancer <niveau> | reserver <niveau|lot>] [--essai]   # objectifs des chapitres → skill /objectifs-chapitre
 pnpm nuit                           # bilan de la tâche de nuit → pratiques/tache-de-nuit.md
+pnpm sauvegarde [--lancer --essai]  # sauvegardes de nuit de la base, répétition → pratiques/sauvegarde-de-nuit.md
 pnpm maintenance:on / :off          # mode maintenance prod
 pnpm pr:merger [<n>] [--essai]      # attend la CI, merge, retire worktree et branche → git-workflow.md § 3
 pnpm durees                         # durées face à la référence (changée par David seul)

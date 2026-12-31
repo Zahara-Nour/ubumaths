@@ -1,0 +1,200 @@
+{
+	"id": "53c7c76f-eb6f-4ca9-baa1-536bbd954d07",
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques > solution constante",
+		"point": "TCOMP-213"
+	},
+	"title": "Trouver la valeur d'équilibre d'une évolution : cas 1",
+	"description": "Baisse en pourcentage puis ajout, relation à trouver.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 105,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un club compte ${{eval:100*m+z}}$ adhérents. Chaque année, ${{p}}~\\%$ d'entre eux partent et ${{eval:m*p}}$ nouveaux arrivent.\n\nÀ long terme, le nombre d'adhérents se stabilise autour de $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4|5|10|20|25"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "z",
+					"expression": "20|30|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Pourcentage non converti",
+							"message": "Tu as divisé par ${{p}}$ : un pourcentage se divise d'abord par $100$."
+						},
+						{
+							"answer": "{{eval:100*m+z}}",
+							"label": "Valeur de départ",
+							"message": "C'est la valeur de départ : elle change chaque année."
+						},
+						{
+							"answer": "{{eval:m*p}}",
+							"label": "Nombre ajouté",
+							"message": "C'est le nombre d'arrivées chaque année, pas le nombre d'adhérents."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation : $u_{n+1}={{eval:1-p/100;d}}u_n+{{eval:m*p}}$.",
+					"La valeur $\\ell$ qui ne change pas vérifie $\\ell={{eval:1-p/100;d}}\\ell+{{eval:m*p}}$, soit ${{eval:p/100;d}}\\ell={{eval:m*p}}$.",
+					"Donc $\\ell={{eval:100*m}}$."
+				]
+			},
+			"hint": "À l'équilibre, ce qui est perdu est égal à ce qui est ajouté."
+		},
+		{
+			"statement": "On injecte ${{eval:m*p}}~\\unit{mg}$ d'un médicament à un patient toutes les heures. Entre deux injections, son organisme élimine ${{p}}~\\%$ de ce qui est présent. On note $u_n$ la quantité présente, en milligrammes, juste après une injection.\n\nÀ long terme, $u_n$ se stabilise autour de $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4|5|10|20|25"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Pourcentage non converti",
+							"message": "Tu as divisé par ${{p}}$ : un pourcentage se divise d'abord par $100$."
+						},
+						{
+							"answer": "{{eval:m*p}}",
+							"label": "Quantité injectée",
+							"message": "C'est la quantité injectée chaque heure : il en reste aussi des heures précédentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation : $u_{n+1}={{eval:1-p/100;d}}u_n+{{eval:m*p}}$.",
+					"La valeur $\\ell$ qui ne change pas vérifie $\\ell={{eval:1-p/100;d}}\\ell+{{eval:m*p}}$, soit ${{eval:p/100;d}}\\ell={{eval:m*p}}$.",
+					"Donc $\\ell={{eval:100*m}}$."
+				]
+			},
+			"hint": "À l'équilibre, ce qui est perdu est égal à ce qui est ajouté."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"m": "5",
+				"z": "40"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage non converti",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"m": "5",
+				"z": "40"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $20$ : un pourcentage se divise d'abord par $100$."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"m": "5",
+				"z": "40"
+			},
+			"answers": ["540"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de départ : elle change chaque année."
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"m": "5",
+				"z": "40"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'arrivées chaque année, pas le nombre d'adhérents."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"m": "5"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage non converti",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"m": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $20$ : un pourcentage se divise d'abord par $100$."
+			}
+		},
+		{
+			"description": "Quantité injectée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"m": "5"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la quantité injectée chaque heure : il en reste aussi des heures précédentes."
+			}
+		}
+	]
+}

@@ -1,0 +1,118 @@
+{
+	"id": "35cb5f63-c7c1-44ae-9dfb-b14c8524ded2",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "3-047"
+	},
+	"title": "Écrire en fonction de x le résultat d'un programme : cas 2 (3e)",
+	"description": "Produit de deux variables.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [a v] à ((x) + ({{p}}))\nmettre [b v] à ((x) - ({{q}}))\nmettre [y v] à ((a) * (b))\n```\n\nÉcris la valeur finale de $y$ sous forme développée et réduite.\n\n$$y=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["abs(p-q) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "x^2{{eval:p-q;+}}x-{{eval:p*q}}",
+					"expectedErrors": [
+						{
+							"answer": "x^2-{{eval:p*q}}",
+							"label": "Produits croisés oubliés",
+							"message": "Il manque des produits : il y en a quatre à calculer."
+						},
+						{
+							"answer": "x^2{{eval:p-q;+}}x+{{eval:p*q}}",
+							"label": "Signe du nombre seul",
+							"message": "Le nombre seul vient d'un produit de signes contraires."
+						},
+						{
+							"answer": "x^2+{{eval:p+q}}x-{{eval:p*q}}",
+							"label": "Signe d'un produit croisé",
+							"message": "Un des deux produits croisés est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a=x+{{p}}$ et $b=x-{{q}}$, donc $y=(x+{{p}})(x-{{q}})$.",
+					"$y=x^2-{{q}}x+{{p}}x-{{eval:p*q}}$.",
+					"Le résultat est $y=x^2{{eval:p-q;+}}x-{{eval:p*q}}$."
+				]
+			},
+			"hint": "Écris, après chaque instruction, ce que contient la variable en fonction de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["x^2+3x-10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["x^2-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des produits : il y en a quatre à calculer."
+			}
+		},
+		{
+			"description": "Signe du nombre seul",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["x^2+3x+10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre seul vient d'un produit de signes contraires."
+			}
+		},
+		{
+			"description": "Signe d'un produit croisé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["x^2+7x-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux produits croisés est négatif."
+			}
+		}
+	]
+}

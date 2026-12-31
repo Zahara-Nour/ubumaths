@@ -1,0 +1,285 @@
+{
+	"id": "796d8282-918e-4ca4-8d22-8d195613eee8",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-298"
+	},
+	"title": "De la phrase à la notation, pour un temps d'attente : cas 2",
+	"description": "« Au plus », « moins de », « réussir pendant les k premiers essais ».",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé jusqu'à obtenir un $6$, et $X$ est le nombre de lancers.\n\nLa probabilité qu'il faille **au plus** ${{k}}$ lancers s'écrit :\n\n```choix\n- $P(X> {{k}})$\n- $P(X\\geqslant {{k}})$\n- $P(X\\leqslant {{k}})$\n- $P(X< {{k}})$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais sens et borne",
+							"message": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais sens",
+							"message": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+						},
+						{
+							"answer": "3",
+							"label": "Borne",
+							"message": "La valeur ${{k}}$ convient aussi : l'inégalité doit être large."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au plus ${{k}}$ lancers : $1$, $2$, …, jusqu'à ${{k}}$ compris.",
+					"Pour $X={{k}}$, l'évènement est réalisé : l'inégalité est large. On écrit $P(X\\leqslant {{k}})$"
+				]
+			},
+			"hint": "L'évènement est-il réalisé quand $X$ vaut exactement ${{k}}$ ?"
+		},
+		{
+			"statement": "Un archer tire jusqu'à atteindre le centre, et $X$ est le nombre de tirs.\n\nLa probabilité qu'il faille **moins de** ${{k}}$ tirs s'écrit :\n\n```choix\n- $P(X> {{k}})$\n- $P(X\\geqslant {{k}})$\n- $P(X\\leqslant {{k}})$\n- $P(X< {{k}})$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais sens",
+							"message": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais sens et borne",
+							"message": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+						},
+						{
+							"answer": "2",
+							"label": "Borne",
+							"message": "La valeur ${{k}}$ ne convient pas : l'inégalité doit être stricte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Moins de ${{k}}$ tirs : $1$, $2$, …, jusqu'à ${{eval:k-1}}$ compris.",
+					"Pour $X={{k}}$, l'évènement n'est pas réalisé : l'inégalité est stricte. On écrit $P(X< {{k}})$"
+				]
+			},
+			"hint": "L'évènement est-il réalisé quand $X$ vaut exactement ${{k}}$ ?"
+		},
+		{
+			"statement": "On appelle un standard jusqu'à obtenir une réponse, et $X$ est le nombre d'appels.\n\nLa probabilité d'obtenir une réponse **pendant les** ${{k}}$ premiers appels s'écrit :\n\n```choix\n- $P(X> {{k}})$\n- $P(X\\geqslant {{k}})$\n- $P(X\\leqslant {{k}})$\n- $P(X< {{k}})$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais sens et borne",
+							"message": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais sens",
+							"message": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+						},
+						{
+							"answer": "3",
+							"label": "Borne",
+							"message": "La valeur ${{k}}$ convient aussi : l'inégalité doit être large."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première réponse arrive au plus tard à l'appel ${{k}}$.",
+					"Pour $X={{k}}$, l'évènement est réalisé : l'inégalité est large. On écrit $P(X\\leqslant {{k}})$"
+				]
+			},
+			"hint": "L'évènement est-il réalisé quand $X$ vaut exactement ${{k}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens et borne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur $3$ convient aussi : l'inégalité doit être large."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"k": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+			}
+		},
+		{
+			"description": "Mauvais sens et borne",
+			"variationIndex": 1,
+			"variables": {
+				"k": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 1,
+			"variables": {
+				"k": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur $9$ ne convient pas : l'inégalité doit être stricte."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens et borne",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut peu d'essais, donc un petit $X$."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur $5$ convient aussi : l'inégalité doit être large."
+			}
+		}
+	]
+}

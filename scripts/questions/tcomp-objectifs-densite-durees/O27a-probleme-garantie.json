@@ -1,0 +1,307 @@
+{
+	"id": "40d5ed48-65da-490d-803d-0f565e02431d",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-375"
+	},
+	"title": "Problème de durée de vie : cas 1",
+	"description": "La durée moyenne est donnée : probabilité de panne pendant la garantie, puis nombre de pannes à prévoir.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La durée de vie d'un lave-linge, en années, suit une loi exponentielle. Elle est de ${{m}}$ ans en moyenne. La garantie dure ${{g}}$ ans.\n\nArrondis au millième. La probabilité de tomber en panne pendant la garantie est environ $?$.\n\nSur $1\\,000$ lave-linges vendus, on peut donc prévoir environ $?$ pannes pendant la garantie.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "8..14"
+				},
+				{
+					"name": "g",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-exp(-g/m);a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(exp(-g/m)))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de ne pas tomber en panne pendant la garantie."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-exp(-g*m)))/1000}}",
+							"label": "λ = E(X)",
+							"message": "Le paramètre est l'inverse de la durée moyenne."
+						},
+						{
+							"answer": "{{eval:round(1000*(g/m))/1000}}",
+							"label": "Proportionnalité",
+							"message": "La durée de vie ne suit pas une loi uniforme : utilise la loi exponentielle."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(1000*(1-exp(-g/m)))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*exp(-g/m))}}",
+							"label": "Contraire",
+							"message": "C'est le nombre d'appareils encore en marche à la fin de la garantie."
+						},
+						{
+							"answer": "{{eval:round(100*(1-exp(-g/m)))}}",
+							"label": "Pourcentage",
+							"message": "C'est le nombre de pannes pour $100$ appareils."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lambda=\\dfrac{ 1 }{ {{m}} }$",
+					"$P(X\\leqslant {{g}})=1-\\mathrm{e}^{-{{g}}/{{m}}}\\approx{{eval:1-exp(-g/m);a3}}$",
+					"Sur $1\\,000$ : environ ${{eval:round(1000*(1-exp(-g/m)))}}$ pannes"
+				]
+			},
+			"hint": "Commence par trouver le paramètre de la loi."
+		},
+		{
+			"statement": "La durée de vie d'un casque audio, en mois, suit une loi exponentielle. Elle est de ${{m}}$ mois en moyenne. La garantie dure ${{g}}$ mois.\n\nArrondis au millième. La probabilité de tomber en panne pendant la garantie est environ $?$.\n\nSur $1\\,000$ casques vendus, on peut donc prévoir environ $?$ pannes pendant la garantie.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "30|36|40|48|60"
+				},
+				{
+					"name": "g",
+					"expression": "6|12|18"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-exp(-g/m);a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(exp(-g/m)))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de ne pas tomber en panne pendant la garantie."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-exp(-g*m)))/1000}}",
+							"label": "λ = E(X)",
+							"message": "Le paramètre est l'inverse de la durée moyenne."
+						},
+						{
+							"answer": "{{eval:round(1000*(g/m))/1000}}",
+							"label": "Proportionnalité",
+							"message": "La durée de vie ne suit pas une loi uniforme : utilise la loi exponentielle."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(1000*(1-exp(-g/m)))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*exp(-g/m))}}",
+							"label": "Contraire",
+							"message": "C'est le nombre d'appareils encore en marche à la fin de la garantie."
+						},
+						{
+							"answer": "{{eval:round(100*(1-exp(-g/m)))}}",
+							"label": "Pourcentage",
+							"message": "C'est le nombre de pannes pour $100$ appareils."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lambda=\\dfrac{ 1 }{ {{m}} }$",
+					"$P(X\\leqslant {{g}})=1-\\mathrm{e}^{-{{g}}/{{m}}}\\approx{{eval:1-exp(-g/m);a3}}$",
+					"Sur $1\\,000$ : environ ${{eval:round(1000*(1-exp(-g/m)))}}$ pannes"
+				]
+			},
+			"hint": "Commence par trouver le paramètre de la loi."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"g": "3"
+			},
+			"answers": ["0{,}221", "221"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"g": "3"
+			},
+			"answers": ["0{,}779", "221"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne pas tomber en panne pendant la garantie."
+			}
+		},
+		{
+			"description": "λ = E(X) (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"g": "3"
+			},
+			"answers": ["1{,}000", "221"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le paramètre est l'inverse de la durée moyenne."
+			}
+		},
+		{
+			"description": "Proportionnalité (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"g": "3"
+			},
+			"answers": ["0{,}250", "221"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée de vie ne suit pas une loi uniforme : utilise la loi exponentielle."
+			}
+		},
+		{
+			"description": "Contraire (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"g": "3"
+			},
+			"answers": ["0{,}221", "779"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'appareils encore en marche à la fin de la garantie."
+			}
+		},
+		{
+			"description": "Pourcentage (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"g": "3"
+			},
+			"answers": ["0{,}221", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de pannes pour $100$ appareils."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "48",
+				"g": "12"
+			},
+			"answers": ["0{,}221", "221"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "48",
+				"g": "12"
+			},
+			"answers": ["0{,}779", "221"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne pas tomber en panne pendant la garantie."
+			}
+		},
+		{
+			"description": "λ = E(X) (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "48",
+				"g": "12"
+			},
+			"answers": ["1{,}000", "221"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le paramètre est l'inverse de la durée moyenne."
+			}
+		},
+		{
+			"description": "Proportionnalité (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "48",
+				"g": "12"
+			},
+			"answers": ["0{,}250", "221"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée de vie ne suit pas une loi uniforme : utilise la loi exponentielle."
+			}
+		},
+		{
+			"description": "Contraire (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "48",
+				"g": "12"
+			},
+			"answers": ["0{,}221", "779"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'appareils encore en marche à la fin de la garantie."
+			}
+		},
+		{
+			"description": "Pourcentage (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "48",
+				"g": "12"
+			},
+			"answers": ["0{,}221", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de pannes pour $100$ appareils."
+			}
+		}
+	]
+}

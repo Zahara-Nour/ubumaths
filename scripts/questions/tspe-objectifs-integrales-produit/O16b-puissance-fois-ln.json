@@ -284,6 +284,23 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Il faut retrancher la valeur en $1$ de la seconde primitive : elle n'est pas nulle."
 			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\frac{ 2\\mathrm{e}^{ 3 }}{9}+\\frac{1 }{9}"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }

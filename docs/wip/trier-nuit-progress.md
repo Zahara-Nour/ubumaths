@@ -6,14 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, tri de la nuit du 2026-12-30, PR #4861 mergée._
+_Mis à jour le 2026-12-31, tri de la nuit du 2026-12-31, journal seul (pas de PR)._
 
-- **État** : nuit du 2026-12-30 triée : 4 rouges nouveaux. `python` #1697 corrigé (course sur le code rangé) ; #2575 « Supprimer » un brouillon = E128, vrai défaut neuf, laissé rouge ; `cahier-pastilles` = E107 ; `chapitres` #1394 déjà connu.
-- **Prochaine action** : à la prochaine nuit, vérifier `python` #1697 sur iPhone (WebKit pas rejoué de jour). E107, E127 et E128 se prennent par `/prendre-lot`.
+- **État** : nuit du 2026-12-31 triée : 6 rouges nouveaux, deux sujets. `pages-paquet7` #2575 « Supprimer » un brouillon = E128, désormais sur les cinq navigateurs ; `atelier-paquet9` #3007 (deux tests, Chrome) = rouge de charge. Aucun test changé.
+- **Prochaine action** : à la prochaine nuit, regarder si l'Atelier tarde encore à s'ouvrir (18 essais rouges cette nuit sur « Chargement de l'atelier… ») ; si oui, chercher la cause au lieu de reclasser « charge ». E107, E127 et E128 se prennent par `/prendre-lot` ; E128 rougit à chaque nuit tant que la base locale garde autant de brouillons.
 - **En attente de David** : rien.
 - **Rouges à ne pas retrier** : E107 (`cahier-pastilles`, `cahier-pastilles-auto`), E127 (`pages-prof-admin` #1764/#1767), E128 (`pages-paquet7` #2575 « Supprimer » un brouillon), `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
-- **Worktree / branche** : aucun pour la nuit du 30 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-31` et `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne servent plus : à retirer par David.
 - **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -30,6 +30,31 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-31
+
+_Main joué : 136caf91bf. 6 rouges nouveaux (trois tests), 0 preuve cassée ; 6474 verts, 13 rouges,
+43 instables, 685 sautés. La nuit a ouvert le tri. Rejoué sur 9e9e9397db (Chrome seul ; WebKit jamais
+de jour). Aucun test changé, pas de PR._
+
+- **pages-paquet7 › #2575 « Supprimer » un brouillon** (les cinq navigateurs, deux essais ; « nouveau »
+  sur Chrome, Android, Safari et iPhone) : **vrai défaut connu, E128**. Rejoué sous Chrome : rouge.
+  Après la suppression, la page se recharge sans filtre, affiche « 2331 brouillons » et se bloque :
+  « L'application n'a pas répondu pendant 15,3 secondes », pour un test qui attend 15 s. La base locale
+  avait 1828 brouillons la veille, d'où les navigateurs de plus. Rien ajouté au registre ; test laissé
+  rouge.
+- **atelier-paquet9 › #3007**, produit collé et `(n+2)4^n` refusé (Chrome, deux essais ; verts toutes
+  les nuits jouées depuis le 22) : **rouge de charge**. Le test n'arrive pas à la console : la page dit
+  encore « Chargement de l'atelier… » au bout de 15 s, sans erreur, des modules du serveur de dev encore
+  en vol. Au second essai, toutes les requêtes ralentissent ensemble (jusqu'à 3,7 s pour une), alors que
+  les autres tests de l'Atelier passent en 2 à 6 s juste avant et juste après. Verts seuls 5 fois
+  chacun, et 3 fois chacun sous processeur ralenti 4 fois, puis 8 fois (2 à 6 s). Cause du
+  ralentissement non trouvée.
+- **À surveiller : l'ouverture de l'Atelier.** 18 essais de la nuit ont échoué sur cette même attente
+  (14 sous Chrome, 4 sur Android), plus 2 sous Safari : c'est une bonne part des 43 instables
+  (`atelier-annuler`, `atelier-console`, `atelier-proprietes`…). Cinq sont les tout premiers tests de la
+  nuit, serveur froid.
+- **Suivi de la nuit du 30** : `python` #1697 vert, iPhone compris : le correctif tient.
 
 ## Nuit du 2026-12-30
 

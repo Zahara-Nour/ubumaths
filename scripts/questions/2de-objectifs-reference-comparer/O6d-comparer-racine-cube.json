@@ -1,0 +1,352 @@
+{
+	"id": "2c311f43-bf08-4126-ad2b-7c4559e24f33",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-356"
+	},
+	"title": "Comparer deux images par une fonction de référence : cas 4",
+	"description": "Racine carrée ou cube.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $f$ la fonction racine carrée : $f(x)=\\sqrt{x}$. On pose $u={{eval:p/10;d}}$ et $v={{eval:q/10;d}}$.\n\nSans calculer les images, on peut dire que :\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11..49"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["mod(p,10) != 0", "mod(q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Images égales",
+							"message": "Deux nombres différents de même signe n'ont pas la même image."
+						},
+						{
+							"answer": "2",
+							"label": "Rangé dans l'autre sens",
+							"message": "Sur les nombres positifs, cette fonction est croissante : l'ordre est conservé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ sont positifs, et ${{eval:p/10;d}}<{{eval:q/10;d}}$.",
+					"La fonction racine carrée est croissante sur $\\left[0\\,;+\\infty\\right[$ : elle conserve l'ordre. Donc $f(u)<f(v)$."
+				]
+			},
+			"hint": "Sur la courbe, place les deux abscisses : de quel côté de $0$ sont-elles ? La fonction y monte-t-elle ou y descend-elle ?"
+		},
+		{
+			"statement": "On note $f$ la fonction racine carrée : $f(x)=\\sqrt{x}$. On pose $u={{eval:q/10;d}}$ et $v={{eval:p/10;d}}$.\n\nSans calculer les images, on peut dire que :\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11..49"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["mod(p,10) != 0", "mod(q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rangé dans l'autre sens",
+							"message": "Sur les nombres positifs, cette fonction est croissante : l'ordre est conservé."
+						},
+						{
+							"answer": "1",
+							"label": "Images égales",
+							"message": "Deux nombres différents de même signe n'ont pas la même image."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ sont positifs, et ${{eval:q/10;d}}>{{eval:p/10;d}}$.",
+					"La fonction racine carrée est croissante sur $\\left[0\\,;+\\infty\\right[$ : elle conserve l'ordre. Donc $f(u)>f(v)$."
+				]
+			},
+			"hint": "Sur la courbe, place les deux abscisses : de quel côté de $0$ sont-elles ? La fonction y monte-t-elle ou y descend-elle ?"
+		},
+		{
+			"statement": "On note $f$ la fonction cube : $f(x)=x^3$. On pose $u={{eval:-q/10;d}}$ et $v={{eval:-p/10;d}}$.\n\nSans calculer les images, on peut dire que :\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11..49"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["mod(p,10) != 0", "mod(q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Images égales",
+							"message": "Deux nombres différents n'ont jamais le même cube."
+						},
+						{
+							"answer": "2",
+							"label": "Rangé dans l'autre sens",
+							"message": "Contrairement au carré, le cube conserve l'ordre, même pour des nombres négatifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante sur $\\mathbb{R}$, pour les nombres négatifs aussi : elle conserve l'ordre.",
+					"${{eval:-q/10;d}}<{{eval:-p/10;d}}$, donc $f(u)<f(v)$."
+				]
+			},
+			"hint": "Sur la courbe, place les deux abscisses : de quel côté de $0$ sont-elles ? La fonction y monte-t-elle ou y descend-elle ?"
+		},
+		{
+			"statement": "On note $f$ la fonction cube : $f(x)=x^3$. On pose $u={{eval:p/10;d}}$ et $v={{eval:-q/10;d}}$.\n\nSans calculer les images, on peut dire que :\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11..49"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["mod(p,10) != 0", "mod(q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rangé dans l'autre sens",
+							"message": "Contrairement au carré, le cube d'un nombre négatif est négatif."
+						},
+						{
+							"answer": "1",
+							"label": "Images égales",
+							"message": "Deux nombres différents n'ont jamais le même cube."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante sur $\\mathbb{R}$, pour les nombres négatifs aussi : elle conserve l'ordre.",
+					"${{eval:p/10;d}}>{{eval:-q/10;d}}$, donc $f(u)>f(v)$."
+				]
+			},
+			"hint": "Sur la courbe, place les deux abscisses : de quel côté de $0$ sont-elles ? La fonction y monte-t-elle ou y descend-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Images égales",
+			"variationIndex": 0,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres différents de même signe n'ont pas la même image."
+			}
+		},
+		{
+			"description": "Rangé dans l'autre sens",
+			"variationIndex": 0,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur les nombres positifs, cette fonction est croissante : l'ordre est conservé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rangé dans l'autre sens",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur les nombres positifs, cette fonction est croissante : l'ordre est conservé."
+			}
+		},
+		{
+			"description": "Images égales",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres différents de même signe n'ont pas la même image."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Images égales",
+			"variationIndex": 2,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres différents n'ont jamais le même cube."
+			}
+		},
+		{
+			"description": "Rangé dans l'autre sens",
+			"variationIndex": 2,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, le cube conserve l'ordre, même pour des nombres négatifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rangé dans l'autre sens",
+			"variationIndex": 3,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, le cube d'un nombre négatif est négatif."
+			}
+		},
+		{
+			"description": "Images égales",
+			"variationIndex": 3,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres différents n'ont jamais le même cube."
+			}
+		}
+	]
+}

@@ -1,0 +1,302 @@
+{
+	"id": "c6109b7d-6611-4856-9b76-1900b46a3575",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "2-287"
+	},
+	"title": "Reconnaître des vecteurs égaux sur une figure : cas 1",
+	"description": "Des flèches sur un quadrillage.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche **tous** les vecteurs qui sont égaux à $\\vec{u}$.\n\n```figure\nfenetre: 0 ; 18 ; 0 ; 12\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; six flèches nommées u, v, w, s, t et z.\n---\nvecteur({{eval:a}}, {{eval:b}}, ancre=({{eval:3-floor((a)/2)}}, {{eval:9-floor((b)/2)}}))\ntexte({{eval:round(100*((3-floor((a)/2))+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((9-floor((b)/2))+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"u⃗\")\nvecteur({{eval:a}}, {{eval:b}}, ancre=({{eval:9-floor((a)/2)}}, {{eval:9-floor((b)/2)}}))\ntexte({{eval:round(100*((9-floor((a)/2))+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((9-floor((b)/2))+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"v⃗\")\nvecteur({{eval:-a}}, {{eval:-b}}, ancre=({{eval:15-floor((-a)/2)}}, {{eval:9-floor((-b)/2)}}))\ntexte({{eval:round(100*((15-floor((-a)/2))+(-a)/2-0.6*(-b)/sqrt((-a)^2+(-b)^2)))/100;d}}, {{eval:round(100*((9-floor((-b)/2))+(-b)/2+0.6*(-a)/sqrt((-a)^2+(-b)^2)))/100;d}}, \"w⃗\")\nvecteur({{eval:a}}, {{eval:b}}, ancre=({{eval:3-floor((a)/2)}}, {{eval:3-floor((b)/2)}}))\ntexte({{eval:round(100*((3-floor((a)/2))+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((3-floor((b)/2))+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"s⃗\")\nvecteur({{eval:a}}, {{eval:-b}}, ancre=({{eval:9-floor((a)/2)}}, {{eval:3-floor((-b)/2)}}))\ntexte({{eval:round(100*((9-floor((a)/2))+(a)/2-0.6*(-b)/sqrt((a)^2+(-b)^2)))/100;d}}, {{eval:round(100*((3-floor((-b)/2))+(-b)/2+0.6*(a)/sqrt((a)^2+(-b)^2)))/100;d}}, \"t⃗\")\nvecteur({{eval:b}}, {{eval:a}}, ancre=({{eval:15-floor((b)/2)}}, {{eval:3-floor((a)/2)}}))\ntexte({{eval:round(100*((15-floor((b)/2))+(b)/2-0.6*(a)/sqrt((b)^2+(a)^2)))/100;d}}, {{eval:round(100*((3-floor((a)/2))+(a)/2+0.6*(b)/sqrt((b)^2+(a)^2)))/100;d}}, \"z⃗\")\n```\n\n```choix\nplusieurs: oui\n- $\\vec{v}$\n- $\\vec{w}$\n- $\\vec{s}$\n- $\\vec{t}$\n- $\\vec{z}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;2",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vecteur opposé",
+							"message": "Regarde les pointes : cette flèche va dans le sens contraire."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "Cette flèche a la même longueur, mais pas la même direction."
+						},
+						{
+							"answer": "4",
+							"label": "Carreaux échangés",
+							"message": "Tu as échangé les carreaux horizontaux et les carreaux verticaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De son origine à son extrémité, $\\vec{u}$ avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"Seuls $\\vec{v}$ et $\\vec{s}$ font le même déplacement : ce sont les vecteurs égaux à $\\vec{u}$."
+				]
+			},
+			"hint": "Deux vecteurs égaux ont la même direction, le même sens et la même longueur. Compte les carreaux."
+		},
+		{
+			"statement": "Coche **tous** les vecteurs qui sont égaux à $\\vec{u}$.\n\n```figure\nfenetre: 0 ; 18 ; 0 ; 12\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; six flèches nommées u, v, w, s, t et z.\n---\nvecteur({{eval:a}}, {{eval:b}}, ancre=({{eval:3-floor((a)/2)}}, {{eval:9-floor((b)/2)}}))\ntexte({{eval:round(100*((3-floor((a)/2))+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((9-floor((b)/2))+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"u⃗\")\nvecteur({{eval:a}}, {{eval:-b}}, ancre=({{eval:9-floor((a)/2)}}, {{eval:9-floor((-b)/2)}}))\ntexte({{eval:round(100*((9-floor((a)/2))+(a)/2-0.6*(-b)/sqrt((a)^2+(-b)^2)))/100;d}}, {{eval:round(100*((9-floor((-b)/2))+(-b)/2+0.6*(a)/sqrt((a)^2+(-b)^2)))/100;d}}, \"v⃗\")\nvecteur({{eval:a}}, {{eval:b}}, ancre=({{eval:15-floor((a)/2)}}, {{eval:9-floor((b)/2)}}))\ntexte({{eval:round(100*((15-floor((a)/2))+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((9-floor((b)/2))+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"w⃗\")\nvecteur({{eval:-a}}, {{eval:-b}}, ancre=({{eval:3-floor((-a)/2)}}, {{eval:3-floor((-b)/2)}}))\ntexte({{eval:round(100*((3-floor((-a)/2))+(-a)/2-0.6*(-b)/sqrt((-a)^2+(-b)^2)))/100;d}}, {{eval:round(100*((3-floor((-b)/2))+(-b)/2+0.6*(-a)/sqrt((-a)^2+(-b)^2)))/100;d}}, \"s⃗\")\nvecteur({{eval:b}}, {{eval:a}}, ancre=({{eval:9-floor((b)/2)}}, {{eval:3-floor((a)/2)}}))\ntexte({{eval:round(100*((9-floor((b)/2))+(b)/2-0.6*(a)/sqrt((b)^2+(a)^2)))/100;d}}, {{eval:round(100*((3-floor((a)/2))+(a)/2+0.6*(b)/sqrt((b)^2+(a)^2)))/100;d}}, \"t⃗\")\nvecteur({{eval:a}}, {{eval:b}}, ancre=({{eval:15-floor((a)/2)}}, {{eval:3-floor((b)/2)}}))\ntexte({{eval:round(100*((15-floor((a)/2))+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((3-floor((b)/2))+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"z⃗\")\n```\n\n```choix\nplusieurs: oui\n- $\\vec{v}$\n- $\\vec{w}$\n- $\\vec{s}$\n- $\\vec{t}$\n- $\\vec{z}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "1;4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Autre direction",
+							"message": "Cette flèche a la même longueur, mais pas la même direction."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteur opposé",
+							"message": "Regarde les pointes : cette flèche va dans le sens contraire."
+						},
+						{
+							"answer": "3",
+							"label": "Carreaux échangés",
+							"message": "Tu as échangé les carreaux horizontaux et les carreaux verticaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De son origine à son extrémité, $\\vec{u}$ avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"Seuls $\\vec{w}$ et $\\vec{z}$ font le même déplacement : ce sont les vecteurs égaux à $\\vec{u}$."
+				]
+			},
+			"hint": "Deux vecteurs égaux ont la même direction, le même sens et la même longueur. Compte les carreaux."
+		},
+		{
+			"statement": "Coche **tous** les vecteurs qui sont égaux à $\\vec{u}$.\n\n```figure\nfenetre: 0 ; 18 ; 0 ; 12\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; six flèches nommées u, v, w, s, t et z.\n---\nvecteur({{eval:a}}, {{eval:b}}, ancre=({{eval:3-floor((a)/2)}}, {{eval:9-floor((b)/2)}}))\ntexte({{eval:round(100*((3-floor((a)/2))+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((9-floor((b)/2))+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"u⃗\")\nvecteur({{eval:b}}, {{eval:a}}, ancre=({{eval:9-floor((b)/2)}}, {{eval:9-floor((a)/2)}}))\ntexte({{eval:round(100*((9-floor((b)/2))+(b)/2-0.6*(a)/sqrt((b)^2+(a)^2)))/100;d}}, {{eval:round(100*((9-floor((a)/2))+(a)/2+0.6*(b)/sqrt((b)^2+(a)^2)))/100;d}}, \"v⃗\")\nvecteur({{eval:a}}, {{eval:b}}, ancre=({{eval:15-floor((a)/2)}}, {{eval:9-floor((b)/2)}}))\ntexte({{eval:round(100*((15-floor((a)/2))+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((9-floor((b)/2))+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"w⃗\")\nvecteur({{eval:a}}, {{eval:-b}}, ancre=({{eval:3-floor((a)/2)}}, {{eval:3-floor((-b)/2)}}))\ntexte({{eval:round(100*((3-floor((a)/2))+(a)/2-0.6*(-b)/sqrt((a)^2+(-b)^2)))/100;d}}, {{eval:round(100*((3-floor((-b)/2))+(-b)/2+0.6*(a)/sqrt((a)^2+(-b)^2)))/100;d}}, \"s⃗\")\nvecteur({{eval:a}}, {{eval:b}}, ancre=({{eval:9-floor((a)/2)}}, {{eval:3-floor((b)/2)}}))\ntexte({{eval:round(100*((9-floor((a)/2))+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((3-floor((b)/2))+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"t⃗\")\nvecteur({{eval:-a}}, {{eval:-b}}, ancre=({{eval:15-floor((-a)/2)}}, {{eval:3-floor((-b)/2)}}))\ntexte({{eval:round(100*((15-floor((-a)/2))+(-a)/2-0.6*(-b)/sqrt((-a)^2+(-b)^2)))/100;d}}, {{eval:round(100*((3-floor((-b)/2))+(-b)/2+0.6*(-a)/sqrt((-a)^2+(-b)^2)))/100;d}}, \"z⃗\")\n```\n\n```choix\nplusieurs: oui\n- $\\vec{v}$\n- $\\vec{w}$\n- $\\vec{s}$\n- $\\vec{t}$\n- $\\vec{z}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "1;3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Carreaux échangés",
+							"message": "Tu as échangé les carreaux horizontaux et les carreaux verticaux."
+						},
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "Cette flèche a la même longueur, mais pas la même direction."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteur opposé",
+							"message": "Regarde les pointes : cette flèche va dans le sens contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De son origine à son extrémité, $\\vec{u}$ avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"Seuls $\\vec{w}$ et $\\vec{t}$ font le même déplacement : ce sont les vecteurs égaux à $\\vec{u}$."
+				]
+			},
+			"hint": "Deux vecteurs égaux ont la même direction, le même sens et la même longueur. Compte les carreaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["0;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur opposé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["0;2;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les pointes : cette flèche va dans le sens contraire."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["0;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette flèche a la même longueur, mais pas la même direction."
+			}
+		},
+		{
+			"description": "Carreaux échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["0;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les carreaux horizontaux et les carreaux verticaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["1;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["1;4;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette flèche a la même longueur, mais pas la même direction."
+			}
+		},
+		{
+			"description": "Vecteur opposé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["1;4;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les pointes : cette flèche va dans le sens contraire."
+			}
+		},
+		{
+			"description": "Carreaux échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["1;4;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les carreaux horizontaux et les carreaux verticaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "-3"
+			},
+			"answers": ["1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carreaux échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "-3"
+			},
+			"answers": ["1;3;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les carreaux horizontaux et les carreaux verticaux."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "-3"
+			},
+			"answers": ["1;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette flèche a la même longueur, mais pas la même direction."
+			}
+		},
+		{
+			"description": "Vecteur opposé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "-3"
+			},
+			"answers": ["1;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les pointes : cette flèche va dans le sens contraire."
+			}
+		}
+	]
+}

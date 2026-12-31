@@ -1,0 +1,312 @@
+{
+	"id": "1e5460f3-ced5-431c-902e-865f09b509f9",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
+		"point": "3-052"
+	},
+	"title": "Écrire un calcul plus long sous la forme d'une seule puissance : cas 2",
+	"description": "Un nombre à écrire d'abord comme une puissance.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sous la forme d'une puissance de ${{a}}$.\n\n$$\\dfrac{ {{a}}^{ {{m}} }\\times{{eval:a^k}} }{ {{a}}^{ {{p}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|10"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"(m+k-p) != 0",
+				"(m+k-p) != 1",
+				"(m+k-p) - (m+1-p) != 0",
+				"(m+k-p) - (m+k+p) != 0",
+				"(m+1-p) - (m+k+p) != 0",
+				"a^k <= 1000"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m+k-p}} }",
+					"requiredForm": {
+						"pattern": "{{a}}^n:integer",
+						"message": "C'est égal, mais on demande une puissance de ${{a}}$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m+1-p}} }",
+							"label": "Exposant un pour le nombre calculé",
+							"message": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m+k+p}} }",
+							"label": "Mauvaise opération",
+							"message": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^k}}={{a}}^{ {{k}} }$.",
+					"Au numérateur : ${{m}}+{{k}}={{eval:m+k}}$. On soustrait : ${{eval:m+k}}-{{p}}={{eval:m+k-p}}$.",
+					"$\\dfrac{ {{a}}^{ {{m}} }\\times{{eval:a^k}} }{ {{a}}^{ {{p}} } }={{a}}^{ {{eval:m+k-p}} }$."
+				]
+			},
+			"hint": "Écris d'abord ${{eval:a^k}}$ comme une puissance de ${{a}}$."
+		},
+		{
+			"statement": "Écris sous la forme d'une puissance de ${{a}}$.\n\n$$\\dfrac{ {{a}}^{ {{m}} } }{ {{eval:a^k}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|10"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				},
+				{
+					"name": "m",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [
+				"(m-k) != 0",
+				"(m-k) != 1",
+				"(m-k) - (m-1) != 0",
+				"(m-k) - (m+k) != 0",
+				"(m-1) - (m+k) != 0",
+				"a^k <= 1000"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m-k}} }",
+					"requiredForm": {
+						"pattern": "{{a}}^n:integer",
+						"message": "C'est égal, mais on demande une puissance de ${{a}}$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m-1}} }",
+							"label": "Exposant un pour le nombre calculé",
+							"message": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m+k}} }",
+							"label": "Mauvaise opération",
+							"message": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^k}}={{a}}^{ {{k}} }$.",
+					"On soustrait les exposants : ${{m}}-{{k}}={{eval:m-k}}$.",
+					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{eval:a^k}} }={{a}}^{ {{eval:m-k}} }$."
+				]
+			},
+			"hint": "Écris d'abord ${{eval:a^k}}$ comme une puissance de ${{a}}$."
+		},
+		{
+			"statement": "Écris sous la forme d'une puissance de ${{a}}$.\n\n$${{eval:a^k}}\\times{{a}}^{ -{{m}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|10"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				},
+				{
+					"name": "m",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [
+				"(k-m) != 0",
+				"(k-m) != 1",
+				"(k-m) - (1-m) != 0",
+				"(k-m) - (k+m) != 0",
+				"(1-m) - (k+m) != 0",
+				"a^k <= 1000"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:k-m}} }",
+					"requiredForm": {
+						"pattern": "{{a}}^n:integer",
+						"message": "C'est égal, mais on demande une puissance de ${{a}}$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:1-m}} }",
+							"label": "Exposant un pour le nombre calculé",
+							"message": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:k+m}} }",
+							"label": "Mauvaise opération",
+							"message": "Attention au signe de l'exposant négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^k}}={{a}}^{ {{k}} }$.",
+					"On ajoute les exposants : ${{k}}+(-{{m}})={{eval:k-m}}$.",
+					"${{eval:a^k}}\\times{{a}}^{ -{{m}} }={{a}}^{ {{eval:k-m}} }$."
+				]
+			},
+			"hint": "Écris d'abord ${{eval:a^k}}$ comme une puissance de ${{a}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"m": "5",
+				"p": "4"
+			},
+			"answers": ["2^{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant un pour le nombre calculé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"m": "5",
+				"p": "4"
+			},
+			"answers": ["2^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"m": "5",
+				"p": "4"
+			},
+			"answers": ["2^{ 12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"m": "6"
+			},
+			"answers": ["3^{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant un pour le nombre calculé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"m": "6"
+			},
+			"answers": ["3^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"m": "6"
+			},
+			"answers": ["3^{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"m": "6"
+			},
+			"answers": ["5^{ -4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant un pour le nombre calculé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"m": "6"
+			},
+			"answers": ["5^{ -5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre sans exposant est lui-même une puissance : décompose-le."
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"m": "6"
+			},
+			"answers": ["5^{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de l'exposant négatif."
+			}
+		}
+	]
+}

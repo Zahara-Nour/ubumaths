@@ -1,0 +1,8 @@
+{
+	"La longueur est $3-(-4)$ : soustraire $-4$, c'est ajouter $4$.": "La longueur est $3 - \\left( -4 \\right)$ : soustraire $-4$, c'est ajouter $4$.",
+	"Tu as donné la densité : $F(x)$ est l'aire du rectangle à gauche de $x$.": "Tu as donné la densité : $F\\left( x \\right)$ est l'aire du rectangle à gauche de $x$.",
+	"C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$.": "C'est $P \\left( X > x \\right)$ : $F\\left( x \\right)$ est l'aire à gauche de $x$.",
+	"La longueur totale est $10-4$, pas $10$.": "La longueur totale est $10 - 4$, pas $10$.",
+	"La longueur totale est $6-(-6)$, pas $6$.": "La longueur totale est $6 - \\left( -6 \\right)$, pas $6$.",
+	"La longueur est $3-(-5)$ : soustraire $-5$, c'est ajouter $5$.": "La longueur est $3 - \\left( -5 \\right)$ : soustraire $-5$, c'est ajouter $5$."
+}

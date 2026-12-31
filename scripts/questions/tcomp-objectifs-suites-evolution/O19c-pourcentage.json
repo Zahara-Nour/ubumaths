@@ -1,0 +1,220 @@
+{
+	"id": "fe88f74b-b458-43f7-9a45-f784083fc978",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "TCOMP-377"
+	},
+	"title": "Traduire une évolution en pourcentage par une formule",
+	"description": "Évolution en pourcentage : a × qⁿ.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un village compte ${{v}}$ habitants. Chaque année, sa population augmente de ${{p}}~\\%$. On note $u_n$ le nombre d'habitants au bout de $n$ années.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "200|300|400|600|700|800|900"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}\\times {{eval:1+p/100;d}}^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{v}}+{{eval:v*p/100}}n",
+							"label": "Évolution prise pour constante",
+							"message": "Le pourcentage s'applique à la valeur de l'année précédente, qui change."
+						},
+						{
+							"answer": "{{v}}\\times {{eval:p/100;d}}^n",
+							"label": "Pourcentage pris pour coefficient",
+							"message": "Garde aussi la quantité de départ : par combien est-elle multipliée ?"
+						},
+						{
+							"answer": "{{v}}\\times {{eval:1-p/100;d}}^n",
+							"label": "Sens de l'évolution",
+							"message": "Relis l'énoncé : est-ce une hausse ou une baisse ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque année, la quantité est multipliée par ${{eval:1+p/100;d}}$ : la suite est géométrique.",
+					"Donc $u_n={{v}}\\times {{eval:1+p/100;d}}^n$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on une quantité qui augmente de ${{p}}~\\%$ ?"
+		},
+		{
+			"statement": "Une machine vaut ${{v}}$ euros. Chaque année, elle perd ${{p}}~\\%$ de sa valeur. On note $u_n$ sa valeur, en euros, au bout de $n$ années.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "200|300|400|600|700|800|900"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}\\times {{eval:1-p/100;d}}^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{v}}-{{eval:v*p/100}}n",
+							"label": "Évolution prise pour constante",
+							"message": "Le pourcentage s'applique à la valeur de l'année précédente, qui change."
+						},
+						{
+							"answer": "{{v}}\\times {{eval:p/100;d}}^n",
+							"label": "Pourcentage pris pour coefficient",
+							"message": "Garde aussi la quantité de départ : par combien est-elle multipliée ?"
+						},
+						{
+							"answer": "{{v}}\\times {{eval:1+p/100;d}}^n",
+							"label": "Sens de l'évolution",
+							"message": "Relis l'énoncé : est-ce une hausse ou une baisse ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque année, la quantité est multipliée par ${{eval:1-p/100;d}}$ : la suite est géométrique.",
+					"Donc $u_n={{v}}\\times {{eval:1-p/100;d}}^n$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on une quantité qui baisse de ${{p}}~\\%$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"v": "600",
+				"p": "4"
+			},
+			"answers": ["600\\times 1.04^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évolution prise pour constante",
+			"variationIndex": 0,
+			"variables": {
+				"v": "600",
+				"p": "4"
+			},
+			"answers": ["600+24n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage s'applique à la valeur de l'année précédente, qui change."
+			}
+		},
+		{
+			"description": "Pourcentage pris pour coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"v": "600",
+				"p": "4"
+			},
+			"answers": ["600\\times 0.04^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde aussi la quantité de départ : par combien est-elle multipliée ?"
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 0,
+			"variables": {
+				"v": "600",
+				"p": "4"
+			},
+			"answers": ["600\\times 0.96^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : est-ce une hausse ou une baisse ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "600",
+				"p": "4"
+			},
+			"answers": ["600\\times 0.96^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évolution prise pour constante",
+			"variationIndex": 1,
+			"variables": {
+				"v": "600",
+				"p": "4"
+			},
+			"answers": ["600-24n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage s'applique à la valeur de l'année précédente, qui change."
+			}
+		},
+		{
+			"description": "Pourcentage pris pour coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"v": "600",
+				"p": "4"
+			},
+			"answers": ["600\\times 0.04^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde aussi la quantité de départ : par combien est-elle multipliée ?"
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 1,
+			"variables": {
+				"v": "600",
+				"p": "4"
+			},
+			"answers": ["600\\times 1.04^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : est-ce une hausse ou une baisse ?"
+			}
+		}
+	]
+}

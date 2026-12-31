@@ -1,0 +1,424 @@
+{
+	"id": "8ea51154-34f9-4522-b6e1-bbe7d043203d",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "TCOMP-239"
+	},
+	"title": "Trouver le nombre d'essais pour avoir au moins un succès",
+	"description": "Plus petit nombre d'essais, avec le logarithme.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "À un jeu, la probabilité de gagner une partie est ${{eval:t/100;d}}$. Les parties sont indépendantes.\n\nPour que la probabilité de gagner au moins une fois soit supérieure ou égale à ${{eval:s/100;d}}$, il faut jouer au moins $?$ parties.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30"
+				},
+				{
+					"name": "s",
+					"expression": "90|95|99"
+				}
+			],
+			"conditions": [
+				"abs(ln(1-s/100)/ln(1-t/100)-round(ln(1-s/100)/ln(1-t/100))) > 0.02",
+				"floor(ln(1-s/100)/ln(1-t/100)) != floor(s/100/(t/100))",
+				"floor(ln(1-s/100)/ln(1-t/100)) != floor(s/100/(t/100))+1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(1-s/100)/ln(1-t/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(1-s/100)/ln(1-t/100))}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Cette valeur ne suffit pas tout à fait : prends l'entier suivant."
+						},
+						{
+							"answer": "{{eval:floor(ln(1-s/100)/ln(t/100))+1}}",
+							"label": "Seulement des succès",
+							"message": "Le contraire de « au moins un succès » est « aucun succès » : pars de la probabilité d'un échec."
+						},
+						{
+							"answer": "{{eval:floor(s/100/(t/100))+1}}",
+							"label": "Probabilités ajoutées",
+							"message": "Les probabilités ne s'ajoutent pas d'un essai à l'autre : pars de l'évènement contraire, « aucun succès »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $n$ essais, la probabilité de ne jamais gagner est ${{eval:1-t/100;d}}^{n}$.",
+					"On cherche $n$ tel que $1-{{eval:1-t/100;d}}^{n}\\geqslant{{eval:s/100;d}}$, c'est-à-dire ${{eval:1-t/100;d}}^{n}\\leqslant{{eval:1-s/100;d}}$.",
+					"On applique $\\ln$ : $n\\ln {{eval:1-t/100;d}}\\leqslant\\ln {{eval:1-s/100;d}}$.",
+					"On divise par $\\ln {{eval:1-t/100;d}}$, qui est négatif, donc le sens change : $n\\geqslant\\dfrac{\\ln {{eval:1-s/100;d}}}{\\ln {{eval:1-t/100;d}}}$.",
+					"Ce quotient vaut environ ${{eval:round(100*(ln(1-s/100)/ln(1-t/100)))/100;d}}$ : le plus petit entier possible est ${{eval:floor(ln(1-s/100)/ln(1-t/100))+1}}$."
+				]
+			},
+			"hint": "Calcule d'abord la probabilité de n'avoir aucun succès en $n$ essais."
+		},
+		{
+			"statement": "Dans une usine, ${{t}}$ % des pièces ont un défaut. On prélève des pièces au hasard. La production est si grande que les tirages sont indépendants.\n\nPour que la probabilité de trouver au moins une pièce qui a un défaut soit supérieure ou égale à ${{eval:s/100;d}}$, il faut prélever au moins $?$ pièces.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2|3|4|5|6|8"
+				},
+				{
+					"name": "s",
+					"expression": "90|95|99"
+				}
+			],
+			"conditions": [
+				"abs(ln(1-s/100)/ln(1-t/100)-round(ln(1-s/100)/ln(1-t/100))) > 0.02",
+				"floor(ln(1-s/100)/ln(1-t/100)) != floor(s/100/(t/100))",
+				"floor(ln(1-s/100)/ln(1-t/100)) != floor(s/100/(t/100))+1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(1-s/100)/ln(1-t/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(1-s/100)/ln(1-t/100))}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Cette valeur ne suffit pas tout à fait : prends l'entier suivant."
+						},
+						{
+							"answer": "{{eval:floor(ln(1-s/100)/ln(t/100))+1}}",
+							"label": "Seulement des succès",
+							"message": "Le contraire de « au moins un succès » est « aucun succès » : pars de la probabilité d'un échec."
+						},
+						{
+							"answer": "{{eval:floor(s/100/(t/100))+1}}",
+							"label": "Probabilités ajoutées",
+							"message": "Les probabilités ne s'ajoutent pas d'un essai à l'autre : pars de l'évènement contraire, « aucun succès »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $n$ essais, la probabilité de n'avoir aucune pièce avec un défaut est ${{eval:1-t/100;d}}^{n}$.",
+					"On cherche $n$ tel que $1-{{eval:1-t/100;d}}^{n}\\geqslant{{eval:s/100;d}}$, c'est-à-dire ${{eval:1-t/100;d}}^{n}\\leqslant{{eval:1-s/100;d}}$.",
+					"On applique $\\ln$ : $n\\ln {{eval:1-t/100;d}}\\leqslant\\ln {{eval:1-s/100;d}}$.",
+					"On divise par $\\ln {{eval:1-t/100;d}}$, qui est négatif, donc le sens change : $n\\geqslant\\dfrac{\\ln {{eval:1-s/100;d}}}{\\ln {{eval:1-t/100;d}}}$.",
+					"Ce quotient vaut environ ${{eval:round(100*(ln(1-s/100)/ln(1-t/100)))/100;d}}$ : le plus petit entier possible est ${{eval:floor(ln(1-s/100)/ln(1-t/100))+1}}$."
+				]
+			},
+			"hint": "Calcule d'abord la probabilité de n'avoir aucun succès en $n$ essais."
+		},
+		{
+			"statement": "Un vaccin donne de la fièvre à ${{t}}$ % des personnes vaccinées, de façon indépendante.\n\nPour que la probabilité d'observer au moins un cas de fièvre soit supérieure ou égale à ${{eval:s/100;d}}$, il faut vacciner au moins $?$ personnes.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2|3|5|8|10|12"
+				},
+				{
+					"name": "s",
+					"expression": "90|95|99"
+				}
+			],
+			"conditions": [
+				"abs(ln(1-s/100)/ln(1-t/100)-round(ln(1-s/100)/ln(1-t/100))) > 0.02",
+				"floor(ln(1-s/100)/ln(1-t/100)) != floor(s/100/(t/100))",
+				"floor(ln(1-s/100)/ln(1-t/100)) != floor(s/100/(t/100))+1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(1-s/100)/ln(1-t/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(1-s/100)/ln(1-t/100))}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Cette valeur ne suffit pas tout à fait : prends l'entier suivant."
+						},
+						{
+							"answer": "{{eval:floor(ln(1-s/100)/ln(t/100))+1}}",
+							"label": "Seulement des succès",
+							"message": "Le contraire de « au moins un succès » est « aucun succès » : pars de la probabilité d'un échec."
+						},
+						{
+							"answer": "{{eval:floor(s/100/(t/100))+1}}",
+							"label": "Probabilités ajoutées",
+							"message": "Les probabilités ne s'ajoutent pas d'un essai à l'autre : pars de l'évènement contraire, « aucun succès »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $n$ essais, la probabilité de n'observer aucun cas est ${{eval:1-t/100;d}}^{n}$.",
+					"On cherche $n$ tel que $1-{{eval:1-t/100;d}}^{n}\\geqslant{{eval:s/100;d}}$, c'est-à-dire ${{eval:1-t/100;d}}^{n}\\leqslant{{eval:1-s/100;d}}$.",
+					"On applique $\\ln$ : $n\\ln {{eval:1-t/100;d}}\\leqslant\\ln {{eval:1-s/100;d}}$.",
+					"On divise par $\\ln {{eval:1-t/100;d}}$, qui est négatif, donc le sens change : $n\\geqslant\\dfrac{\\ln {{eval:1-s/100;d}}}{\\ln {{eval:1-t/100;d}}}$.",
+					"Ce quotient vaut environ ${{eval:round(100*(ln(1-s/100)/ln(1-t/100)))/100;d}}$ : le plus petit entier possible est ${{eval:floor(ln(1-s/100)/ln(1-t/100))+1}}$."
+				]
+			},
+			"hint": "Calcule d'abord la probabilité de n'avoir aucun succès en $n$ essais."
+		},
+		{
+			"statement": "On lance plusieurs fois un dé équilibré à ${{m}}$ faces, numérotées de $1$ à ${{m}}$.\n\nPour que la probabilité d'obtenir au moins une fois le numéro $1$ soit supérieure ou égale à ${{eval:s/100;d}}$, il faut lancer le dé au moins $?$ fois.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4|6|8|10|12|20"
+				},
+				{
+					"name": "s",
+					"expression": "90|95|99"
+				}
+			],
+			"conditions": [
+				"abs(ln(1-s/100)/ln((m-1)/m)-round(ln(1-s/100)/ln((m-1)/m))) > 0.02",
+				"floor(ln(1-s/100)/ln((m-1)/m)) != floor(s/100/(1/m))",
+				"floor(ln(1-s/100)/ln((m-1)/m)) != floor(s/100/(1/m))+1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(1-s/100)/ln((m-1)/m))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(1-s/100)/ln((m-1)/m))}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Cette valeur ne suffit pas tout à fait : prends l'entier suivant."
+						},
+						{
+							"answer": "{{eval:floor(ln(1-s/100)/ln(1/m))+1}}",
+							"label": "Seulement des succès",
+							"message": "Le contraire de « au moins un succès » est « aucun succès » : pars de la probabilité d'un échec."
+						},
+						{
+							"answer": "{{eval:floor(s/100/(1/m))+1}}",
+							"label": "Probabilités ajoutées",
+							"message": "Les probabilités ne s'ajoutent pas d'un essai à l'autre : pars de l'évènement contraire, « aucun succès »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $n$ essais, la probabilité de ne jamais obtenir le numéro $1$ est $\\left(\\dfrac{ {{eval:m-1}} }{ {{m}} }\\right)^{n}$.",
+					"On cherche $n$ tel que $1-\\left(\\dfrac{ {{eval:m-1}} }{ {{m}} }\\right)^{n}\\geqslant{{eval:s/100;d}}$, c'est-à-dire $\\left(\\dfrac{ {{eval:m-1}} }{ {{m}} }\\right)^{n}\\leqslant{{eval:1-s/100;d}}$.",
+					"On applique $\\ln$ : $n\\ln \\left(\\dfrac{ {{eval:m-1}} }{ {{m}} }\\right)\\leqslant\\ln {{eval:1-s/100;d}}$.",
+					"On divise par $\\ln \\left(\\dfrac{ {{eval:m-1}} }{ {{m}} }\\right)$, qui est négatif, donc le sens change : $n\\geqslant\\dfrac{\\ln {{eval:1-s/100;d}}}{\\ln ({{eval:m-1}}{/}{{m}})}$.",
+					"Ce quotient vaut environ ${{eval:round(100*(ln(1-s/100)/ln((m-1)/m)))/100;d}}$ : le plus petit entier possible est ${{eval:floor(ln(1-s/100)/ln((m-1)/m))+1}}$."
+				]
+			},
+			"hint": "Calcule d'abord la probabilité de n'avoir aucun succès en $n$ essais."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"s": "95"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"s": "95"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur ne suffit pas tout à fait : prends l'entier suivant."
+			}
+		},
+		{
+			"description": "Seulement des succès",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"s": "95"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « au moins un succès » est « aucun succès » : pars de la probabilité d'un échec."
+			}
+		},
+		{
+			"description": "Probabilités ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"s": "95"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les probabilités ne s'ajoutent pas d'un essai à l'autre : pars de l'évènement contraire, « aucun succès »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "4",
+				"s": "90"
+			},
+			"answers": ["57"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"t": "4",
+				"s": "90"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur ne suffit pas tout à fait : prends l'entier suivant."
+			}
+		},
+		{
+			"description": "Seulement des succès",
+			"variationIndex": 1,
+			"variables": {
+				"t": "4",
+				"s": "90"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « au moins un succès » est « aucun succès » : pars de la probabilité d'un échec."
+			}
+		},
+		{
+			"description": "Probabilités ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"t": "4",
+				"s": "90"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les probabilités ne s'ajoutent pas d'un essai à l'autre : pars de l'évènement contraire, « aucun succès »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5",
+				"s": "99"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5",
+				"s": "99"
+			},
+			"answers": ["89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur ne suffit pas tout à fait : prends l'entier suivant."
+			}
+		},
+		{
+			"description": "Seulement des succès",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5",
+				"s": "99"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « au moins un succès » est « aucun succès » : pars de la probabilité d'un échec."
+			}
+		},
+		{
+			"description": "Probabilités ajoutées",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5",
+				"s": "99"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les probabilités ne s'ajoutent pas d'un essai à l'autre : pars de l'évènement contraire, « aucun succès »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "6",
+				"s": "95"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"m": "6",
+				"s": "95"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur ne suffit pas tout à fait : prends l'entier suivant."
+			}
+		},
+		{
+			"description": "Seulement des succès",
+			"variationIndex": 3,
+			"variables": {
+				"m": "6",
+				"s": "95"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « au moins un succès » est « aucun succès » : pars de la probabilité d'un échec."
+			}
+		},
+		{
+			"description": "Probabilités ajoutées",
+			"variationIndex": 3,
+			"variables": {
+				"m": "6",
+				"s": "95"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les probabilités ne s'ajoutent pas d'un essai à l'autre : pars de l'évènement contraire, « aucun succès »."
+			}
+		}
+	]
+}

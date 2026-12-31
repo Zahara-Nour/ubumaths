@@ -1,0 +1,249 @@
+{
+	"id": "d0b4b6ea-bb04-4efd-b0d4-4f9480fca6b9",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Résoudre un problème avec de très grands ou de très petits nombres : cas 3",
+	"description": "Des grandeurs à mettre dans la même unité.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une bactérie a une longueur de ${{a}}~\\unit{μm}$. On en aligne ${{b}}\\times10^{ {{n}} }$, bout à bout.\n\nLa ligne a une longueur de $?~\\unit{m}$ (en notation scientifique).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "7..9"
+				}
+			],
+			"conditions": [
+				"a*b > 10",
+				"mod(a*b,10) != 0",
+				"(n-5) - (n+1) != 0",
+				"(n-5) - (n-6) != 0",
+				"(n-5) - (n-2) != 0",
+				"(n+1) - (n-6) != 0",
+				"(n+1) - (n-2) != 0",
+				"(n-6) - (n-2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n-5}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n+1}} }",
+							"label": "Unité pas convertie",
+							"message": "La longueur de la bactérie est en micromètres : convertis-la en mètres."
+						},
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n-6}} }",
+							"label": "Exposant pas corrigé",
+							"message": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:n-2}} }",
+							"label": "Mauvais préfixe",
+							"message": "Un micromètre est un millionième de mètre, pas un millième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En mètres : ${{a}}~\\unit{μm}={{a}}\\times10^{-6}~\\unit{m}$.",
+					"${{a}}\\times{{b}}={{eval:a*b}}$ et $10^{-6}\\times10^{ {{n}} }=10^{ {{eval:n-6}} }$.",
+					"${{eval:a*b}}={{eval:a*b/10;d}}\\times10^1$, donc l'exposant augmente de $1$.",
+					"Le résultat est ${{eval:a*b/10;d}}\\times10^{ {{eval:n-5}} }$."
+				]
+			},
+			"hint": "Regarde les unités avant de calculer : écris tout dans la même unité."
+		},
+		{
+			"statement": "Une sonde spatiale est à ${{eval:3*c/10;d}}\\times10^{ {{n}} }~\\unit{km}$ de la Terre. Un signal parcourt $3\\times10^8~\\unit{m}$ par seconde.\n\nLe signal met $?~\\unit{s}$ pour aller de la Terre à la sonde (en notation scientifique).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4..9"
+				},
+				{
+					"name": "n",
+					"expression": "8..9"
+				}
+			],
+			"conditions": [
+				"(n-6) - (n-9) != 0",
+				"(n-6) - (n-5) != 0",
+				"(n-6) - (n-12) != 0",
+				"(n-9) - (n-5) != 0",
+				"(n-9) - (n-12) != 0",
+				"(n-5) - (n-12) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ {{eval:n-6}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ {{eval:n-9}} }",
+							"label": "Unité pas convertie",
+							"message": "La distance est en kilomètres et la vitesse en mètres par seconde : convertis d'abord."
+						},
+						{
+							"answer": "{{c}}\\times10^{ {{eval:n-5}} }",
+							"label": "Exposant pas corrigé",
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+						},
+						{
+							"answer": "{{c}}\\times10^{ {{eval:n-12}} }",
+							"label": "Conversion à l'envers",
+							"message": "Un kilomètre vaut mille mètres : l'exposant augmente de trois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En mètres : la distance est ${{eval:3*c/10;d}}\\times10^{ {{eval:n+3}} }~\\unit{m}$.",
+					"$\\dfrac{ {{eval:3*c/10;d}} }{ 3 }={{eval:c/10;d}}$ et $\\dfrac{ 10^{ {{eval:n+3}} } }{ 10^8 }=10^{ {{eval:n-5}} }$.",
+					"${{eval:c/10;d}}={{c}}\\times10^{ -1 }$, donc l'exposant diminue de $1$.",
+					"Le résultat est ${{c}}\\times10^{ {{eval:n-6}} }$."
+				]
+			},
+			"hint": "Regarde les unités avant de calculer : écris tout dans la même unité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"n": "8"
+			},
+			"answers": ["2.4\\times10^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unité pas convertie",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"n": "8"
+			},
+			"answers": ["2.4\\times10^{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur de la bactérie est en micromètres : convertis-la en mètres."
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"n": "8"
+			},
+			"answers": ["2.4\\times10^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant a été divisé par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Mauvais préfixe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"n": "8"
+			},
+			"answers": ["2.4\\times10^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un micromètre est un millionième de mètre, pas un millième."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"n": "9"
+			},
+			"answers": ["5\\times10^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unité pas convertie",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"n": "9"
+			},
+			"answers": ["5\\times10^{ 0 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance est en kilomètres et la vitesse en mètres par seconde : convertis d'abord."
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"n": "9"
+			},
+			"answers": ["5\\times10^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+			}
+		},
+		{
+			"description": "Conversion à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"n": "9"
+			},
+			"answers": ["5\\times10^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un kilomètre vaut mille mètres : l'exposant augmente de trois."
+			}
+		}
+	]
+}

@@ -1,0 +1,148 @@
+{
+	"id": "06e0af56-9224-428a-b7c2-8147f8ace1d4",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-314"
+	},
+	"title": "Lire l'équation réduite d'une droite sur un graphique : cas 2",
+	"description": "Pente en fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ est tracée ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{n}})/({{q}})*x+({{p}})   bleu   nom=d\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes, où la droite d est tracée.\n```\n\nL'équation réduite de la droite $d$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "n",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["gcd(abs(n),q) == 1", "abs(p+n) <= 6"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:n/q}}x{{p;+}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:-n/q}}x{{p;+}}",
+							"label": "Signe de la pente",
+							"message": "Vérifie le signe de la pente : la droite monte-t-elle ou descend-elle ?"
+						},
+						{
+							"answer": "y={{eval:q/n}}x{{p;+}}",
+							"label": "Pente renversée",
+							"message": "Tu as renversé la pente : c'est le déplacement vertical divisé par le déplacement horizontal."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true,
+					"requiredForm": "reduite"
+				}
+			],
+			"correction": {
+				"steps": [
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{n}})/({{q}})*x+({{p}})   bleu   nom=d\npoints: A({{eval:0}} ; {{eval:p}}), B({{eval:q}} ; {{eval:p+n}})\ntaille: moyenne\ndescription: Droite d et deux de ses points, A et B.\n```",
+					"La droite coupe l'axe des ordonnées en $A(0\\,;\\,{{p}})$ : l'ordonnée à l'origine est ${{p}}$.",
+					"De $A$ à $B({{q}}\\,;\\,{{eval:p+n}})$, on avance de ${{q}}$ et on {{if:n>0|monte|descend}} de ${{eval:abs(n)}}$ : la pente est ${{eval:n/q}}$. L'équation réduite est $y={{eval:n/q}}x{{p;+}}$."
+				]
+			},
+			"hint": "Lis où la droite coupe l'axe des ordonnées, puis trouve la pente avec un autre point placé sur le quadrillage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "1"
+			},
+			"answers": ["y=-\\frac{2}{3}x+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la pente",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "1"
+			},
+			"answers": ["y=\\frac{2}{3}x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la pente : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Pente renversée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "1"
+			},
+			"answers": ["y=-\\frac{3}{2}x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la pente : c'est le déplacement vertical divisé par le déplacement horizontal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"n": "3",
+				"p": "-2"
+			},
+			"answers": ["y=\\frac{3}{2}x-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la pente",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"n": "3",
+				"p": "-2"
+			},
+			"answers": ["y=-\\frac{3}{2}x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la pente : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Pente renversée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"n": "3",
+				"p": "-2"
+			},
+			"answers": ["y=\\frac{2}{3}x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la pente : c'est le déplacement vertical divisé par le déplacement horizontal."
+			}
+		}
+	]
+}

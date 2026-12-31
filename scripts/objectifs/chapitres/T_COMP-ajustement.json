@@ -1,0 +1,539 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Chercher une loi dans un nuage de points : l'ajustement",
+		"id": "032b7a56-c274-4140-8dec-555f481c11e1"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "fc5539ff-634c-499b-b557-6f3313d10eac",
+			"titre": "Term Comp · Nuage de points · Applications"
+		},
+		{
+			"id": "94d059ba-b1d9-4627-b7ab-547da4c58a55",
+			"titre": "Term Comp · Point moyen · Applications"
+		},
+		{
+			"id": "6df8adf3-95dc-420f-b3a0-f90d2490173d",
+			"titre": "Term Comp · Corrélation · Applications"
+		},
+		{
+			"id": "f7abb63b-c623-4c58-ba60-7f289938d06e",
+			"titre": "Term Comp · Corrélation · Problèmes"
+		},
+		{
+			"id": "c96dd3d8-e0d5-480c-aca9-c086cbcdbfee",
+			"titre": "Term Comp · Droite des moindres carrés · Applications"
+		},
+		{
+			"id": "d5789862-bca9-46e0-8586-440fd5d0d88c",
+			"titre": "Term Comp · Interpoler, extrapoler · Applications"
+		},
+		{
+			"id": "e367b034-1f76-4863-87c8-13c9cdd4a921",
+			"titre": "Term Comp · Interpoler, extrapoler · Problèmes"
+		},
+		{
+			"id": "0dd1d9ef-adc6-4318-a6ef-9c1361066437",
+			"titre": "Term Comp · Changement de variable · Applications"
+		},
+		{
+			"id": "5dce9a5e-8908-48b6-80d6-6d82a1efbd4e",
+			"titre": "Term Comp · Changement de variable · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Représenter des données par un nuage de points",
+			"group_name": "Le nuage de points",
+			"entrainer": [
+				{
+					"templateId": "f3cb0c7a-5fa9-4578-ba55-769581dcc64b",
+					"modele": "Représenter une série à deux variables par un nuage de points"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f3cb0c7a-5fa9-4578-ba55-769581dcc64b",
+					"modele": "Représenter une série à deux variables par un nuage de points"
+				}
+			]
+		},
+		{
+			"content": "Lire une information sur un nuage de points",
+			"group_name": "Le nuage de points",
+			"entrainer": [
+				{
+					"templateId": "efd73064-88c8-4669-87e8-94ce3313f151",
+					"modele": "Lire une information sur un nuage de points : cas 1"
+				},
+				{
+					"templateId": "a14338e2-fb5f-463e-a39f-1f0ac125d5e2",
+					"modele": "Lire une information sur un nuage de points : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "efd73064-88c8-4669-87e8-94ce3313f151",
+					"modele": "Lire une information sur un nuage de points : cas 1"
+				},
+				{
+					"templateId": "a14338e2-fb5f-463e-a39f-1f0ac125d5e2",
+					"modele": "Lire une information sur un nuage de points : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Décider si on peut ajuster un nuage par une droite",
+			"group_name": "Le nuage de points",
+			"entrainer": [
+				{
+					"templateId": "749d623c-ef36-4d5f-a7d3-f0602704b029",
+					"modele": "Décider si on peut ajuster un nuage par une droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "749d623c-ef36-4d5f-a7d3-f0602704b029",
+					"modele": "Décider si on peut ajuster un nuage par une droite"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées du point moyen d'un nuage",
+			"group_name": "Le nuage de points",
+			"entrainer": [
+				{
+					"templateId": "1c65d58e-8596-4e11-b917-6c8a86d8ef0f",
+					"modele": "Statistique à deux variables : coordonnées du point moyen"
+				},
+				{
+					"templateId": "811c984b-22fb-4bf6-af64-8fa8ce85a53c",
+					"modele": "Déterminer le point moyen d'un nuage"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1c65d58e-8596-4e11-b917-6c8a86d8ef0f",
+					"modele": "Statistique à deux variables : coordonnées du point moyen"
+				},
+				{
+					"templateId": "811c984b-22fb-4bf6-af64-8fa8ce85a53c",
+					"modele": "Déterminer le point moyen d'un nuage"
+				}
+			]
+		},
+		{
+			"content": "Déterminer un coefficient de corrélation à partir d'un tableau de données",
+			"group_name": "La corrélation",
+			"entrainer": [
+				{
+					"templateId": "8edc033d-18be-4297-bdb2-10a8a826860e",
+					"modele": "Déterminer un coefficient de corrélation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8edc033d-18be-4297-bdb2-10a8a826860e",
+					"modele": "Déterminer un coefficient de corrélation"
+				}
+			]
+		},
+		{
+			"content": "Associer un nuage de points à son coefficient de corrélation",
+			"group_name": "La corrélation",
+			"entrainer": [
+				{
+					"templateId": "a6cc7712-b21a-4d85-9cfe-52b0eda74faf",
+					"modele": "Nuage de points : sens et intensité de la liaison (coefficient de corrélation)"
+				},
+				{
+					"templateId": "4c6c7760-586f-4f91-ac55-804a934f8daf",
+					"modele": "Associer un nuage à son coefficient de corrélation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4c6c7760-586f-4f91-ac55-804a934f8daf",
+					"modele": "Associer un nuage à son coefficient de corrélation"
+				}
+			]
+		},
+		{
+			"content": "Interpréter un coefficient de corrélation",
+			"group_name": "La corrélation",
+			"entrainer": [
+				{
+					"templateId": "860f59fc-a82c-47d8-8639-6bdfdeadfa45",
+					"modele": "Coefficient de corrélation : interpréter r"
+				},
+				{
+					"templateId": "5815f81c-57f8-4acf-a984-ad0ceaf5f949",
+					"modele": "Interpréter un coefficient de corrélation : cas 1"
+				},
+				{
+					"templateId": "c5dd9724-a1be-410e-aeb8-c5904b0300fc",
+					"modele": "Interpréter un coefficient de corrélation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5815f81c-57f8-4acf-a984-ad0ceaf5f949",
+					"modele": "Interpréter un coefficient de corrélation : cas 1"
+				},
+				{
+					"templateId": "c5dd9724-a1be-410e-aeb8-c5904b0300fc",
+					"modele": "Interpréter un coefficient de corrélation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Distinguer une corrélation d'un lien de cause à effet",
+			"group_name": "La corrélation",
+			"entrainer": [
+				{
+					"templateId": "c8ab29ff-6de0-4602-a766-1e91e856d6e4",
+					"modele": "Problème : corrélation ou causalité ?"
+				},
+				{
+					"templateId": "a23661ce-76bd-4a9f-abdb-551ce68eeb4b",
+					"modele": "Distinguer une corrélation d'un lien de cause à effet"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a23661ce-76bd-4a9f-abdb-551ce68eeb4b",
+					"modele": "Distinguer une corrélation d'un lien de cause à effet"
+				}
+			]
+		},
+		{
+			"content": "Calculer la somme des carrés des écarts entre un nuage et une droite",
+			"group_name": "La droite des moindres carrés",
+			"entrainer": [
+				{
+					"templateId": "1240da66-86ce-4300-a96a-121ff4217832",
+					"modele": "Calculer la somme des carrés des écarts"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1240da66-86ce-4300-a96a-121ff4217832",
+					"modele": "Calculer la somme des carrés des écarts"
+				}
+			]
+		},
+		{
+			"content": "Choisir, parmi plusieurs droites, la meilleure au sens des moindres carrés",
+			"group_name": "La droite des moindres carrés",
+			"entrainer": [
+				{
+					"templateId": "851a971f-22f6-45dd-920b-208a8e97fca2",
+					"modele": "Choisir la meilleure droite au sens des moindres carrés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "851a971f-22f6-45dd-920b-208a8e97fca2",
+					"modele": "Choisir la meilleure droite au sens des moindres carrés"
+				}
+			]
+		},
+		{
+			"content": "Déterminer l'équation de la droite des moindres carrés",
+			"group_name": "La droite des moindres carrés",
+			"entrainer": [
+				{
+					"templateId": "e65efb64-9fc9-4d2c-8e3b-8585bd52130a",
+					"modele": "Déterminer une droite de régression"
+				},
+				{
+					"templateId": "1d8631fd-870a-4ea7-a857-da3553deb16e",
+					"modele": "Déterminer la droite des moindres carrés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1d8631fd-870a-4ea7-a857-da3553deb16e",
+					"modele": "Déterminer la droite des moindres carrés"
+				}
+			]
+		},
+		{
+			"content": "Déterminer l'équation d'une droite d'ajustement qui passe par le point moyen",
+			"group_name": "La droite des moindres carrés",
+			"entrainer": [
+				{
+					"templateId": "b77b1738-d22b-41b6-8519-4c3053f664bc",
+					"modele": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 1"
+				},
+				{
+					"templateId": "4d16a1fa-7caa-4bb3-b378-9de386b5b2d3",
+					"modele": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b77b1738-d22b-41b6-8519-4c3053f664bc",
+					"modele": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 1"
+				},
+				{
+					"templateId": "4d16a1fa-7caa-4bb3-b378-9de386b5b2d3",
+					"modele": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Interpréter les coefficients d'une droite d'ajustement",
+			"group_name": "La droite des moindres carrés",
+			"entrainer": [
+				{
+					"templateId": "49fac266-f622-4ef5-8a2b-5638ca5a4c99",
+					"modele": "Ajustement affine : interpréter le coefficient directeur et l'ordonnée à l'origine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6c84d34c-424e-41b4-8fe1-80030344d5d9",
+					"modele": "Interpréter un coefficient d'une droite d'ajustement : cas 1"
+				},
+				{
+					"templateId": "3f955032-33d3-4d52-99b9-f5f0f9ae97fa",
+					"modele": "Interpréter un coefficient d'une droite d'ajustement : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Estimer une valeur à l'aide d'une droite d'ajustement",
+			"group_name": "Prévoir avec une droite",
+			"entrainer": [
+				{
+					"templateId": "aacc47ec-0d50-458a-bb04-e45b08891e9f",
+					"modele": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 1"
+				},
+				{
+					"templateId": "5bf714b2-1e20-4985-a8e1-681a06fdacb2",
+					"modele": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "aacc47ec-0d50-458a-bb04-e45b08891e9f",
+					"modele": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 1"
+				},
+				{
+					"templateId": "5bf714b2-1e20-4985-a8e1-681a06fdacb2",
+					"modele": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Déterminer quand une valeur sera atteinte ou dépassée",
+			"group_name": "Prévoir avec une droite",
+			"entrainer": [
+				{
+					"templateId": "ffabe2ce-50b2-4e99-ac9f-f58f66cc004e",
+					"modele": "Problème : extrapoler avec un ajustement affine"
+				},
+				{
+					"templateId": "38e54400-4090-4157-9d42-b20c926d43b9",
+					"modele": "Déterminer quand une valeur sera dépassée : cas 1"
+				},
+				{
+					"templateId": "f074d648-73d9-4edb-9b35-f4572806d5f0",
+					"modele": "Déterminer quand une valeur sera dépassée : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "38e54400-4090-4157-9d42-b20c926d43b9",
+					"modele": "Déterminer quand une valeur sera dépassée : cas 1"
+				},
+				{
+					"templateId": "f074d648-73d9-4edb-9b35-f4572806d5f0",
+					"modele": "Déterminer quand une valeur sera dépassée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître une interpolation ou une extrapolation",
+			"group_name": "Prévoir avec une droite",
+			"entrainer": [
+				{
+					"templateId": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
+					"modele": "Interpolation ou extrapolation ?"
+				},
+				{
+					"templateId": "d75c5a72-6db0-4953-be54-724bb0840725",
+					"modele": "Reconnaître les extrapolations"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d75c5a72-6db0-4953-be54-724bb0840725",
+					"modele": "Reconnaître les extrapolations"
+				}
+			]
+		},
+		{
+			"content": "Dire si une estimation est fiable",
+			"group_name": "Prévoir avec une droite",
+			"entrainer": [
+				{
+					"templateId": "6eda9168-16c5-43eb-a946-1a6b9ce5c4bc",
+					"modele": "Dire si une estimation est fiable"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6eda9168-16c5-43eb-a946-1a6b9ce5c4bc",
+					"modele": "Dire si une estimation est fiable"
+				}
+			]
+		},
+		{
+			"content": "Déterminer un ajustement affine, puis l'utiliser pour prévoir",
+			"group_name": "Prévoir avec une droite",
+			"entrainer": [
+				{
+					"templateId": "a7b9e4c7-30ff-4f44-a743-d8c676f5da86",
+					"modele": "Ajuster par une droite qui passe par le point moyen, puis prévoir"
+				},
+				{
+					"templateId": "dde855b2-29bf-4fba-a29c-13f827c68faf",
+					"modele": "Déterminer la droite des moindres carrés, puis prévoir"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "dde855b2-29bf-4fba-a29c-13f827c68faf",
+					"modele": "Déterminer la droite des moindres carrés, puis prévoir"
+				}
+			]
+		},
+		{
+			"content": "Choisir le changement de variable qui permet un ajustement par une droite",
+			"group_name": "Le changement de variable",
+			"entrainer": [
+				{
+					"templateId": "8fd29e7f-cccb-4297-bb68-3768de2d4b4d",
+					"modele": "Choisir un changement de variable : cas 1"
+				},
+				{
+					"templateId": "0ebfc047-2008-4ba3-ad78-524d1a645eab",
+					"modele": "Choisir un changement de variable : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8fd29e7f-cccb-4297-bb68-3768de2d4b4d",
+					"modele": "Choisir un changement de variable : cas 1"
+				},
+				{
+					"templateId": "0ebfc047-2008-4ba3-ad78-524d1a645eab",
+					"modele": "Choisir un changement de variable : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer les valeurs de la nouvelle variable, comme z = ln(y)",
+			"group_name": "Le changement de variable",
+			"entrainer": [
+				{
+					"templateId": "afdbbe31-e342-4db5-85d2-2d0cc9f1f844",
+					"modele": "Calculer les valeurs d'une nouvelle variable"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "afdbbe31-e342-4db5-85d2-2d0cc9f1f844",
+					"modele": "Calculer les valeurs d'une nouvelle variable"
+				}
+			]
+		},
+		{
+			"content": "Exprimer y en fonction de x à partir d'un ajustement de ln(y)",
+			"group_name": "Le changement de variable",
+			"entrainer": [
+				{
+					"templateId": "86acff60-b130-410f-8876-7b770a646e50",
+					"modele": "Problème : ajustement exponentiel en contexte (z = ln y)"
+				},
+				{
+					"templateId": "a2386441-d64d-4704-a851-0f78616c85db",
+					"modele": "Exprimer y en fonction de x après un ajustement de ln(y)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a2386441-d64d-4704-a851-0f78616c85db",
+					"modele": "Exprimer y en fonction de x après un ajustement de ln(y)"
+				}
+			]
+		},
+		{
+			"content": "Estimer une valeur à l'aide d'un ajustement obtenu par changement de variable",
+			"group_name": "Le changement de variable",
+			"entrainer": [
+				{
+					"templateId": "68efae3b-f6dd-4c78-a093-6a9b11c6e457",
+					"modele": "Estimer une valeur après un changement de variable : cas 1"
+				},
+				{
+					"templateId": "e1fb2d2d-f9f6-4cb0-bf58-d5ea84b67be8",
+					"modele": "Estimer une valeur après un changement de variable : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "68efae3b-f6dd-4c78-a093-6a9b11c6e457",
+					"modele": "Estimer une valeur après un changement de variable : cas 1"
+				},
+				{
+					"templateId": "e1fb2d2d-f9f6-4cb0-bf58-d5ea84b67be8",
+					"modele": "Estimer une valeur après un changement de variable : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Déterminer quand une valeur sera atteinte ou dépassée avec un ajustement exponentiel",
+			"group_name": "Le changement de variable",
+			"entrainer": [
+				{
+					"templateId": "b0dacd94-7a59-44dd-89db-cf91816160c5",
+					"modele": "Déterminer quand une valeur est dépassée, ajustement exponentiel : cas 1"
+				},
+				{
+					"templateId": "9531f2c0-fc31-427c-ac3f-2f8ab9ef3e75",
+					"modele": "Déterminer quand une valeur est dépassée, ajustement exponentiel : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0dacd94-7a59-44dd-89db-cf91816160c5",
+					"modele": "Déterminer quand une valeur est dépassée, ajustement exponentiel : cas 1"
+				},
+				{
+					"templateId": "9531f2c0-fc31-427c-ac3f-2f8ab9ef3e75",
+					"modele": "Déterminer quand une valeur est dépassée, ajustement exponentiel : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Déterminer un ajustement exponentiel à partir de données, puis l'utiliser pour prévoir",
+			"group_name": "Le changement de variable",
+			"entrainer": [
+				{
+					"templateId": "3ce041ef-8ed4-4e71-a13c-c051e2443252",
+					"modele": "Déterminer un ajustement exponentiel, puis prévoir"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3ce041ef-8ed4-4e71-a13c-c051e2443252",
+					"modele": "Déterminer un ajustement exponentiel, puis prévoir"
+				}
+			]
+		}
+	]
+}

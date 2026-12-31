@@ -1,0 +1,217 @@
+{
+	"id": "248dca45-3426-4d44-8d0c-4b965f39fc7d",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > produit par un réel",
+		"point": "2-289"
+	},
+	"title": "Construire le produit d'un vecteur par un nombre : cas 1",
+	"description": "Nombre entier positif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trace le représentant d'origine $A$ du vecteur $2\\vec{u}$ : place son extrémité.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), P({{eval:px}} ; {{eval:py}}), Q({{eval:px+a}} ; {{eval:py+b}})\nvecteurs: u = PQ\ntracer: vecteur 2u depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; le point A et la flèche u (de P à Q).\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "g",
+					"expression": "1|-1"
+				},
+				{
+					"name": "px",
+					"expression": "eval:-4-floor(a/2)"
+				},
+				{
+					"name": "py",
+					"expression": "eval:3*g-floor(b/2)"
+				},
+				{
+					"name": "xa",
+					"expression": "eval:2-floor((2)*a/2)"
+				},
+				{
+					"name": "ya",
+					"expression": "eval:-2*g-floor((2)*b/2)"
+				}
+			],
+			"conditions": [
+				"abs(a)+abs(b) >= 2",
+				"abs(a) != abs(b)",
+				"abs(px) <= 5",
+				"abs(py) <= 5",
+				"abs(px+a) <= 5",
+				"abs(py+b) <= 5",
+				"abs(xa) <= 5",
+				"abs(ya) <= 5",
+				"abs(xa+(2)*a) <= 5",
+				"abs(ya+(2)*b) <= 5"
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}$ avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"On fait deux fois ce déplacement à partir de $A$.",
+					"L'extrémité est le point de coordonnées $({{eval:xa+(2)*a}}\\,;\\,{{eval:ya+(2)*b}})$."
+				]
+			},
+			"hint": "$2\\vec{u}=\\vec{u}+\\vec{u}$ : fais deux fois le déplacement de $\\vec{u}$."
+		},
+		{
+			"statement": "Trace le représentant d'origine $A$ du vecteur $3\\vec{u}$ : place son extrémité.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), P({{eval:px}} ; {{eval:py}}), Q({{eval:px+a}} ; {{eval:py+b}})\nvecteurs: u = PQ\ntracer: vecteur 3u depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; le point A et la flèche u (de P à Q).\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "g",
+					"expression": "1|-1"
+				},
+				{
+					"name": "px",
+					"expression": "eval:-4-floor(a/2)"
+				},
+				{
+					"name": "py",
+					"expression": "eval:3*g-floor(b/2)"
+				},
+				{
+					"name": "xa",
+					"expression": "eval:2-floor((3)*a/2)"
+				},
+				{
+					"name": "ya",
+					"expression": "eval:-2*g-floor((3)*b/2)"
+				}
+			],
+			"conditions": [
+				"abs(a)+abs(b) >= 2",
+				"abs(a) != abs(b)",
+				"abs(px) <= 5",
+				"abs(py) <= 5",
+				"abs(px+a) <= 5",
+				"abs(py+b) <= 5",
+				"abs(xa) <= 5",
+				"abs(ya) <= 5",
+				"abs(xa+(3)*a) <= 5",
+				"abs(ya+(3)*b) <= 5"
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}$ avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"On fait trois fois ce déplacement à partir de $A$.",
+					"L'extrémité est le point de coordonnées $({{eval:xa+(3)*a}}\\,;\\,{{eval:ya+(3)*b}})$."
+				]
+			},
+			"hint": "$3\\vec{u}=\\vec{u}+\\vec{u}+\\vec{u}$ : fais trois fois le déplacement de $\\vec{u}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"g": "1"
+			},
+			"answers": ["0;-3/4;-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une seule fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"g": "1"
+			},
+			"answers": ["0;-3/2;-2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"g": "1"
+			},
+			"answers": ["0;-3/-4;-5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul déplacement doublé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"g": "1"
+			},
+			"answers": ["0;-3/4;-2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"g": "1"
+			},
+			"answers": ["-1;-3/5;0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"g": "1"
+			},
+			"answers": ["-1;-3/3;-1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ajoute 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"g": "1"
+			},
+			"answers": ["-1;-3/4;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

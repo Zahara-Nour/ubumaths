@@ -1,0 +1,241 @@
+{
+	"id": "9cc96505-69f6-445e-95d2-a866f365eda5",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-298"
+	},
+	"title": "Entre a et b essais : entrainement",
+	"description": "Probabilité que le premier succès arrive entre deux rangs, bornes comprises.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$, jusqu'à obtenir le ${{n}}$. Réponds par une fraction.\n\nLa probabilité qu'il faille **3 ou 4** lancers est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6"
+				},
+				{
+					"name": "u",
+					"expression": "3"
+				},
+				{
+					"name": "v",
+					"expression": "4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(1/n))^(u-1)-(1-(1/n))^v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-(1/n))^u-(1-(1/n))^v}}",
+							"label": "Première borne oubliée",
+							"message": "Le rang ${{u}}$ compte aussi : il faut enlever les rangs jusqu'à ${{eval:u-1}}$ seulement."
+						},
+						{
+							"answer": "{{eval:1-(1-(1/n))^v}}",
+							"label": "Depuis 1",
+							"message": "C'est la probabilité d'en avoir au plus ${{v}}$ : enlève les rangs plus petits que ${{u}}$."
+						},
+						{
+							"answer": "{{eval:(1-(1/n))^(u-1)-(1-(1/n))^(v-1)}}",
+							"label": "Dernière borne oubliée",
+							"message": "Le rang ${{v}}$ compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, la probabilité d'un succès est ${{eval:1/n}}$ et celle d'un échec est ${{eval:1-1/n}}$",
+					"Il en faut au moins ${{u}}$ : probabilité $\\left({{eval:1-1/n}}\\right)^{ {{eval:u-1}} }$",
+					"On enlève les cas où plus de ${{v}}$ essais sont nécessaires : probabilité $\\left({{eval:1-1/n}}\\right)^{ {{v}} }$",
+					"$\\left({{eval:1-1/n}}\\right)^{ {{eval:u-1}} }-\\left({{eval:1-1/n}}\\right)^{ {{v}} }={{eval:(1-(1/n))^(u-1)-(1-(1/n))^v}}$"
+				]
+			},
+			"hint": "Entre ${{u}}$ et ${{v}}$ : au moins ${{u}}$, mais pas plus de ${{v}}$."
+		},
+		{
+			"statement": "Une basketteuse marque chaque lancer franc avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres. Elle lance jusqu'à son premier panier. Arrondis au millième.\n\nLa probabilité qu'il faille **entre** ${{u}}$ **et** ${{v}}$ lancers, bornes comprises, est environ $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|6"
+				},
+				{
+					"name": "u",
+					"expression": "3"
+				},
+				{
+					"name": "v",
+					"expression": "5..6"
+				}
+			],
+			"conditions": [
+				"floor(1000*((1-(a/10))^(u-1)-(1-(a/10))^v)) != 1000*((1-(a/10))^(u-1)-(1-(a/10))^v)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(a/10))^(u-1)-(1-(a/10))^v;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^u-(1-(a/10))^v))/1000}}",
+							"label": "Première borne oubliée",
+							"message": "Le rang ${{u}}$ compte aussi : il faut enlever les rangs jusqu'à ${{eval:u-1}}$ seulement."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(1-(a/10))^v))/1000}}",
+							"label": "Depuis 1",
+							"message": "C'est la probabilité d'en avoir au plus ${{v}}$ : enlève les rangs plus petits que ${{u}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^(u-1)-(1-(a/10))^(v-1)))/1000}}",
+							"label": "Dernière borne oubliée",
+							"message": "Le rang ${{v}}$ compte aussi."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
+					"Il en faut au moins ${{u}}$ : probabilité ${{eval:1-a/10;d}}^{ {{eval:u-1}} }$",
+					"On enlève les cas où plus de ${{v}}$ essais sont nécessaires : probabilité ${{eval:1-a/10;d}}^{ {{v}} }$",
+					"${{eval:1-a/10;d}}^{ {{eval:u-1}} }-{{eval:1-a/10;d}}^{ {{v}} }\\approx{{eval:(1-(a/10))^(u-1)-(1-(a/10))^v;a3}}$"
+				]
+			},
+			"hint": "Entre ${{u}}$ et ${{v}}$ : au moins ${{u}}$, mais pas plus de ${{v}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"u": "3",
+				"v": "4"
+			},
+			"answers": ["\\frac{63}{256}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"u": "3",
+				"v": "4"
+			},
+			"answers": ["\\frac{27}{256}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang $3$ compte aussi : il faut enlever les rangs jusqu'à $2$ seulement."
+			}
+		},
+		{
+			"description": "Depuis 1",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"u": "3",
+				"v": "4"
+			},
+			"answers": ["\\frac{175}{256}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir au plus $4$ : enlève les rangs plus petits que $3$."
+			}
+		},
+		{
+			"description": "Dernière borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"u": "3",
+				"v": "4"
+			},
+			"answers": ["\\frac{9}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang $4$ compte aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"u": "3",
+				"v": "6"
+			},
+			"answers": ["0{,}156"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première borne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"u": "3",
+				"v": "6"
+			},
+			"answers": ["0{,}060"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang $3$ compte aussi : il faut enlever les rangs jusqu'à $2$ seulement."
+			}
+		},
+		{
+			"description": "Depuis 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"u": "3",
+				"v": "6"
+			},
+			"answers": ["0{,}996"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir au plus $6$ : enlève les rangs plus petits que $3$."
+			}
+		},
+		{
+			"description": "Dernière borne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"u": "3",
+				"v": "6"
+			},
+			"answers": ["0{,}150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang $6$ compte aussi."
+			}
+		}
+	]
+}

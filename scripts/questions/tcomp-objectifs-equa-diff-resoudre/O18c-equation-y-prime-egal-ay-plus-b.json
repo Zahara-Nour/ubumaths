@@ -1,0 +1,255 @@
+{
+	"id": "4e1630ac-5aab-49c4-a09e-3bf443da9fdc",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TCOMP-248"
+	},
+	"title": "Choisir la démarche pour y′ = f, y′ = ay ou y′ = ay + b : cas 3",
+	"description": "Équation y′ = ay + b.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{b;+}}$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Démarche 1",
+							"message": "On cherche des primitives quand l'équation s'écrit $y'=f$, sans $y$."
+						},
+						{
+							"answer": "1",
+							"label": "Démarche 2",
+							"message": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation s'écrit $y'=ay+b$.",
+					"Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$."
+				]
+			},
+			"hint": "Isole d'abord $y'$. Regarde ensuite s'il reste $y$ dans le second membre, et ce qui s'y ajoute."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{b}}$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Démarche 1",
+							"message": "On cherche des primitives quand l'équation s'écrit $y'=f$, sans $y$."
+						},
+						{
+							"answer": "1",
+							"label": "Démarche 2",
+							"message": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{eval:-a}}y{{b;+}}$. L'équation s'écrit $y'=ay+b$.",
+					"Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$."
+				]
+			},
+			"hint": "Isole d'abord $y'$. Regarde ensuite s'il reste $y$ dans le second membre, et ce qui s'y ajoute."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'-{{eval:p*b}}={{eval:p*a}}y$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Démarche 1",
+							"message": "On cherche des primitives quand l'équation s'écrit $y'=f$, sans $y$."
+						},
+						{
+							"answer": "1",
+							"label": "Démarche 2",
+							"message": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{a}}y+{{b}}$. L'équation s'écrit $y'=ay+b$.",
+					"Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$."
+				]
+			},
+			"hint": "Isole d'abord $y'$. Regarde ensuite s'il reste $y$ dans le second membre, et ce qui s'y ajoute."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Démarche 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche des primitives quand l'équation s'écrit $y'=f$, sans $y$."
+			}
+		},
+		{
+			"description": "Démarche 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Démarche 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche des primitives quand l'équation s'écrit $y'=f$, sans $y$."
+			}
+		},
+		{
+			"description": "Démarche 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Démarche 1",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche des primitives quand l'équation s'écrit $y'=f$, sans $y$."
+			}
+		},
+		{
+			"description": "Démarche 2",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+			}
+		}
+	]
+}

@@ -1,0 +1,156 @@
+{
+	"id": "5e4e9377-ea29-48fe-af67-e5b14af93d4b",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-303"
+	},
+	"title": "Reconnaître un alignement ou des droites parallèles : cas 3",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$A$, $B$, $C$ et $D$ sont quatre points distincts tels que $AB={{k}}\\,AC$. Que peut-on dire ?\n\n```choix\n- les points $A$, $B$ et $C$ sont alignés\n- les droites $(AB)$ et $(CD)$ sont parallèles\n- on ne peut rien dire\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Alignement",
+							"message": "C'est une égalité de longueurs, sans flèches : elle ne donne pas la direction."
+						},
+						{
+							"answer": "1",
+							"label": "Parallélisme",
+							"message": "C'est une égalité de longueurs, sans flèches : elle ne donne pas la direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a pas de flèches : c'est une égalité de longueurs. Elle ne dit rien des directions, on ne peut pas conclure."
+				]
+			},
+			"hint": "Y a-t-il des flèches ? Si oui, les deux vecteurs sont colinéaires : ont-ils un point commun ?"
+		},
+		{
+			"statement": "$A$, $B$, $C$ et $D$ sont quatre points distincts tels que $AB={{k}}\\,CD$. Que peut-on dire ?\n\n```choix\n- les points $A$, $B$ et $C$ sont alignés\n- les droites $(AB)$ et $(CD)$ sont parallèles\n- on ne peut rien dire\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Alignement",
+							"message": "C'est une égalité de longueurs, sans flèches : elle ne donne pas la direction."
+						},
+						{
+							"answer": "1",
+							"label": "Parallélisme",
+							"message": "C'est une égalité de longueurs, sans flèches : elle ne donne pas la direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a pas de flèches : c'est une égalité de longueurs. Elle ne dit rien des directions, on ne peut pas conclure."
+				]
+			},
+			"hint": "Y a-t-il des flèches ? Si oui, les deux vecteurs sont colinéaires : ont-ils un point commun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Alignement",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une égalité de longueurs, sans flèches : elle ne donne pas la direction."
+			}
+		},
+		{
+			"description": "Parallélisme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une égalité de longueurs, sans flèches : elle ne donne pas la direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Alignement",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une égalité de longueurs, sans flèches : elle ne donne pas la direction."
+			}
+		},
+		{
+			"description": "Parallélisme",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une égalité de longueurs, sans flèches : elle ne donne pas la direction."
+			}
+		}
+	]
+}

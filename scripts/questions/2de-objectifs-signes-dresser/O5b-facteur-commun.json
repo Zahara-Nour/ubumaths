@@ -1,0 +1,407 @@
+{
+	"id": "7e83f1d4-994a-4fec-9c10-723f07305723",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-330"
+	},
+	"title": "Factoriser pour dresser un tableau de signes : cas 2",
+	"description": "Un facteur commun.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète le tableau de signes de $f(x)={{a}}x^2-{{eval:a*r}}x$.\n\n```variation\nvariable: x\ndomain: -inf, ?0, ?{{r}}, +inf\n\nsign: f(x)\n  -inf,0: ?+\n  0: ?z\n  0,{{r}}: ?-\n  {{r}}: ?z\n  {{r}},+inf: ?+\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Pas divisé",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise : ${{a}}x^2-{{eval:a*r}}x={{a}}x(x-{{r}})$.",
+					"${{a}}x=0$ pour $x=0$.",
+					"$x-{{r}}=0$ pour $x={{r}}$.",
+					"Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, 0, {{r}}, +inf\n\nsign: {{a}}x\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}},+inf: +\n\nsign: x-{{r}}\n  -inf,0: -\n  0,{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n\nsign: f(x)\n  -inf,0: +\n  0: z\n  0,{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n```"
+				]
+			},
+			"hint": "Tu sais dresser le tableau d'un produit : commence par factoriser l'expression."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)={{a}}x^2+{{eval:a*r}}x$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-r}}, ?0, +inf\n\nsign: f(x)\n  -inf,{{eval:-r}}: ?+\n  {{eval:-r}}: ?z\n  {{eval:-r}},0: ?-\n  0: ?z\n  0,+inf: ?+\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:-a*r}}",
+							"label": "Pas divisé",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise : ${{a}}x^2+{{eval:a*r}}x={{a}}x(x+{{r}})$.",
+					"${{a}}x=0$ pour $x=0$.",
+					"$x+{{r}}=0$ pour $x={{eval:-r}}$.",
+					"Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-r}}, 0, +inf\n\nsign: {{a}}x\n  -inf,{{eval:-r}}: -\n  {{eval:-r}},0: -\n  0: z\n  0,+inf: +\n\nsign: x+{{r}}\n  -inf,{{eval:-r}}: -\n  {{eval:-r}}: z\n  {{eval:-r}},0: +\n  0,+inf: +\n\nsign: f(x)\n  -inf,{{eval:-r}}: +\n  {{eval:-r}}: z\n  {{eval:-r}},0: -\n  0: z\n  0,+inf: +\n```"
+				]
+			},
+			"hint": "Tu sais dresser le tableau d'un produit : commence par factoriser l'expression."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)={{eval:a*r}}x-{{a}}x^2$.\n\n```variation\nvariable: x\ndomain: -inf, ?0, ?{{r}}, +inf\n\nsign: f(x)\n  -inf,0: ?-\n  0: ?z\n  0,{{r}}: ?+\n  {{r}}: ?z\n  {{r}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Pas divisé",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise : ${{eval:a*r}}x-{{a}}x^2={{a}}x({{r}}-x)$.",
+					"${{a}}x=0$ pour $x=0$.",
+					"${{r}}-x=0$ pour $x={{r}}$.",
+					"Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, 0, {{r}}, +inf\n\nsign: {{a}}x\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}},+inf: +\n\nsign: {{r}}-x\n  -inf,0: +\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(x)\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```"
+				]
+			},
+			"hint": "Tu sais dresser le tableau d'un produit : commence par factoriser l'expression."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["0", "3", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["3", "3", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["0", "-3", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Pas divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["0", "6", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "4"
+			},
+			"answers": ["-4", "0", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "4"
+			},
+			"answers": ["4", "0", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Pas divisé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "4"
+			},
+			"answers": ["-12", "0", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "4"
+			},
+			"answers": ["-4", "-4", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"r": "5"
+			},
+			"answers": ["0", "5", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"r": "5"
+			},
+			"answers": ["5", "5", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"r": "5"
+			},
+			"answers": ["0", "-5", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Pas divisé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"r": "5"
+			},
+			"answers": ["0", "10", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["0", "3", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "4"
+			},
+			"answers": ["-4", "0", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"r": "5"
+			},
+			"answers": ["0", "5", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

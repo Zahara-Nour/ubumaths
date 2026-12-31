@@ -1,0 +1,590 @@
+{
+	"id": "8c32d8cb-2eae-4418-909f-c2698c6b4825",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Convertir une grandeur avec un préfixe : cas 2",
+	"description": "De l'unité de base au préfixe.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Convertis.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{eval:N/10;d}}\\times10^{ {{eval:3+r}} }~\\unit{W}=?~\\unit{kW}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*10^(r-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}",
+							"label": "Nombre devant recopié",
+							"message": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+						},
+						{
+							"answer": "{{eval:N*10^r}}",
+							"label": "Un rang de trop",
+							"message": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+						},
+						{
+							"answer": "{{eval:N*10^(-r-1);d}}",
+							"label": "Décalage dans le mauvais sens",
+							"message": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe kilo correspond à $10^{ 3 }$.",
+					"$10^{ {{eval:3+r}} }=10^{ {{r}} }\\times10^{ 3 }$ et ${{eval:N/10;d}}\\times10^{ {{r}} }={{eval:N*10^(r-1)}}$, donc le résultat est ${{eval:N*10^(r-1)}}~\\unit{kW}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		},
+		{
+			"statement": "$${{eval:N/10;d}}\\times10^{ {{eval:6+r}} }~\\unit{W}=?~\\unit{MW}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*10^(r-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}",
+							"label": "Nombre devant recopié",
+							"message": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+						},
+						{
+							"answer": "{{eval:N*10^r}}",
+							"label": "Un rang de trop",
+							"message": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+						},
+						{
+							"answer": "{{eval:N*10^(-r-1);d}}",
+							"label": "Décalage dans le mauvais sens",
+							"message": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe méga correspond à $10^{ 6 }$.",
+					"$10^{ {{eval:6+r}} }=10^{ {{r}} }\\times10^{ 6 }$ et ${{eval:N/10;d}}\\times10^{ {{r}} }={{eval:N*10^(r-1)}}$, donc le résultat est ${{eval:N*10^(r-1)}}~\\unit{MW}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		},
+		{
+			"statement": "$${{eval:N/10;d}}\\times10^{ {{eval:9+r}} }~\\unit{W}=?~\\unit{GW}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*10^(r-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}",
+							"label": "Nombre devant recopié",
+							"message": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+						},
+						{
+							"answer": "{{eval:N*10^r}}",
+							"label": "Un rang de trop",
+							"message": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+						},
+						{
+							"answer": "{{eval:N*10^(-r-1);d}}",
+							"label": "Décalage dans le mauvais sens",
+							"message": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe giga correspond à $10^{ 9 }$.",
+					"$10^{ {{eval:9+r}} }=10^{ {{r}} }\\times10^{ 9 }$ et ${{eval:N/10;d}}\\times10^{ {{r}} }={{eval:N*10^(r-1)}}$, donc le résultat est ${{eval:N*10^(r-1)}}~\\unit{GW}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		},
+		{
+			"statement": "$${{eval:N/10;d}}\\times10^{ {{eval:-3+r}} }~\\unit{m}=?~\\unit{mm}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*10^(r-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}",
+							"label": "Nombre devant recopié",
+							"message": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+						},
+						{
+							"answer": "{{eval:N*10^r}}",
+							"label": "Un rang de trop",
+							"message": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+						},
+						{
+							"answer": "{{eval:N*10^(-r-1);d}}",
+							"label": "Décalage dans le mauvais sens",
+							"message": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe milli correspond à $10^{ -3 }$.",
+					"$10^{ {{eval:-3+r}} }=10^{ {{r}} }\\times10^{ -3 }$ et ${{eval:N/10;d}}\\times10^{ {{r}} }={{eval:N*10^(r-1)}}$, donc le résultat est ${{eval:N*10^(r-1)}}~\\unit{mm}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		},
+		{
+			"statement": "$${{eval:N/10;d}}\\times10^{ {{eval:-6+r}} }~\\unit{m}=?~\\unit{μm}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*10^(r-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}",
+							"label": "Nombre devant recopié",
+							"message": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+						},
+						{
+							"answer": "{{eval:N*10^r}}",
+							"label": "Un rang de trop",
+							"message": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+						},
+						{
+							"answer": "{{eval:N*10^(-r-1);d}}",
+							"label": "Décalage dans le mauvais sens",
+							"message": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe micro correspond à $10^{ -6 }$.",
+					"$10^{ {{eval:-6+r}} }=10^{ {{r}} }\\times10^{ -6 }$ et ${{eval:N/10;d}}\\times10^{ {{r}} }={{eval:N*10^(r-1)}}$, donc le résultat est ${{eval:N*10^(r-1)}}~\\unit{μm}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		},
+		{
+			"statement": "$${{eval:N/10;d}}\\times10^{ {{eval:-9+r}} }~\\unit{m}=?~\\unit{nm}$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*10^(r-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/10;d}}",
+							"label": "Nombre devant recopié",
+							"message": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+						},
+						{
+							"answer": "{{eval:N*10^r}}",
+							"label": "Un rang de trop",
+							"message": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+						},
+						{
+							"answer": "{{eval:N*10^(-r-1);d}}",
+							"label": "Décalage dans le mauvais sens",
+							"message": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe nano correspond à $10^{ -9 }$.",
+					"$10^{ {{eval:-9+r}} }=10^{ {{r}} }\\times10^{ -9 }$ et ${{eval:N/10;d}}\\times10^{ {{r}} }={{eval:N*10^(r-1)}}$, donc le résultat est ${{eval:N*10^(r-1)}}~\\unit{nm}$."
+				]
+			},
+			"hint": "Kilo : $10^3$, méga : $10^6$, giga : $10^9$ ; milli : $10^{-3}$, micro : $10^{-6}$, nano : $10^{-9}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre devant recopié",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+			}
+		},
+		{
+			"description": "Décalage dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["0.32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre devant recopié",
+			"variationIndex": 1,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 1,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+			}
+		},
+		{
+			"description": "Décalage dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["0.32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre devant recopié",
+			"variationIndex": 2,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 2,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+			}
+		},
+		{
+			"description": "Décalage dans le mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["0.32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre devant recopié",
+			"variationIndex": 3,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 3,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+			}
+		},
+		{
+			"description": "Décalage dans le mauvais sens",
+			"variationIndex": 3,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["0.32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre devant recopié",
+			"variationIndex": 4,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 4,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+			}
+		},
+		{
+			"description": "Décalage dans le mauvais sens",
+			"variationIndex": 4,
+			"variables": {
+				"N": "32",
+				"r": "1"
+			},
+			"answers": ["0.32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"N": "32",
+				"r": "2"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre devant recopié",
+			"variationIndex": 5,
+			"variables": {
+				"N": "32",
+				"r": "2"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas celui du préfixe : le nombre change aussi."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 5,
+			"variables": {
+				"N": "32",
+				"r": "2"
+			},
+			"answers": ["3200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'exposant à celui du préfixe : combien de rangs les séparent ?"
+			}
+		},
+		{
+			"description": "Décalage dans le mauvais sens",
+			"variationIndex": 5,
+			"variables": {
+				"N": "32",
+				"r": "2"
+			},
+			"answers": ["0.032"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est plus grand que celui du préfixe : le nombre augmente."
+			}
+		}
+	]
+}

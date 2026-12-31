@@ -1,0 +1,168 @@
+{
+	"id": "f7c94a20-a8f7-4e0a-aa03-6cedb1e2b390",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-294"
+	},
+	"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 2",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère le point $A({{ax}}\\,;\\,{{ay}})$ et le vecteur $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$.\n\nCalcule les coordonnées du point $M$ tel que $\\overrightarrow{MA}=\\vec{u}$.\n\n$$M(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-9..9"
+				},
+				{
+					"name": "ay",
+					"expression": "-9..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"ax != 0",
+				"ay != 0",
+				"(ax-a) - (ax+a) != 0",
+				"(ax-a) - (a-ax) != 0",
+				"(ax+a) - (a-ax) != 0",
+				"(ay-b) - (ay+b) != 0",
+				"(ay-b) - (b-ay) != 0",
+				"(ay+b) - (b-ay) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ax+a}}",
+							"label": "Sens contraire",
+							"message": "Ici, le vecteur arrive en $A$ : le point $M$ est l'origine."
+						},
+						{
+							"answer": "{{eval:a-ax}}",
+							"label": "Différence à l'envers",
+							"message": "Extrémité moins origine : ce sont les coordonnées de $A$ moins celles de $M$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:ay-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ay+b}}",
+							"label": "Sens contraire",
+							"message": "Ici, le vecteur arrive en $A$ : le point $M$ est l'origine."
+						},
+						{
+							"answer": "{{eval:b-ay}}",
+							"label": "Différence à l'envers",
+							"message": "Extrémité moins origine : ce sont les coordonnées de $A$ moins celles de $M$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le vecteur arrive en $A$ : on retranche ses coordonnées à celles de $A$.",
+					"$x_M={{ax}}-{{a;()}}={{eval:ax-a}}$.",
+					"$y_M={{ay}}-{{b;()}}={{eval:ay-b}}$.",
+					"Donc $M({{eval:ax-a}}\\,;\\,{{eval:ay-b}})$."
+				]
+			},
+			"hint": "Regarde l'ordre des lettres : le vecteur part de $M$ et arrive en $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"a": "-5",
+				"b": "4"
+			},
+			"answers": ["7", "-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"a": "-5",
+				"b": "4"
+			},
+			"answers": ["-3", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, le vecteur arrive en $A$ : le point $M$ est l'origine."
+			}
+		},
+		{
+			"description": "Différence à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"a": "-5",
+				"b": "4"
+			},
+			"answers": ["-7", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Extrémité moins origine : ce sont les coordonnées de $A$ moins celles de $M$."
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"a": "-5",
+				"b": "4"
+			},
+			"answers": ["7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, le vecteur arrive en $A$ : le point $M$ est l'origine."
+			}
+		},
+		{
+			"description": "Différence à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"a": "-5",
+				"b": "4"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Extrémité moins origine : ce sont les coordonnées de $A$ moins celles de $M$."
+			}
+		}
+	]
+}

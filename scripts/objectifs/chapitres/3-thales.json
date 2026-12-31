@@ -1,0 +1,515 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer une longueur inaccessible : le théorème de Thalès",
+		"id": "983853af-9be7-4f33-9a36-ed038654229c"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "34212f37-7f46-4b6d-b0bd-58497b288f20",
+			"titre": "3e · Configurations de Thalès · Applications"
+		},
+		{
+			"id": "0a1d2a4b-743f-42c2-a4b9-ba64a21c4571",
+			"titre": "3e · Calculer une longueur · Applications"
+		},
+		{
+			"id": "adabf252-625d-4366-800d-2ddeb791e4ae",
+			"titre": "3e · Calculer une longueur · Problèmes"
+		},
+		{
+			"id": "7ce28986-2655-474a-9e97-d3707e76c03b",
+			"titre": "3e · Réciproque et contraposée · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Dire si on peut utiliser le théorème de Thalès dans une figure",
+			"group_name": "Reconnaître une situation de Thalès",
+			"entrainer": [
+				{
+					"templateId": "f338e6ed-c7e4-4e66-a252-fb8e5aa11f80",
+					"modele": "Méthode : ce qu'il faut savoir avant d'écrire l'égalité de Thalès"
+				},
+				{
+					"templateId": "16478dab-5fbe-4300-a8ad-f1895cc81102",
+					"modele": "Reconnaître une configuration de Thalès"
+				},
+				{
+					"templateId": "4f8bce0e-8160-490a-8bbc-64a140527368",
+					"modele": "Peut-on utiliser le théorème de Thalès ? cas 1"
+				},
+				{
+					"templateId": "00754335-6be0-4c6c-8e74-842429cd882a",
+					"modele": "Peut-on utiliser le théorème de Thalès ? cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4f8bce0e-8160-490a-8bbc-64a140527368",
+					"modele": "Peut-on utiliser le théorème de Thalès ? cas 1"
+				},
+				{
+					"templateId": "00754335-6be0-4c6c-8e74-842429cd882a",
+					"modele": "Peut-on utiliser le théorème de Thalès ? cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver les côtés qui se correspondent dans les deux triangles",
+			"group_name": "Reconnaître une situation de Thalès",
+			"entrainer": [
+				{
+					"templateId": "52d1b4c5-cd60-481b-9a5b-687115905f68",
+					"modele": "Trouver les côtés qui se correspondent : cas 1"
+				},
+				{
+					"templateId": "a57f0a2c-cfa2-4085-b21b-c0037d9ba48e",
+					"modele": "Trouver les côtés qui se correspondent : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "52d1b4c5-cd60-481b-9a5b-687115905f68",
+					"modele": "Trouver les côtés qui se correspondent : cas 1"
+				},
+				{
+					"templateId": "a57f0a2c-cfa2-4085-b21b-c0037d9ba48e",
+					"modele": "Trouver les côtés qui se correspondent : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire l'égalité de Thalès avec des triangles emboîtés",
+			"group_name": "Reconnaître une situation de Thalès",
+			"entrainer": [
+				{
+					"templateId": "034e6b74-8881-488b-b621-af56414378cb",
+					"modele": "Écrire l'égalité de Thalès"
+				},
+				{
+					"templateId": "0a9140ae-f7ee-4091-844d-6d43351ad181",
+					"modele": "Écrire l'égalité de Thalès, triangles emboîtés : cas 1"
+				},
+				{
+					"templateId": "9bcd4fb8-8199-4175-859f-ccc907364c73",
+					"modele": "Écrire l'égalité de Thalès, triangles emboîtés : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0a9140ae-f7ee-4091-844d-6d43351ad181",
+					"modele": "Écrire l'égalité de Thalès, triangles emboîtés : cas 1"
+				},
+				{
+					"templateId": "9bcd4fb8-8199-4175-859f-ccc907364c73",
+					"modele": "Écrire l'égalité de Thalès, triangles emboîtés : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire l'égalité de Thalès avec un papillon",
+			"group_name": "Reconnaître une situation de Thalès",
+			"entrainer": [
+				{
+					"templateId": "034e6b74-8881-488b-b621-af56414378cb",
+					"modele": "Écrire l'égalité de Thalès"
+				},
+				{
+					"templateId": "0ff3b25c-58c2-4243-a3e0-20dfe2f030c1",
+					"modele": "Écrire l'égalité de Thalès, papillon : cas 1"
+				},
+				{
+					"templateId": "c7d8d902-9bdf-4224-8978-eb7a222179b3",
+					"modele": "Écrire l'égalité de Thalès, papillon : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0ff3b25c-58c2-4243-a3e0-20dfe2f030c1",
+					"modele": "Écrire l'égalité de Thalès, papillon : cas 1"
+				},
+				{
+					"templateId": "c7d8d902-9bdf-4224-8978-eb7a222179b3",
+					"modele": "Écrire l'égalité de Thalès, papillon : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une longueur avec des triangles emboîtés",
+			"group_name": "Calculer une longueur",
+			"entrainer": [
+				{
+					"templateId": "064cabef-b554-4992-8135-626c3e28c7d5",
+					"modele": "Méthode : calculer une longueur avec Thalès, étape par étape"
+				},
+				{
+					"templateId": "d5f60197-89cd-4f6e-be12-3a2888f477eb",
+					"modele": "Méthode : choisir l'égalité de Thalès qui donne la longueur cherchée"
+				},
+				{
+					"templateId": "f55d07b0-9256-4cfd-817a-28b7be6bb8ea",
+					"modele": "Calculer une longueur avec Thalès"
+				},
+				{
+					"templateId": "d0ef082e-1215-453b-9832-d4839a035c3f",
+					"modele": "Calculer une longueur, triangles emboîtés : cas 1"
+				},
+				{
+					"templateId": "89774e7b-f691-400e-bf21-010f1aed7dd4",
+					"modele": "Calculer une longueur, triangles emboîtés : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d0ef082e-1215-453b-9832-d4839a035c3f",
+					"modele": "Calculer une longueur, triangles emboîtés : cas 1"
+				},
+				{
+					"templateId": "89774e7b-f691-400e-bf21-010f1aed7dd4",
+					"modele": "Calculer une longueur, triangles emboîtés : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une longueur avec un papillon",
+			"group_name": "Calculer une longueur",
+			"entrainer": [
+				{
+					"templateId": "f55d07b0-9256-4cfd-817a-28b7be6bb8ea",
+					"modele": "Calculer une longueur avec Thalès"
+				},
+				{
+					"templateId": "988810a5-2880-4d02-91be-42e99a2db304",
+					"modele": "Calculer une longueur, papillon : cas 1"
+				},
+				{
+					"templateId": "ec520618-88a7-40fa-8d21-7e4579da8fea",
+					"modele": "Calculer une longueur, papillon : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "988810a5-2880-4d02-91be-42e99a2db304",
+					"modele": "Calculer une longueur, papillon : cas 1"
+				},
+				{
+					"templateId": "ec520618-88a7-40fa-8d21-7e4579da8fea",
+					"modele": "Calculer une longueur, papillon : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une longueur quand un côté entier n'est pas donné",
+			"group_name": "Calculer une longueur",
+			"entrainer": [
+				{
+					"templateId": "335456c8-d26a-4a8f-95d2-4a5ffd02948e",
+					"modele": "Méthode : la longueur AB n'est pas donnée, par quoi commencer"
+				},
+				{
+					"templateId": "f55d07b0-9256-4cfd-817a-28b7be6bb8ea",
+					"modele": "Calculer une longueur avec Thalès"
+				},
+				{
+					"templateId": "c9676f51-47ee-4f49-93b1-8cddbaac4660",
+					"modele": "Calculer une longueur quand un côté n'est pas donné : cas 1"
+				},
+				{
+					"templateId": "30f95258-f409-4b21-9bb3-33f634fa3fab",
+					"modele": "Calculer une longueur quand un côté n'est pas donné : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c9676f51-47ee-4f49-93b1-8cddbaac4660",
+					"modele": "Calculer une longueur quand un côté n'est pas donné : cas 1"
+				},
+				{
+					"templateId": "30f95258-f409-4b21-9bb3-33f634fa3fab",
+					"modele": "Calculer une longueur quand un côté n'est pas donné : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la longueur d'un morceau de côté",
+			"group_name": "Calculer une longueur",
+			"entrainer": [
+				{
+					"templateId": "210bffdd-3584-494f-893d-2daa9ab51c34",
+					"modele": "Résoudre un problème avec Thalès"
+				},
+				{
+					"templateId": "744dd7e2-508e-4fd1-9d27-7262d1e4b4a2",
+					"modele": "Calculer la longueur d'un morceau de côté : cas 1"
+				},
+				{
+					"templateId": "3a8c37d9-903f-49fa-ab5e-ff4aa634e604",
+					"modele": "Calculer la longueur d'un morceau de côté : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "744dd7e2-508e-4fd1-9d27-7262d1e4b4a2",
+					"modele": "Calculer la longueur d'un morceau de côté : cas 1"
+				},
+				{
+					"templateId": "3a8c37d9-903f-49fa-ab5e-ff4aa634e604",
+					"modele": "Calculer la longueur d'un morceau de côté : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux quotients de longueurs sont égaux",
+			"group_name": "Dire si deux droites sont parallèles",
+			"entrainer": [
+				{
+					"templateId": "9b3a18a0-9679-48a2-8c96-6e013d57d283",
+					"modele": "Méthode : comparer deux rapports de longueurs"
+				},
+				{
+					"templateId": "7a6cd276-432e-48f2-ac18-472baa327d11",
+					"modele": "Deux quotients de longueurs sont-ils égaux ? cas 1"
+				},
+				{
+					"templateId": "ad8d40a5-47c3-4c58-92ed-75d10c26821c",
+					"modele": "Deux quotients de longueurs sont-ils égaux ? cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7a6cd276-432e-48f2-ac18-472baa327d11",
+					"modele": "Deux quotients de longueurs sont-ils égaux ? cas 1"
+				},
+				{
+					"templateId": "ad8d40a5-47c3-4c58-92ed-75d10c26821c",
+					"modele": "Deux quotients de longueurs sont-ils égaux ? cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux droites sont parallèles avec des triangles emboîtés",
+			"group_name": "Dire si deux droites sont parallèles",
+			"entrainer": [
+				{
+					"templateId": "4bcfff83-b697-4415-a6a3-e661a1284ea4",
+					"modele": "Méthode : prouver que deux droites sont parallèles avec Thalès, étape par étape"
+				},
+				{
+					"templateId": "37c13d51-d85c-4315-846a-ae51562220e0",
+					"modele": "Réciproque et contraposée de Thalès"
+				},
+				{
+					"templateId": "8c9b2b44-c386-4a6c-a4ef-eb433e271cc7",
+					"modele": "Droites parallèles ou non, triangles emboîtés : cas 1"
+				},
+				{
+					"templateId": "f517549b-7835-421c-bbce-a3d4d43874f4",
+					"modele": "Droites parallèles ou non, triangles emboîtés : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8c9b2b44-c386-4a6c-a4ef-eb433e271cc7",
+					"modele": "Droites parallèles ou non, triangles emboîtés : cas 1"
+				},
+				{
+					"templateId": "f517549b-7835-421c-bbce-a3d4d43874f4",
+					"modele": "Droites parallèles ou non, triangles emboîtés : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux droites sont parallèles avec un papillon",
+			"group_name": "Dire si deux droites sont parallèles",
+			"entrainer": [
+				{
+					"templateId": "37c13d51-d85c-4315-846a-ae51562220e0",
+					"modele": "Réciproque et contraposée de Thalès"
+				},
+				{
+					"templateId": "de54d03a-64d3-49a7-b311-f484976bb408",
+					"modele": "Réciproque de Thalès : des rapports égaux, mais l'ordre des points"
+				},
+				{
+					"templateId": "c2833852-1b38-43d3-9159-1a96c66fe40a",
+					"modele": "Droites parallèles ou non, papillon : cas 1"
+				},
+				{
+					"templateId": "beaf0252-e2f7-4a9b-8822-f9fc91464fdb",
+					"modele": "Droites parallèles ou non, papillon : cas 2"
+				},
+				{
+					"templateId": "2e340aa7-7e08-435a-a653-298d40f0195f",
+					"modele": "Droites parallèles ou non, papillon : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c2833852-1b38-43d3-9159-1a96c66fe40a",
+					"modele": "Droites parallèles ou non, papillon : cas 1"
+				},
+				{
+					"templateId": "beaf0252-e2f7-4a9b-8822-f9fc91464fdb",
+					"modele": "Droites parallèles ou non, papillon : cas 2"
+				},
+				{
+					"templateId": "2e340aa7-7e08-435a-a653-298d40f0195f",
+					"modele": "Droites parallèles ou non, papillon : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Choisir entre le théorème de Thalès, sa réciproque et sa contraposée",
+			"group_name": "Dire si deux droites sont parallèles",
+			"entrainer": [
+				{
+					"templateId": "7a05fbcd-939e-45c0-9d0f-0511111c1b2d",
+					"modele": "Méthode : théorème, réciproque ou contraposée de Thalès"
+				},
+				{
+					"templateId": "fb1d9091-a66e-4c5c-b278-f0632f9e8223",
+					"modele": "Quelle propriété utiliser avec deux triangles ? cas 1"
+				},
+				{
+					"templateId": "551ecd1e-2e22-4d8d-99b9-5ab35ab9b25c",
+					"modele": "Quelle propriété utiliser avec deux triangles ? cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fb1d9091-a66e-4c5c-b278-f0632f9e8223",
+					"modele": "Quelle propriété utiliser avec deux triangles ? cas 1"
+				},
+				{
+					"templateId": "551ecd1e-2e22-4d8d-99b9-5ab35ab9b25c",
+					"modele": "Quelle propriété utiliser avec deux triangles ? cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une hauteur ou une distance qu'on ne peut pas mesurer",
+			"group_name": "Résoudre un problème avec Thalès",
+			"entrainer": [
+				{
+					"templateId": "871db90b-e977-4182-b5e7-f6bba700eecb",
+					"modele": "Problème : mesurer une hauteur grâce à son ombre"
+				},
+				{
+					"templateId": "11cadd9d-1b9c-4c0e-8cdd-e68c2be8d391",
+					"modele": "Problème : mesurer la largeur d'une rivière avec Thalès"
+				},
+				{
+					"templateId": "acd2439b-a77f-4301-9c21-a4c741f1f77c",
+					"modele": "Calculer une hauteur ou une distance avec Thalès : cas 1"
+				},
+				{
+					"templateId": "a0fff35b-467e-49fc-8817-f63c00222c41",
+					"modele": "Calculer une hauteur ou une distance avec Thalès : cas 2"
+				},
+				{
+					"templateId": "4b18f709-180d-4c81-8464-0cf571346a90",
+					"modele": "Calculer une hauteur ou une distance avec Thalès : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "acd2439b-a77f-4301-9c21-a4c741f1f77c",
+					"modele": "Calculer une hauteur ou une distance avec Thalès : cas 1"
+				},
+				{
+					"templateId": "a0fff35b-467e-49fc-8817-f63c00222c41",
+					"modele": "Calculer une hauteur ou une distance avec Thalès : cas 2"
+				},
+				{
+					"templateId": "4b18f709-180d-4c81-8464-0cf571346a90",
+					"modele": "Calculer une hauteur ou une distance avec Thalès : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une longueur dans un objet qui a deux barres parallèles",
+			"group_name": "Résoudre un problème avec Thalès",
+			"entrainer": [
+				{
+					"templateId": "3482fda5-630f-4619-80fd-4afe49ee1e6f",
+					"modele": "Problème : une barre parallèle, charpente et toboggan"
+				},
+				{
+					"templateId": "c213ffc7-aac7-44c7-821a-6e64413731dc",
+					"modele": "Calculer une longueur dans un objet avec Thalès : cas 1"
+				},
+				{
+					"templateId": "e1862fcc-0396-49d8-ae7c-3d76f0af7b23",
+					"modele": "Calculer une longueur dans un objet avec Thalès : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c213ffc7-aac7-44c7-821a-6e64413731dc",
+					"modele": "Calculer une longueur dans un objet avec Thalès : cas 1"
+				},
+				{
+					"templateId": "e1862fcc-0396-49d8-ae7c-3d76f0af7b23",
+					"modele": "Calculer une longueur dans un objet avec Thalès : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Vérifier que deux droites sont parallèles dans une situation concrète",
+			"group_name": "Résoudre un problème avec Thalès",
+			"entrainer": [
+				{
+					"templateId": "af4a47aa-04d4-42c0-b478-1eb539e604b9",
+					"modele": "Vérifier que deux droites sont parallèles dans un objet : cas 1"
+				},
+				{
+					"templateId": "74b40d99-af58-434f-8e99-e33bb7ff32d7",
+					"modele": "Vérifier que deux droites sont parallèles dans un objet : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "af4a47aa-04d4-42c0-b478-1eb539e604b9",
+					"modele": "Vérifier que deux droites sont parallèles dans un objet : cas 1"
+				},
+				{
+					"templateId": "74b40d99-af58-434f-8e99-e33bb7ff32d7",
+					"modele": "Vérifier que deux droites sont parallèles dans un objet : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème de Thalès en plusieurs étapes",
+			"group_name": "Résoudre un problème avec Thalès",
+			"entrainer": [
+				{
+					"templateId": "ad878585-0c2f-4f07-8a53-ea984a69ca21",
+					"modele": "Résoudre un problème de Thalès en plusieurs étapes : cas 1"
+				},
+				{
+					"templateId": "aaa8f277-63cf-4147-bb7f-83ee471b1ca2",
+					"modele": "Résoudre un problème de Thalès en plusieurs étapes : cas 2"
+				},
+				{
+					"templateId": "fda140dd-470c-4653-a64f-806960aa6632",
+					"modele": "Résoudre un problème de Thalès en plusieurs étapes : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ad878585-0c2f-4f07-8a53-ea984a69ca21",
+					"modele": "Résoudre un problème de Thalès en plusieurs étapes : cas 1"
+				},
+				{
+					"templateId": "aaa8f277-63cf-4147-bb7f-83ee471b1ca2",
+					"modele": "Résoudre un problème de Thalès en plusieurs étapes : cas 2"
+				},
+				{
+					"templateId": "fda140dd-470c-4653-a64f-806960aa6632",
+					"modele": "Résoudre un problème de Thalès en plusieurs étapes : cas 3"
+				}
+			]
+		}
+	]
+}

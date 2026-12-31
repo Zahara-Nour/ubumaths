@@ -61,7 +61,8 @@
 							"label": "Signe",
 							"message": "On soustrait, on n'ajoute pas."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -104,7 +105,8 @@
 							"label": "Fraction inversée",
 							"message": "La raison est le nombre qui multiplie $u_n$ dans la relation."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "-{{d}}",
@@ -119,7 +121,8 @@
 							"label": "Premier terme de u",
 							"message": "C'est $u_0$, pas $v_0$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -269,6 +272,19 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est $u_0$, pas $v_0$."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1",
+				"b": "6",
+				"d": "9"
+			},
+			"answers": ["0{,}5", "-9"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

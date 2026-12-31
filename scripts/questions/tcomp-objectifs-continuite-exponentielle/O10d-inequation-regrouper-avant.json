@@ -1,0 +1,349 @@
+{
+	"id": "b7b6dbf6-4902-44a1-8afb-63206180a9f7",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TCOMP-344"
+	},
+	"title": "Résoudre une inéquation avec des exponentielles : cas 4",
+	"description": "Produit, quotient ou puissance à regrouper avant de résoudre.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 105,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{m}}x }\\times\\mathrm{e}^{ {{a}} }\\leqslant \\mathrm{e}^{ {{c}}x{{b;+}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(m-c) > 1", "b != a", "a+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m-c>0|]-\\infty;{{eval:(b-a)/(m-c)}}]|[{{eval:(b-a)/(m-c)}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m-c>0|[{{eval:(b-a)/(m-c)}};+\\infty[|]-\\infty;{{eval:(b-a)/(m-c)}}]}}",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "{{if:m-c>0|]-\\infty;{{eval:(b-a)/(m-c)}}[|]{{eval:(b-a)/(m-c)}};+\\infty[}}",
+							"label": "Borne",
+							"message": "L'inégalité est large : la borne est comprise."
+						},
+						{
+							"answer": "{{if:m-c>0|]-\\infty;{{eval:(b+a)/(m-c)}}]|[{{eval:(b+a)/(m-c)}};+\\infty[}}",
+							"label": "Signe de a",
+							"message": "En passant dans l'autre membre, un nombre change de signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le membre de gauche est égal à $\\mathrm{e}^{ {{m}}x{{a;+}} }$.",
+					"On compare les exposants : ${{m}}x{{a;+}}\\leqslant {{c}}x{{b;+}}$, soit ${{eval:m-c}}x\\leqslant {{eval:b-a}}$.",
+					"On divise par ${{eval:m-c}}$, qui est {{if:m-c>0|positif|négatif : le sens change}}. Donc $x{{if:m-c>0|\\leqslant|\\geqslant}} {{eval:(b-a)/(m-c)}}$."
+				]
+			},
+			"hint": "Écris d'abord le membre de gauche avec une seule exponentielle : dans un produit, les exposants s'ajoutent. L'exponentielle est strictement croissante : les exposants sont dans le même ordre."
+		},
+		{
+			"statement": "$$\\dfrac{ \\mathrm{e}^{ {{m}}x } }{ \\mathrm{e}^{ {{c}}-x } }< \\mathrm{e}^{ {{d}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["c+d != 0", "c != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:(c+d)/(m+1)}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:(c+d)/(m+1)}};+\\infty[",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(c+d)/(m+1)}}]",
+							"label": "Borne",
+							"message": "L'inégalité est stricte : la borne est exclue."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(c+d)/(m-1)}}[",
+							"label": "Signe de x",
+							"message": "Tu soustrais tout l'exposant du dénominateur : soustraire $-x$, c'est ajouter $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le membre de gauche est égal à $\\mathrm{e}^{ {{eval:m+1}}x-{{c}} }$, car ${{m}}x-({{c}}-x)={{eval:m+1}}x-{{c}}$.",
+					"On compare les exposants : ${{eval:m+1}}x-{{c}}< {{d}}$, soit ${{eval:m+1}}x< {{eval:c+d}}$.",
+					"On divise par ${{eval:m+1}}$, qui est positif : $x< {{eval:(c+d)/(m+1)}}$."
+				]
+			},
+			"hint": "Écris d'abord le membre de gauche avec une seule exponentielle : dans un quotient, les exposants se soustraient. L'exponentielle est strictement croissante : les exposants sont dans le même ordre."
+		},
+		{
+			"statement": "$$\\left(\\mathrm{e}^{ x{{a;+}} }\\right)^{ {{n}} }\\geqslant \\mathrm{e}^{ {{p}}x{{b;+}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "-4..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p != 0", "p != 1", "p != -1", "n != p", "b != n*a", "abs(n-p) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:n-p>0|[{{eval:(b-n*a)/(n-p)}};+\\infty[|]-\\infty;{{eval:(b-n*a)/(n-p)}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:n-p>0|]-\\infty;{{eval:(b-n*a)/(n-p)}}]|[{{eval:(b-n*a)/(n-p)}};+\\infty[}}",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "{{if:n-p>0|]{{eval:(b-n*a)/(n-p)}};+\\infty[|]-\\infty;{{eval:(b-n*a)/(n-p)}}[}}",
+							"label": "Borne",
+							"message": "L'inégalité est large : la borne est comprise."
+						},
+						{
+							"answer": "{{if:n-p>0|[{{eval:(b-a)/(n-p)}};+\\infty[|]-\\infty;{{eval:(b-a)/(n-p)}}]}}",
+							"label": "Exposant à moitié multiplié",
+							"message": "C'est tout l'exposant $x{{a;+}}$ qui est multiplié par ${{n}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le membre de gauche est égal à $\\mathrm{e}^{ {{n}}x{{eval:n*a;+}} }$.",
+					"On compare les exposants : ${{n}}x{{eval:n*a;+}}\\geqslant {{p}}x{{b;+}}$, soit ${{eval:n-p}}x\\geqslant {{eval:b-n*a}}$.",
+					"On divise par ${{eval:n-p}}$, qui est {{if:n-p>0|positif|négatif : le sens change}}. Donc $x{{if:n-p>0|\\geqslant|\\leqslant}} {{eval:(b-n*a)/(n-p)}}$."
+				]
+			},
+			"hint": "Écris d'abord le membre de gauche avec une seule exponentielle : pour une puissance, on multiplie l'exposant. L'exponentielle est strictement croissante : les exposants sont dans le même ordre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"a": "2",
+				"c": "8",
+				"b": "-9"
+			},
+			"answers": ["[\\frac{11}{4};+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"a": "2",
+				"c": "8",
+				"b": "-9"
+			},
+			"answers": ["]-\\infty;\\frac{11}{4}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"a": "2",
+				"c": "8",
+				"b": "-9"
+			},
+			"answers": ["]\\frac{11}{4};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : la borne est comprise."
+			}
+		},
+		{
+			"description": "Signe de a",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"a": "2",
+				"c": "8",
+				"b": "-9"
+			},
+			"answers": ["[\\frac{7}{4};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant dans l'autre membre, un nombre change de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "9",
+				"d": "8"
+			},
+			"answers": ["]-\\infty;\\frac{17}{3}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "9",
+				"d": "8"
+			},
+			"answers": ["]\\frac{17}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "9",
+				"d": "8"
+			},
+			"answers": ["]-\\infty;\\frac{17}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : la borne est exclue."
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "9",
+				"d": "8"
+			},
+			"answers": ["]-\\infty;17["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu soustrais tout l'exposant du dénominateur : soustraire $-x$, c'est ajouter $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"a": "4",
+				"p": "2",
+				"b": "-8"
+			},
+			"answers": ["[-12;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"a": "4",
+				"p": "2",
+				"b": "-8"
+			},
+			"answers": ["]-\\infty;-12]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"a": "4",
+				"p": "2",
+				"b": "-8"
+			},
+			"answers": ["]-12;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : la borne est comprise."
+			}
+		},
+		{
+			"description": "Exposant à moitié multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"a": "4",
+				"p": "2",
+				"b": "-8"
+			},
+			"answers": ["[-6;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est tout l'exposant $x + 4$ qui est multiplié par $4$."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

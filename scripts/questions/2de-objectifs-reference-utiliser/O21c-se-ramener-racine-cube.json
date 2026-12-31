@@ -1,0 +1,369 @@
+{
+	"id": "76071871-4769-4c59-a7cc-428407b37161",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Résoudre une équation comme 2x² + 3 = 11 : cas 3",
+	"description": "Avec √x ou x³.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}\\sqrt{x}{{c;+}}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:r^2}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{r}} \\}",
+							"label": "Carré oublié",
+							"message": "Tu as trouvé la racine carrée de x : il reste à trouver x."
+						},
+						{
+							"answer": "\\{ \\sqrt{ {{r}} } \\}",
+							"label": "Racine au lieu du carré",
+							"message": "Quel nombre a cette racine carrée ? C'est un carré."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : ${{a}}\\sqrt{x}={{eval:k-c}}$, puis $\\sqrt{x}={{eval:r}}$.",
+					"$S=\\left\\{{{eval:r^2}}\\right\\}$"
+				]
+			},
+			"hint": "Isole d'abord le terme qui contient $x$, puis reconnais une équation de référence."
+		},
+		{
+			"statement": "$${{a}}\\sqrt{x}{{c;+}}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..6"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c-a*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:m^2}} \\}",
+							"label": "Signe oublié",
+							"message": "Isole le terme en x : le second membre est-il positif ou négatif ?"
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : ${{a}}\\sqrt{x}={{eval:k-c}}$, puis $\\sqrt{x}=-{{m}}$.",
+					"Une racine carrée n'est jamais négative : l'équation n'a pas de solution. $S=\\varnothing$"
+				]
+			},
+			"hint": "Isole d'abord le terme qui contient $x$, puis reconnais une équation de référence."
+		},
+		{
+			"statement": "$${{a}}x^3{{c;+}}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r^3+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{r}} ; {{r}} \\}",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, deux nombres opposés n'ont pas le même cube."
+						},
+						{
+							"answer": "\\{ {{eval:r^3}} \\}",
+							"label": "Cube trouvé, pas x",
+							"message": "Tu as trouvé la valeur du cube de x : il reste à trouver x."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : ${{a}}x^3={{eval:k-c}}$, puis $x^3={{eval:r^3}}$.",
+					"$S=\\left\\{{{r}}\\right\\}$"
+				]
+			},
+			"hint": "Isole d'abord le terme qui contient $x$, puis reconnais une équation de référence."
+		},
+		{
+			"statement": "$${{a}}x^3{{c;+}}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*(-r^3)+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{r}} \\}",
+							"label": "Signe",
+							"message": "Le cube d'un nombre a le même signe que ce nombre."
+						},
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "Contrairement au carré, un cube peut être négatif."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : ${{a}}x^3={{eval:k-c}}$, puis $x^3={{eval:(-r^3)}}$.",
+					"$S=\\left\\{-{{r}}\\right\\}$"
+				]
+			},
+			"hint": "Isole d'abord le terme qui contient $x$, puis reconnais une équation de référence."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "3",
+				"k": "9"
+			},
+			"answers": ["\\{ 9 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "3",
+				"k": "9"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la racine carrée de x : il reste à trouver x."
+			}
+		},
+		{
+			"description": "Racine au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "3",
+				"k": "9"
+			},
+			"answers": ["\\{ \\sqrt{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quel nombre a cette racine carrée ? C'est un carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"m": "4",
+				"k": "-5"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"m": "4",
+				"k": "-5"
+			},
+			"answers": ["\\{ 16 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Isole le terme en x : le second membre est-il positif ou négatif ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "3",
+				"k": "57"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "3",
+				"k": "57"
+			},
+			"answers": ["\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, deux nombres opposés n'ont pas le même cube."
+			}
+		},
+		{
+			"description": "Cube trouvé, pas x",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "3",
+				"k": "57"
+			},
+			"answers": ["\\{ 27 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la valeur du cube de x : il reste à trouver x."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "3",
+				"k": "-51"
+			},
+			"answers": ["\\{ -3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "3",
+				"k": "-51"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre a le même signe que ce nombre."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "3",
+				"k": "-51"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, un cube peut être négatif."
+			}
+		}
+	]
+}

@@ -1,0 +1,397 @@
+{
+	"id": "09857a23-396a-4881-aadf-c723b3d6b11e",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-450"
+	},
+	"title": "Résoudre une inéquation en factorisant : cas 1",
+	"description": "x en facteur.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$x^2>{{k}}x$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;0[\\cup ]{{k}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{k}};+\\infty[",
+							"label": "Division par x",
+							"message": "Tu as divisé par $x$ sans connaître son signe : passe tout d'un côté et factorise."
+						},
+						{
+							"answer": "]0;{{k}}[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;0]\\cup [{{k}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $x^2-{{k}}x>0$.",
+					"On factorise : $x(x{{eval:-(k);+}})>0$.",
+					"Le facteur $x$ est nul pour $0$.",
+					"$x{{eval:-(k);+}}=0$ pour $x={{k}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, 0, {{k}}, +inf\n\nsign: x\n  -inf,0: -\n  0: z\n  0,{{k}}: +\n  {{k}},+inf: +\n\nsign: x{{eval:-(k);+}}\n  -inf,0: -\n  0,{{k}}: -\n  {{k}}: z\n  {{k}},+inf: +\n\nsign: f(x)\n  -inf,0: +\n  0: z\n  0,{{k}}: -\n  {{k}}: z\n  {{k}},+inf: +\n```",
+					"On lit où $f(x)$ est positif : $S=\\left]-\\infty\\,;0\\right[\\cup \\left]{{k}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		},
+		{
+			"statement": "$$x^2\\leqslant {{k}}x$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{k}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{k}}]",
+							"label": "Division par x",
+							"message": "Tu as divisé par $x$ sans connaître son signe : passe tout d'un côté et factorise."
+						},
+						{
+							"answer": "]-\\infty;0]\\cup [{{k}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]0;{{k}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $x^2-{{k}}x\\leqslant 0$.",
+					"On factorise : $x(x{{eval:-(k);+}})\\leqslant 0$.",
+					"Le facteur $x$ est nul pour $0$.",
+					"$x{{eval:-(k);+}}=0$ pour $x={{k}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, 0, {{k}}, +inf\n\nsign: x\n  -inf,0: -\n  0: z\n  0,{{k}}: +\n  {{k}},+inf: +\n\nsign: x{{eval:-(k);+}}\n  -inf,0: -\n  0,{{k}}: -\n  {{k}}: z\n  {{k}},+inf: +\n\nsign: f(x)\n  -inf,0: +\n  0: z\n  0,{{k}}: -\n  {{k}}: z\n  {{k}},+inf: +\n```",
+					"On lit où $f(x)$ est négatif ou nul : $S=\\left[0\\,;{{k}}\\right]$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		},
+		{
+			"statement": "$$x^2\\geqslant -{{k}}x$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:-k}}]\\cup [0;+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[-{{k}};+\\infty[",
+							"label": "Division par x",
+							"message": "Tu as divisé par $x$ sans connaître son signe : passe tout d'un côté et factorise."
+						},
+						{
+							"answer": "[{{eval:-k}};0]",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-k}}[\\cup ]0;+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $x^2+{{k}}x\\geqslant 0$.",
+					"On factorise : $x(x+{{k}})\\geqslant 0$.",
+					"Le facteur $x$ est nul pour $0$.",
+					"$x+{{k}}=0$ pour $x={{eval:-k}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-k}}, 0, +inf\n\nsign: x\n  -inf,{{eval:-k}}: -\n  {{eval:-k}},0: -\n  0: z\n  0,+inf: +\n\nsign: x+{{k}}\n  -inf,{{eval:-k}}: -\n  {{eval:-k}}: z\n  {{eval:-k}},0: +\n  0,+inf: +\n\nsign: f(x)\n  -inf,{{eval:-k}}: +\n  {{eval:-k}}: z\n  {{eval:-k}},0: -\n  0: z\n  0,+inf: +\n```",
+					"On lit où $f(x)$ est positif ou nul : $S=\\left]-\\infty\\,;{{eval:-k}}\\right]\\cup \\left[0\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		},
+		{
+			"statement": "$${{a}}x^2<{{eval:a*k}}x$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{k}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{k}}[",
+							"label": "Division par x",
+							"message": "Tu as divisé par $x$ sans connaître son signe : passe tout d'un côté et factorise."
+						},
+						{
+							"answer": "]-\\infty;0[\\cup ]{{k}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "[0;{{k}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : ${{a}}x^2-{{eval:a*k}}x<0$.",
+					"On factorise : ${{a}}x(x{{eval:-(k);+}})<0$.",
+					"${{a}}x=0$ pour $x=0$.",
+					"$x{{eval:-(k);+}}=0$ pour $x={{k}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, 0, {{k}}, +inf\n\nsign: {{a}}x\n  -inf,0: -\n  0: z\n  0,{{k}}: +\n  {{k}},+inf: +\n\nsign: x{{eval:-(k);+}}\n  -inf,0: -\n  0,{{k}}: -\n  {{k}}: z\n  {{k}},+inf: +\n\nsign: f(x)\n  -inf,0: +\n  0: z\n  0,{{k}}: -\n  {{k}}: z\n  {{k}},+inf: +\n```",
+					"On lit où $f(x)$ est négatif : $S=\\left]0\\,;{{k}}\\right[$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;0[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par x",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $x$ sans connaître son signe : passe tout d'un côté et factorise."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]0;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;0]\\cup [3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["[0;4]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par x",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["]-\\infty;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $x$ sans connaître son signe : passe tout d'un côté et factorise."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["]-\\infty;0]\\cup [4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["]0;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\infty;-5]\\cup [0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par x",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[-5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $x$ sans connaître son signe : passe tout d'un côté et factorise."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[-5;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\infty;-5[\\cup ]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"answers": ["]0;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par x",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $x$ sans connaître son signe : passe tout d'un côté et factorise."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"answers": ["]-\\infty;0[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"answers": ["[0;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		}
+	]
+}

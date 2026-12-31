@@ -1,0 +1,402 @@
+{
+	"id": "a9193f89-36f2-43fa-9c01-aa3adcdced58",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-039"
+	},
+	"title": "Compléter un tableau de valeurs avec une formule : cas 1",
+	"description": "Formule du premier degré.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$. Complète son tableau de valeurs.\n\n| $x$ | ${{p}}$ | $0$ | ${{q}}$ |\n|---|---|---|---|\n| $f(x)$ | $?$ | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"(a*p+b) - (-a*p+b) != 0",
+				"(a*p+b) - (a*p) != 0",
+				"(-a*p+b) - (a*p) != 0",
+				"(b) - (0) != 0",
+				"(b) - (a+b) != 0",
+				"(0) - (a+b) != 0",
+				"(a*q+b) - (a*q) != 0",
+				"(a*q+b) - (a+q+b) != 0",
+				"(a*q) - (a+q+b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*p+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*p+b}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit : ${{a}}$ est multiplié par un nombre négatif."
+						},
+						{
+							"answer": "{{eval:a*p}}",
+							"label": "Terme constant oublié",
+							"message": "Ton produit est juste ; il reste à ajouter ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Terme constant oublié",
+							"message": "Le produit par $0$ donne $0$ ; il reste à ajouter ${{b}}$."
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Image de 1",
+							"message": "Tu as calculé l'image de $1$ : ici, $x$ vaut $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*q+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*q}}",
+							"label": "Terme constant oublié",
+							"message": "Ton produit est juste ; il reste à ajouter ${{b}}$."
+						},
+						{
+							"answer": "{{eval:a+q+b}}",
+							"label": "Somme au lieu du produit",
+							"message": "Le nombre ${{a}}$ multiplie $x$ : on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{p}})={{a}}\\times({{p}}){{b;+}}={{eval:a*p+b}}$.",
+					"$f(0)={{a}}\\times0{{b;+}}={{b}}$.",
+					"$f({{q}})={{a}}\\times{{q}}{{b;+}}={{eval:a*q+b}}$."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre de la première ligne, avec des parenthèses s'il est négatif."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{b}}{{a;+}}x$. Complète son tableau de valeurs.\n\n| $x$ | ${{p}}$ | $0$ | ${{q}}$ |\n|---|---|---|---|\n| $f(x)$ | $?$ | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"(a*p+b) - (-a*p+b) != 0",
+				"(a*p+b) - (a*p) != 0",
+				"(-a*p+b) - (a*p) != 0",
+				"(b) - (0) != 0",
+				"(b) - (a+b) != 0",
+				"(0) - (a+b) != 0",
+				"(a*q+b) - (a*q) != 0",
+				"(a*q+b) - (a+q+b) != 0",
+				"(a*q) - (a+q+b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*p+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*p+b}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit : ${{a}}$ est multiplié par un nombre négatif."
+						},
+						{
+							"answer": "{{eval:a*p}}",
+							"label": "Terme constant oublié",
+							"message": "Ton produit est juste ; il reste à ajouter ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Terme constant oublié",
+							"message": "Le produit par $0$ donne $0$ ; il reste à ajouter ${{b}}$."
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Image de 1",
+							"message": "Tu as calculé l'image de $1$ : ici, $x$ vaut $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*q+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*q}}",
+							"label": "Terme constant oublié",
+							"message": "Ton produit est juste ; il reste à ajouter ${{b}}$."
+						},
+						{
+							"answer": "{{eval:a+q+b}}",
+							"label": "Somme au lieu du produit",
+							"message": "Le nombre ${{a}}$ multiplie $x$ : on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{p}})={{b}}{{a;+}}\\times({{p}})={{eval:a*p+b}}$.",
+					"$f(0)={{b}}{{a;+}}\\times0={{b}}$.",
+					"$f({{q}})={{b}}{{a;+}}\\times{{q}}={{eval:a*q+b}}$."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre de la première ligne, avec des parenthèses s'il est négatif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["11", "5", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["-1", "5", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit : $-2$ est multiplié par un nombre négatif."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["6", "5", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à ajouter $5$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["11", "0", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit par $0$ donne $0$ ; il reste à ajouter $5$."
+			}
+		},
+		{
+			"description": "Image de 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["11", "3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de $1$ : ici, $x$ vaut $0$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["11", "5", "-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à ajouter $5$."
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"p": "-3",
+				"q": "4"
+			},
+			"answers": ["11", "5", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $-2$ multiplie $x$ : on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"p": "-2",
+				"q": "5"
+			},
+			"answers": ["-10", "-4", "11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"p": "-2",
+				"q": "5"
+			},
+			"answers": ["2", "-4", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit : $3$ est multiplié par un nombre négatif."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"p": "-2",
+				"q": "5"
+			},
+			"answers": ["-6", "-4", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à ajouter $-4$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"p": "-2",
+				"q": "5"
+			},
+			"answers": ["-10", "0", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit par $0$ donne $0$ ; il reste à ajouter $-4$."
+			}
+		},
+		{
+			"description": "Image de 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"p": "-2",
+				"q": "5"
+			},
+			"answers": ["-10", "-1", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de $1$ : ici, $x$ vaut $0$."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"p": "-2",
+				"q": "5"
+			},
+			"answers": ["-10", "-4", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à ajouter $-4$."
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"p": "-2",
+				"q": "5"
+			},
+			"answers": ["-10", "-4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $3$ multiplie $x$ : on ne les ajoute pas."
+			}
+		}
+	]
+}

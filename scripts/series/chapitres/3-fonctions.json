@@ -64,32 +64,6 @@
 			]
 		},
 		{
-			"id": "e976abbb-9040-4b4a-8220-187138218e4a",
-			"title": "3e · Avec une formule · Applications",
-			"series_type": "applications",
-			"notion": "Généralités sur les fonctions",
-			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
-			"group_name": "Avec une formule",
-			"part_name": "Notion de fonction",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Calculer une image ou un antécédent avec une formule",
-					"templateId": "7c7b7593-a9c3-409f-bb1d-eaa9d6dacd84",
-					"quantity": 5,
-					"delay": 0,
-					"variations": [0, 1, 2, 3, 4, 5]
-				},
-				{
-					"modele": "Formule, tableau de valeurs, courbe",
-					"templateId": "6ad254b4-69c3-49db-9541-fa921964cefc",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1, 4, 5]
-				}
-			]
-		},
-		{
 			"id": "d24eda52-c2ef-43dd-b24b-ad6dd7d79632",
 			"title": "3e · Avec un tableau de valeurs · Méthodes",
 			"series_type": "methods",
@@ -104,32 +78,6 @@
 					"templateId": "c519d0b8-a9bb-46a6-8a50-811b1079cbee",
 					"quantity": 1,
 					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "7f2c5fa7-ddd3-498d-99ab-d4a55964d845",
-			"title": "3e · Avec un tableau de valeurs · Applications",
-			"series_type": "applications",
-			"notion": "Généralités sur les fonctions",
-			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
-			"group_name": "Avec un tableau de valeurs",
-			"part_name": "Notion de fonction",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Image et antécédent",
-					"templateId": "d820232a-62a0-422f-9c08-33b279258af1",
-					"quantity": 4,
-					"delay": 0,
-					"variations": [0, 1, 5, 6, 7]
-				},
-				{
-					"modele": "Formule, tableau de valeurs, courbe",
-					"templateId": "6ad254b4-69c3-49db-9541-fa921964cefc",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [3]
 				}
 			]
 		},
@@ -171,76 +119,6 @@
 					"modele": "Méthode : lire une image ou des antécédents sur une courbe (3e)",
 					"templateId": "354e327c-df84-4361-ac80-26483b08f1f7",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "e5449f9b-c01a-46c1-9a78-bc817ed7c673",
-			"title": "3e · Avec une courbe · Applications",
-			"series_type": "applications",
-			"notion": "Généralités sur les fonctions",
-			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
-			"group_name": "Avec une courbe",
-			"part_name": "Notion de fonction",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Image et antécédent",
-					"templateId": "d820232a-62a0-422f-9c08-33b279258af1",
-					"quantity": 4,
-					"delay": 0,
-					"variations": [2, 3, 8, 10]
-				},
-				{
-					"modele": "Formule, tableau de valeurs, courbe",
-					"templateId": "6ad254b4-69c3-49db-9541-fa921964cefc",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [2, 6]
-				},
-				{
-					"modele": "Calculer des images puis placer les points de la courbe",
-					"templateId": "4aaa75c0-835b-43c4-bd19-19b03fba0fcd",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "ea44ec39-ea42-47c1-af78-b29ee058b88e",
-			"title": "3e · Une grandeur en fonction d'une autre · Problèmes",
-			"series_type": "problems",
-			"notion": "Généralités sur les fonctions",
-			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
-			"group_name": "Une grandeur en fonction d'une autre",
-			"part_name": "Notion de fonction",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Produire une formule",
-					"templateId": "cb545bd7-befe-4bec-94f2-1fe37328b73b",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 3, 5, 6]
-				},
-				{
-					"modele": "Formule, tableau et graphique",
-					"templateId": "e678f1d0-9b29-4829-a3fa-96420eb9cff2",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1, 2, 4]
-				},
-				{
-					"modele": "Problème : aire d'un rectangle de périmètre fixé",
-					"templateId": "f287422e-eff1-4942-a380-60efd957c076",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : hauteur d'une balle lue sur sa courbe",
-					"templateId": "4e2defd2-ad85-444a-8338-52319feee2a9",
-					"quantity": 1,
 					"delay": 0
 				}
 			]
@@ -342,30 +220,6 @@
 					"modele": "Problème : hauteur d'une balle lue sur sa courbe",
 					"templateId": "4e2defd2-ad85-444a-8338-52319feee2a9",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "a0d0ebbe-30b4-4cc2-9466-fc24cb66428b",
-			"title": "3e · Structurer un programme · Algorithmes",
-			"series_type": "algorithms",
-			"notion": "blocs personnalisés",
-			"notion_node_id": "262c14e2-07ed-4a8f-bf2d-f565351f07cf",
-			"group_name": "Blocs personnalisés",
-			"part_name": "Structurer un programme",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Bloc personnalisé",
-					"templateId": "0a470416-e296-4f2b-b11d-dee7150ebc7a",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Bloc personnalisé qui calcule une image",
-					"templateId": "b723a630-4461-463b-ab17-687dd81188a4",
-					"quantity": 2,
 					"delay": 0
 				}
 			]

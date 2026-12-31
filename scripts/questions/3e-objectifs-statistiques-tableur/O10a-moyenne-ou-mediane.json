@@ -1,0 +1,406 @@
+{
+	"id": "9a3d99a3-3e2d-44b5-b3f5-449c9a9b3c00",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "3-032"
+	},
+	"title": "Choisir la formule de tableur d'un indicateur : cas 1",
+	"description": "Moyenne ou médiane.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici les notes de sept élèves dans une feuille de calcul.\n\n|   | A | B |\n| --- | --- | --- |\n| 1 | Élève | Note |\n| 2 | Ana | {{v1}} |\n| 3 | Bilal | {{v2}} |\n| 4 | Chloé | {{v3}} |\n| 5 | Dylan | {{v4}} |\n| 6 | Emma | {{v5}} |\n| 7 | Farid | {{v6}} |\n| 8 | Gaëlle | {{v7}} |\n| 9 | Moyenne | … |\n\nQuelle formule faut-il écrire dans la cellule B9 pour calculer la moyenne des notes ?\n\n```choix\n- =MOYENNE(B2:B8)\n- =MEDIANE(B2:B8)\n- =MOYENNE(B2;B8)\n- =SOMME(B2:B8)\n```",
+			"variables": [
+				{
+					"name": "v1",
+					"expression": "5..19"
+				},
+				{
+					"name": "v2",
+					"expression": "5..19"
+				},
+				{
+					"name": "v3",
+					"expression": "5..19"
+				},
+				{
+					"name": "v4",
+					"expression": "5..19"
+				},
+				{
+					"name": "v5",
+					"expression": "5..19"
+				},
+				{
+					"name": "v6",
+					"expression": "5..19"
+				},
+				{
+					"name": "v7",
+					"expression": "5..19"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Médiane",
+							"message": "Cette formule calcule la médiane : on demande la moyenne."
+						},
+						{
+							"answer": "2",
+							"label": "Point-virgule",
+							"message": "Avec un point-virgule, le tableur ne prend que ces deux cellules : pour toutes les cellules de l'une à l'autre, on écrit deux-points."
+						},
+						{
+							"answer": "3",
+							"label": "Somme",
+							"message": "Cette formule additionne les notes sans diviser par leur nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs sont dans les cellules B2 à B8 : la plage s'écrit B2:B8.",
+					"La fonction qui calcule une moyenne est MOYENNE."
+				]
+			},
+			"hint": "Dans une formule, deux-points veut dire « de telle cellule jusqu'à telle cellule ». Quelles cellules contiennent les valeurs ?"
+		},
+		{
+			"statement": "Voici, dans une feuille de calcul, le temps de lecture de Lina chaque jour de la semaine, en minutes.\n\n|   | A | B |\n| --- | --- | --- |\n| 1 | Jour | Durée |\n| 2 | Lundi | {{v1}} |\n| 3 | Mardi | {{v2}} |\n| 4 | Mercredi | {{v3}} |\n| 5 | Jeudi | {{v4}} |\n| 6 | Vendredi | {{v5}} |\n| 7 | Samedi | {{v6}} |\n| 8 | Dimanche | {{v7}} |\n| 9 | Médiane | … |\n\nQuelle formule faut-il écrire dans la cellule B9 pour calculer la durée médiane ?\n\n```choix\n- =MEDIANE(B2:B8)\n- =MOYENNE(B2:B8)\n- =MEDIANE(B2;B8)\n- =B5\n```",
+			"variables": [
+				{
+					"name": "v1",
+					"expression": "10..55"
+				},
+				{
+					"name": "v2",
+					"expression": "10..55"
+				},
+				{
+					"name": "v3",
+					"expression": "10..55"
+				},
+				{
+					"name": "v4",
+					"expression": "10..55"
+				},
+				{
+					"name": "v5",
+					"expression": "10..55"
+				},
+				{
+					"name": "v6",
+					"expression": "10..55"
+				},
+				{
+					"name": "v7",
+					"expression": "10..55"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Moyenne",
+							"message": "Cette formule calcule la moyenne : on demande la médiane."
+						},
+						{
+							"answer": "2",
+							"label": "Point-virgule",
+							"message": "Avec un point-virgule, le tableur ne prend que ces deux cellules : pour toutes les cellules de l'une à l'autre, on écrit deux-points."
+						},
+						{
+							"answer": "3",
+							"label": "Cellule du milieu",
+							"message": "La cellule du milieu ne donne pas la médiane : les valeurs ne sont pas rangées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs sont dans les cellules B2 à B8 : la plage s'écrit B2:B8.",
+					"La fonction qui calcule une médiane est MEDIANE."
+				]
+			},
+			"hint": "Dans une formule, deux-points veut dire « de telle cellule jusqu'à telle cellule ». Quelles cellules contiennent les valeurs ?"
+		},
+		{
+			"statement": "Voici, dans une feuille de calcul, le nombre de buts marqués par cinq joueurs.\n\n|   | A | B |\n| --- | --- | --- |\n| 1 | Joueur | Buts |\n| 2 | Ana | {{v1}} |\n| 3 | Bilal | {{v2}} |\n| 4 | Chloé | {{v3}} |\n| 5 | Dylan | {{v4}} |\n| 6 | Emma | {{v5}} |\n| 7 | Moyenne | … |\n\nQuelle formule faut-il écrire dans la cellule B7 pour calculer le nombre moyen de buts ?\n\n```choix\n- =MOYENNE(B2:B6)\n- =MOYENNE(A2:A6)\n- =MOYENNE(B2;B6)\n- =MEDIANE(B2:B6)\n```",
+			"variables": [
+				{
+					"name": "v1",
+					"expression": "0..14"
+				},
+				{
+					"name": "v2",
+					"expression": "0..14"
+				},
+				{
+					"name": "v3",
+					"expression": "0..14"
+				},
+				{
+					"name": "v4",
+					"expression": "0..14"
+				},
+				{
+					"name": "v5",
+					"expression": "0..14"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise colonne",
+							"message": "La colonne A contient les noms, pas les valeurs."
+						},
+						{
+							"answer": "2",
+							"label": "Point-virgule",
+							"message": "Avec un point-virgule, le tableur ne prend que ces deux cellules : pour toutes les cellules de l'une à l'autre, on écrit deux-points."
+						},
+						{
+							"answer": "3",
+							"label": "Médiane",
+							"message": "Cette formule calcule la médiane : on demande la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs sont dans les cellules B2 à B6 : la plage s'écrit B2:B6.",
+					"La fonction qui calcule une moyenne est MOYENNE."
+				]
+			},
+			"hint": "Dans une formule, deux-points veut dire « de telle cellule jusqu'à telle cellule ». Quelles cellules contiennent les valeurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "12",
+				"v2": "8",
+				"v3": "15",
+				"v4": "9",
+				"v5": "17",
+				"v6": "11",
+				"v7": "14"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "12",
+				"v2": "8",
+				"v3": "15",
+				"v4": "9",
+				"v5": "17",
+				"v6": "11",
+				"v7": "14"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule calcule la médiane : on demande la moyenne."
+			}
+		},
+		{
+			"description": "Point-virgule",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "12",
+				"v2": "8",
+				"v3": "15",
+				"v4": "9",
+				"v5": "17",
+				"v6": "11",
+				"v7": "14"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec un point-virgule, le tableur ne prend que ces deux cellules : pour toutes les cellules de l'une à l'autre, on écrit deux-points."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "12",
+				"v2": "8",
+				"v3": "15",
+				"v4": "9",
+				"v5": "17",
+				"v6": "11",
+				"v7": "14"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule additionne les notes sans diviser par leur nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "20",
+				"v2": "35",
+				"v3": "15",
+				"v4": "40",
+				"v5": "25",
+				"v6": "50",
+				"v7": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "20",
+				"v2": "35",
+				"v3": "15",
+				"v4": "40",
+				"v5": "25",
+				"v6": "50",
+				"v7": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule calcule la moyenne : on demande la médiane."
+			}
+		},
+		{
+			"description": "Point-virgule",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "20",
+				"v2": "35",
+				"v3": "15",
+				"v4": "40",
+				"v5": "25",
+				"v6": "50",
+				"v7": "30"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec un point-virgule, le tableur ne prend que ces deux cellules : pour toutes les cellules de l'une à l'autre, on écrit deux-points."
+			}
+		},
+		{
+			"description": "Cellule du milieu",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "20",
+				"v2": "35",
+				"v3": "15",
+				"v4": "40",
+				"v5": "25",
+				"v6": "50",
+				"v7": "30"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La cellule du milieu ne donne pas la médiane : les valeurs ne sont pas rangées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"v1": "4",
+				"v2": "9",
+				"v3": "2",
+				"v4": "7",
+				"v5": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise colonne",
+			"variationIndex": 2,
+			"variables": {
+				"v1": "4",
+				"v2": "9",
+				"v3": "2",
+				"v4": "7",
+				"v5": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La colonne A contient les noms, pas les valeurs."
+			}
+		},
+		{
+			"description": "Point-virgule",
+			"variationIndex": 2,
+			"variables": {
+				"v1": "4",
+				"v2": "9",
+				"v3": "2",
+				"v4": "7",
+				"v5": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec un point-virgule, le tableur ne prend que ces deux cellules : pour toutes les cellules de l'une à l'autre, on écrit deux-points."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 2,
+			"variables": {
+				"v1": "4",
+				"v2": "9",
+				"v3": "2",
+				"v4": "7",
+				"v5": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule calcule la médiane : on demande la moyenne."
+			}
+		}
+	]
+}

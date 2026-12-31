@@ -59,6 +59,7 @@ import { assignBlankIndices, isTypedTextCase } from './assign-blank-indices';
 import { normalizeForFuzzy } from '#lib/utils/text-answer.ts';
 import { buildWordPool, hasEnoughWords, NOT_ENOUGH_WORDS_MESSAGE } from '../word-pool';
 import { isTextBlankMatch } from '#lib/utils/answer-validator.ts';
+import { withShownRoundedAnswers } from '../shown-rounded-answer';
 import { parseOperationContent } from '#lib/ubumark/parser/operation-parser.ts';
 import {
 	codesText,
@@ -2483,7 +2484,9 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 		// was declared. Strict early-return inside when absent, so this is a
 		// no-op for the vast majority of templates. Coupling with
 		// `correction-generator.ts` is intentional and unidirectional.
-		const finalInstance = generateCorrection(instance, { cleanCoefficients });
+		const finalInstance = withShownRoundedAnswers(
+			generateCorrection(instance, { cleanCoefficients })
+		);
 
 		return {
 			success: true,

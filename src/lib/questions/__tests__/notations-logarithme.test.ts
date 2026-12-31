@@ -65,17 +65,14 @@ describe('ln d’une puissance et multiple d’un ln : même forme', () => {
 	});
 });
 
-describe('racine : la forme est unifiée, la VALEUR ne l’est pas encore', () => {
-	// `areEquivalent` ne relie pas \ln\sqrt{3} et \frac{1}{2}\ln 3 (verdict « faux » avant
-	// comme après cette règle, hors périmètre : ni simplify ni la valeur ne sont touchés).
-	// La règle de forme les écrit déjà pareil : ces cas passeront le jour où la valeur suivra.
+describe('racine : même forme et même valeur (V447)', () => {
 	it('comparaison de forme seule : même forme', () => {
 		expect(checkForm('\\ln\\sqrt{3}', '\\frac{1}{2}\\ln 3', {}).status).toBe('correct');
 		expect(checkForm('\\frac{1}{2}\\ln 3', '\\ln\\sqrt{3}', {}).status).toBe('correct');
 		expect(checkForm('\\ln\\sqrt[3]{4}', '\\frac{2}{3}\\ln 2', {}).status).toBe('correct');
 	});
 
-	it.fails.each([
+	it.each([
 		['\\ln\\sqrt{3}', '\\frac{1}{2}\\ln 3'],
 		['\\frac{1}{2}\\ln(3)', '\\ln\\sqrt{3}']
 	])('attendue %s : %s est juste', (expected, answer) => {

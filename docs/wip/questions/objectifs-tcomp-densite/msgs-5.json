@@ -1,0 +1,7 @@
+{
+	"Relis la phrase : la probabilité donnée est celle de $X> 6$.": "Relis la phrase : la probabilité donnée est celle de $X > 6$.",
+	"Relis la phrase : la probabilité donnée est celle de $X> 5$.": "Relis la phrase : la probabilité donnée est celle de $X > 5$.",
+	"Relis la phrase : cherche-t-on $P(X\\leqslant t)$ ou $P(X>t)$ ?": "Relis la phrase : cherche-t-on $P(X\\leqslant t)$ ou $P \\left( X > t \\right)$ ?",
+	"C'est $P(X>5)$ : on sait déjà que $X$ dépasse $2$.": "C'est $P \\left( X > 5 \\right)$ : on sait déjà que $X$ dépasse $2$.",
+	"C'est $P(X>2)$ : cela est déjà acquis.": "C'est $P \\left( X > 2 \\right)$ : cela est déjà acquis."
+}

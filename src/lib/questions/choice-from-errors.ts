@@ -35,7 +35,7 @@ import { withSingleCellShown } from '#lib/ubumark/parser/variation-table-parser.
 import { createRandomSource, shuffled } from '#lib/utils/random.ts';
 import { resolvedMarkdown } from '#lib/ubumark/types/template.ts';
 import { evaluateExpression } from '#lib/math/index.ts';
-import { roundToPrecision, type RoundingPrecision } from './rounding';
+import { isRounding, roundedWriting } from './rounding';
 import type {
 	InstanceBlank,
 	InstanceExpectedError,
@@ -173,21 +173,6 @@ export function mayBeChoice(variation: QuestionVariation, sharedStatement?: stri
 	if (findChoiceBlocks(String(variation.statement ?? sharedStatement ?? '').split('\n')).length > 0)
 		return false;
 	return blank.neverChoice !== true && (blank.expectedErrors?.length ?? 0) > 0;
-}
-
-function isRounding(
-	precision: NonNullable<InstanceBlank['precision']>
-): precision is RoundingPrecision {
-	return precision.type === 'decimal' || precision.type === 'significant';
-}
-
-/** Écriture de l'arrondi, zéros finaux compris (`1.40` au centième) */
-function roundedWriting(value: number, precision: RoundingPrecision): string {
-	const rounded = roundToPrecision(value, precision);
-	if (precision.type === 'decimal')
-		return precision.digits >= 0 ? rounded.toFixed(precision.digits) : String(rounded);
-	const text = rounded.toPrecision(precision.digits);
-	return text.includes('e') ? String(rounded) : text;
 }
 
 /**

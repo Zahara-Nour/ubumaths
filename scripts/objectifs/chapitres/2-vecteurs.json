@@ -1,0 +1,975 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire un déplacement : les vecteurs",
+		"id": "9eb23326-de05-4de3-9adf-12c17027565a"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "04d8d7f8-5e0e-49f2-8856-52e43a8b16d3",
+			"titre": "2nde · Égalité de vecteurs et milieu · Applications"
+		},
+		{
+			"id": "2dc14920-6d5f-402c-aa75-3716779756bb",
+			"titre": "2nde · Somme de vecteurs · Applications"
+		},
+		{
+			"id": "718362c6-8c72-4a7e-bec1-56f0743685f1",
+			"titre": "2nde · Produit par un réel et colinéarité · Applications"
+		},
+		{
+			"id": "7eaed66c-f541-40c3-81c0-e31baea2bdf5",
+			"titre": "2nde · Base et coordonnées d'un vecteur · Applications"
+		},
+		{
+			"id": "9c6f7738-9d3b-4c84-abea-62cb550bb78f",
+			"titre": "2nde · Calculer avec des coordonnées · Applications"
+		},
+		{
+			"id": "c506ccfe-b480-4264-81e2-4aff550dc868",
+			"titre": "2nde · Distance et milieu · Applications"
+		},
+		{
+			"id": "9f230534-1ac1-4dc2-a8af-8267868946bd",
+			"titre": "2nde · Distance et milieu · Problèmes"
+		},
+		{
+			"id": "38776868-37e5-47f5-a613-88d498cb1090",
+			"titre": "2nde · Déterminant et colinéarité · Applications"
+		},
+		{
+			"id": "4f9da570-0fc4-47eb-babd-af0a516b3854",
+			"titre": "2nde · Problèmes de géométrie · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Reconnaître des vecteurs égaux sur une figure",
+			"group_name": "Vecteurs sur une figure",
+			"entrainer": [
+				{
+					"templateId": "ac50c946-05f0-464b-a39f-323b3226293a",
+					"modele": "Égalité de deux vecteurs"
+				},
+				{
+					"templateId": "ff3bd841-6d22-40f6-a4e3-4ddc7e017905",
+					"modele": "Vecteurs égaux, opposés, nul"
+				},
+				{
+					"templateId": "c6109b7d-6611-4856-9b76-1900b46a3575",
+					"modele": "Reconnaître des vecteurs égaux sur une figure : cas 1"
+				},
+				{
+					"templateId": "8042b194-215d-409f-9368-837d50ffbb4a",
+					"modele": "Reconnaître des vecteurs égaux sur une figure : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c6109b7d-6611-4856-9b76-1900b46a3575",
+					"modele": "Reconnaître des vecteurs égaux sur une figure : cas 1"
+				},
+				{
+					"templateId": "8042b194-215d-409f-9368-837d50ffbb4a",
+					"modele": "Reconnaître des vecteurs égaux sur une figure : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Placer un point défini par une égalité de vecteurs",
+			"group_name": "Vecteurs sur une figure",
+			"entrainer": [
+				{
+					"templateId": "7d07b0c2-dfa7-45a5-997e-0309d14af3bb",
+					"modele": "Représentants d'un vecteur"
+				},
+				{
+					"templateId": "fd7b5085-dee4-4169-b672-cab56779f27d",
+					"modele": "Placer un point défini par une égalité de vecteurs"
+				},
+				{
+					"templateId": "21a47698-f798-4443-ab12-3648255fd401",
+					"modele": "Placer un point défini par une égalité de vecteurs : cas 1"
+				},
+				{
+					"templateId": "900581a8-d0c4-4201-872f-77f536c9cde6",
+					"modele": "Placer un point défini par une égalité de vecteurs : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "21a47698-f798-4443-ab12-3648255fd401",
+					"modele": "Placer un point défini par une égalité de vecteurs : cas 1"
+				},
+				{
+					"templateId": "900581a8-d0c4-4201-872f-77f536c9cde6",
+					"modele": "Placer un point défini par une égalité de vecteurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Construire la somme de deux vecteurs",
+			"group_name": "Vecteurs sur une figure",
+			"entrainer": [
+				{
+					"templateId": "787cc937-5bc7-435f-9a63-7d4d0f102ea1",
+					"modele": "Somme de deux vecteurs"
+				},
+				{
+					"templateId": "51192dc4-78df-4d5d-b6be-7062f456cef3",
+					"modele": "Représenter la somme de deux vecteurs"
+				},
+				{
+					"templateId": "1326c777-7e10-43cb-80bd-147d9cd8e284",
+					"modele": "Construire la somme de deux vecteurs : cas 1"
+				},
+				{
+					"templateId": "56348109-ce30-4ed8-8fb7-73fc877d7e81",
+					"modele": "Construire la somme de deux vecteurs : cas 2"
+				},
+				{
+					"templateId": "e06aaecd-ecb3-4640-90b0-5bc9d3e3a743",
+					"modele": "Construire la différence de deux vecteurs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1326c777-7e10-43cb-80bd-147d9cd8e284",
+					"modele": "Construire la somme de deux vecteurs : cas 1"
+				},
+				{
+					"templateId": "56348109-ce30-4ed8-8fb7-73fc877d7e81",
+					"modele": "Construire la somme de deux vecteurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Construire le produit d'un vecteur par un nombre",
+			"group_name": "Vecteurs sur une figure",
+			"entrainer": [
+				{
+					"templateId": "8d099a87-ac26-4c0c-98fd-39cf18be69f2",
+					"modele": "Produit d'un vecteur par un réel"
+				},
+				{
+					"templateId": "248dca45-3426-4d44-8d0c-4b965f39fc7d",
+					"modele": "Construire le produit d'un vecteur par un nombre : cas 1"
+				},
+				{
+					"templateId": "39ddacd7-6cc8-4045-b505-bfa16eb88807",
+					"modele": "Construire le produit d'un vecteur par un nombre : cas 2"
+				},
+				{
+					"templateId": "30964d52-b2ae-4cb7-9839-90f1c48c8420",
+					"modele": "Construire le produit d'un vecteur par un nombre : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "248dca45-3426-4d44-8d0c-4b965f39fc7d",
+					"modele": "Construire le produit d'un vecteur par un nombre : cas 1"
+				},
+				{
+					"templateId": "39ddacd7-6cc8-4045-b505-bfa16eb88807",
+					"modele": "Construire le produit d'un vecteur par un nombre : cas 2"
+				},
+				{
+					"templateId": "30964d52-b2ae-4cb7-9839-90f1c48c8420",
+					"modele": "Construire le produit d'un vecteur par un nombre : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux vecteurs d'une figure sont colinéaires, et trouver le nombre qui fait passer de l'un à l'autre",
+			"group_name": "Vecteurs sur une figure",
+			"entrainer": [
+				{
+					"templateId": "da5554a9-71e7-46e7-92d6-b42f808a791f",
+					"modele": "Vecteurs colinéaires, sur la figure"
+				},
+				{
+					"templateId": "8d099a87-ac26-4c0c-98fd-39cf18be69f2",
+					"modele": "Produit d'un vecteur par un réel"
+				},
+				{
+					"templateId": "1a1179f8-4c64-478c-86df-8308d6c33649",
+					"modele": "Dire si deux vecteurs sont colinéaires, et trouver le nombre : cas 1"
+				},
+				{
+					"templateId": "2c3e5dc6-9866-4909-b4d4-683ec6d5a8f6",
+					"modele": "Dire si deux vecteurs sont colinéaires, et trouver le nombre : cas 2"
+				},
+				{
+					"templateId": "1e0d6e57-0bb7-43b9-adf5-ee4a715a4f1b",
+					"modele": "Dire si deux vecteurs sont colinéaires, et trouver le nombre : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1a1179f8-4c64-478c-86df-8308d6c33649",
+					"modele": "Dire si deux vecteurs sont colinéaires, et trouver le nombre : cas 1"
+				},
+				{
+					"templateId": "2c3e5dc6-9866-4909-b4d4-683ec6d5a8f6",
+					"modele": "Dire si deux vecteurs sont colinéaires, et trouver le nombre : cas 2"
+				},
+				{
+					"templateId": "1e0d6e57-0bb7-43b9-adf5-ee4a715a4f1b",
+					"modele": "Dire si deux vecteurs sont colinéaires, et trouver le nombre : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Écrire un vecteur en fonction de deux autres, sur un quadrillage",
+			"group_name": "Vecteurs sur une figure",
+			"entrainer": [
+				{
+					"templateId": "1422eeb1-1915-4c40-841f-5e08cffb89fb",
+					"modele": "Écrire un vecteur avec deux vecteurs non colinéaires"
+				},
+				{
+					"templateId": "08acfaf7-ee60-486f-8750-1f29116bb9b5",
+					"modele": "Écrire un vecteur en fonction de deux autres : cas 1"
+				},
+				{
+					"templateId": "5b2a6bde-8301-4ba3-b6a2-42310f162785",
+					"modele": "Écrire un vecteur en fonction de deux autres : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "08acfaf7-ee60-486f-8750-1f29116bb9b5",
+					"modele": "Écrire un vecteur en fonction de deux autres : cas 1"
+				},
+				{
+					"templateId": "5b2a6bde-8301-4ba3-b6a2-42310f162785",
+					"modele": "Écrire un vecteur en fonction de deux autres : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Simplifier une somme de vecteurs avec la relation de Chasles",
+			"group_name": "Calculer avec des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "1191f8d2-cba4-4dc0-accd-1d797842fac6",
+					"modele": "Compléter une relation de Chasles"
+				},
+				{
+					"templateId": "d157dfb2-3666-484d-93f9-9fe46a0e2fcf",
+					"modele": "Relation de Chasles"
+				},
+				{
+					"templateId": "f824c16e-372e-4a7e-aa3d-2c310e7244a1",
+					"modele": "Simplifier une somme avec la relation de Chasles : cas 1"
+				},
+				{
+					"templateId": "858f22c4-182c-411c-8596-71e6afddc06d",
+					"modele": "Simplifier une somme avec la relation de Chasles : cas 2"
+				},
+				{
+					"templateId": "65a221d8-48c5-4406-b453-19d87986c934",
+					"modele": "Simplifier une somme avec la relation de Chasles : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f824c16e-372e-4a7e-aa3d-2c310e7244a1",
+					"modele": "Simplifier une somme avec la relation de Chasles : cas 1"
+				},
+				{
+					"templateId": "858f22c4-182c-411c-8596-71e6afddc06d",
+					"modele": "Simplifier une somme avec la relation de Chasles : cas 2"
+				},
+				{
+					"templateId": "65a221d8-48c5-4406-b453-19d87986c934",
+					"modele": "Simplifier une somme avec la relation de Chasles : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Exprimer un vecteur en fonction de deux autres, par le calcul",
+			"group_name": "Calculer avec des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "d373854d-fc4d-44b5-8450-6e9efe20ab80",
+					"modele": "Écrire un vecteur en fonction de deux autres par le calcul : cas 1"
+				},
+				{
+					"templateId": "3a36c9b6-6362-45f4-892b-220e3f482adb",
+					"modele": "Écrire un vecteur en fonction de deux autres par le calcul : cas 2"
+				},
+				{
+					"templateId": "2ca5acc3-f620-4f02-a230-30a2b90d26e1",
+					"modele": "Écrire un vecteur en fonction de deux autres par le calcul, pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d373854d-fc4d-44b5-8450-6e9efe20ab80",
+					"modele": "Écrire un vecteur en fonction de deux autres par le calcul : cas 1"
+				},
+				{
+					"templateId": "3a36c9b6-6362-45f4-892b-220e3f482adb",
+					"modele": "Écrire un vecteur en fonction de deux autres par le calcul : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Traduire « I est le milieu de [AB] » par une égalité de vecteurs",
+			"group_name": "Calculer avec des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "37a1b7ab-94c8-4ad7-9286-934d10cc7b5f",
+					"modele": "Milieu d'un segment et vecteurs"
+				},
+				{
+					"templateId": "ea7e2613-71f1-4103-913b-cbbaf5e90632",
+					"modele": "Traduire un milieu par une égalité de vecteurs : cas 1"
+				},
+				{
+					"templateId": "58e50dc0-5e0a-47ab-a766-604dd1d83b09",
+					"modele": "Traduire un milieu par une égalité de vecteurs : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ea7e2613-71f1-4103-913b-cbbaf5e90632",
+					"modele": "Traduire un milieu par une égalité de vecteurs : cas 1"
+				},
+				{
+					"templateId": "58e50dc0-5e0a-47ab-a766-604dd1d83b09",
+					"modele": "Traduire un milieu par une égalité de vecteurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître un alignement ou des droites parallèles à partir d'une égalité de vecteurs",
+			"group_name": "Calculer avec des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "9b5f325c-abc3-4254-8c04-ab94878d597b",
+					"modele": "Reconnaître un alignement ou des droites parallèles : cas 1"
+				},
+				{
+					"templateId": "5f715514-aedd-4c7c-8c0c-c1941a5d36dd",
+					"modele": "Reconnaître un alignement ou des droites parallèles : cas 2"
+				},
+				{
+					"templateId": "5e4e9377-ea29-48fe-af67-e5b14af93d4b",
+					"modele": "Reconnaître un alignement ou des droites parallèles : cas 3"
+				},
+				{
+					"templateId": "07c1cb20-c0ff-49c8-a693-f1108f63a3af",
+					"modele": "Reconnaître un alignement ou des droites parallèles, avec une égalité à transformer"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9b5f325c-abc3-4254-8c04-ab94878d597b",
+					"modele": "Reconnaître un alignement ou des droites parallèles : cas 1"
+				},
+				{
+					"templateId": "5f715514-aedd-4c7c-8c0c-c1941a5d36dd",
+					"modele": "Reconnaître un alignement ou des droites parallèles : cas 2"
+				},
+				{
+					"templateId": "5e4e9377-ea29-48fe-af67-e5b14af93d4b",
+					"modele": "Reconnaître un alignement ou des droites parallèles : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Lire les coordonnées d'un vecteur",
+			"group_name": "Coordonnées d'un vecteur",
+			"entrainer": [
+				{
+					"templateId": "22e8272e-9139-4f0d-8b87-6ea1be635ad9",
+					"modele": "Lire les coordonnées d'un vecteur sur un repère"
+				},
+				{
+					"templateId": "583398f7-dc30-4f9d-bf81-7ae39e6a0d91",
+					"modele": "Coordonnées d'un vecteur dans une base"
+				},
+				{
+					"templateId": "c2143b22-770e-465d-b90d-8ebe6b20d651",
+					"modele": "Lire les coordonnées d'un vecteur : cas 1"
+				},
+				{
+					"templateId": "0dd67dc4-2d4b-45ca-a0af-218ae77f7653",
+					"modele": "Lire les coordonnées d'un vecteur : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "22e8272e-9139-4f0d-8b87-6ea1be635ad9",
+					"modele": "Lire les coordonnées d'un vecteur sur un repère"
+				},
+				{
+					"templateId": "c2143b22-770e-465d-b90d-8ebe6b20d651",
+					"modele": "Lire les coordonnées d'un vecteur : cas 1"
+				},
+				{
+					"templateId": "0dd67dc4-2d4b-45ca-a0af-218ae77f7653",
+					"modele": "Lire les coordonnées d'un vecteur : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Représenter un vecteur dont on connaît les coordonnées",
+			"group_name": "Coordonnées d'un vecteur",
+			"entrainer": [
+				{
+					"templateId": "dd286c93-c5f2-4938-92d8-c27855745c79",
+					"modele": "Représenter un vecteur dont on connaît les coordonnées"
+				},
+				{
+					"templateId": "18685ab0-dea3-4f99-889a-ba2b3e3c6485",
+					"modele": "Représenter un vecteur dont on connaît les coordonnées : cas 1"
+				},
+				{
+					"templateId": "64e57149-4506-4d7b-b566-6a905dfd72cc",
+					"modele": "Représenter un vecteur dont on connaît les coordonnées : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "18685ab0-dea3-4f99-889a-ba2b3e3c6485",
+					"modele": "Représenter un vecteur dont on connaît les coordonnées : cas 1"
+				},
+				{
+					"templateId": "64e57149-4506-4d7b-b566-6a905dfd72cc",
+					"modele": "Représenter un vecteur dont on connaît les coordonnées : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées du vecteur AB avec celles de A et de B",
+			"group_name": "Coordonnées d'un vecteur",
+			"entrainer": [
+				{
+					"templateId": "5a97d95a-8d28-40d6-a64c-79dbad34bc63",
+					"modele": "Coordonnées du vecteur AB"
+				},
+				{
+					"templateId": "ef76bcc7-4f04-4256-9614-6a8e4a1729f7",
+					"modele": "Calculer les coordonnées du vecteur AB avec celles de A et de B"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ef76bcc7-4f04-4256-9614-6a8e4a1729f7",
+					"modele": "Calculer les coordonnées du vecteur AB avec celles de A et de B"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre",
+			"group_name": "Coordonnées d'un vecteur",
+			"entrainer": [
+				{
+					"templateId": "b9f06686-9c65-4fe6-bb38-aa787fea30a1",
+					"modele": "Coordonnées d'une somme de vecteurs"
+				},
+				{
+					"templateId": "f26e24b9-abe3-45ca-84ee-dfeea372a5ef",
+					"modele": "Coordonnées du produit d'un vecteur par un réel"
+				},
+				{
+					"templateId": "bc34877a-e7fd-43f9-a316-3d13ec69b33f",
+					"modele": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 1"
+				},
+				{
+					"templateId": "0cd130d2-62a1-40cc-b05a-594919b85e38",
+					"modele": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 2"
+				},
+				{
+					"templateId": "b376fc7a-610e-49e6-ae2b-82694272bc5a",
+					"modele": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bc34877a-e7fd-43f9-a316-3d13ec69b33f",
+					"modele": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 1"
+				},
+				{
+					"templateId": "0cd130d2-62a1-40cc-b05a-594919b85e38",
+					"modele": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 2"
+				},
+				{
+					"templateId": "b376fc7a-610e-49e6-ae2b-82694272bc5a",
+					"modele": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées d'un point défini par une égalité de vecteurs",
+			"group_name": "Coordonnées d'un vecteur",
+			"entrainer": [
+				{
+					"templateId": "5a97d95a-8d28-40d6-a64c-79dbad34bc63",
+					"modele": "Coordonnées du vecteur AB"
+				},
+				{
+					"templateId": "c30aba98-455d-47ba-9d7a-dcd875cb29a7",
+					"modele": "Image d'un point par une translation dans un repère"
+				},
+				{
+					"templateId": "a68c8023-ff7d-4a9f-bb0c-fecb461e25de",
+					"modele": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 1"
+				},
+				{
+					"templateId": "f7c94a20-a8f7-4e0a-aa03-6cedb1e2b390",
+					"modele": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 2"
+				},
+				{
+					"templateId": "cf0bb827-58a4-4e9c-9258-c9affccf239e",
+					"modele": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a68c8023-ff7d-4a9f-bb0c-fecb461e25de",
+					"modele": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 1"
+				},
+				{
+					"templateId": "f7c94a20-a8f7-4e0a-aa03-6cedb1e2b390",
+					"modele": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 2"
+				},
+				{
+					"templateId": "cf0bb827-58a4-4e9c-9258-c9affccf239e",
+					"modele": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la norme d'un vecteur",
+			"group_name": "Longueurs et milieux",
+			"entrainer": [
+				{
+					"templateId": "cf08f061-198f-4432-a312-f903ca7cd5bf",
+					"modele": "Norme d'un vecteur"
+				},
+				{
+					"templateId": "48398510-9340-4f44-8fce-99ae8b1cfe8d",
+					"modele": "Calculer la norme d'un vecteur : cas 1"
+				},
+				{
+					"templateId": "df5155dd-3724-4086-b212-d08d9fe09acf",
+					"modele": "Calculer la norme d'un vecteur : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "48398510-9340-4f44-8fce-99ae8b1cfe8d",
+					"modele": "Calculer la norme d'un vecteur : cas 1"
+				},
+				{
+					"templateId": "df5155dd-3724-4086-b212-d08d9fe09acf",
+					"modele": "Calculer la norme d'un vecteur : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la distance entre deux points",
+			"group_name": "Longueurs et milieux",
+			"entrainer": [
+				{
+					"templateId": "576e8aed-3ea2-4bdd-8584-89d247fd3f03",
+					"modele": "Distance entre deux points"
+				},
+				{
+					"templateId": "b0f1e90e-b9c3-43fa-93a0-ee4137bc45c0",
+					"modele": "Calculer la distance entre deux points : cas 1"
+				},
+				{
+					"templateId": "4093cac6-d4a3-4a3b-ba09-930ff2922090",
+					"modele": "Calculer la distance entre deux points : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0f1e90e-b9c3-43fa-93a0-ee4137bc45c0",
+					"modele": "Calculer la distance entre deux points : cas 1"
+				},
+				{
+					"templateId": "4093cac6-d4a3-4a3b-ba09-930ff2922090",
+					"modele": "Calculer la distance entre deux points : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées du milieu d'un segment",
+			"group_name": "Longueurs et milieux",
+			"entrainer": [
+				{
+					"templateId": "59f818c4-e3e0-460c-8635-857236c61b13",
+					"modele": "Coordonnées du milieu d'un segment"
+				},
+				{
+					"templateId": "8184b450-c243-4b1e-ab42-ccb0202b473c",
+					"modele": "Calculer les coordonnées du milieu d'un segment"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8184b450-c243-4b1e-ab42-ccb0202b473c",
+					"modele": "Calculer les coordonnées du milieu d'un segment"
+				}
+			]
+		},
+		{
+			"content": "Retrouver une extrémité d'un segment quand on connaît l'autre et le milieu",
+			"group_name": "Longueurs et milieux",
+			"entrainer": [
+				{
+					"templateId": "59f818c4-e3e0-460c-8635-857236c61b13",
+					"modele": "Coordonnées du milieu d'un segment"
+				},
+				{
+					"templateId": "8da2b6b6-de04-45c1-8c3f-1472d3aa40f1",
+					"modele": "Retrouver une extrémité d'un segment quand on connaît l'autre et le milieu"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8da2b6b6-de04-45c1-8c3f-1472d3aa40f1",
+					"modele": "Retrouver une extrémité d'un segment quand on connaît l'autre et le milieu"
+				}
+			]
+		},
+		{
+			"content": "Calculer le périmètre d'un polygone",
+			"group_name": "Longueurs et milieux",
+			"entrainer": [
+				{
+					"templateId": "11bce2bf-3ec3-46b6-a333-8f5b1e430c89",
+					"modele": "Périmètre d'un polygone"
+				},
+				{
+					"templateId": "4f430573-43fe-4359-8240-b46d7a656d36",
+					"modele": "Calculer le périmètre d'un polygone : cas 1"
+				},
+				{
+					"templateId": "549ad6b8-6618-4683-b346-4580fa4fddfc",
+					"modele": "Calculer le périmètre d'un polygone : cas 2"
+				},
+				{
+					"templateId": "1f1cbe1f-6449-44dd-b22f-18bd7b6bc0dc",
+					"modele": "Calculer le périmètre d'un polygone : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4f430573-43fe-4359-8240-b46d7a656d36",
+					"modele": "Calculer le périmètre d'un polygone : cas 1"
+				},
+				{
+					"templateId": "549ad6b8-6618-4683-b346-4580fa4fddfc",
+					"modele": "Calculer le périmètre d'un polygone : cas 2"
+				},
+				{
+					"templateId": "1f1cbe1f-6449-44dd-b22f-18bd7b6bc0dc",
+					"modele": "Calculer le périmètre d'un polygone : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer le déterminant de deux vecteurs",
+			"group_name": "Colinéarité, alignement, parallélisme",
+			"entrainer": [
+				{
+					"templateId": "930711ec-0bb7-4cf0-bd78-c06140bc41c3",
+					"modele": "Déterminant de deux vecteurs"
+				},
+				{
+					"templateId": "8163f88d-c88e-468e-b7ad-b847b0848de3",
+					"modele": "Calculer le déterminant de deux vecteurs : cas 1"
+				},
+				{
+					"templateId": "1b214b22-d9f5-4853-a83f-ea8242ac202b",
+					"modele": "Calculer le déterminant de deux vecteurs : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8163f88d-c88e-468e-b7ad-b847b0848de3",
+					"modele": "Calculer le déterminant de deux vecteurs : cas 1"
+				},
+				{
+					"templateId": "1b214b22-d9f5-4853-a83f-ea8242ac202b",
+					"modele": "Calculer le déterminant de deux vecteurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux vecteurs sont colinéaires avec leurs coordonnées",
+			"group_name": "Colinéarité, alignement, parallélisme",
+			"entrainer": [
+				{
+					"templateId": "84227334-c406-4d8f-a25a-ca0024599ae3",
+					"modele": "Critère de colinéarité"
+				},
+				{
+					"templateId": "cf1de284-fb8b-4f59-9932-87821b7655aa",
+					"modele": "Dire si deux vecteurs sont colinéaires avec leurs coordonnées : cas 1"
+				},
+				{
+					"templateId": "12d32bff-915a-4bb7-8be3-5dcc80a36d09",
+					"modele": "Dire si deux vecteurs sont colinéaires avec leurs coordonnées : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cf1de284-fb8b-4f59-9932-87821b7655aa",
+					"modele": "Dire si deux vecteurs sont colinéaires avec leurs coordonnées : cas 1"
+				},
+				{
+					"templateId": "12d32bff-915a-4bb7-8be3-5dcc80a36d09",
+					"modele": "Dire si deux vecteurs sont colinéaires avec leurs coordonnées : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si trois points sont alignés",
+			"group_name": "Colinéarité, alignement, parallélisme",
+			"entrainer": [
+				{
+					"templateId": "6514d084-b34e-4277-9e13-c1e3e65e0b78",
+					"modele": "Trois points alignés ?"
+				},
+				{
+					"templateId": "0e0091f4-a1ad-442f-a160-2d350f330bfb",
+					"modele": "Dire si trois points sont alignés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0e0091f4-a1ad-442f-a160-2d350f330bfb",
+					"modele": "Dire si trois points sont alignés"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux droites sont parallèles",
+			"group_name": "Colinéarité, alignement, parallélisme",
+			"entrainer": [
+				{
+					"templateId": "f53ad892-dba0-49b4-badb-0a3b6add8973",
+					"modele": "Deux droites parallèles ?"
+				},
+				{
+					"templateId": "6a729ac4-9b22-4b6b-b127-0b6069211bd1",
+					"modele": "Dire si deux droites sont parallèles"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6a729ac4-9b22-4b6b-b127-0b6069211bd1",
+					"modele": "Dire si deux droites sont parallèles"
+				}
+			]
+		},
+		{
+			"content": "Trouver une coordonnée pour que des vecteurs soient colinéaires, des points alignés ou des droites parallèles",
+			"group_name": "Colinéarité, alignement, parallélisme",
+			"entrainer": [
+				{
+					"templateId": "84227334-c406-4d8f-a25a-ca0024599ae3",
+					"modele": "Critère de colinéarité"
+				},
+				{
+					"templateId": "6514d084-b34e-4277-9e13-c1e3e65e0b78",
+					"modele": "Trois points alignés ?"
+				},
+				{
+					"templateId": "f53ad892-dba0-49b4-badb-0a3b6add8973",
+					"modele": "Deux droites parallèles ?"
+				},
+				{
+					"templateId": "9fa318f6-cf83-4833-bb3d-9b436538271a",
+					"modele": "Trouver une coordonnée : cas 1"
+				},
+				{
+					"templateId": "780ee5c1-5519-4628-b3ce-f45434769963",
+					"modele": "Trouver une coordonnée : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9fa318f6-cf83-4833-bb3d-9b436538271a",
+					"modele": "Trouver une coordonnée : cas 1"
+				},
+				{
+					"templateId": "780ee5c1-5519-4628-b3ce-f45434769963",
+					"modele": "Trouver une coordonnée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le quatrième sommet d'un parallélogramme",
+			"group_name": "Résoudre un problème de géométrie",
+			"entrainer": [
+				{
+					"templateId": "9bc52d3e-417f-42c4-b747-3e0db2997acf",
+					"modele": "Quatrième sommet d'un parallélogramme"
+				},
+				{
+					"templateId": "968c7860-c456-4195-b8b4-42967afc6ad9",
+					"modele": "Trouver le quatrième sommet d'un parallélogramme : cas 1"
+				},
+				{
+					"templateId": "e3b54595-f84a-442f-ad21-4c5d23549ab6",
+					"modele": "Trouver le quatrième sommet d'un parallélogramme : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "968c7860-c456-4195-b8b4-42967afc6ad9",
+					"modele": "Trouver le quatrième sommet d'un parallélogramme : cas 1"
+				},
+				{
+					"templateId": "e3b54595-f84a-442f-ad21-4c5d23549ab6",
+					"modele": "Trouver le quatrième sommet d'un parallélogramme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la nature d'un triangle avec les coordonnées de ses sommets",
+			"group_name": "Résoudre un problème de géométrie",
+			"entrainer": [
+				{
+					"templateId": "f60d5079-b957-4876-a490-5a76545b6f2e",
+					"modele": "Nature d'un triangle ou d'un parallélogramme"
+				},
+				{
+					"templateId": "576e8aed-3ea2-4bdd-8584-89d247fd3f03",
+					"modele": "Distance entre deux points"
+				},
+				{
+					"templateId": "6df356ce-2788-4925-88d5-f0c2ce2a3b6d",
+					"modele": "Trouver la nature d'un triangle : cas 1"
+				},
+				{
+					"templateId": "160f229b-174a-41bf-a3b8-c46132796018",
+					"modele": "Trouver la nature d'un triangle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6df356ce-2788-4925-88d5-f0c2ce2a3b6d",
+					"modele": "Trouver la nature d'un triangle : cas 1"
+				},
+				{
+					"templateId": "160f229b-174a-41bf-a3b8-c46132796018",
+					"modele": "Trouver la nature d'un triangle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la nature d'un quadrilatère avec les coordonnées de ses sommets",
+			"group_name": "Résoudre un problème de géométrie",
+			"entrainer": [
+				{
+					"templateId": "67c491ca-1a70-4737-bf41-6edf4dc7c5d0",
+					"modele": "Parallélogramme, trapèze ou ni l'un ni l'autre ?"
+				},
+				{
+					"templateId": "f60d5079-b957-4876-a490-5a76545b6f2e",
+					"modele": "Nature d'un triangle ou d'un parallélogramme"
+				},
+				{
+					"templateId": "6f093721-9b14-47ba-a5cf-2b3178107ee7",
+					"modele": "Trouver la nature d'un quadrilatère : cas 1"
+				},
+				{
+					"templateId": "f28af1bb-2a67-4bb6-8f30-ada1f14eb64a",
+					"modele": "Trouver la nature d'un quadrilatère : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6f093721-9b14-47ba-a5cf-2b3178107ee7",
+					"modele": "Trouver la nature d'un quadrilatère : cas 1"
+				},
+				{
+					"templateId": "f28af1bb-2a67-4bb6-8f30-ada1f14eb64a",
+					"modele": "Trouver la nature d'un quadrilatère : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point est sur un cercle ou sur une médiatrice",
+			"group_name": "Résoudre un problème de géométrie",
+			"entrainer": [
+				{
+					"templateId": "576e8aed-3ea2-4bdd-8584-89d247fd3f03",
+					"modele": "Distance entre deux points"
+				},
+				{
+					"templateId": "f3fbd335-225b-4525-a2da-6eb8f8427b28",
+					"modele": "Dire si un point est sur un cercle ou sur une médiatrice : cas 1"
+				},
+				{
+					"templateId": "dba4bc55-ef6e-4963-bc9d-9487e30678f3",
+					"modele": "Dire si un point est sur un cercle ou sur une médiatrice : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f3fbd335-225b-4525-a2da-6eb8f8427b28",
+					"modele": "Dire si un point est sur un cercle ou sur une médiatrice : cas 1"
+				},
+				{
+					"templateId": "dba4bc55-ef6e-4963-bc9d-9487e30678f3",
+					"modele": "Dire si un point est sur un cercle ou sur une médiatrice : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la méthode adaptée pour résoudre un problème de géométrie",
+			"group_name": "Résoudre un problème de géométrie",
+			"entrainer": [
+				{
+					"templateId": "bfc9252f-b849-4f57-ad54-b3853346845d",
+					"modele": "Méthode : problème de géométrie, quelle méthode"
+				},
+				{
+					"templateId": "bae1a2cd-7cb4-4203-ade5-79e12bf58e48",
+					"modele": "Choisir la méthode adaptée : cas 1"
+				},
+				{
+					"templateId": "38a44647-56ac-4d6d-bc1b-1d68c5b8e106",
+					"modele": "Choisir la méthode adaptée : cas 2"
+				},
+				{
+					"templateId": "2206e32e-552c-4194-bbe1-6bba8ab281dd",
+					"modele": "Choisir la méthode adaptée : cas 3"
+				},
+				{
+					"templateId": "59745d31-1b23-4959-974c-9085e0dd1498",
+					"modele": "Choisir la méthode adaptée : cas 4"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bae1a2cd-7cb4-4203-ade5-79e12bf58e48",
+					"modele": "Choisir la méthode adaptée : cas 1"
+				},
+				{
+					"templateId": "38a44647-56ac-4d6d-bc1b-1d68c5b8e106",
+					"modele": "Choisir la méthode adaptée : cas 2"
+				},
+				{
+					"templateId": "2206e32e-552c-4194-bbe1-6bba8ab281dd",
+					"modele": "Choisir la méthode adaptée : cas 3"
+				},
+				{
+					"templateId": "59745d31-1b23-4959-974c-9085e0dd1498",
+					"modele": "Choisir la méthode adaptée : cas 4"
+				}
+			]
+		}
+	]
+}

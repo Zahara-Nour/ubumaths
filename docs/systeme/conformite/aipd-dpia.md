@@ -261,7 +261,14 @@ _Vérifié le 2026-12-08._
   privée), modération enseignant sur la messagerie.
 - **Secrets** : variables d'environnement Vercel ; **rotation effectuée le 15 juin 2026** (non vérifié
   le 2026-12-08).
-- **Sauvegardes** : sauvegardes automatiques Supabase (non vérifié le 2026-12-08).
+- **Sauvegardes** : sauvegarde chiffrée de la base et des fichiers déposés, chaque nuit, sur le Mac
+  mini du responsable de traitement (disque chiffré, mot de passe dans son trousseau), gardée
+  30 jours ; répétition de restauration chaque semaine
+  ([sauvegarde-de-nuit.md](../../pratiques/sauvegarde-de-nuit.md)). Aucune sauvegarde côté Supabase
+  (offre gratuite). Limites connues : une seule copie, sur une seule machine ; le chiffrement protège
+  une copie sortie de la machine, pas une compromission du compte de la machine (le mot de passe
+  se lit dans le trousseau sans invite) ; pendant la répétition, la base de test est fermée au
+  réseau avant de recevoir les données (mots de passe aléatoires, services arrêtés).
 - **Journalisation** : `audit_logs` trace les écritures (insertion, modification, suppression), pas
   les lectures, gardé 60 jours ; logs d'accès de Vercel et Supabase (non vérifié le 2026-12-08).
 - **Signalement** d'un message du chat : menu « ⋮ » → « Signaler » (motif + détails), traité par
@@ -304,14 +311,14 @@ pas du code). Les mesures citées sont celles du § 5.
 
 ### Risque 3 — Disparition de données
 
-|                        |                                                                             |
-| ---------------------- | --------------------------------------------------------------------------- |
-| **Impacts**            | Perte de progression, de comptes, de contenus ; indisponibilité du service. |
-| **Sources de risques** | Panne d'un sous-traitant, suppression accidentelle, incident.               |
-| **Menaces**            | Défaillance Supabase/Vercel, erreur de migration, ransomware.               |
-| **Mesures**            | Sauvegardes automatiques, hébergement géré, migrations versionnées.         |
-| **Gravité**            | Limitée [à valider]                                                         |
-| **Vraisemblance**      | Limitée [à valider]                                                         |
+|                        |                                                                                   |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| **Impacts**            | Perte de progression, de comptes, de contenus ; indisponibilité du service.       |
+| **Sources de risques** | Panne d'un sous-traitant, suppression accidentelle, incident.                     |
+| **Menaces**            | Défaillance Supabase/Vercel, erreur de migration, ransomware.                     |
+| **Mesures**            | Sauvegarde chiffrée de nuit (30 jours), hébergement géré, migrations versionnées. |
+| **Gravité**            | Limitée [à valider]                                                               |
+| **Vraisemblance**      | Limitée [à valider]                                                               |
 
 _Vérifié le 2026-12-08._
 

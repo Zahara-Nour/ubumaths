@@ -1,0 +1,407 @@
+{
+	"id": "5bf9e4da-cbb2-451b-b1fa-c3f6dd876e44",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-368"
+	},
+	"title": "Problème de temps d'attente : cas 2",
+	"description": "Nombre d'essais à prévoir, puis probabilité après des échecs.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "À un jeu, on gagne chaque partie avec la probabilité ${{eval:a/100;d}}$, indépendamment des autres.\n\nPour avoir au moins ${{t}}~\\%$ de chances de gagner au moins une fois, il faut prévoir au minimum $?$ parties.\n\nLina a déjà perdu ${{m}}$ parties. Arrondis au millième. La probabilité qu'elle gagne au moins une de ses ${{j}}$ prochaines parties est environ $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..11"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|10|{{if:c==1|10|{{if:c==2|10|{{if:c==3|15|{{if:c==4|15|{{if:c==5|15|{{if:c==6|20|{{if:c==7|20|{{if:c==8|20|{{if:c==9|30|{{if:c==10|30|30}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "t",
+					"expression": "{{if:c==0|80|{{if:c==1|90|{{if:c==2|95|{{if:c==3|80|{{if:c==4|90|{{if:c==5|95|{{if:c==6|80|{{if:c==7|90|{{if:c==8|95|{{if:c==9|80|{{if:c==10|90|95}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "N",
+					"expression": "{{if:c==0|16|{{if:c==1|22|{{if:c==2|29|{{if:c==3|10|{{if:c==4|15|{{if:c==5|19|{{if:c==6|8|{{if:c==7|11|{{if:c==8|14|{{if:c==9|5|{{if:c==10|7|9}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "l",
+					"expression": "{{if:c==0|1|{{if:c==1|2|{{if:c==2|2|{{if:c==3|1|{{if:c==4|2|{{if:c==5|2|{{if:c==6|2|{{if:c==7|2|{{if:c==8|2|{{if:c==9|2|{{if:c==10|2|3}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|3|{{if:c==1|1|{{if:c==2|1|{{if:c==3|2|{{if:c==4|1|{{if:c==5|1|{{if:c==6|1|{{if:c==7|1|{{if:c==8|1|{{if:c==9|1|{{if:c==10|1|1}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "m",
+					"expression": "3..6"
+				},
+				{
+					"name": "j",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["m != j", "floor(1000*((1-a/100)^j)) != 1000*((1-a/100)^j)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Entier précédent",
+							"message": "Ce nombre ne suffit pas tout à fait : prends l'entier **suivant**."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "ln p",
+							"message": "C'est le logarithme de la probabilité d'un échec, $1-{{eval:a/100;d}}$, qui doit apparaitre."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Seuil à l'envers",
+							"message": "C'est la probabilité de n'avoir **aucun** succès qui doit être petite."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-(1-a/100)^j;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-(1-a/100)^(m+j)))/1000}}",
+							"label": "Depuis le départ",
+							"message": "Les ${{m}}$ échecs sont acquis : la loi est sans mémoire, on repart comme au début."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-a/100)^j))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de n'avoir encore que des échecs."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-a/100)^(j-1)*a/100))/1000}}",
+							"label": "Exactement au dernier",
+							"message": "Le succès peut arriver avant le dernier de ces essais."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins un succès en $n$ essais : $1-{{eval:1-a/100;d}}^n\\geqslant{{eval:t/100;d}}$",
+					"Donc $n\\geqslant\\dfrac{\\ln({{eval:1-t/100;d}})}{\\ln({{eval:1-a/100;d}})}$, et le plus petit entier qui convient est ${{N}}$.",
+					"Après ${{m}}$ échecs, tout se passe comme au départ : la loi géométrique est sans mémoire.",
+					"$1-{{eval:1-a/100;d}}^{ {{j}} }\\approx{{eval:1-(1-a/100)^j;a3}}$"
+				]
+			},
+			"hint": "Quelle est la probabilité de n'avoir que des échecs ? Les échecs passés comptent-ils pour la suite ?"
+		},
+		{
+			"statement": "Un chercheur envoie un signal vers une sonde. Chaque envoi reçoit une réponse avec la probabilité ${{eval:a/100;d}}$, indépendamment des autres.\n\nPour avoir au moins ${{t}}~\\%$ de chances de recevoir une réponse, il doit prévoir au minimum $?$ envois.\n\nSes ${{m}}$ premiers envois sont restés sans réponse. Arrondis au millième. La probabilité d'en recevoir une pendant les ${{j}}$ prochains envois est environ $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..11"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|10|{{if:c==1|10|{{if:c==2|10|{{if:c==3|15|{{if:c==4|15|{{if:c==5|15|{{if:c==6|20|{{if:c==7|20|{{if:c==8|20|{{if:c==9|30|{{if:c==10|30|30}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "t",
+					"expression": "{{if:c==0|80|{{if:c==1|90|{{if:c==2|95|{{if:c==3|80|{{if:c==4|90|{{if:c==5|95|{{if:c==6|80|{{if:c==7|90|{{if:c==8|95|{{if:c==9|80|{{if:c==10|90|95}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "N",
+					"expression": "{{if:c==0|16|{{if:c==1|22|{{if:c==2|29|{{if:c==3|10|{{if:c==4|15|{{if:c==5|19|{{if:c==6|8|{{if:c==7|11|{{if:c==8|14|{{if:c==9|5|{{if:c==10|7|9}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "l",
+					"expression": "{{if:c==0|1|{{if:c==1|2|{{if:c==2|2|{{if:c==3|1|{{if:c==4|2|{{if:c==5|2|{{if:c==6|2|{{if:c==7|2|{{if:c==8|2|{{if:c==9|2|{{if:c==10|2|3}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|3|{{if:c==1|1|{{if:c==2|1|{{if:c==3|2|{{if:c==4|1|{{if:c==5|1|{{if:c==6|1|{{if:c==7|1|{{if:c==8|1|{{if:c==9|1|{{if:c==10|1|1}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "m",
+					"expression": "3..6"
+				},
+				{
+					"name": "j",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["m != j", "floor(1000*((1-a/100)^j)) != 1000*((1-a/100)^j)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Entier précédent",
+							"message": "Ce nombre ne suffit pas tout à fait : prends l'entier **suivant**."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "ln p",
+							"message": "C'est le logarithme de la probabilité d'un échec, $1-{{eval:a/100;d}}$, qui doit apparaitre."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Seuil à l'envers",
+							"message": "C'est la probabilité de n'avoir **aucun** succès qui doit être petite."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-(1-a/100)^j;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-(1-a/100)^(m+j)))/1000}}",
+							"label": "Depuis le départ",
+							"message": "Les ${{m}}$ échecs sont acquis : la loi est sans mémoire, on repart comme au début."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-a/100)^j))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de n'avoir encore que des échecs."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-a/100)^(j-1)*a/100))/1000}}",
+							"label": "Exactement au dernier",
+							"message": "Le succès peut arriver avant le dernier de ces essais."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins un succès en $n$ essais : $1-{{eval:1-a/100;d}}^n\\geqslant{{eval:t/100;d}}$",
+					"Donc $n\\geqslant\\dfrac{\\ln({{eval:1-t/100;d}})}{\\ln({{eval:1-a/100;d}})}$, et le plus petit entier qui convient est ${{N}}$.",
+					"Après ${{m}}$ échecs, tout se passe comme au départ : la loi géométrique est sans mémoire.",
+					"$1-{{eval:1-a/100;d}}^{ {{j}} }\\approx{{eval:1-(1-a/100)^j;a3}}$"
+				]
+			},
+			"hint": "Quelle est la probabilité de n'avoir que des échecs ? Les échecs passés comptent-ils pour la suite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11",
+				"m": "4",
+				"j": "5"
+			},
+			"answers": ["9", "0{,}832"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier précédent (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11",
+				"m": "4",
+				"j": "5"
+			},
+			"answers": ["8", "0{,}832"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre ne suffit pas tout à fait : prends l'entier **suivant**."
+			}
+		},
+		{
+			"description": "ln p (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11",
+				"m": "4",
+				"j": "5"
+			},
+			"answers": ["3", "0{,}832"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le logarithme de la probabilité d'un échec, $1 - 0.3$, qui doit apparaitre."
+			}
+		},
+		{
+			"description": "Seuil à l'envers (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11",
+				"m": "4",
+				"j": "5"
+			},
+			"answers": ["1", "0{,}832"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de n'avoir **aucun** succès qui doit être petite."
+			}
+		},
+		{
+			"description": "Depuis le départ (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11",
+				"m": "4",
+				"j": "5"
+			},
+			"answers": ["9", "0{,}960"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $4$ échecs sont acquis : la loi est sans mémoire, on repart comme au début."
+			}
+		},
+		{
+			"description": "Contraire (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11",
+				"m": "4",
+				"j": "5"
+			},
+			"answers": ["9", "0{,}168"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de n'avoir encore que des échecs."
+			}
+		},
+		{
+			"description": "Exactement au dernier (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11",
+				"m": "4",
+				"j": "5"
+			},
+			"answers": ["9", "0{,}072"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le succès peut arriver avant le dernier de ces essais."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"m": "5",
+				"j": "2"
+			},
+			"answers": ["10", "0{,}278"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier précédent (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"m": "5",
+				"j": "2"
+			},
+			"answers": ["9", "0{,}278"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre ne suffit pas tout à fait : prends l'entier **suivant**."
+			}
+		},
+		{
+			"description": "ln p (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"m": "5",
+				"j": "2"
+			},
+			"answers": ["1", "0{,}278"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le logarithme de la probabilité d'un échec, $1 - 0.15$, qui doit apparaitre."
+			}
+		},
+		{
+			"description": "Seuil à l'envers (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"m": "5",
+				"j": "2"
+			},
+			"answers": ["2", "0{,}278"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de n'avoir **aucun** succès qui doit être petite."
+			}
+		},
+		{
+			"description": "Depuis le départ (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"m": "5",
+				"j": "2"
+			},
+			"answers": ["10", "0{,}679"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $5$ échecs sont acquis : la loi est sans mémoire, on repart comme au début."
+			}
+		},
+		{
+			"description": "Contraire (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"m": "5",
+				"j": "2"
+			},
+			"answers": ["10", "0{,}723"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de n'avoir encore que des échecs."
+			}
+		},
+		{
+			"description": "Exactement au dernier (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"m": "5",
+				"j": "2"
+			},
+			"answers": ["10", "0{,}128"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le succès peut arriver avant le dernier de ces essais."
+			}
+		}
+	]
+}

@@ -1,0 +1,100 @@
+{
+	"id": "0246a92b-8767-4cfd-b3ad-62d0006c40a5",
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes > escalier",
+		"point": "TCOMP-211"
+	},
+	"title": "Construire les premiers termes d'une suite sur un graphique : cas 2",
+	"description": "Fonction décroissante : l'escalier tourne.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=f(u_n)$, où $f(x)={{c}}-0{,}5x$.\n\nPlace $u_1$, $u_2$ et $u_3$ sur l'axe des abscisses.\n\n```courbe\nx: -0.5 ; {{eval:c+1}}\ny: -0.5 ; {{eval:c+1}}\nu(0) = 0 ; u(n+1) = {{c}}-0.5*u(n) pour n de 0 à 3 construire 3 nom=C_f\ntaille: moyenne\ndescription: Représentation graphique de la fonction f et droite d'équation y = x ; u_0 est marqué sur l'axe des abscisses.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3|6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"De $u_0$, on va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, enfin verticalement jusqu'à l'axe : c'est $u_1$.",
+					"On recommence à partir de $u_1$, puis de $u_2$.",
+					"$u_1={{c}}$, $u_2={{eval:c/2;d}}$, $u_3={{eval:3*c/4;d}}$ : les termes passent d'un côté à l'autre de ${{eval:2*c/3}}$ en s'en rapprochant."
+				]
+			},
+			"hint": "De $u_0$, va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$ : tu es au-dessus de $u_1$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{z}}$ et $u_{n+1}=f(u_n)$, où $f(x)=\\dfrac{12}{x+1}$.\n\nPlace $u_1$, $u_2$ et $u_3$ sur l'axe des abscisses.\n\n```courbe\nx: -0.5 ; 7\ny: -0.5 ; 7\nu(0) = {{z}} ; u(n+1) = 12/(u(n)+1) pour n de 0 à 3 construire 3 nom=C_f\ntaille: moyenne\ndescription: Représentation graphique de la fonction f et droite d'équation y = x ; u_0 est marqué sur l'axe des abscisses.\n```",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"De $u_0$, on va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, enfin verticalement jusqu'à l'axe : c'est $u_1$.",
+					"On recommence à partir de $u_1$, puis de $u_2$.",
+					"Les termes passent d'un côté à l'autre de $3$ en s'en rapprochant."
+				]
+			},
+			"hint": "De $u_0$, va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$ : tu es au-dessus de $u_1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["6", "6;3", "6;3;4.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "escalier croissant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["6", "6;6.3", "6;6.3;6.6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["6", "6;1.71", "6;1.71;4.42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "escalier décroissant",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["6", "6;5", "6;5;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,278 @@
+{
+	"id": "bae1a2cd-7cb4-4203-ade5-79e12bf58e48",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs",
+		"point": "2-494"
+	},
+	"title": "Choisir la méthode adaptée : cas 1",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées des points. On veut démontrer que les points ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$, ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}$ et ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ sont alignés.\n\nQuelle est la méthode la plus directe ?\n\n```choix\nmelanger: non\n- comparer des longueurs\n- calculer un déterminant\n- montrer que deux vecteurs sont égaux\n- utiliser la relation de Chasles\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Comparer des longueurs",
+							"message": "Des longueurs ne disent rien de la direction : elles ne suffisent pas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Montrer que deux vecteurs sont égaux",
+							"message": "Ici, on n'a pas besoin de deux vecteurs égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Utiliser la relation de chasles",
+							"message": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points sont alignés quand $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$ et $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$ sont colinéaires.",
+					"On calcule leur déterminant : il doit être nul."
+				]
+			},
+			"hint": "Que veut-on démontrer : une direction, une longueur, un même déplacement, une égalité avec des sommes ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées des points. On veut démontrer que les droites $({{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}})$ et $({{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}})$ sont parallèles.\n\nQuelle est la méthode la plus directe ?\n\n```choix\nmelanger: non\n- comparer des longueurs\n- calculer un déterminant\n- montrer que deux vecteurs sont égaux\n- utiliser la relation de Chasles\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Comparer des longueurs",
+							"message": "Des longueurs ne disent rien de la direction : elles ne suffisent pas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Montrer que deux vecteurs sont égaux",
+							"message": "Ici, on n'a pas besoin de deux vecteurs égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Utiliser la relation de chasles",
+							"message": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites sont parallèles quand $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$ et $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }$ sont colinéaires.",
+					"On calcule leur déterminant : il doit être nul."
+				]
+			},
+			"hint": "Que veut-on démontrer : une direction, une longueur, un même déplacement, une égalité avec des sommes ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées des points. On veut démontrer que le point ${{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}$ est sur la droite $({{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}})$.\n\nQuelle est la méthode la plus directe ?\n\n```choix\nmelanger: non\n- comparer des longueurs\n- calculer un déterminant\n- montrer que deux vecteurs sont égaux\n- utiliser la relation de Chasles\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Comparer des longueurs",
+							"message": "Des longueurs ne disent rien de la direction : elles ne suffisent pas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Montrer que deux vecteurs sont égaux",
+							"message": "Ici, on n'a pas besoin de deux vecteurs égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Utiliser la relation de chasles",
+							"message": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point est sur la droite quand $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}} }$ et $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$ sont colinéaires.",
+					"On calcule leur déterminant : il doit être nul."
+				]
+			},
+			"hint": "Que veut-on démontrer : une direction, une longueur, un même déplacement, une égalité avec des sommes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparer des longueurs",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des longueurs ne disent rien de la direction : elles ne suffisent pas ici."
+			}
+		},
+		{
+			"description": "Montrer que deux vecteurs sont égaux",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on n'a pas besoin de deux vecteurs égaux."
+			}
+		},
+		{
+			"description": "Utiliser la relation de chasles",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparer des longueurs",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des longueurs ne disent rien de la direction : elles ne suffisent pas ici."
+			}
+		},
+		{
+			"description": "Montrer que deux vecteurs sont égaux",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on n'a pas besoin de deux vecteurs égaux."
+			}
+		},
+		{
+			"description": "Utiliser la relation de chasles",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparer des longueurs",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des longueurs ne disent rien de la direction : elles ne suffisent pas ici."
+			}
+		},
+		{
+			"description": "Montrer que deux vecteurs sont égaux",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on n'a pas besoin de deux vecteurs égaux."
+			}
+		},
+		{
+			"description": "Utiliser la relation de chasles",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+			}
+		}
+	]
+}

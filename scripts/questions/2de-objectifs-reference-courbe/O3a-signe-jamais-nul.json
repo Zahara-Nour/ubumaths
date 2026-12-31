@@ -1,0 +1,468 @@
+{
+	"id": "f3190e64-500f-4fbe-aef7-f720c4659035",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > signe",
+		"point": "2-329"
+	},
+	"title": "Donner le signe d'une expression : cas 1",
+	"description": "Expression qui ne s'annule pas.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, le nombre $x^2+{{c}}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- positif ou nul\n- strictement négatif\n- négatif ou nul\n- de signe variable : il dépend de $x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Positif ou nul",
+							"message": "Ce nombre peut-il être égal à 0 ? Essaie avec x = 0."
+						},
+						{
+							"answer": "2",
+							"label": "Strictement négatif",
+							"message": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+						},
+						{
+							"answer": "3",
+							"label": "Négatif ou nul",
+							"message": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+						},
+						{
+							"answer": "4",
+							"label": "Signe variable",
+							"message": "Un carré ne change pas de signe : regarde ce qu'on fait ensuite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré est positif ou nul : $x^2\\geqslant 0$.",
+					"On ajoute ${{c}}$ : $x^2+{{c}}\\geqslant {{c}}$, et ${{c}}>0$. Le nombre est strictement positif."
+				]
+			},
+			"hint": "Pour tout $x$, quel est le signe de $x^2$ ? de $\\lvert x\\rvert$ ? Que se passe-t-il pour $x=0$ ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, le nombre ${{a}}\\lvert x\\rvert+{{c}}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- positif ou nul\n- strictement négatif\n- négatif ou nul\n- de signe variable : il dépend de $x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Positif ou nul",
+							"message": "Ce nombre peut-il être égal à 0 ? Essaie avec x = 0."
+						},
+						{
+							"answer": "2",
+							"label": "Strictement négatif",
+							"message": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+						},
+						{
+							"answer": "3",
+							"label": "Négatif ou nul",
+							"message": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+						},
+						{
+							"answer": "4",
+							"label": "Signe variable",
+							"message": "Une valeur absolue ne change pas de signe : regarde ce qu'on fait ensuite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est positive ou nulle : ${{a}}\\lvert x\\rvert\\geqslant 0$.",
+					"On ajoute ${{c}}$ : le nombre est au moins égal à ${{c}}$, donc strictement positif."
+				]
+			},
+			"hint": "Pour tout $x$, quel est le signe de $x^2$ ? de $\\lvert x\\rvert$ ? Que se passe-t-il pour $x=0$ ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, le nombre $-{{a}}\\lvert x\\rvert-{{c}}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- positif ou nul\n- strictement négatif\n- négatif ou nul\n- de signe variable : il dépend de $x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Strictement positif",
+							"message": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+						},
+						{
+							"answer": "1",
+							"label": "Positif ou nul",
+							"message": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+						},
+						{
+							"answer": "3",
+							"label": "Négatif ou nul",
+							"message": "Ce nombre peut-il être égal à 0 ? Essaie avec x = 0."
+						},
+						{
+							"answer": "4",
+							"label": "Signe variable",
+							"message": "Une valeur absolue ne change pas de signe : regarde ce qu'on fait ensuite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est positive ou nulle, donc $-{{a}}\\lvert x\\rvert\\leqslant 0$.",
+					"On retranche ${{c}}$ : le nombre est au plus égal à $-{{c}}$, donc strictement négatif."
+				]
+			},
+			"hint": "Pour tout $x$, quel est le signe de $x^2$ ? de $\\lvert x\\rvert$ ? Que se passe-t-il pour $x=0$ ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, le nombre $-{{a}}x^2-{{c}}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- positif ou nul\n- strictement négatif\n- négatif ou nul\n- de signe variable : il dépend de $x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Strictement positif",
+							"message": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+						},
+						{
+							"answer": "1",
+							"label": "Positif ou nul",
+							"message": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+						},
+						{
+							"answer": "3",
+							"label": "Négatif ou nul",
+							"message": "Ce nombre peut-il être égal à 0 ? Essaie avec x = 0."
+						},
+						{
+							"answer": "4",
+							"label": "Signe variable",
+							"message": "Un carré ne change pas de signe : regarde ce qu'on fait ensuite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré est positif ou nul, donc $-{{a}}x^2\\leqslant 0$.",
+					"On retranche ${{c}}$ : le nombre est au plus égal à $-{{c}}$, donc strictement négatif."
+				]
+			},
+			"hint": "Pour tout $x$, quel est le signe de $x^2$ ? de $\\lvert x\\rvert$ ? Que se passe-t-il pour $x=0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif ou nul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre peut-il être égal à 0 ? Essaie avec x = 0."
+			}
+		},
+		{
+			"description": "Strictement négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+			}
+		},
+		{
+			"description": "Négatif ou nul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+			}
+		},
+		{
+			"description": "Signe variable",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré ne change pas de signe : regarde ce qu'on fait ensuite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif ou nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre peut-il être égal à 0 ? Essaie avec x = 0."
+			}
+		},
+		{
+			"description": "Strictement négatif",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+			}
+		},
+		{
+			"description": "Négatif ou nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+			}
+		},
+		{
+			"description": "Signe variable",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue ne change pas de signe : regarde ce qu'on fait ensuite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement positif",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+			}
+		},
+		{
+			"description": "Positif ou nul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+			}
+		},
+		{
+			"description": "Négatif ou nul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre peut-il être égal à 0 ? Essaie avec x = 0."
+			}
+		},
+		{
+			"description": "Signe variable",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue ne change pas de signe : regarde ce qu'on fait ensuite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement positif",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+			}
+		},
+		{
+			"description": "Positif ou nul",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 0, puis avec x = 1 : quel est le signe du résultat ?"
+			}
+		},
+		{
+			"description": "Négatif ou nul",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre peut-il être égal à 0 ? Essaie avec x = 0."
+			}
+		},
+		{
+			"description": "Signe variable",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré ne change pas de signe : regarde ce qu'on fait ensuite."
+			}
+		}
+	]
+}

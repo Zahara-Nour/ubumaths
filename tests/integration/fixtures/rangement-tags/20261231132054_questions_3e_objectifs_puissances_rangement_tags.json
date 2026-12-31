@@ -1,0 +1,376 @@
+{
+	"migration": "supabase/migrations/20261231132054_questions_3e_objectifs_puissances_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "2cd11e1f-7b60-4b2f-a9ba-81914a103c30",
+			"title": "Calculer une puissance d'exposant négatif ou nul : cas 1",
+			"fichier": "3e-objectifs-puissances-exposants/O1a-nombre-positif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "2b788652-f623-4f7b-a7e6-c3099f55bd4e",
+			"title": "Calculer une puissance d'exposant négatif ou nul : cas 2",
+			"fichier": "3e-objectifs-puissances-exposants/O1b-nombre-negatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "460d5da0-c089-4938-b851-89a802d75672",
+			"title": "Calculer une puissance d'exposant négatif ou nul : cas 3",
+			"fichier": "3e-objectifs-puissances-exposants/O1c-exposant-zero.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "dbfc60b3-acc8-4855-9627-1a65446e1b3a",
+			"title": "Calculer une puissance d'exposant −1 : cas 1",
+			"fichier": "3e-objectifs-puissances-exposants/O2a-nombre-entier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "ad42082e-9c06-49be-9f0e-ba99b78a462b",
+			"title": "Calculer une puissance d'exposant −1 : cas 2",
+			"fichier": "3e-objectifs-puissances-exposants/O2b-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "81aa4777-9ade-419b-93f3-fc2ab75cce91",
+			"title": "Écrire une fraction comme une puissance d'exposant négatif : cas 1",
+			"fichier": "3e-objectifs-puissances-exposants/O3a-puissance-ou-produit.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "01fd3330-33d2-424d-974d-ff08beca45a2",
+			"title": "Écrire une fraction comme une puissance d'exposant négatif : cas 2",
+			"fichier": "3e-objectifs-puissances-exposants/O3b-denominateur-calcule.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "9959abbc-c6ef-49a5-89ec-1a86b3fa9e78",
+			"title": "Puissance de 10 d'exposant négatif et écriture décimale : cas 1",
+			"fichier": "3e-objectifs-puissances-exposants/O4a-vers-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "9b828384-b5bf-4e94-8b9d-4563b14618b7",
+			"title": "Puissance de 10 d'exposant négatif et écriture décimale : cas 2",
+			"fichier": "3e-objectifs-puissances-exposants/O4b-vers-puissance.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "0693b3bc-7dde-4560-a9bf-f7bcb37c0e1d",
+			"title": "Cocher les puissances qui sont des nombres négatifs",
+			"fichier": "3e-objectifs-puissances-exposants/O5-cocher-negatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "00920461-2893-4360-8357-9baf64bd7e5c",
+			"title": "Associer chaque calcul de puissances à sa règle",
+			"fichier": "3e-objectifs-puissances-calculer/O10-choisir-la-regle.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["3-005"]
+		},
+		{
+			"id": "1ad83f64-9adc-4337-895f-aa5da79e4416",
+			"title": "Calculer une expression avec des puissances et d'autres opérations : cas 1",
+			"fichier": "3e-objectifs-puissances-calculer/O11a-priorites.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "2d6f4524-7d82-4141-b815-128bb00b206f",
+			"title": "Calculer une expression avec des puissances et d'autres opérations : cas 2",
+			"fichier": "3e-objectifs-puissances-calculer/O11b-exposant-negatif-ou-nul.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "be8655ba-1c4f-477b-9461-1b1ea63ecca3",
+			"title": "Multiplier des puissances d'un même nombre : cas 1",
+			"fichier": "3e-objectifs-puissances-calculer/O6a-exposant-negatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["3-005"]
+		},
+		{
+			"id": "a31ead21-05cb-4e03-abc8-114ff041bbc1",
+			"title": "Multiplier des puissances d'un même nombre : cas 2",
+			"fichier": "3e-objectifs-puissances-calculer/O6b-facteur-seul.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["3-005"]
+		},
+		{
+			"id": "59a7a54a-f55c-48d4-9cce-34a81db3e277",
+			"title": "Diviser des puissances d'un même nombre : cas 1",
+			"fichier": "3e-objectifs-puissances-calculer/O7a-exposants-positifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "quotient de puissances",
+			"points": ["3-052"]
+		},
+		{
+			"id": "9f27ead8-ba80-4b07-987a-9af2bb9217ac",
+			"title": "Diviser des puissances d'un même nombre : cas 2",
+			"fichier": "3e-objectifs-puissances-calculer/O7b-exposant-negatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "quotient de puissances",
+			"points": ["3-052"]
+		},
+		{
+			"id": "6208778c-186a-49ed-91b2-a66b56265ff7",
+			"title": "Multiplier des puissances de même exposant : cas 1",
+			"fichier": "3e-objectifs-puissances-calculer/O8a-une-seule-puissance.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["3-005"]
+		},
+		{
+			"id": "2c20ebca-6b46-4a65-a8e4-85a400c9a3e9",
+			"title": "Multiplier des puissances de même exposant : cas 2",
+			"fichier": "3e-objectifs-puissances-calculer/O8b-sans-calculatrice.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["3-005"]
+		},
+		{
+			"id": "d7e99658-d425-479c-8fe8-a016162808d6",
+			"title": "Écrire un calcul plus long sous la forme d'une seule puissance : cas 1",
+			"fichier": "3e-objectifs-puissances-calculer/O9a-produit-et-quotient.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "quotient de puissances",
+			"points": ["3-052"]
+		},
+		{
+			"id": "1e5460f3-ced5-431c-902e-865f09b509f9",
+			"title": "Écrire un calcul plus long sous la forme d'une seule puissance : cas 2",
+			"fichier": "3e-objectifs-puissances-calculer/O9b-nombre-a-decomposer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "quotient de puissances",
+			"points": ["3-052"]
+		},
+		{
+			"id": "ae432351-f647-4f13-b67e-832e71d262be",
+			"title": "Cocher les nombres écrits en notation scientifique",
+			"fichier": "3e-objectifs-puissances-notation/O12-cocher.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "59d714e6-1b77-4345-80c4-aa593334f701",
+			"title": "Écrire un nombre en notation scientifique : cas 1",
+			"fichier": "3e-objectifs-puissances-notation/O13a-grand-nombre.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "5f742e1e-c697-47a2-bb29-51a1b78e3171",
+			"title": "Écrire un nombre en notation scientifique : cas 2",
+			"fichier": "3e-objectifs-puissances-notation/O13b-petit-nombre.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "4c42d3e4-3b1e-4048-8490-09661ffeb7f0",
+			"title": "Donner l'écriture décimale d'un nombre en notation scientifique : cas 1",
+			"fichier": "3e-objectifs-puissances-notation/O14a-exposant-positif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "174ac41a-a035-49bd-94ee-bb3a111c45d9",
+			"title": "Donner l'écriture décimale d'un nombre en notation scientifique : cas 2",
+			"fichier": "3e-objectifs-puissances-notation/O14b-exposant-negatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "beafb3e8-3091-4d5b-851b-84130b85a371",
+			"title": "Mettre en notation scientifique un nombre écrit avec une puissance de 10 : cas 1",
+			"fichier": "3e-objectifs-puissances-notation/O15a-trop-grand.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "85d8b545-dabe-444c-9909-7448368768fc",
+			"title": "Mettre en notation scientifique un nombre écrit avec une puissance de 10 : cas 2",
+			"fichier": "3e-objectifs-puissances-notation/O15b-trop-petit.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "8b349841-049f-424d-a1ce-df5c6bb620f1",
+			"title": "Comparer deux nombres en notation scientifique",
+			"fichier": "3e-objectifs-puissances-notation/O16a-deux-nombres.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "a2d4e061-9b86-44f8-a755-3e910f8ded7d",
+			"title": "Ranger quatre nombres en notation scientifique",
+			"fichier": "3e-objectifs-puissances-notation/O16b-ranger.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "21e97990-29d7-4573-9c4f-a4ca87a67700",
+			"title": "Calculer un produit ou un quotient en notation scientifique : cas 1",
+			"fichier": "3e-objectifs-puissances-notation/O17a-produit.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "905f5043-0eec-441d-95d3-fa9c980003aa",
+			"title": "Calculer un produit ou un quotient en notation scientifique : cas 2",
+			"fichier": "3e-objectifs-puissances-notation/O17b-quotient.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "22daa7a6-34f5-478f-bf19-c8d74c025508",
+			"title": "Convertir une grandeur avec un préfixe : cas 1",
+			"fichier": "3e-objectifs-puissances-problemes/O18a-vers-l-unite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "8c32d8cb-2eae-4418-909f-c2698c6b4825",
+			"title": "Convertir une grandeur avec un préfixe : cas 2",
+			"fichier": "3e-objectifs-puissances-problemes/O18b-vers-le-prefixe.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "51e98ede-e8a6-4355-849d-832bc07fc3b2",
+			"title": "Choisir l'opération d'un problème avec des puissances de 10 : cas 1",
+			"fichier": "3e-objectifs-puissances-problemes/O19a-situation-1.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "6ec746c9-af7d-42e1-bba3-78009b5c90da",
+			"title": "Choisir l'opération d'un problème avec des puissances de 10 : cas 2",
+			"fichier": "3e-objectifs-puissances-problemes/O19b-situation-2.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "ade31e0b-ce90-4d16-8dca-0c31659a110c",
+			"title": "Calculer combien de fois une grandeur est plus grande : cas 1",
+			"fichier": "3e-objectifs-puissances-problemes/O20a-meme-unite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "f17ae1c6-f803-4e2e-9023-a8ee6a52d7ce",
+			"title": "Calculer combien de fois une grandeur est plus grande : cas 2",
+			"fichier": "3e-objectifs-puissances-problemes/O20b-unites-differentes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "3099e278-1bee-4208-b237-3d5f88d2d722",
+			"title": "Résoudre un problème avec de très grands ou de très petits nombres : cas 1",
+			"fichier": "3e-objectifs-puissances-problemes/O21a-probleme-1.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "9074f668-d2d2-4898-bbbc-be509102e9bc",
+			"title": "Résoudre un problème avec de très grands ou de très petits nombres : cas 2",
+			"fichier": "3e-objectifs-puissances-problemes/O21b-probleme-2.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "d0b4b6ea-bb04-4efd-b0d4-4f9480fca6b9",
+			"title": "Résoudre un problème avec de très grands ou de très petits nombres : cas 3",
+			"fichier": "3e-objectifs-puissances-problemes/O21c-probleme-3.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

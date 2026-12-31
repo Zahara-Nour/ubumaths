@@ -1,0 +1,359 @@
+{
+	"id": "b44b6d6b-bf4d-4b8e-9c16-b94298b102f2",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TCOMP-233"
+	},
+	"title": "Trouver le nombre de solutions de f(x) = k avec ln : cas 3",
+	"description": "Fonction monotone.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x{{b;+}}{{q;+}}\\ln x$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:q>0|1|0}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "$f$ est strictement monotone : elle ne prend jamais deux fois la même valeur."
+						},
+						{
+							"answer": "{{if:q>0|0|1}}",
+							"label": "Position de k",
+							"message": "$f$ va de $-\\infty$ à $+\\infty$ : elle prend toutes les valeurs, même négatives."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}+\\dfrac{ {{q}} }{x}>0$ : $f$ est strictement croissante sur $\\left]0\\,;+\\infty\\right[$.",
+					"Elle tend vers $-\\infty$ en $0$ et vers $+\\infty$ en $+\\infty$ : elle prend une seule fois chaque valeur, donc ${{k}}$ aussi."
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$, avec les valeurs ou les limites au bout de la flèche, puis place ${{k}}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\ln\\left({{c}}+\\dfrac{ {{p}} }{ x }\\right)$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3|5|8|12|20|30"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>ln(c)|1|0}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "$f$ est strictement monotone : elle ne prend jamais deux fois la même valeur."
+						},
+						{
+							"answer": "{{if:k>ln(c)|0|1}}",
+							"label": "Position de k",
+							"message": "Compare ${{k}}$ à $\\ln {{c}}\\approx{{eval:round(100*(ln(c)))/100;d}}$ : cette hauteur est-elle au-dessus ou en dessous ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)$ est du signe de $u'(x)=-\\dfrac{ {{p}} }{x^2}$ : $f$ est strictement décroissante sur $\\left]0\\,;+\\infty\\right[$.",
+					"Elle tend vers $+\\infty$ en $0$ et vers $\\ln {{c}}\\approx{{eval:round(100*(ln(c)))/100;d}}$ en $+\\infty$.",
+					"{{if:k>ln(c)|${{k}}$ est plus grand que $\\ln {{c}}$ : il y a une seule solution.|${{k}}$ est plus petit que $\\ln {{c}}$ : $f(x)$ n'atteint jamais ${{k}}$, donc $0$ solution.}}"
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$, avec les valeurs ou les limites au bout de la flèche, puis place ${{k}}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\ln\\left({{c}}+\\mathrm{e}^{ {{p}}x }\\right)$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3|5|8|12|20|30"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>ln(c)|1|0}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "$f$ est strictement monotone : elle ne prend jamais deux fois la même valeur."
+						},
+						{
+							"answer": "{{if:k>ln(c)|0|1}}",
+							"label": "Position de k",
+							"message": "Compare ${{k}}$ à $\\ln {{c}}\\approx{{eval:round(100*(ln(c)))/100;d}}$ : cette hauteur est-elle au-dessus ou en dessous ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)$ est du signe de $u'(x)={{p}}\\mathrm{e}^{ {{p}}x }$ : $f$ est strictement croissante sur $\\mathbb{R}$.",
+					"Elle tend vers $\\ln {{c}}\\approx{{eval:round(100*(ln(c)))/100;d}}$ en $-\\infty$ et vers $+\\infty$ en $+\\infty$.",
+					"{{if:k>ln(c)|${{k}}$ est plus grand que $\\ln {{c}}$ : il y a une seule solution.|${{k}}$ est plus petit que $\\ln {{c}}$ : $f(x)$ n'atteint jamais ${{k}}$, donc $0$ solution.}}"
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$, avec les valeurs ou les limites au bout de la flèche, puis place ${{k}}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;+\\infty\\right[$ par $f(x)=\\ln\\left(x^2+{{c}}\\right)$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3|5|8|12|20|30"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>ln(c)|1|0}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "$f$ est strictement monotone : elle ne prend jamais deux fois la même valeur."
+						},
+						{
+							"answer": "{{if:k>ln(c)|0|1}}",
+							"label": "Position de k",
+							"message": "Compare ${{k}}$ à $\\ln {{c}}\\approx{{eval:round(100*(ln(c)))/100;d}}$ : cette hauteur est-elle au-dessus ou en dessous ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{2x}{x^2+{{c}}}$ est positif pour $x>0$ : $f$ est strictement croissante sur $\\left[0\\,;+\\infty\\right[$.",
+					"$f(0)=\\ln {{c}}\\approx{{eval:round(100*(ln(c)))/100;d}}$, et $f$ tend vers $+\\infty$ en $+\\infty$.",
+					"{{if:k>ln(c)|${{k}}$ est plus grand que $\\ln {{c}}$ : il y a une seule solution.|${{k}}$ est plus petit que $\\ln {{c}}$, la plus petite valeur de $f$ : $0$ solution.}}"
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$, avec les valeurs ou les limites au bout de la flèche, puis place ${{k}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9",
+				"b": "1",
+				"q": "6",
+				"k": "-7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9",
+				"b": "1",
+				"q": "6",
+				"k": "-7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement monotone : elle ne prend jamais deux fois la même valeur."
+			}
+		},
+		{
+			"description": "Position de k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9",
+				"b": "1",
+				"q": "6",
+				"k": "-7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ va de $-\\infty$ à $+\\infty$ : elle prend toutes les valeurs, même négatives."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "8",
+				"p": "8",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 1,
+			"variables": {
+				"c": "8",
+				"p": "8",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement monotone : elle ne prend jamais deux fois la même valeur."
+			}
+		},
+		{
+			"description": "Position de k",
+			"variationIndex": 1,
+			"variables": {
+				"c": "8",
+				"p": "8",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $4$ à $\\ln 8\\approx2.08$ : cette hauteur est-elle au-dessus ou en dessous ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"p": "5",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"p": "5",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement monotone : elle ne prend jamais deux fois la même valeur."
+			}
+		},
+		{
+			"description": "Position de k",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"p": "5",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $2$ à $\\ln 3\\approx1.1$ : cette hauteur est-elle au-dessus ou en dessous ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"c": "12",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 3,
+			"variables": {
+				"c": "12",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement monotone : elle ne prend jamais deux fois la même valeur."
+			}
+		},
+		{
+			"description": "Position de k",
+			"variationIndex": 3,
+			"variables": {
+				"c": "12",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $4$ à $\\ln 12\\approx2.48$ : cette hauteur est-elle au-dessus ou en dessous ?"
+			}
+		}
+	]
+}

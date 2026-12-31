@@ -1,0 +1,501 @@
+{
+	"id": "f5a8efa6-7531-4786-b4e8-9854d176e364",
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > critères de divisibilité",
+		"point": null
+	},
+	"title": "Critères de divisibilité par 2, 3, 5 et 9",
+	"description": "Cocher parmi 2, 3, 5 et 9.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche tous les nombres par lesquels ${{n}}$ est divisible.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $2$\n- $3$\n- $5$\n- $9$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "17..166"
+				},
+				{
+					"name": "n",
+					"expression": "eval:6*k"
+				},
+				{
+					"name": "u",
+					"expression": "eval:mod(n,10)"
+				},
+				{
+					"name": "d",
+					"expression": "eval:mod((n-u)/10,10)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(n-10*d-u)/100"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c+d+u"
+				}
+			],
+			"conditions": ["mod(n,5) != 0", "mod(n,9) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Critère de 5",
+							"message": "Le chiffre des unités n'est ni 0 ni 5."
+						},
+						{
+							"answer": "3",
+							"label": "Critère de 9",
+							"message": "La somme des chiffres n'est pas un multiple de 9."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"${{n}}$ est divisible par $2$ et $3$."
+				]
+			},
+			"hint": "Pour $2$ et $5$, regarde le dernier chiffre ; pour $3$ et $9$, la somme des chiffres."
+		},
+		{
+			"statement": "Coche tous les nombres par lesquels ${{n}}$ est divisible.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $2$\n- $3$\n- $5$\n- $9$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..22"
+				},
+				{
+					"name": "n",
+					"expression": "eval:45*k"
+				},
+				{
+					"name": "u",
+					"expression": "eval:mod(n,10)"
+				},
+				{
+					"name": "d",
+					"expression": "eval:mod((n-u)/10,10)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(n-10*d-u)/100"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c+d+u"
+				}
+			],
+			"conditions": ["mod(n,2) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2;3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Critère de 2",
+							"message": "Le chiffre des unités est impair : le nombre n'est pas divisible par 2."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"${{n}}$ est divisible par $3$, $5$ et $9$."
+				]
+			},
+			"hint": "Pour $2$ et $5$, regarde le dernier chiffre ; pour $3$ et $9$, la somme des chiffres."
+		},
+		{
+			"statement": "Coche tous les nombres par lesquels ${{n}}$ est divisible.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $2$\n- $3$\n- $5$\n- $9$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "11..99"
+				},
+				{
+					"name": "n",
+					"expression": "eval:10*k"
+				},
+				{
+					"name": "u",
+					"expression": "eval:mod(n,10)"
+				},
+				{
+					"name": "d",
+					"expression": "eval:mod((n-u)/10,10)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(n-10*d-u)/100"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c+d+u"
+				}
+			],
+			"conditions": ["mod(n,3) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;2",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Critère de 3",
+							"message": "La somme des chiffres n'est pas un multiple de 3."
+						},
+						{
+							"answer": "3",
+							"label": "Critère de 9",
+							"message": "La somme des chiffres n'est pas un multiple de 9."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"${{n}}$ est divisible par $2$ et $5$."
+				]
+			},
+			"hint": "Pour $2$ et $5$, regarde le dernier chiffre ; pour $3$ et $9$, la somme des chiffres."
+		},
+		{
+			"statement": "Coche tous les nombres par lesquels ${{n}}$ est divisible.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $2$\n- $3$\n- $5$\n- $9$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "6..55"
+				},
+				{
+					"name": "n",
+					"expression": "eval:18*k"
+				},
+				{
+					"name": "u",
+					"expression": "eval:mod(n,10)"
+				},
+				{
+					"name": "d",
+					"expression": "eval:mod((n-u)/10,10)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(n-10*d-u)/100"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c+d+u"
+				}
+			],
+			"conditions": ["mod(n,5) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;3",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Critère de 5",
+							"message": "Le chiffre des unités n'est ni 0 ni 5."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"${{n}}$ est divisible par $2$, $3$ et $9$."
+				]
+			},
+			"hint": "Pour $2$ et $5$, regarde le dernier chiffre ; pour $3$ et $9$, la somme des chiffres."
+		},
+		{
+			"statement": "Coche tous les nombres par lesquels ${{n}}$ est divisible.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $2$\n- $3$\n- $5$\n- $9$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "7..66"
+				},
+				{
+					"name": "n",
+					"expression": "eval:15*k"
+				},
+				{
+					"name": "u",
+					"expression": "eval:mod(n,10)"
+				},
+				{
+					"name": "d",
+					"expression": "eval:mod((n-u)/10,10)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(n-10*d-u)/100"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c+d+u"
+				}
+			],
+			"conditions": ["mod(n,2) != 0", "mod(n,9) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Critère de 2",
+							"message": "Le chiffre des unités est impair : le nombre n'est pas divisible par 2."
+						},
+						{
+							"answer": "3",
+							"label": "Critère de 9",
+							"message": "La somme des chiffres n'est pas un multiple de 9."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"${{n}}$ est divisible par $3$ et $5$."
+				]
+			},
+			"hint": "Pour $2$ et $5$, regarde le dernier chiffre ; pour $3$ et $9$, la somme des chiffres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "19",
+				"n": "114",
+				"u": "4",
+				"d": "1",
+				"c": "1",
+				"s": "6"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Critère de 5",
+			"variationIndex": 0,
+			"variables": {
+				"k": "19",
+				"n": "114",
+				"u": "4",
+				"d": "1",
+				"c": "1",
+				"s": "6"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre des unités n'est ni 0 ni 5."
+			}
+		},
+		{
+			"description": "Critère de 9",
+			"variationIndex": 0,
+			"variables": {
+				"k": "19",
+				"n": "114",
+				"u": "4",
+				"d": "1",
+				"c": "1",
+				"s": "6"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme des chiffres n'est pas un multiple de 9."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "225",
+				"u": "5",
+				"d": "2",
+				"c": "2",
+				"s": "9"
+			},
+			"answers": ["1;2;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Critère de 2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "225",
+				"u": "5",
+				"d": "2",
+				"c": "2",
+				"s": "9"
+			},
+			"answers": ["1;2;3;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre des unités est impair : le nombre n'est pas divisible par 2."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "14",
+				"n": "140",
+				"u": "0",
+				"d": "4",
+				"c": "1",
+				"s": "5"
+			},
+			"answers": ["0;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Critère de 3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "14",
+				"n": "140",
+				"u": "0",
+				"d": "4",
+				"c": "1",
+				"s": "5"
+			},
+			"answers": ["0;2;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme des chiffres n'est pas un multiple de 3."
+			}
+		},
+		{
+			"description": "Critère de 9",
+			"variationIndex": 2,
+			"variables": {
+				"k": "14",
+				"n": "140",
+				"u": "0",
+				"d": "4",
+				"c": "1",
+				"s": "5"
+			},
+			"answers": ["0;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme des chiffres n'est pas un multiple de 9."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "8",
+				"n": "144",
+				"u": "4",
+				"d": "4",
+				"c": "1",
+				"s": "9"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Critère de 5",
+			"variationIndex": 3,
+			"variables": {
+				"k": "8",
+				"n": "144",
+				"u": "4",
+				"d": "4",
+				"c": "1",
+				"s": "9"
+			},
+			"answers": ["0;1;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre des unités n'est ni 0 ni 5."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"k": "11",
+				"n": "165",
+				"u": "5",
+				"d": "6",
+				"c": "1",
+				"s": "12"
+			},
+			"answers": ["1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Critère de 2",
+			"variationIndex": 4,
+			"variables": {
+				"k": "11",
+				"n": "165",
+				"u": "5",
+				"d": "6",
+				"c": "1",
+				"s": "12"
+			},
+			"answers": ["1;2;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre des unités est impair : le nombre n'est pas divisible par 2."
+			}
+		},
+		{
+			"description": "Critère de 9",
+			"variationIndex": 4,
+			"variables": {
+				"k": "11",
+				"n": "165",
+				"u": "5",
+				"d": "6",
+				"c": "1",
+				"s": "12"
+			},
+			"answers": ["1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme des chiffres n'est pas un multiple de 9."
+			}
+		}
+	]
+}

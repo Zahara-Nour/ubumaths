@@ -1,0 +1,202 @@
+{
+	"id": "1c804f10-87f0-4f76-9a01-d23bca069f52",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-474"
+	},
+	"title": "Trouver l'expression d'une fonction affine avec sa droite : cas 3",
+	"description": "Axes qui ne sont pas gradués de 1 en 1.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -5 ; 5\ny: -60 ; 60\ngrille: 1 ; 10\nf(x) = ({{m}})*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D représentant une fonction affine f.\n```\n\nL'expression de $f$ est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "q",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "m",
+					"expression": "eval:10*k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:10*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}x{{p;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}x{{p;+}}",
+							"label": "Carreaux comptés",
+							"message": "Tu as compté les carreaux : lis les nombres écrits sur les axes."
+						},
+						{
+							"answer": "{{eval:-m}}x{{p;+}}",
+							"label": "Signe de m",
+							"message": "Regarde le sens de la droite : si elle monte, $m$ est positif ; si elle descend, $m$ est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe vertical au point $(0\\,;{{p}})$ : $p={{p}}$.",
+					"Quand $x$ augmente de $1$, $f(x)$ {{if:m>0|augmente|diminue}} de ${{eval:abs(m)}}$ : $m={{m}}$.",
+					"$f(x)={{m}}x{{p;+}}$"
+				]
+			},
+			"hint": "L'ordonnée du point où la droite coupe l'axe vertical donne $p$. Pour $m$, pars d'un point bien placé : de combien monte ou descend la droite quand tu avances ?"
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -25 ; 25\ny: -60 ; 60\ngrille: 5 ; 10\nf(x) = ({{m}})*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D représentant une fonction affine f.\n```\n\nL'expression de $f$ est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "q",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "m",
+					"expression": "eval:2*k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:10*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}x{{p;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}x{{p;+}}",
+							"label": "Carreaux comptés",
+							"message": "Tu as compté les carreaux : lis les nombres écrits sur les axes."
+						},
+						{
+							"answer": "{{eval:10*k}}x{{p;+}}",
+							"label": "Axe horizontal mal lu",
+							"message": "Un carreau vers la droite, ce n'est pas $1$ : lis les nombres écrits sur l'axe horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe vertical au point $(0\\,;{{p}})$ : $p={{p}}$.",
+					"Quand $x$ augmente de $5$, $f(x)$ {{if:m>0|augmente|diminue}} de ${{eval:abs(10*k)}}$ : $m=\\dfrac{ {{eval:10*k}} }{5}={{m}}$.",
+					"$f(x)={{m}}x{{p;+}}$"
+				]
+			},
+			"hint": "L'ordonnée du point où la droite coupe l'axe vertical donne $p$. Pour $m$, pars d'un point bien placé : de combien monte ou descend la droite quand tu avances ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"q": "1",
+				"m": "20",
+				"p": "10"
+			},
+			"answers": ["20x+10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carreaux comptés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"q": "1",
+				"m": "20",
+				"p": "10"
+			},
+			"answers": ["2x+10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les carreaux : lis les nombres écrits sur les axes."
+			}
+		},
+		{
+			"description": "Signe de m",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"q": "1",
+				"m": "20",
+				"p": "10"
+			},
+			"answers": ["-20x+10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la droite : si elle monte, $m$ est positif ; si elle descend, $m$ est négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2",
+				"q": "3",
+				"m": "-4",
+				"p": "30"
+			},
+			"answers": ["-4x+30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carreaux comptés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2",
+				"q": "3",
+				"m": "-4",
+				"p": "30"
+			},
+			"answers": ["-2x+30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les carreaux : lis les nombres écrits sur les axes."
+			}
+		},
+		{
+			"description": "Axe horizontal mal lu",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2",
+				"q": "3",
+				"m": "-4",
+				"p": "30"
+			},
+			"answers": ["-20x+30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carreau vers la droite, ce n'est pas $1$ : lis les nombres écrits sur l'axe horizontal."
+			}
+		}
+	]
+}

@@ -1,0 +1,61 @@
+{
+	"migration": "supabase/migrations/20261231000419_questions_tcomp_objectifs_logarithme_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "8ea51154-34f9-4522-b6e1-bbe7d043203d",
+			"title": "Trouver le nombre d'essais pour avoir au moins un succès",
+			"fichier": "tcomp-objectifs-logarithme-seuils/O11-nombre-d-essais.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["TCOMP-239"]
+		},
+		{
+			"id": "99db6bda-bb48-4300-9a8a-75a8a1b3cdcd",
+			"title": "Trouver la limite d'une fonction avec ln : cas 4",
+			"fichier": "tcomp-objectifs-logarithme-limites/O16d-limite-d-un-logarithme-compose.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limites usuelles",
+			"points": ["TCOMP-338"]
+		},
+		{
+			"id": "79c2469c-55a3-4ad2-8103-a7bb8ad4d782",
+			"title": "Dresser le tableau de variations complet d'une fonction avec ln : cas 4",
+			"fichier": "tcomp-objectifs-logarithme-etudier/O21d-tableau-complet-fonction-monotone.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TCOMP-230"]
+		},
+		{
+			"id": "5e884521-fe83-439f-b70a-2e11911fbad5",
+			"title": "Dresser le tableau de variations complet d'une fonction avec ln : cas 5",
+			"fichier": "tcomp-objectifs-logarithme-etudier/O21e-tableau-complet-fonction-qui-change-de-sens.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TCOMP-230"]
+		},
+		{
+			"id": "b44b6d6b-bf4d-4b8e-9c16-b94298b102f2",
+			"title": "Trouver le nombre de solutions de f(x) = k avec ln : cas 3",
+			"fichier": "tcomp-objectifs-logarithme-etudier/O22c-nombre-de-solutions-fonction-monotone.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TCOMP-233"]
+		},
+		{
+			"id": "b9ece38d-628d-4606-aa3e-03f8a2741877",
+			"title": "Trouver le nombre de solutions de f(x) = k avec ln : cas 4",
+			"fichier": "tcomp-objectifs-logarithme-etudier/O22d-nombre-de-solutions-sur-un-intervalle.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TCOMP-233"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

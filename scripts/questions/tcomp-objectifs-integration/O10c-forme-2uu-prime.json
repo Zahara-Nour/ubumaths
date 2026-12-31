@@ -1,0 +1,414 @@
+{
+	"id": "5438645b-ef3a-43af-9beb-6a053b72bbac",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > par une primitive",
+		"point": "TCOMP-276"
+	},
+	"title": "Calculer l'intégrale d'une fonction composée : cas 4",
+	"description": "Forme 2uu′, facteur à ajuster.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ {{n}} }{{if:a==1||{{if:a==-1|-|{{a}}}}}}x\\left(x^2+{{m}}\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2|3|5|6|8"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*((n^2+m)^2-m^2)/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*((n^2+m)^2-m^2)}}",
+							"label": "Facteur oublié",
+							"message": "Dérive ta primitive : tu ne retrouves pas la fonction. Ajuste le facteur."
+						},
+						{
+							"answer": "{{eval:a*((n^2+m)^2-m^2)/2}}",
+							"label": "Facteur 1/2 oublié",
+							"message": "Dérive ta primitive : tu ne retrouves pas la fonction. Ajuste le facteur."
+						},
+						{
+							"answer": "{{eval:a*(n^2+m)^2/4}}",
+							"label": "F(0) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+						},
+						{
+							"answer": "{{eval:a*n^2/2*(n^3/3+m*n)}}",
+							"label": "Produit des primitives",
+							"message": "Le produit de deux primitives n'est pas une primitive du produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2+{{m}}$ et $u'(x)=2x$, on reconnaît la forme $2uu'$, à un facteur près.",
+					"Une primitive de la fonction est $x\\mapsto {{if:a==1|\\dfrac{ \\left(x^2+{{m}}\\right)^2 }{ 4 }|{{eval:a/4}}\\left(x^2+{{m}}\\right)^2}}$.",
+					"L'intégrale est $\\left[{{if:a==1|\\dfrac{ \\left(x^2+{{m}}\\right)^2 }{ 4 }|{{eval:a/4}}\\left(x^2+{{m}}\\right)^2}}\\right]_{ 0 }^{ {{n}} }$.",
+					"Elle vaut ${{eval:a*(n^2+m)^2/4}}-{{eval:a*m^2/4}}$, c'est-à-dire ${{eval:a*((n^2+m)^2-m^2)/4}}$."
+				]
+			},
+			"hint": "Pose $u(x)=x^2+{{m}}$. Quel est $u'(x)$ ? Une primitive de $2uu'$ est $u^2$ : ajuste ensuite le facteur."
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ \\mathrm{e}^{ {{p}} } }\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln x }{ x }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*p^2/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*p^2}}",
+							"label": "Facteur oublié",
+							"message": "Dérive ta primitive : tu ne retrouves pas la fonction. Ajuste le facteur."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:a*p}} }{ \\mathrm{e}^{ {{p}} } }",
+							"label": "Fonction au lieu de sa primitive",
+							"message": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\ln x$ et $u'(x)=\\dfrac{1}{x}$, on reconnaît la forme $2uu'$, à un facteur près.",
+					"Une primitive de la fonction est $x\\mapsto \\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\left(\\ln x\\right)^2 }{ 2 }$.",
+					"L'intégrale est $\\left[\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\left(\\ln x\\right)^2 }{ 2 }\\right]_{ 1 }^{ \\mathrm{e}^{ {{p}} } }$.",
+					"Elle vaut ${{eval:a*p^2/2}}$."
+				]
+			},
+			"hint": "Pose $u(x)=\\ln x$. Quel est $u'(x)$ ? Une primitive de $2uu'$ est $u^2$ : ajuste ensuite le facteur."
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }\\dfrac{ \\ln x+{{m}} }{ x }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{eval:2*m+1}} }{ 2 }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*m+1}}",
+							"label": "Facteur oublié",
+							"message": "Dérive ta primitive : tu ne retrouves pas la fonction. Ajuste le facteur."
+						},
+						{
+							"answer": "{{eval:(m+1)^2/2}}",
+							"label": "F(1) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:m+1}} }{ \\mathrm{e} }-{{m}}",
+							"label": "Fonction au lieu de sa primitive",
+							"message": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\ln x+{{m}}$ et $u'(x)=\\dfrac{1}{x}$, on reconnaît la forme $2uu'$, à un facteur près.",
+					"Une primitive de la fonction est $x\\mapsto \\dfrac{ \\left(\\ln x+{{m}}\\right)^2 }{ 2 }$.",
+					"L'intégrale est $\\left[\\dfrac{ \\left(\\ln x+{{m}}\\right)^2 }{ 2 }\\right]_{ 1 }^{ \\mathrm{e} }$.",
+					"Elle vaut $\\dfrac{ {{eval:(m+1)^2}} }{ 2 }-\\dfrac{ {{eval:m^2}} }{ 2 }$, c'est-à-dire $\\dfrac{ {{eval:2*m+1}} }{ 2 }$."
+				]
+			},
+			"hint": "Pose $u(x)=\\ln x+{{m}}$. Quel est $u'(x)$ ? Une primitive de $2uu'$ est $u^2$ : ajuste ensuite le facteur."
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ 1 }\\mathrm{e}^{ x }\\left(\\mathrm{e}^{ x }+{{m}}\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ \\left(\\mathrm{e}+{{m}}\\right)^2-{{eval:(m+1)^2}} }{ 2 }",
+					"expectedErrors": [
+						{
+							"answer": "\\left(\\mathrm{e}+{{m}}\\right)^2-{{eval:(m+1)^2}}",
+							"label": "Facteur oublié",
+							"message": "Dérive ta primitive : tu ne retrouves pas la fonction. Ajuste le facteur."
+						},
+						{
+							"answer": "\\dfrac{ \\left(\\mathrm{e}+{{m}}\\right)^2-{{eval:m^2}} }{ 2 }",
+							"label": "e⁰ = 0",
+							"message": "$\\mathrm{e}^0=1$ : en $0$, $u$ vaut ${{eval:m+1}}$."
+						},
+						{
+							"answer": "\\dfrac{ \\left(\\mathrm{e}+{{m}}\\right)^2 }{ 2 }",
+							"label": "F(0) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\mathrm{e}^{ x }+{{m}}$ et $u'(x)=\\mathrm{e}^{ x }$, on reconnaît la forme $2uu'$, à un facteur près.",
+					"Une primitive de la fonction est $x\\mapsto \\dfrac{ \\left(\\mathrm{e}^{ x }+{{m}}\\right)^2 }{ 2 }$.",
+					"L'intégrale est $\\left[\\dfrac{ \\left(\\mathrm{e}^{ x }+{{m}}\\right)^2 }{ 2 }\\right]_{ 0 }^{ 1 }$.",
+					"Elle vaut $\\dfrac{ \\left(\\mathrm{e}+{{m}}\\right)^2 }{ 2 }-\\dfrac{ {{eval:m+1}}^2 }{ 2 }$, c'est-à-dire $\\dfrac{ \\left(\\mathrm{e}+{{m}}\\right)^2-{{eval:(m+1)^2}} }{ 2 }$."
+				]
+			},
+			"hint": "Pose $u(x)=\\mathrm{e}^{ x }+{{m}}$. Quel est $u'(x)$ ? Une primitive de $2uu'$ est $u^2$ : ajuste ensuite le facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"n": "1"
+			},
+			"answers": ["\\frac{15}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"n": "1"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta primitive : tu ne retrouves pas la fonction. Ajuste le facteur."
+			}
+		},
+		{
+			"description": "Facteur 1/2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"n": "1"
+			},
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta primitive : tu ne retrouves pas la fonction. Ajuste le facteur."
+			}
+		},
+		{
+			"description": "F(0) oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"n": "1"
+			},
+			"answers": ["\\frac{27}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "Produit des primitives",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"n": "1"
+			},
+			"answers": ["\\frac{7}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit de deux primitives n'est pas une primitive du produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta primitive : tu ne retrouves pas la fonction. Ajuste le facteur."
+			}
+		},
+		{
+			"description": "Fonction au lieu de sa primitive",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "2"
+			},
+			"answers": ["\\dfrac{ 6 }{ \\mathrm{e}^{ 2 } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\dfrac{ 7 }{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta primitive : tu ne retrouves pas la fonction. Ajuste le facteur."
+			}
+		},
+		{
+			"description": "F(1) oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "Fonction au lieu de sa primitive",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\dfrac{ 4 }{ \\mathrm{e} }-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\dfrac{ \\left(\\mathrm{e}+2\\right)^2-9 }{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\left(\\mathrm{e}+2\\right)^2-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta primitive : tu ne retrouves pas la fonction. Ajuste le facteur."
+			}
+		},
+		{
+			"description": "e⁰ = 0",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\dfrac{ \\left(\\mathrm{e}+2\\right)^2-4 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^0=1$ : en $0$, $u$ vaut $3$."
+			}
+		},
+		{
+			"description": "F(0) oublié",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\dfrac{ \\left(\\mathrm{e}+2\\right)^2 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "forme développée",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\dfrac{\\mathrm{e}^2}{2}+2\\mathrm{e}-\\dfrac{5}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

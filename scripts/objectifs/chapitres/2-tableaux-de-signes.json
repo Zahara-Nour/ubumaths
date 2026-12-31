@@ -1,0 +1,631 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Résoudre en étudiant le signe : les tableaux de signes",
+		"id": "c68283e0-744f-4f6a-8db3-6f38ce7b080f"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "8b8c25f9-8ff0-417c-a624-436e194ffd73",
+			"titre": "2nde · Signe de mx + p · Applications"
+		},
+		{
+			"id": "ff6083ca-8173-4297-adf9-ddd7ffbdc38a",
+			"titre": "2nde · Signe d'un produit · Applications"
+		},
+		{
+			"id": "200e1500-1e3a-412a-a89b-644e89359a7b",
+			"titre": "2nde · Signe d'un quotient · Applications"
+		},
+		{
+			"id": "48977039-3dda-46f5-94fa-287654d60b41",
+			"titre": "2nde · Équations et inéquations produit · Applications"
+		},
+		{
+			"id": "bcc12439-d5b3-4e60-9387-6ec5fb550f9f",
+			"titre": "2nde · Équations et inéquations produit · Problèmes"
+		},
+		{
+			"id": "0fb96228-862e-483b-8c1a-7c1af782e6a7",
+			"titre": "2nde · Inéquations quotient · Applications"
+		},
+		{
+			"id": "69f9740a-397a-4753-bd84-d4145cbaf7ed",
+			"titre": "2nde · Inéquations quotient · Problèmes"
+		},
+		{
+			"id": "b014026f-3ae6-4b98-bdc9-0ac47deafaa2",
+			"titre": "2nde · Équation quotient · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Dresser le tableau de signes d'une expression comme −2x + 6",
+			"group_name": "Dresser un tableau de signes",
+			"entrainer": [
+				{
+					"templateId": "0f673c27-9814-445f-9643-97c5fab9ce5b",
+					"modele": "Tableau de signes d'une expression du premier degré"
+				},
+				{
+					"templateId": "22633ea2-cc82-4192-80b1-62ad7424b501",
+					"modele": "Dresser le tableau de signes d'une expression du premier degré : cas 1"
+				},
+				{
+					"templateId": "bf68d833-d561-4bd9-927f-635ff1b5a2db",
+					"modele": "Dresser le tableau de signes d'une expression du premier degré : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "22633ea2-cc82-4192-80b1-62ad7424b501",
+					"modele": "Dresser le tableau de signes d'une expression du premier degré : cas 1"
+				},
+				{
+					"templateId": "bf68d833-d561-4bd9-927f-635ff1b5a2db",
+					"modele": "Dresser le tableau de signes d'une expression du premier degré : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner le signe d'un produit ou d'un quotient pour une valeur de x",
+			"group_name": "Dresser un tableau de signes",
+			"entrainer": [
+				{
+					"templateId": "6bb5ff09-34ba-401b-a7d5-8edb76d9dee0",
+					"modele": "Signe d'un produit, sans tableau"
+				},
+				{
+					"templateId": "80826238-a393-4840-b6be-b115dbfae8d7",
+					"modele": "Signe d'un quotient, sans tableau"
+				},
+				{
+					"templateId": "c5f23db6-c8f0-4d26-9856-a48bfc0bdad5",
+					"modele": "Donner le signe d'un produit ou d'un quotient pour une valeur de x : cas 1"
+				},
+				{
+					"templateId": "52fc84de-7a28-441d-b126-8165eadd6062",
+					"modele": "Donner le signe d'un produit ou d'un quotient pour une valeur de x : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c5f23db6-c8f0-4d26-9856-a48bfc0bdad5",
+					"modele": "Donner le signe d'un produit ou d'un quotient pour une valeur de x : cas 1"
+				},
+				{
+					"templateId": "52fc84de-7a28-441d-b126-8165eadd6062",
+					"modele": "Donner le signe d'un produit ou d'un quotient pour une valeur de x : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de signes d'un produit comme (2x − 4)(x + 3)",
+			"group_name": "Dresser un tableau de signes",
+			"entrainer": [
+				{
+					"templateId": "f0163416-0610-49cc-bf2d-83db744dbf43",
+					"modele": "Tableau de signes d'un produit"
+				},
+				{
+					"templateId": "8a86a556-208f-493b-973d-e5dac0aee5c9",
+					"modele": "Dresser le tableau de signes d'un produit : cas 1"
+				},
+				{
+					"templateId": "e0d75ac5-11d1-4b25-be99-4b33c0481046",
+					"modele": "Dresser le tableau de signes d'un produit : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8a86a556-208f-493b-973d-e5dac0aee5c9",
+					"modele": "Dresser le tableau de signes d'un produit : cas 1"
+				},
+				{
+					"templateId": "e0d75ac5-11d1-4b25-be99-4b33c0481046",
+					"modele": "Dresser le tableau de signes d'un produit : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de signes d'un produit comme −3(x − 2)(x + 1) ou (x − 1)²(x + 4)",
+			"group_name": "Dresser un tableau de signes",
+			"entrainer": [
+				{
+					"templateId": "f0163416-0610-49cc-bf2d-83db744dbf43",
+					"modele": "Tableau de signes d'un produit"
+				},
+				{
+					"templateId": "45f1e162-26b8-4a72-b249-548b6b5c5dc1",
+					"modele": "Dresser le tableau de signes d'un produit de trois facteurs : cas 1"
+				},
+				{
+					"templateId": "0b1a38ef-0592-41e1-80fd-4489ce1979a0",
+					"modele": "Dresser le tableau de signes d'un produit de trois facteurs : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "45f1e162-26b8-4a72-b249-548b6b5c5dc1",
+					"modele": "Dresser le tableau de signes d'un produit de trois facteurs : cas 1"
+				},
+				{
+					"templateId": "0b1a38ef-0592-41e1-80fd-4489ce1979a0",
+					"modele": "Dresser le tableau de signes d'un produit de trois facteurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Factoriser une expression comme x² − 4 ou 2x² − 6x pour dresser son tableau de signes",
+			"group_name": "Dresser un tableau de signes",
+			"entrainer": [
+				{
+					"templateId": "cb5d24e6-4f78-437b-aae5-74398d51e00a",
+					"modele": "Factoriser le plus possible : cas 1"
+				},
+				{
+					"templateId": "0b5105fa-5ac7-4b21-ac5f-a2fecd3b0700",
+					"modele": "Factoriser le plus possible : cas 3"
+				},
+				{
+					"templateId": "927fa56a-e002-4476-89cc-46b55b6c5261",
+					"modele": "Factoriser pour dresser un tableau de signes : cas 1"
+				},
+				{
+					"templateId": "7e83f1d4-994a-4fec-9c10-723f07305723",
+					"modele": "Factoriser pour dresser un tableau de signes : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "927fa56a-e002-4476-89cc-46b55b6c5261",
+					"modele": "Factoriser pour dresser un tableau de signes : cas 1"
+				},
+				{
+					"templateId": "7e83f1d4-994a-4fec-9c10-723f07305723",
+					"modele": "Factoriser pour dresser un tableau de signes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de signes d'un quotient comme (2x − 4)/(x + 3)",
+			"group_name": "Dresser un tableau de signes",
+			"entrainer": [
+				{
+					"templateId": "9c7ab1c7-d3f3-4c78-96f4-c14e5a657574",
+					"modele": "Tableau de signes d'un quotient"
+				},
+				{
+					"templateId": "419520a7-db82-4d2a-8a3a-c5809fdc9a30",
+					"modele": "Dresser le tableau de signes d'un quotient : cas 1"
+				},
+				{
+					"templateId": "39092ca3-9c14-416c-a9d9-be676bf4e25a",
+					"modele": "Dresser le tableau de signes d'un quotient : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "419520a7-db82-4d2a-8a3a-c5809fdc9a30",
+					"modele": "Dresser le tableau de signes d'un quotient : cas 1"
+				},
+				{
+					"templateId": "39092ca3-9c14-416c-a9d9-be676bf4e25a",
+					"modele": "Dresser le tableau de signes d'un quotient : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver l'expression qui correspond à un tableau de signes",
+			"group_name": "Dresser un tableau de signes",
+			"entrainer": [
+				{
+					"templateId": "0f673c27-9814-445f-9643-97c5fab9ce5b",
+					"modele": "Tableau de signes d'une expression du premier degré"
+				},
+				{
+					"templateId": "04ef804e-dd99-4049-911a-198d61d44483",
+					"modele": "Retrouver l'expression qui correspond à un tableau de signes : cas 1"
+				},
+				{
+					"templateId": "1944eb70-0df5-4cdc-bea4-e68f637ae36b",
+					"modele": "Retrouver l'expression qui correspond à un tableau de signes : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "04ef804e-dd99-4049-911a-198d61d44483",
+					"modele": "Retrouver l'expression qui correspond à un tableau de signes : cas 1"
+				},
+				{
+					"templateId": "1944eb70-0df5-4cdc-bea4-e68f637ae36b",
+					"modele": "Retrouver l'expression qui correspond à un tableau de signes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire dans un tableau de signes les solutions d'une équation ou d'une inéquation",
+			"group_name": "Inéquations avec un produit",
+			"entrainer": [
+				{
+					"templateId": "2a7201af-2af9-4672-bc9e-aefbc2aeece1",
+					"modele": "Méthode : lire les solutions dans un tableau de signes"
+				},
+				{
+					"templateId": "d80a7d42-d377-415e-b5b1-5fc0a0b01b5a",
+					"modele": "Résoudre A(x) = 0 avec un tableau de signes"
+				},
+				{
+					"templateId": "284bc012-619b-4692-b0b0-6a26097ca326",
+					"modele": "Résoudre B(x) = 0 avec un tableau de signes (quotient)"
+				},
+				{
+					"templateId": "4e309a58-8a07-48ac-8511-f32a42d4360e",
+					"modele": "Lire les solutions dans un tableau de signes : cas 1"
+				},
+				{
+					"templateId": "77ee8bf8-2a6a-4a57-834b-d6031d1ab08f",
+					"modele": "Lire les solutions dans un tableau de signes : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4e309a58-8a07-48ac-8511-f32a42d4360e",
+					"modele": "Lire les solutions dans un tableau de signes : cas 1"
+				},
+				{
+					"templateId": "77ee8bf8-2a6a-4a57-834b-d6031d1ab08f",
+					"modele": "Lire les solutions dans un tableau de signes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation comme (2x − 4)(x + 3) > 0",
+			"group_name": "Inéquations avec un produit",
+			"entrainer": [
+				{
+					"templateId": "71174c9c-2ab7-4829-9f0f-d8e81e2eb7a8",
+					"modele": "Résoudre A(x) > 0 avec un tableau de signes"
+				},
+				{
+					"templateId": "ca9ada6d-13bd-4e49-ab36-489cbc492e26",
+					"modele": "Résoudre une inéquation produit : cas 1"
+				},
+				{
+					"templateId": "31bcbd6d-e037-42a7-a1f7-be5ea2615ac3",
+					"modele": "Résoudre une inéquation produit : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ca9ada6d-13bd-4e49-ab36-489cbc492e26",
+					"modele": "Résoudre une inéquation produit : cas 1"
+				},
+				{
+					"templateId": "31bcbd6d-e037-42a7-a1f7-be5ea2615ac3",
+					"modele": "Résoudre une inéquation produit : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation comme (x − 1)²(x + 4) ⩽ 0 ou x(x − 2)(x + 5) > 0",
+			"group_name": "Inéquations avec un produit",
+			"entrainer": [
+				{
+					"templateId": "71174c9c-2ab7-4829-9f0f-d8e81e2eb7a8",
+					"modele": "Résoudre A(x) > 0 avec un tableau de signes"
+				},
+				{
+					"templateId": "775d2f03-05b4-44bb-8870-2a932bdeec72",
+					"modele": "Résoudre une inéquation avec un carré ou trois facteurs : cas 1"
+				},
+				{
+					"templateId": "4843464c-d747-4fe0-a61b-a0aa9f9cce84",
+					"modele": "Résoudre une inéquation avec un carré ou trois facteurs : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "775d2f03-05b4-44bb-8870-2a932bdeec72",
+					"modele": "Résoudre une inéquation avec un carré ou trois facteurs : cas 1"
+				},
+				{
+					"templateId": "4843464c-d747-4fe0-a61b-a0aa9f9cce84",
+					"modele": "Résoudre une inéquation avec un carré ou trois facteurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation comme x² > 3x, en se ramenant à un produit",
+			"group_name": "Inéquations avec un produit",
+			"entrainer": [
+				{
+					"templateId": "5e610a7e-3e96-40ca-85cf-6793310420ec",
+					"modele": "Résoudre en factorisant : cas 1"
+				},
+				{
+					"templateId": "0ebf2e70-219c-452d-9a8b-0a8dd5bc84b4",
+					"modele": "Résoudre en factorisant : cas 2"
+				},
+				{
+					"templateId": "09857a23-396a-4881-aadf-c723b3d6b11e",
+					"modele": "Résoudre une inéquation en factorisant : cas 1"
+				},
+				{
+					"templateId": "4642029c-51ad-4999-be1d-89e927e29ed7",
+					"modele": "Résoudre une inéquation en factorisant : cas 2"
+				},
+				{
+					"templateId": "2933b207-49fd-47ba-b97d-e60773c5f3f8",
+					"modele": "Résoudre une inéquation en factorisant : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "09857a23-396a-4881-aadf-c723b3d6b11e",
+					"modele": "Résoudre une inéquation en factorisant : cas 1"
+				},
+				{
+					"templateId": "4642029c-51ad-4999-be1d-89e927e29ed7",
+					"modele": "Résoudre une inéquation en factorisant : cas 2"
+				},
+				{
+					"templateId": "2933b207-49fd-47ba-b97d-e60773c5f3f8",
+					"modele": "Résoudre une inéquation en factorisant : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème avec une inéquation produit",
+			"group_name": "Inéquations avec un produit",
+			"entrainer": [
+				{
+					"templateId": "cc5b27a9-53f2-4856-86c3-4f90f1e57b8d",
+					"modele": "Problème : quand un produit est-il positif ?"
+				},
+				{
+					"templateId": "93f8e761-980b-4a8b-ab4f-e25580c5b02d",
+					"modele": "Résoudre un problème avec une inéquation à factoriser"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cc5b27a9-53f2-4856-86c3-4f90f1e57b8d",
+					"modele": "Problème : quand un produit est-il positif ?"
+				},
+				{
+					"templateId": "93f8e761-980b-4a8b-ab4f-e25580c5b02d",
+					"modele": "Résoudre un problème avec une inéquation à factoriser"
+				}
+			]
+		},
+		{
+			"content": "Trouver les valeurs interdites d'un quotient",
+			"group_name": "Équations et inéquations avec un quotient",
+			"entrainer": [
+				{
+					"templateId": "9723b1e4-ff05-4b08-961a-5207bc879cce",
+					"modele": "Ensemble de définition d'un quotient"
+				},
+				{
+					"templateId": "9c2d6688-9650-4614-af11-e36c98fa5dbb",
+					"modele": "Valeurs interdites d'un quotient : cas 1"
+				},
+				{
+					"templateId": "584a0f72-6a98-4f05-92f7-10b99756d148",
+					"modele": "Valeurs interdites d'un quotient : cas 2"
+				},
+				{
+					"templateId": "02facc0a-fe0e-427f-8ea7-200f2c0fed88",
+					"modele": "Valeurs interdites d'un quotient : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9c2d6688-9650-4614-af11-e36c98fa5dbb",
+					"modele": "Valeurs interdites d'un quotient : cas 1"
+				},
+				{
+					"templateId": "584a0f72-6a98-4f05-92f7-10b99756d148",
+					"modele": "Valeurs interdites d'un quotient : cas 2"
+				},
+				{
+					"templateId": "02facc0a-fe0e-427f-8ea7-200f2c0fed88",
+					"modele": "Valeurs interdites d'un quotient : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation comme (x + 4)/(x − 2) = 0",
+			"group_name": "Équations et inéquations avec un quotient",
+			"entrainer": [
+				{
+					"templateId": "9ed8c72e-60b7-4960-bbbc-fa766f11fd66",
+					"modele": "Résoudre une équation quotient"
+				},
+				{
+					"templateId": "717ad142-d36a-4ad8-afeb-1f89e34b770c",
+					"modele": "Méthode : équation quotient, quelle démarche ?"
+				},
+				{
+					"templateId": "a4666289-25e6-4b49-ba65-a0f2bcaf043c",
+					"modele": "Résoudre une équation avec un quotient nul : cas 1"
+				},
+				{
+					"templateId": "6ab55c33-168d-428c-aa77-c82369eedb62",
+					"modele": "Résoudre une équation avec un quotient nul : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a4666289-25e6-4b49-ba65-a0f2bcaf043c",
+					"modele": "Résoudre une équation avec un quotient nul : cas 1"
+				},
+				{
+					"templateId": "6ab55c33-168d-428c-aa77-c82369eedb62",
+					"modele": "Résoudre une équation avec un quotient nul : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation comme (2x + 1)/(x − 3) = 5",
+			"group_name": "Équations et inéquations avec un quotient",
+			"entrainer": [
+				{
+					"templateId": "9ed8c72e-60b7-4960-bbbc-fa766f11fd66",
+					"modele": "Résoudre une équation quotient"
+				},
+				{
+					"templateId": "717ad142-d36a-4ad8-afeb-1f89e34b770c",
+					"modele": "Méthode : équation quotient, quelle démarche ?"
+				},
+				{
+					"templateId": "1e18fa87-3940-4802-9141-10168e4e0bf2",
+					"modele": "Résoudre une équation avec un quotient : cas 1"
+				},
+				{
+					"templateId": "5e6540b4-9cb3-46ce-a781-9987309ed64b",
+					"modele": "Résoudre une équation avec un quotient : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1e18fa87-3940-4802-9141-10168e4e0bf2",
+					"modele": "Résoudre une équation avec un quotient : cas 1"
+				},
+				{
+					"templateId": "5e6540b4-9cb3-46ce-a781-9987309ed64b",
+					"modele": "Résoudre une équation avec un quotient : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation comme (2x − 6)/(x + 1) ⩾ 0",
+			"group_name": "Équations et inéquations avec un quotient",
+			"entrainer": [
+				{
+					"templateId": "118c4696-2486-4ab8-9012-e27ab1986e50",
+					"modele": "Résoudre B(x) > 0 avec un tableau de signes (quotient)"
+				},
+				{
+					"templateId": "68106624-7a7e-4616-8b75-2a33eb7c8858",
+					"modele": "Résoudre une inéquation quotient : cas 1"
+				},
+				{
+					"templateId": "d3101300-896f-4dee-b3c7-56e09c4fd58b",
+					"modele": "Résoudre une inéquation quotient : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "68106624-7a7e-4616-8b75-2a33eb7c8858",
+					"modele": "Résoudre une inéquation quotient : cas 1"
+				},
+				{
+					"templateId": "d3101300-896f-4dee-b3c7-56e09c4fd58b",
+					"modele": "Résoudre une inéquation quotient : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation comme (x + 5)/(x − 1) ⩽ 2",
+			"group_name": "Équations et inéquations avec un quotient",
+			"entrainer": [
+				{
+					"templateId": "3e94dee8-bf84-4645-8b9a-83b7ac50190e",
+					"modele": "Méthode : inéquation quotient, les étapes"
+				},
+				{
+					"templateId": "ac9b5d46-a70e-4e44-aeaa-29a2ab37ff6b",
+					"modele": "Résoudre une inéquation avec un quotient et un nombre : cas 1"
+				},
+				{
+					"templateId": "601c3e76-951a-4143-9520-97f3a24ee4ed",
+					"modele": "Résoudre une inéquation avec un quotient et un nombre : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ac9b5d46-a70e-4e44-aeaa-29a2ab37ff6b",
+					"modele": "Résoudre une inéquation avec un quotient et un nombre : cas 1"
+				},
+				{
+					"templateId": "601c3e76-951a-4143-9520-97f3a24ee4ed",
+					"modele": "Résoudre une inéquation avec un quotient et un nombre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème avec une inéquation quotient",
+			"group_name": "Équations et inéquations avec un quotient",
+			"entrainer": [
+				{
+					"templateId": "d982e7d4-5c5b-4711-ac61-56ad0dec7e58",
+					"modele": "Problème : un quotient en situation"
+				},
+				{
+					"templateId": "e658bd47-f0b3-4e3f-bc93-ea23fa63c1bc",
+					"modele": "Résoudre un problème avec une inéquation quotient à écrire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d982e7d4-5c5b-4711-ac61-56ad0dec7e58",
+					"modele": "Problème : un quotient en situation"
+				},
+				{
+					"templateId": "e658bd47-f0b3-4e3f-bc93-ea23fa63c1bc",
+					"modele": "Résoudre un problème avec une inéquation quotient à écrire"
+				}
+			]
+		},
+		{
+			"content": "Choisir la première étape pour résoudre une équation ou une inéquation",
+			"group_name": "Équations et inéquations avec un quotient",
+			"entrainer": [
+				{
+					"templateId": "549b656e-fcfd-4343-9315-84b4b10751e6",
+					"modele": "Méthode : étudier le signe d'une expression, par quoi commencer ?"
+				},
+				{
+					"templateId": "717ad142-d36a-4ad8-afeb-1f89e34b770c",
+					"modele": "Méthode : équation quotient, quelle démarche ?"
+				},
+				{
+					"templateId": "40a67d9b-1bf7-4dcd-b5fa-4d389ae2a395",
+					"modele": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 1"
+				},
+				{
+					"templateId": "c8b43429-0c6f-4eff-ad91-2f5f11843878",
+					"modele": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 2"
+				},
+				{
+					"templateId": "008a45e4-8b6e-404f-a8b5-43b3c0463f9d",
+					"modele": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 3"
+				},
+				{
+					"templateId": "9ecda0a1-f95f-4aa9-bfc9-2d86410a5d9e",
+					"modele": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 4"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "40a67d9b-1bf7-4dcd-b5fa-4d389ae2a395",
+					"modele": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 1"
+				},
+				{
+					"templateId": "c8b43429-0c6f-4eff-ad91-2f5f11843878",
+					"modele": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 2"
+				},
+				{
+					"templateId": "008a45e4-8b6e-404f-a8b5-43b3c0463f9d",
+					"modele": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 3"
+				},
+				{
+					"templateId": "9ecda0a1-f95f-4aa9-bfc9-2d86410a5d9e",
+					"modele": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 4"
+				}
+			]
+		}
+	]
+}

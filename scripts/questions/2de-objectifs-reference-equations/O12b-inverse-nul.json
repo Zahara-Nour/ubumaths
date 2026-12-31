@@ -1,0 +1,152 @@
+{
+	"id": "6bd83db4-9617-4d89-8f5c-41aedb7b82c7",
+	"rangement": {
+		"noeud": "Fonctions > Fonction inverse > 1/x = k, 1/x < k",
+		"point": "2-464"
+	},
+	"title": "Résoudre 1/x = k : cas 2",
+	"description": "k = 0 : aucune solution.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{1}{x}=0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "0",
+							"message": "0 n'a pas d'inverse : on ne peut pas diviser par 0."
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ 0 \\}",
+							"label": "Tous les réels non nuls",
+							"message": "Essaie avec x = 1 : le quotient est-il égal à 0 ?"
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient est nul seulement si son numérateur est nul. Ici, le numérateur ne l'est pas.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "À quelle condition un quotient est-il égal à $0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}} }{x}=0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "0",
+							"message": "0 n'a pas d'inverse : on ne peut pas diviser par 0."
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ 0 \\}",
+							"label": "Tous les réels non nuls",
+							"message": "Essaie avec x = 1 : le quotient est-il égal à 0 ?"
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient est nul seulement si son numérateur est nul. Ici, le numérateur ne l'est pas.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "À quelle condition un quotient est-il égal à $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 n'a pas d'inverse : on ne peut pas diviser par 0."
+			}
+		},
+		{
+			"description": "Tous les réels non nuls",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\mathbb{R}\\setminus\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 1 : le quotient est-il égal à 0 ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 n'a pas d'inverse : on ne peut pas diviser par 0."
+			}
+		},
+		{
+			"description": "Tous les réels non nuls",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 1 : le quotient est-il égal à 0 ?"
+			}
+		}
+	]
+}

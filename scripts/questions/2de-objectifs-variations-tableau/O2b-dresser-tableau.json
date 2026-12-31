@@ -1,0 +1,650 @@
+{
+	"id": "6b6d9098-c001-4954-aa03-e67e7acbd3ea",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-349"
+	},
+	"title": "Dresser un tableau de variations avec la courbe : cas 2",
+	"description": "Deux changements de sens, tout à remplir.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$, définie sur $\\left[{{a}}\\,;{{d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,a-1)}} ; {{eval:max(1,d+1)}}\ny: {{eval:min(-1,min(p,q,r,t)-1)}} ; {{eval:max(1,max(p,q,r,t)+1)}}\ngrille: 1 ; 1\nf(x) = {{p}}+({{eval:(q)-(p)}})*(2*((abs(x-({{a}}))-abs(x-({{b}}))+{{eval:(b)-(a)}})/{{eval:2*((b)-(a))}})-((abs(x-({{a}}))-abs(x-({{b}}))+{{eval:(b)-(a)}})/{{eval:2*((b)-(a))}})^2)+({{eval:(r)-(q)}})*(3*((abs(x-({{b}}))-abs(x-({{c}}))+{{eval:(c)-(b)}})/{{eval:2*((c)-(b))}})^2-2*((abs(x-({{b}}))-abs(x-({{c}}))+{{eval:(c)-(b)}})/{{eval:2*((c)-(b))}})^3)+({{eval:(t)-(r)}})*((abs(x-({{c}}))-abs(x-({{d}}))+{{eval:(d)-(c)}})/{{eval:2*((d)-(c))}})^2 sur [{{a}} ; {{d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nComplète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, ?{{b}}, ?{{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: ?{{p}}, bottom\n  {{b}}: ?{{q}}, top\n  {{c}}: ?{{r}}, bottom\n  {{d}}: ?{{t}}, top\n  {{a}},{{b}}: ?flèche\n  {{b}},{{c}}: ?flèche\n  {{c}},{{d}}: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q-u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q-w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r+z"
+				}
+			],
+			"conditions": ["a != p", "b != q", "c != r", "d != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Ordonnée au lieu de l'abscisse",
+							"message": "Tu as lu l'ordonnée du point : sur la ligne de $x$, on écrit son abscisse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordonnée au lieu de l'abscisse",
+							"message": "Tu as lu l'ordonnée du point : sur la ligne de $x$, on écrit son abscisse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Abscisse au lieu de l'ordonnée",
+							"message": "Tu as lu l'abscisse du point : sur la ligne de $f(x)$, on écrit son ordonnée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Abscisse au lieu de l'ordonnée",
+							"message": "Tu as lu l'abscisse du point : sur la ligne de $f(x)$, on écrit son ordonnée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Abscisse au lieu de l'ordonnée",
+							"message": "Tu as lu l'abscisse du point : sur la ligne de $f(x)$, on écrit son ordonnée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Abscisse au lieu de l'ordonnée",
+							"message": "Tu as lu l'abscisse du point : sur la ligne de $f(x)$, on écrit son ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe change de sens aux abscisses ${{b}}$ et ${{c}}$.",
+					"On lit : $f({{a}})={{p}}$, $f({{b}})={{q}}$, $f({{c}})={{r}}$, $f({{d}})={{t}}$.",
+					"```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```"
+				]
+			},
+			"hint": "Repère d'abord les abscisses où la courbe change de sens, puis lis l'ordonnée de chaque point du tableau."
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$, définie sur $\\left[{{a}}\\,;{{d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,a-1)}} ; {{eval:max(1,d+1)}}\ny: {{eval:min(-1,min(p,q,r,t)-1)}} ; {{eval:max(1,max(p,q,r,t)+1)}}\ngrille: 1 ; 1\nf(x) = {{p}}+({{eval:(q)-(p)}})*(2*((abs(x-({{a}}))-abs(x-({{b}}))+{{eval:(b)-(a)}})/{{eval:2*((b)-(a))}})-((abs(x-({{a}}))-abs(x-({{b}}))+{{eval:(b)-(a)}})/{{eval:2*((b)-(a))}})^2)+({{eval:(r)-(q)}})*(3*((abs(x-({{b}}))-abs(x-({{c}}))+{{eval:(c)-(b)}})/{{eval:2*((c)-(b))}})^2-2*((abs(x-({{b}}))-abs(x-({{c}}))+{{eval:(c)-(b)}})/{{eval:2*((c)-(b))}})^3)+({{eval:(t)-(r)}})*((abs(x-({{c}}))-abs(x-({{d}}))+{{eval:(d)-(c)}})/{{eval:2*((d)-(c))}})^2 sur [{{a}} ; {{d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nComplète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, ?{{b}}, ?{{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: ?{{p}}, top\n  {{b}}: ?{{q}}, bottom\n  {{c}}: ?{{r}}, top\n  {{d}}: ?{{t}}, bottom\n  {{a}},{{b}}: ?flèche\n  {{b}},{{c}}: ?flèche\n  {{c}},{{d}}: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r-z"
+				}
+			],
+			"conditions": ["a != p", "b != q", "c != r", "d != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Ordonnée au lieu de l'abscisse",
+							"message": "Tu as lu l'ordonnée du point : sur la ligne de $x$, on écrit son abscisse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordonnée au lieu de l'abscisse",
+							"message": "Tu as lu l'ordonnée du point : sur la ligne de $x$, on écrit son abscisse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Abscisse au lieu de l'ordonnée",
+							"message": "Tu as lu l'abscisse du point : sur la ligne de $f(x)$, on écrit son ordonnée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Abscisse au lieu de l'ordonnée",
+							"message": "Tu as lu l'abscisse du point : sur la ligne de $f(x)$, on écrit son ordonnée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Abscisse au lieu de l'ordonnée",
+							"message": "Tu as lu l'abscisse du point : sur la ligne de $f(x)$, on écrit son ordonnée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Abscisse au lieu de l'ordonnée",
+							"message": "Tu as lu l'abscisse du point : sur la ligne de $f(x)$, on écrit son ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe change de sens aux abscisses ${{b}}$ et ${{c}}$.",
+					"On lit : $f({{a}})={{p}}$, $f({{b}})={{q}}$, $f({{c}})={{r}}$, $f({{d}})={{t}}$.",
+					"```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```"
+				]
+			},
+			"hint": "Repère d'abord les abscisses où la courbe change de sens, puis lis l'ordonnée de chaque point du tableau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["-2", "1", "-1", "↗", "1", "↘", "-3", "↗", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée au lieu de l'abscisse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["1", "1", "-1", "↗", "1", "↘", "-3", "↗", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée du point : sur la ligne de $x$, on écrit son abscisse."
+			}
+		},
+		{
+			"description": "Ordonnée au lieu de l'abscisse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["-2", "-3", "-1", "↗", "1", "↘", "-3", "↗", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée du point : sur la ligne de $x$, on écrit son abscisse."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'ordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["-2", "1", "-5", "↗", "1", "↘", "-3", "↗", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'abscisse du point : sur la ligne de $f\\left( x \\right)$, on écrit son ordonnée."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'ordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["-2", "1", "-1", "↗", "-2", "↘", "-3", "↗", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'abscisse du point : sur la ligne de $f\\left( x \\right)$, on écrit son ordonnée."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'ordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["-2", "1", "-1", "↗", "1", "↘", "1", "↗", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'abscisse du point : sur la ligne de $f\\left( x \\right)$, on écrit son ordonnée."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'ordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["-2", "1", "-1", "↗", "1", "↘", "-3", "↗", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'abscisse du point : sur la ligne de $f\\left( x \\right)$, on écrit son ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["-2", "1", "3", "↘", "1", "↗", "5", "↘", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée au lieu de l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["1", "1", "3", "↘", "1", "↗", "5", "↘", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée du point : sur la ligne de $x$, on écrit son abscisse."
+			}
+		},
+		{
+			"description": "Ordonnée au lieu de l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["-2", "5", "3", "↘", "1", "↗", "5", "↘", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée du point : sur la ligne de $x$, on écrit son abscisse."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'ordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["-2", "1", "-5", "↘", "1", "↗", "5", "↘", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'abscisse du point : sur la ligne de $f\\left( x \\right)$, on écrit son ordonnée."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'ordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["-2", "1", "3", "↘", "-2", "↗", "5", "↘", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'abscisse du point : sur la ligne de $f\\left( x \\right)$, on écrit son ordonnée."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'ordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["-2", "1", "3", "↘", "1", "↗", "1", "↘", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'abscisse du point : sur la ligne de $f\\left( x \\right)$, on écrit son ordonnée."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'ordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["-2", "1", "3", "↘", "1", "↗", "5", "↘", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'abscisse du point : sur la ligne de $f\\left( x \\right)$, on écrit son ordonnée."
+			}
+		}
+	]
+}

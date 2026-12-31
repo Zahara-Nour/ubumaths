@@ -1,0 +1,302 @@
+{
+	"id": "12d32bff-915a-4bb7-8be3-5dcc80a36d09",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-435"
+	},
+	"title": "Dire si deux vecteurs sont colinéaires avec leurs coordonnées : cas 2",
+	"description": "Fractions ou décimaux.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère le vecteur $\\vec{u}\\begin{pmatrix}{{p}}\\\\{{eval:3*t}}\\end{pmatrix}$.\n\nCoche **tous** les vecteurs qui sont colinéaires à $\\vec{u}$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $\\vec{v}\\begin{pmatrix}{{eval:p+0.5;d}}\\\\{{eval:3*t+0.5;d}}\\end{pmatrix}$\n- $\\vec{w}\\begin{pmatrix}{{eval:1.5*p;d}}\\\\{{eval:4.5*t;d}}\\end{pmatrix}$\n- $\\vec{s}\\begin{pmatrix}{{eval:p/3}}\\\\{{t}}\\end{pmatrix}$\n- $\\vec{t}\\begin{pmatrix}{{eval:-p/3}}\\\\{{t}}\\end{pmatrix}$\n- $\\vec{z}\\begin{pmatrix}{{eval:0.5*p;d}}\\\\{{eval:4.5*t;d}}\\end{pmatrix}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1|2|4|5|7;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Même nombre ajouté",
+							"message": "On a ajouté le même nombre aux deux coordonnées ; il faut les multiplier par le même nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Signe",
+							"message": "Une seule coordonnée change de signe : on ne multiplie pas les deux par le même nombre."
+						},
+						{
+							"answer": "4",
+							"label": "Deux multiplicateurs",
+							"message": "Les deux coordonnées ne sont pas multipliées par le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $1{,}5$ ou par $\\dfrac{1}{3}$ les deux coordonnées à la fois.",
+					"Donc $\\vec{w}$ et $\\vec{s}$ sont colinéaires à $\\vec{u}$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on chaque coordonnée de $\\vec{u}$ ? Ou calcule le déterminant : est-il nul ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère le vecteur $\\vec{u}\\begin{pmatrix}{{eval:p/3}}\\\\{{t}}\\end{pmatrix}$.\n\nCoche **tous** les vecteurs qui sont colinéaires à $\\vec{u}$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $\\vec{v}\\begin{pmatrix}{{p}}\\\\{{eval:3*t}}\\end{pmatrix}$\n- $\\vec{w}\\begin{pmatrix}{{p}}\\\\{{t}}\\end{pmatrix}$\n- $\\vec{s}\\begin{pmatrix}{{eval:3*t}}\\\\{{p}}\\end{pmatrix}$\n- $\\vec{t}\\begin{pmatrix}{{eval:-2*p}}\\\\{{eval:-6*t}}\\end{pmatrix}$\n- $\\vec{z}\\begin{pmatrix}{{eval:2*p}}\\\\{{eval:-6*t}}\\end{pmatrix}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1|2|4|5|7;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Deux multiplicateurs",
+							"message": "Les deux coordonnées ne sont pas multipliées par le même nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "Les coordonnées sont échangées : calcule le déterminant, il n'est pas nul."
+						},
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Une seule coordonnée change de signe : on ne multiplie pas les deux par le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $3$ ou par $-6$ les deux coordonnées à la fois.",
+					"Donc $\\vec{v}$ et $\\vec{t}$ sont colinéaires à $\\vec{u}$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on chaque coordonnée de $\\vec{u}$ ? Ou calcule le déterminant : est-il nul ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère le vecteur $\\vec{u}\\begin{pmatrix}{{eval:0.5*p;d}}\\\\{{eval:0.2*q;d}}\\end{pmatrix}$.\n\nCoche **tous** les vecteurs qui sont colinéaires à $\\vec{u}$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $\\vec{v}\\begin{pmatrix}{{eval:2*p}}\\\\{{eval:5*q}}\\end{pmatrix}$\n- $\\vec{w}\\begin{pmatrix}{{eval:5*p}}\\\\{{eval:-2*q}}\\end{pmatrix}$\n- $\\vec{s}\\begin{pmatrix}{{eval:5*p}}\\\\{{eval:2*q}}\\end{pmatrix}$\n- $\\vec{t}\\begin{pmatrix}{{p}}\\\\{{q}}\\end{pmatrix}$\n- $\\vec{z}\\begin{pmatrix}{{eval:-2.5*p;d}}\\\\{{eval:-q}}\\end{pmatrix}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2;4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais multiplicateurs",
+							"message": "Vérifie : on ne multiplie pas les deux coordonnées par le même nombre."
+						},
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Une seule coordonnée change de signe : on ne multiplie pas les deux par le même nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Deux multiplicateurs",
+							"message": "Les deux coordonnées ne sont pas multipliées par le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $10$ ou par $-5$ les deux coordonnées à la fois.",
+					"Donc $\\vec{s}$ et $\\vec{z}$ sont colinéaires à $\\vec{u}$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on chaque coordonnée de $\\vec{u}$ ? Ou calcule le déterminant : est-il nul ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "-2"
+			},
+			"answers": ["1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même nombre ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "-2"
+			},
+			"answers": ["1;2;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a ajouté le même nombre aux deux coordonnées ; il faut les multiplier par le même nombre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "-2"
+			},
+			"answers": ["1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule coordonnée change de signe : on ne multiplie pas les deux par le même nombre."
+			}
+		},
+		{
+			"description": "Deux multiplicateurs",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "-2"
+			},
+			"answers": ["1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux coordonnées ne sont pas multipliées par le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "-1"
+			},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux multiplicateurs",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "-1"
+			},
+			"answers": ["0;3;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux coordonnées ne sont pas multipliées par le même nombre."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "-1"
+			},
+			"answers": ["0;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées sont échangées : calcule le déterminant, il n'est pas nul."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"t": "-1"
+			},
+			"answers": ["0;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule coordonnée change de signe : on ne multiplie pas les deux par le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "-2"
+			},
+			"answers": ["2;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais multiplicateurs",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "-2"
+			},
+			"answers": ["2;4;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : on ne multiplie pas les deux coordonnées par le même nombre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "-2"
+			},
+			"answers": ["2;4;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule coordonnée change de signe : on ne multiplie pas les deux par le même nombre."
+			}
+		},
+		{
+			"description": "Deux multiplicateurs",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "-2"
+			},
+			"answers": ["2;4;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux coordonnées ne sont pas multipliées par le même nombre."
+			}
+		}
+	]
+}

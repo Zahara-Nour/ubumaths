@@ -1,0 +1,250 @@
+{
+	"id": "a0fff35b-467e-49fc-8817-f63c00222c41",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Calculer une hauteur ou une distance avec Thalès : cas 2",
+	"description": "Une distance, avec un papillon.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un étang sépare deux arbres $B$ et $C$. Inès plante un piquet $A$. Elle prolonge $[BA]$ jusqu'à $M$ et $[CA]$ jusqu'à $N$ pour que $(MN)$ soit parallèle à $(BC)$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3, etiquette=\"haut\")\nB = point(8.6, 0.8, etiquette=\"bas-droite\")\nC = point(8, 5.6, etiquette=\"haut-droite\")\nM = point(5 - ({{p}}/{{g}})*(3.6), 3 - ({{p}}/{{g}})*(-2.2), etiquette=\"haut-gauche\")\nN = point(5 - ({{p}}/{{g}})*(3), 3 - ({{p}}/{{g}})*(2.6), etiquette=\"bas-gauche\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{m}$ et $AB={{g}}~\\unit{m}$\n- $MN={{r}}~\\unit{m}$\n\nCalcule la distance entre les deux arbres.\n\n$BC=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "6..15"
+				},
+				{
+					"name": "g",
+					"expression": "18|20|24|25|30|36|40|45"
+				},
+				{
+					"name": "r",
+					"expression": "6..18"
+				}
+			],
+			"conditions": [
+				"round(10*(r*g/p)) == 10*(r*g/p)",
+				"p/g >= 0.3",
+				"p/g <= 0.7",
+				"r/p >= 0.6",
+				"r/p <= 1.4",
+				"abs((r*g/p)-(r*p/g)) > 0.02",
+				"abs((r*g/p)-(r+g-p)) > 0.02",
+				"abs((r*g/p)-(p*g/r)) > 0.02",
+				"abs((r*p/g)-(r+g-p)) > 0.02",
+				"abs((r*p/g)-(p*g/r)) > 0.02",
+				"abs((r+g-p)-(p*g/r)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*g/p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(r*p/g))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+						},
+						{
+							"answer": "{{eval:round(100*(r+g-p))/100;d}}",
+							"label": "Différence au lieu d'un quotient",
+							"message": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+						},
+						{
+							"answer": "{{eval:round(100*(p*g/r))/100;d}}",
+							"label": "Mauvais produit en croix",
+							"message": "Vérifie le produit en croix : on multiplie les deux longueurs placées en diagonale, puis on divise par la troisième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites $(MN)$ et $(BC)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$ dans cette figure.",
+					"On remplace : $\\dfrac{{{p}}}{{{g}}} = \\dfrac{{{r}}}{BC}$ dans l'égalité.",
+					"$BC=\\dfrac{{{r}}\\times{{g}}}{{{p}}}={{eval:r*g/p;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Repère les deux triangles : ils ont un sommet commun. Écris l'égalité de Thalès avec les longueurs connues."
+		},
+		{
+			"statement": "On veut percer un tunnel $[KL]$ sous une colline. Depuis un point $O$, on prolonge $[KO]$ jusqu'à $F$ et $[LO]$ jusqu'à $G$ pour que $(FG)$ soit parallèle à $(KL)$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (KF) et (LG) sécantes en O, segments [KL] et [FG].\n---\nO = point(5, 3.3, etiquette=\"bas\")\nK = point(1.4, 1, etiquette=\"bas-gauche\")\nL = point(2, 5.4, etiquette=\"haut-gauche\")\nF = point(5 - ({{p}}/{{g}})*(-3.6), 3.3 - ({{p}}/{{g}})*(-2.3), etiquette=\"haut-droite\")\nG = point(5 - ({{p}}/{{g}})*(-3), 3.3 - ({{p}}/{{g}})*(2.1), etiquette=\"bas-droite\")\nsegment(K, F)\nsegment(L, G)\nsegment(K, L)\nsegment(F, G)\n```\n\nOn connaît ces longueurs :\n\n- $OF={{p}}~\\unit{m}$ et $OK={{g}}~\\unit{m}$\n- $FG={{r}}~\\unit{m}$\n\nCalcule la longueur du tunnel.\n\n$KL=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "6..15"
+				},
+				{
+					"name": "g",
+					"expression": "18|20|24|25|30|36|40|45"
+				},
+				{
+					"name": "r",
+					"expression": "6..18"
+				}
+			],
+			"conditions": [
+				"round(10*(r*g/p)) == 10*(r*g/p)",
+				"p/g >= 0.3",
+				"p/g <= 0.7",
+				"r/p >= 0.6",
+				"r/p <= 1.4",
+				"abs((r*g/p)-(r*p/g)) > 0.02",
+				"abs((r*g/p)-(r+g-p)) > 0.02",
+				"abs((r*g/p)-(p*g/r)) > 0.02",
+				"abs((r*p/g)-(r+g-p)) > 0.02",
+				"abs((r*p/g)-(p*g/r)) > 0.02",
+				"abs((r+g-p)-(p*g/r)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*g/p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(r*p/g))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+						},
+						{
+							"answer": "{{eval:round(100*(r+g-p))/100;d}}",
+							"label": "Différence au lieu d'un quotient",
+							"message": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+						},
+						{
+							"answer": "{{eval:round(100*(p*g/r))/100;d}}",
+							"label": "Mauvais produit en croix",
+							"message": "Vérifie le produit en croix : on multiplie les deux longueurs placées en diagonale, puis on divise par la troisième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites $(FG)$ et $(KL)$ sont parallèles. D'après le théorème de Thalès : $\\dfrac{OF}{OK} = \\dfrac{FG}{KL}$ dans cette figure.",
+					"On remplace : $\\dfrac{{{p}}}{{{g}}} = \\dfrac{{{r}}}{KL}$ dans l'égalité.",
+					"$KL=\\dfrac{{{r}}\\times{{g}}}{{{p}}}={{eval:r*g/p;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Repère les deux triangles : ils ont un sommet commun. Écris l'égalité de Thalès avec les longueurs connues."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "10",
+				"g": "25",
+				"r": "8"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 0,
+			"variables": {
+				"p": "10",
+				"g": "25",
+				"r": "8"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+			}
+		},
+		{
+			"description": "Différence au lieu d'un quotient",
+			"variationIndex": 0,
+			"variables": {
+				"p": "10",
+				"g": "25",
+				"r": "8"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+			}
+		},
+		{
+			"description": "Mauvais produit en croix",
+			"variationIndex": 0,
+			"variables": {
+				"p": "10",
+				"g": "25",
+				"r": "8"
+			},
+			"answers": ["31.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le produit en croix : on multiplie les deux longueurs placées en diagonale, puis on divise par la troisième."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"g": "30",
+				"r": "9"
+			},
+			"answers": ["22.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"g": "30",
+				"r": "9"
+			},
+			"answers": ["3.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+			}
+		},
+		{
+			"description": "Différence au lieu d'un quotient",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"g": "30",
+				"r": "9"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+			}
+		},
+		{
+			"description": "Mauvais produit en croix",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"g": "30",
+				"r": "9"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le produit en croix : on multiplie les deux longueurs placées en diagonale, puis on divise par la troisième."
+			}
+		}
+	]
+}

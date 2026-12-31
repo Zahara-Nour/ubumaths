@@ -1,0 +1,123 @@
+{
+	"id": "5f715514-aedd-4c7c-8c0c-c1941a5d36dd",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-437"
+	},
+	"title": "Reconnaître un alignement ou des droites parallèles : cas 2",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$A$, $B$, $C$ et $D$ sont quatre points distincts tels que $\\overrightarrow{AB}={{k}}\\,\\overrightarrow{CD}$. Que peut-on dire ?\n\n```choix\n- les points $A$, $B$ et $C$ sont alignés\n- les droites $(AB)$ et $(CD)$ sont parallèles\n- on ne peut rien dire\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-4|-3|-2|2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Alignement",
+							"message": "Les deux vecteurs n'ont pas de point commun : l'égalité donne la même direction, pas un alignement."
+						},
+						{
+							"answer": "2",
+							"label": "Rien",
+							"message": "L'égalité dit que deux vecteurs sont colinéaires : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ sont colinéaires : les droites $(AB)$ et $(CD)$ sont parallèles."
+				]
+			},
+			"hint": "Y a-t-il des flèches ? Si oui, les deux vecteurs sont colinéaires : ont-ils un point commun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Alignement",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs n'ont pas de point commun : l'égalité donne la même direction, pas un alignement."
+			}
+		},
+		{
+			"description": "Rien",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité dit que deux vecteurs sont colinéaires : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Alignement",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs n'ont pas de point commun : l'égalité donne la même direction, pas un alignement."
+			}
+		},
+		{
+			"description": "Rien",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité dit que deux vecteurs sont colinéaires : on peut conclure."
+			}
+		}
+	]
+}

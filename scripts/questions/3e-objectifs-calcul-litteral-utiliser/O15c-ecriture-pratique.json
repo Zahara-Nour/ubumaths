@@ -1,0 +1,223 @@
+{
+	"id": "ba7aa319-979d-4a27-ac33-5e9d3f9c5d9e",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": null
+	},
+	"title": "Choisir l'écriture la plus pratique : cas 3 (3e)",
+	"description": "Pour un nombre proche de 100.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On donne deux écritures de la même expression $A$.\n\n- Forme factorisée : $A=x(x+{{k}})$\n- Forme développée : $A=x^2+{{k}}x$\n\nPour calculer $A$ sans calculatrice quand $x={{n}}$, l'écriture la plus pratique est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée\n```\n\nPour $x={{n}}$, $A=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:100-k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Écriture moins pratique",
+							"message": "Dans la forme factorisée, l'un des facteurs vaut $100$ : le calcul se fait de tête."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:100*n}}",
+					"expectedErrors": [
+						{
+							"answer": "10000",
+							"label": "Un seul facteur utilisé",
+							"message": "Les deux facteurs sont différents : un seul vaut $100$."
+						},
+						{
+							"answer": "{{eval:n}}",
+							"label": "Multiplication oubliée",
+							"message": "Il reste à multiplier par le facteur qui vaut $100$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{n}}$, le facteur $x+{{k}}$ vaut $100$.",
+					"$A={{n}}\\times100={{eval:100*n}}$."
+				]
+			},
+			"hint": "Imagine le calcul avec chaque écriture : laquelle demande le moins d'opérations ?"
+		},
+		{
+			"statement": "On donne deux écritures de la même expression $A$.\n\n- Forme factorisée : $A=x(x-{{k}})$\n- Forme développée : $A=x^2-{{k}}x$\n\nPour calculer $A$ sans calculatrice quand $x={{n}}$, l'écriture la plus pratique est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée\n```\n\nPour $x={{n}}$, $A=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:100+k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Écriture moins pratique",
+							"message": "Dans la forme factorisée, l'un des facteurs vaut $100$ : le calcul se fait de tête."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:100*n}}",
+					"expectedErrors": [
+						{
+							"answer": "10000",
+							"label": "Un seul facteur utilisé",
+							"message": "Les deux facteurs sont différents : un seul vaut $100$."
+						},
+						{
+							"answer": "{{eval:n}}",
+							"label": "Multiplication oubliée",
+							"message": "Il reste à multiplier par le facteur qui vaut $100$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{n}}$, le facteur $x-{{k}}$ vaut $100$.",
+					"$A={{n}}\\times100={{eval:100*n}}$."
+				]
+			},
+			"hint": "Imagine le calcul avec chaque écriture : laquelle demande le moins d'opérations ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "97"
+			},
+			"answers": ["0", "9700"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écriture moins pratique",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "97"
+			},
+			"answers": ["1", "9700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la forme factorisée, l'un des facteurs vaut $100$ : le calcul se fait de tête."
+			}
+		},
+		{
+			"description": "Un seul facteur utilisé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "97"
+			},
+			"answers": ["0", "10000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux facteurs sont différents : un seul vaut $100$."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "97"
+			},
+			"answers": ["0", "97"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à multiplier par le facteur qui vaut $100$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "103"
+			},
+			"answers": ["0", "10300"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écriture moins pratique",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "103"
+			},
+			"answers": ["1", "10300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la forme factorisée, l'un des facteurs vaut $100$ : le calcul se fait de tête."
+			}
+		},
+		{
+			"description": "Un seul facteur utilisé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "103"
+			},
+			"answers": ["0", "10000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux facteurs sont différents : un seul vaut $100$."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "103"
+			},
+			"answers": ["0", "103"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à multiplier par le facteur qui vaut $100$."
+			}
+		}
+	]
+}

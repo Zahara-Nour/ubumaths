@@ -1,0 +1,245 @@
+{
+	"id": "35036212-b853-4b70-8174-c12c6962b848",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives : notion",
+		"point": "TCOMP-246"
+	},
+	"title": "Choisir la démarche pour y′ = f, y′ = ay ou y′ = ay + b : cas 1",
+	"description": "Équation y′ = f.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}x\\mathrm{e}^{ x^2 }$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Démarche 2",
+							"message": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+						},
+						{
+							"answer": "2",
+							"label": "Démarche 3",
+							"message": "Il y a une solution constante non nulle quand l'équation s'écrit $y'=ay+b$, avec $b$ un nombre non nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["L'équation s'écrit $y'=f$.", "Chercher les primitives d'une fonction."]
+			},
+			"hint": "Isole d'abord $y'$. Regarde ensuite s'il reste $y$ dans le second membre, et ce qui s'y ajoute."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'-{{a}}\\mathrm{e}^{ x }={{b}}$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Démarche 2",
+							"message": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+						},
+						{
+							"answer": "2",
+							"label": "Démarche 3",
+							"message": "Il y a une solution constante non nulle quand l'équation s'écrit $y'=ay+b$, avec $b$ un nombre non nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{a}}\\mathrm{e}^{ x }+{{b}}$. L'équation s'écrit $y'=f$.",
+					"Chercher les primitives d'une fonction."
+				]
+			},
+			"hint": "Isole d'abord $y'$. Regarde ensuite s'il reste $y$ dans le second membre, et ce qui s'y ajoute."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'+{{eval:p*a}}x={{eval:p*b}}$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Démarche 2",
+							"message": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+						},
+						{
+							"answer": "2",
+							"label": "Démarche 3",
+							"message": "Il y a une solution constante non nulle quand l'équation s'écrit $y'=ay+b$, avec $b$ un nombre non nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{eval:-a}}x+{{b}}$. L'équation s'écrit $y'=f$.",
+					"Chercher les primitives d'une fonction."
+				]
+			},
+			"hint": "Isole d'abord $y'$. Regarde ensuite s'il reste $y$ dans le second membre, et ce qui s'y ajoute."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Démarche 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+			}
+		},
+		{
+			"description": "Démarche 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une solution constante non nulle quand l'équation s'écrit $y'=ay+b$, avec $b$ un nombre non nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Démarche 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+			}
+		},
+		{
+			"description": "Démarche 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une solution constante non nulle quand l'équation s'écrit $y'=ay+b$, avec $b$ un nombre non nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Démarche 2",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On écrit directement ces fonctions quand l'équation s'écrit $y'=ay$, sans autre terme."
+			}
+		},
+		{
+			"description": "Démarche 3",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une solution constante non nulle quand l'équation s'écrit $y'=ay+b$, avec $b$ un nombre non nul."
+			}
+		}
+	]
+}

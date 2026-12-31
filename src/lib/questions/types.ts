@@ -879,6 +879,11 @@ export interface InstanceBlank extends CalculusBlankFields {
 	/** LaTeX for flash back (math blanks only) */
 	expectedAnswerLatex?: string;
 	/**
+	 * Case à arrondir dont `expectedAnswerLatex` montre l'arrondi : la valeur exacte de
+	 * l'auteur (`\sqrt{2}`), pour reconnaître une erreur faite sur elle (`error-kinds.ts`)
+	 */
+	exactAnswerLatex?: string;
+	/**
 	 * Inferred from context by the generator ('math' if in $...$, 'text' otherwise) ;
 	 * 'choice' : case portée par un bloc ```choix (voir `choice`)
 	 */

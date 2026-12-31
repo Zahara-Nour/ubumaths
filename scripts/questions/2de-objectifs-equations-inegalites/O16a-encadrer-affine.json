@@ -1,0 +1,185 @@
+{
+	"id": "4b17a082-5e5f-44f4-b94f-871a153ffc81",
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > règles de calcul",
+		"point": "2-424"
+	},
+	"title": "Encadrer une expression ax + b : cas 1",
+	"description": "Le coefficient est positif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que ${{p}}\\leqslant x\\leqslant {{q}}$. On en déduit l'encadrement :\n\n$$?\\leqslant {{m}}x{{b;+}}\\leqslant ?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-6..5"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["b+m*t != 0", "b != m*t", "b+m*t-m*b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*p+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*p}}",
+							"label": "Nombre seul oublié",
+							"message": "Il reste à ajouter ou à retirer le nombre seul, dans les deux bornes."
+						},
+						{
+							"answer": "{{eval:m*q+b}}",
+							"label": "Bornes échangées",
+							"message": "La borne de gauche doit être la plus petite des deux."
+						},
+						{
+							"answer": "{{eval:m*(p+b)}}",
+							"label": "Ordre des opérations",
+							"message": "Dans l'expression, on multiplie d'abord $x$, puis on ajoute ou on retire."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m*q+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*q}}",
+							"label": "Nombre seul oublié",
+							"message": "Il reste à ajouter ou à retirer le nombre seul, dans les deux bornes."
+						},
+						{
+							"answer": "{{eval:m*p+b}}",
+							"label": "Bornes échangées",
+							"message": "La borne de gauche doit être la plus petite des deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par ${{m}}$, positif : ${{eval:m*p}}\\leqslant {{m}}x\\leqslant {{eval:m*q}}$.",
+					"Donc ${{eval:m*p+b}}\\leqslant {{m}}x{{b;+}}\\leqslant {{eval:m*q+b}}$."
+				]
+			},
+			"hint": "Multiplie d'abord, puis ajoute ou retire. Le nombre qui multiplie est-il négatif ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["-1", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre seul oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["-4", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à ajouter ou à retirer le nombre seul, dans les deux bornes."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche doit être la plus petite des deux."
+			}
+		},
+		{
+			"description": "Ordre des opérations",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["2", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans l'expression, on multiplie d'abord $x$, puis on ajoute ou on retire."
+			}
+		},
+		{
+			"description": "Nombre seul oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["-1", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à ajouter ou à retirer le nombre seul, dans les deux bornes."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche doit être la plus petite des deux."
+			}
+		}
+	]
+}

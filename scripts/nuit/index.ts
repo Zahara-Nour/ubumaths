@@ -39,6 +39,8 @@
  * (5190), `NUIT_REF` (`origin/main` ; une branche pour essayer avant un merge),
  * `NUIT_FAILLES_FORCER=1` (la PR des failles un autre jour que le lundi, pour essayer),
  * `NUIT_SEULEMENT=failles` (avec `--essai` : la seule étape des failles),
+ * `NUIT_SAUVEGARDE=non` (pas de sauvegarde de la base ; elle n'est jamais jouée non plus en
+ * essai ni quand `NUIT_ETAT` est posé : seule la vraie nuit lit la prod),
  * `NUIT_VERIFS` (arguments de Playwright en plus : un fichier, pour un essai court ; ses
  * `--project` remplacent les navigateurs de la nuit, joués en une fois, sans garde).
  * Sorties : 0 fait (même avec des rouges : c'est le bilan qui le dit) · 1 une
@@ -114,6 +116,7 @@ import {
 	processTree,
 	readLock,
 	readReplay,
+	readSauvegarde,
 	redsToNotify,
 	staleDays,
 	struckIds,
@@ -127,6 +130,7 @@ import {
 	type FaillesData,
 	type Guard,
 	type Night,
+	type SauvegardeData,
 	type ReverifyData,
 	type ProofsData,
 	type Step,
@@ -195,6 +199,8 @@ const FAILLES_MINUTES = 20;
 const FAILLES_BRANCH = 'chore/failles-';
 /** Téléchargement de navigateurs après une montée de Playwright (~100 Mo chacun). */
 const BROWSERS_MINUTES = 15;
+/** Sauvegarde de la base, et sa répétition de restauration une fois par semaine. */
+const SAUVEGARDE_MINUTES = 150;
 const USAGE = 'Usage : pnpm nuit [--lancer [--essai]]';
 
 // ============================================================================
@@ -361,6 +367,44 @@ function today(): string {
 // ============================================================================
 // Fonctions : étapes
 // ============================================================================
+
+/**
+ * La sauvegarde de la base (docs/pratiques/sauvegarde-de-nuit.md), jouée en premier : une nuit
+ * qui meurt ensuite a quand même la sienne. Elle part du dépôt principal, qui porte le lien vers
+ * le projet Supabase ; c'est la seule étape qui lit la prod, et elle ne fait que lire.
+ * `undefined` : pas jouée (essai, tests du script, `NUIT_SAUVEGARDE=non`).
+ */
+async function sauvegardeStep(trial: boolean): Promise<Step<SauvegardeData> | undefined> {
+	if (trial || process.env.NUIT_ETAT !== undefined) return undefined;
+	if (process.env.NUIT_SAUVEGARDE === 'non') {
+		// Sauvegarde coupée, mais pas le ménage : les 30 jours publiés tiennent quand même.
+		await run('pnpm', ['--silent', 'sauvegarde', '--menage'], ROOT, { minutes: 5 }).catch(() => {});
+		return undefined;
+	}
+	try {
+		mkdirSync(OUTPUTS, { recursive: true });
+		const file = join(OUTPUTS, 'sauvegarde.json');
+		rmSync(file, { force: true });
+		const played = await run(
+			'pnpm',
+			['--silent', 'sauvegarde', '--lancer', `--json=${file}`],
+			ROOT,
+			{
+				minutes: SAUVEGARDE_MINUTES
+			}
+		);
+		let result: unknown = null;
+		try {
+			result = JSON.parse(readFileSync(file, 'utf8'));
+		} catch {
+			// Pas de fichier, ou illisible : `readSauvegarde` en fait une panne.
+		}
+		return readSauvegarde(result, played.status);
+	} catch (error) {
+		const detail = error instanceof Error ? error.message.split('\n')[0] : String(error);
+		return { ok: false, failure: `erreur imprévue : ${detail}` };
+	}
+}
 
 /** Met le worktree de la nuit sur `REF`, à neuf. Rend la cause d'un échec, ou `null`. */
 async function prepare(depot: string, worktree: string): Promise<string | null> {
@@ -1168,6 +1212,12 @@ function forget(): void {
 
 /** Joue les quatre étapes. Une erreur imprévue donne une nuit « tout en panne », jamais un silence. */
 async function play(date: string, trial: boolean): Promise<Night> {
+	const sauvegarde = await sauvegardeStep(trial);
+	const night = await playSteps(date, trial);
+	return sauvegarde === undefined ? night : { ...night, sauvegarde };
+}
+
+async function playSteps(date: string, trial: boolean): Promise<Night> {
 	try {
 		const depot = await mainRepository();
 		const worktree = process.env.NUIT_WORKTREE ?? join(dirname(depot), 'ubumaths-wt-nuit');

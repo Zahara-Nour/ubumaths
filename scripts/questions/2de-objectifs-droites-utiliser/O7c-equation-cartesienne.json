@@ -1,0 +1,274 @@
+{
+	"id": "963fa849-810c-4e0b-8053-54a0da7506d9",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-312"
+	},
+	"title": "Trouver la coordonnée manquante d'un point d'une droite : cas 3",
+	"description": "Équation cartésienne.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $A({{x0}}\\,;\\,?)$ est sur la droite $d$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "x0",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "y0",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:-(a*x0+b*y0)"
+				}
+			],
+			"conditions": [
+				"c != 0",
+				"(y0) - (-y0) != 0",
+				"(y0) - (b*y0) != 0",
+				"(y0) - ((-c-b*x0)/a) != 0",
+				"(-y0) - (b*y0) != 0",
+				"(-y0) - ((-c-b*x0)/a) != 0",
+				"(b*y0) - ((-c-b*x0)/a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-y0}}",
+							"label": "Signe",
+							"message": "Vérifie les signes : un terme qui change de membre change de signe."
+						},
+						{
+							"answer": "{{eval:b*y0}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le coefficient de y."
+						},
+						{
+							"answer": "{{eval:(-c-b*x0)/a}}",
+							"label": "Coordonnées échangées",
+							"message": "Tu as remplacé y au lieu de x : relis dans quel ordre s'écrivent les coordonnées."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{x0}}$ : ${{a}}\\times{{x0;()}}{{b;+}}y{{c;+}}=0$.",
+					"${{b}}y={{eval:-(a*x0+c)}}$, donc $y={{y0}}$."
+				]
+			},
+			"hint": "Remplace $x$ par sa valeur dans l'équation, puis résous l'équation d'inconnue $y$."
+		},
+		{
+			"statement": "Le point $A(?\\,;\\,{{y0}})$ est sur la droite $d$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "x0",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "y0",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:-(a*x0+b*y0)"
+				}
+			],
+			"conditions": [
+				"c != 0",
+				"(x0) - (-x0) != 0",
+				"(x0) - (a*x0) != 0",
+				"(x0) - ((-c-a*y0)/b) != 0",
+				"(-x0) - (a*x0) != 0",
+				"(-x0) - ((-c-a*y0)/b) != 0",
+				"(a*x0) - ((-c-a*y0)/b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-x0}}",
+							"label": "Signe",
+							"message": "Vérifie les signes : un terme qui change de membre change de signe."
+						},
+						{
+							"answer": "{{eval:a*x0}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le coefficient de x."
+						},
+						{
+							"answer": "{{eval:(-c-a*y0)/b}}",
+							"label": "Coordonnées échangées",
+							"message": "Tu as remplacé x au lieu de y : relis dans quel ordre s'écrivent les coordonnées."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $y$ par ${{y0}}$ : ${{a}}x{{b;+}}\\times{{y0;()}}{{c;+}}=0$.",
+					"${{a}}x={{eval:-(b*y0+c)}}$, donc $x={{x0}}$."
+				]
+			},
+			"hint": "Remplace $y$ par sa valeur dans l'équation, puis résous l'équation d'inconnue $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"x0": "4",
+				"y0": "5",
+				"c": "7"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"x0": "4",
+				"y0": "5",
+				"c": "7"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : un terme qui change de membre change de signe."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"x0": "4",
+				"y0": "5",
+				"c": "7"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de y."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"x0": "4",
+				"y0": "5",
+				"c": "7"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé y au lieu de x : relis dans quel ordre s'écrivent les coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"x0": "3",
+				"y0": "-4",
+				"c": "23"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"x0": "3",
+				"y0": "-4",
+				"c": "23"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : un terme qui change de membre change de signe."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"x0": "3",
+				"y0": "-4",
+				"c": "23"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de x."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"x0": "3",
+				"y0": "-4",
+				"c": "23"
+			},
+			"answers": ["-\\frac{43}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé x au lieu de y : relis dans quel ordre s'écrivent les coordonnées."
+			}
+		}
+	]
+}

@@ -98,7 +98,16 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   [enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md). `pool` n'est jamais montré à l'élève : un
   choix de mots s'écrit en bloc `choix`.
 - Pas de tableau dans une proposition de choix : il est coupé à droite sur téléphone. Le remplacer par une phrase.
+- Graphique dans une proposition de choix : coupé à droite sur téléphone. Le mettre dans l'énoncé (« Graphique 1, 2, 3 »),
+  l'élève choisit le numéro. Ligne Python d'une quarantaine de caractères : coupée aussi, la couper en deux instructions.
+- Sonde de largeur : une formule hors de l'écran (ou d'une tuile basse) n'est pas dessinée, la mesure rend 0 à tort. Écran
+  haut, tuile agrandie, et l'éprouver d'abord sur un défaut connu (`docs/wip/questions/objectifs-2de-statistiques/largeur.ts`).
+- Tableau de signes : au-delà d'une valeur il défile sur téléphone, c'est voulu ; `largeur.ts` l'ignore. Dans une expression à
+  coefficients tirés, « −1x » et « 1t » passent les specs : écrire le cas 1 à part (`{{if:k==1|…}}`).
+- PR de plus de 20 000 lignes : `pnpm pr:merger` la refuse (HTTP 406) ; `gh pr merge <n> --merge` une fois la CI verte.
 - Tableau de relevés dans un énoncé : l'écrire en hauteur ; en largeur, la 4e valeur est cachée sur téléphone.
+- Tableau de valeurs d'une fonction, en largeur : quatre valeurs au plus avec des négatifs. Le mesurer :
+  `docs/wip/questions/objectifs-3e-fonctions/largeur-enonce.ts <port> <dossier>`.
 - Tableau d'effectifs dans un énoncé : le mettre en colonne ; en ligne, il est coupé à droite sur téléphone. Vérifier aussi
   les tableaux croisés à longs libellés.
 - Nuage dans un bloc `courbe` : chaque point de `points:` doit porter un nom (`A(2 ; 5)`).
@@ -122,15 +131,65 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   la fenêtre » d'une courbe échappe à la sonde (L284) : regarder chaque variation à l'écran.
 - Programme `python-a-ecrire` : aucune spec possible. Jouer solution, variantes et programmes faux dans le navigateur, avant
   publication : `docs/wip/questions/essai-python-du-lot.ts`.
+  Il attend `for k in range(n):` dans la solution ; sinon, écrire ses variantes à la main dans une copie. Lignes courtes
+  (noms brefs) : une ligne longue est coupée sur téléphone.
+- Fonction Python avec du hasard : le juge repart de la graine 0 à chaque essai. Mettre le seuil ou la probabilité en paramètre et
+  prévoir des essais « toujours gagné » et « toujours perdu », sinon un programme faux passe.
+- Bloc `courbe` : fixer `fenetre_y`, sinon la courbe peut être écrasée ; solutions à lire espacées d'au moins 2 ; pas
+  d'asymptote en x = 0 (cachée par l'axe).
+- Courbe de x³ : donner un grand pas en y (`1 ; 10`), sinon la grille serrée devient un fond gris, specs vertes.
+- Objectif qui reprend des modèles d'un autre chapitre : `creer-objectifs-chapitre.ts` refuse tout le fichier tant qu'ils sont en
+  brouillon ; prévoir leur publication avant l'étape 4.
+- Plage avec un pas (`50..150;50`) : le pas est ignoré, specs vertes ; écrire la liste `50|100|150`.
 - « Donne une fraction irréductible » : interdire par une condition (`mod(…) != 0`) les tirages au résultat entier.
 - Expression longue avant `=?` : coupée sur téléphone ; la nommer (`A = …`, puis `A = ?`).
+- Choix mélangés : ni « la première » ni « la deuxième » dans une correction ; citer la proposition.
+- Somme de chiffres calculée dans une correction : les zéros disparaissent (« 7+2 » pour 702) ; l'écrire en mots.
+- Contre-exemple écrit par l'élève : accepter aussi 0 et les négatifs s'ils conviennent, avec une spec pour chacun.
+- Bloc `courbe` : pas d'apostrophe dans `nom=` (`d'` refusé) : `d_1`, `d_2`. Variable `e` réservée (nombre d'Euler) : autre lettre.
+- Variable calculée par `eval` : la placer après celles dont elle dépend.
+- Variable `i` réservée aussi (nombre complexe) : un tableau de cas `{{if:i==0|…}}` tombe toujours sur le dernier.
+- Bloc `barres` à lire à l'unité : `valeurs: oui`, sinon la hauteur est illisible ; au plus 7 bâtons, la dernière étiquette est coupée au-delà.
+- Escalier à construire (`construire 3`) : u₁, u₂, u₃ doivent rester bien séparés à l'écran (pente de 2/3 et u₀ loin du point
+  fixe). `docs/wip/questions/essai-du-lot.ts` joue ce geste au clavier, les points à placer, le bloc `associer`, et les
+  signes et flèches d'un tableau de variations.
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.
+- Formule suivie de « . », « , » ou « : » en bout de ligne : la ponctuation passe seule à la ligne sur téléphone (V443) ; finir la phrase
+  par un mot. Deux fractions dans une même colonne de coordonnées se chevauchent : une seule par vecteur.
+- « : » seul en début de ligne sur téléphone : espace insécable devant, posée par script sur les textes, jamais sur `title` ni
+  `rangement` (chemin du nœud introuvable, lot refusé) : `insecable`, `docs/wip/questions/objectifs-3e-puissances/commun.py`.
+- Guillemet « » » seul en début de ligne sur téléphone : lier les guillemets à leur mot par une espace insécable
+  (`docs/wip/questions/objectifs-2de-tableaux-croises/commun.py`).
+- Après une formule, l'espace insécable ne retient ni « € » ni « km » : écrire l'unité en lettres (« euros »).
+- Essai local refait après correction : `create-questions.ts --mettre-a-jour --publier`, sinon l'écran montre l'ancien texte.
+  La consigne d'exercice (`exercise_instruction`) n'est pas mise à jour (V449) : la vérifier en base.
+- Deux nombres autour de « : » dans une correction (« Exactement 4 : 3 échecs ») se lisent comme un rapport : écrire une phrase.
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
+- Correction qui réduit une fraction : `= …` seulement si `gcd(n,d)>1`, sinon l'élève lit « 7/11 = 7/11 ». Heure « 7 h 30 » : espaces
+  insécables. Graduation `1/n` d'un graphique : éviter n = 3, 6, 7, 9 (l'axe affiche 0,111111).
 - `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
+- Une réponse juste écrite autrement est refusée par défaut (`bad_form`), specs vertes. Énoncé sans forme imposée → `acceptDecimal`
+  sur la case (0,5 pour 1/2 ; David, 2026-12-31) ; réponse avec e, ln ou √ → `form: off` et `spaces: off`. Contrôler le lot et les
+  modèles repris : `pnpm tsx scripts/questions/sonde-ecritures.ts --dir <lot>`, puis `--chapitre <fichier>`.
+- Bloc `associer` avec des traits à relier : traits faux au verso des flash-cards (V448) ; prendre `geste: étiquettes`.
+- Virgule seule en début de ligne après une formule (énumération) : passer en liste à puces. « On a … : formule. » : la formule va
+  sur sa propre étape.
+- Conditions sur les tirages : viser au moins 10 % de tirages valides.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
+- Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une
+  plus récente → horodatage neuf (fichier et fixture), pour rester dans l'ordre.
+- Titre déjà pris à la même difficulté, même pour une autre année (modèle voisin de Tle spé) : `create-questions.ts` refuse tout
+  le lot ; choisir un autre titre dès l'écriture.
+- Sessions en parallèle : deux migrations générées à la même seconde ont le même horodatage. Avant de commiter, comparer avec
+  `ls ../ubumaths*/supabase/migrations` ; collision → renommer le fichier, la fixture et l'horodatage écrit dedans.
+- `db:migrate` refusé (« inserted before the last migration ») : `pnpm db:migrate --dry-run --include-all`, vérifier que seule la
+  nôtre est listée, puis `pnpm db:migrate --include-all`.
+- PR de migration : le pre-push réclame `base-de-donnees.md` ; mettre dans un commit `Doc-inchangée: migrations de contenu, ni schéma
+  ni accès modifiés`, sur une seule ligne d'au plus 100 caractères.
 - David publie, lot par lot (`publier-lot.ts --publier`), après ma simulation de chacun.
+  « Modification non enregistrée » peut être faux (L287) : seule compte la ligne « n/n publiés (statut relu en base) ».
 
 ## 4. Le fichier et l'écriture des objectifs
 
@@ -154,6 +213,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 
 - Avant : pour chaque série, rattachements ailleurs, copies dans des classes, évaluations.
 - `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier <f>` : lire « À retirer » **et** « Restent ».
+- Bilans gardés : y chercher les modèles écartés des paquets à l'étape 2 (ln vu plus tard…) ; le Bilan les tire encore.
 - Séries gardées : un modèle hors programme s'y juge sur les **variations que la série tire** (`variations`), pas sur le modèle entier.
   Corriger le fichier des séries, puis `creer-series-chapitre.ts --retoucher <id>,<id>` (simulation, puis David).
 - Accord de David, puis il lance `--publier`. Une série déjà publiée dans une classe y **reste** : le script le dit.

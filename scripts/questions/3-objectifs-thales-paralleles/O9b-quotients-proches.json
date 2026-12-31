@@ -1,0 +1,324 @@
+{
+	"id": "ad8d40a5-47c3-4c58-92ed-75d10c26821c",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Deux quotients de longueurs sont-ils égaux ? cas 2",
+	"description": "Quotients proches : les arrondis trompent.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On connaît ces longueurs :\n\n- $AM={{p}}~\\unit{cm}$ et $AB={{g}}~\\unit{cm}$\n- $AN={{eval:r;d}}~\\unit{cm}$ et $AC={{eval:s;d}}~\\unit{cm}$\n\nLes quotients $\\dfrac{AM}{AB}$ et $\\dfrac{AN}{AC}$ sont-ils égaux ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "6|7|9|11"
+				},
+				{
+					"name": "p",
+					"expression": "2..8"
+				},
+				{
+					"name": "h",
+					"expression": "11|12|13|14|15|16|17"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/10+0.1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/10"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8", "gcd(p,g) == 1", "p*s != g*r"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Valeurs arrondies",
+							"message": "Les deux quotients sont proches, mais une valeur arrondie ne suffit pas : compare les produits en croix."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les produits en croix.",
+					"$AM\\times AC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $AB\\times AN={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{AM}{AB}$ et $\\dfrac{AN}{AC}$ ne sont pas égaux."
+				]
+			},
+			"hint": "Calcule les deux produits en croix : les quotients sont égaux exactement quand ces produits sont égaux."
+		},
+		{
+			"statement": "On connaît ces longueurs :\n\n- $RU={{p}}~\\unit{cm}$ et $RS={{g}}~\\unit{cm}$\n- $RV={{eval:r;d}}~\\unit{cm}$ et $RT={{eval:s;d}}~\\unit{cm}$\n\nLes quotients $\\dfrac{RU}{RS}$ et $\\dfrac{RV}{RT}$ sont-ils égaux ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "6|7|9|11"
+				},
+				{
+					"name": "p",
+					"expression": "2..8"
+				},
+				{
+					"name": "h",
+					"expression": "11|12|13|14|15|16|17"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/10"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8", "gcd(p,g) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non à tort",
+							"message": "Calcule les deux produits en croix : ils sont égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les produits en croix.",
+					"$RU\\times RT={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $RS\\times RV={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{RU}{RS}$ et $\\dfrac{RV}{RT}$ sont égaux."
+				]
+			},
+			"hint": "Calcule les deux produits en croix : les quotients sont égaux exactement quand ces produits sont égaux."
+		},
+		{
+			"statement": "On connaît ces longueurs :\n\n- $OF={{p}}~\\unit{cm}$ et $OK={{g}}~\\unit{cm}$\n- $OG={{eval:r;d}}~\\unit{cm}$ et $OL={{eval:s;d}}~\\unit{cm}$\n\nLes quotients $\\dfrac{OF}{OK}$ et $\\dfrac{OG}{OL}$ sont-ils égaux ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "6|7|9|11"
+				},
+				{
+					"name": "p",
+					"expression": "2..8"
+				},
+				{
+					"name": "h",
+					"expression": "11|12|13|14|15|16|17"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/10+0.1"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8", "gcd(p,g) == 1", "p*s != g*r"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Valeurs arrondies",
+							"message": "Les deux quotients sont proches, mais une valeur arrondie ne suffit pas : compare les produits en croix."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les produits en croix.",
+					"$OF\\times OL={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $OK\\times OG={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{OF}{OK}$ et $\\dfrac{OG}{OL}$ ne sont pas égaux."
+				]
+			},
+			"hint": "Calcule les deux produits en croix : les quotients sont égaux exactement quand ces produits sont égaux."
+		},
+		{
+			"statement": "On connaît ces longueurs :\n\n- $DH={{p}}~\\unit{cm}$ et $DA={{g}}~\\unit{cm}$\n- $DJ={{eval:r;d}}~\\unit{cm}$ et $DC={{eval:s;d}}~\\unit{cm}$\n\nLes quotients $\\dfrac{DH}{DA}$ et $\\dfrac{DJ}{DC}$ sont-ils égaux ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "6|7|9|11"
+				},
+				{
+					"name": "p",
+					"expression": "2..8"
+				},
+				{
+					"name": "h",
+					"expression": "11|12|13|14|15|16|17"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/10"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8", "gcd(p,g) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non à tort",
+							"message": "Calcule les deux produits en croix : ils sont égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les produits en croix.",
+					"$DH\\times DC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $DA\\times DJ={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{DH}{DA}$ et $\\dfrac{DJ}{DC}$ sont égaux."
+				]
+			},
+			"hint": "Calcule les deux produits en croix : les quotients sont égaux exactement quand ces produits sont égaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "7",
+				"p": "5",
+				"h": "13",
+				"r": "6.6",
+				"s": "9.1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs arrondies",
+			"variationIndex": 0,
+			"variables": {
+				"g": "7",
+				"p": "5",
+				"h": "13",
+				"r": "6.6",
+				"s": "9.1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux quotients sont proches, mais une valeur arrondie ne suffit pas : compare les produits en croix."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "9",
+				"p": "4",
+				"h": "12",
+				"r": "4.8",
+				"s": "10.8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non à tort",
+			"variationIndex": 1,
+			"variables": {
+				"g": "9",
+				"p": "4",
+				"h": "12",
+				"r": "4.8",
+				"s": "10.8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les deux produits en croix : ils sont égaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"g": "11",
+				"p": "5",
+				"h": "15",
+				"r": "7.5",
+				"s": "16.6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs arrondies",
+			"variationIndex": 2,
+			"variables": {
+				"g": "11",
+				"p": "5",
+				"h": "15",
+				"r": "7.5",
+				"s": "16.6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux quotients sont proches, mais une valeur arrondie ne suffit pas : compare les produits en croix."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"g": "7",
+				"p": "3",
+				"h": "14",
+				"r": "4.2",
+				"s": "9.8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non à tort",
+			"variationIndex": 3,
+			"variables": {
+				"g": "7",
+				"p": "3",
+				"h": "14",
+				"r": "4.2",
+				"s": "9.8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les deux produits en croix : ils sont égaux."
+			}
+		}
+	]
+}

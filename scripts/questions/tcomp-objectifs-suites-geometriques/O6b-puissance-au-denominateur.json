@@ -1,0 +1,337 @@
+{
+	"id": "4972c04c-85a2-4e89-90c6-69e1f54285fa",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TCOMP-209"
+	},
+	"title": "Trouver la limite d'une suite qui contient une puissance : cas 2",
+	"description": "Puissance au dénominateur.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{p}} }{1+{{c}}\\times {{eval:k/10;d}}^n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "200|300|400|500|600|700|800|900"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/(1+c)}}",
+							"label": "Puissance remplacée par 1",
+							"message": "C'est $u_0$ : ici, $n$ devient très grand."
+						},
+						{
+							"answer": "0",
+							"label": "Limite du dénominateur",
+							"message": "Le dénominateur ne devient pas très grand : il tend vers $1$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Dénominateur pris pour 0",
+							"message": "Le dénominateur tend vers $1$, pas vers $0$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est entre $0$ et $1$ : la puissance tend vers $0$.",
+					"Le dénominateur tend vers $1$, donc $u_n$ tend vers ${{p}}$."
+				]
+			},
+			"hint": "Cherche la limite de la puissance, puis celle du dénominateur."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{eval:b*r}} }{ {{b}}+{{c}}\\times {{eval:k/10;d}}^n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "10..60"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*r}}",
+							"label": "Dénominateur oublié",
+							"message": "Le dénominateur ne tend pas vers $1$ : regarde le nombre seul."
+						},
+						{
+							"answer": "{{eval:b*r/(b+c)}}",
+							"label": "Puissance remplacée par 1",
+							"message": "C'est $u_0$ : ici, $n$ devient très grand."
+						},
+						{
+							"answer": "0",
+							"label": "Limite du dénominateur",
+							"message": "Le dénominateur ne devient pas très grand : sa limite est finie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est entre $0$ et $1$ : la puissance tend vers $0$.",
+					"Le dénominateur tend vers ${{b}}$, donc $u_n$ tend vers $\\dfrac{ {{eval:b*r}} }{ {{b}} }={{r}}$."
+				]
+			},
+			"hint": "Cherche la limite de la puissance, puis celle du dénominateur."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{p}} }{1+{{c}}\\times {{eval:1+t/10;d}}^n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "200|300|400|500|600|700|800|900"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Raison mal comparée",
+							"message": "La raison est plus grande que $1$ : la puissance ne tend pas vers $0$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite du dénominateur",
+							"message": "C'est le dénominateur qui a une limite infinie, pas le quotient."
+						},
+						{
+							"answer": "{{eval:p/(1+c)}}",
+							"label": "Puissance remplacée par 1",
+							"message": "C'est $u_0$ : ici, $n$ devient très grand."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est plus grande que $1$ : la puissance tend vers $+\\infty$, le dénominateur aussi.",
+					"Donc $u_n$ tend vers $0$."
+				]
+			},
+			"hint": "Cherche la limite de la puissance, puis celle du dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "600",
+				"c": "4",
+				"k": "5"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance remplacée par 1",
+			"variationIndex": 0,
+			"variables": {
+				"p": "600",
+				"c": "4",
+				"k": "5"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : ici, $n$ devient très grand."
+			}
+		},
+		{
+			"description": "Limite du dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"p": "600",
+				"c": "4",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur ne devient pas très grand : il tend vers $1$."
+			}
+		},
+		{
+			"description": "Dénominateur pris pour 0",
+			"variationIndex": 0,
+			"variables": {
+				"p": "600",
+				"c": "4",
+				"k": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur tend vers $1$, pas vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"r": "30",
+				"c": "3",
+				"k": "8"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"r": "30",
+				"c": "3",
+				"k": "8"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur ne tend pas vers $1$ : regarde le nombre seul."
+			}
+		},
+		{
+			"description": "Puissance remplacée par 1",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"r": "30",
+				"c": "3",
+				"k": "8"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : ici, $n$ devient très grand."
+			}
+		},
+		{
+			"description": "Limite du dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"r": "30",
+				"c": "3",
+				"k": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur ne devient pas très grand : sa limite est finie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "600",
+				"c": "4",
+				"t": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Raison mal comparée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "600",
+				"c": "4",
+				"t": "2"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : la puissance ne tend pas vers $0$."
+			}
+		},
+		{
+			"description": "Limite du dénominateur",
+			"variationIndex": 2,
+			"variables": {
+				"p": "600",
+				"c": "4",
+				"t": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dénominateur qui a une limite infinie, pas le quotient."
+			}
+		},
+		{
+			"description": "Puissance remplacée par 1",
+			"variationIndex": 2,
+			"variables": {
+				"p": "600",
+				"c": "4",
+				"t": "2"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : ici, $n$ devient très grand."
+			}
+		}
+	]
+}

@@ -39,36 +39,6 @@
 			]
 		},
 		{
-			"id": "54ce45ab-588f-4cd3-a8b3-b94e0e1ab77e",
-			"title": "3e · Exposants négatifs · Applications",
-			"series_type": "applications",
-			"notion": "définition",
-			"notion_node_id": "9ab3a0d8-7a2c-4a7a-973f-92c9a6a757ab",
-			"group_name": "Exposants négatifs",
-			"part_name": "Puissances",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Définition d'une puissance à exposant négatif",
-					"templateId": "15368b02-73cc-4f0d-b978-fa0d0848eb03",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Calculer l'inverse d'un nombre",
-					"templateId": "65110463-afc0-4dfd-91b3-977fd7402de7",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Puissances de 10 d'exposant négatif et écriture décimale",
-					"templateId": "9fd3475d-e275-4a79-a497-3f663cd1591f",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "7639add8-6151-445b-b5d1-5c16e0606f07",
 			"title": "3e · Calculer avec des puissances · Cours",
 			"series_type": "course",
@@ -123,90 +93,6 @@
 				{
 					"modele": "Méthode : calculer un produit de puissances de même exposant sans calculatrice",
 					"templateId": "58e55361-f06b-441f-9372-2a4b4ea03483",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "b28ddbc9-246a-4a00-9fec-619f3ad6cffb",
-			"title": "3e · Calculer avec des puissances · Applications",
-			"series_type": "applications",
-			"notion": "Puissances : calculs",
-			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
-			"group_name": "Calculer avec des puissances",
-			"part_name": "Puissances",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Multiplier $2$ puissances d'un même nombre.",
-					"templateId": "bb9cff7b-f2c7-40ce-af3c-249970ad0a9e",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Diviser $2$ puissances d'un même nombre.",
-					"templateId": "8b213d74-4ffa-4a6e-88c4-cb6bf3bed88a",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Diviser $2$ puissances d'un même nombre.",
-					"templateId": "18761148-ca6b-4c7f-ae72-506819de30bb",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Puissance d'un produit",
-					"templateId": "2e9b26b0-a75f-4531-bb59-49fd2171b2ef",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Puissances : bases cachées",
-					"templateId": "dc68386c-1490-40e4-a1ac-4b2a12928324",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "86f5c28e-5854-432f-bd39-99a1753d9cfb",
-			"title": "3e · Puissances de 10 · Applications",
-			"series_type": "applications",
-			"notion": "puissances de 10",
-			"notion_node_id": "ba16f838-55ac-4080-8a04-d851d9e92809",
-			"group_name": null,
-			"part_name": "Puissances",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Multiplier $2$ puissances de $10$",
-					"templateId": "5b627bb7-201f-4482-91e7-58b98604a4f9",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Diviser $2$ puissances de $10$.",
-					"templateId": "1db08bdc-e262-464c-9a51-b77b281e0510",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Diviser $2$ puissances de $10$.",
-					"templateId": "743c0809-885f-4536-bad4-267cffbb1ae7",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Multiplier et diviser des puissances de $10$.",
-					"templateId": "8ac99be4-a6be-4c89-90c8-c7d8974313f4",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Puissances de 10 d'exposant négatif et écriture décimale",
-					"templateId": "9fd3475d-e275-4a79-a497-3f663cd1591f",
 					"quantity": 1,
 					"delay": 0
 				}
@@ -381,30 +267,6 @@
 			]
 		},
 		{
-			"id": "0433605d-f813-489c-b3ed-c6f2fd21f7de",
-			"title": "3e · Notation scientifique · Applications",
-			"series_type": "applications",
-			"notion": "notation scientifique",
-			"notion_node_id": "1f0316af-18fd-40db-8c32-4f72e78d77f8",
-			"group_name": null,
-			"part_name": "Notation scientifique",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Écrire un nombre décimal à l'aide de la notation scientifique",
-					"templateId": "953574d4-e345-4a5d-9435-7faecc3ff7ac",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Écrire un nombre écrit avec une puissance de $10$ à l'aide de la notation scientifique",
-					"templateId": "9f380957-48db-4b31-9f28-61fc4bfb5420",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "f67a598d-87ac-46a6-8506-54ffbd5d53e5",
 			"title": "3e · Problèmes et notation scientifique · Méthodes",
 			"series_type": "methods",
@@ -424,48 +286,6 @@
 					"modele": "Méthode : la même unité avant de calculer",
 					"templateId": "36de0e53-df3d-4462-ac77-bddf11099af0",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "745007ca-04ce-41df-8b1e-c50b66966c42",
-			"title": "3e · Problèmes et notation scientifique · Problèmes",
-			"series_type": "problems",
-			"notion": "notation scientifique",
-			"notion_node_id": "1f0316af-18fd-40db-8c32-4f72e78d77f8",
-			"group_name": "Problèmes et notation scientifique",
-			"part_name": "Notation scientifique",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Beaucoup de très petits",
-					"templateId": "3a27da01-651a-41ff-b45a-4ba51963ec2a",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Comparer de très petites masses",
-					"templateId": "f0ad3ff0-3785-4521-921d-ab43a71ca407",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Le trajet de la lumière",
-					"templateId": "d95b5eff-201d-40e6-bb0a-570710330c57",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Méga, giga : clés USB et téléchargements",
-					"templateId": "65d05984-666d-4749-9851-d4f60f83512f",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problèmes et notation scientifique",
-					"templateId": "35f82aad-c94f-4d8a-84d6-12faeebf1c7f",
-					"quantity": 2,
 					"delay": 0
 				}
 			]

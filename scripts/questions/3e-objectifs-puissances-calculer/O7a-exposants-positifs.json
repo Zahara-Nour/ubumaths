@@ -1,0 +1,247 @@
+{
+	"id": "59a7a54a-f55c-48d4-9cce-34a81db3e277",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
+		"point": "3-052"
+	},
+	"title": "Diviser des puissances d'un même nombre : cas 1",
+	"description": "Quotient de puissances d'exposants positifs.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [
+				"(m-n) != 0",
+				"(m-n) != 1",
+				"(m-n) - (n-m) != 0",
+				"(m-n) - (m+n) != 0",
+				"(n-m) - (m+n) != 0",
+				"m < n"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m-n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:n-m}} }",
+							"label": "Soustraction dans le mauvais sens",
+							"message": "C'est l'exposant du dénominateur que l'on soustrait."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m+n}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+						},
+						{
+							"answer": "{{eval:m-n}}",
+							"label": "Exposant donné seul",
+							"message": "Tu as calculé l'exposant : écris la puissance entière."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : ${{m}}-{{n}}={{eval:m-n}}$.",
+					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{n}} } }={{a}}^{ {{eval:m-n}} }$."
+				]
+			},
+			"hint": "Pour un quotient, on soustrait l'exposant du dénominateur à celui du numérateur."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "4..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"(m-n) != 0",
+				"(m-n) != 1",
+				"(m-n) - (n-m) != 0",
+				"(m-n) - (m+n) != 0",
+				"(n-m) - (m+n) != 0",
+				"m > n"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m-n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:n-m}} }",
+							"label": "Soustraction dans le mauvais sens",
+							"message": "C'est l'exposant du dénominateur que l'on soustrait."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m+n}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+						},
+						{
+							"answer": "{{eval:m-n}}",
+							"label": "Exposant donné seul",
+							"message": "Tu as calculé l'exposant : écris la puissance entière."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : ${{m}}-{{n}}={{eval:m-n}}$.",
+					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{n}} } }={{a}}^{ {{eval:m-n}} }$."
+				]
+			},
+			"hint": "Pour un quotient, on soustrait l'exposant du dénominateur à celui du numérateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "7"
+			},
+			"answers": ["2^{ -4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Soustraction dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "7"
+			},
+			"answers": ["2^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant du dénominateur que l'on soustrait."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "7"
+			},
+			"answers": ["2^{ 10 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "Exposant donné seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "7"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'exposant : écris la puissance entière."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "8",
+				"n": "3"
+			},
+			"answers": ["5^{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Soustraction dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "8",
+				"n": "3"
+			},
+			"answers": ["5^{ -5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant du dénominateur que l'on soustrait."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "8",
+				"n": "3"
+			},
+			"answers": ["5^{ 11 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "Exposant donné seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "8",
+				"n": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'exposant : écris la puissance entière."
+			}
+		}
+	]
+}

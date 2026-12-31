@@ -1,0 +1,1476 @@
+{
+	"id": "a7ee3358-4053-46f7-8e6a-534e38c1d0b6",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-346"
+	},
+	"title": "Trouver le maximum et le minimum avec un tableau de variations : cas 2",
+	"description": "Sur une partie de l'ensemble de définition.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nSur $\\left[{{a}}\\,;{{c}}\\right]$, le maximum de $f$ est $?$, atteint en $x=?$, et le minimum de $f$ est $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "0..2"
+				},
+				{
+					"name": "u",
+					"expression": "1..2"
+				},
+				{
+					"name": "w",
+					"expression": "3..4"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q-u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q-w"
+				},
+				{
+					"name": "t",
+					"expression": "eval:q+z"
+				}
+			],
+			"conditions": [
+				"(q) - (t) != 0",
+				"(q) - (b) != 0",
+				"(t) - (b) != 0",
+				"(r) - (p) != 0",
+				"(r) - (c) != 0",
+				"(p) - (c) != 0",
+				"d != q",
+				"a != r"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur est atteinte en dehors de $\\left[{{a}}\\,;{{c}}\\right]$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur n'est pas dans l'intervalle $\\left[{{a}}\\,;{{c}}\\right]$."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur est atteinte en dehors de $\\left[{{a}}\\,;{{c}}\\right]$."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur n'est pas dans l'intervalle $\\left[{{a}}\\,;{{c}}\\right]$."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{a}}\\,;{{c}}\\right]$, on lit au bout des flèches : $f({{a}})={{p}}$, $f({{b}})={{q}}$, $f({{c}})={{r}}$. On garde la plus grande et la plus petite de ces images.",
+					"Le maximum est ${{q}}$, atteint en $x={{b}}$ ; le minimum est ${{r}}$, atteint en $x={{c}}$."
+				]
+			},
+			"hint": "Regarde les images au bout des flèches, seulement sur cet intervalle, bornes comprises. Laquelle est la plus grande ? La plus petite ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nSur $\\left[{{a}}\\,;{{c}}\\right]$, le maximum de $f$ est $?$, atteint en $x=?$, et le minimum de $f$ est $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-2..0"
+				},
+				{
+					"name": "u",
+					"expression": "1..2"
+				},
+				{
+					"name": "w",
+					"expression": "3..4"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+w"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+u"
+				},
+				{
+					"name": "t",
+					"expression": "eval:q-z"
+				}
+			],
+			"conditions": [
+				"(p) - (r) != 0",
+				"(p) - (a) != 0",
+				"(r) - (a) != 0",
+				"(q) - (t) != 0",
+				"(q) - (b) != 0",
+				"(t) - (b) != 0",
+				"c != p",
+				"d != q"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur est atteinte en dehors de $\\left[{{a}}\\,;{{c}}\\right]$."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur n'est pas dans l'intervalle $\\left[{{a}}\\,;{{c}}\\right]$."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur est atteinte en dehors de $\\left[{{a}}\\,;{{c}}\\right]$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur n'est pas dans l'intervalle $\\left[{{a}}\\,;{{c}}\\right]$."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{a}}\\,;{{c}}\\right]$, on lit au bout des flèches : $f({{a}})={{p}}$, $f({{b}})={{q}}$, $f({{c}})={{r}}$. On garde la plus grande et la plus petite de ces images.",
+					"Le maximum est ${{p}}$, atteint en $x={{a}}$ ; le minimum est ${{q}}$, atteint en $x={{b}}$."
+				]
+			},
+			"hint": "Regarde les images au bout des flèches, seulement sur cet intervalle, bornes comprises. Laquelle est la plus grande ? La plus petite ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nSur $\\left[{{b}}\\,;{{d}}\\right]$, le maximum de $f$ est $?$, atteint en $x=?$, et le minimum de $f$ est $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "r",
+					"expression": "-2..0"
+				},
+				{
+					"name": "u",
+					"expression": "1..2"
+				},
+				{
+					"name": "w",
+					"expression": "3..4"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:r+u"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r+w"
+				},
+				{
+					"name": "p",
+					"expression": "eval:r-z"
+				}
+			],
+			"conditions": [
+				"(t) - (q) != 0",
+				"(t) - (d) != 0",
+				"(q) - (d) != 0",
+				"(r) - (p) != 0",
+				"(r) - (c) != 0",
+				"(p) - (c) != 0",
+				"b != t",
+				"a != r"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur est atteinte en dehors de $\\left[{{b}}\\,;{{d}}\\right]$."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur n'est pas dans l'intervalle $\\left[{{b}}\\,;{{d}}\\right]$."
+						},
+						{
+							"answer": "{{t}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur est atteinte en dehors de $\\left[{{b}}\\,;{{d}}\\right]$."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur n'est pas dans l'intervalle $\\left[{{b}}\\,;{{d}}\\right]$."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{b}}\\,;{{d}}\\right]$, on lit au bout des flèches : $f({{b}})={{q}}$, $f({{c}})={{r}}$, $f({{d}})={{t}}$. On garde la plus grande et la plus petite de ces images.",
+					"Le maximum est ${{t}}$, atteint en $x={{d}}$ ; le minimum est ${{r}}$, atteint en $x={{c}}$."
+				]
+			},
+			"hint": "Regarde les images au bout des flèches, seulement sur cet intervalle, bornes comprises. Laquelle est la plus grande ? La plus petite ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nSur $\\left[{{b}}\\,;{{d}}\\right]$, le maximum de $f$ est $?$, atteint en $x=?$, et le minimum de $f$ est $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "r",
+					"expression": "0..2"
+				},
+				{
+					"name": "u",
+					"expression": "1..2"
+				},
+				{
+					"name": "w",
+					"expression": "3..4"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:r-w"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r-u"
+				},
+				{
+					"name": "p",
+					"expression": "eval:r+z"
+				}
+			],
+			"conditions": [
+				"(r) - (p) != 0",
+				"(r) - (c) != 0",
+				"(p) - (c) != 0",
+				"(q) - (t) != 0",
+				"(q) - (b) != 0",
+				"(t) - (b) != 0",
+				"a != r",
+				"d != q"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur est atteinte en dehors de $\\left[{{b}}\\,;{{d}}\\right]$."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur n'est pas dans l'intervalle $\\left[{{b}}\\,;{{d}}\\right]$."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur est atteinte en dehors de $\\left[{{b}}\\,;{{d}}\\right]$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Abscisse au lieu de l'image",
+							"message": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur n'est pas dans l'intervalle $\\left[{{b}}\\,;{{d}}\\right]$."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Image au lieu de l'abscisse",
+							"message": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{b}}\\,;{{d}}\\right]$, on lit au bout des flèches : $f({{b}})={{q}}$, $f({{c}})={{r}}$, $f({{d}})={{t}}$. On garde la plus grande et la plus petite de ces images.",
+					"Le maximum est ${{r}}$, atteint en $x={{c}}$ ; le minimum est ${{q}}$, atteint en $x={{b}}$."
+				]
+			},
+			"hint": "Regarde les images au bout des flèches, seulement sur cet intervalle, bornes comprises. Laquelle est la plus grande ? La plus petite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["2", "-2", "-2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["3", "-2", "-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est atteinte en dehors de $\\left[-5\\,;1\\right]$."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["-2", "-2", "-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["2", "4", "-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas dans l'intervalle $\\left[-5\\,;1\\right]$."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["2", "2", "-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["2", "-2", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est atteinte en dehors de $\\left[-5\\,;1\\right]$."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["2", "-2", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["2", "-2", "-2", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas dans l'intervalle $\\left[-5\\,;1\\right]$."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["2", "-2", "-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["3", "-5", "-1", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["0", "-5", "-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est atteinte en dehors de $\\left[-5\\,;1\\right]$."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["-5", "-5", "-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["3", "1", "-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas dans l'intervalle $\\left[-5\\,;1\\right]$."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["3", "3", "-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["3", "-5", "-3", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est atteinte en dehors de $\\left[-5\\,;1\\right]$."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["3", "-5", "-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["3", "-5", "-1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas dans l'intervalle $\\left[-5\\,;1\\right]$."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["3", "-5", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["3", "4", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["1", "4", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est atteinte en dehors de $\\left[-2\\,;4\\right]$."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["4", "4", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["3", "-2", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas dans l'intervalle $\\left[-2\\,;4\\right]$."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["3", "3", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["3", "4", "-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est atteinte en dehors de $\\left[-2\\,;4\\right]$."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["3", "4", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["3", "4", "0", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas dans l'intervalle $\\left[-2\\,;4\\right]$."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["3", "4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["2", "1", "-1", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["4", "1", "-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est atteinte en dehors de $\\left[-2\\,;4\\right]$."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["1", "1", "-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le maximum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["2", "-5", "-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas dans l'intervalle $\\left[-2\\,;4\\right]$."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["2", "2", "-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le maximum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["2", "1", "1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est atteinte en dehors de $\\left[-2\\,;4\\right]$."
+			}
+		},
+		{
+			"description": "Abscisse au lieu de l'image",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["2", "1", "-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse, c'est-à-dire la valeur de $x$ : le minimum est une image, une valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["2", "1", "-1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas dans l'intervalle $\\left[-2\\,;4\\right]$."
+			}
+		},
+		{
+			"description": "Image au lieu de l'abscisse",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["2", "1", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le minimum : on demande ici la valeur de $x$ où il est atteint."
+			}
+		}
+	]
+}

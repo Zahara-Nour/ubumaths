@@ -1,0 +1,279 @@
+{
+	"id": "858f22c4-182c-411c-8596-71e6afddc06d",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "2-297"
+	},
+	"title": "Simplifier une somme avec la relation de Chasles : cas 2",
+	"description": "Avec une différence.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Simplifie.",
+	"variations": [
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }-\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$$\n\n```choix\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$\n- $\\vec{0}$\n- on ne peut pas simplifier\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteurs crus égaux",
+							"message": "La différence n'est nulle que si les deux vecteurs sont égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Pas simplifié",
+							"message": "On peut simplifier : change l'ordre des termes, ou remplace « enlever un vecteur » par « ajouter son opposé »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }-\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$",
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$"
+				]
+			},
+			"hint": "Enlever un vecteur, c'est ajouter son opposé : échange ses deux lettres."
+		},
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }-\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$$\n\n```choix\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$\n- $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- $\\vec{0}$\n- on ne peut pas simplifier\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteurs crus égaux",
+							"message": "La différence n'est nulle que si les deux vecteurs sont égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Pas simplifié",
+							"message": "On peut simplifier : change l'ordre des termes, ou remplace « enlever un vecteur » par « ajouter son opposé »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }-\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$",
+					"$\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$"
+				]
+			},
+			"hint": "Enlever un vecteur, c'est ajouter son opposé : échange ses deux lettres. Puis change l'ordre."
+		},
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }-\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$$\n\n```choix\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$\n- $\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- on ne peut pas simplifier\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+						},
+						{
+							"answer": "2",
+							"label": "Un vecteur oublié",
+							"message": "Tu as oublié un vecteur : la somme en compte trois."
+						},
+						{
+							"answer": "3",
+							"label": "Pas simplifié",
+							"message": "On peut simplifier : change l'ordre des termes, ou remplace « enlever un vecteur » par « ajouter son opposé »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }-\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$",
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$"
+				]
+			},
+			"hint": "Enlever un vecteur, c'est ajouter son opposé : échange ses deux lettres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+			}
+		},
+		{
+			"description": "Vecteurs crus égaux",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La différence n'est nulle que si les deux vecteurs sont égaux."
+			}
+		},
+		{
+			"description": "Pas simplifié",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On peut simplifier : change l'ordre des termes, ou remplace « enlever un vecteur » par « ajouter son opposé »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+			}
+		},
+		{
+			"description": "Vecteurs crus égaux",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La différence n'est nulle que si les deux vecteurs sont égaux."
+			}
+		},
+		{
+			"description": "Pas simplifié",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On peut simplifier : change l'ordre des termes, ou remplace « enlever un vecteur » par « ajouter son opposé »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où commence le déplacement et où il finit : tu as échangé l'origine et l'extrémité."
+			}
+		},
+		{
+			"description": "Un vecteur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un vecteur : la somme en compte trois."
+			}
+		},
+		{
+			"description": "Pas simplifié",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On peut simplifier : change l'ordre des termes, ou remplace « enlever un vecteur » par « ajouter son opposé »."
+			}
+		}
+	]
+}

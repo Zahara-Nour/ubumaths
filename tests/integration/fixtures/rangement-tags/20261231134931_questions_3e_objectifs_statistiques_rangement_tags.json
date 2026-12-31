@@ -1,0 +1,241 @@
+{
+	"migration": "supabase/migrations/20261231134931_questions_3e_objectifs_statistiques_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "345fabe8-569f-4f34-aaa7-3f37e0d15fc0",
+			"title": "Calculer des effectifs cumulés croissants : cas 1",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O1a-tableau.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "fréquences cumulées",
+			"points": ["3-028"]
+		},
+		{
+			"id": "ecd34700-53e9-4182-81e2-65e29a9f8b1d",
+			"title": "Calculer des effectifs cumulés croissants : cas 2",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O1b-diagramme.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "fréquences cumulées",
+			"points": ["3-028"]
+		},
+		{
+			"id": "44bd6f77-b18b-4894-b67a-247a89777bbc",
+			"title": "Dire combien de valeurs sont plus petites ou plus grandes : cas 1",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O2a-plus-petites.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "fréquences cumulées",
+			"points": ["3-028"]
+		},
+		{
+			"id": "be209517-62f6-4f93-99e5-7233e3a7e4b2",
+			"title": "Dire combien de valeurs sont plus petites ou plus grandes : cas 2",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O2b-plus-grandes.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "fréquences cumulées",
+			"points": ["3-028"]
+		},
+		{
+			"id": "71293bea-ee7e-4f5d-a3a5-9b8bc36a606c",
+			"title": "Trouver la médiane d'une série : cas 1",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O3a-tableau.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["3-056"]
+		},
+		{
+			"id": "34daa4d6-d07c-4eca-b7ab-f4d3487cb6e8",
+			"title": "Trouver la médiane d'une série : cas 2",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O3b-tableau-entre-deux-valeurs.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["3-056"]
+		},
+		{
+			"id": "24beb9c9-8edb-41c7-a01d-5c68c776d11c",
+			"title": "Trouver la médiane d'une série : cas 3",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O3c-diagramme.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["3-056"]
+		},
+		{
+			"id": "3fdde881-25e4-4779-b025-c46ad058bb28",
+			"title": "Trouver les quartiles d'une série : cas 1",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O4a-tableau-multiple-de-4.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "quartiles",
+			"points": ["3-029"]
+		},
+		{
+			"id": "9cd0b087-8e29-47eb-95d5-1d486804379c",
+			"title": "Trouver les quartiles d'une série : cas 2",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O4b-tableau-rang-a-arrondir.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "quartiles",
+			"points": ["3-029"]
+		},
+		{
+			"id": "ed53320d-99e6-4d58-8fe3-9667f1c4e33c",
+			"title": "Trouver les quartiles d'une série : cas 3",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O4c-diagramme.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "quartiles",
+			"points": ["3-029"]
+		},
+		{
+			"id": "699c94a2-11e7-47ca-aabc-64fafce1d5d2",
+			"title": "Dire ce que signifient la médiane et les quartiles : cas 1",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O5a-phrase-juste.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "quartiles",
+			"points": ["3-029"]
+		},
+		{
+			"id": "06dab913-0e67-4def-8561-defa2185ffa3",
+			"title": "Dire ce que signifient la médiane et les quartiles : cas 2",
+			"fichier": "3e-objectifs-statistiques-mediane-quartiles/O5b-au-moins-combien.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "quartiles",
+			"points": ["3-029"]
+		},
+		{
+			"id": "acbc1b9a-53f6-4ff1-9564-4b9eacf819a4",
+			"title": "Lire une boîte à moustaches : cas 1",
+			"fichier": "3e-objectifs-statistiques-boites/O6a-mediane-quartiles.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-062"]
+		},
+		{
+			"id": "ddee6b8f-5e5d-4ec1-ab46-a76b3574dac2",
+			"title": "Lire une boîte à moustaches : cas 2",
+			"fichier": "3e-objectifs-statistiques-boites/O6b-etendue.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-062"]
+		},
+		{
+			"id": "f86f025d-6b59-48d8-9641-49ce7d2b0205",
+			"title": "Dire quelle part des valeurs est entre deux repères : cas 1",
+			"fichier": "3e-objectifs-statistiques-boites/O7a-pourcentage.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-062"]
+		},
+		{
+			"id": "02c531f8-e1cb-4e3a-8560-1a2ae4076efa",
+			"title": "Dire quelle part des valeurs est entre deux repères : cas 2",
+			"fichier": "3e-objectifs-statistiques-boites/O7b-nombre-d-eleves.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-062"]
+		},
+		{
+			"id": "a54e817b-4c39-4afe-9df8-da3ea52bb633",
+			"title": "Construire la boîte à moustaches d'une série : cas 1",
+			"fichier": "3e-objectifs-statistiques-boites/O8a-indicateurs.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-030"]
+		},
+		{
+			"id": "49999713-efb1-4030-bcfc-74e594402f2b",
+			"title": "Construire la boîte à moustaches d'une série : cas 2",
+			"fichier": "3e-objectifs-statistiques-boites/O8b-liste-de-valeurs.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-030"]
+		},
+		{
+			"id": "edeb61ee-cda0-4350-9c3d-14c82f54a91b",
+			"title": "Construire la boîte à moustaches d'une série : cas 3",
+			"fichier": "3e-objectifs-statistiques-boites/O8c-tableau-d-effectifs.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-030"]
+		},
+		{
+			"id": "13211c81-832a-429f-985f-8ed217f72b88",
+			"title": "Comparer deux séries avec leurs boîtes à moustaches : cas 1",
+			"fichier": "3e-objectifs-statistiques-boites/O9a-mediane-et-etendue.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-062"]
+		},
+		{
+			"id": "6adc9883-07f2-4c14-b6e3-8c0e0ee9fef6",
+			"title": "Comparer deux séries avec leurs boîtes à moustaches : cas 2",
+			"fichier": "3e-objectifs-statistiques-boites/O9b-au-moins-la-moitie.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-062"]
+		},
+		{
+			"id": "9a3d99a3-3e2d-44b5-b3f5-449c9a9b3c00",
+			"title": "Choisir la formule de tableur d'un indicateur : cas 1",
+			"fichier": "3e-objectifs-statistiques-tableur/O10a-moyenne-ou-mediane.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["3-032"]
+		},
+		{
+			"id": "3b021dbc-7cb6-4e0f-b722-0a98d2662dc3",
+			"title": "Choisir la formule de tableur d'un indicateur : cas 2",
+			"fichier": "3e-objectifs-statistiques-tableur/O10b-etendue.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["3-032"]
+		},
+		{
+			"id": "4cc2da62-e495-4c15-97a4-af4e82eae58b",
+			"title": "Trouver le nombre affiché par une formule de tableur : cas 1",
+			"fichier": "3e-objectifs-statistiques-tableur/O11a-moyenne.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["3-032"]
+		},
+		{
+			"id": "b96588e8-5009-4f91-b67b-179cf7aaeb25",
+			"title": "Trouver le nombre affiché par une formule de tableur : cas 2",
+			"fichier": "3e-objectifs-statistiques-tableur/O11b-mediane.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["3-032"]
+		},
+		{
+			"id": "532618ff-3d69-43bf-8288-cc9b9f0876fd",
+			"title": "Trouver le nombre affiché par une formule de tableur : cas 3",
+			"fichier": "3e-objectifs-statistiques-tableur/O11c-etendue.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["3-032"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,188 @@
+{
+	"id": "38d799f3-c420-47c0-b9a3-5bd55af9ab5f",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-474"
+	},
+	"title": "Trouver l'expression d'une fonction affine avec sa droite : cas 2",
+	"description": "Coefficient directeur en fraction.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -5 ; 5\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{a}}/{{b}}*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D représentant une fonction affine f.\n```\n\nL'expression de $f$ est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-3..3!0"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "abs(p+a) <= 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{a}} }{ {{b}} }x{{p;+}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{b}} }{ {{a}} }x{{p;+}}",
+							"label": "Quotient renversé",
+							"message": "$m$ est la variation de $f(x)$ divisée par celle de $x$, pas l'inverse."
+						},
+						{
+							"answer": "-\\frac{ {{a}} }{ {{b}} }x{{p;+}}",
+							"label": "Signe de m",
+							"message": "Regarde le sens de la droite : si elle monte, $m$ est positif ; si elle descend, $m$ est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe vertical au point $(0\\,;{{p}})$ : $p={{p}}$.",
+					"Quand $x$ augmente de ${{b}}$, $f(x)$ augmente de ${{a}}$ : $m=\\dfrac{ {{a}} }{ {{b}} }$.",
+					"$f(x)=\\dfrac{ {{a}} }{ {{b}} }x{{p;+}}$"
+				]
+			},
+			"hint": "L'ordonnée du point où la droite coupe l'axe vertical donne $p$. Pour $m$, pars d'un point bien placé : de combien monte ou descend la droite quand tu avances ?"
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -5 ; 5\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = -{{a}}/{{b}}*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D représentant une fonction affine f.\n```\n\nL'expression de $f$ est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-3..3!0"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "abs(p-a) <= 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ {{a}} }{ {{b}} }x{{p;+}}",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{ {{b}} }{ {{a}} }x{{p;+}}",
+							"label": "Quotient renversé",
+							"message": "$m$ est la variation de $f(x)$ divisée par celle de $x$, pas l'inverse."
+						},
+						{
+							"answer": "\\frac{ {{a}} }{ {{b}} }x{{p;+}}",
+							"label": "Signe de m",
+							"message": "Regarde le sens de la droite : si elle monte, $m$ est positif ; si elle descend, $m$ est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe vertical au point $(0\\,;{{p}})$ : $p={{p}}$.",
+					"Quand $x$ augmente de ${{b}}$, $f(x)$ diminue de ${{a}}$ : $m=-\\dfrac{ {{a}} }{ {{b}} }$.",
+					"$f(x)=-\\dfrac{ {{a}} }{ {{b}} }x{{p;+}}$"
+				]
+			},
+			"hint": "L'ordonnée du point où la droite coupe l'axe vertical donne $p$. Pour $m$, pars d'un point bien placé : de combien monte ou descend la droite quand tu avances ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{ 2 }{ 3 }x+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{ 3 }{ 2 }x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$m$ est la variation de $f\\left( x \\right)$ divisée par celle de $x$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Signe de m",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1"
+			},
+			"answers": ["-\\frac{ 2 }{ 3 }x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la droite : si elle monte, $m$ est positif ; si elle descend, $m$ est négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"p": "2"
+			},
+			"answers": ["-\\frac{ 3 }{ 4 }x+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"p": "2"
+			},
+			"answers": ["-\\frac{ 4 }{ 3 }x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$m$ est la variation de $f\\left( x \\right)$ divisée par celle de $x$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Signe de m",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"p": "2"
+			},
+			"answers": ["\\frac{ 3 }{ 4 }x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la droite : si elle monte, $m$ est positif ; si elle descend, $m$ est négatif."
+			}
+		}
+	]
+}

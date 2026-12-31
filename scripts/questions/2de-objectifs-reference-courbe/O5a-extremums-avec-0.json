@@ -1,0 +1,456 @@
+{
+	"id": "08c85264-b12d-4ba9-a5c9-c3f4ddd74ccb",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-346"
+	},
+	"title": "Minimum et maximum d'une fonction de référence sur un intervalle : cas 1",
+	"description": "Carré ou valeur absolue, intervalle contenant 0.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur l'intervalle $\\left[-{{p}}\\,;{{b}}\\right]$, le minimum de la fonction carré est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:b+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2}}",
+							"label": "Minimum pris à une extrémité",
+							"message": "L'intervalle contient 0, où la courbe est au plus bas : le minimum n'est pas à une extrémité."
+						},
+						{
+							"answer": "-{{eval:p^2}}",
+							"label": "Image négative",
+							"message": "Un carré n'est jamais strictement négatif."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:p^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2}}",
+							"label": "Mauvaise extrémité",
+							"message": "Compare les images des deux extrémités : le maximum est la plus grande des deux."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle contient $0$ : la fonction carré décroît jusqu'en $0$, puis croît. Son minimum est $0$, atteint en $0$.",
+					"Aux extrémités, les images de $-{{p}}$ et de ${{b}}$ sont ${{eval:p^2}}$ et ${{eval:b^2}}$. Le maximum est ${{eval:p^2}}$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[-{{b}}\\,;{{p}}\\right]$, le minimum de la fonction carré est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:b+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2}}",
+							"label": "Minimum pris à une extrémité",
+							"message": "L'intervalle contient 0, où la courbe est au plus bas : le minimum n'est pas à une extrémité."
+						},
+						{
+							"answer": "-{{eval:p^2}}",
+							"label": "Image négative",
+							"message": "Un carré n'est jamais strictement négatif."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:p^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2}}",
+							"label": "Mauvaise extrémité",
+							"message": "Compare les images des deux extrémités : le maximum est la plus grande des deux."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle contient $0$ : la fonction carré décroît jusqu'en $0$, puis croît. Son minimum est $0$, atteint en $0$.",
+					"Aux extrémités, les images de $-{{b}}$ et de ${{p}}$ sont ${{eval:b^2}}$ et ${{eval:p^2}}$. Le maximum est ${{eval:p^2}}$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[-{{p}}\\,;{{b}}\\right]$, le minimum de la fonction valeur absolue est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:b+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Minimum pris à une extrémité",
+							"message": "L'intervalle contient 0, où la courbe est au plus bas : le minimum n'est pas à une extrémité."
+						},
+						{
+							"answer": "-{{p}}",
+							"label": "Image négative",
+							"message": "Une valeur absolue n'est jamais strictement négative."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Mauvaise extrémité",
+							"message": "Compare les images des deux extrémités : le maximum est la plus grande des deux."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle contient $0$ : la fonction valeur absolue décroît jusqu'en $0$, puis croît. Son minimum est $0$, atteint en $0$.",
+					"Aux extrémités, les images de $-{{p}}$ et de ${{b}}$ sont ${{p}}$ et ${{b}}$. Le maximum est ${{p}}$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[-{{b}}\\,;{{p}}\\right]$, le minimum de la fonction valeur absolue est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:b+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Minimum pris à une extrémité",
+							"message": "L'intervalle contient 0, où la courbe est au plus bas : le minimum n'est pas à une extrémité."
+						},
+						{
+							"answer": "-{{p}}",
+							"label": "Image négative",
+							"message": "Une valeur absolue n'est jamais strictement négative."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Mauvaise extrémité",
+							"message": "Compare les images des deux extrémités : le maximum est la plus grande des deux."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle contient $0$ : la fonction valeur absolue décroît jusqu'en $0$, puis croît. Son minimum est $0$, atteint en $0$.",
+					"Aux extrémités, les images de $-{{b}}$ et de ${{p}}$ sont ${{b}}$ et ${{p}}$. Le maximum est ${{p}}$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["0", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum pris à une extrémité",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["4", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle contient 0, où la courbe est au plus bas : le minimum n'est pas à une extrémité."
+			}
+		},
+		{
+			"description": "Image négative",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["-9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais strictement négatif."
+			}
+		},
+		{
+			"description": "Mauvaise extrémité",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les images des deux extrémités : le maximum est la plus grande des deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["0", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum pris à une extrémité",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["4", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle contient 0, où la courbe est au plus bas : le minimum n'est pas à une extrémité."
+			}
+		},
+		{
+			"description": "Image négative",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["-9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais strictement négatif."
+			}
+		},
+		{
+			"description": "Mauvaise extrémité",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les images des deux extrémités : le maximum est la plus grande des deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum pris à une extrémité",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle contient 0, où la courbe est au plus bas : le minimum n'est pas à une extrémité."
+			}
+		},
+		{
+			"description": "Image négative",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["-3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais strictement négative."
+			}
+		},
+		{
+			"description": "Mauvaise extrémité",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les images des deux extrémités : le maximum est la plus grande des deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum pris à une extrémité",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle contient 0, où la courbe est au plus bas : le minimum n'est pas à une extrémité."
+			}
+		},
+		{
+			"description": "Image négative",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["-3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais strictement négative."
+			}
+		},
+		{
+			"description": "Mauvaise extrémité",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"p": "3"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les images des deux extrémités : le maximum est la plus grande des deux."
+			}
+		}
+	]
+}

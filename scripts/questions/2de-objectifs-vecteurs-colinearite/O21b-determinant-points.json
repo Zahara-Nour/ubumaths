@@ -1,0 +1,312 @@
+{
+	"id": "1b214b22-d9f5-4853-a83f-ea8242ac202b",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-295"
+	},
+	"title": "Calculer le déterminant de deux vecteurs : cas 2",
+	"description": "Vecteurs donnés par des points.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$, $B({{eval:bx}}\\,;\\,{{eval:by}})$ et $C({{eval:cx}}\\,;\\,{{eval:cy}})$ du plan.\n\nCalcule $\\det(\\overrightarrow{AB},\\overrightarrow{AC})$.\n\n$$\\det(\\overrightarrow{AB},\\overrightarrow{AC})=?$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "bx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "by",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cy",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"bx != ax",
+				"by != ay",
+				"cx != ax",
+				"cy != ay",
+				"((bx-ax)*(cy-ay)-(by-ay)*(cx-ax)) - ((bx-ax)*(cy-ay)+(by-ay)*(cx-ax)) != 0",
+				"((bx-ax)*(cy-ay)-(by-ay)*(cx-ax)) - ((by-ay)*(cx-ax)-(bx-ax)*(cy-ay)) != 0",
+				"((bx-ax)*(cy-ay)-(by-ay)*(cx-ax)) - ((bx-ax)*(cx-ax)-(by-ay)*(cy-ay)) != 0",
+				"((bx-ax)*(cy-ay)+(by-ay)*(cx-ax)) - ((by-ay)*(cx-ax)-(bx-ax)*(cy-ay)) != 0",
+				"((bx-ax)*(cy-ay)+(by-ay)*(cx-ax)) - ((bx-ax)*(cx-ax)-(by-ay)*(cy-ay)) != 0",
+				"((by-ay)*(cx-ax)-(bx-ax)*(cy-ay)) - ((bx-ax)*(cx-ax)-(by-ay)*(cy-ay)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(bx-ax)*(cy-ay)-(by-ay)*(cx-ax)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(bx-ax)*(cy-ay)+(by-ay)*(cx-ax)}}",
+							"label": "Somme des produits",
+							"message": "Le déterminant est une différence de deux produits, pas leur somme."
+						},
+						{
+							"answer": "{{eval:(by-ay)*(cx-ax)-(bx-ax)*(cy-ay)}}",
+							"label": "Ordre inversé",
+							"message": "On commence par la première coordonnée du premier vecteur : les deux produits sont échangés."
+						},
+						{
+							"answer": "{{eval:(bx-ax)*(cx-ax)-(by-ay)*(cy-ay)}}",
+							"label": "Produits sur une ligne",
+							"message": "On multiplie en croix : la première coordonnée de l'un par la seconde de l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:bx-ax}}\\\\{{eval:by-ay}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{eval:cx-ax}}\\\\{{eval:cy-ay}}\\end{pmatrix}$.",
+					"$\\det(\\overrightarrow{AB},\\overrightarrow{AC})={{eval:bx-ax;()}}\\times{{eval:cy-ay;()}}-{{eval:by-ay;()}}\\times{{eval:cx-ax;()}}$.",
+					"$\\det(\\overrightarrow{AB},\\overrightarrow{AC})={{eval:(bx-ax)*(cy-ay)}}-{{eval:(by-ay)*(cx-ax);()}}={{eval:(bx-ax)*(cy-ay)-(by-ay)*(cx-ax)}}$."
+				]
+			},
+			"hint": "Multiplie en croix, puis fais la différence ; attention aux signes « − »."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$, $B({{eval:bx}}\\,;\\,{{eval:by}})$, $C({{eval:cx}}\\,;\\,{{eval:cy}})$ et $D({{eval:dx}}\\,;\\,{{eval:dy}})$.\n\nCalcule $\\det(\\overrightarrow{AB},\\overrightarrow{CD})$.\n\n$$\\det(\\overrightarrow{AB},\\overrightarrow{CD})=?$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "bx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "by",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cy",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dy",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"bx != ax",
+				"by != ay",
+				"dx != cx",
+				"dy != cy",
+				"((bx-ax)*(dy-cy)-(by-ay)*(dx-cx)) - ((bx-ax)*(dy-cy)+(by-ay)*(dx-cx)) != 0",
+				"((bx-ax)*(dy-cy)-(by-ay)*(dx-cx)) - ((by-ay)*(dx-cx)-(bx-ax)*(dy-cy)) != 0",
+				"((bx-ax)*(dy-cy)-(by-ay)*(dx-cx)) - ((bx-ax)*(dx-cx)-(by-ay)*(dy-cy)) != 0",
+				"((bx-ax)*(dy-cy)+(by-ay)*(dx-cx)) - ((by-ay)*(dx-cx)-(bx-ax)*(dy-cy)) != 0",
+				"((bx-ax)*(dy-cy)+(by-ay)*(dx-cx)) - ((bx-ax)*(dx-cx)-(by-ay)*(dy-cy)) != 0",
+				"((by-ay)*(dx-cx)-(bx-ax)*(dy-cy)) - ((bx-ax)*(dx-cx)-(by-ay)*(dy-cy)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(bx-ax)*(dy-cy)-(by-ay)*(dx-cx)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(bx-ax)*(dy-cy)+(by-ay)*(dx-cx)}}",
+							"label": "Somme des produits",
+							"message": "Le déterminant est une différence de deux produits, pas leur somme."
+						},
+						{
+							"answer": "{{eval:(by-ay)*(dx-cx)-(bx-ax)*(dy-cy)}}",
+							"label": "Ordre inversé",
+							"message": "On commence par la première coordonnée du premier vecteur : les deux produits sont échangés."
+						},
+						{
+							"answer": "{{eval:(bx-ax)*(dx-cx)-(by-ay)*(dy-cy)}}",
+							"label": "Produits sur une ligne",
+							"message": "On multiplie en croix : la première coordonnée de l'un par la seconde de l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:bx-ax}}\\\\{{eval:by-ay}}\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}{{eval:dx-cx}}\\\\{{eval:dy-cy}}\\end{pmatrix}$.",
+					"$\\det(\\overrightarrow{AB},\\overrightarrow{CD})={{eval:bx-ax;()}}\\times{{eval:dy-cy;()}}-{{eval:by-ay;()}}\\times{{eval:dx-cx;()}}$.",
+					"$\\det(\\overrightarrow{AB},\\overrightarrow{CD})={{eval:(bx-ax)*(dy-cy)}}-{{eval:(by-ay)*(dx-cx);()}}={{eval:(bx-ax)*(dy-cy)-(by-ay)*(dx-cx)}}$."
+				]
+			},
+			"hint": "Multiplie en croix, puis fais la différence ; attention aux signes « − »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "3",
+				"cx": "-3",
+				"cy": "3"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme des produits",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "3",
+				"cx": "-3",
+				"cy": "3"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le déterminant est une différence de deux produits, pas leur somme."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "3",
+				"cx": "-3",
+				"cy": "3"
+			},
+			"answers": ["-35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On commence par la première coordonnée du premier vecteur : les deux produits sont échangés."
+			}
+		},
+		{
+			"description": "Produits sur une ligne",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "3",
+				"cx": "-3",
+				"cy": "3"
+			},
+			"answers": ["-37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie en croix : la première coordonnée de l'un par la seconde de l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "3",
+				"cx": "-3",
+				"cy": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"answers": ["-13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme des produits",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "3",
+				"cx": "-3",
+				"cy": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"answers": ["37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le déterminant est une différence de deux produits, pas leur somme."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "3",
+				"cx": "-3",
+				"cy": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On commence par la première coordonnée du premier vecteur : les deux produits sont échangés."
+			}
+		},
+		{
+			"description": "Produits sur une ligne",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "3",
+				"cx": "-3",
+				"cy": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie en croix : la première coordonnée de l'un par la seconde de l'autre."
+			}
+		}
+	]
+}

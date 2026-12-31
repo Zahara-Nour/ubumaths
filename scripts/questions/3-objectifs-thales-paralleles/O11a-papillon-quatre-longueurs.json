@@ -1,0 +1,438 @@
+{
+	"id": "c2833852-1b38-43d3-9159-1a96c66fe40a",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Droites parallèles ou non, papillon : cas 1",
+	"description": "Les quatre longueurs utiles sont données.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $A$ est sur les segments $[BM]$ et $[CN]$ tracés ci-dessous.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3.4, etiquette=\"droite\")\nB = point(2.2, 0.8, etiquette=\"bas-gauche\")\nC = point(7.4, 1, etiquette=\"bas-droite\")\nM = point(5 - ({{p}}/{{g}})*(-2.8), 3.4 - ({{p}}/{{g}})*(-2.6), etiquette=\"haut-droite\")\nN = point(5 - ({{eval:r;d}}/{{eval:s;d}})*(2.4), 3.4 - ({{eval:r;d}}/{{eval:s;d}})*(-2.4), etiquette=\"haut-gauche\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{cm}$ et $AB={{g}}~\\unit{cm}$\n- $AN={{eval:r;d}}~\\unit{cm}$ et $AC={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(MN)$ et $(BC)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contraposée à tort",
+							"message": "Calcule les produits en croix : les quotients sont égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Points mal ordonnés, à tort",
+							"message": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point $A$ est entre $M$ et $B$ sur une droite, et entre $N$ et $C$ sur l'autre. L'ordre des points est donc le même sur les deux droites.",
+					"$AM\\times AC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $AB\\times AN={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{AM}{AB}$ et $\\dfrac{AN}{AC}$ sont égaux.",
+					"D'après la réciproque du théorème de Thalès, les droites $(MN)$ et $(BC)$ sont parallèles."
+				]
+			},
+			"hint": "Regarde d'abord l'ordre des points sur les deux droites. Puis compare les quotients avec les produits en croix."
+		},
+		{
+			"statement": "Le point $R$ est sur les segments $[SU]$ et $[TV]$ tracés ci-dessous.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (SU) et (TV) sécantes en R, segments [ST] et [UV].\n---\nR = point(5, 3.3, etiquette=\"haut\")\nS = point(9.2, 1.2, etiquette=\"bas-droite\")\nT = point(8.4, 5.8, etiquette=\"haut-droite\")\nU = point(5 - ({{p}}/{{g}})*(4.2), 3.3 - ({{p}}/{{g}})*(-2.1), etiquette=\"haut-gauche\")\nV = point(5 - ({{eval:r;d}}/{{eval:s;d}})*(3.4), 3.3 - ({{eval:r;d}}/{{eval:s;d}})*(2.5), etiquette=\"bas-gauche\")\nsegment(S, U)\nsegment(T, V)\nsegment(S, T)\nsegment(U, V)\n```\n\nOn connaît ces longueurs :\n\n- $RU={{p}}~\\unit{cm}$ et $RS={{g}}~\\unit{cm}$\n- $RV={{eval:r;d}}~\\unit{cm}$ et $RT={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(UV)$ et $(ST)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "z",
+					"expression": "-1|1"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4+z/2"
+				}
+			],
+			"conditions": [
+				"p/g >= 0.3",
+				"p/g <= 0.8",
+				"r/s <= 0.85",
+				"abs(p/g-r/s) >= 0.03",
+				"abs(p/g-r/s) <= 0.15"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Réciproque à tort",
+							"message": "Calcule les produits en croix : les quotients ne sont pas égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Points mal ordonnés, à tort",
+							"message": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point $R$ est entre $U$ et $S$ sur une droite, et entre $V$ et $T$ sur l'autre. L'ordre des points est donc le même sur les deux droites.",
+					"$RU\\times RT={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $RS\\times RV={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{RU}{RS}$ et $\\dfrac{RV}{RT}$ ne sont pas égaux.",
+					"D'après la contraposée du théorème de Thalès, les droites $(UV)$ et $(ST)$ ne sont pas parallèles."
+				]
+			},
+			"hint": "Regarde d'abord l'ordre des points sur les deux droites. Puis compare les quotients avec les produits en croix."
+		},
+		{
+			"statement": "Le point $O$ est sur les segments $[KF]$ et $[LG]$ tracés ci-dessous.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (KF) et (LG) sécantes en O, segments [KL] et [FG].\n---\nO = point(5, 3.2, etiquette=\"droite\")\nK = point(3, 5.8, etiquette=\"haut-gauche\")\nL = point(7.6, 5.6, etiquette=\"haut-droite\")\nF = point(5 - ({{p}}/{{g}})*(-2), 3.2 - ({{p}}/{{g}})*(2.6), etiquette=\"bas-droite\")\nG = point(5 - ({{eval:r;d}}/{{eval:s;d}})*(2.6), 3.2 - ({{eval:r;d}}/{{eval:s;d}})*(2.4), etiquette=\"bas-gauche\")\nsegment(K, F)\nsegment(L, G)\nsegment(K, L)\nsegment(F, G)\n```\n\nOn connaît ces longueurs :\n\n- $OF={{p}}~\\unit{cm}$ et $OK={{g}}~\\unit{cm}$\n- $OG={{eval:r;d}}~\\unit{cm}$ et $OL={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(FG)$ et $(KL)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4"
+				}
+			],
+			"conditions": ["p/g >= 0.3", "p/g <= 0.8"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contraposée à tort",
+							"message": "Calcule les produits en croix : les quotients sont égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Points mal ordonnés, à tort",
+							"message": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point $O$ est entre $F$ et $K$ sur une droite, et entre $G$ et $L$ sur l'autre. L'ordre des points est donc le même sur les deux droites.",
+					"$OF\\times OL={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $OK\\times OG={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{OF}{OK}$ et $\\dfrac{OG}{OL}$ sont égaux.",
+					"D'après la réciproque du théorème de Thalès, les droites $(FG)$ et $(KL)$ sont parallèles."
+				]
+			},
+			"hint": "Regarde d'abord l'ordre des points sur les deux droites. Puis compare les quotients avec les produits en croix."
+		},
+		{
+			"statement": "Le point $D$ est sur les segments $[AH]$ et $[CJ]$ tracés ci-dessous.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (AH) et (CJ) sécantes en D, segments [AC] et [HJ].\n---\nD = point(5, 3.3, etiquette=\"bas\")\nA = point(1.4, 1, etiquette=\"bas-gauche\")\nC = point(2, 5.4, etiquette=\"haut-gauche\")\nH = point(5 - ({{p}}/{{g}})*(-3.6), 3.3 - ({{p}}/{{g}})*(-2.3), etiquette=\"haut-droite\")\nJ = point(5 - ({{eval:r;d}}/{{eval:s;d}})*(-3), 3.3 - ({{eval:r;d}}/{{eval:s;d}})*(2.1), etiquette=\"bas-droite\")\nsegment(A, H)\nsegment(C, J)\nsegment(A, C)\nsegment(H, J)\n```\n\nOn connaît ces longueurs :\n\n- $DH={{p}}~\\unit{cm}$ et $DA={{g}}~\\unit{cm}$\n- $DJ={{eval:r;d}}~\\unit{cm}$ et $DC={{eval:s;d}}~\\unit{cm}$\n\nLes droites $(HJ)$ et $(AC)$ sont-elles parallèles ?\n\n```choix\nmelanger: non\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Non, les points ne sont pas alignés dans le même ordre\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "z",
+					"expression": "-1|1"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/4+z/2"
+				}
+			],
+			"conditions": [
+				"p/g >= 0.3",
+				"p/g <= 0.8",
+				"r/s <= 0.85",
+				"abs(p/g-r/s) >= 0.03",
+				"abs(p/g-r/s) <= 0.15"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Réciproque à tort",
+							"message": "Calcule les produits en croix : les quotients ne sont pas égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Points mal ordonnés, à tort",
+							"message": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point $D$ est entre $H$ et $A$ sur une droite, et entre $J$ et $C$ sur l'autre. L'ordre des points est donc le même sur les deux droites.",
+					"$DH\\times DC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $DA\\times DJ={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{DH}{DA}$ et $\\dfrac{DJ}{DC}$ ne sont pas égaux.",
+					"D'après la contraposée du théorème de Thalès, les droites $(HJ)$ et $(AC)$ ne sont pas parallèles."
+				]
+			},
+			"hint": "Regarde d'abord l'ordre des points sur les deux droites. Puis compare les quotients avec les produits en croix."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "10",
+				"p": "6",
+				"h": "3",
+				"r": "4.5",
+				"s": "7.5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée à tort",
+			"variationIndex": 0,
+			"variables": {
+				"g": "10",
+				"p": "6",
+				"h": "3",
+				"r": "4.5",
+				"s": "7.5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les produits en croix : les quotients sont égaux."
+			}
+		},
+		{
+			"description": "Points mal ordonnés, à tort",
+			"variationIndex": 0,
+			"variables": {
+				"g": "10",
+				"p": "6",
+				"h": "3",
+				"r": "4.5",
+				"s": "7.5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "8",
+				"p": "4",
+				"h": "3",
+				"z": "1",
+				"r": "3",
+				"s": "6.5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque à tort",
+			"variationIndex": 1,
+			"variables": {
+				"g": "8",
+				"p": "4",
+				"h": "3",
+				"z": "1",
+				"r": "3",
+				"s": "6.5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les produits en croix : les quotients ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Points mal ordonnés, à tort",
+			"variationIndex": 1,
+			"variables": {
+				"g": "8",
+				"p": "4",
+				"h": "3",
+				"z": "1",
+				"r": "3",
+				"s": "6.5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"g": "9",
+				"p": "4",
+				"h": "5",
+				"r": "5",
+				"s": "11.25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée à tort",
+			"variationIndex": 2,
+			"variables": {
+				"g": "9",
+				"p": "4",
+				"h": "5",
+				"r": "5",
+				"s": "11.25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les produits en croix : les quotients sont égaux."
+			}
+		},
+		{
+			"description": "Points mal ordonnés, à tort",
+			"variationIndex": 2,
+			"variables": {
+				"g": "9",
+				"p": "4",
+				"h": "5",
+				"r": "5",
+				"s": "11.25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"g": "12",
+				"p": "7",
+				"h": "2",
+				"z": "-1",
+				"r": "3.5",
+				"s": "5.5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque à tort",
+			"variationIndex": 3,
+			"variables": {
+				"g": "12",
+				"p": "7",
+				"h": "2",
+				"z": "-1",
+				"r": "3.5",
+				"s": "5.5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les produits en croix : les quotients ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Points mal ordonnés, à tort",
+			"variationIndex": 3,
+			"variables": {
+				"g": "12",
+				"p": "7",
+				"h": "2",
+				"z": "-1",
+				"r": "3.5",
+				"s": "5.5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la figure : les points sont bien alignés dans le même ordre sur les deux droites."
+			}
+		}
+	]
+}

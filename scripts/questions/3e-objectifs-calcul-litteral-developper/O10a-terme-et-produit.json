@@ -1,0 +1,132 @@
+{
+	"id": "1604f0cc-bf6f-49c6-97b2-b23b311c9991",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "3-013"
+	},
+	"title": "Développer et réduire une expression : cas 1 (3e)",
+	"description": "Un terme, puis un produit.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$A={{d}}x+(x+{{a}})({{b}}x-{{c}})$$\n\n$$A=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["abs(a*b-c+d) > 1", "(-a*c) != 0", "abs(a*b-c) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b}}x^2{{eval:a*b-c+d;+}}x{{eval:-a*c;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b}}x^2{{eval:a*b-c+d;+}}x{{eval:a*c;+}}",
+							"label": "Signe du nombre seul",
+							"message": "Le nombre seul vient d'un produit de signes contraires."
+						},
+						{
+							"answer": "{{eval:b}}x^2{{eval:a*b+c+d;+}}x{{eval:-a*c;+}}",
+							"label": "Signe d'un produit",
+							"message": "Dans la seconde parenthèse, le nombre est précédé d'un signe moins."
+						},
+						{
+							"answer": "{{eval:b}}x^2{{eval:a*b-c;+}}x{{eval:-a*c;+}}",
+							"label": "Premier terme oublié",
+							"message": "N'oublie pas le terme écrit avant le produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La multiplication est prioritaire : $(x+{{a}})({{b}}x-{{c}})={{b}}x^2-{{c}}x+{{eval:a*b}}x-{{eval:a*c}}$.",
+					"On regroupe les termes en $x$ : ${{d}}-{{c}}+{{eval:a*b}}={{eval:a*b-c+d}}$.",
+					"Le résultat est ${{eval:b}}x^2{{eval:a*b-c+d;+}}x{{eval:-a*c;+}}$."
+				]
+			},
+			"hint": "La multiplication est prioritaire : développe d'abord le produit, puis regroupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "5",
+				"d": "3"
+			},
+			"answers": ["2x^2+6x-20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du nombre seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "5",
+				"d": "3"
+			},
+			"answers": ["2x^2+6x+20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre seul vient d'un produit de signes contraires."
+			}
+		},
+		{
+			"description": "Signe d'un produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "5",
+				"d": "3"
+			},
+			"answers": ["2x^2+16x-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la seconde parenthèse, le nombre est précédé d'un signe moins."
+			}
+		},
+		{
+			"description": "Premier terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "5",
+				"d": "3"
+			},
+			"answers": ["2x^2+3x-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le terme écrit avant le produit."
+			}
+		}
+	]
+}

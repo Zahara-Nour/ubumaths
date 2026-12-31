@@ -1,0 +1,165 @@
+{
+	"id": "cb72c461-66d0-4537-bc4a-2bd4d638bd4a",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-312"
+	},
+	"title": "Trouver le paramètre d'une loi exponentielle : cas 2",
+	"description": "Lecture de la valeur en 0 sur la courbe de la densité.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit une loi exponentielle. Sa densité $f$ est représentée ci-dessous.\n\n```courbe\nx: -0.5 ; 6\ny: -0.05 ; {{eval:k/2+0.3;d}}\ngrille: 1 ; 0.5\nf(x) = {{eval:k/2;d}}*exp(-{{eval:k/2;d}}*x) sur [0 ; 6]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe décroissante qui part de la hauteur {{eval:k/2;d}} en 0.\n```\n\nLe paramètre de cette loi est $\\lambda=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|3|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2/k}}",
+							"label": "Inverse",
+							"message": "Tu as donné l'inverse : la hauteur de la courbe en $0$ est $\\lambda$ lui-même."
+						},
+						{
+							"answer": "{{eval:-k/2}}",
+							"label": "Signe",
+							"message": "Le paramètre est positif, même si la courbe descend."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=\\lambda\\mathrm{e}^{0}=\\lambda$",
+					"La courbe part de la hauteur ${{eval:k/2;d}}$ : $\\lambda={{eval:k/2;d}}$"
+				]
+			},
+			"hint": "Que vaut $\\lambda\\mathrm{e}^{-\\lambda x}$ quand $x=0$ ?"
+		},
+		{
+			"statement": "$X$ suit une loi exponentielle. Sa densité $f$ est représentée ci-dessous.\n\n```courbe\nx: -0.5 ; 10\ny: -0.05 ; {{eval:k/10+0.1;d}}\ngrille: 1 ; 0.1\nf(x) = {{eval:k/10;d}}*exp(-{{eval:k/10;d}}*x) sur [0 ; 10]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe décroissante qui part de la hauteur {{eval:k/10;d}} en 0.\n```\n\nLe paramètre de cette loi est $\\lambda=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|4|6|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10/k}}",
+							"label": "Inverse",
+							"message": "Tu as donné l'inverse : la hauteur de la courbe en $0$ est $\\lambda$ lui-même."
+						},
+						{
+							"answer": "{{eval:-k/10}}",
+							"label": "Signe",
+							"message": "Le paramètre est positif, même si la courbe descend."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=\\lambda\\mathrm{e}^{0}=\\lambda$",
+					"La courbe part de la hauteur ${{eval:k/10;d}}$ : $\\lambda={{eval:k/10;d}}$"
+				]
+			},
+			"hint": "Que vaut $\\lambda\\mathrm{e}^{-\\lambda x}$ quand $x=0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'inverse : la hauteur de la courbe en $0$ est $\\lambda$ lui-même."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le paramètre est positif, même si la courbe descend."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{10}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'inverse : la hauteur de la courbe en $0$ est $\\lambda$ lui-même."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["-\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le paramètre est positif, même si la courbe descend."
+			}
+		}
+	]
+}

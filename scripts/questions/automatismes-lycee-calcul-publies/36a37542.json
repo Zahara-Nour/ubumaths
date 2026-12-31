@@ -71,7 +71,8 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:(a)/(b)}}"
+					"expectedAnswer": "{{eval:(a)/(b)}}",
+					"acceptDecimal": true
 				}
 			],
 			"statement": "Complète : $\\dfrac{ {{a}}x}{ {{b}} }=?\\times x$",
@@ -139,7 +140,8 @@
 							"message": "Une fraction ne vaut $1$ que si son numérateur est égal à son dénominateur : ici le numérateur est $0$.",
 							"label": "0/a = 1"
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "0",
@@ -149,7 +151,8 @@
 							"message": "Multiplier par $0$ donne toujours $0$, quel que soit l'autre facteur.",
 							"label": "0 × x = x"
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -212,7 +215,8 @@
 							"message": "Le facteur ${{if:t0==0|{{p}}|{{a}}}}$ est déjà écrit devant : ce qui manque est l'autre facteur du numérateur.",
 							"label": "Facteur déjà écrit"
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -777,6 +781,18 @@
 				"expectedErrorMessage": "Tu as oublié de prendre l'inverse : l'inverse d'un nombre est un quotient $\\dfrac{1}{\\cdot}$."
 			},
 			"answers": ["14"]
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
 		}
 	]
 }

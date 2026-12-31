@@ -1,0 +1,409 @@
+{
+	"id": "d3f38a1c-5253-4c67-9276-e3d9e2bed87d",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": null
+	},
+	"title": "Écrire deux fractions avec le plus petit dénominateur commun",
+	"description": "L'élève trouve lui-même le dénominateur commun.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris ces deux fractions avec le plus petit dénominateur commun possible.\n\n$$\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{?}{?}\\qquad\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{?}{?}$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|6|8|9|10|12|15"
+				},
+				{
+					"name": "d",
+					"expression": "4|6|8|9|10|12|15"
+				},
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "c",
+					"expression": "1..14"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"b != d",
+				"gcd(b,d) > 1",
+				"mod(b,d) != 0",
+				"mod(d,b) != 0",
+				"a < 2*b",
+				"c < 2*d",
+				"m <= 60"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*m/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Numérateur inchangé",
+							"message": "Quand on multiplie le dénominateur, il faut multiplier aussi le numérateur par le même nombre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*d}}",
+							"label": "Produit des dénominateurs",
+							"message": "C'est bien un dénominateur commun, mais il y en a un plus petit."
+						},
+						{
+							"answer": "{{eval:b+d}}",
+							"label": "Somme des dénominateurs",
+							"message": "Tu as ajouté les dénominateurs : cherche plutôt un multiple commun."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*m/d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Numérateur inchangé",
+							"message": "Quand on multiplie le dénominateur, il faut multiplier aussi le numérateur par le même nombre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*d}}",
+							"label": "Produit des dénominateurs",
+							"message": "C'est bien un dénominateur commun, mais il y en a un plus petit."
+						},
+						{
+							"answer": "{{eval:b+d}}",
+							"label": "Somme des dénominateurs",
+							"message": "Tu as ajouté les dénominateurs : cherche plutôt un multiple commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plus petit multiple commun à ${{b}}$ et ${{d}}$ est ${{m}}$.",
+					"$\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:a*m/b}} }{ {{m}} }$.",
+					"$\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{eval:c*m/d}} }{ {{m}} }$."
+				]
+			},
+			"hint": "Récite la table du plus grand dénominateur jusqu'à trouver un multiple de l'autre."
+		},
+		{
+			"statement": "Écris ces deux fractions avec le plus petit dénominateur commun possible.\n\n$$\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{?}{?}\\qquad\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{?}{?}$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "d",
+					"expression": "6..24"
+				},
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "c",
+					"expression": "1..14"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"d > b",
+				"mod(d,b) == 0",
+				"a < 2*b",
+				"c < 2*d",
+				"m <= 60"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*m/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Numérateur inchangé",
+							"message": "Quand on multiplie le dénominateur, il faut multiplier aussi le numérateur par le même nombre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*d}}",
+							"label": "Produit des dénominateurs",
+							"message": "C'est bien un dénominateur commun, mais il y en a un plus petit."
+						},
+						{
+							"answer": "{{eval:b+d}}",
+							"label": "Somme des dénominateurs",
+							"message": "Tu as ajouté les dénominateurs : cherche plutôt un multiple commun."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*m/d}}"
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*d}}",
+							"label": "Produit des dénominateurs",
+							"message": "C'est bien un dénominateur commun, mais il y en a un plus petit."
+						},
+						{
+							"answer": "{{eval:b+d}}",
+							"label": "Somme des dénominateurs",
+							"message": "Tu as ajouté les dénominateurs : cherche plutôt un multiple commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{d}}$ est un multiple de ${{b}}$ : le plus petit dénominateur commun est ${{m}}$.",
+					"$\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:a*m/b}} }{ {{m}} }$.",
+					"$\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{eval:c*m/d}} }{ {{m}} }$."
+				]
+			},
+			"hint": "Récite la table du plus grand dénominateur jusqu'à trouver un multiple de l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3",
+				"m": "24"
+			},
+			"answers": ["20", "24", "9", "24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateur inchangé",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3",
+				"m": "24"
+			},
+			"answers": ["5", "24", "9", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on multiplie le dénominateur, il faut multiplier aussi le numérateur par le même nombre."
+			}
+		},
+		{
+			"description": "Produit des dénominateurs",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3",
+				"m": "24"
+			},
+			"answers": ["20", "48", "9", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien un dénominateur commun, mais il y en a un plus petit."
+			}
+		},
+		{
+			"description": "Somme des dénominateurs",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3",
+				"m": "24"
+			},
+			"answers": ["20", "14", "9", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les dénominateurs : cherche plutôt un multiple commun."
+			}
+		},
+		{
+			"description": "Numérateur inchangé",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3",
+				"m": "24"
+			},
+			"answers": ["20", "24", "3", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on multiplie le dénominateur, il faut multiplier aussi le numérateur par le même nombre."
+			}
+		},
+		{
+			"description": "Produit des dénominateurs",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3",
+				"m": "24"
+			},
+			"answers": ["20", "24", "9", "48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien un dénominateur commun, mais il y en a un plus petit."
+			}
+		},
+		{
+			"description": "Somme des dénominateurs",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3",
+				"m": "24"
+			},
+			"answers": ["20", "24", "9", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les dénominateurs : cherche plutôt un multiple commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"d": "18",
+				"a": "5",
+				"c": "7",
+				"m": "18"
+			},
+			"answers": ["15", "18", "7", "18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateur inchangé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"d": "18",
+				"a": "5",
+				"c": "7",
+				"m": "18"
+			},
+			"answers": ["5", "18", "7", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on multiplie le dénominateur, il faut multiplier aussi le numérateur par le même nombre."
+			}
+		},
+		{
+			"description": "Produit des dénominateurs",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"d": "18",
+				"a": "5",
+				"c": "7",
+				"m": "18"
+			},
+			"answers": ["15", "108", "7", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien un dénominateur commun, mais il y en a un plus petit."
+			}
+		},
+		{
+			"description": "Somme des dénominateurs",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"d": "18",
+				"a": "5",
+				"c": "7",
+				"m": "18"
+			},
+			"answers": ["15", "24", "7", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les dénominateurs : cherche plutôt un multiple commun."
+			}
+		},
+		{
+			"description": "Produit des dénominateurs",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"d": "18",
+				"a": "5",
+				"c": "7",
+				"m": "18"
+			},
+			"answers": ["15", "18", "7", "108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien un dénominateur commun, mais il y en a un plus petit."
+			}
+		},
+		{
+			"description": "Somme des dénominateurs",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"d": "18",
+				"a": "5",
+				"c": "7",
+				"m": "18"
+			},
+			"answers": ["15", "18", "7", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les dénominateurs : cherche plutôt un multiple commun."
+			}
+		}
+	]
+}

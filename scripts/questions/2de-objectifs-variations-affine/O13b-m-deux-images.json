@@ -1,0 +1,138 @@
+{
+	"id": "b235a995-b885-41e0-a61c-0677f9314c6f",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-347"
+	},
+	"title": "Calculer m avec deux images : cas 2",
+	"description": "Résultat en fraction.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est affine, avec $f({{a}})={{y}}$ et $f({{b}})={{z}}$. Elle s'écrit $f(x)=mx+p$, avec $m=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..6!0"
+				},
+				{
+					"name": "h",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h"
+				},
+				{
+					"name": "n",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "-9..9"
+				},
+				{
+					"name": "z",
+					"expression": "eval:y+n"
+				}
+			],
+			"conditions": ["b != 0", "gcd(abs(n),h) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h/n}}",
+							"label": "Quotient renversé",
+							"message": "$m$ est la variation de $f(x)$ divisée par la variation de $x$. Ton quotient est renversé."
+						},
+						{
+							"answer": "{{eval:-n/h}}",
+							"label": "Signe",
+							"message": "Soustrais dans le même ordre en haut et en bas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m=\\dfrac{f({{b}})-f({{a}})}{ {{b}}-{{a;()}} }=\\dfrac{ {{eval:z-y}} }{ {{h}} }$"
+				]
+			},
+			"hint": "Calcule la variation de $f(x)$ et la variation de $x$ entre les deux nombres. Que fais-tu de ces deux variations ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "5",
+				"n": "3",
+				"y": "4",
+				"b": "7",
+				"z": "7"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "5",
+				"n": "3",
+				"y": "4",
+				"b": "7",
+				"z": "7"
+			},
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$m$ est la variation de $f\\left( x \\right)$ divisée par la variation de $x$. Ton quotient est renversé."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "5",
+				"n": "3",
+				"y": "4",
+				"b": "7",
+				"z": "7"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais dans le même ordre en haut et en bas."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"h": "5",
+				"n": "9",
+				"y": "9"
+			},
+			"answers": ["1{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}
