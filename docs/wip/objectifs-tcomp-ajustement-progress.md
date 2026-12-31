@@ -13,7 +13,7 @@ _Mis à jour le 2026-12-30._
 - **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs mergés (#4919) et
   créés en brouillon en prod par David. Migrations `20261231000414` (coups de pouce de deux publiés) et `20261231000417`
   (rangement des 18) écrites, revue de sécurité sans rien de bloquant.
-- **Prochaine action** : tests d'intégration des deux migrations, PR, merge, `db:migrate` ; puis relecture de David dans
+- **Prochaine action** : tests d’intégration verts (13) ; PR, merge, `db:migrate` ; puis relecture de David dans
   `/dev/modeles`, publication, et étape 4 (`gen-objectifs.mts <racine> <sortie>`, déjà essayé : 24 objectifs, 18 neufs).
 - **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
