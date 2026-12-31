@@ -10,8 +10,8 @@
 --   5235bf8a « Multiplier des fractions : cas 2 » (3e-objectifs-fractions-calculer/O12b-entier-par-fraction.json) → sans tag, sur « Nombres et calculs > Fractions : calculs > multiplication »
 --   079a0162 « Choisir le calcul d'un problème de fractions : cas 1 » (3e-objectifs-fractions-problemes/O16a-multiplier-ou-diviser.json) → 3-003, sur « Nombres et calculs > Fractions : calculs »
 --   dbbd2a43 « Choisir le calcul d'un problème de fractions : cas 2 » (3e-objectifs-fractions-problemes/O16b-reste-ou-part-du-reste.json) → 3-003, sur « Nombres et calculs > Fractions : calculs »
---   996c8feb « Calculer une fraction d'une quantité ou d'une fraction : cas 1 » (3e-objectifs-fractions-problemes/O17a-d-une-quantite.json) → 3-003, sur « Nombres et calculs > Fractions : calculs »
---   c542e485 « Calculer une fraction d'une quantité ou d'une fraction : cas 2 » (3e-objectifs-fractions-problemes/O17b-d-une-fraction.json) → 3-003, sur « Nombres et calculs > Fractions : calculs »
+--   996c8feb « Calculer une fraction d'une quantité ou d'une fraction : cas 1 » (3e-objectifs-fractions-problemes/O17a-d-une-quantite.json) → 3-003, sur « Nombres et calculs > Fractions : calculs > fraction d'une quantité »
+--   c542e485 « Calculer une fraction d'une quantité ou d'une fraction : cas 2 » (3e-objectifs-fractions-problemes/O17b-d-une-fraction.json) → 3-003, sur « Nombres et calculs > Fractions : calculs > fraction d'une quantité »
 --   0ba0fb3e « Retrouver une quantité quand on en connaît une fraction : cas 1 » (3e-objectifs-fractions-problemes/O20a-partie-connue.json) → 3-003, sur « Nombres et calculs > Fractions : calculs »
 --   19f6f84c « Retrouver une quantité quand on en connaît une fraction : cas 2 » (3e-objectifs-fractions-problemes/O20b-reste-connu.json) → 3-003, sur « Nombres et calculs > Fractions : calculs »
 --   74478dca « Méthode : les étapes pour retrouver une quantité » (3e-objectifs-fractions-problemes/O20c-etapes.json) → 3-003, sur « Nombres et calculs > Fractions : calculs »
@@ -61,8 +61,8 @@
 -- 	('88290914-f587-402a-a9a8-37d229422fb1'::uuid, 'Nombres et calculs', 'Fractions : sens et écritures', 'simplification'::text, '3-001', array['3-001']::text[]),
 -- 	('079a0162-421f-470a-be62-882a161df6b5'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text, '3-003', array['3-003']::text[]),
 -- 	('dbbd2a43-7409-4f97-bbc6-b3e1ef9309d9'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text, '3-003', array['3-003']::text[]),
--- 	('996c8feb-4679-4097-abbb-a171aff23013'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text, '3-003', array['3-003']::text[]),
--- 	('c542e485-6068-4e89-abe5-17128b0a3df7'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text, '3-003', array['3-003']::text[]),
+-- 	('996c8feb-4679-4097-abbb-a171aff23013'::uuid, 'Nombres et calculs', 'Fractions : calculs', 'fraction d''une quantité'::text, '3-003', array['3-003']::text[]),
+-- 	('c542e485-6068-4e89-abe5-17128b0a3df7'::uuid, 'Nombres et calculs', 'Fractions : calculs', 'fraction d''une quantité'::text, '3-003', array['3-003']::text[]),
 -- 	('0ba0fb3e-bfac-48ab-8663-52c25c4f0a91'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text, '3-003', array['3-003']::text[]),
 -- 	('19f6f84c-acae-450d-8394-e96a04b565d6'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text, '3-003', array['3-003']::text[]),
 -- 	('74478dca-391f-4283-bb96-87ad30a3fd12'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text, '3-003', array['3-003']::text[]),
@@ -90,8 +90,8 @@
 -- 	('5235bf8a-8914-4916-8477-681dce3926d6'::uuid, 'Nombres et calculs', 'Fractions : calculs', 'multiplication'::text),
 -- 	('079a0162-421f-470a-be62-882a161df6b5'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text),
 -- 	('dbbd2a43-7409-4f97-bbc6-b3e1ef9309d9'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text),
--- 	('996c8feb-4679-4097-abbb-a171aff23013'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text),
--- 	('c542e485-6068-4e89-abe5-17128b0a3df7'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text),
+-- 	('996c8feb-4679-4097-abbb-a171aff23013'::uuid, 'Nombres et calculs', 'Fractions : calculs', 'fraction d''une quantité'::text),
+-- 	('c542e485-6068-4e89-abe5-17128b0a3df7'::uuid, 'Nombres et calculs', 'Fractions : calculs', 'fraction d''une quantité'::text),
 -- 	('0ba0fb3e-bfac-48ab-8663-52c25c4f0a91'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text),
 -- 	('19f6f84c-acae-450d-8394-e96a04b565d6'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text),
 -- 	('74478dca-391f-4283-bb96-87ad30a3fd12'::uuid, 'Nombres et calculs', 'Fractions : calculs', null::text),
@@ -133,8 +133,8 @@ insert into _qr_modeles values
 	('5235bf8a-8914-4916-8477-681dce3926d6', 'Nombres et calculs', 'Fractions : calculs', 'multiplication'),
 	('079a0162-421f-470a-be62-882a161df6b5', 'Nombres et calculs', 'Fractions : calculs', null),
 	('dbbd2a43-7409-4f97-bbc6-b3e1ef9309d9', 'Nombres et calculs', 'Fractions : calculs', null),
-	('996c8feb-4679-4097-abbb-a171aff23013', 'Nombres et calculs', 'Fractions : calculs', null),
-	('c542e485-6068-4e89-abe5-17128b0a3df7', 'Nombres et calculs', 'Fractions : calculs', null),
+	('996c8feb-4679-4097-abbb-a171aff23013', 'Nombres et calculs', 'Fractions : calculs', 'fraction d''une quantité'),
+	('c542e485-6068-4e89-abe5-17128b0a3df7', 'Nombres et calculs', 'Fractions : calculs', 'fraction d''une quantité'),
 	('0ba0fb3e-bfac-48ab-8663-52c25c4f0a91', 'Nombres et calculs', 'Fractions : calculs', null),
 	('19f6f84c-acae-450d-8394-e96a04b565d6', 'Nombres et calculs', 'Fractions : calculs', null),
 	('74478dca-391f-4283-bb96-87ad30a3fd12', 'Nombres et calculs', 'Fractions : calculs', null),

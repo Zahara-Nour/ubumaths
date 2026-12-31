@@ -88,7 +88,7 @@
 			"fichier": "3e-objectifs-fractions-problemes/O17a-d-une-quantite.json",
 			"branche": "Nombres et calculs",
 			"notion": "Fractions : calculs",
-			"sousNotion": null,
+			"sousNotion": "fraction d'une quantité",
 			"points": ["3-003"]
 		},
 		{
@@ -97,7 +97,7 @@
 			"fichier": "3e-objectifs-fractions-problemes/O17b-d-une-fraction.json",
 			"branche": "Nombres et calculs",
 			"notion": "Fractions : calculs",
-			"sousNotion": null,
+			"sousNotion": "fraction d'une quantité",
 			"points": ["3-003"]
 		},
 		{
