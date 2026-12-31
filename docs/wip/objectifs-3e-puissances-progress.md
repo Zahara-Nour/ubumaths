@@ -135,3 +135,35 @@ Sans `3` dans leurs niveaux : `27d0361f`, `2e9b26b0` (4e), `9d9b2301` (5e), `fbb
 
 Écartés : `1db08bdc` (fait double emploi avec `743c0809`) ; `d27844d5`, `bfcb17aa`, `634b55b8` (2de ; les modèles neufs
 couvrent ces cas). Valeur d'une expression littérale : laissée au chapitre de calcul littéral.
+
+**Notation scientifique : proposé le 2026-12-31, à valider.** 11 modèles à créer.
+
+12. Reconnaître une notation scientifique
+    - M'entraîner : `dfc9a8af`, et le modèle neuf.
+    - Me tester, à créer : parmi cinq écritures, cocher les notations scientifiques (3,2 × 10⁻⁵ et 7 × 10⁴, mais ni
+      12 × 10³, ni 0,5 × 10⁶, ni 3,2 × 5⁴).
+13. Nombre décimal → notation scientifique
+    - M'entraîner : `cbae3564`, `953574d4`, et les deux modèles neufs.
+    - Me tester, à créer : un grand nombre (45 200) ; un petit nombre (0,00032 ; erreurs : 10⁴, 10⁻⁵).
+14. Notation scientifique → écriture décimale
+    - M'entraîner : les deux modèles neufs.
+    - Me tester, à créer : exposant positif (3,2 × 10⁴ ; erreur : ajouter quatre zéros) ; exposant négatif (3,2 × 10⁻⁴).
+15. Nombre déjà écrit avec une puissance de 10
+    - M'entraîner : `70a2f308`, `75d8ec92`, `9f380957`, et les deux modèles neufs.
+    - Me tester, à créer : le nombre devant est trop grand (45 × 10³) ; trop petit (0,6 × 10⁻²) ; erreurs : garder
+      l'exposant, le corriger dans le mauvais sens.
+16. Comparer
+    - M'entraîner : `35e876ec`, et les deux modèles neufs.
+    - Me tester, à créer : deux nombres, où le nombre devant trompe (3,2 × 10⁻⁵ et 9,8 × 10⁻⁶) ; ranger quatre nombres.
+17. Produit ou quotient
+    - M'entraîner : `73bf119c`, `37adfa34`, et les deux modèles neufs.
+    - Me tester, à créer, résultat en notation scientifique : un produit, nombre devant à corriger
+      ((4 × 10⁵) × (6 × 10⁻²)) ; un quotient, nombre devant à corriger ((3 × 10²)/(6 × 10⁵)).
+
+Sans `3` dans leurs niveaux : `73bf119c`, `37adfa34` (2de).
+
+Écartés : `a80f1a52` (2de, mêle 13 et 14) ; `41ede90b` (2de, fait double emploi avec 13) ; `0369c9ac` (2de, mêle tout) ;
+`8a868817` (carte de cours).
+
+Repéré pour « Problèmes » : `35f82aad`, `9530b38d`, `c3f8e006`, `204ac445` (préfixes) ; `1d09df98`, `36de0e53`,
+`f0ad3ff0`, `3a27da01`, `d95b5eff`, `65d05984`.
