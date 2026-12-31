@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 date: 2026-12-31
-status: en cours (étape 2, paquets)
+status: en cours (étape 3, modèles à créer)
 ---
 
 # Objectifs du chapitre « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 2. Liste de 23 objectifs et paquets des groupes 1 à 3 validés par David le 2026-12-31.
-- **Prochaine action** : après validation du groupe 4, étape 3 (4 modèles à créer).
-- **En attente de David** : la validation des paquets du groupe 4, « Valeur moyenne et problèmes ».
+- **État** : étape 3. Liste de 23 objectifs et paquets des 4 groupes validés par David le 2026-12-31.
+- **Prochaine action** : écrire les 4 modèles neufs (O6, O10, O21, O23), les essayer en local, puis les brouillons.
+- **En attente de David** : rien.
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
@@ -161,7 +161,7 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
     - M'entraîner et Me tester : `5aaf3add` (domaine fermé, intersections à trouver), `eb859e56` (courbes qui se croisent dans
       l'intervalle).
 
-**Valeur moyenne et problèmes : proposé le 2026-12-31, à valider.** 2 modèles à créer, 4 en tout.
+**Valeur moyenne et problèmes : validé par David le 2026-12-31.** 2 modèles à créer, 4 en tout.
 
 18. Valeur moyenne d'une fonction
     - M'entraîner : `76843d15`.
