@@ -73,7 +73,8 @@
 				"steps": [
 					"D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$ (les droites $(MN)$ et $(BC)$ sont parallèles).",
 					"On remplace : $\\dfrac{{{p}}}{{{g}}} = \\dfrac{MN}{{{s}}}$.",
-					"Produit en croix : $MN=\\dfrac{{{p}}\\times{{s}}}{{{g}}}={{eval:s*p/g;d}}~\\unit{cm}$."
+					"On fait le produit en croix.",
+					"$MN=\\dfrac{{{p}}\\times{{s}}}{{{g}}}={{eval:s*p/g;d}}~\\unit{cm}$."
 				]
 			},
 			"hint": "Écris d'abord l'égalité de Thalès avec les longueurs connues et celle que tu cherches, puis fais un produit en croix."
@@ -137,7 +138,8 @@
 				"steps": [
 					"D'après le théorème de Thalès : $\\dfrac{RU}{RS} = \\dfrac{RV}{RT}$ (les droites $(UV)$ et $(ST)$ sont parallèles).",
 					"On remplace : $\\dfrac{{{p}}}{{{g}}} = \\dfrac{RV}{{{s}}}$.",
-					"Produit en croix : $RV=\\dfrac{{{p}}\\times{{s}}}{{{g}}}={{eval:s*p/g;d}}~\\unit{cm}$."
+					"On fait le produit en croix.",
+					"$RV=\\dfrac{{{p}}\\times{{s}}}{{{g}}}={{eval:s*p/g;d}}~\\unit{cm}$."
 				]
 			},
 			"hint": "Écris d'abord l'égalité de Thalès avec les longueurs connues et celle que tu cherches, puis fais un produit en croix."
@@ -201,7 +203,8 @@
 				"steps": [
 					"D'après le théorème de Thalès : $\\dfrac{OF}{OK} = \\dfrac{FG}{KL}$ (les droites $(FG)$ et $(KL)$ sont parallèles).",
 					"On remplace : $\\dfrac{{{p}}}{{{g}}} = \\dfrac{FG}{{{s}}}$.",
-					"Produit en croix : $FG=\\dfrac{{{p}}\\times{{s}}}{{{g}}}={{eval:s*p/g;d}}~\\unit{cm}$."
+					"On fait le produit en croix.",
+					"$FG=\\dfrac{{{p}}\\times{{s}}}{{{g}}}={{eval:s*p/g;d}}~\\unit{cm}$."
 				]
 			},
 			"hint": "Écris d'abord l'égalité de Thalès avec les longueurs connues et celle que tu cherches, puis fais un produit en croix."
@@ -265,7 +268,8 @@
 				"steps": [
 					"D'après le théorème de Thalès : $\\dfrac{DH}{DA} = \\dfrac{DJ}{DC}$ (les droites $(HJ)$ et $(AC)$ sont parallèles).",
 					"On remplace : $\\dfrac{{{p}}}{{{g}}} = \\dfrac{DJ}{{{s}}}$.",
-					"Produit en croix : $DJ=\\dfrac{{{p}}\\times{{s}}}{{{g}}}={{eval:s*p/g;d}}~\\unit{cm}$."
+					"On fait le produit en croix.",
+					"$DJ=\\dfrac{{{p}}\\times{{s}}}{{{g}}}={{eval:s*p/g;d}}~\\unit{cm}$."
 				]
 			},
 			"hint": "Écris d'abord l'égalité de Thalès avec les longueurs connues et celle que tu cherches, puis fais un produit en croix."
