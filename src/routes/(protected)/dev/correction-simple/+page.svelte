@@ -21,6 +21,8 @@
 		statement: string;
 		blanks: TemplateBlank[];
 		wrong: string[];
+		/** Réponse juste à taper, si ce n'est pas l'attendue */
+		right?: string[];
 	}
 
 	// Constantes
@@ -50,6 +52,25 @@
 			statement: 'Le nombre $?$ est [_].',
 			blanks: [{ expectedAnswer: '4' }, { expectedAnswer: 'pair' }],
 			wrong: ['4', 'impair']
+		},
+		{
+			title: 'Case à arrondir : l’arrondi montré, pas la fraction (V435)',
+			statement: 'Arrondis au millième.\n\n$P(X=2)=?$',
+			blanks: [{ expectedAnswer: '{{eval:972/3125}}', precision: { type: 'decimal', digits: 3 } }],
+			wrong: ['0{,}5'],
+			right: ['0{,}311']
+		},
+		{
+			title: 'Vecteur de l’espace : message à trois coordonnées (V436)',
+			statement: 'Donne un vecteur directeur de la droite.\n\n$\\vec{u}=?$',
+			blanks: [{ expectedAnswer: '(1;2;3)', answerKind: 'vecteur' }],
+			wrong: ['5']
+		},
+		{
+			title: 'Puissance d’un sinus : sans parenthèses « inutiles » (V437)',
+			statement: '$F(x)=?$',
+			blanks: [{ expectedAnswer: '\\frac{\\sin^3(x)}{3}' }],
+			wrong: ['\\frac{(\\sin x)^3}{3}']
 		},
 		{
 			title: 'Case choix : message de la mauvaise option (outil 124)',
@@ -129,16 +150,12 @@
 					<div>
 						<p class="mb-2 text-sm text-muted-foreground">Liste de résultats, juste</p>
 						<CorrectionCard
-							answerResult={resultOf(
-								instance,
-								c.blanks.map((b) => b.expectedAnswer),
-								0
-							)}
+							answerResult={resultOf(instance, c.right ?? c.blanks.map((b) => b.expectedAnswer), 0)}
 							size="md"
 						/>
 					</div>
 					<div>
-						<p class="mb-2 text-sm text-muted-foreground">Liste de résultats, faux</p>
+						<p class="mb-2 text-sm text-muted-foreground">Liste de résultats, autre réponse</p>
 						<CorrectionCard answerResult={resultOf(instance, c.wrong, 1)} size="md" />
 					</div>
 				</div>

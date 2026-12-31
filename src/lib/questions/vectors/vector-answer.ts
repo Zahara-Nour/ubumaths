@@ -53,8 +53,9 @@ type ReadVector = ReadVectorOk | { ok: false; error: string; isVectorShaped: boo
 
 /** Messages figés (français, tutoiement) */
 export const VECTOR_FEEDBACK = {
-	notVector:
-		'Écris un vecteur : ses coordonnées (a ; b), séparées par un point-virgule, ou en colonne.',
+	/** `count` : coordonnées du vecteur attendu (2 dans le plan, 3 dans l'espace) */
+	notVector: (count: number) =>
+		`Écris un vecteur : ses coordonnées ${count === 3 ? '(a ; b ; c)' : '(a ; b)'}, séparées par un point-virgule, ou en colonne.`,
 	zero: 'Le vecteur nul ne convient pas : donne un vecteur non nul.',
 	dimension: (count: number) => `Le vecteur attendu a ${count} coordonnées.`
 } as const;
@@ -305,14 +306,14 @@ export function judgeVectorAnswer(
 	const expectedRead = readVector(expected);
 	if (!expectedRead.ok) return { status: 'incorrect' };
 
+	const dimension = expectedRead.nodes.length;
 	const answerRead = readVector(answer);
 	if (!answerRead.ok) {
 		return answerRead.isVectorShaped
 			? { status: 'incorrect' }
-			: { status: 'incorrect', feedback: VECTOR_FEEDBACK.notVector };
+			: { status: 'incorrect', feedback: VECTOR_FEEDBACK.notVector(dimension) };
 	}
 
-	const dimension = expectedRead.nodes.length;
 	if (answerRead.nodes.length !== dimension) {
 		return { status: 'incorrect', feedback: VECTOR_FEEDBACK.dimension(dimension) };
 	}

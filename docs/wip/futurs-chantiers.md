@@ -20,10 +20,10 @@
   serveur (`requireConsent`) vérifie le consentement ; aucune règle de la base ne le lit, donc un élève
   qui écrit directement à la base le contourne (prouvé pour les essais Python, étendue non mesurée).
   Phase 0 : lister les tables écrites par un élève, puis question d'accès.
-- **Fiches des élèves : ce qu'un élève lit de celles des autres** (David, 2026-12-28, sujet RGPD ;
-  suite de #4753). Commencer par un relevé, sans rien changer : quelles pages lisent quelles colonnes
-  de `profiles` pour un autre que soi (chat, amis, Marché, jeux…). Puis montrer la liste à David,
-  phase 0, et seulement après le code. Sujet proposé : `fiches-entre-eleves`.
+- **Sauvegardes de nuit : les faire survivre à la perte du Mac mini** (David, 2026-12-31, suite du
+  lot B de `sauvegarde`). Le mot de passe du chiffrement ne vit que dans le trousseau du Mac mini :
+  vol ou panne = sauvegardes illisibles. À faire : une copie du mot de passe hors du Mac mini, et une
+  copie des sauvegardes ailleurs. Détail : [sauvegarde](sauvegarde-progress.md) § Questions ouvertes.
 
 ## Élèves : travail et révision
 
@@ -216,6 +216,12 @@
 
 ## Sécurité et outillage
 
+- **Failles `glob` et `minimatch`** (David, 2026-12-31 : PR à préparer **à partir du 2027-01-02**, quand les
+  correctifs auront 3 jours). 12 alertes Dependabot modérées ou faibles, non exploitables : aucun import
+  dans `src/`, seulement un script, ESLint et le build Vercel. Une seule PR : `glob` 15 en dépendance de
+  développement, planchers `glob@13` (≥ 15.0.14) et `minimatch` (≥ 11.0.25) relevés dans
+  `pnpm-workspace.yaml`, build Vercel vérifié avant le merge. Elle remplace la PR Dependabot #4942, à
+  fermer alors : seule, elle laisse l'ancien `glob` de `@vercel/nft`.
 - **`max_attempts` des exercices Python contournable** (2026-12-10, quand un prof s'en servira) :
   un essai sans distribution échappe à la limite ; compter tous les essais de l'élève sur
   l'exercice. Noté dans `docs/systeme/python/README.md` § Lacunes connues.

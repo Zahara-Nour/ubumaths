@@ -1,0 +1,1024 @@
+{
+	"id": "22a1c796-b20e-49d7-b8d0-d0741c0f094d",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré > ax + b < c",
+		"point": "2-266"
+	},
+	"title": "Dire si un nombre est solution : une inéquation",
+	"description": "La borne est parmi les nombres proposés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}< {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:1*q"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "-5..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*m+b"
+				},
+				{
+					"name": "g",
+					"expression": "1|2"
+				},
+				{
+					"name": "f",
+					"expression": "eval:g+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "4",
+							"label": "Égalité",
+							"message": "Pour ce nombre, les deux membres sont égaux, et l'inégalité est stricte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, solution.",
+					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, solution.",
+					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, pas solution.",
+					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, pas solution.",
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est stricte, donc ${{m}}$ n'est pas solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
+		},
+		{
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}< {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-1*q"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "-5..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*m+b"
+				},
+				{
+					"name": "g",
+					"expression": "1|2"
+				},
+				{
+					"name": "f",
+					"expression": "eval:g+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "4",
+							"label": "Égalité",
+							"message": "Pour ce nombre, les deux membres sont égaux, et l'inégalité est stricte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, solution.",
+					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, solution.",
+					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, pas solution.",
+					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, pas solution.",
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est stricte, donc ${{m}}$ n'est pas solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
+		},
+		{
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}\\leqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:1*q"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "-5..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*m+b"
+				},
+				{
+					"name": "g",
+					"expression": "1|2"
+				},
+				{
+					"name": "f",
+					"expression": "eval:g+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "4",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, solution.",
+					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, solution.",
+					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, pas solution.",
+					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, pas solution.",
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est large, donc ${{m}}$ est solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
+		},
+		{
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}\\leqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-1*q"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "-5..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*m+b"
+				},
+				{
+					"name": "g",
+					"expression": "1|2"
+				},
+				{
+					"name": "f",
+					"expression": "eval:g+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "4",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, solution.",
+					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, solution.",
+					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, pas solution.",
+					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, pas solution.",
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est large, donc ${{m}}$ est solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
+		},
+		{
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}> {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:1*q"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "-5..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*m+b"
+				},
+				{
+					"name": "g",
+					"expression": "1|2"
+				},
+				{
+					"name": "f",
+					"expression": "eval:g+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "4",
+							"label": "Égalité",
+							"message": "Pour ce nombre, les deux membres sont égaux, et l'inégalité est stricte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, solution.",
+					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, solution.",
+					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, pas solution.",
+					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, pas solution.",
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est stricte, donc ${{m}}$ n'est pas solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
+		},
+		{
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}> {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-1*q"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "-5..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*m+b"
+				},
+				{
+					"name": "g",
+					"expression": "1|2"
+				},
+				{
+					"name": "f",
+					"expression": "eval:g+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "4",
+							"label": "Égalité",
+							"message": "Pour ce nombre, les deux membres sont égaux, et l'inégalité est stricte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, solution.",
+					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, solution.",
+					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, pas solution.",
+					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, pas solution.",
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est stricte, donc ${{m}}$ n'est pas solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
+		},
+		{
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}\\geqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:1*q"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "-5..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*m+b"
+				},
+				{
+					"name": "g",
+					"expression": "1|2"
+				},
+				{
+					"name": "f",
+					"expression": "eval:g+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "4",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, solution.",
+					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, solution.",
+					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, pas solution.",
+					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, pas solution.",
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est large, donc ${{m}}$ est solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
+		},
+		{
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}\\geqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-1*q"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "-5..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*m+b"
+				},
+				{
+					"name": "g",
+					"expression": "1|2"
+				},
+				{
+					"name": "f",
+					"expression": "eval:g+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						},
+						{
+							"answer": "4",
+							"label": "Mauvais côté",
+							"message": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, solution.",
+					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, solution.",
+					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, pas solution.",
+					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, pas solution.",
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est large, donc ${{m}}$ est solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Égalité",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ce nombre, les deux membres sont égaux, et l'inégalité est stricte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Égalité",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ce nombre, les deux membres sont égaux, et l'inégalité est stricte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Égalité",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ce nombre, les deux membres sont égaux, et l'inégalité est stricte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 5,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 5,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Égalité",
+			"variationIndex": 5,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ce nombre, les deux membres sont égaux, et l'inégalité est stricte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 6,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 6,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "3",
+				"k": "-2",
+				"f": "3"
+			},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 7,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 7,
+			"variables": {
+				"q": "3",
+				"b": "4",
+				"m": "-2",
+				"g": "1",
+				"a": "-3",
+				"k": "10",
+				"f": "3"
+			},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre : l'inégalité obtenue est fausse."
+			}
+		}
+	]
+}

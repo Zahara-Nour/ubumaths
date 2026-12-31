@@ -1,0 +1,267 @@
+{
+	"id": "c542e485-6068-4e89-abe5-17128b0a3df7",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > fraction d'une quantité",
+		"point": "3-003"
+	},
+	"title": "Calculer une fraction d'une quantité ou d'une fraction : cas 2",
+	"description": "Fraction d'une fraction.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ d'un terrain sont cultivés.\n\nLes $\\dfrac{ {{c}} }{ {{d}} }$ de la partie cultivée sont plantés de pommes de terre.\n\nLa fraction du terrain plantée de pommes de terre est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"a < b",
+				"c < d",
+				"b != d",
+				"(a*c/(b*d)) - (a/b+c/d) != 0",
+				"(a*c/(b*d)) - ((1-a/b)*c/d) != 0",
+				"(a*c/(b*d)) - (a*d/(b*c)) != 0",
+				"(a/b+c/d) - ((1-a/b)*c/d) != 0",
+				"(a/b+c/d) - (a*d/(b*c)) != 0",
+				"((1-a/b)*c/d) - (a*d/(b*c)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c/(b*d)}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b+c/d}}",
+							"label": "Somme des fractions",
+							"message": "La seconde fraction est une part de la première : on multiplie, on n'ajoute pas."
+						},
+						{
+							"answer": "{{eval:(1-a/b)*c/d}}",
+							"label": "Part du reste",
+							"message": "La seconde fraction est une part de la première partie, pas de ce qui reste."
+						},
+						{
+							"answer": "{{eval:a*d/(b*c)}}",
+							"label": "Division",
+							"message": "Prendre une fraction d'une fraction, c'est multiplier, pas diviser."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend les $\\dfrac{ {{c}} }{ {{d}} }$ de $\\dfrac{ {{a}} }{ {{b}} }$ : on multiplie.",
+					"$\\dfrac{ {{c}} }{ {{d}} }\\times\\dfrac{ {{a}} }{ {{b}} }={{eval:a*c/(b*d)}}$."
+				]
+			},
+			"hint": "La seconde fraction est une part de quoi ?"
+		},
+		{
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ des livres d'une médiathèque sont des romans.\n\nLes $\\dfrac{ {{c}} }{ {{d}} }$ de ces romans sont des romans policiers.\n\nLa fraction des livres de la médiathèque qui sont des romans policiers est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"a < b",
+				"c < d",
+				"b != d",
+				"(a*c/(b*d)) - (a/b+c/d) != 0",
+				"(a*c/(b*d)) - ((1-a/b)*c/d) != 0",
+				"(a*c/(b*d)) - (a*d/(b*c)) != 0",
+				"(a/b+c/d) - ((1-a/b)*c/d) != 0",
+				"(a/b+c/d) - (a*d/(b*c)) != 0",
+				"((1-a/b)*c/d) - (a*d/(b*c)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c/(b*d)}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b+c/d}}",
+							"label": "Somme des fractions",
+							"message": "La seconde fraction est une part de la première : on multiplie, on n'ajoute pas."
+						},
+						{
+							"answer": "{{eval:(1-a/b)*c/d}}",
+							"label": "Part du reste",
+							"message": "La seconde fraction est une part de la première partie, pas de ce qui reste."
+						},
+						{
+							"answer": "{{eval:a*d/(b*c)}}",
+							"label": "Division",
+							"message": "Prendre une fraction d'une fraction, c'est multiplier, pas diviser."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend les $\\dfrac{ {{c}} }{ {{d}} }$ de $\\dfrac{ {{a}} }{ {{b}} }$ : on multiplie.",
+					"$\\dfrac{ {{c}} }{ {{d}} }\\times\\dfrac{ {{a}} }{ {{b}} }={{eval:a*c/(b*d)}}$."
+				]
+			},
+			"hint": "La seconde fraction est une part de quoi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme des fractions",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["\\frac{19}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde fraction est une part de la première : on multiplie, on n'ajoute pas."
+			}
+		},
+		{
+			"description": "Part du reste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde fraction est une part de la première partie, pas de ce qui reste."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["\\frac{10}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre une fraction d'une fraction, c'est multiplier, pas diviser."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme des fractions",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{23}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde fraction est une part de la première : on multiplie, on n'ajoute pas."
+			}
+		},
+		{
+			"description": "Part du reste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde fraction est une part de la première partie, pas de ce qui reste."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{15}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre une fraction d'une fraction, c'est multiplier, pas diviser."
+			}
+		}
+	]
+}

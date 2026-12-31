@@ -1,0 +1,112 @@
+{
+	"id": "06636745-fcf9-435c-98da-bf480df3b99a",
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques",
+		"point": "TCOMP-208"
+	},
+	"title": "Reconnaître la nature d'une suite définie par récurrence : cas 1",
+	"description": "Relations sous leur forme habituelle.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Associe chaque relation, vraie pour tout entier naturel $n$, à la nature de la suite.\n\n```associer\ngeste: étiquettes\n- $u_{n+1}={{eval:k/10;d}}u_n+{{b}}$ -> arithmético-géométrique\n- $u_{n+1}=u_n-{{b}}$ -> arithmétique\n- $u_{n+1}={{eval:1+k/100;d}}u_n$ -> géométrique\n- $u_{n+1}=u_n^2+{{b}}$ -> aucune des trois\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On ajoute $-{{b}}$ : arithmétique. On multiplie par ${{eval:1+k/100;d}}$ : géométrique.",
+					"On multiplie par ${{eval:k/10;d}}$, puis on ajoute ${{b}}$ : arithmético-géométrique.",
+					"Avec $u_n^2$, ce n'est aucune des trois."
+				]
+			},
+			"hint": "Ajoute-t-on toujours le même nombre ? Multiplie-t-on toujours par le même nombre ? Fait-on les deux ?"
+		},
+		{
+			"statement": "Associe chaque relation, vraie pour tout entier naturel $n$, à la nature de la suite.\n\n```associer\ngeste: étiquettes\n- $u_{n+1}=\\dfrac{u_n}{ {{a}} }$ -> géométrique\n- $u_{n+1}={{a}}u_n-{{b}}$ -> arithmético-géométrique\n- $u_{n+1}={{a}}u_n+n$ -> aucune des trois\n- $u_{n+1}=\\dfrac{1}{2}u_n+{{b}}$ -> arithmético-géométrique\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Diviser par ${{a}}$, c'est multiplier par $\\dfrac{1}{ {{a}} }$ : géométrique.",
+					"On multiplie, puis on ajoute un nombre fixe : arithmético-géométrique, deux fois.",
+					"Dans ${{a}}u_n+n$, le nombre ajouté change avec $n$ : aucune des trois."
+				]
+			},
+			"hint": "Ajoute-t-on toujours le même nombre ? Multiplie-t-on toujours par le même nombre ? Fait-on les deux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"b": "5"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "nombre ajouté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"b": "5"
+			},
+			"answers": ["1", "0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2", "0", "1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n pris pour un nombre fixe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,343 @@
+{
+	"id": "93f8e761-980b-4a8b-ab4f-e25580c5b02d",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-450"
+	},
+	"title": "Résoudre un problème avec une inéquation à factoriser",
+	"description": "L'élève écrit l'inéquation, factorise et revient à la situation.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une entreprise fabrique $x$ centaines d'objets, avec $x\\in\\left[0\\,;{{c}}\\right]$. En milliers d'euros, sa recette est $x({{c}}-x)$ et son coût est ${{k}}x$.\n\nL'ensemble des quantités $x$ pour lesquelles elle gagne de l'argent est $S=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "eval:r+k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{r}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}[",
+							"label": "Hors de la situation",
+							"message": "Reviens à la situation : quelles valeurs sont possibles ?"
+						},
+						{
+							"answer": "]0;{{c}}[",
+							"label": "Coût oublié",
+							"message": "Tu as oublié une des deux quantités à comparer."
+						},
+						{
+							"answer": "[0;{{r}}]",
+							"label": "Bornes comprises",
+							"message": "Quand le bénéfice est nul, l'entreprise ne gagne pas d'argent."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Elle gagne de l'argent quand la recette dépasse le coût : $x({{c}}-x)>{{k}}x$.",
+					"On passe tout à gauche et on factorise : $x({{c}}-x-{{k}})>0$, soit $x({{r}}-x)>0$. On note $f(x)$ ce produit.",
+					"```variation\nvariable: x\ndomain: -inf, 0, {{r}}, +inf\n\nsign: x\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}},+inf: +\n\nsign: {{r}}-x\n  -inf,0: +\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(x)\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```",
+					"Les quantités possibles vont de $0$ à ${{c}}$, donc $S=\\left]0\\,;{{r}}\\right[$."
+				]
+			},
+			"hint": "Traduis la question par une inéquation, passe tout d'un côté et mets $x$ (ou $t$) en facteur. Quelles valeurs ont un sens ici ?"
+		},
+		{
+			"statement": "Un rectangle a pour côtés $x$ et ${{c}}-x$, en cm, avec $0<x<{{c}}$. Un carré a pour côté $x$.\n\nL'ensemble des valeurs de $x$ pour lesquelles l'aire du rectangle est supérieure ou égale à celle du carré est $S=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{r}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}]",
+							"label": "Hors de la situation",
+							"message": "Reviens à la situation : quelles valeurs sont possibles ?"
+						},
+						{
+							"answer": "]0;{{r}}[",
+							"label": "Borne oubliée",
+							"message": "Les deux aires peuvent être égales : cette valeur convient."
+						},
+						{
+							"answer": "[{{r}};{{c}}[",
+							"label": "Autre sens",
+							"message": "Essaie avec une petite valeur de $x$ : quelle aire est la plus grande ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les aires : $x({{c}}-x)\\geqslant x^2$.",
+					"On passe tout à gauche et on factorise : $x({{c}}-x-x)\\geqslant 0$, soit $x({{c}}-2x)\\geqslant 0$. On note $f(x)$ ce produit.",
+					"```variation\nvariable: x\ndomain: -inf, 0, {{r}}, +inf\n\nsign: x\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}},+inf: +\n\nsign: {{c}}-2x\n  -inf,0: +\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(x)\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```",
+					"Une longueur est strictement positive : $S=\\left]0\\,;{{r}}\\right]$."
+				]
+			},
+			"hint": "Traduis la question par une inéquation, passe tout d'un côté et mets $x$ (ou $t$) en facteur. Quelles valeurs ont un sens ici ?"
+		},
+		{
+			"statement": "Une balle est lancée du sol. Sa hauteur, en mètres, au bout de $t$ secondes est ${{a}}t-5t^2$, pour $0\\leqslant t\\leqslant {{w}}$. Au même instant, un drone décolle : sa hauteur est ${{b}}t$.\n\nL'ensemble des instants $t$ où la balle est plus haute que le drone est $S=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "eval:r+n"
+				},
+				{
+					"name": "a",
+					"expression": "eval:5*w"
+				},
+				{
+					"name": "b",
+					"expression": "eval:5*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{r}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}[",
+							"label": "Hors de la situation",
+							"message": "Reviens à la situation : quelles valeurs sont possibles ?"
+						},
+						{
+							"answer": "]0;{{w}}[",
+							"label": "Drone oublié",
+							"message": "Tu as oublié une des deux quantités à comparer."
+						},
+						{
+							"answer": "[0;{{r}}]",
+							"label": "Bornes comprises",
+							"message": "Quand les deux hauteurs sont égales, la balle n'est pas plus haute."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La balle est plus haute quand ${{a}}t-5t^2>{{b}}t$.",
+					"On passe tout à gauche et on factorise : ${{eval:5*r}}t-5t^2>0$, soit $5t({{r}}-t)>0$. On note $f(t)$ ce produit.",
+					"```variation\nvariable: t\ndomain: -inf, 0, {{r}}, +inf\n\nsign: 5t\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}},+inf: +\n\nsign: {{r}}-t\n  -inf,0: +\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(t)\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```",
+					"Le temps va de $0$ à ${{w}}$ secondes : $S=\\left]0\\,;{{r}}\\right[$."
+				]
+			},
+			"hint": "Traduis la question par une inéquation, passe tout d'un côté et mets $x$ (ou $t$) en facteur. Quelles valeurs ont un sens ici ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"k": "3",
+				"c": "7"
+			},
+			"answers": ["]0;4["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de la situation",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"k": "3",
+				"c": "7"
+			},
+			"answers": ["]-\\infty;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Reviens à la situation : quelles valeurs sont possibles ?"
+			}
+		},
+		{
+			"description": "Coût oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"k": "3",
+				"c": "7"
+			},
+			"answers": ["]0;7["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une des deux quantités à comparer."
+			}
+		},
+		{
+			"description": "Bornes comprises",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"k": "3",
+				"c": "7"
+			},
+			"answers": ["[0;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand le bénéfice est nul, l'entreprise ne gagne pas d'argent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"c": "8"
+			},
+			"answers": ["]0;4]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de la situation",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"c": "8"
+			},
+			"answers": ["]-\\infty;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Reviens à la situation : quelles valeurs sont possibles ?"
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"c": "8"
+			},
+			"answers": ["]0;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux aires peuvent être égales : cette valeur convient."
+			}
+		},
+		{
+			"description": "Autre sens",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"c": "8"
+			},
+			"answers": ["[4;8["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec une petite valeur de $x$ : quelle aire est la plus grande ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"n": "1",
+				"w": "4",
+				"a": "20",
+				"b": "5"
+			},
+			"answers": ["]0;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de la situation",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"n": "1",
+				"w": "4",
+				"a": "20",
+				"b": "5"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Reviens à la situation : quelles valeurs sont possibles ?"
+			}
+		},
+		{
+			"description": "Drone oublié",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"n": "1",
+				"w": "4",
+				"a": "20",
+				"b": "5"
+			},
+			"answers": ["]0;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une des deux quantités à comparer."
+			}
+		},
+		{
+			"description": "Bornes comprises",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"n": "1",
+				"w": "4",
+				"a": "20",
+				"b": "5"
+			},
+			"answers": ["[0;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand les deux hauteurs sont égales, la balle n'est pas plus haute."
+			}
+		}
+	]
+}

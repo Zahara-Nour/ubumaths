@@ -1,0 +1,251 @@
+{
+	"id": "57e47baf-0319-44bc-b9e0-dd8095bbdbe4",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-439"
+	},
+	"title": "Trouver la coordonnée manquante d'un point d'une droite : cas 2",
+	"description": "L'abscisse, équation réduite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $B(?\\,;\\,{{yb}})$ est sur la droite $d$ d'équation $y={{m}}x{{p;+}}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "xb",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:m*xb+p"
+				}
+			],
+			"conditions": [
+				"yb != 0",
+				"((yb-p)/m) - (m*yb+p) != 0",
+				"((yb-p)/m) - ((yb+p)/m) != 0",
+				"((yb-p)/m) - (yb-p) != 0",
+				"(m*yb+p) - ((yb+p)/m) != 0",
+				"(m*yb+p) - (yb-p) != 0",
+				"((yb+p)/m) - (yb-p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(yb-p)/m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*yb+p}}",
+							"label": "Ordonnée prise pour l'abscisse",
+							"message": "Tu as remplacé x par l'ordonnée du point : c'est y qu'il faut remplacer."
+						},
+						{
+							"answer": "{{eval:(yb+p)/m}}",
+							"label": "Signe du terme constant",
+							"message": "Vérifie le signe du terme constant."
+						},
+						{
+							"answer": "{{eval:yb-p}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le coefficient de x."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout ${{yb}}={{m}}x{{p;+}}$.",
+					"${{m}}x={{yb}}{{eval:-p;+}}={{eval:yb-p}}$, donc $x={{eval:(yb-p)/m}}$."
+				]
+			},
+			"hint": "Remplace $y$ par l'ordonnée du point, puis résous l'équation d'inconnue $x$."
+		},
+		{
+			"statement": "Le point $B(?\\,;\\,{{yb}})$ est sur la droite $d$ d'équation $y={{m}}x{{p;+}}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "yb",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"mod(abs(yb-p),abs(m)) != 0",
+				"yb != 0",
+				"((yb-p)/m) - (m*yb+p) != 0",
+				"((yb-p)/m) - ((yb+p)/m) != 0",
+				"((yb-p)/m) - (yb-p) != 0",
+				"(m*yb+p) - ((yb+p)/m) != 0",
+				"(m*yb+p) - (yb-p) != 0",
+				"((yb+p)/m) - (yb-p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(yb-p)/m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*yb+p}}",
+							"label": "Ordonnée prise pour l'abscisse",
+							"message": "Tu as remplacé x par l'ordonnée du point : c'est y qu'il faut remplacer."
+						},
+						{
+							"answer": "{{eval:(yb+p)/m}}",
+							"label": "Signe du terme constant",
+							"message": "Vérifie le signe du terme constant."
+						},
+						{
+							"answer": "{{eval:yb-p}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le coefficient de x."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout ${{yb}}={{m}}x{{p;+}}$.",
+					"${{m}}x={{yb}}{{eval:-p;+}}={{eval:yb-p}}$, donc $x={{eval:(yb-p)/m}}$."
+				]
+			},
+			"hint": "Remplace $y$ par l'ordonnée du point, puis résous l'équation d'inconnue $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5",
+				"xb": "-2",
+				"yb": "-11"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée prise pour l'abscisse",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5",
+				"xb": "-2",
+				"yb": "-11"
+			},
+			"answers": ["-38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé x par l'ordonnée du point : c'est y qu'il faut remplacer."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5",
+				"xb": "-2",
+				"yb": "-11"
+			},
+			"answers": ["-\\frac{16}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du terme constant."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5",
+				"xb": "-2",
+				"yb": "-11"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de x."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "3",
+				"yb": "8"
+			},
+			"answers": ["-\\frac{5}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée prise pour l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "3",
+				"yb": "8"
+			},
+			"answers": ["-29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé x par l'ordonnée du point : c'est y qu'il faut remplacer."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "3",
+				"yb": "8"
+			},
+			"answers": ["-\\frac{11}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du terme constant."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "3",
+				"yb": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de x."
+			}
+		}
+	]
+}

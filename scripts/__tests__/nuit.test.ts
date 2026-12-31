@@ -92,6 +92,7 @@ import {
 	webkitRunaway,
 	notificationPhrase,
 	notifiedOutages,
+	readSauvegarde,
 	struckIds,
 	newGaps,
 	newReds,
@@ -417,6 +418,92 @@ describe('formatSummary', () => {
 	it('une étape en panne est nommée avec sa cause', () => {
 		const down = night({ verifs: { ok: false, failure: 'le serveur ne démarre pas' } });
 		expect(formatSummary(down, [night()])).toContain('pas jouées : le serveur ne démarre pas');
+	});
+});
+
+describe('sauvegarde de la base : la première étape de la nuit', () => {
+	const faite: Night['sauvegarde'] = {
+		ok: true,
+		data: {
+			lines: [
+				'2026-11-26 : 99 comptes, 316 tables, 800000 lignes, 409 fichiers déposés, 60,0 Mo chiffrés',
+				'répétition de restauration : sauvegarde du 2026-11-26 restaurée, 316 tables identiques'
+			]
+		}
+	};
+	const ratee: Night['sauvegarde'] = { ok: false, failure: 'mot de passe absent du trousseau' };
+
+	it('lit le résultat de la commande', () => {
+		expect(readSauvegarde({ ok: true, lignes: ['a', 'b'] }, 0)).toEqual({
+			ok: true,
+			data: { lines: ['a', 'b'] }
+		});
+		expect(readSauvegarde({ ok: false, lignes: ['a'], echec: 'suspecte' }, 1)).toEqual({
+			ok: false,
+			failure: 'suspecte'
+		});
+	});
+
+	it('sans résultat lisible, ou sortie en échec : une panne, jamais un succès par défaut', () => {
+		expect(readSauvegarde(null, 1)).toEqual({ ok: false, failure: 'aucun résultat (code 1)' });
+		expect(readSauvegarde({ ok: 'oui' }, 0)).toEqual({
+			ok: false,
+			failure: 'aucun résultat (code 0)'
+		});
+		expect(readSauvegarde(null, null)).toEqual({
+			ok: false,
+			failure:
+				'aucun résultat (arrêtée au délai) ; si la répétition tournait, la pile de test contient peut-être les données restaurées : pnpm db:test:reset'
+		});
+		expect(readSauvegarde({ ok: true, lignes: ['a'] }, 1)).toEqual({
+			ok: false,
+			failure: 'aucun résultat (code 1)'
+		});
+	});
+
+	it('le bilan la montre en premier, avec ses lignes', () => {
+		const text = formatSummary(night({ sauvegarde: faite }), [night()]);
+		expect(text).toContain(
+			'Sauvegarde de la base : 2026-11-26 : 99 comptes, 316 tables, 800000 lignes, 409 fichiers déposés, 60,0 Mo chiffrés\n  répétition de restauration : sauvegarde du 2026-11-26 restaurée, 316 tables identiques'
+		);
+		expect(text.indexOf('Sauvegarde de la base')).toBeLessThan(text.indexOf('Écarts'));
+	});
+
+	it('un bilan d’avant l’étape reste lisible, sans ligne de sauvegarde', () => {
+		expect(isNight(night())).toBe(true);
+		expect(formatSummary(night(), [night()])).not.toContain('Sauvegarde');
+	});
+
+	it('en échec : rouge nouveau la première nuit, puis rappel tous les 7 jours', () => {
+		const current = night({ date: '2026-11-26', sauvegarde: ratee });
+		expect(newReds([night({ date: '2026-11-25', sauvegarde: faite })], current)).toEqual([
+			'sauvegarde de la base en échec : mot de passe absent du trousseau'
+		]);
+		expect(formatSummary(current, [night()])).toContain(
+			'Sauvegarde de la base : ⚠️ sauvegarde de la base en échec : mot de passe absent du trousseau'
+		);
+		const veille = night({ date: '2026-11-25', sauvegarde: ratee, outages: ['sauvegarde'] });
+		expect(newReds([veille], current)).toEqual([]);
+		const ancienne = night({ date: '2026-11-19', sauvegarde: ratee, outages: ['sauvegarde'] });
+		expect(newReds([ancienne], current)).toEqual([
+			'rappel (panne depuis le 2026-11-19) : sauvegarde de la base en échec : mot de passe absent du trousseau'
+		]);
+		expect(notifiedOutages([ancienne], current)).toEqual(['sauvegarde']);
+	});
+
+	it('une nuit sans l’étape (essai, bilan ancien) ne coupe pas une panne qui dure', () => {
+		const current = night({ date: '2026-11-26', sauvegarde: ratee });
+		const previous = [
+			night({ date: '2026-11-25' }),
+			night({ date: '2026-11-24', sauvegarde: ratee, outages: ['sauvegarde'] })
+		];
+		expect(newReds(previous, current)).toEqual([]);
+	});
+
+	it('un bilan relu du disque garde l’étape, et refuse une étape abîmée', () => {
+		expect(isNight(night({ sauvegarde: faite }))).toBe(true);
+		expect(isNight(night({ sauvegarde: ratee }))).toBe(true);
+		expect(isNight({ ...night(), sauvegarde: { ok: true, data: { lines: [3] } } })).toBe(false);
 	});
 });
 

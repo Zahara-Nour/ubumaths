@@ -235,6 +235,79 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
 			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-1",
+				"n": "2"
+			},
+			"answers": ["3(\\mathrm{e}^2+1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-1",
+				"n": "2"
+			},
+			"answers": ["3+3\\mathrm{e}^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"n": "2"
+			},
+			"answers": ["8-\\frac{2}{\\mathrm{e}^2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"n": "2"
+			},
+			"answers": ["-2\\mathrm{e}^{-2}+8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"n": "2"
+			},
+			"answers": ["2(4-\\mathrm{e}^{-2})"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }

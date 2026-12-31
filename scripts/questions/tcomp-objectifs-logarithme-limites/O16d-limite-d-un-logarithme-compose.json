@@ -1,0 +1,396 @@
+{
+	"id": "99db6bda-bb48-4300-9a8a-75a8a1b3cdcd",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limites usuelles",
+		"point": "TCOMP-338"
+	},
+	"title": "Trouver la limite d'une fonction avec ln : cas 4",
+	"description": "Logarithme d'une fonction, sans forme indéterminée.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\ln\\left({{c}}+\\dfrac{ {{a}} }{ x }\\right)$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:c==1|0|\\ln {{c}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "ln oublié",
+							"message": "C'est la limite de l'expression placée dans le logarithme : il reste à prendre son logarithme."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "ln de l'infini",
+							"message": "$\\dfrac{ {{a}} }{x}$ tend vers $0$, pas vers $+\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}+\\dfrac{ {{a}} }{x}$ tend vers ${{c}}$.",
+					"La limite est donc $\\ln {{c}}{{if:c==1|=0|}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de l'expression placée dans le logarithme."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]{{a}}\\,;+\\infty\\right[$ par $f(x)=\\ln\\left(x{{eval:-a;+}}\\right)$.\n\n$\\displaystyle\\lim_{x\\to{{a}}}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ln 0 = 0",
+							"message": "$\\ln 0$ n'existe pas : quand $X$ tend vers $0$, $\\ln X$ tend vers $-\\infty$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "Quand $X$ tend vers $0$ en restant positif, $\\ln X$ tend vers $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers ${{a}}$, $x{{eval:-a;+}}$ tend vers $0$ en restant positif.",
+					"La limite est donc $-\\infty$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de l'expression placée dans le logarithme."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\ln\\left(\\dfrac{ {{a}} }{ x+{{b}} }\\right)$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ln oublié",
+							"message": "C'est la limite de l'expression placée dans le logarithme : il reste à prendre son logarithme."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "Le quotient tend vers $0$, donc son logarithme tend vers $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{x+{{b}}}$ tend vers $0$ en restant positif.",
+					"La limite est donc $-\\infty$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de l'expression placée dans le logarithme."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\ln\\left({{a}}x^2+{{b}}\\right)$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Signe",
+							"message": "$x^2$ tend vers $+\\infty$, même quand $x$ tend vers $-\\infty$."
+						},
+						{
+							"answer": "0",
+							"label": "ln de l'infini",
+							"message": "Quand $X$ tend vers $+\\infty$, $\\ln X$ tend vers $+\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["${{a}}x^2+{{b}}$ tend vers $+\\infty$.", "La limite est donc $+\\infty$."]
+			},
+			"hint": "Cherche d'abord la limite de l'expression placée dans le logarithme."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\ln\\left({{c}}+\\mathrm{e}^{ -{{a}}x }\\right)$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\ln {{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "ln oublié",
+							"message": "C'est la limite de l'expression placée dans le logarithme : il reste à prendre son logarithme."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite de l'exponentielle",
+							"message": "Quand $x$ tend vers $+\\infty$, $-{{a}}x$ tend vers $-\\infty$ : l'exponentielle tend vers $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ -{{a}}x }$ tend vers $0$, donc ${{c}}+\\mathrm{e}^{ -{{a}}x }$ tend vers ${{c}}$.",
+					"La limite est donc $\\ln {{c}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de l'expression placée dans le logarithme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["\\ln 5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de l'expression placée dans le logarithme : il reste à prendre son logarithme."
+			}
+		},
+		{
+			"description": "ln de l'infini",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{ 3 }{x}$ tend vers $0$, pas vers $+\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln 0 = 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 0$ n'existe pas : quand $X$ tend vers $0$, $\\ln X$ tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $X$ tend vers $0$ en restant positif, $\\ln X$ tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de l'expression placée dans le logarithme : il reste à prendre son logarithme."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient tend vers $0$, donc son logarithme tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ tend vers $+\\infty$, même quand $x$ tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "ln de l'infini",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $X$ tend vers $+\\infty$, $\\ln X$ tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["\\ln 3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de l'expression placée dans le logarithme : il reste à prendre son logarithme."
+			}
+		},
+		{
+			"description": "Limite de l'exponentielle",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $+\\infty$, $-2 x$ tend vers $-\\infty$ : l'exponentielle tend vers $0$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

@@ -49,7 +49,8 @@
 							"label": "Signe",
 							"message": "La racine carrée est au numérateur : le coefficient est positif."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{q}}",
@@ -64,7 +65,8 @@
 							"label": "Puissance au lieu de l'exposant",
 							"message": "C'est l'exposant de ${{b}}$ qui passe devant $\\ln {{b}}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -110,7 +112,8 @@
 							"label": "Multiplié par 2",
 							"message": "Prendre la racine carrée divise le logarithme par $2$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "\\dfrac{ {{q}} }{2}",
@@ -125,7 +128,8 @@
 							"label": "Multiplié par 2",
 							"message": "Prendre la racine carrée divise le logarithme par $2$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -171,7 +175,8 @@
 							"label": "Multiplié par 2",
 							"message": "Prendre la racine carrée divise le logarithme par $2$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{q}}",
@@ -186,7 +191,8 @@
 							"label": "Puissance au lieu de l'exposant",
 							"message": "C'est l'exposant de ${{b}}$ qui passe devant $\\ln {{b}}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -419,6 +425,48 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est l'exposant de $3$ qui passe devant $\\ln 3$."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["0{,}5", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["1{,}5", "\\dfrac{ 1 }{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["-0{,}5", "3"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

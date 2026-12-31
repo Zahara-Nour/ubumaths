@@ -1,0 +1,221 @@
+{
+	"id": "ade31e0b-ce90-4d16-8dca-0c31659a110c",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Calculer combien de fois une grandeur est plus grande : cas 1",
+	"description": "Deux grandeurs dans la même unité.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un cheveu a une épaisseur de ${{eval:2*k}}\\times10^{-5}~\\unit{m}$ et un virus de $2\\times10^{-7}~\\unit{m}$.\n\nLe cheveu est $?$ fois plus épais que le virus (nombre entier).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*10^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k}}",
+							"label": "Puissances de 10 oubliées",
+							"message": "Divise aussi les puissances de dix."
+						},
+						{
+							"answer": "{{eval:k*10^(-2);d}}",
+							"label": "Exposants soustraits dans le mauvais sens",
+							"message": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
+						},
+						{
+							"answer": "{{eval:k*10^(2+1)}}",
+							"label": "Un rang de trop",
+							"message": "Recompte la différence entre les deux exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{eval:2*k}} }{ 2 }={{k}}$ et $\\dfrac{ 10^{-5} }{ 10^{-7} }=10^{ -5-(-7) }=10^2$.",
+					"Le cheveu est donc ${{eval:k*100}}$ fois plus épais."
+				]
+			},
+			"hint": "Divise la plus grande grandeur par la plus petite, écrites dans la même unité."
+		},
+		{
+			"statement": "L'étoile $A$ est à ${{a}}\\times10^{ {{f}} }~\\unit{km}$ de la Terre et l'étoile $B$ à ${{eval:a*k}}\\times10^{ {{eval:f+j}} }~\\unit{km}$.\n\nL'étoile $B$ est $?$ fois plus loin que l'étoile $A$ (nombre entier).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "f",
+					"expression": "13..14"
+				},
+				{
+					"name": "j",
+					"expression": "1..2"
+				}
+			],
+			"conditions": ["a*k < 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*10^j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k}}",
+							"label": "Puissances de 10 oubliées",
+							"message": "Divise aussi les puissances de dix."
+						},
+						{
+							"answer": "{{eval:k*10^(-j);d}}",
+							"label": "Exposants soustraits dans le mauvais sens",
+							"message": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
+						},
+						{
+							"answer": "{{eval:k*10^(j+1)}}",
+							"label": "Un rang de trop",
+							"message": "Recompte la différence entre les deux exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{eval:a*k}} }{ {{a}} }={{k}}$ et $\\dfrac{ 10^{ {{eval:f+j}} } }{ 10^{ {{f}} } }=10^{ {{j}} }$.",
+					"L'étoile $B$ est donc ${{eval:k*10^j}}$ fois plus loin."
+				]
+			},
+			"hint": "Divise la plus grande grandeur par la plus petite, écrites dans la même unité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissances de 10 oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise aussi les puissances de dix."
+			}
+		},
+		{
+			"description": "Exposants soustraits dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0.03"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte la différence entre les deux exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"f": "14",
+				"j": "2"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissances de 10 oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"f": "14",
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise aussi les puissances de dix."
+			}
+		},
+		{
+			"description": "Exposants soustraits dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"f": "14",
+				"j": "2"
+			},
+			"answers": ["0.03"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus grande grandeur est au numérateur : le résultat est plus grand que un."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"f": "14",
+				"j": "2"
+			},
+			"answers": ["3000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte la différence entre les deux exposants."
+			}
+		}
+	]
+}

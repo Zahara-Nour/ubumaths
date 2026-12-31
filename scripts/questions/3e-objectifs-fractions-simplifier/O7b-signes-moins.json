@@ -1,0 +1,294 @@
+{
+	"id": "88290914-f587-402a-a9a8-37d229422fb1",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "3-001"
+	},
+	"title": "Écrire une fraction irréductible : cas 2",
+	"description": "Avec un ou deux signes moins.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ -{{eval:g*p}} }{ {{eval:g*q}} }=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "3..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"gcd(p,q) == 1",
+				"g*p <= 72",
+				"g*q <= 72",
+				"(-p/q) - (p/q) != 0",
+				"(-p/q) - (-q/p) != 0",
+				"(p/q) - (-q/p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-p/q}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/q}}",
+							"label": "Signe faux",
+							"message": "Vérifie le signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif."
+						},
+						{
+							"answer": "{{eval:-q/p}}",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : le numérateur reste au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un seul signe moins : le quotient est négatif.",
+					"On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$, ce qui donne $\\dfrac{ -{{eval:g*p}} }{ {{eval:g*q}} }=-\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Trouve d'abord le signe du quotient, puis simplifie."
+		},
+		{
+			"statement": "$$\\dfrac{ {{eval:g*p}} }{ -{{eval:g*q}} }=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "3..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"gcd(p,q) == 1",
+				"g*p <= 72",
+				"g*q <= 72",
+				"(-p/q) - (p/q) != 0",
+				"(-p/q) - (-q/p) != 0",
+				"(p/q) - (-q/p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-p/q}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/q}}",
+							"label": "Signe faux",
+							"message": "Vérifie le signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif."
+						},
+						{
+							"answer": "{{eval:-q/p}}",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : le numérateur reste au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un seul signe moins : le quotient est négatif.",
+					"On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$, ce qui donne $\\dfrac{ {{eval:g*p}} }{ -{{eval:g*q}} }=-\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Trouve d'abord le signe du quotient, puis simplifie."
+		},
+		{
+			"statement": "$$\\dfrac{ -{{eval:g*p}} }{ -{{eval:g*q}} }=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "3..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"gcd(p,q) == 1",
+				"g*p <= 72",
+				"g*q <= 72",
+				"(p/q) - (-p/q) != 0",
+				"(p/q) - (q/p) != 0",
+				"(-p/q) - (q/p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-p/q}}",
+							"label": "Signe faux",
+							"message": "Vérifie le signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif."
+						},
+						{
+							"answer": "{{eval:q/p}}",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : le numérateur reste au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux signes moins : le quotient est positif.",
+					"On divise ${{eval:g*p}}$ et ${{eval:g*q}}$ par ${{g}}$, ce qui donne $\\dfrac{ -{{eval:g*p}} }{ -{{eval:g*q}} }=\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Trouve d'abord le signe du quotient, puis simplifie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "6",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe faux",
+			"variationIndex": 0,
+			"variables": {
+				"g": "6",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif."
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"g": "6",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["-\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : le numérateur reste au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "6",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe faux",
+			"variationIndex": 1,
+			"variables": {
+				"g": "6",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif."
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 1,
+			"variables": {
+				"g": "6",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["-\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : le numérateur reste au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"g": "6",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe faux",
+			"variationIndex": 2,
+			"variables": {
+				"g": "6",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif."
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 2,
+			"variables": {
+				"g": "6",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : le numérateur reste au numérateur."
+			}
+		}
+	]
+}

@@ -1,0 +1,404 @@
+{
+	"id": "2ca5acc3-f620-4f02-a230-30a2b90d26e1",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > combinaison linéaire",
+		"point": "2-291"
+	},
+	"title": "Écrire un vecteur en fonction de deux autres par le calcul, pas à pas",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABC$ est un triangle. Le point $M$ est défini par $\\overrightarrow{BM}={{eval:p/q}}\\,\\overrightarrow{BC}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et le point M sur le côté [BC].\n---\nA = point(1, 1, etiquette=\"bas\")\nB = point(9, 2, etiquette=\"bas\")\nC = point(3, 6, etiquette=\"haut\")\nM = point({{eval:round(100*(9+(p/q)*(-6)))/100;d}}, {{eval:round(100*(2+(p/q)*(4)))/100;d}}, etiquette=\"haut-droite\")\npolygone(A, B, C)\nsegment(A, M)\n```\n\nÉcris $\\overrightarrow{AM}$ en passant par $B$.\n\n$$\\overrightarrow{AM}=\\overrightarrow{AB}+?\\,\\overrightarrow{BC}$$\n\nDécompose $\\overrightarrow{BC}$.\n\n$$\\overrightarrow{BC}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}$$\n\nRemplace et regroupe.\n\n$$\\overrightarrow{AM}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}$$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["p < q", "2*p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p/q}}",
+							"label": "Mauvais nombre",
+							"message": "Relis la définition du point $M$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Relation de Chasles : on revient de $B$ à $A$, puis on va de $A$ à $C$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Relation de Chasles : on revient de $B$ à $A$, puis on va de $A$ à $C$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:1-p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/q}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						},
+						{
+							"answer": "1",
+							"label": "Vecteur mal décomposé",
+							"message": "Ce vecteur ne part pas du bon point : décompose-le avec la relation de Chasles, il contient aussi le premier vecteur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p/q}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						},
+						{
+							"answer": "{{eval:-p/q}}",
+							"label": "Signe",
+							"message": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BM}=\\overrightarrow{AB}+{{eval:p/q}}\\,\\overrightarrow{BC}$.",
+					"$\\overrightarrow{BC}=\\overrightarrow{BA}+\\overrightarrow{AC}=-\\overrightarrow{AB}+\\overrightarrow{AC}$.",
+					"On remplace et on regroupe : $\\overrightarrow{AM}={{eval:1-p/q}}\\,\\overrightarrow{AB}+{{eval:p/q}}\\,\\overrightarrow{AC}$."
+				]
+			},
+			"hint": "À la dernière étape, remplace $\\overrightarrow{BC}$ par ce que tu viens de trouver, puis compte les $\\overrightarrow{AB}$."
+		},
+		{
+			"statement": "$ABC$ est un triangle. Le point $M$ est défini par $\\overrightarrow{CM}={{eval:p/q}}\\,\\overrightarrow{CB}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et le point M sur le côté [BC].\n---\nA = point(1, 1, etiquette=\"bas\")\nB = point(9, 2, etiquette=\"bas\")\nC = point(3, 6, etiquette=\"haut\")\nM = point({{eval:round(100*(9+(1-p/q)*(-6)))/100;d}}, {{eval:round(100*(2+(1-p/q)*(4)))/100;d}}, etiquette=\"haut-droite\")\npolygone(A, B, C)\nsegment(A, M)\n```\n\nÉcris $\\overrightarrow{AM}$ en passant par $C$.\n\n$$\\overrightarrow{AM}=\\overrightarrow{AC}+?\\,\\overrightarrow{CB}$$\n\nDécompose $\\overrightarrow{CB}$.\n\n$$\\overrightarrow{CB}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}$$\n\nRemplace et regroupe.\n\n$$\\overrightarrow{AM}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}$$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["p < q", "2*p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p/q}}",
+							"label": "Mauvais nombre",
+							"message": "Relis la définition du point $M$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Relation de Chasles : on revient de $C$ à $A$, puis on va de $A$ à $B$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Relation de Chasles : on revient de $C$ à $A$, puis on va de $A$ à $B$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p/q}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						},
+						{
+							"answer": "{{eval:-p/q}}",
+							"label": "Signe",
+							"message": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:1-p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/q}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						},
+						{
+							"answer": "1",
+							"label": "Vecteur mal décomposé",
+							"message": "Ce vecteur ne part pas du bon point : décompose-le avec la relation de Chasles, il contient aussi le premier vecteur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{AM}=\\overrightarrow{AC}+\\overrightarrow{CM}=\\overrightarrow{AC}+{{eval:p/q}}\\,\\overrightarrow{CB}$.",
+					"$\\overrightarrow{CB}=\\overrightarrow{CA}+\\overrightarrow{AB}=-\\overrightarrow{AC}+\\overrightarrow{AB}$.",
+					"On remplace et on regroupe : $\\overrightarrow{AM}={{eval:p/q}}\\,\\overrightarrow{AB}+{{eval:1-p/q}}\\,\\overrightarrow{AC}$."
+				]
+			},
+			"hint": "À la dernière étape, remplace $\\overrightarrow{CB}$ par ce que tu viens de trouver, puis compte les $\\overrightarrow{AC}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{1}{3}", "-1", "1", "\\frac{2}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais nombre",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{2}{3}", "-1", "1", "\\frac{2}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la définition du point $M$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{1}{3}", "1", "1", "\\frac{2}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relation de Chasles : on revient de $B$ à $A$, puis on va de $A$ à $C$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{1}{3}", "-1", "-1", "\\frac{2}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relation de Chasles : on revient de $B$ à $A$, puis on va de $A$ à $C$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{1}{3}", "-1", "1", "\\frac{1}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Vecteur mal décomposé",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{1}{3}", "-1", "1", "1", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur ne part pas du bon point : décompose-le avec la relation de Chasles, il contient aussi le premier vecteur."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{1}{3}", "-1", "1", "\\frac{2}{3}", "\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{1}{3}", "-1", "1", "\\frac{2}{3}", "-\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3}{4}", "1", "-1", "\\frac{3}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais nombre",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{1}{4}", "1", "-1", "\\frac{3}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la définition du point $M$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3}{4}", "-1", "-1", "\\frac{3}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relation de Chasles : on revient de $C$ à $A$, puis on va de $A$ à $B$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3}{4}", "1", "1", "\\frac{3}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relation de Chasles : on revient de $C$ à $A$, puis on va de $A$ à $B$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3}{4}", "1", "-1", "\\frac{1}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3}{4}", "1", "-1", "-\\frac{3}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3}{4}", "1", "-1", "\\frac{3}{4}", "\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Vecteur mal décomposé",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3}{4}", "1", "-1", "\\frac{3}{4}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur ne part pas du bon point : décompose-le avec la relation de Chasles, il contient aussi le premier vecteur."
+			}
+		}
+	]
+}

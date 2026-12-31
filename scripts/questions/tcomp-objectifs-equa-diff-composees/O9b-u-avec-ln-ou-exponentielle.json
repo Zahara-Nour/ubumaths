@@ -1,0 +1,198 @@
+{
+	"id": "930876e1-303a-486b-aaa8-4cc469397951",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TCOMP-252"
+	},
+	"title": "Trouver une primitive de la forme 2uu′ : cas 2",
+	"description": "Forme 2uu′, u avec ln ou eˣ.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ x }\\left(\\mathrm{e}^{ x }+{{m}}\\right)$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{\\left(\\mathrm{e}^{ x }+{{m}}\\right)^2}{2}",
+					"answerKind": "primitive",
+					"integrand": "\\mathrm{e}^{ x }\\left(\\mathrm{e}^{ x }+{{m}}\\right)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\mathrm{e}^{ x }+{{m}}$, $u'(x)=\\mathrm{e}^{ x }$. Une primitive de $2uu'$ est $u^2$ : on ajuste le facteur constant.",
+					"$F(x)=\\dfrac{\\left(\\mathrm{e}^{ x }+{{m}}\\right)^2}{2}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $2uu'$ : une primitive est $u^2$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{eval:2*a}}\\ln x }{ x }$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\left(\\ln x\\right)^2",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ {{eval:2*a}}\\ln x }{ x }",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\ln x$, $u'(x)=\\dfrac{1}{x}$. Une primitive de $2uu'$ est $u^2$ : on ajuste le facteur constant.",
+					"$F(x)={{a}}\\left(\\ln x\\right)^2$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $2uu'$ : une primitive est $u^2$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ \\ln x+{{m}} }{ x }$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{\\left(\\ln x+{{m}}\\right)^2}{2}",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ \\ln x+{{m}} }{ x }",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\ln x+{{m}}$, $u'(x)=\\dfrac{1}{x}$. Une primitive de $2uu'$ est $u^2$ : on ajuste le facteur constant.",
+					"$F(x)=\\dfrac{\\left(\\ln x+{{m}}\\right)^2}{2}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $2uu'$ : une primitive est $u^2$. Ajuste ensuite le facteur constant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\dfrac{\\left(\\mathrm{e}^{ x }+2\\right)^2}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["(\\mathrm{e}^{ x }+2)^2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit des primitives",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\mathrm{e}^{ x }(\\mathrm{e}^{ x }+2x)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3\\left(\\ln x\\right)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "facteur non ajusté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["6\\left(\\ln x\\right)^2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quotient des primitives",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{6}{x}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\dfrac{\\left(\\ln x+1\\right)^2}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "facteur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["(\\ln x+1)^2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante laissée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\frac{(\\ln x)^2}{2}+x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"brackets": "off"
+		}
+	}
+}

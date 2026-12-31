@@ -1,0 +1,271 @@
+{
+	"id": "06360e4d-a0c2-4efb-866e-3f7138e0df70",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Résoudre une équation ax + b = cx + d : cas 1",
+	"description": "Une seule solution, entière ou fractionnaire.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x{{b;+}}={{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a-c)*n+b"
+				}
+			],
+			"conditions": [
+				"a != c",
+				"a+c != 0",
+				"d != 0",
+				"d != b",
+				"d+b != 0",
+				"(d+b)*(a+c)-(d-b)*(a-c) != 0",
+				"(b-d)*(a+c)-(d-b)*(a-c) != 0",
+				"abs(a-c) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:(d-b)/(a-c)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(d+b)/(a-c)}} \\}",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						},
+						{
+							"answer": "\\{ {{eval:(d-b)/(a+c)}} \\}",
+							"label": "Terme en x déplacé",
+							"message": "Un terme en $x$ qui change de membre change de signe : vérifie ton regroupement."
+						},
+						{
+							"answer": "\\{ {{eval:(b-d)/(a-c)}} \\}",
+							"label": "Signe final",
+							"message": "Vérifie le signe de ta solution : remplace $x$ par ta valeur dans les deux membres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x={{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$ : $x={{eval:(d-b)/(a-c)}}$.",
+					"$S=\\{ {{eval:(d-b)/(a-c)}} \\}$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}={{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"a != c",
+				"a+c != 0",
+				"d != 0",
+				"d != b",
+				"d+b != 0",
+				"(d+b)*(a+c)-(d-b)*(a-c) != 0",
+				"(b-d)*(a+c)-(d-b)*(a-c) != 0",
+				"mod(abs(d-b),abs(a-c)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:(d-b)/(a-c)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(d+b)/(a-c)}} \\}",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						},
+						{
+							"answer": "\\{ {{eval:(d-b)/(a+c)}} \\}",
+							"label": "Terme en x déplacé",
+							"message": "Un terme en $x$ qui change de membre change de signe : vérifie ton regroupement."
+						},
+						{
+							"answer": "\\{ {{eval:(b-d)/(a-c)}} \\}",
+							"label": "Signe final",
+							"message": "Vérifie le signe de ta solution : remplace $x$ par ta valeur dans les deux membres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x={{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$ : $x={{eval:(d-b)/(a-c)}}$.",
+					"$S=\\{ {{eval:(d-b)/(a-c)}} \\}$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"n": "5",
+				"b": "-2",
+				"d": "8"
+			},
+			"answers": ["\\{ 5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"n": "5",
+				"b": "-2",
+				"d": "8"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "Terme en x déplacé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"n": "5",
+				"b": "-2",
+				"d": "8"
+			},
+			"answers": ["\\{ \\frac{5}{4} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme en $x$ qui change de membre change de signe : vérifie ton regroupement."
+			}
+		},
+		{
+			"description": "Signe final",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"n": "5",
+				"b": "-2",
+				"d": "8"
+			},
+			"answers": ["\\{ -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de ta solution : remplace $x$ par ta valeur dans les deux membres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"b": "3",
+				"d": "-4"
+			},
+			"answers": ["\\{ \\frac{7}{3} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"b": "3",
+				"d": "-4"
+			},
+			"answers": ["\\{ \\frac{1}{3} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "Terme en x déplacé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"b": "3",
+				"d": "-4"
+			},
+			"answers": ["\\{ -1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme en $x$ qui change de membre change de signe : vérifie ton regroupement."
+			}
+		},
+		{
+			"description": "Signe final",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"b": "3",
+				"d": "-4"
+			},
+			"answers": ["\\{ -\\frac{7}{3} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de ta solution : remplace $x$ par ta valeur dans les deux membres."
+			}
+		}
+	]
+}

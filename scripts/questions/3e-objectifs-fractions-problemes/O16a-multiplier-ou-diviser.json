@@ -1,0 +1,350 @@
+{
+	"id": "079a0162-421f-470a-be62-882a161df6b5",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "3-003"
+	},
+	"title": "Choisir le calcul d'un problème de fractions : cas 1",
+	"description": "Multiplier ou diviser : on cherche la partie, le tout ou le nombre de parts.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une cuve contient ${{N}}$ litres d'eau. On utilise les $\\dfrac{ {{a}} }{ {{b}} }$ de cette eau.\n\nQuel calcul donne le nombre de litres utilisés ?\n\n```choix\n- ${{N}}\\times\\dfrac{ {{a}} }{ {{b}} }$\n- ${{N}}\\div\\dfrac{ {{a}} }{ {{b}} }$\n- ${{N}}-\\dfrac{ {{a}} }{ {{b}} }$\n- $\\dfrac{ {{a}} }{ {{b}} }\\div{{N}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "5..20"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*b"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "a < b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Division au lieu du produit",
+							"message": "On connaît le tout et on cherche une partie : on multiplie le tout par la fraction."
+						},
+						{
+							"answer": "2",
+							"label": "Soustraction",
+							"message": "Une fraction du tout ne se soustrait pas à une quantité en litres ou en kilomètres."
+						},
+						{
+							"answer": "3",
+							"label": "Division au lieu du produit",
+							"message": "On connaît le tout et on cherche une partie : on multiplie le tout par la fraction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{N}}$ litres sont le tout, et on cherche une partie de ce tout.",
+					"On multiplie : ${{N}}\\times\\dfrac{ {{a}} }{ {{b}} }$."
+				]
+			},
+			"hint": "Les ${{N}}$ litres sont-ils le tout, ou une partie du tout ?"
+		},
+		{
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ d'un trajet mesurent ${{N}}$ kilomètres.\n\nQuel calcul donne la longueur du trajet entier, en kilomètres ?\n\n```choix\n- ${{N}}\\div\\dfrac{ {{a}} }{ {{b}} }$\n- ${{N}}\\times\\dfrac{ {{a}} }{ {{b}} }$\n- ${{N}}+\\dfrac{ {{a}} }{ {{b}} }$\n- $\\dfrac{ {{a}} }{ {{b}} }\\div{{N}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "5..20"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*a"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "a < b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Produit au lieu de la division",
+							"message": "Ce calcul donne une partie de ${{N}}$ kilomètres, alors que le trajet entier est plus long."
+						},
+						{
+							"answer": "2",
+							"label": "Addition",
+							"message": "On n'ajoute pas une fraction du trajet à une longueur en kilomètres."
+						},
+						{
+							"answer": "3",
+							"label": "Division dans le mauvais sens",
+							"message": "C'est la bonne opération, mais dans le mauvais sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En notant $L$ la longueur du trajet, $\\dfrac{ {{a}} }{ {{b}} }\\times L={{N}}$.",
+					"On divise : $L={{N}}\\div\\dfrac{ {{a}} }{ {{b}} }$."
+				]
+			},
+			"hint": "Les ${{N}}$ kilomètres sont-ils le tout, ou une partie du tout ?"
+		},
+		{
+			"statement": "Une bouteille contient $\\dfrac{ {{a}} }{ {{b}} }$ de litre de sirop. On remplit des flacons de $\\dfrac{1}{ {{d}} }$ de litre.\n\nQuel calcul donne le nombre de flacons remplis ?\n\n```choix\n- $\\dfrac{ {{a}} }{ {{b}} }\\div\\dfrac{1}{ {{d}} }$\n- $\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{1}{ {{d}} }$\n- $\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{1}{ {{d}} }$\n- $\\dfrac{1}{ {{d}} }\\div\\dfrac{ {{a}} }{ {{b}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "eval:k*b"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "a < b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Produit au lieu de la division",
+							"message": "Ce produit est plus petit que $1$ : ce n'est pas un nombre de flacons."
+						},
+						{
+							"answer": "2",
+							"label": "Soustraction",
+							"message": "Ce calcul donne ce qui reste après un seul flacon."
+						},
+						{
+							"answer": "3",
+							"label": "Division dans le mauvais sens",
+							"message": "C'est la bonne opération, mais dans le mauvais sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche combien de fois $\\dfrac{1}{ {{d}} }$ tient dans $\\dfrac{ {{a}} }{ {{b}} }$.",
+					"On divise : $\\dfrac{ {{a}} }{ {{b}} }\\div\\dfrac{1}{ {{d}} }$."
+				]
+			},
+			"hint": "Combien de fois un flacon tient-il dans la bouteille ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "10",
+				"N": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "10",
+				"N": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On connaît le tout et on cherche une partie : on multiplie le tout par la fraction."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "10",
+				"N": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fraction du tout ne se soustrait pas à une quantité en litres ou en kilomètres."
+			}
+		},
+		{
+			"description": "Division au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "10",
+				"N": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On connaît le tout et on cherche une partie : on multiplie le tout par la fraction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "9",
+				"N": "18"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu de la division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "9",
+				"N": "18"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce calcul donne une partie de $18$ kilomètres, alors que le trajet entier est plus long."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "9",
+				"N": "18"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas une fraction du trajet à une longueur en kilomètres."
+			}
+		},
+		{
+			"description": "Division dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "9",
+				"N": "18"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la bonne opération, mais dans le mauvais sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2",
+				"d": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu de la division",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2",
+				"d": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit est plus petit que $1$ : ce n'est pas un nombre de flacons."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2",
+				"d": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce calcul donne ce qui reste après un seul flacon."
+			}
+		},
+		{
+			"description": "Division dans le mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2",
+				"d": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la bonne opération, mais dans le mauvais sens."
+			}
+		}
+	]
+}

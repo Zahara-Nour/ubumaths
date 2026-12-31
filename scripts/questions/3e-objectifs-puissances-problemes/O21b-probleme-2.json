@@ -1,0 +1,206 @@
+{
+	"id": "9074f668-d2d2-4898-bbbc-be509102e9bc",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Résoudre un problème avec de très grands ou de très petits nombres : cas 2",
+	"description": "Une durée ou un nombre d'objets à calculer.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une planète est à ${{eval:3*c/10;d}}\\times10^{ {{n}} }~\\unit{km}$ de son étoile. La lumière parcourt $3\\times10^5~\\unit{km}$ par seconde.\n\nLa lumière de l'étoile met $?~\\unit{s}$ pour atteindre la planète (en notation scientifique).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4..9"
+				},
+				{
+					"name": "n",
+					"expression": "8..9"
+				}
+			],
+			"conditions": ["(n-6) - (n-5) != 0", "(n-6) - (n+4) != 0", "(n-5) - (n+4) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ {{eval:n-6}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ {{eval:n-5}} }",
+							"label": "Exposant pas corrigé",
+							"message": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+						},
+						{
+							"answer": "{{c}}\\times10^{ {{eval:n+4}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient de puissances de dix, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise : $\\dfrac{ {{eval:3*c/10;d}} }{ 3 }={{eval:c/10;d}}$ et $\\dfrac{ 10^{ {{n}} } }{ 10^5 }=10^{ {{eval:n-5}} }$.",
+					"${{eval:c/10;d}}={{c}}\\times10^{ -1 }$, donc l'exposant diminue de $1$.",
+					"Le résultat est ${{c}}\\times10^{ {{eval:n-6}} }$."
+				]
+			},
+			"hint": "Combien de fois l'une des grandeurs tient-elle dans l'autre ? Divise les nombres devant, puis les puissances de $10$."
+		},
+		{
+			"statement": "Une poudre a une masse de ${{eval:a*c}}\\times10^{ -{{n}} }~\\unit{kg}$. Chaque grain a une masse de ${{a}}\\times10^{ -{{m}} }~\\unit{kg}$.\n\nCette poudre contient $?$ grains (en notation scientifique).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "m",
+					"expression": "8..10"
+				},
+				{
+					"name": "n",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [
+				"a*c < 10",
+				"(m-n) - (n-m) != 0",
+				"(m-n) - (-m-n) != 0",
+				"(n-m) - (-m-n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ {{eval:m-n}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas la notation scientifique : le nombre devant doit être au moins $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ {{eval:n-m}} }",
+							"label": "Soustraction dans le mauvais sens",
+							"message": "C'est l'exposant du dénominateur que l'on soustrait : la poudre contient beaucoup de grains."
+						},
+						{
+							"answer": "{{c}}\\times10^{ {{eval:-m-n}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient de puissances de dix, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise la masse de la poudre par celle d'un grain : $\\dfrac{ {{eval:a*c}} }{ {{a}} }={{c}}$.",
+					"$\\dfrac{ 10^{ -{{n}} } }{ 10^{ -{{m}} } }=10^{ -{{n}}+{{m}} }=10^{ {{eval:m-n}} }$.",
+					"Le résultat est ${{c}}\\times10^{ {{eval:m-n}} }$."
+				]
+			},
+			"hint": "Combien de fois l'une des grandeurs tient-elle dans l'autre ? Divise les nombres devant, puis les puissances de $10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"n": "8"
+			},
+			"answers": ["5\\times10^{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pas corrigé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"n": "8"
+			},
+			"answers": ["5\\times10^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant a été multiplié par dix : l'exposant diminue de un."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"n": "8"
+			},
+			"answers": ["5\\times10^{ 12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances de dix, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"m": "9",
+				"n": "2"
+			},
+			"answers": ["3\\times10^{ 7 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Soustraction dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"m": "9",
+				"n": "2"
+			},
+			"answers": ["3\\times10^{ -7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant du dénominateur que l'on soustrait : la poudre contient beaucoup de grains."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"m": "9",
+				"n": "2"
+			},
+			"answers": ["3\\times10^{ -11 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances de dix, on soustrait les exposants."
+			}
+		}
+	]
+}

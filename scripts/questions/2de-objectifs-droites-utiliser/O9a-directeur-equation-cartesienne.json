@@ -1,0 +1,147 @@
+{
+	"id": "c8aaa8a3-5f26-48bb-b252-224ca172271b",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-443"
+	},
+	"title": "Trouver un vecteur directeur d'une droite avec son équation : cas 1",
+	"description": "Équation cartésienne.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$ a pour vecteur directeur $\\vec{u}\\ ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{eval:-b}};{{a}})",
+					"expectedErrors": [
+						{
+							"answer": "({{a}};{{b}})",
+							"label": "Coefficients recopiés",
+							"message": "Tu as recopié les coefficients de x et de y : il faut les échanger et changer un signe."
+						},
+						{
+							"answer": "({{b}};{{a}})",
+							"label": "Signe oublié",
+							"message": "Tu as oublié un signe : la première coordonnée est l'opposé du coefficient de y."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une droite d'équation $ax+by+c=0$, le vecteur $\\begin{pmatrix}-b\\\\a\\end{pmatrix}$ est un vecteur directeur.",
+					"Ici, $a={{a}}$ et $b={{b}}$ : $\\vec{u}\\begin{pmatrix}{{eval:-b}}\\\\{{a}}\\end{pmatrix}$ convient, comme tout vecteur non nul colinéaire."
+				]
+			},
+			"hint": "Pour une droite d'équation $ax+by+c=0$, un vecteur directeur s'écrit avec $a$ et $b$ : dans quel ordre, avec quel signe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "2"
+			},
+			"answers": ["(5;3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients recopiés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "2"
+			},
+			"answers": ["(3;-5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié les coefficients de x et de y : il faut les échanger et changer un signe."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "2"
+			},
+			"answers": ["(-5;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un signe : la première coordonnée est l'opposé du coefficient de y."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "7",
+				"c": "-4"
+			},
+			"answers": ["(-7;-2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients recopiés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "7",
+				"c": "-4"
+			},
+			"answers": ["(-2;7)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié les coefficients de x et de y : il faut les échanger et changer un signe."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "7",
+				"c": "-4"
+			},
+			"answers": ["(7;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un signe : la première coordonnée est l'opposé du coefficient de y."
+			}
+		}
+	]
+}

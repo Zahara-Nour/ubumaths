@@ -1,0 +1,322 @@
+{
+	"migration": "supabase/migrations/20261231145347_questions_3_objectifs_thales_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "4f8bce0e-8160-490a-8bbc-64a140527368",
+			"title": "Peut-on utiliser le théorème de Thalès ? cas 1",
+			"fichier": "3-objectifs-thales-reconnaitre/O1a-parallelisme-donne.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-022"]
+		},
+		{
+			"id": "00754335-6be0-4c6c-8e74-842429cd882a",
+			"title": "Peut-on utiliser le théorème de Thalès ? cas 2",
+			"fichier": "3-objectifs-thales-reconnaitre/O1b-parallelisme-a-deduire.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-022"]
+		},
+		{
+			"id": "52d1b4c5-cd60-481b-9a5b-687115905f68",
+			"title": "Trouver les côtés qui se correspondent : cas 1",
+			"fichier": "3-objectifs-thales-reconnaitre/O2a-cotes-correspondants-emboites.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-059"]
+		},
+		{
+			"id": "a57f0a2c-cfa2-4085-b21b-c0037d9ba48e",
+			"title": "Trouver les côtés qui se correspondent : cas 2",
+			"fichier": "3-objectifs-thales-reconnaitre/O2b-cotes-correspondants-papillon.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-059"]
+		},
+		{
+			"id": "0a9140ae-f7ee-4091-844d-6d43351ad181",
+			"title": "Écrire l'égalité de Thalès, triangles emboîtés : cas 1",
+			"fichier": "3-objectifs-thales-reconnaitre/O3a-completer-egalite-emboites.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-059"]
+		},
+		{
+			"id": "9bcd4fb8-8199-4175-859f-ccc907364c73",
+			"title": "Écrire l'égalité de Thalès, triangles emboîtés : cas 2",
+			"fichier": "3-objectifs-thales-reconnaitre/O3b-cocher-egalites-emboites.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-059"]
+		},
+		{
+			"id": "0ff3b25c-58c2-4243-a3e0-20dfe2f030c1",
+			"title": "Écrire l'égalité de Thalès, papillon : cas 1",
+			"fichier": "3-objectifs-thales-reconnaitre/O4a-completer-egalite-papillon.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-059"]
+		},
+		{
+			"id": "c7d8d902-9bdf-4224-8978-eb7a222179b3",
+			"title": "Écrire l'égalité de Thalès, papillon : cas 2",
+			"fichier": "3-objectifs-thales-reconnaitre/O4b-cocher-egalites-papillon.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-059"]
+		},
+		{
+			"id": "d0ef082e-1215-453b-9832-d4839a035c3f",
+			"title": "Calculer une longueur, triangles emboîtés : cas 1",
+			"fichier": "3-objectifs-thales-longueur/O5a-petit-cote-emboites.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "89774e7b-f691-400e-bf21-010f1aed7dd4",
+			"title": "Calculer une longueur, triangles emboîtés : cas 2",
+			"fichier": "3-objectifs-thales-longueur/O5b-grand-cote-emboites.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "988810a5-2880-4d02-91be-42e99a2db304",
+			"title": "Calculer une longueur, papillon : cas 1",
+			"fichier": "3-objectifs-thales-longueur/O6a-petit-cote-papillon.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "ec520618-88a7-40fa-8d21-7e4579da8fea",
+			"title": "Calculer une longueur, papillon : cas 2",
+			"fichier": "3-objectifs-thales-longueur/O6b-grand-cote-papillon.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "c9676f51-47ee-4f49-93b1-8cddbaac4660",
+			"title": "Calculer une longueur quand un côté n'est pas donné : cas 1",
+			"fichier": "3-objectifs-thales-longueur/O7a-cote-entier-emboites.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "30f95258-f409-4b21-9bb3-33f634fa3fab",
+			"title": "Calculer une longueur quand un côté n'est pas donné : cas 2",
+			"fichier": "3-objectifs-thales-longueur/O7b-cote-entier-papillon.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "744dd7e2-508e-4fd1-9d27-7262d1e4b4a2",
+			"title": "Calculer la longueur d'un morceau de côté : cas 1",
+			"fichier": "3-objectifs-thales-longueur/O8a-morceau-emboites.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "3a8c37d9-903f-49fa-ab5e-ff4aa634e604",
+			"title": "Calculer la longueur d'un morceau de côté : cas 2",
+			"fichier": "3-objectifs-thales-longueur/O8b-morceau-papillon.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "8c9b2b44-c386-4a6c-a4ef-eb433e271cc7",
+			"title": "Droites parallèles ou non, triangles emboîtés : cas 1",
+			"fichier": "3-objectifs-thales-paralleles/O10a-emboites-quatre-longueurs.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "f517549b-7835-421c-bbce-a3d4d43874f4",
+			"title": "Droites parallèles ou non, triangles emboîtés : cas 2",
+			"fichier": "3-objectifs-thales-paralleles/O10b-emboites-cote-entier.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "c2833852-1b38-43d3-9159-1a96c66fe40a",
+			"title": "Droites parallèles ou non, papillon : cas 1",
+			"fichier": "3-objectifs-thales-paralleles/O11a-papillon-quatre-longueurs.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "beaf0252-e2f7-4a9b-8822-f9fc91464fdb",
+			"title": "Droites parallèles ou non, papillon : cas 2",
+			"fichier": "3-objectifs-thales-paralleles/O11b-papillon-cote-entier.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "2e340aa7-7e08-435a-a653-298d40f0195f",
+			"title": "Droites parallèles ou non, papillon : cas 3",
+			"fichier": "3-objectifs-thales-paralleles/O11c-papillon-ordre.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "fb1d9091-a66e-4c5c-b278-f0632f9e8223",
+			"title": "Quelle propriété utiliser avec deux triangles ? cas 1",
+			"fichier": "3-objectifs-thales-paralleles/O12a-propriete-longueur.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "551ecd1e-2e22-4d8d-99b9-5ab35ab9b25c",
+			"title": "Quelle propriété utiliser avec deux triangles ? cas 2",
+			"fichier": "3-objectifs-thales-paralleles/O12b-propriete-paralleles.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "7a6cd276-432e-48f2-ac18-472baa327d11",
+			"title": "Deux quotients de longueurs sont-ils égaux ? cas 1",
+			"fichier": "3-objectifs-thales-paralleles/O9a-quotients-simples.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "ad8d40a5-47c3-4c58-92ed-75d10c26821c",
+			"title": "Deux quotients de longueurs sont-ils égaux ? cas 2",
+			"fichier": "3-objectifs-thales-paralleles/O9b-quotients-proches.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "acd2439b-a77f-4301-9c21-a4c741f1f77c",
+			"title": "Calculer une hauteur ou une distance avec Thalès : cas 1",
+			"fichier": "3-objectifs-thales-problemes/O13a-hauteur.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "a0fff35b-467e-49fc-8817-f63c00222c41",
+			"title": "Calculer une hauteur ou une distance avec Thalès : cas 2",
+			"fichier": "3-objectifs-thales-problemes/O13b-distance-papillon.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "4b18f709-180d-4c81-8464-0cf571346a90",
+			"title": "Calculer une hauteur ou une distance avec Thalès : cas 3",
+			"fichier": "3-objectifs-thales-problemes/O13c-arrondi.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "c213ffc7-aac7-44c7-821a-6e64413731dc",
+			"title": "Calculer une longueur dans un objet avec Thalès : cas 1",
+			"fichier": "3-objectifs-thales-problemes/O14a-barres-emboitees.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "e1862fcc-0396-49d8-ae7c-3d76f0af7b23",
+			"title": "Calculer une longueur dans un objet avec Thalès : cas 2",
+			"fichier": "3-objectifs-thales-problemes/O14b-pieds-croises.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "af4a47aa-04d4-42c0-b478-1eb539e604b9",
+			"title": "Vérifier que deux droites sont parallèles dans un objet : cas 1",
+			"fichier": "3-objectifs-thales-problemes/O15a-verifier-emboites.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "74b40d99-af58-434f-8e99-e33bb7ff32d7",
+			"title": "Vérifier que deux droites sont parallèles dans un objet : cas 2",
+			"fichier": "3-objectifs-thales-problemes/O15b-verifier-pieds-croises.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "ad878585-0c2f-4f07-8a53-ea984a69ca21",
+			"title": "Résoudre un problème de Thalès en plusieurs étapes : cas 1",
+			"fichier": "3-objectifs-thales-problemes/O16a-pythagore-puis-thales.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "aaa8f277-63cf-4147-bb7f-83ee471b1ca2",
+			"title": "Résoudre un problème de Thalès en plusieurs étapes : cas 2",
+			"fichier": "3-objectifs-thales-problemes/O16b-thales-puis-perimetre.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "fda140dd-470c-4653-a64f-806960aa6632",
+			"title": "Résoudre un problème de Thalès en plusieurs étapes : cas 3",
+			"fichier": "3-objectifs-thales-problemes/O16c-prouver-puis-calculer.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

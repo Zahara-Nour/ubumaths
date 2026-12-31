@@ -1,0 +1,201 @@
+{
+	"id": "778b68bb-c406-477f-952f-e59a207ad85d",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-311"
+	},
+	"title": "Uniforme, exponentielle ou aucune des deux ? Cas 1",
+	"description": "Même question et mêmes choix : uniforme, exponentielle, ni l'une ni l'autre.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une amie arrive à un instant pris au hasard entre 8 h et 9 h. $X$ est le nombre de minutes écoulées depuis 8 h à son arrivée.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exponentielle à tort",
+							"message": "Aucune valeur de l'intervalle n'est plus probable qu'une autre, et $X$ a une valeur maximale : la loi n'est pas exponentielle."
+						},
+						{
+							"answer": "2",
+							"label": "Uniforme non vue",
+							"message": "Toutes les valeurs d'un intervalle sont aussi probables : c'est une loi uniforme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les instants entre 8 h et 9 h sont aussi probables : $X$ est entre $0$ et $60$.",
+					"$X$ suit une loi uniforme sur cet intervalle."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		},
+		{
+			"statement": "On coupe une ficelle de $20$ cm en un point pris au hasard. $X$ est la distance, en centimètres, entre ce point et l'extrémité gauche.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exponentielle à tort",
+							"message": "Aucune valeur de l'intervalle n'est plus probable qu'une autre, et $X$ a une valeur maximale : la loi n'est pas exponentielle."
+						},
+						{
+							"answer": "2",
+							"label": "Uniforme non vue",
+							"message": "Toutes les valeurs d'un intervalle sont aussi probables : c'est une loi uniforme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points de la ficelle sont aussi probables : $X$ est entre $0$ et $20$.",
+					"$X$ suit une loi uniforme sur cet intervalle."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		},
+		{
+			"statement": "On fait tourner une roue bien équilibrée. $X$ est l'angle, en degrés, entre sa position d'arrivée et sa position de départ, compté entre $0$ et $360$.\n\nQuelle loi modélise $X$ ?\n\n```choix\nmelanger: non\n- Une loi uniforme sur un intervalle.\n- Une loi exponentielle.\n- Ni l'une ni l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exponentielle à tort",
+							"message": "Aucune valeur de l'intervalle n'est plus probable qu'une autre, et $X$ a une valeur maximale : la loi n'est pas exponentielle."
+						},
+						{
+							"answer": "2",
+							"label": "Uniforme non vue",
+							"message": "Toutes les valeurs d'un intervalle sont aussi probables : c'est une loi uniforme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Toutes les positions d'arrivée sont aussi probables : $X$ est entre $0$ et $360$.",
+					"$X$ suit une loi uniforme sur cet intervalle."
+				]
+			},
+			"hint": "Toutes les valeurs de l'intervalle sont-elles aussi probables ? La durée déjà écoulée change-t-elle la suite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle à tort",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune valeur de l'intervalle n'est plus probable qu'une autre, et $X$ a une valeur maximale : la loi n'est pas exponentielle."
+			}
+		},
+		{
+			"description": "Uniforme non vue",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les valeurs d'un intervalle sont aussi probables : c'est une loi uniforme."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune valeur de l'intervalle n'est plus probable qu'une autre, et $X$ a une valeur maximale : la loi n'est pas exponentielle."
+			}
+		},
+		{
+			"description": "Uniforme non vue",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les valeurs d'un intervalle sont aussi probables : c'est une loi uniforme."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune valeur de l'intervalle n'est plus probable qu'une autre, et $X$ a une valeur maximale : la loi n'est pas exponentielle."
+			}
+		},
+		{
+			"description": "Uniforme non vue",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les valeurs d'un intervalle sont aussi probables : c'est une loi uniforme."
+			}
+		}
+	]
+}

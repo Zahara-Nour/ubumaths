@@ -1,0 +1,320 @@
+{
+	"id": "c62f7f83-d151-4aad-8c27-c5df3fe366a4",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-298"
+	},
+	"title": "Au plus k essais, moins de k essais : cas 1",
+	"description": "Probabilité de réussir en au plus k essais, à partir d'une situation.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$, jusqu'à obtenir le ${{n}}$. Réponds par une fraction.\n\nLa probabilité qu'il faille **au plus** ${{k}}$ lancers est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(1-(1/n))^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-(1/n))^k}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : plus de ${{k}}$."
+						},
+						{
+							"answer": "{{eval:1-(1-(1/n))^(k-1)}}",
+							"label": "Borne",
+							"message": "« Au plus ${{k}}$ » compte aussi ${{k}}$ : le contraire demande ${{k}}$ échecs de suite."
+						},
+						{
+							"answer": "{{eval:(1-(1/n))^(k-1)*(1/n)}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité qu'il en faille exactement ${{k}}$ : le succès peut arriver plus tôt."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, la probabilité d'un succès est ${{eval:1/n}}$ et celle d'un échec est ${{eval:1-1/n}}$",
+					"Le contraire d'« au plus ${{k}}$ » est « plus de ${{k}}$ » : ${{k}}$ échecs de suite.",
+					"$1-\\left({{eval:1-1/n}}\\right)^{ {{k}} }={{eval:1-(1-(1/n))^k}}$"
+				]
+			},
+			"hint": "Quel est l'évènement contraire ? Combien d'échecs de suite demande-t-il ?"
+		},
+		{
+			"statement": "Une basketteuse marque chaque lancer franc avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres. Elle lance jusqu'à son premier panier. Arrondis au millième.\n\nLa probabilité qu'il faille **au plus** ${{k}}$ lancers est environ $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|6"
+				},
+				{
+					"name": "k",
+					"expression": "4..6"
+				}
+			],
+			"conditions": ["floor(1000*(1-(1-(a/10))^k)) != 1000*(1-(1-(a/10))^k)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(1-(a/10))^k;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^k))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : plus de ${{k}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(1-(a/10))^(k-1)))/1000}}",
+							"label": "Borne",
+							"message": "« Au plus ${{k}}$ » compte aussi ${{k}}$ : le contraire demande ${{k}}$ échecs de suite."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^(k-1)*(a/10)))/1000}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité qu'il en faille exactement ${{k}}$ : le succès peut arriver plus tôt."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
+					"Le contraire d'« au plus ${{k}}$ » est « plus de ${{k}}$ » : ${{k}}$ échecs de suite.",
+					"$1-{{eval:1-a/10;d}}^{ {{k}} }\\approx{{eval:1-(1-(a/10))^k;a3}}$"
+				]
+			},
+			"hint": "Quel est l'évènement contraire ? Combien d'échecs de suite demande-t-il ?"
+		},
+		{
+			"statement": "Un vendeur appelle des clients un par un. Chacun **refuse** son offre avec la probabilité ${{eval:1-a/10;d}}$, indépendamment des autres. Il s'arrête au premier client qui accepte. Arrondis au millième.\n\nLa probabilité qu'il faille **au plus** ${{k}}$ appels est environ $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2|3|4"
+				},
+				{
+					"name": "k",
+					"expression": "4..6"
+				}
+			],
+			"conditions": ["floor(1000*(1-(1-(a/10))^k)) != 1000*(1-(1-(a/10))^k)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(1-(a/10))^k;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^k))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : plus de ${{k}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(1-(a/10))^(k-1)))/1000}}",
+							"label": "Borne",
+							"message": "« Au plus ${{k}}$ » compte aussi ${{k}}$ : le contraire demande ${{k}}$ échecs de suite."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^(k-1)*(a/10)))/1000}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité qu'il en faille exactement ${{k}}$ : le succès peut arriver plus tôt."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
+					"Le contraire d'« au plus ${{k}}$ » est « plus de ${{k}}$ » : ${{k}}$ échecs de suite.",
+					"$1-{{eval:1-a/10;d}}^{ {{k}} }\\approx{{eval:1-(1-(a/10))^k;a3}}$"
+				]
+			},
+			"hint": "Quel est l'évènement contraire ? Combien d'échecs de suite demande-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"k": "2"
+			},
+			"answers": ["\\frac{7}{16}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"k": "2"
+			},
+			"answers": ["\\frac{9}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : plus de $2$."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au plus $2$ » compte aussi $2$ : le contraire demande $2$ échecs de suite."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"k": "2"
+			},
+			"answers": ["\\frac{3}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il en faille exactement $2$ : le succès peut arriver plus tôt."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"k": "6"
+			},
+			"answers": ["0{,}996"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"k": "6"
+			},
+			"answers": ["0{,}004"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : plus de $6$."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"k": "6"
+			},
+			"answers": ["0{,}990"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au plus $6$ » compte aussi $6$ : le contraire demande $6$ échecs de suite."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"k": "6"
+			},
+			"answers": ["0{,}006"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il en faille exactement $6$ : le succès peut arriver plus tôt."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "6"
+			},
+			"answers": ["0{,}469"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "6"
+			},
+			"answers": ["0{,}531"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : plus de $6$."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "6"
+			},
+			"answers": ["0{,}410"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au plus $6$ » compte aussi $6$ : le contraire demande $6$ échecs de suite."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "6"
+			},
+			"answers": ["0{,}059"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il en faille exactement $6$ : le succès peut arriver plus tôt."
+			}
+		}
+	]
+}

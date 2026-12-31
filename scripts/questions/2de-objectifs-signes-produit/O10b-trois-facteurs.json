@@ -1,0 +1,449 @@
+{
+	"id": "4843464c-d747-4fe0-a61b-a0aa9f9cce84",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-450"
+	},
+	"title": "Résoudre une inéquation avec un carré ou trois facteurs : cas 2",
+	"description": "Trois facteurs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$x(x{{eval:-(q);+}})(x{{eval:-(p);+}})>0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-8..-1"
+				},
+				{
+					"name": "q",
+					"expression": "1..8"
+				}
+			],
+			"conditions": ["p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{p}};0[\\cup ]{{q}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}[\\cup ]0;{{q}}[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "[{{p}};0]\\cup [{{q}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						},
+						{
+							"answer": "]{{eval:-(q)}};0[\\cup ]{{eval:-(p)}};+\\infty[",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur $x$ est nul pour $0$.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, 0, {{q}}, +inf\n\nsign: x\n  -inf,{{p}}: -\n  {{p}},0: -\n  0: z\n  0,{{q}}: +\n  {{q}},+inf: +\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},0: -\n  0,{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},0: +\n  0,{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},0: +\n  0: z\n  0,{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```",
+					"On lit où $f(x)$ est positif : $S=\\left]{{p}}\\,;0\\right[\\cup \\left]{{q}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif : que se passe-t-il pour la valeur qui l'annule ? Trois facteurs : une ligne pour chacun."
+		},
+		{
+			"statement": "$$x(x{{eval:-(p);+}})({{q}}-x)\\geqslant 0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-8..-1"
+				},
+				{
+					"name": "q",
+					"expression": "1..8"
+				}
+			],
+			"conditions": ["p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}]\\cup [0;{{q}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{p}};0]\\cup [{{q}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[\\cup ]0;{{q}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:-(q)}}]\\cup [0;{{eval:-(p)}}]",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur $x$ est nul pour $0$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"${{q}}-x=0$ pour $x={{q}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, 0, {{q}}, +inf\n\nsign: x\n  -inf,{{p}}: -\n  {{p}},0: -\n  0: z\n  0,{{q}}: +\n  {{q}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},0: +\n  0,{{q}}: +\n  {{q}},+inf: +\n\nsign: {{q}}-x\n  -inf,{{p}}: +\n  {{p}},0: +\n  0,{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},0: -\n  0: z\n  0,{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```",
+					"On lit où $f(x)$ est positif ou nul : $S=\\left]-\\infty\\,;{{p}}\\right]\\cup \\left[0\\,;{{q}}\\right]$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif : que se passe-t-il pour la valeur qui l'annule ? Trois facteurs : une ligne pour chacun."
+		},
+		{
+			"statement": "$$(x{{eval:-(q);+}})(x{{eval:-(p);+}})(x{{eval:-(r);+}})\\leqslant 0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-8..-2"
+				},
+				{
+					"name": "q",
+					"expression": "1..4"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+h"
+				}
+			],
+			"conditions": ["p+r != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}]\\cup [{{q}};{{r}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{p}};{{q}}]\\cup [{{r}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[\\cup ]{{q}};{{r}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:-(r)}}]\\cup [{{eval:-(q)}};{{eval:-(p)}}]",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"$x{{eval:-(r);+}}=0$ pour $x={{r}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, {{r}}, +inf\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},{{r}}: +\n  {{r}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},{{r}}: +\n  {{r}},+inf: +\n\nsign: x{{eval:-(r);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}},{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n```",
+					"On lit où $f(x)$ est négatif ou nul : $S=\\left]-\\infty\\,;{{p}}\\right]\\cup \\left[{{q}}\\,;{{r}}\\right]$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif : que se passe-t-il pour la valeur qui l'annule ? Trois facteurs : une ligne pour chacun."
+		},
+		{
+			"statement": "$$(x{{eval:-(p);+}})({{q}}-x)(x{{eval:-(r);+}})<0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-8..-2"
+				},
+				{
+					"name": "q",
+					"expression": "1..4"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+h"
+				}
+			],
+			"conditions": ["p+r != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{p}};{{q}}[\\cup ]{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}[\\cup ]{{q}};{{r}}[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "[{{p}};{{q}}]\\cup [{{r}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						},
+						{
+							"answer": "]{{eval:-(r)}};{{eval:-(q)}}[\\cup ]{{eval:-(p)}};+\\infty[",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"${{q}}-x=0$ pour $x={{q}}$.",
+					"$x{{eval:-(r);+}}=0$ pour $x={{r}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, {{r}}, +inf\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},{{r}}: +\n  {{r}},+inf: +\n\nsign: {{q}}-x\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},{{r}}: -\n  {{r}},+inf: -\n\nsign: x{{eval:-(r);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}},{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```",
+					"On lit où $f(x)$ est négatif : $S=\\left]{{p}}\\,;{{q}}\\right[\\cup \\left]{{r}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif : que se passe-t-il pour la valeur qui l'annule ? Trois facteurs : une ligne pour chacun."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-5",
+				"q": "2"
+			},
+			"answers": ["]-5;0[\\cup ]2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-5",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;-5[\\cup ]0;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-5",
+				"q": "2"
+			},
+			"answers": ["[-5;0]\\cup [2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-5",
+				"q": "2"
+			},
+			"answers": ["]-2;0[\\cup ]5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-5",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;-5]\\cup [0;2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-5",
+				"q": "2"
+			},
+			"answers": ["[-5;0]\\cup [2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-5",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;-5[\\cup ]0;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-5",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;-2]\\cup [0;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-4",
+				"q": "1",
+				"h": "2",
+				"r": "3"
+			},
+			"answers": ["]-\\infty;-4]\\cup [1;3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-4",
+				"q": "1",
+				"h": "2",
+				"r": "3"
+			},
+			"answers": ["[-4;1]\\cup [3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-4",
+				"q": "1",
+				"h": "2",
+				"r": "3"
+			},
+			"answers": ["]-\\infty;-4[\\cup ]1;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-4",
+				"q": "1",
+				"h": "2",
+				"r": "3"
+			},
+			"answers": ["]-\\infty;-3]\\cup [-1;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-4",
+				"q": "1",
+				"h": "2",
+				"r": "3"
+			},
+			"answers": ["]-4;1[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-4",
+				"q": "1",
+				"h": "2",
+				"r": "3"
+			},
+			"answers": ["]-\\infty;-4[\\cup ]1;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-4",
+				"q": "1",
+				"h": "2",
+				"r": "3"
+			},
+			"answers": ["[-4;1]\\cup [3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-4",
+				"q": "1",
+				"h": "2",
+				"r": "3"
+			},
+			"answers": ["]-3;-1[\\cup ]4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ta valeur."
+			}
+		}
+	]
+}

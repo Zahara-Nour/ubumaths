@@ -41,7 +41,8 @@
 							"label": "Division oubliée",
 							"message": "Dérive ta primitive de $x^{ {{n}} }$ pour vérifier le facteur."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -75,7 +76,8 @@
 							"label": "Valeur au lieu de l'intégrale",
 							"message": "C'est une valeur de la fonction : il faut l'**intégrer** entre les deux bornes."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -114,7 +116,8 @@
 							"label": "Intégrale de 1 égale à 1",
 							"message": "L'intégrale de la constante $1$ est la largeur de l'intervalle."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -245,6 +248,18 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "L'intégrale de la constante $1$ est la largeur de l'intervalle."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"n": "4"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

@@ -195,8 +195,8 @@ ou sans solution.
 
 ![La page publique d'un exercice sur téléphone : curseur des niveaux de guidage, énoncé, « Afficher la solution »](images/exercice-public.webp)
 
-**L'admin** — page « Backup & Restauration des Corvées » : sauvegarder tous les exercices, privés du
-prof compris (avec toutes leurs versions) et les restaurer.
+**L'admin** — menu « Sauvegarde », page « Sauvegarde des banques », carte « Exercices » : sauvegarder
+tous les exercices, privés du prof compris (avec toutes leurs versions) et les restaurer.
 
 ### Les décisions et pourquoi
 
@@ -654,7 +654,9 @@ service, après la garde admin (`requireBackupAdmin`) : les exercices privés du
 nouvelle version d'un exercice qui en a déjà ; le format part avec l'exercice, et une sauvegarde
 antérieure à la colonne laisse le format en place. Notions, thèmes, points du programme, sujet
 d'examen et type de source partent et reviennent aussi (détail dans
-[comptes-classes-ecoles.md](comptes-classes-ecoles.md)). Code : `src/lib/server/admin/exercise-backup.ts`.
+[comptes-classes-ecoles.md](comptes-classes-ecoles.md)). Code : `src/lib/server/admin/exercise-backup.ts`. La page admin
+propose aussi une sauvegarde complète en archive `.zip`, avec les images des énoncés
+(`exercise-images`) : même JSON, images en plus, détail dans la même doc.
 
 ## Maîtrise
 

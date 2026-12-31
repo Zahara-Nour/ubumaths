@@ -1,0 +1,237 @@
+{
+	"id": "072b548a-d551-4e9c-bc60-d31e3c0258f5",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré",
+		"point": "2-278"
+	},
+	"title": "Résoudre un problème par une inéquation : cas 3",
+	"description": "À partir de combien un tarif devient-il plus avantageux ?",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une salle d'escalade propose deux tarifs.\n\n- Tarif A : une carte à ${{a}}$ €, puis ${{p}}$ € par séance.\n- Tarif B : une carte à ${{b}}$ €, puis ${{q}}$ € par séance.\n\nLe tarif B coûte moins cher que le tarif A à partir de $?$ séances.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4..7"
+				},
+				{
+					"name": "h",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+h"
+				},
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "a",
+					"expression": "5..15"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Égalité",
+							"message": "Pour ce nombre de séances, les deux tarifs reviennent au même prix."
+						},
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Trop petit",
+							"message": "Vérifie avec l'énoncé : avec ce nombre, la condition n'est pas encore remplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de séances : ${{b}}+{{q}}x<{{a}}+{{p}}x$.",
+					"On regroupe : ${{eval:b-a}}<{{h}}x$, donc $x>{{n}}$.",
+					"Le plus petit entier strictement supérieur à ${{n}}$ est ${{eval:n+1}}$."
+				]
+			},
+			"hint": "Écris l'inéquation et résous-la. La réponse est un nombre entier : lequel convient ?"
+		},
+		{
+			"statement": "Une salle d'escalade propose deux tarifs.\n\n- Tarif A : une carte à ${{a}}$ €, puis ${{p}}$ € par séance.\n- Tarif B : une carte à ${{b}}$ €, puis ${{q}}$ € par séance.\n\nLe tarif B coûte moins cher que le tarif A à partir de $?$ séances.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4..7"
+				},
+				{
+					"name": "h",
+					"expression": "3..5"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+h"
+				},
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "5..15"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h*n+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Un de moins",
+							"message": "Pour ce nombre de séances, le tarif A est encore le moins cher."
+						},
+						{
+							"answer": "{{eval:n+2}}",
+							"label": "Un de trop",
+							"message": "Le tarif B est déjà moins cher une séance plus tôt : vérifie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de séances : ${{b}}+{{q}}x<{{a}}+{{p}}x$.",
+					"On regroupe : ${{eval:b-a}}<{{h}}x$, donc $x>{{eval:(b-a)/h}}$.",
+					"Cette fraction est comprise entre ${{n}}$ et ${{eval:n+1}}$ : il faut ${{eval:n+1}}$ séances."
+				]
+			},
+			"hint": "Écris l'inéquation et résous-la. La réponse est un nombre entier : lequel convient ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égalité",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ce nombre de séances, les deux tarifs reviennent au même prix."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec l'énoncé : avec ce nombre, la condition n'est pas encore remplie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"h": "4",
+				"n": "7",
+				"a": "10",
+				"r": "1",
+				"p": "9",
+				"b": "39"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un de moins",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"h": "4",
+				"n": "7",
+				"a": "10",
+				"r": "1",
+				"p": "9",
+				"b": "39"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ce nombre de séances, le tarif A est encore le moins cher."
+			}
+		},
+		{
+			"description": "Un de trop",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"h": "4",
+				"n": "7",
+				"a": "10",
+				"r": "1",
+				"p": "9",
+				"b": "39"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tarif B est déjà moins cher une séance plus tôt : vérifie."
+			}
+		}
+	]
+}

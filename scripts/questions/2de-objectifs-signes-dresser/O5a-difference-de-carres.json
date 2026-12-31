@@ -1,0 +1,389 @@
+{
+	"id": "927fa56a-e002-4476-89cc-46b55b6c5261",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-330"
+	},
+	"title": "Factoriser pour dresser un tableau de signes : cas 1",
+	"description": "Différence de deux carrés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète le tableau de signes de $f(x)=x^2-{{eval:r^2}}$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-r}}, ?{{r}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-r}}: ?+\n  {{eval:-r}}: ?z\n  {{eval:-r}},{{r}}: ?-\n  {{r}}: ?z\n  {{r}},+inf: ?+\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						},
+						{
+							"answer": "{{eval:-r^2}}",
+							"label": "Carré",
+							"message": "Pour factoriser, cherche le nombre positif qui a ce carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Carré",
+							"message": "Pour factoriser, cherche le nombre positif qui a ce carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise : $x^2-{{eval:r^2}}=(x-{{r}})(x+{{r}})$.",
+					"$x-{{r}}=0$ pour $x={{r}}$.",
+					"$x+{{r}}=0$ pour $x={{eval:-r}}$.",
+					"Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-r}}, {{r}}, +inf\n\nsign: x-{{r}}\n  -inf,{{eval:-r}}: -\n  {{eval:-r}},{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n\nsign: x+{{r}}\n  -inf,{{eval:-r}}: -\n  {{eval:-r}}: z\n  {{eval:-r}},{{r}}: +\n  {{r}},+inf: +\n\nsign: f(x)\n  -inf,{{eval:-r}}: +\n  {{eval:-r}}: z\n  {{eval:-r}},{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n```"
+				]
+			},
+			"hint": "Tu sais dresser le tableau d'un produit : commence par factoriser l'expression."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)={{eval:r^2}}-x^2$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-r}}, ?{{r}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-r}}: ?-\n  {{eval:-r}}: ?z\n  {{eval:-r}},{{r}}: ?+\n  {{r}}: ?z\n  {{r}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						},
+						{
+							"answer": "{{eval:-r^2}}",
+							"label": "Carré",
+							"message": "Pour factoriser, cherche le nombre positif qui a ce carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Carré",
+							"message": "Pour factoriser, cherche le nombre positif qui a ce carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise : ${{eval:r^2}}-x^2=({{r}}-x)(x+{{r}})$.",
+					"${{r}}-x=0$ pour $x={{r}}$.",
+					"$x+{{r}}=0$ pour $x={{eval:-r}}$.",
+					"Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-r}}, {{r}}, +inf\n\nsign: {{r}}-x\n  -inf,{{eval:-r}}: +\n  {{eval:-r}},{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: x+{{r}}\n  -inf,{{eval:-r}}: -\n  {{eval:-r}}: z\n  {{eval:-r}},{{r}}: +\n  {{r}},+inf: +\n\nsign: f(x)\n  -inf,{{eval:-r}}: -\n  {{eval:-r}}: z\n  {{eval:-r}},{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```"
+				]
+			},
+			"hint": "Tu sais dresser le tableau d'un produit : commence par factoriser l'expression."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)={{eval:n^2}}x^2-{{eval:k^2}}$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-k/n}}, ?{{eval:k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-k/n}}: ?+\n  {{eval:-k/n}}: ?z\n  {{eval:-k/n}},{{eval:k/n}}: ?-\n  {{eval:k/n}}: ?z\n  {{eval:k/n}},+inf: ?+\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["mod(k,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/n}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						},
+						{
+							"answer": "{{eval:-n/k}}",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/k}}",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise : ${{eval:n^2}}x^2-{{eval:k^2}}=({{n}}x-{{k}})({{n}}x+{{k}})$.",
+					"${{n}}x-{{k}}=0$ pour $x={{eval:k/n}}$.",
+					"${{n}}x+{{k}}=0$ pour $x={{eval:-k/n}}$.",
+					"Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-k/n}}, {{eval:k/n}}, +inf\n\nsign: {{n}}x-{{k}}\n  -inf,{{eval:-k/n}}: -\n  {{eval:-k/n}},{{eval:k/n}}: -\n  {{eval:k/n}}: z\n  {{eval:k/n}},+inf: +\n\nsign: {{n}}x+{{k}}\n  -inf,{{eval:-k/n}}: -\n  {{eval:-k/n}}: z\n  {{eval:-k/n}},{{eval:k/n}}: +\n  {{eval:k/n}},+inf: +\n\nsign: f(x)\n  -inf,{{eval:-k/n}}: +\n  {{eval:-k/n}}: z\n  {{eval:-k/n}},{{eval:k/n}}: -\n  {{eval:k/n}}: z\n  {{eval:k/n}},+inf: +\n```"
+				]
+			},
+			"hint": "Tu sais dresser le tableau d'un produit : commence par factoriser l'expression."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["-3", "3", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["3", "3", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["-9", "3", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour factoriser, cherche le nombre positif qui a ce carré."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["-3", "9", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour factoriser, cherche le nombre positif qui a ce carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["-5", "5", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["5", "5", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["-25", "5", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour factoriser, cherche le nombre positif qui a ce carré."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["-5", "25", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour factoriser, cherche le nombre positif qui a ce carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"k": "5"
+			},
+			"answers": ["-\\frac{5}{2}", "\\frac{5}{2}", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"k": "5"
+			},
+			"answers": ["\\frac{5}{2}", "\\frac{5}{2}", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"k": "5"
+			},
+			"answers": ["-\\frac{2}{5}", "\\frac{5}{2}", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"k": "5"
+			},
+			"answers": ["-\\frac{5}{2}", "\\frac{2}{5}", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : on divise par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["-3", "3", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["-5", "5", "+", "z", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"k": "5"
+			},
+			"answers": ["-\\frac{5}{2}", "\\frac{5}{2}", "-", "z", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

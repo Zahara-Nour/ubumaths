@@ -1,0 +1,244 @@
+{
+	"id": "a5fb0195-6e56-4339-a730-137a04508af3",
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TCOMP-212"
+	},
+	"title": "Conjecturer la limite d'une suite sur un graphique : cas 2",
+	"description": "Pas de limite : la suite oscille entre deux valeurs.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une suite vérifie $u_0={{eval:c-e1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:2*c+1}}\ny: -1 ; {{eval:2*c+1}}\ngrille: 1 ; 1\nf(x) = {{eval:2*c}}-x   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers $+\\infty$\n- tendre vers $-\\infty$\n- tendre vers ${{c}}$\n- tendre vers ${{eval:c+e1}}$\n- ne pas avoir de limite\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..4"
+				},
+				{
+					"name": "e1",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Place $u_1$, $u_2$ et $u_3$ : les termes reviennent sur leurs pas."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Place $u_1$, $u_2$ et $u_3$ : les termes reviennent sur leurs pas."
+						},
+						{
+							"answer": "2",
+							"label": "Autre nombre",
+							"message": "L'escalier tourne autour du point d'intersection sans s'en rapprocher."
+						},
+						{
+							"answer": "3",
+							"label": "Autre nombre",
+							"message": "C'est $u_1$ : que vaut $u_2$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_1={{eval:c+e1}}$, puis $u_2={{eval:c-e1}}=u_0$ : l'escalier repasse toujours aux mêmes endroits.",
+					"Les termes valent tour à tour ${{eval:c-e1}}$ et ${{eval:c+e1}}$ : la suite n'a pas de limite."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
+		},
+		{
+			"statement": "Une suite vérifie $u_0={{p}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+3}}\ny: -1 ; {{eval:q+3}}\ngrille: 1 ; 1\nf(x) = {{eval:p*q}}/x sur [0.8 ; {{eval:q+3}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers $+\\infty$\n- tendre vers $-\\infty$\n- tendre vers ${{p}}$\n- tendre vers ${{q}}$\n- ne pas avoir de limite\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|3"
+				},
+				{
+					"name": "q",
+					"expression": "4..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Place $u_1$, $u_2$ et $u_3$ : les termes reviennent sur leurs pas."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Place $u_1$, $u_2$ et $u_3$ : les termes reviennent sur leurs pas."
+						},
+						{
+							"answer": "2",
+							"label": "Autre nombre",
+							"message": "C'est $u_0$ : que vaut $u_1$ ?"
+						},
+						{
+							"answer": "3",
+							"label": "Autre nombre",
+							"message": "C'est $u_1$ : que vaut $u_2$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_1={{q}}$, puis $u_2={{p}}=u_0$ : l'escalier repasse toujours aux mêmes endroits.",
+					"Les termes valent tour à tour ${{p}}$ et ${{q}}$ : la suite n'a pas de limite."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"e1": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"e1": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place $u_1$, $u_2$ et $u_3$ : les termes reviennent sur leurs pas."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"e1": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place $u_1$, $u_2$ et $u_3$ : les termes reviennent sur leurs pas."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"e1": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'escalier tourne autour du point d'intersection sans s'en rapprocher."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"e1": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_1$ : que vaut $u_2$ ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place $u_1$, $u_2$ et $u_3$ : les termes reviennent sur leurs pas."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place $u_1$, $u_2$ et $u_3$ : les termes reviennent sur leurs pas."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : que vaut $u_1$ ?"
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_1$ : que vaut $u_2$ ?"
+			}
+		}
+	]
+}

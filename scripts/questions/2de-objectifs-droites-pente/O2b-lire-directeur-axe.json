@@ -1,0 +1,162 @@
+{
+	"id": "cd738f68-540b-4fb2-9b0b-490d330e88ca",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-444"
+	},
+	"title": "Lire un vecteur directeur sur un graphique : cas 2",
+	"description": "Droite horizontale ou verticale.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ est tracée ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{k}}   bleu   nom=d\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes, où la droite d est tracée.\n```\n\nUn vecteur directeur de la droite $d$ est $\\vec{u}\\ ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(1;0)",
+					"expectedErrors": [
+						{
+							"answer": "(0;1)",
+							"label": "Vecteur vertical",
+							"message": "Ce vecteur est vertical : sur cette droite, on avance sans monter ni descendre."
+						},
+						{
+							"answer": "(1;{{k}})",
+							"label": "Coordonnées d'un point",
+							"message": "Tu as donné un point de la droite : un vecteur directeur est un déplacement le long de la droite."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite est horizontale : quand on avance de $1$, on ne monte pas et on ne descend pas. Donc $\\vec{u}\\begin{pmatrix}1\\\\0\\end{pmatrix}$ convient, comme tout vecteur non nul colinéaire."
+				]
+			},
+			"hint": "Choisis deux points de la droite placés sur des croisements du quadrillage : de combien avances-tu, de combien montes-tu ?"
+		},
+		{
+			"statement": "La droite $d$ est tracée en pointillés ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nasymptotes: x={{k}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes, où la droite d est tracée.\n```\n\nUn vecteur directeur de la droite $d$ est $\\vec{u}\\ ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(0;1)",
+					"expectedErrors": [
+						{
+							"answer": "(1;0)",
+							"label": "Vecteur horizontal",
+							"message": "Ce vecteur est horizontal : sur cette droite, on monte ou on descend sans avancer."
+						},
+						{
+							"answer": "({{k}};1)",
+							"label": "Coordonnées d'un point",
+							"message": "Tu as donné un point de la droite : un vecteur directeur est un déplacement le long de la droite."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite est verticale : on peut monter de $1$ sans avancer ni reculer. Donc $\\vec{u}\\begin{pmatrix}0\\\\1\\end{pmatrix}$ convient, comme tout vecteur non nul colinéaire."
+				]
+			},
+			"hint": "Choisis deux points de la droite placés sur des croisements du quadrillage : de combien avances-tu, de combien montes-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["(1;0)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur vertical",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["(0;1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est vertical : sur cette droite, on avance sans monter ni descendre."
+			}
+		},
+		{
+			"description": "Coordonnées d'un point",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["(1;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un point de la droite : un vecteur directeur est un déplacement le long de la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["(0;1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur horizontal",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["(1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est horizontal : sur cette droite, on monte ou on descend sans avancer."
+			}
+		},
+		{
+			"description": "Coordonnées d'un point",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["(-2;1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un point de la droite : un vecteur directeur est un déplacement le long de la droite."
+			}
+		}
+	]
+}

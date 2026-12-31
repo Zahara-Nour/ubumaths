@@ -1,0 +1,470 @@
+{
+	"id": "c41343d6-a7a3-4511-840b-abedfb959c32",
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > variations",
+		"point": "2-355"
+	},
+	"title": "Sens de variation d'une fonction de référence sur un intervalle : cas 1",
+	"description": "Carré ou valeur absolue, intervalle contenant 0 compris.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur l'intervalle $\\left[{{a}}\\,;{{eval:a+d}}\\right]$, la fonction carré est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "La courbe est une parabole : de quel côté de 0 se trouve cet intervalle ?"
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Cet intervalle ne contient pas de nombres des deux signes : la courbe n'y change pas de sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction carré est décroissante sur $\\left]-\\infty\\,;0\\right]$ et croissante sur $\\left[0\\,;+\\infty\\right[$. L'intervalle ne contient que des nombres positifs : elle y est croissante."
+				]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[{{eval:-a-d}}\\,;-{{a}}\\right]$, la fonction carré est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "La courbe est une parabole : de quel côté de 0 se trouve cet intervalle ?"
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Cet intervalle ne contient pas de nombres des deux signes : la courbe n'y change pas de sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction carré est décroissante sur $\\left]-\\infty\\,;0\\right]$ et croissante sur $\\left[0\\,;+\\infty\\right[$. L'intervalle ne contient que des nombres négatifs : elle y est décroissante."
+				]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[-{{a}}\\,;{{d}}\\right]$, la fonction carré est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "L'intervalle contient 0 : que fait la courbe avant 0, puis après 0 ?"
+						},
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "L'intervalle contient 0 : que fait la courbe avant 0, puis après 0 ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction carré est décroissante sur $\\left]-\\infty\\,;0\\right]$ et croissante sur $\\left[0\\,;+\\infty\\right[$. L'intervalle contient $0$ : elle décroît, puis elle croît. Elle n'y est ni croissante, ni décroissante."
+				]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[{{a}}\\,;{{eval:a+d}}\\right]$, la fonction valeur absolue est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "La courbe est en V : de quel côté de 0 se trouve cet intervalle ?"
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Cet intervalle ne contient pas de nombres des deux signes : la courbe n'y change pas de sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction valeur absolue est décroissante sur $\\left]-\\infty\\,;0\\right]$ et croissante sur $\\left[0\\,;+\\infty\\right[$. L'intervalle ne contient que des nombres positifs : elle y est croissante."
+				]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[{{eval:-a-d}}\\,;-{{a}}\\right]$, la fonction valeur absolue est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "La courbe est en V : de quel côté de 0 se trouve cet intervalle ?"
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Cet intervalle ne contient pas de nombres des deux signes : la courbe n'y change pas de sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction valeur absolue est décroissante sur $\\left]-\\infty\\,;0\\right]$ et croissante sur $\\left[0\\,;+\\infty\\right[$. L'intervalle ne contient que des nombres négatifs : elle y est décroissante."
+				]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[-{{a}}\\,;{{d}}\\right]$, la fonction valeur absolue est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "L'intervalle contient 0 : que fait la courbe avant 0, puis après 0 ?"
+						},
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "L'intervalle contient 0 : que fait la courbe avant 0, puis après 0 ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction valeur absolue est décroissante sur $\\left]-\\infty\\,;0\\right]$ et croissante sur $\\left[0\\,;+\\infty\\right[$. L'intervalle contient $0$ : elle décroît, puis elle croît. Elle n'y est ni croissante, ni décroissante."
+				]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe est une parabole : de quel côté de 0 se trouve cet intervalle ?"
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cet intervalle ne contient pas de nombres des deux signes : la courbe n'y change pas de sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe est une parabole : de quel côté de 0 se trouve cet intervalle ?"
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cet intervalle ne contient pas de nombres des deux signes : la courbe n'y change pas de sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle contient 0 : que fait la courbe avant 0, puis après 0 ?"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle contient 0 : que fait la courbe avant 0, puis après 0 ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe est en V : de quel côté de 0 se trouve cet intervalle ?"
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cet intervalle ne contient pas de nombres des deux signes : la courbe n'y change pas de sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe est en V : de quel côté de 0 se trouve cet intervalle ?"
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cet intervalle ne contient pas de nombres des deux signes : la courbe n'y change pas de sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle contient 0 : que fait la courbe avant 0, puis après 0 ?"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle contient 0 : que fait la courbe avant 0, puis après 0 ?"
+			}
+		}
+	]
+}

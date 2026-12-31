@@ -1,0 +1,323 @@
+{
+	"id": "b3c8c541-fc75-4fb2-9fe1-916a9af4a473",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Calculer la probabilité d'être malade quand le test est positif : cas 2",
+	"description": "Seuls les pourcentages sont donnés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 240,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une maladie touche ${{p}}\\,\\%$ d'une population. La sensibilité d'un test est ${{s}}\\,\\%$ et sa spécificité est ${{t}}\\,\\%$.\n\nUne personne a un test positif. La probabilité qu'elle soit malade est d'environ $?\\,\\%$ (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "s",
+					"expression": "80..98"
+				},
+				{
+					"name": "t",
+					"expression": "85..97"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:p*s"
+				},
+				{
+					"name": "fn",
+					"expression": "eval:p*(100-s)"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:(100-p)*(100-t)"
+				},
+				{
+					"name": "vn",
+					"expression": "eval:(100-p)*t"
+				}
+			],
+			"conditions": [
+				"s != t",
+				"s+t != 180",
+				"fp != vp",
+				"fp != fn",
+				"100*p != fp",
+				"100*p != 10000-100*t",
+				"round(1000*vp/(vp+fp)) != 500",
+				"round(1000*vp/(vp+fp)) != 10*s"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*vp/(vp+fp);a1}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{s}}",
+							"label": "Sensibilité",
+							"message": "Tu as recopié un pourcentage de l'énoncé : il porte sur un autre groupe."
+						},
+						{
+							"answer": "{{eval:vp/100;a1}}",
+							"label": "Divisé par le total",
+							"message": "Tu as divisé par tout l'effectif : on cherche une part des tests positifs seulement."
+						},
+						{
+							"answer": "{{eval:100*fp/(vp+fp);a1}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité du contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On imagine $10\\,000$ cas : ${{eval:100*p}}$ malades et ${{eval:10000-100*p}}$ autres.",
+					"Positifs : ${{s}}\\,\\%$ de ${{eval:100*p}}$, soit ${{vp}}$, et ${{eval:100-t}}\\,\\%$ de ${{eval:10000-100*p}}$, soit ${{fp}}$. En tout : ${{eval:vp+fp}}$.",
+					"$\\dfrac{ {{vp}} }{ {{eval:vp+fp}} }$ : environ ${{eval:100*vp/(vp+fp);a1}}\\,\\%$."
+				]
+			},
+			"hint": "Imagine $10\\,000$ cas et construis le tableau d'effectifs."
+		},
+		{
+			"statement": "${{p}}\\,\\%$ des sportifs d'une course sont dopés. Le contrôle est positif pour ${{s}}\\,\\%$ des sportifs dopés, et négatif pour ${{t}}\\,\\%$ des autres.\n\nUn sportif a un contrôle positif. La probabilité qu'il soit dopé est d'environ $?\\,\\%$ (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "s",
+					"expression": "80..98"
+				},
+				{
+					"name": "t",
+					"expression": "85..97"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:p*s"
+				},
+				{
+					"name": "fn",
+					"expression": "eval:p*(100-s)"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:(100-p)*(100-t)"
+				},
+				{
+					"name": "vn",
+					"expression": "eval:(100-p)*t"
+				}
+			],
+			"conditions": [
+				"s != t",
+				"s+t != 180",
+				"fp != vp",
+				"fp != fn",
+				"100*p != fp",
+				"100*p != 10000-100*t",
+				"round(1000*vp/(vp+fp)) != 500",
+				"round(1000*vp/(vp+fp)) != 10*s"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*vp/(vp+fp);a1}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{s}}",
+							"label": "Sensibilité",
+							"message": "Tu as recopié un pourcentage de l'énoncé : il porte sur un autre groupe."
+						},
+						{
+							"answer": "{{eval:vp/100;a1}}",
+							"label": "Divisé par le total",
+							"message": "Tu as divisé par tout l'effectif : on cherche une part des contrôles positifs seulement."
+						},
+						{
+							"answer": "{{eval:100*fp/(vp+fp);a1}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité du contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On imagine $10\\,000$ cas : ${{eval:100*p}}$ sportifs dopés et ${{eval:10000-100*p}}$ autres.",
+					"Positifs : ${{s}}\\,\\%$ de ${{eval:100*p}}$, soit ${{vp}}$, et ${{eval:100-t}}\\,\\%$ de ${{eval:10000-100*p}}$, soit ${{fp}}$. En tout : ${{eval:vp+fp}}$.",
+					"$\\dfrac{ {{vp}} }{ {{eval:vp+fp}} }$ : environ ${{eval:100*vp/(vp+fp);a1}}\\,\\%$."
+				]
+			},
+			"hint": "Imagine $10\\,000$ cas et construis le tableau d'effectifs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["16.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sensibilité",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["95"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié un pourcentage de l'énoncé : il porte sur un autre groupe."
+			}
+		},
+		{
+			"description": "Divisé par le total",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["1.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par tout l'effectif : on cherche une part des tests positifs seulement."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["83.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118"
+			},
+			"answers": ["31.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sensibilité",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié un pourcentage de l'énoncé : il porte sur un autre groupe."
+			}
+		},
+		{
+			"description": "Divisé par le total",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118"
+			},
+			"answers": ["2.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par tout l'effectif : on cherche une part des contrôles positifs seulement."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "90",
+				"t": "94",
+				"vp": "270",
+				"fn": "30",
+				"fp": "582",
+				"vn": "9118"
+			},
+			"answers": ["68.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire."
+			}
+		}
+	]
+}

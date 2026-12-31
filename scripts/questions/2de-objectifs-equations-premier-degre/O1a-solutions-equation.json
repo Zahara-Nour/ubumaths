@@ -1,0 +1,304 @@
+{
+	"id": "ee013e42-7195-47da-87b9-f47d5bf145b3",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "2-265"
+	},
+	"title": "Dire si un nombre est solution : une équation",
+	"description": "Une ou deux solutions parmi quatre nombres.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les solutions de cette équation.\n\n$$x^2{{b;+}}x{{c;+}}={{d}}x{{k;+}}$$\n\n```choix\nplusieurs: oui\n- ${{r}}$\n- ${{s}}$\n- ${{t}}$\n- ${{w}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|1"
+				},
+				{
+					"name": "r",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "s",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:d-r-s"
+				},
+				{
+					"name": "c",
+					"expression": "eval:r*s+k"
+				},
+				{
+					"name": "t",
+					"expression": "eval:-r"
+				},
+				{
+					"name": "w",
+					"expression": "-6..7"
+				}
+			],
+			"conditions": ["b != 0", "c != 0", "t != s", "w != r", "w != s", "w != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Signe du carré",
+							"message": "Vérifie le carré : le carré d'un nombre négatif est positif."
+						},
+						{
+							"answer": "3",
+							"label": "Membres différents",
+							"message": "Remplace $x$ par ce nombre dans les deux membres : ils ne sont pas égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{r}}$ : à gauche ${{eval:a*(r)^2+b*(r)+c}}$, à droite ${{eval:d*(r)+k}}$, donc ${{r}}$ est solution.",
+					"Pour $x={{s}}$ : à gauche ${{eval:a*(s)^2+b*(s)+c}}$, à droite ${{eval:d*(s)+k}}$, donc ${{s}}$ est solution.",
+					"Pour $x={{t}}$ : à gauche ${{eval:a*(t)^2+b*(t)+c}}$, à droite ${{eval:d*(t)+k}}$, donc ${{t}}$ n'est pas solution.",
+					"Pour $x={{w}}$ : à gauche ${{eval:a*(w)^2+b*(w)+c}}$, à droite ${{eval:d*(w)+k}}$, donc ${{w}}$ n'est pas solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre, avec des parenthèses s'il est négatif, puis compare les deux membres."
+		},
+		{
+			"statement": "Coche les solutions de cette équation.\n\n$${{a}}x^2{{c;+}}={{d}}x{{k;+}}$$\n\n```choix\nplusieurs: oui\n- ${{r}}$\n- ${{t}}$\n- ${{w}}$\n- ${{z}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "0|0"
+				},
+				{
+					"name": "r",
+					"expression": "-4..-2"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:d*r+k-a*r^2"
+				},
+				{
+					"name": "t",
+					"expression": "eval:-r"
+				},
+				{
+					"name": "w",
+					"expression": "eval:r-1"
+				},
+				{
+					"name": "z",
+					"expression": "eval:r+1"
+				}
+			],
+			"conditions": [
+				"c != 0",
+				"a*(t)^2+c-d*(t)-k != 0",
+				"a*(w)^2+c-d*(w)-k != 0",
+				"a*(z)^2+c-d*(z)-k != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe perdu",
+							"message": "Remplace $x$ par ce nombre dans les deux membres : ils ne sont pas égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Membres différents",
+							"message": "Remplace $x$ par ce nombre dans les deux membres : ils ne sont pas égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Membres différents",
+							"message": "Remplace $x$ par ce nombre dans les deux membres : ils ne sont pas égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{r}}$ : à gauche ${{eval:a*(r)^2+b*(r)+c}}$, à droite ${{eval:d*(r)+k}}$, donc ${{r}}$ est solution.",
+					"Pour $x={{t}}$ : à gauche ${{eval:a*(t)^2+b*(t)+c}}$, à droite ${{eval:d*(t)+k}}$, donc ${{t}}$ n'est pas solution.",
+					"Pour $x={{w}}$ : à gauche ${{eval:a*(w)^2+b*(w)+c}}$, à droite ${{eval:d*(w)+k}}$, donc ${{w}}$ n'est pas solution.",
+					"Pour $x={{z}}$ : à gauche ${{eval:a*(z)^2+b*(z)+c}}$, à droite ${{eval:d*(z)+k}}$, donc ${{z}}$ n'est pas solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre, avec des parenthèses s'il est négatif, puis compare les deux membres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-2",
+				"s": "3",
+				"d": "2",
+				"k": "4",
+				"w": "1",
+				"b": "1",
+				"c": "-2",
+				"t": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-2",
+				"s": "3",
+				"d": "2",
+				"k": "4",
+				"w": "1",
+				"b": "1",
+				"c": "-2",
+				"t": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le carré : le carré d'un nombre négatif est positif."
+			}
+		},
+		{
+			"description": "Membres différents",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-2",
+				"s": "3",
+				"d": "2",
+				"k": "4",
+				"w": "1",
+				"b": "1",
+				"c": "-2",
+				"t": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre dans les deux membres : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "0",
+				"r": "-3",
+				"d": "2",
+				"k": "5",
+				"c": "-19",
+				"t": "3",
+				"w": "-4",
+				"z": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe perdu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "0",
+				"r": "-3",
+				"d": "2",
+				"k": "5",
+				"c": "-19",
+				"t": "3",
+				"w": "-4",
+				"z": "-2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre dans les deux membres : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Membres différents",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "0",
+				"r": "-3",
+				"d": "2",
+				"k": "5",
+				"c": "-19",
+				"t": "3",
+				"w": "-4",
+				"z": "-2"
+			},
+			"answers": ["0;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre dans les deux membres : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Membres différents",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "0",
+				"r": "-3",
+				"d": "2",
+				"k": "5",
+				"c": "-19",
+				"t": "3",
+				"w": "-4",
+				"z": "-2"
+			},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ce nombre dans les deux membres : ils ne sont pas égaux."
+			}
+		}
+	]
+}

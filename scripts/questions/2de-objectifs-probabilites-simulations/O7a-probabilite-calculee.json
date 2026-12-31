@@ -1,0 +1,333 @@
+{
+	"id": "5015bd66-641a-4b30-bbbc-921e14dc50c5",
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > fluctuation",
+		"point": "2-389"
+	},
+	"title": "Prévoir combien de fois un évènement se produira : cas 1",
+	"description": "La probabilité se calcule : dé, urne, pièces.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance ${{N}}$ fois un dé équilibré à six faces.\n\nOn peut s'attendre à obtenir un nombre strictement supérieur à ${{m}}$ environ $?$ fois.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:600*u"
+				},
+				{
+					"name": "m",
+					"expression": "1|2|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*(6-m)/6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/6}}",
+							"label": "Une seule face",
+							"message": "C'est le nombre de fois où une face précise sort : plusieurs faces conviennent."
+						},
+						{
+							"answer": "{{eval:N*m/6}}",
+							"label": "Évènement contraire",
+							"message": "Tu as compté les faces qui ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:N/2}}",
+							"label": "Une chance sur deux",
+							"message": "Compte les faces qui conviennent : ce n'est pas la moitié des faces."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:6-m}}$ faces sur $6$ conviennent : la probabilité est $\\dfrac{ {{eval:6-m}} }{6}$.",
+					"${{N}}\\times\\dfrac{ {{eval:6-m}} }{6}={{eval:N*(6-m)/6}}$."
+				]
+			},
+			"hint": "Sur un grand nombre d'essais, la fréquence est proche de la probabilité : quelle part des essais cela fait-il ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard, on la remet dans l'urne, et on recommence : ${{N}}$ tirages en tout.\n\nOn peut s'attendre à tirer une boule rouge environ $?$ fois.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "v",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:100*u*(r+v)"
+				}
+			],
+			"conditions": ["r != v", "r > 1", "v > 1", "r+v < 13", "2*r != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*u*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*u*v}}",
+							"label": "Boules vertes",
+							"message": "C'est le nombre de boules vertes attendu."
+						},
+						{
+							"answer": "{{eval:N/2}}",
+							"label": "Une chance sur deux",
+							"message": "Les deux couleurs n'ont pas la même chance : compte les boules."
+						},
+						{
+							"answer": "{{eval:100*u}}",
+							"label": "Une seule boule",
+							"message": "C'est ce qu'on attend pour une boule précise : il y a plusieurs boules rouges."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{r}}$ boules sur ${{eval:r+v}}$ sont rouges : la probabilité est $\\dfrac{ {{r}} }{ {{eval:r+v}} }$.",
+					"${{N}}\\times\\dfrac{ {{r}} }{ {{eval:r+v}} }={{eval:100*u*r}}$."
+				]
+			},
+			"hint": "Sur un grand nombre d'essais, la fréquence est proche de la probabilité : quelle part des essais cela fait-il ?"
+		},
+		{
+			"statement": "On lance deux pièces équilibrées en même temps, et on recommence : ${{N}}$ lancers en tout.\n\nOn peut s'attendre à obtenir deux Pile environ $?$ fois.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:1200*u"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/3}}",
+							"label": "Trois résultats de même chance",
+							"message": "Deux Pile, deux Face, un de chaque : ces trois résultats n'ont pas la même chance."
+						},
+						{
+							"answer": "{{eval:N/2}}",
+							"label": "Une seule pièce",
+							"message": "C'est ce qu'on attend pour une seule pièce : ici, les deux doivent donner Pile."
+						},
+						{
+							"answer": "{{eval:3*N/4}}",
+							"label": "Au moins un Pile",
+							"message": "C'est ce qu'on attend pour « au moins un Pile »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a quatre issues de même chance : PP, PF, FP et FF. La probabilité de deux Pile est $\\dfrac14$.",
+					"${{N}}\\times\\dfrac14={{eval:N/4}}$."
+				]
+			},
+			"hint": "Sur un grand nombre d'essais, la fréquence est proche de la probabilité : quelle part des essais cela fait-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"m": "4",
+				"N": "1200"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule face",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"m": "4",
+				"N": "1200"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de fois où une face précise sort : plusieurs faces conviennent."
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"m": "4",
+				"N": "1200"
+			},
+			"answers": ["800"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les faces qui ne conviennent pas."
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"m": "4",
+				"N": "1200"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les faces qui conviennent : ce n'est pas la moitié des faces."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"u": "4",
+				"N": "3200"
+			},
+			"answers": ["1200"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boules vertes",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"u": "4",
+				"N": "3200"
+			},
+			"answers": ["2000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de boules vertes attendu."
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"u": "4",
+				"N": "3200"
+			},
+			"answers": ["1600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux couleurs n'ont pas la même chance : compte les boules."
+			}
+		},
+		{
+			"description": "Une seule boule",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"u": "4",
+				"N": "3200"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qu'on attend pour une boule précise : il y a plusieurs boules rouges."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"N": "2400"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trois résultats de même chance",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"N": "2400"
+			},
+			"answers": ["800"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux Pile, deux Face, un de chaque : ces trois résultats n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "Une seule pièce",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"N": "2400"
+			},
+			"answers": ["1200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qu'on attend pour une seule pièce : ici, les deux doivent donner Pile."
+			}
+		},
+		{
+			"description": "Au moins un Pile",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"N": "2400"
+			},
+			"answers": ["1800"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qu'on attend pour « au moins un Pile »."
+			}
+		}
+	]
+}

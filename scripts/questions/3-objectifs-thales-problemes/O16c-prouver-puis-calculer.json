@@ -1,0 +1,252 @@
+{
+	"id": "fda140dd-470c-4653-a64f-806960aa6632",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Résoudre un problème de Thalès en plusieurs étapes : cas 3",
+	"description": "Prouver que les droites sont parallèles, puis calculer.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un parc, deux allées partent du portail $A$. Un pont $[MN]$ les relie, et une piste cyclable $[BC]$ les relie plus loin. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 5.6, etiquette=\"gauche\")\nB = point(9, 5, etiquette=\"droite\")\nC = point(6.2, 1, etiquette=\"bas\")\nM = point(1 + ({{p}}/{{g}})*(8), 5.6 + ({{p}}/{{g}})*(-0.6), etiquette=\"haut\")\nN = point(1 + ({{p}}/{{g}})*(5.2), 5.6 + ({{p}}/{{g}})*(-4.6), etiquette=\"bas-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\nOn connaît ces longueurs :\n\n- $AM={{p}}~\\unit{m}$ et $AB={{g}}~\\unit{m}$\n- $AN={{eval:r;d}}~\\unit{m}$ et $AC={{eval:s;d}}~\\unit{m}$\n- $MN={{k}}~\\unit{m}$\n\nCalcule la longueur de la piste cyclable.\n\n$BC=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "10|12|15|16|20|24"
+				},
+				{
+					"name": "g",
+					"expression": "20|24|25|30|32|36|40"
+				},
+				{
+					"name": "h",
+					"expression": "8|9|11|12"
+				},
+				{
+					"name": "k",
+					"expression": "6..24"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/10"
+				}
+			],
+			"conditions": [
+				"round(10*(k*g/p)) == 10*(k*g/p)",
+				"p/g >= 0.3",
+				"p/g <= 0.8",
+				"k/p >= 0.5",
+				"k/p <= 1.2",
+				"k != r",
+				"abs((k*g/p)-(k*p/g)) > 0.02",
+				"abs((k*g/p)-(k+g-p)) > 0.02",
+				"abs((k*p/g)-(k+g-p)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*g/p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(k*p/g))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+						},
+						{
+							"answer": "{{eval:round(100*(k+g-p))/100;d}}",
+							"label": "Différence au lieu d'un quotient",
+							"message": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AM\\times AC={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $AB\\times AN={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{AM}{AB}$ et $\\dfrac{AN}{AC}$ sont égaux.",
+					"Les points sont dans le même ordre sur les deux droites. D'après la réciproque du théorème de Thalès, $(MN)$ et $(BC)$ sont parallèles.",
+					"Le théorème de Thalès donne alors $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$ pour les côtés parallèles.",
+					"$BC=\\dfrac{{{k}}\\times{{g}}}{{{p}}}={{eval:k*g/p;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Rien ne dit que les droites sont parallèles : prouve-le d'abord. Ensuite, le théorème de Thalès donne la longueur."
+		},
+		{
+			"statement": "Dans un champ, deux chemins $[KF]$ et $[LG]$ se croisent en $O$. Une haie va de $F$ à $G$, et une clôture va de $K$ à $L$. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (KF) et (LG) sécantes en O, segments [KL] et [FG].\n---\nO = point(5, 3.2, etiquette=\"droite\")\nK = point(3, 5.8, etiquette=\"haut-gauche\")\nL = point(7.6, 5.6, etiquette=\"haut-droite\")\nF = point(5 - ({{p}}/{{g}})*(-2), 3.2 - ({{p}}/{{g}})*(2.6), etiquette=\"bas-droite\")\nG = point(5 - ({{p}}/{{g}})*(2.6), 3.2 - ({{p}}/{{g}})*(2.4), etiquette=\"bas-gauche\")\nsegment(K, F)\nsegment(L, G)\nsegment(K, L)\nsegment(F, G)\n```\n\nOn connaît ces longueurs :\n\n- $OF={{p}}~\\unit{m}$ et $OK={{g}}~\\unit{m}$\n- $OG={{eval:r;d}}~\\unit{m}$ et $OL={{eval:s;d}}~\\unit{m}$\n- $FG={{k}}~\\unit{m}$\n\nCalcule la longueur de la clôture.\n\n$KL=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "10|12|15|16|20|24"
+				},
+				{
+					"name": "g",
+					"expression": "20|24|25|30|32|36|40"
+				},
+				{
+					"name": "h",
+					"expression": "8|9|11|12"
+				},
+				{
+					"name": "k",
+					"expression": "6..24"
+				},
+				{
+					"name": "r",
+					"expression": "eval:p*h/10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:g*h/10"
+				}
+			],
+			"conditions": [
+				"round(10*(k*g/p)) == 10*(k*g/p)",
+				"p/g >= 0.3",
+				"p/g <= 0.8",
+				"k/p >= 0.5",
+				"k/p <= 1.2",
+				"k != r",
+				"abs((k*g/p)-(k*p/g)) > 0.02",
+				"abs((k*g/p)-(k+g-p)) > 0.02",
+				"abs((k*p/g)-(k+g-p)) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*g/p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(k*p/g))/100;d}}",
+							"label": "Quotient retourné",
+							"message": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+						},
+						{
+							"answer": "{{eval:round(100*(k+g-p))/100;d}}",
+							"label": "Différence au lieu d'un quotient",
+							"message": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$OF\\times OL={{p}}\\times{{eval:s;d}}={{eval:p*s;d}}$ et $OK\\times OG={{g}}\\times{{eval:r;d}}={{eval:g*r;d}}$, donc les quotients $\\dfrac{OF}{OK}$ et $\\dfrac{OG}{OL}$ sont égaux.",
+					"Les points sont dans le même ordre sur les deux droites. D'après la réciproque du théorème de Thalès, $(FG)$ et $(KL)$ sont parallèles.",
+					"Le théorème de Thalès donne alors $\\dfrac{OF}{OK} = \\dfrac{FG}{KL}$ pour les côtés parallèles.",
+					"$KL=\\dfrac{{{k}}\\times{{g}}}{{{p}}}={{eval:k*g/p;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Rien ne dit que les droites sont parallèles : prouve-le d'abord. Ensuite, le théorème de Thalès donne la longueur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"g": "32",
+				"h": "9",
+				"k": "15",
+				"r": "18",
+				"s": "28.8"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"g": "32",
+				"h": "9",
+				"k": "15",
+				"r": "18",
+				"s": "28.8"
+			},
+			"answers": ["9.38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+			}
+		},
+		{
+			"description": "Différence au lieu d'un quotient",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"g": "32",
+				"h": "9",
+				"k": "15",
+				"r": "18",
+				"s": "28.8"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"g": "30",
+				"h": "11",
+				"k": "8",
+				"r": "13.2",
+				"s": "33"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient retourné",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"g": "30",
+				"h": "11",
+				"k": "8",
+				"r": "13.2",
+				"s": "33"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux quotients est à l'envers. Vérifie ton résultat : est-il plus grand ou plus petit que prévu ?"
+			}
+		},
+		{
+			"description": "Différence au lieu d'un quotient",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"g": "30",
+				"h": "11",
+				"k": "8",
+				"r": "13.2",
+				"s": "33"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le théorème de Thalès, ce sont les quotients qui sont égaux, pas les différences."
+			}
+		}
+	]
+}

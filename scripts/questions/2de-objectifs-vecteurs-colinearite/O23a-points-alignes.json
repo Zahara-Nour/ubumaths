@@ -1,0 +1,398 @@
+{
+	"id": "0e0091f4-a1ad-442f-a160-2d350f330bfb",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-303"
+	},
+	"title": "Dire si trois points sont alignés",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$ et $B({{eval:ax+1*p}}\\,;\\,{{eval:ay+1*q}})$.\n\nCoche **tous** les points alignés avec $A$ et $B$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $C({{eval:2*p}}\\,;\\,{{eval:2*q}})$\n- $D({{eval:ax+3*p}}\\,;\\,{{eval:ay+3*q}})$\n- $E({{eval:ax+2*p}}\\,;\\,{{eval:ay-2*q}})$\n- $F({{eval:ax+-2*p}}\\,;\\,{{eval:ay+-2*q}})$\n- $G({{eval:ax+3*p}}\\,;\\,{{eval:ay+3*q+s}})$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ay",
+					"expression": "-4..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [
+				"ax != 0",
+				"ay != 0",
+				"ax*q-ay*p != 0",
+				"ax != -p || ay != -q-s",
+				"mod(p,q) != 0 || abs(p) != abs(q) || abs(p) == 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1;3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées de A oubliées",
+							"message": "Ce sont les coordonnées d'un vecteur colinéaire, pas celles d'un point : il faut partir de $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "L'un des deux écarts part du mauvais côté : vérifie le signe des coordonnées du vecteur."
+						},
+						{
+							"answer": "4",
+							"label": "Presque aligné",
+							"message": "Ce point est tout près de la droite, mais le déterminant n'est pas nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:1*p}}\\\\{{eval:1*q}}\\end{pmatrix}$. Un point $M$ est aligné avec $A$ et $B$ quand $\\overrightarrow{AM}$ est colinéaire à $\\overrightarrow{AB}$.",
+					"$\\overrightarrow{AD}\\begin{pmatrix}{{eval:ax+3*p-ax}}\\\\{{eval:ay+3*q-ay}}\\end{pmatrix}$ : colinéaire à $\\overrightarrow{AB}$.",
+					"$\\overrightarrow{AF}\\begin{pmatrix}{{eval:ax+-2*p-ax}}\\\\{{eval:ay+-2*q-ay}}\\end{pmatrix}$ : colinéaire à $\\overrightarrow{AB}$.",
+					"Pour les autres points, le déterminant n'est pas nul."
+				]
+			},
+			"hint": "Pour chaque point, calcule le vecteur qui part de $A$, et compare-le au vecteur $\\overrightarrow{AB}$."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$ et $B({{eval:ax+2*p}}\\,;\\,{{eval:ay+2*q}})$.\n\nCoche **tous** les points alignés avec $A$ et $B$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $C({{eval:ax+-1*p}}\\,;\\,{{eval:ay+-1*q}})$\n- $D({{eval:ax+3*p}}\\,;\\,{{eval:ay+3*q+s}})$\n- $E({{eval:2*p}}\\,;\\,{{eval:2*q}})$\n- $F({{eval:ax+2*p}}\\,;\\,{{eval:ay-2*q}})$\n- $G({{eval:ax+4*p}}\\,;\\,{{eval:ay+4*q}})$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ay",
+					"expression": "-4..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [
+				"ax != 0",
+				"ay != 0",
+				"ax*q-ay*p != 0",
+				"ax != -p || ay != -q-s",
+				"mod(p,q) != 0 || abs(p) != abs(q) || abs(p) == 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0;4",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Presque aligné",
+							"message": "Ce point est tout près de la droite, mais le déterminant n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées de A oubliées",
+							"message": "Ce sont les coordonnées d'un vecteur colinéaire, pas celles d'un point : il faut partir de $A$."
+						},
+						{
+							"answer": "3",
+							"label": "Signe",
+							"message": "L'un des deux écarts part du mauvais côté : vérifie le signe des coordonnées du vecteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:2*p}}\\\\{{eval:2*q}}\\end{pmatrix}$. Un point $M$ est aligné avec $A$ et $B$ quand $\\overrightarrow{AM}$ est colinéaire à $\\overrightarrow{AB}$.",
+					"$\\overrightarrow{AC}\\begin{pmatrix}{{eval:ax+-1*p-ax}}\\\\{{eval:ay+-1*q-ay}}\\end{pmatrix}$ : colinéaire à $\\overrightarrow{AB}$.",
+					"$\\overrightarrow{AG}\\begin{pmatrix}{{eval:ax+4*p-ax}}\\\\{{eval:ay+4*q-ay}}\\end{pmatrix}$ : colinéaire à $\\overrightarrow{AB}$.",
+					"Pour les autres points, le déterminant n'est pas nul."
+				]
+			},
+			"hint": "Pour chaque point, calcule le vecteur qui part de $A$, et compare-le au vecteur $\\overrightarrow{AB}$."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$ et $B({{eval:ax+1*p}}\\,;\\,{{eval:ay+1*q}})$.\n\nCoche **tous** les points alignés avec $A$ et $B$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $C({{eval:ax+3*p}}\\,;\\,{{eval:ay+3*q+s}})$\n- $D({{eval:ax+2*p}}\\,;\\,{{eval:ay-2*q}})$\n- $E({{eval:ax+-1*p}}\\,;\\,{{eval:ay+-1*q}})$\n- $F({{eval:2*p}}\\,;\\,{{eval:2*q}})$\n- $G({{eval:ax+2*p}}\\,;\\,{{eval:ay+2*q}})$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ay",
+					"expression": "-4..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [
+				"ax != 0",
+				"ay != 0",
+				"ax*q-ay*p != 0",
+				"ax != -p || ay != -q-s",
+				"mod(p,q) != 0 || abs(p) != abs(q) || abs(p) == 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "2;4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Presque aligné",
+							"message": "Ce point est tout près de la droite, mais le déterminant n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "L'un des deux écarts part du mauvais côté : vérifie le signe des coordonnées du vecteur."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées de A oubliées",
+							"message": "Ce sont les coordonnées d'un vecteur colinéaire, pas celles d'un point : il faut partir de $A$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:1*p}}\\\\{{eval:1*q}}\\end{pmatrix}$. Un point $M$ est aligné avec $A$ et $B$ quand $\\overrightarrow{AM}$ est colinéaire à $\\overrightarrow{AB}$.",
+					"$\\overrightarrow{AE}\\begin{pmatrix}{{eval:ax+-1*p-ax}}\\\\{{eval:ay+-1*q-ay}}\\end{pmatrix}$ : colinéaire à $\\overrightarrow{AB}$.",
+					"$\\overrightarrow{AG}\\begin{pmatrix}{{eval:ax+2*p-ax}}\\\\{{eval:ay+2*q-ay}}\\end{pmatrix}$ : colinéaire à $\\overrightarrow{AB}$.",
+					"Pour les autres points, le déterminant n'est pas nul."
+				]
+			},
+			"hint": "Pour chaque point, calcule le vecteur qui part de $A$, et compare-le au vecteur $\\overrightarrow{AB}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées de A oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["1;3;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées d'un vecteur colinéaire, pas celles d'un point : il faut partir de $A$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["1;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'un des deux écarts part du mauvais côté : vérifie le signe des coordonnées du vecteur."
+			}
+		},
+		{
+			"description": "Presque aligné",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["1;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est tout près de la droite, mais le déterminant n'est pas nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["0;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Presque aligné",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["0;4;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est tout près de la droite, mais le déterminant n'est pas nul."
+			}
+		},
+		{
+			"description": "Coordonnées de A oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["0;4;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées d'un vecteur colinéaire, pas celles d'un point : il faut partir de $A$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["0;4;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'un des deux écarts part du mauvais côté : vérifie le signe des coordonnées du vecteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["2;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Presque aligné",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["2;4;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est tout près de la droite, mais le déterminant n'est pas nul."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["2;4;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'un des deux écarts part du mauvais côté : vérifie le signe des coordonnées du vecteur."
+			}
+		},
+		{
+			"description": "Coordonnées de A oubliées",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"s": "1"
+			},
+			"answers": ["2;4;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées d'un vecteur colinéaire, pas celles d'un point : il faut partir de $A$."
+			}
+		}
+	]
+}

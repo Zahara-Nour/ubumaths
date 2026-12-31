@@ -1,0 +1,273 @@
+{
+	"id": "9b90d5a5-3644-4f56-9531-2dc7b02d71b3",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-441"
+	},
+	"title": "Trouver une équation de la parallèle à une droite passant par un point : cas 1",
+	"description": "La droite est donnée par son équation réduite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et est parallèle à la droite $d'$ d'équation $y={{m}}x{{r;+}}$.\n\nUne équation de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"r != ya-m*xa",
+				"r != ya",
+				"r != ya+m*xa",
+				"xa != 0",
+				"ya != 0",
+				"xa != ya",
+				"ya-m*xa != 0",
+				"ya+m*xa != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:m}}x{{eval:ya-m*xa;+}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:m}}x{{eval:r;+}}",
+							"label": "Équation de l'autre droite",
+							"message": "C'est l'équation de la droite donnée : la parallèle doit passer par A."
+						},
+						{
+							"answer": "y={{eval:m}}x{{eval:ya;+}}",
+							"label": "Ordonnée de A prise pour p",
+							"message": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+						},
+						{
+							"answer": "y={{eval:m}}x{{eval:ya+m*xa;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu cherches p : remplace x et y par les coordonnées de A, puis isole p."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ et $d'$ sont parallèles : elles ont la même pente, ${{m}}$.",
+					"L'équation est de la forme $y={{m}}x+p$. $A$ est sur la droite : ${{ya}}={{m}}\\times{{xa;()}}+p$, donc $p={{eval:ya-m*xa}}$.",
+					"Une équation de $d$ est $y={{eval:m}}x{{eval:ya-m*xa;+}}$."
+				]
+			},
+			"hint": "Deux droites parallèles ont la même pente ou des vecteurs directeurs colinéaires. Il reste à passer par $A$."
+		},
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et est parallèle à la droite $d'$ d'équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{r;+}}$.\n\nUne équation de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"gcd(abs(n),q) == 1",
+				"r != ya-(n/q)*xa",
+				"r != ya",
+				"r != ya+(n/q)*xa",
+				"xa != 0",
+				"ya != 0",
+				"xa != ya",
+				"ya-(n/q)*xa != 0",
+				"ya+(n/q)*xa != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:(n/q)}}x{{eval:ya-(n/q)*xa;+}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:(n/q)}}x{{eval:r;+}}",
+							"label": "Équation de l'autre droite",
+							"message": "C'est l'équation de la droite donnée : la parallèle doit passer par A."
+						},
+						{
+							"answer": "y={{eval:(n/q)}}x{{eval:ya;+}}",
+							"label": "Ordonnée de A prise pour p",
+							"message": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+						},
+						{
+							"answer": "y={{eval:(n/q)}}x{{eval:ya+(n/q)*xa;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu cherches p : remplace x et y par les coordonnées de A, puis isole p."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ et $d'$ sont parallèles : elles ont la même pente, ${{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }$.",
+					"L'équation est de la forme $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x+p$. $A$ est sur la droite : ${{ya}}={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }\\times{{xa;()}}+p$, donc $p={{eval:ya-(n/q)*xa}}$.",
+					"Une équation de $d$ est $y={{eval:(n/q)}}x{{eval:ya-(n/q)*xa;+}}$."
+				]
+			},
+			"hint": "Deux droites parallèles ont la même pente ou des vecteurs directeurs colinéaires. Il reste à passer par $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"r": "-7",
+				"xa": "3",
+				"ya": "2"
+			},
+			"answers": ["y=4x-10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Équation de l'autre droite",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"r": "-7",
+				"xa": "3",
+				"ya": "2"
+			},
+			"answers": ["y=4x-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'équation de la droite donnée : la parallèle doit passer par A."
+			}
+		},
+		{
+			"description": "Ordonnée de A prise pour p",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"r": "-7",
+				"xa": "3",
+				"ya": "2"
+			},
+			"answers": ["y=4x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"r": "-7",
+				"xa": "3",
+				"ya": "2"
+			},
+			"answers": ["y=4x+14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu cherches p : remplace x et y par les coordonnées de A, puis isole p."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "2",
+				"n": "-3",
+				"r": "6",
+				"xa": "1",
+				"ya": "-5"
+			},
+			"answers": ["y=-\\frac{3}{2}x-\\frac{7}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Équation de l'autre droite",
+			"variationIndex": 1,
+			"variables": {
+				"q": "2",
+				"n": "-3",
+				"r": "6",
+				"xa": "1",
+				"ya": "-5"
+			},
+			"answers": ["y=-\\frac{3}{2}x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'équation de la droite donnée : la parallèle doit passer par A."
+			}
+		},
+		{
+			"description": "Ordonnée de A prise pour p",
+			"variationIndex": 1,
+			"variables": {
+				"q": "2",
+				"n": "-3",
+				"r": "6",
+				"xa": "1",
+				"ya": "-5"
+			},
+			"answers": ["y=-\\frac{3}{2}x-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"q": "2",
+				"n": "-3",
+				"r": "6",
+				"xa": "1",
+				"ya": "-5"
+			},
+			"answers": ["y=-\\frac{3}{2}x-\\frac{13}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu cherches p : remplace x et y par les coordonnées de A, puis isole p."
+			}
+		}
+	]
+}

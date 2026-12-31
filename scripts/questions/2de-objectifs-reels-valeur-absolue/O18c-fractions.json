@@ -41,7 +41,8 @@
 							"label": "Distance négative",
 							"message": "Une distance n'est jamais négative."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -83,7 +84,8 @@
 							"label": "Distance négative",
 							"message": "Une distance n'est jamais négative."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -173,6 +175,30 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Une distance n'est jamais négative."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"n": "4"
+			},
+			"answers": ["0{,}45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

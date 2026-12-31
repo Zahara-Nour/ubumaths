@@ -1,0 +1,378 @@
+{
+	"id": "08acfaf7-ee60-486f-8750-1f29116bb9b5",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > combinaison linéaire",
+		"point": "2-291"
+	},
+	"title": "Écrire un vecteur en fonction de deux autres : cas 1",
+	"description": "Trois flèches sur un quadrillage.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris $\\vec{w}$ en fonction de $\\vec{i}$ et de $\\vec{j}$.\n\n```figure\nfenetre: 0 ; 14 ; 0 ; 10\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; à gauche les flèches i et j, à droite la flèche w.\n---\nvecteur({{eval:p}}, {{eval:q}}, ancre=({{eval:3-floor((p)/2)}}, {{eval:2-floor((q)/2)}}))\ntexte({{eval:round(100*((3-floor((p)/2))+(p)/2-0.6*(q)/sqrt((p)^2+(q)^2)))/100;d}}, {{eval:round(100*((2-floor((q)/2))+(q)/2+0.6*(p)/sqrt((p)^2+(q)^2)))/100;d}}, \"i⃗\")\nvecteur({{eval:r}}, {{eval:s}}, ancre=({{eval:3-floor((r)/2)}}, {{eval:7-floor((s)/2)}}))\ntexte({{eval:round(100*((3-floor((r)/2))+(r)/2-0.6*(s)/sqrt((r)^2+(s)^2)))/100;d}}, {{eval:round(100*((7-floor((s)/2))+(s)/2+0.6*(r)/sqrt((r)^2+(s)^2)))/100;d}}, \"j⃗\")\nvecteur({{eval:wx}}, {{eval:wy}}, ancre=({{eval:9-floor((wx)/2)}}, {{eval:5-floor((wy)/2)}}))\ntexte({{eval:round(100*((9-floor((wx)/2))+(wx)/2-0.6*(wy)/sqrt((wx)^2+(wy)^2)))/100;d}}, {{eval:round(100*((5-floor((wy)/2))+(wy)/2+0.6*(wx)/sqrt((wx)^2+(wy)^2)))/100;d}}, \"w⃗\")\n```\n\n$$\\vec{w}=?\\,\\vec{i}+?\\,\\vec{j}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "-1..1"
+				},
+				{
+					"name": "r",
+					"expression": "-1..1"
+				},
+				{
+					"name": "s",
+					"expression": "1..2"
+				},
+				{
+					"name": "x",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "y",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "wx",
+					"expression": "eval:(x)*p+(y)*r"
+				},
+				{
+					"name": "wy",
+					"expression": "eval:(x)*q+(y)*s"
+				}
+			],
+			"conditions": [
+				"p*s-q*r != 0",
+				"abs(wx) <= 6",
+				"abs(wy) <= 6",
+				"abs(wx)+abs(wy) >= 2",
+				"abs(x) != abs(y)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(x)}}",
+							"label": "Sens du premier vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\vec{i}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "{{eval:y}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(y)}}",
+							"label": "Sens du second vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\vec{j}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "{{eval:x}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de l'origine à l'extrémité de $\\vec{w}$, on suit ${{eval:x}}$ fois $\\vec{i}$, puis ${{eval:y}}$ fois $\\vec{j}$.",
+					"Vérification en carreaux : ${{eval:x}}\\times{{p;()}}+{{eval:y;()}}\\times{{r;()}}={{wx}}$ horizontalement, ${{eval:x}}\\times{{q;()}}+{{eval:y;()}}\\times{{s;()}}={{wy}}$ verticalement."
+				]
+			},
+			"hint": "Va de l'origine à l'extrémité de $\\vec{w}$ en ne suivant que les directions de $\\vec{i}$ et de $\\vec{j}$."
+		},
+		{
+			"statement": "Écris $\\vec{w}$ en fonction de $\\vec{i}$ et de $\\vec{j}$.\n\n```figure\nfenetre: 0 ; 14 ; 0 ; 10\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; à gauche les flèches i et j, à droite la flèche w.\n---\nvecteur({{eval:p}}, {{eval:q}}, ancre=({{eval:3-floor((p)/2)}}, {{eval:2-floor((q)/2)}}))\ntexte({{eval:round(100*((3-floor((p)/2))+(p)/2-0.6*(q)/sqrt((p)^2+(q)^2)))/100;d}}, {{eval:round(100*((2-floor((q)/2))+(q)/2+0.6*(p)/sqrt((p)^2+(q)^2)))/100;d}}, \"i⃗\")\nvecteur({{eval:r}}, {{eval:s}}, ancre=({{eval:3-floor((r)/2)}}, {{eval:7-floor((s)/2)}}))\ntexte({{eval:round(100*((3-floor((r)/2))+(r)/2-0.6*(s)/sqrt((r)^2+(s)^2)))/100;d}}, {{eval:round(100*((7-floor((s)/2))+(s)/2+0.6*(r)/sqrt((r)^2+(s)^2)))/100;d}}, \"j⃗\")\nvecteur({{eval:wx}}, {{eval:wy}}, ancre=({{eval:9-floor((wx)/2)}}, {{eval:5-floor((wy)/2)}}))\ntexte({{eval:round(100*((9-floor((wx)/2))+(wx)/2-0.6*(wy)/sqrt((wx)^2+(wy)^2)))/100;d}}, {{eval:round(100*((5-floor((wy)/2))+(wy)/2+0.6*(wx)/sqrt((wx)^2+(wy)^2)))/100;d}}, \"w⃗\")\n```\n\n$$\\vec{w}=?\\,\\vec{i}+?\\,\\vec{j}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|4"
+				},
+				{
+					"name": "q",
+					"expression": "0|2"
+				},
+				{
+					"name": "r",
+					"expression": "-1..1"
+				},
+				{
+					"name": "s",
+					"expression": "1..2"
+				},
+				{
+					"name": "x",
+					"expression": "1|-1|3|-3"
+				},
+				{
+					"name": "y",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "wx",
+					"expression": "eval:(x/2)*p+(y)*r"
+				},
+				{
+					"name": "wy",
+					"expression": "eval:(x/2)*q+(y)*s"
+				}
+			],
+			"conditions": [
+				"p*s-q*r != 0",
+				"abs(wx) <= 6",
+				"abs(wy) <= 6",
+				"abs(wx)+abs(wy) >= 2",
+				"abs(x) != abs(y)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(x/2)}}",
+							"label": "Sens du premier vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\vec{i}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "{{eval:y}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(y)}}",
+							"label": "Sens du second vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\vec{j}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "{{eval:x/2}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de l'origine à l'extrémité de $\\vec{w}$, on suit ${{eval:x/2}}$ fois $\\vec{i}$, puis ${{eval:y}}$ fois $\\vec{j}$.",
+					"Vérification en carreaux : ${{eval:x/2}}\\times{{p;()}}+{{eval:y;()}}\\times{{r;()}}={{wx}}$ horizontalement, ${{eval:x/2}}\\times{{q;()}}+{{eval:y;()}}\\times{{s;()}}={{wy}}$ verticalement."
+				]
+			},
+			"hint": "Va de l'origine à l'extrémité de $\\vec{w}$ en ne suivant que les directions de $\\vec{i}$ et de $\\vec{j}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "1",
+				"r": "0",
+				"s": "1",
+				"x": "2",
+				"y": "-3",
+				"wx": "4",
+				"wy": "-1"
+			},
+			"answers": ["2", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du premier vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "1",
+				"r": "0",
+				"s": "1",
+				"x": "2",
+				"y": "-3",
+				"wx": "4",
+				"wy": "-1"
+			},
+			"answers": ["-2", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\vec{i}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "1",
+				"r": "0",
+				"s": "1",
+				"x": "2",
+				"y": "-3",
+				"wx": "4",
+				"wy": "-1"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Sens du second vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "1",
+				"r": "0",
+				"s": "1",
+				"x": "2",
+				"y": "-3",
+				"wx": "4",
+				"wy": "-1"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\vec{j}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "1",
+				"r": "0",
+				"s": "1",
+				"x": "2",
+				"y": "-3",
+				"wx": "4",
+				"wy": "-1"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "0",
+				"r": "-1",
+				"s": "2",
+				"x": "3",
+				"y": "-2",
+				"wx": "5",
+				"wy": "-4"
+			},
+			"answers": ["\\frac{3}{2}", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du premier vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "0",
+				"r": "-1",
+				"s": "2",
+				"x": "3",
+				"y": "-2",
+				"wx": "5",
+				"wy": "-4"
+			},
+			"answers": ["-\\frac{3}{2}", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\vec{i}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "0",
+				"r": "-1",
+				"s": "2",
+				"x": "3",
+				"y": "-2",
+				"wx": "5",
+				"wy": "-4"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Sens du second vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "0",
+				"r": "-1",
+				"s": "2",
+				"x": "3",
+				"y": "-2",
+				"wx": "5",
+				"wy": "-4"
+			},
+			"answers": ["\\frac{3}{2}", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\vec{j}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "0",
+				"r": "-1",
+				"s": "2",
+				"x": "3",
+				"y": "-2",
+				"wx": "5",
+				"wy": "-4"
+			},
+			"answers": ["\\frac{3}{2}", "\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		}
+	]
+}

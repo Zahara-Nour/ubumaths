@@ -1,6 +1,8 @@
 /**
  * Joue chaque modèle d'un lot créé en base LOCALE : une réponse juste puis une fausse, dans la carte
- * « Contrôle blanc » de l'aperçu admin (la même que l'élève). Choix, cases à remplir, flèche à tracer et étapes à ranger.
+ * « Contrôle blanc » de l'aperçu admin (la même que l'élève). Choix, cases à remplir, flèche à tracer, étapes à
+ * ranger, signes et flèches d'un tableau, étiquettes à associer, boîte à moustaches à construire, termes à placer
+ * sur un escalier et points à placer dans un repère.
  *
  *   pnpm exec tsx docs/wip/questions/essai-du-lot.ts <dossier avec ids locaux> <sortie> <port> [filtre]
  */
@@ -37,9 +39,20 @@ const verdict = (t: string) => t.match(/Question 1\s+(\S+)/)?.[1].toLowerCase() 
 async function repondre(page: Page, cases: Case[], juste: boolean): Promise<void> {
 	const cadre = page.locator('[role="tabpanel"]:visible');
 	let choix = 0;
+	let signes = 0;
 	const champs: string[] = [];
 	const etiquettes = await cadre.locator('[aria-label^="Étiquette"]').elementHandles();
 	for (const [i, c] of cases.entries()) {
+		// Case de signe ou de flèche d'un tableau : une touche l'écrit
+		const touche = { '+': '+', '-': '-', '↗': 'c', '↘': 'd' }[c.expectedAnswer];
+		if (touche) {
+			const inverse = { '+': '-', '-': '+', c: 'd', d: 'c' }[touche]!;
+			await cadre
+				.locator('[data-signe-case]')
+				.nth(signes++)
+				.press(juste || i ? touche : inverse);
+			continue;
+		}
 		if (c.construire === 'solide') {
 			const [origineFleche, fin] = c.expectedAnswer.split('/');
 			const points = cadre.locator('circle[role="button"]');
@@ -60,6 +73,64 @@ async function repondre(page: Page, cases: Case[], juste: boolean): Promise<void
 			const rang = juste || i > 1 ? i : 1 - i;
 			await etiquettes[Number(cases[rang].expectedAnswer)].click();
 			await cadre.locator(`[data-ranger-place="${i}"]`).click();
+			continue;
+		}
+		if (c.construire === 'associer') {
+			// Faux : la première place reçoit une autre étiquette
+			const bonne = Number(c.expectedAnswer);
+			await etiquettes[juste || i ? bonne : (bonne + 1) % etiquettes.length].click();
+			await cadre.locator(`[data-associer-place="${i}"]`).click();
+			continue;
+		}
+		if (c.construire === 'courbe') {
+			const repere = cadre.locator('[role="slider"]');
+			const point = c.expectedAnswer.match(/^(-?\d+);(-?\d+)$/);
+			if (point) {
+				// Points à placer (repère gradué de 1 en 1) ; faux : le premier reste à l'origine
+				await cadre.locator('[aria-label="Point à déplacer"] button').nth(i).click();
+				await repere.focus();
+				await repere.press('Home');
+				if (!juste && !i) continue;
+				const [x, y] = point.slice(1).map(Number);
+				for (let n = 0; n < Math.abs(x); n++)
+					await repere.press(x > 0 ? 'ArrowRight' : 'ArrowLeft');
+				for (let n = 0; n < Math.abs(y); n++) await repere.press(y > 0 ? 'ArrowUp' : 'ArrowDown');
+				continue;
+			}
+			await cadre.locator('[aria-label="Terme à placer"] button').nth(i).click();
+			await repere.focus();
+			// La première flèche pose le terme sur le précédent ; faux : il y reste
+			await repere.press('ArrowRight');
+			const lire = async () =>
+				Number(
+					(await repere.getAttribute('aria-valuetext'))!
+						.split(' en ')[1]
+						.replace(',', '.')
+						.replace('−', '-')
+				);
+			// « escalier k=2 ; u0=12 ; marge=… ; f=2*(x)/3+1 » : le terme de rang k
+			const [, k, u0, f] = c.expectedAnswer.match(/k=(\d+) ; u0=(\S+) ;.* f=(.+)$/)!;
+			const image = new Function('x', `return ${f.replaceAll('^', '**')}`) as (x: number) => number;
+			let but = Number(u0);
+			for (let rang = 0; rang < Number(k); rang++) but = image(but);
+			for (let n = 0, x = await lire(); juste && n < 2000; n++) {
+				await repere.press(x < but ? 'ArrowRight' : 'ArrowLeft');
+				const suivant = await lire();
+				if ((suivant - but) * (x - but) <= 0) break;
+				x = suivant;
+			}
+			continue;
+		}
+		if (c.construire === 'boite-a-moustaches') {
+			// Une case par trait (minimum, Q1, médiane, Q3, maximum) ; faux : le premier trait une graduation trop loin
+			await cadre.locator('[aria-label="Trait à placer"] button').nth(i).click();
+			const axe = cadre.locator('[role="slider"]');
+			await axe.focus();
+			await axe.press('Home');
+			const but = Number(c.expectedAnswer);
+			for (let n = 0; n < 60 && Number(await axe.getAttribute('aria-valuenow')) < but; n++)
+				await axe.press('ArrowRight');
+			if (!juste && !i) await axe.press('ArrowRight');
 			continue;
 		}
 		if (c.construire) throw new Error(`geste ${c.construire}`);

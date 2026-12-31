@@ -1,0 +1,97 @@
+{
+	"id": "78837d2d-c3ca-4120-83dc-b4948e39edae",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-474"
+	},
+	"title": "Trouver l'expression d'une fonction affine avec sa droite : cas 1",
+	"description": "Coefficient directeur entier.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -5 ; 5\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m}})*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D représentant une fonction affine f.\n```\n\nL'expression de $f$ est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "-4..4!0"
+				}
+			],
+			"conditions": ["abs(m) != abs(p)", "abs(p) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}x{{p;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m}}x{{p;+}}",
+							"label": "Signe de m",
+							"message": "Regarde le sens de la droite : si elle monte, $m$ est positif ; si elle descend, $m$ est négatif."
+						},
+						{
+							"answer": "{{p}}x{{m;+}}",
+							"label": "m et p échangés",
+							"message": "Tu as échangé $m$ et $p$ : le nombre lu sur l'axe vertical est le terme sans $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe vertical au point $(0\\,;{{p}})$ : $p={{p}}$.",
+					"Quand $x$ augmente de $1$, $f(x)$ {{if:m>0|augmente|diminue}} de ${{eval:abs(m)}}$ : $m={{m}}$.",
+					"$f(x)={{m}}x{{p;+}}$"
+				]
+			},
+			"hint": "L'ordonnée du point où la droite coupe l'axe vertical donne $p$. Pour $m$, pars d'un point bien placé : de combien monte ou descend la droite quand tu avances ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["-2x+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de m",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["2x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la droite : si elle monte, $m$ est positif ; si elle descend, $m$ est négatif."
+			}
+		},
+		{
+			"description": "m et p échangés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["3x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $m$ et $p$ : le nombre lu sur l'axe vertical est le terme sans $x$."
+			}
+		}
+	]
+}

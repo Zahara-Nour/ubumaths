@@ -1,0 +1,326 @@
+{
+	"id": "79f9bb12-d0e5-405f-8053-f61ed7448488",
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TCOMP-212"
+	},
+	"title": "Prévoir l'effet du premier terme d'une suite : cas 1",
+	"description": "u₀ donné : que fait la suite ?",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une suite vérifie $u_0={{eval:q-1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+2}}\ny: -1 ; {{eval:q+2}}\ngrille: 1 ; 1\nf(x) = (x^2+{{eval:p*q}})/{{eval:p+q}} sur [0 ; {{eval:q+2}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers ${{p}}$\n- tendre vers ${{q}}$\n- tendre vers $+\\infty$\n- être constante\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers le second point",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+						},
+						{
+							"answer": "2",
+							"label": "Vers +∞",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+						},
+						{
+							"answer": "3",
+							"label": "Constante",
+							"message": "En $u_0$, la courbe ne coupe pas la droite : $u_1$ est différent de $u_0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{eval:q-1}}$, la courbe est en dessous de la droite : les termes diminuent.",
+					"L'escalier descend vers le point d'abscisse ${{p}}$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
+		},
+		{
+			"statement": "Une suite vérifie $u_0={{eval:q+1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+2}}\ny: -1 ; {{eval:q+2}}\ngrille: 1 ; 1\nf(x) = (x^2+{{eval:p*q}})/{{eval:p+q}} sur [0 ; {{eval:q+2}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers ${{p}}$\n- tendre vers ${{q}}$\n- tendre vers $+\\infty$\n- être constante\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers le premier point",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+						},
+						{
+							"answer": "1",
+							"label": "Vers le second point",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+						},
+						{
+							"answer": "3",
+							"label": "Constante",
+							"message": "En $u_0$, la courbe ne coupe pas la droite : $u_1$ est différent de $u_0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{eval:q+1}}$, la courbe est au-dessus de la droite : les termes augmentent.",
+					"Aucun point d'intersection n'arrête l'escalier : la suite semble tendre vers $+\\infty$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
+		},
+		{
+			"statement": "Une suite vérifie $u_0={{eval:p+1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+2}}\ny: -1 ; {{eval:q+2}}\ngrille: 1 ; 1\nf(x) = x+(x-{{p}})*({{q}}-x)/{{eval:2*h}} sur [0 ; {{eval:q+2}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers ${{p}}$\n- tendre vers ${{q}}$\n- tendre vers $+\\infty$\n- être constante\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers le premier point",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+						},
+						{
+							"answer": "2",
+							"label": "Vers +∞",
+							"message": "Un point d'intersection arrête l'escalier."
+						},
+						{
+							"answer": "3",
+							"label": "Constante",
+							"message": "En $u_0$, la courbe ne coupe pas la droite : $u_1$ est différent de $u_0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{eval:p+1}}$, la courbe est au-dessus de la droite : les termes augmentent.",
+					"L'escalier monte vers le point d'abscisse ${{q}}$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers le second point",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $u_0$, la courbe ne coupe pas la droite : $u_1$ est différent de $u_0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers le premier point",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+			}
+		},
+		{
+			"description": "Vers le second point",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $u_0$, la courbe ne coupe pas la droite : $u_1$ est différent de $u_0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers le premier point",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un point d'intersection arrête l'escalier."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $u_0$, la courbe ne coupe pas la droite : $u_1$ est différent de $u_0$."
+			}
+		}
+	]
+}

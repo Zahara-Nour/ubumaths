@@ -1,0 +1,237 @@
+{
+	"id": "8b97db2e-d2a4-4ec8-9e3e-d9134ab51035",
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > fluctuation",
+		"point": "2-389"
+	},
+	"title": "Estimer une probabilité à partir de résultats observés : cas 2",
+	"description": "Plusieurs séries d'essais : choisir la plus longue.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Trois élèves ont lancé la même punaise. Voici leurs résultats.\n\n| Élève | Lancers | Pointe en haut |\n| --- | --- | --- |\n| A | $20$ | ${{a}}$ |\n| B | $2\\,000$ | ${{eval:20*m}}$ |\n| C | $100$ | ${{c}}$ |\n\nOn veut estimer la probabilité que la punaise tombe pointe en haut. On garde la fréquence la plus fiable des trois. Réponds par un nombre décimal.\n\nCette fréquence est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "56..74"
+				},
+				{
+					"name": "a",
+					"expression": "7..17"
+				},
+				{
+					"name": "c",
+					"expression": "45..80"
+				}
+			],
+			"conditions": ["(m) - (5*a) != 0", "(m) - (c) != 0", "(5*a) - (c) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/20;d}}",
+							"label": "Série A",
+							"message": "Cette série est trop courte : sa fréquence peut être loin de la probabilité."
+						},
+						{
+							"answer": "{{eval:c/100;d}}",
+							"label": "Série C",
+							"message": "Cette série est trop courte : sa fréquence peut être loin de la probabilité."
+						},
+						{
+							"answer": "{{eval:20*m}}",
+							"label": "Effectif donné",
+							"message": "C'est un nombre de fois : une probabilité s'estime par une fréquence, entre 0 et 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La série la plus longue est celle de B : $2\\,000$ lancers.",
+					"$\\dfrac{ {{eval:20*m}} }{2\\,000}={{eval:m/100;d}}$."
+				]
+			},
+			"hint": "Quelle fréquence est la plus fiable : celle de quelques essais, ou celle d'un grand nombre d'essais ?"
+		},
+		{
+			"statement": "Plusieurs personnes ont fait tourner une même roue truquée. Voici la fréquence du rouge dans chaque série.\n\n| Nombre de tours | Fréquence du rouge |\n| --- | --- |\n| $5\\,000$ | ${{eval:m/1000;d}}$ |\n| $50$ | ${{eval:a/100;d}}$ |\n| $400$ | ${{eval:b/1000;d}}$ |\n\nLa fréquence qui donne l'estimation la plus fiable de la probabilité du rouge est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "211..389"
+				},
+				{
+					"name": "a",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "201..399"
+				}
+			],
+			"conditions": [
+				"(m) - (10*a) != 0",
+				"(m) - (b) != 0",
+				"(10*a) - (b) != 0",
+				"mod(m,10) != 0",
+				"mod(b,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/100;d}}",
+							"label": "Série la plus courte",
+							"message": "Cette série est trop courte : sa fréquence peut être loin de la probabilité."
+						},
+						{
+							"answer": "{{eval:b/1000;d}}",
+							"label": "Série intermédiaire",
+							"message": "Une autre série est plus longue, donc plus fiable."
+						},
+						{
+							"answer": "5000",
+							"label": "Nombre de tours",
+							"message": "C'est le nombre de tours : on demande la fréquence du rouge."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fréquence la plus fiable est celle de la série la plus longue : $5\\,000$ tours.",
+					"On retient ${{eval:m/1000;d}}$."
+				]
+			},
+			"hint": "Quelle fréquence est la plus fiable : celle de quelques essais, ou celle d'un grand nombre d'essais ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "63",
+				"a": "9",
+				"c": "58"
+			},
+			"answers": ["0{,}63"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Série A",
+			"variationIndex": 0,
+			"variables": {
+				"m": "63",
+				"a": "9",
+				"c": "58"
+			},
+			"answers": ["0{,}45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette série est trop courte : sa fréquence peut être loin de la probabilité."
+			}
+		},
+		{
+			"description": "Série C",
+			"variationIndex": 0,
+			"variables": {
+				"m": "63",
+				"a": "9",
+				"c": "58"
+			},
+			"answers": ["0{,}58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette série est trop courte : sa fréquence peut être loin de la probabilité."
+			}
+		},
+		{
+			"description": "Effectif donné",
+			"variationIndex": 0,
+			"variables": {
+				"m": "63",
+				"a": "9",
+				"c": "58"
+			},
+			"answers": ["1260"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un nombre de fois : une probabilité s'estime par une fréquence, entre 0 et 1."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "287",
+				"a": "36",
+				"b": "304"
+			},
+			"answers": ["0{,}287"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Série la plus courte",
+			"variationIndex": 1,
+			"variables": {
+				"m": "287",
+				"a": "36",
+				"b": "304"
+			},
+			"answers": ["0{,}36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette série est trop courte : sa fréquence peut être loin de la probabilité."
+			}
+		},
+		{
+			"description": "Série intermédiaire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "287",
+				"a": "36",
+				"b": "304"
+			},
+			"answers": ["0{,}304"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une autre série est plus longue, donc plus fiable."
+			}
+		},
+		{
+			"description": "Nombre de tours",
+			"variationIndex": 1,
+			"variables": {
+				"m": "287",
+				"a": "36",
+				"b": "304"
+			},
+			"answers": ["5000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de tours : on demande la fréquence du rouge."
+			}
+		}
+	]
+}

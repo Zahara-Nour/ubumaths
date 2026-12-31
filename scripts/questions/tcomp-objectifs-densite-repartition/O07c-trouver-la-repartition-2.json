@@ -1,0 +1,209 @@
+{
+	"id": "f9696fca-8c69-41ae-8a5b-6f0a1bbcfb18",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > fonction de répartition",
+		"point": "TCOMP-309"
+	},
+	"title": "Trouver la fonction de répartition : cas 2",
+	"description": "Densité définie sur [a ; b], a non nul ; piège de la constante.",
+	"grades": ["T_COMP"],
+	"level": 4,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[{{a}}\\,;{{b}}]$ par $f(x)=\\dfrac{ 2x }{ {{eval:b^2-a^2}} }$.\n\nOn note $F$ sa fonction de répartition. Pour $x$ dans $[{{a}}\\,;{{b}}]$, $F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["a < b-1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ x^2-{{eval:a^2}} }{ {{eval:b^2-a^2}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ x^2 }{ {{eval:b^2-a^2}} }",
+							"label": "Constante oubliée",
+							"message": "Cette primitive ne vaut pas $0$ en ${{a}}$ : retranche sa valeur en ${{a}}$."
+						},
+						{
+							"answer": "\\dfrac{ 2x }{ {{eval:b^2-a^2}} }",
+							"label": "Densité",
+							"message": "Tu as recopié la densité : $F$ en est une primitive."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:b^2}}-x^2 }{ {{eval:b^2-a^2}} }",
+							"label": "Contraire",
+							"message": "C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $f$ est $\\dfrac{ x^2 }{ {{eval:b^2-a^2}} }$ : elle vaut $\\dfrac{ {{eval:a^2}} }{ {{eval:b^2-a^2}} }$ en ${{a}}$",
+					"On retranche cette valeur : $F(x)=\\dfrac{ x^2-{{eval:a^2}} }{ {{eval:b^2-a^2}} }$"
+				]
+			},
+			"hint": "$F(x)$ est l'aire sous la densité entre le début de l'intervalle et $x$ : c'est la primitive de $f$ qui vaut $0$ au début de l'intervalle."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[{{a}}\\,;{{eval:a+1}}]$ par $f(x)=\\dfrac{ {{eval:a*(a+1)}} }{ x^2 }$.\n\nOn note $F$ sa fonction de répartition. Pour $x$ dans $[{{a}}\\,;{{eval:a+1}}]$, $F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+1}}-\\dfrac{ {{eval:a*(a+1)}} }{ x }",
+					"expectedErrors": [
+						{
+							"answer": "-\\dfrac{ {{eval:a*(a+1)}} }{ x }",
+							"label": "Constante oubliée",
+							"message": "Cette primitive ne vaut pas $0$ en ${{a}}$ : retranche sa valeur en ${{a}}$."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:a*(a+1)}} }{ x^2 }",
+							"label": "Densité",
+							"message": "Tu as recopié la densité : $F$ en est une primitive."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:a*(a+1)}} }{ x }-{{a}}",
+							"label": "Contraire",
+							"message": "C'est $P(X>x)$ : $F(x)$ est l'aire à gauche de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $f$ est $-\\dfrac{ {{eval:a*(a+1)}} }{ x }$ : elle vaut $-{{eval:a+1}}$ en ${{a}}$",
+					"On retranche cette valeur : $F(x)={{eval:a+1}}-\\dfrac{ {{eval:a*(a+1)}} }{ x }$"
+				]
+			},
+			"hint": "$F(x)$ est l'aire sous la densité entre le début de l'intervalle et $x$ : c'est la primitive de $f$ qui vaut $0$ au début de l'intervalle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\dfrac{ x^2-4 }{ 12 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\dfrac{ x^2 }{ 12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette primitive ne vaut pas $0$ en $2$ : retranche sa valeur en $2$."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\dfrac{ 2x }{ 12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la densité : $F$ en est une primitive."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\dfrac{ 16-x^2 }{ 12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > x \\right)$ : $F\\left( x \\right)$ est l'aire à gauche de $x$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["5-\\dfrac{ 20 }{ x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-\\dfrac{ 20 }{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette primitive ne vaut pas $0$ en $4$ : retranche sa valeur en $4$."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\dfrac{ 20 }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la densité : $F$ en est une primitive."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\dfrac{ 20 }{ x }-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > x \\right)$ : $F\\left( x \\right)$ est l'aire à gauche de $x$."
+			}
+		}
+	]
+}

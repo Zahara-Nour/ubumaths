@@ -1,0 +1,276 @@
+{
+	"id": "06a38aac-16bc-4078-a83a-9e335cb61a98",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-371"
+	},
+	"title": "Calculer une moyenne après un ajout ou un retrait : cas 2",
+	"description": "Une valeur de moins.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une série de ${{n}}$ valeurs a pour moyenne ${{m}}$. On en retire la valeur ${{v}}$.\n\nLa nouvelle moyenne est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..11"
+				},
+				{
+					"name": "m",
+					"expression": "12..24"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m+(2*s-1)*h*(n-1)/2"
+				}
+			],
+			"conditions": [
+				"mod(h*(n-1),2) == 0",
+				"v > 0",
+				"((m-(2*s-1)*h/2)) - ((n*m-v)/n) != 0",
+				"((m-(2*s-1)*h/2)) - ((n*m-v)/(n+1)) != 0",
+				"((m-(2*s-1)*h/2)) - (m) != 0",
+				"((n*m-v)/n) - ((n*m-v)/(n+1)) != 0",
+				"((n*m-v)/n) - (m) != 0",
+				"((n*m-v)/(n+1)) - (m) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(m-(2*s-1)*h/2);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n*m-v)/n}}",
+							"label": "Ancien nombre de valeurs",
+							"message": "Le nombre de valeurs a changé : divise la nouvelle somme par le nouveau nombre de valeurs."
+						},
+						{
+							"answer": "{{eval:(n*m-v)/(n+1)}}",
+							"label": "Une valeur de plus",
+							"message": "Tu as compté une valeur de plus : quand on retire une valeur, il y en a une de moins."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Ancienne moyenne",
+							"message": "C'est l'ancienne moyenne : le retrait de cette valeur la fait changer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Somme des ${{n}}$ valeurs : ${{n}}\\times{{m}}={{eval:n*m}}$.",
+					"Nouvelle somme : ${{eval:n*m}}-{{v}}={{eval:n*m-v}}$, pour ${{eval:n-1}}$ valeurs.",
+					"Nouvelle moyenne : $\\dfrac{ {{eval:n*m-v}} }{ {{eval:n-1}} }={{eval:(m-(2*s-1)*h/2);d}}$."
+				]
+			},
+			"hint": "Retrouve d'abord la somme des valeurs de départ, avec la moyenne et le nombre de valeurs."
+		},
+		{
+			"statement": "Une équipe de ${{n}}$ joueurs a une taille moyenne de ${{m}}~\\unit{cm}$. Un joueur de ${{v}}~\\unit{cm}$ quitte l'équipe.\n\nLa taille moyenne est maintenant de $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "9|11|13"
+				},
+				{
+					"name": "m",
+					"expression": "178..186"
+				},
+				{
+					"name": "h",
+					"expression": "1|2"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m+(2*s-1)*h*(n-1)/2"
+				}
+			],
+			"conditions": [
+				"mod(h*(n-1),2) == 0",
+				"v > 0",
+				"((m-(2*s-1)*h/2)) - ((n*m-v)/n) != 0",
+				"((m-(2*s-1)*h/2)) - ((n*m-v)/(n+1)) != 0",
+				"((m-(2*s-1)*h/2)) - (m) != 0",
+				"((n*m-v)/n) - ((n*m-v)/(n+1)) != 0",
+				"((n*m-v)/n) - (m) != 0",
+				"((n*m-v)/(n+1)) - (m) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(m-(2*s-1)*h/2);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n*m-v)/n}}",
+							"label": "Ancien nombre de valeurs",
+							"message": "Le nombre de valeurs a changé : divise la nouvelle somme par le nouveau nombre de valeurs."
+						},
+						{
+							"answer": "{{eval:(n*m-v)/(n+1)}}",
+							"label": "Une valeur de plus",
+							"message": "Tu as compté une valeur de plus : quand on retire une valeur, il y en a une de moins."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Ancienne moyenne",
+							"message": "C'est l'ancienne moyenne : le retrait de cette valeur la fait changer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Somme des ${{n}}$ valeurs : ${{n}}\\times{{m}}={{eval:n*m}}$.",
+					"Nouvelle somme : ${{eval:n*m}}-{{v}}={{eval:n*m-v}}$, pour ${{eval:n-1}}$ valeurs.",
+					"Nouvelle moyenne : $\\dfrac{ {{eval:n*m-v}} }{ {{eval:n-1}} }={{eval:(m-(2*s-1)*h/2);d}}$."
+				]
+			},
+			"hint": "Retrouve d'abord la somme des valeurs de départ, avec la moyenne et le nombre de valeurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"m": "15",
+				"h": "2",
+				"s": "1",
+				"v": "20"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ancien nombre de valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"m": "15",
+				"h": "2",
+				"s": "1",
+				"v": "20"
+			},
+			"answers": ["\\frac{35}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de valeurs a changé : divise la nouvelle somme par le nouveau nombre de valeurs."
+			}
+		},
+		{
+			"description": "Une valeur de plus",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"m": "15",
+				"h": "2",
+				"s": "1",
+				"v": "20"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une valeur de plus : quand on retire une valeur, il y en a une de moins."
+			}
+		},
+		{
+			"description": "Ancienne moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"m": "15",
+				"h": "2",
+				"s": "1",
+				"v": "20"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ancienne moyenne : le retrait de cette valeur la fait changer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"m": "182",
+				"h": "1",
+				"s": "0",
+				"v": "177"
+			},
+			"answers": ["182.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ancien nombre de valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"m": "182",
+				"h": "1",
+				"s": "0",
+				"v": "177"
+			},
+			"answers": ["\\frac{1825}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de valeurs a changé : divise la nouvelle somme par le nouveau nombre de valeurs."
+			}
+		},
+		{
+			"description": "Une valeur de plus",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"m": "182",
+				"h": "1",
+				"s": "0",
+				"v": "177"
+			},
+			"answers": ["\\frac{1825}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une valeur de plus : quand on retire une valeur, il y en a une de moins."
+			}
+		},
+		{
+			"description": "Ancienne moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"m": "182",
+				"h": "1",
+				"s": "0",
+				"v": "177"
+			},
+			"answers": ["182"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ancienne moyenne : le retrait de cette valeur la fait changer."
+			}
+		}
+	]
+}

@@ -1,0 +1,227 @@
+{
+	"id": "afa603c1-82c3-43cb-acfc-b962cd213803",
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-458"
+	},
+	"title": "Résoudre |x| = k : cas 2",
+	"description": "k négatif ou nul.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\lvert x\\rvert=-{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{k}} ; {{k}} \\}",
+							"label": "Signe du second membre oublié",
+							"message": "Une valeur absolue peut-elle être égale à un nombre négatif ?"
+						},
+						{
+							"answer": "\\{ -{{k}} \\}",
+							"label": "Valeur absolue retirée",
+							"message": "La valeur absolue de ce nombre est positive : vérifie en remplaçant."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est une distance : elle n'est jamais négative.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Une distance peut-elle être négative ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert=-\\dfrac{ {{p}} }{ {{q}} }$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -\\frac{ {{p}} }{ {{q}} } ; \\frac{ {{p}} }{ {{q}} } \\}",
+							"label": "Signe du second membre oublié",
+							"message": "Une valeur absolue peut-elle être égale à un nombre négatif ?"
+						},
+						{
+							"answer": "\\{ -\\frac{ {{p}} }{ {{q}} } \\}",
+							"label": "Valeur absolue retirée",
+							"message": "La valeur absolue de ce nombre est positive : vérifie en remplaçant."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est une distance : elle n'est jamais négative.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Une distance peut-elle être négative ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert=0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "Quel nombre est à la distance 0 de 0 ?"
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels",
+							"message": "Essaie avec x = 1 : sa valeur absolue est-elle égale à 0 ?"
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": ["Le seul nombre situé à la distance $0$ de $0$ est $0$.", "$S=\\{ 0 \\}$"]
+			},
+			"hint": "La valeur absolue de $x$ est sa distance à $0$ : quels nombres sont à cette distance de $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du second membre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["\\{ -6 ; 6 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue peut-elle être égale à un nombre négatif ?"
+			}
+		},
+		{
+			"description": "Valeur absolue retirée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["\\{ -6 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur absolue de ce nombre est positive : vérifie en remplaçant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du second membre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\{ -\\frac{ 2 }{ 3 } ; \\frac{ 2 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue peut-elle être égale à un nombre négatif ?"
+			}
+		},
+		{
+			"description": "Valeur absolue retirée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\{ -\\frac{ 2 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur absolue de ce nombre est positive : vérifie en remplaçant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quel nombre est à la distance 0 de 0 ?"
+			}
+		},
+		{
+			"description": "Tous les réels",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec x = 1 : sa valeur absolue est-elle égale à 0 ?"
+			}
+		}
+	]
+}

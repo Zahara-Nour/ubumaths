@@ -1,0 +1,213 @@
+{
+	"id": "2296fd79-27cf-4f41-ba92-ab35c7947d39",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "2-267"
+	},
+	"title": "Résoudre une équation produit nul : cas 3",
+	"description": "Un facteur au carré : une seule solution.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$({{a}}x{{b;+}})^2=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-b/a}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-b/a}} ; {{eval:b/a}} \\}",
+							"label": "Deux solutions",
+							"message": "Les deux facteurs du carré sont les mêmes : ils s'annulent pour la même valeur de $x$."
+						},
+						{
+							"answer": "\\{ {{eval:b/a}} \\}",
+							"label": "Signe",
+							"message": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+						},
+						{
+							"answer": "\\{ {{eval:-b}} \\}",
+							"label": "Division oubliée",
+							"message": "Tu as écrit que chaque facteur vaut $0$ : il reste à diviser par le nombre qui multiplie $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré est nul quand le nombre élevé au carré est nul : ${{a}}x{{b;+}}=0$.",
+					"Donc $x={{eval:-b/a}}$.",
+					"$S=\\{ {{eval:-b/a}} \\}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		},
+		{
+			"statement": "$${{k}}(x{{b;+}})^2=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-b}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-b}} ; {{b}} \\}",
+							"label": "Deux solutions",
+							"message": "Les deux facteurs du carré sont les mêmes : ils s'annulent pour la même valeur de $x$."
+						},
+						{
+							"answer": "\\{ {{b}} \\}",
+							"label": "Signe",
+							"message": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:-b}} \\}",
+							"label": "Solution 0 en trop",
+							"message": "Le premier facteur est un nombre non nul : il ne donne pas de solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}$ n'est pas nul, donc $x{{b;+}}=0$.",
+					"Donc $x={{eval:-b}}$.",
+					"$S=\\{ {{eval:-b}} \\}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\{ \\frac{3}{2} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\{ \\frac{3}{2} ; -\\frac{3}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux facteurs du carré sont les mêmes : ils s'annulent pour la même valeur de $x$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\{ -\\frac{3}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit que chaque facteur vaut $0$ : il reste à diviser par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"b": "-4"
+			},
+			"answers": ["\\{ 4 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"b": "-4"
+			},
+			"answers": ["\\{ 4 ; -4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux facteurs du carré sont les mêmes : ils s'annulent pour la même valeur de $x$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"b": "-4"
+			},
+			"answers": ["\\{ -4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+			}
+		},
+		{
+			"description": "Solution 0 en trop",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"b": "-4"
+			},
+			"answers": ["\\{ 0 ; 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier facteur est un nombre non nul : il ne donne pas de solution."
+			}
+		}
+	]
+}

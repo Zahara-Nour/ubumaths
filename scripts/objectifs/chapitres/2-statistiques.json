@@ -1,0 +1,715 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Comparer deux séries : moyenne, médiane, dispersion",
+		"id": "ed666574-7068-4e80-bc6e-d5007aea392a"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "64ee8ac2-38ca-41c1-afce-76a0d8656a22",
+			"titre": "2nde · Moyenne · Applications"
+		},
+		{
+			"id": "5f888c8f-56bb-4931-a113-1777b3081372",
+			"titre": "2nde · Médiane et quartiles · Applications"
+		},
+		{
+			"id": "21a36468-0d39-4a30-84f6-9c07c4ea55d3",
+			"titre": "2nde · Écart type · Applications"
+		},
+		{
+			"id": "6355ce4f-802e-4f8a-a0cc-c0e59fd1f59f",
+			"titre": "2nde · Moyenne et écart type en Python · Algorithmes"
+		},
+		{
+			"id": "7f2cb175-aca8-44cb-a30b-38668287ca57",
+			"titre": "2nde · Comparer deux séries · Applications"
+		},
+		{
+			"id": "cc47b6cf-1d25-47d8-b769-01512036dee5",
+			"titre": "2nde · Comparer deux séries · Problèmes"
+		},
+		{
+			"id": "7b048306-4c44-4ff0-b216-995a42869e44",
+			"titre": "2nde · Histogramme et polygone des fréquences cumulées · Applications"
+		},
+		{
+			"id": "c39cd69d-dbc9-4763-8644-a997596c34fb",
+			"titre": "2nde · Moyenne et médiane d'une série en classes · Applications"
+		},
+		{
+			"id": "5c4e9c5f-ed65-4375-bc85-e7219f512a2f",
+			"titre": "2nde · Moyenne et médiane d'une série en classes · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer la nouvelle moyenne quand toutes les valeurs subissent la même transformation",
+			"group_name": "Moyenne et médiane d'une série qui change",
+			"entrainer": [
+				{
+					"templateId": "ba0925ce-e338-4a87-91f5-270c55329e0b",
+					"modele": "Linéarité de la moyenne"
+				},
+				{
+					"templateId": "3dc2d3c1-e3c7-4c83-b867-7239927a4f3a",
+					"modele": "Calculer une moyenne quand toutes les valeurs changent : cas 1"
+				},
+				{
+					"templateId": "c3230ec6-c761-468b-80fb-0991737b676d",
+					"modele": "Calculer une moyenne quand toutes les valeurs changent : cas 2"
+				},
+				{
+					"templateId": "411495ea-f062-43e8-8253-39e7ede94f47",
+					"modele": "Calculer une moyenne quand toutes les valeurs changent : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3dc2d3c1-e3c7-4c83-b867-7239927a4f3a",
+					"modele": "Calculer une moyenne quand toutes les valeurs changent : cas 1"
+				},
+				{
+					"templateId": "c3230ec6-c761-468b-80fb-0991737b676d",
+					"modele": "Calculer une moyenne quand toutes les valeurs changent : cas 2"
+				},
+				{
+					"templateId": "411495ea-f062-43e8-8253-39e7ede94f47",
+					"modele": "Calculer une moyenne quand toutes les valeurs changent : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la moyenne après l'ajout ou le retrait d'une valeur",
+			"group_name": "Moyenne et médiane d'une série qui change",
+			"entrainer": [
+				{
+					"templateId": "adb14001-256a-4171-9f4f-1e1d5d29aca5",
+					"modele": "Calculer une moyenne après un ajout ou un retrait : cas 1"
+				},
+				{
+					"templateId": "06a38aac-16bc-4078-a83a-9e335cb61a98",
+					"modele": "Calculer une moyenne après un ajout ou un retrait : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "adb14001-256a-4171-9f4f-1e1d5d29aca5",
+					"modele": "Calculer une moyenne après un ajout ou un retrait : cas 1"
+				},
+				{
+					"templateId": "06a38aac-16bc-4078-a83a-9e335cb61a98",
+					"modele": "Calculer une moyenne après un ajout ou un retrait : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la valeur à ajouter pour obtenir une moyenne donnée",
+			"group_name": "Moyenne et médiane d'une série qui change",
+			"entrainer": [
+				{
+					"templateId": "5f8196cf-afbd-4384-a708-d028366e379b",
+					"modele": "Trouver la valeur à ajouter pour obtenir une moyenne : cas 1"
+				},
+				{
+					"templateId": "63364340-94d0-44fd-b6ca-81a30e87ed8b",
+					"modele": "Trouver la valeur à ajouter pour obtenir une moyenne : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5f8196cf-afbd-4384-a708-d028366e379b",
+					"modele": "Trouver la valeur à ajouter pour obtenir une moyenne : cas 1"
+				},
+				{
+					"templateId": "63364340-94d0-44fd-b6ca-81a30e87ed8b",
+					"modele": "Trouver la valeur à ajouter pour obtenir une moyenne : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la médiane après l'ajout ou le retrait d'une valeur",
+			"group_name": "Moyenne et médiane d'une série qui change",
+			"entrainer": [
+				{
+					"templateId": "ab9ef23e-ab71-4483-b64b-b914186cec2b",
+					"modele": "Trouver une médiane après un ajout ou un retrait : cas 1"
+				},
+				{
+					"templateId": "4948bf24-3472-48bd-aefe-19637e399751",
+					"modele": "Trouver une médiane après un ajout ou un retrait : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ab9ef23e-ab71-4483-b64b-b914186cec2b",
+					"modele": "Trouver une médiane après un ajout ou un retrait : cas 1"
+				},
+				{
+					"templateId": "4948bf24-3472-48bd-aefe-19637e399751",
+					"modele": "Trouver une médiane après un ajout ou un retrait : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si la moyenne ou la médiane augmente, diminue ou ne change pas quand on modifie la série",
+			"group_name": "Moyenne et médiane d'une série qui change",
+			"entrainer": [
+				{
+					"templateId": "d8ea41ff-2668-4e8b-bee7-0a74dcadb709",
+					"modele": "Dire comment change la moyenne ou la médiane : cas 1"
+				},
+				{
+					"templateId": "a1a03898-8896-4c27-9fcd-7636102796bc",
+					"modele": "Dire comment change la moyenne ou la médiane : cas 2"
+				},
+				{
+					"templateId": "df0a0d19-1a74-419a-bf68-4bf68d3eb64f",
+					"modele": "Dire comment change la moyenne ou la médiane : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d8ea41ff-2668-4e8b-bee7-0a74dcadb709",
+					"modele": "Dire comment change la moyenne ou la médiane : cas 1"
+				},
+				{
+					"templateId": "a1a03898-8896-4c27-9fcd-7636102796bc",
+					"modele": "Dire comment change la moyenne ou la médiane : cas 2"
+				},
+				{
+					"templateId": "df0a0d19-1a74-419a-bf68-4bf68d3eb64f",
+					"modele": "Dire comment change la moyenne ou la médiane : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire ce que signifie un quartile",
+			"group_name": "Quartiles et écart type",
+			"entrainer": [
+				{
+					"templateId": "82ba1365-0c8f-4d04-bce2-4c314748e291",
+					"modele": "Interpréter un quartile"
+				},
+				{
+					"templateId": "8d89ae4e-f411-4e72-8b1c-7f2bb7eb95b7",
+					"modele": "Problème : une sélection par le premier quartile"
+				},
+				{
+					"templateId": "7de4ad1d-aed0-4af5-89b7-d8c68a170573",
+					"modele": "Dire ce que signifie un quartile : cas 1"
+				},
+				{
+					"templateId": "80a36c86-d64b-4bac-a5bd-19f61f43a79b",
+					"modele": "Dire ce que signifie un quartile : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7de4ad1d-aed0-4af5-89b7-d8c68a170573",
+					"modele": "Dire ce que signifie un quartile : cas 1"
+				},
+				{
+					"templateId": "80a36c86-d64b-4bac-a5bd-19f61f43a79b",
+					"modele": "Dire ce que signifie un quartile : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer un écart interquartile",
+			"group_name": "Quartiles et écart type",
+			"entrainer": [
+				{
+					"templateId": "fd34227a-d4af-4dcb-8c35-a76efff3b3a9",
+					"modele": "Méthode : le rang d'un quartile"
+				},
+				{
+					"templateId": "7a52aaf4-6f58-40e3-8096-1e9576480505",
+					"modele": "Calculer un écart interquartile : cas 1"
+				},
+				{
+					"templateId": "9f6f3a47-8c6e-4c1c-85c8-679ec89315c8",
+					"modele": "Calculer un écart interquartile : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7a52aaf4-6f58-40e3-8096-1e9576480505",
+					"modele": "Calculer un écart interquartile : cas 1"
+				},
+				{
+					"templateId": "9f6f3a47-8c6e-4c1c-85c8-679ec89315c8",
+					"modele": "Calculer un écart interquartile : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'écart type d'une série",
+			"group_name": "Quartiles et écart type",
+			"entrainer": [
+				{
+					"templateId": "4c7d8968-f0af-4ac4-8a0b-49230ef208d7",
+					"modele": "Calculer l'écart type d'une série : pas à pas"
+				},
+				{
+					"templateId": "2a658b33-0d12-4860-8116-ef37d3c39009",
+					"modele": "Calculer l'écart type d'une série : cas 1"
+				},
+				{
+					"templateId": "4635005a-a234-4c1f-948c-f05507fd3997",
+					"modele": "Calculer l'écart type d'une série : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2a658b33-0d12-4860-8116-ef37d3c39009",
+					"modele": "Calculer l'écart type d'une série : cas 1"
+				},
+				{
+					"templateId": "4635005a-a234-4c1f-948c-f05507fd3997",
+					"modele": "Calculer l'écart type d'une série : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver laquelle de deux séries a le plus grand écart type",
+			"group_name": "Quartiles et écart type",
+			"entrainer": [
+				{
+					"templateId": "7c4cca45-ee3d-4662-bf1f-f5dd31c0d2dc",
+					"modele": "Trouver la série qui a le plus grand écart type : cas 1"
+				},
+				{
+					"templateId": "deda1c43-ff3c-4fe0-b98a-9255a1c8277f",
+					"modele": "Trouver la série qui a le plus grand écart type : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7c4cca45-ee3d-4662-bf1f-f5dd31c0d2dc",
+					"modele": "Trouver la série qui a le plus grand écart type : cas 1"
+				},
+				{
+					"templateId": "deda1c43-ff3c-4fe0-b98a-9255a1c8277f",
+					"modele": "Trouver la série qui a le plus grand écart type : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire un histogramme",
+			"group_name": "Représenter une série regroupée en classes",
+			"entrainer": [
+				{
+					"templateId": "7ca1d2da-5519-4968-b903-5003ed4b1502",
+					"modele": "Lire un histogramme"
+				},
+				{
+					"templateId": "780fdca6-8c46-42e0-8948-57ac4d6e4b5b",
+					"modele": "Lire un histogramme : effectif de plusieurs classes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7ca1d2da-5519-4968-b903-5003ed4b1502",
+					"modele": "Lire un histogramme"
+				},
+				{
+					"templateId": "780fdca6-8c46-42e0-8948-57ac4d6e4b5b",
+					"modele": "Lire un histogramme : effectif de plusieurs classes"
+				}
+			]
+		},
+		{
+			"content": "Calculer des fréquences cumulées croissantes",
+			"group_name": "Représenter une série regroupée en classes",
+			"entrainer": [
+				{
+					"templateId": "6acde723-b599-40ec-99b5-eb22f3c578a4",
+					"modele": "Effectifs cumulés croissants"
+				},
+				{
+					"templateId": "5f3f9c29-efcf-490c-aea9-aa61b9107ef3",
+					"modele": "Calculer une fréquence cumulée croissante : cas 1"
+				},
+				{
+					"templateId": "503c4eb5-6d2d-4ce1-a222-1ec7922b763b",
+					"modele": "Calculer une fréquence cumulée croissante : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5f3f9c29-efcf-490c-aea9-aa61b9107ef3",
+					"modele": "Calculer une fréquence cumulée croissante : cas 1"
+				},
+				{
+					"templateId": "503c4eb5-6d2d-4ce1-a222-1ec7922b763b",
+					"modele": "Calculer une fréquence cumulée croissante : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître l'histogramme ou le polygone des fréquences cumulées d'une série",
+			"group_name": "Représenter une série regroupée en classes",
+			"entrainer": [
+				{
+					"templateId": "b625d436-9611-4287-a084-e9003ae0ea35",
+					"modele": "Reconnaître un graphique d'une série en classes : cas 1"
+				},
+				{
+					"templateId": "5156b698-d57f-486e-966a-ccc0835a17bc",
+					"modele": "Reconnaître un graphique d'une série en classes : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b625d436-9611-4287-a084-e9003ae0ea35",
+					"modele": "Reconnaître un graphique d'une série en classes : cas 1"
+				},
+				{
+					"templateId": "5156b698-d57f-486e-966a-ccc0835a17bc",
+					"modele": "Reconnaître un graphique d'une série en classes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire un pourcentage sur un polygone des fréquences cumulées",
+			"group_name": "Représenter une série regroupée en classes",
+			"entrainer": [
+				{
+					"templateId": "08d027e6-f651-42c5-9f43-f9872af56b6c",
+					"modele": "Lire un pourcentage sur un polygone des fréquences cumulées : cas 1"
+				},
+				{
+					"templateId": "cf211a06-6de0-4933-b755-c376c9f07eab",
+					"modele": "Lire un pourcentage sur un polygone des fréquences cumulées : cas 2"
+				},
+				{
+					"templateId": "c3e2fecc-e6fc-4d5a-9ec5-d5757536abb9",
+					"modele": "Lire un pourcentage sur un polygone des fréquences cumulées : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "08d027e6-f651-42c5-9f43-f9872af56b6c",
+					"modele": "Lire un pourcentage sur un polygone des fréquences cumulées : cas 1"
+				},
+				{
+					"templateId": "cf211a06-6de0-4933-b755-c376c9f07eab",
+					"modele": "Lire un pourcentage sur un polygone des fréquences cumulées : cas 2"
+				},
+				{
+					"templateId": "c3e2fecc-e6fc-4d5a-9ec5-d5757536abb9",
+					"modele": "Lire un pourcentage sur un polygone des fréquences cumulées : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Lire la médiane et les quartiles sur un polygone des fréquences cumulées",
+			"group_name": "Représenter une série regroupée en classes",
+			"entrainer": [
+				{
+					"templateId": "3a5be5d2-a4eb-47e2-9c57-2f6bd046fc00",
+					"modele": "Lire la médiane ou un quartile sur un polygone : cas 1"
+				},
+				{
+					"templateId": "03d65c31-6355-4910-b46d-1aca99e57035",
+					"modele": "Lire la médiane ou un quartile sur un polygone : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3a5be5d2-a4eb-47e2-9c57-2f6bd046fc00",
+					"modele": "Lire la médiane ou un quartile sur un polygone : cas 1"
+				},
+				{
+					"templateId": "03d65c31-6355-4910-b46d-1aca99e57035",
+					"modele": "Lire la médiane ou un quartile sur un polygone : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la moyenne quand je connais la moyenne et l'effectif de chaque classe",
+			"group_name": "Moyenne et médiane d'une série regroupée en classes",
+			"entrainer": [
+				{
+					"templateId": "03d8f171-09b1-43e3-987d-1c19f963372b",
+					"modele": "Moyenne à partir des moyennes des classes"
+				},
+				{
+					"templateId": "c265fe77-abb4-4e7d-a94c-7cb04cc6bd24",
+					"modele": "Calculer la moyenne de deux groupes réunis"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "03d8f171-09b1-43e3-987d-1c19f963372b",
+					"modele": "Moyenne à partir des moyennes des classes"
+				}
+			]
+		},
+		{
+			"content": "Calculer la moyenne quand les valeurs sont réparties uniformément dans chaque classe",
+			"group_name": "Moyenne et médiane d'une série regroupée en classes",
+			"entrainer": [
+				{
+					"templateId": "90e2e7d8-4c6a-4ce9-b870-79e300381d14",
+					"modele": "Moyenne d'une série regroupée en classes"
+				},
+				{
+					"templateId": "bbfb2188-36d4-4e09-8287-33a6f38029d9",
+					"modele": "Calculer la moyenne d'une série donnée par un histogramme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "90e2e7d8-4c6a-4ce9-b870-79e300381d14",
+					"modele": "Moyenne d'une série regroupée en classes"
+				},
+				{
+					"templateId": "bbfb2188-36d4-4e09-8287-33a6f38029d9",
+					"modele": "Calculer la moyenne d'une série donnée par un histogramme"
+				}
+			]
+		},
+		{
+			"content": "Trouver la classe médiane",
+			"group_name": "Moyenne et médiane d'une série regroupée en classes",
+			"entrainer": [
+				{
+					"templateId": "b7c71958-5d88-4828-87d7-5a4964fcb1d1",
+					"modele": "Classe médiane d'une série regroupée en classes"
+				},
+				{
+					"templateId": "b49b7c78-b6af-48e7-aa7f-8856f823c274",
+					"modele": "Trouver la classe médiane d'une série en classes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b7c71958-5d88-4828-87d7-5a4964fcb1d1",
+					"modele": "Classe médiane d'une série regroupée en classes"
+				},
+				{
+					"templateId": "b49b7c78-b6af-48e7-aa7f-8856f823c274",
+					"modele": "Trouver la classe médiane d'une série en classes"
+				}
+			]
+		},
+		{
+			"content": "Estimer la médiane dans la classe médiane",
+			"group_name": "Moyenne et médiane d'une série regroupée en classes",
+			"entrainer": [
+				{
+					"templateId": "8d94fd69-4375-4773-8eef-63f59f05a0ce",
+					"modele": "Estimer la médiane d'une série regroupée en classes"
+				},
+				{
+					"templateId": "1e52357e-bb6c-42f3-a200-cbb7d9e8e9e8",
+					"modele": "Méthode : estimer la médiane d'une série en classes, ranger les étapes"
+				},
+				{
+					"templateId": "5d943d3d-70db-403a-8507-bbb63439f0e8",
+					"modele": "Estimer la médiane d'une série en classes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8d94fd69-4375-4773-8eef-63f59f05a0ce",
+					"modele": "Estimer la médiane d'une série regroupée en classes"
+				},
+				{
+					"templateId": "5d943d3d-70db-403a-8507-bbb63439f0e8",
+					"modele": "Estimer la médiane d'une série en classes"
+				}
+			]
+		},
+		{
+			"content": "Choisir les indicateurs qui répondent à une question sur deux séries",
+			"group_name": "Comparer deux séries",
+			"entrainer": [
+				{
+					"templateId": "0fee9472-6b2c-41f4-a85e-c12c3c8dd28e",
+					"modele": "Méthode : comparer deux séries, quel couple d'indicateurs ?"
+				},
+				{
+					"templateId": "109a7888-3d83-4c22-96d5-92c8f3659bd4",
+					"modele": "Choisir les indicateurs pour comparer deux séries : cas 1"
+				},
+				{
+					"templateId": "34c84efd-5606-40b6-a470-034fea138ca8",
+					"modele": "Choisir les indicateurs pour comparer deux séries : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "109a7888-3d83-4c22-96d5-92c8f3659bd4",
+					"modele": "Choisir les indicateurs pour comparer deux séries : cas 1"
+				},
+				{
+					"templateId": "34c84efd-5606-40b6-a470-034fea138ca8",
+					"modele": "Choisir les indicateurs pour comparer deux séries : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux séries avec la moyenne et l'écart type",
+			"group_name": "Comparer deux séries",
+			"entrainer": [
+				{
+					"templateId": "893eb3cd-4c8e-4957-b739-844bcb4caaa7",
+					"modele": "Comparer deux séries : moyenne et écart type"
+				},
+				{
+					"templateId": "c7a18c7f-1bf0-4772-9451-2eea999dc4b2",
+					"modele": "Comparer deux séries avec la moyenne et l'écart type : cas 1"
+				},
+				{
+					"templateId": "b5bce36e-036b-4c32-a73c-69c74dbff016",
+					"modele": "Comparer deux séries avec la moyenne et l'écart type : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c7a18c7f-1bf0-4772-9451-2eea999dc4b2",
+					"modele": "Comparer deux séries avec la moyenne et l'écart type : cas 1"
+				},
+				{
+					"templateId": "b5bce36e-036b-4c32-a73c-69c74dbff016",
+					"modele": "Comparer deux séries avec la moyenne et l'écart type : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux séries avec la médiane et l'écart interquartile",
+			"group_name": "Comparer deux séries",
+			"entrainer": [
+				{
+					"templateId": "6b2b7055-f935-4481-98b2-f0704be3a0f3",
+					"modele": "Comparer deux séries : médiane et écart interquartile"
+				},
+				{
+					"templateId": "84ed89ff-3d45-4b9b-9cd8-616e33816289",
+					"modele": "Comparer deux séries avec la médiane et l'écart interquartile : cas 1"
+				},
+				{
+					"templateId": "09373159-bfe4-418c-bd37-d4e8113d1747",
+					"modele": "Comparer deux séries avec la médiane et l'écart interquartile : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "84ed89ff-3d45-4b9b-9cd8-616e33816289",
+					"modele": "Comparer deux séries avec la médiane et l'écart interquartile : cas 1"
+				},
+				{
+					"templateId": "09373159-bfe4-418c-bd37-d4e8113d1747",
+					"modele": "Comparer deux séries avec la médiane et l'écart interquartile : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux séries avec leurs boîtes à moustaches",
+			"group_name": "Comparer deux séries",
+			"entrainer": [
+				{
+					"templateId": "b73677c8-0bb9-4e8d-af79-3a45d30a6a11",
+					"modele": "Comparer deux séries sur leurs boîtes à moustaches"
+				},
+				{
+					"templateId": "adfcb8ae-940e-45da-8e36-96e9fc90c653",
+					"modele": "Comparer deux boîtes à moustaches : cas 1"
+				},
+				{
+					"templateId": "7703f666-e4ea-471a-9b6e-df05cb5d2f4d",
+					"modele": "Comparer deux boîtes à moustaches : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "adfcb8ae-940e-45da-8e36-96e9fc90c653",
+					"modele": "Comparer deux boîtes à moustaches : cas 1"
+				},
+				{
+					"templateId": "7703f666-e4ea-471a-9b6e-df05cb5d2f4d",
+					"modele": "Comparer deux boîtes à moustaches : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux séries avec leurs histogrammes ou leurs polygones",
+			"group_name": "Comparer deux séries",
+			"entrainer": [
+				{
+					"templateId": "ff2a2514-2f7e-4bcd-a15c-cc0e90d29e8b",
+					"modele": "Comparer deux séries à partir de leurs graphiques : cas 1"
+				},
+				{
+					"templateId": "2a35ca9c-ec5f-4c18-932d-9c02d5d8b587",
+					"modele": "Comparer deux séries à partir de leurs graphiques : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ff2a2514-2f7e-4bcd-a15c-cc0e90d29e8b",
+					"modele": "Comparer deux séries à partir de leurs graphiques : cas 1"
+				},
+				{
+					"templateId": "2a35ca9c-ec5f-4c18-932d-9c02d5d8b587",
+					"modele": "Comparer deux séries à partir de leurs graphiques : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire ce que calcule une fonction Python : moyenne, écart type ou autre",
+			"group_name": "Moyenne et écart type avec Python",
+			"entrainer": [
+				{
+					"templateId": "5eafad89-bfc2-48c5-b38f-644494133195",
+					"modele": "Dire ce que calcule une fonction Python : cas 1"
+				},
+				{
+					"templateId": "8b0ac467-bccf-4796-9093-2ce8ed9e921c",
+					"modele": "Dire ce que calcule une fonction Python : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5eafad89-bfc2-48c5-b38f-644494133195",
+					"modele": "Dire ce que calcule une fonction Python : cas 1"
+				},
+				{
+					"templateId": "8b0ac467-bccf-4796-9093-2ce8ed9e921c",
+					"modele": "Dire ce que calcule une fonction Python : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la valeur renvoyée par une fonction qui calcule une moyenne ou un écart type",
+			"group_name": "Moyenne et écart type avec Python",
+			"entrainer": [
+				{
+					"templateId": "4ce02817-c5b4-4500-9d0c-0bbf7be0a662",
+					"modele": "Lire une fonction Python qui renvoie une moyenne"
+				},
+				{
+					"templateId": "f0f44f2c-891a-4c3b-ac66-84c4f0db660b",
+					"modele": "Trouver la valeur renvoyée par une fonction Python : cas 1"
+				},
+				{
+					"templateId": "3a320659-2cad-44b8-8d94-462ae4a5ecef",
+					"modele": "Trouver la valeur renvoyée par une fonction Python : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f0f44f2c-891a-4c3b-ac66-84c4f0db660b",
+					"modele": "Trouver la valeur renvoyée par une fonction Python : cas 1"
+				},
+				{
+					"templateId": "3a320659-2cad-44b8-8d94-462ae4a5ecef",
+					"modele": "Trouver la valeur renvoyée par une fonction Python : cas 2"
+				}
+			]
+		}
+	]
+}

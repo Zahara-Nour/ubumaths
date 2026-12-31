@@ -1,0 +1,224 @@
+{
+	"id": "e4ca8d79-e4c3-458f-b25a-4586ba409826",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "3-054"
+	},
+	"title": "Factoriser avec un facteur commun : cas 1 (3e)",
+	"description": "Un nombre et la lettre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise le plus possible.\n\n$${{eval:g*a}}x^2-{{eval:g*b}}x=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}x({{a}}x-{{b}})",
+					"expectedErrors": [
+						{
+							"answer": "{{g}}({{a}}x-{{b}})",
+							"label": "Lettre oubliée",
+							"message": "La lettre $x$ est aussi un facteur commun."
+						},
+						{
+							"answer": "{{g}}x({{a}}x-{{eval:g*b}})",
+							"label": "Second terme non divisé",
+							"message": "Chaque terme doit être divisé par le facteur commun."
+						},
+						{
+							"answer": "{{g}}x({{a}}x+{{b}})",
+							"label": "Erreur de signe",
+							"message": "Développe ta réponse pour vérifier le signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur commun est ${{g}}x$ : ${{eval:g*a}}x^2={{g}}x\\times{{a}}x$ et ${{eval:g*b}}x={{g}}x\\times{{b}}$.",
+					"Le résultat est ${{g}}x({{a}}x-{{b}})$."
+				]
+			},
+			"hint": "Cherche un facteur présent dans chaque terme, et mets-le devant une parenthèse."
+		},
+		{
+			"statement": "Factorise le plus possible.\n\n$${{eval:g*a}}x^2+{{eval:g*b}}x=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}x({{a}}x+{{b}})",
+					"expectedErrors": [
+						{
+							"answer": "{{g}}({{a}}x+{{b}})",
+							"label": "Lettre oubliée",
+							"message": "La lettre $x$ est aussi un facteur commun."
+						},
+						{
+							"answer": "{{g}}x({{a}}x+{{eval:g*b}})",
+							"label": "Second terme non divisé",
+							"message": "Chaque terme doit être divisé par le facteur commun."
+						},
+						{
+							"answer": "{{g}}x({{a}}x-{{b}})",
+							"label": "Erreur de signe",
+							"message": "Développe ta réponse pour vérifier le signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur commun est ${{g}}x$ : ${{eval:g*a}}x^2={{g}}x\\times{{a}}x$ et ${{eval:g*b}}x={{g}}x\\times{{b}}$.",
+					"Le résultat est ${{g}}x({{a}}x+{{b}})$."
+				]
+			},
+			"hint": "Cherche un facteur présent dans chaque terme, et mets-le devant une parenthèse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3x(2x-3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lettre oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3(2x-3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre $x$ est aussi un facteur commun."
+			}
+		},
+		{
+			"description": "Second terme non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3x(2x-9)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque terme doit être divisé par le facteur commun."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3x(2x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe ta réponse pour vérifier le signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3x(2x+3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lettre oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3(2x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre $x$ est aussi un facteur commun."
+			}
+		},
+		{
+			"description": "Second terme non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3x(2x+9)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque terme doit être divisé par le facteur commun."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3x(2x-3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe ta réponse pour vérifier le signe."
+			}
+		}
+	]
+}

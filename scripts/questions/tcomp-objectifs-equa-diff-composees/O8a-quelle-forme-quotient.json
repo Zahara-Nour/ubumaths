@@ -1,0 +1,454 @@
+{
+	"id": "089a816b-faf8-4b2d-b93c-4dc2578d2a87",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TCOMP-351"
+	},
+	"title": "Choisir entre les formes 2uu′, u′/u et u′eᵘ : cas 1",
+	"description": "f est un quotient.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche une primitive sur $\\mathbb{R}$ de la fonction $f$ définie par $f(x)=\\dfrac{ x }{ x^2{{m;+}} }$.\n\nÀ un facteur constant près, quelle forme reconnaît-on ?\n\n```choix\nmelanger: non\n- $2uu'$\n- $\\dfrac{u'}{u}$\n- $u'\\mathrm{e}^{u}$\n- Aucune de ces trois formes\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme 1",
+							"message": "Dans $2uu'$, la fonction $u$ est multipliée par sa dérivée $u'$."
+						},
+						{
+							"answer": "2",
+							"label": "Forme 3",
+							"message": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune",
+							"message": "L'une des trois formes convient : cherche une fonction $u$ dont la dérivée est en facteur, à un nombre près."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose $u(x)=x^2{{m;+}}$, donc $u'(x)=2x$.",
+					"On écrit $f(x)=\\dfrac{1}{2}\\times\\dfrac{2x}{x^2{{m;+}}}$.",
+					"On reconnaît la forme $\\dfrac{u'}{u}$."
+				]
+			},
+			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
+		},
+		{
+			"statement": "On cherche une primitive sur $\\mathbb{R}$ de la fonction $f$ définie par $f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }$.\n\nÀ un facteur constant près, quelle forme reconnaît-on ?\n\n```choix\nmelanger: non\n- $2uu'$\n- $\\dfrac{u'}{u}$\n- $u'\\mathrm{e}^{u}$\n- Aucune de ces trois formes\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme 1",
+							"message": "Dans $2uu'$, la fonction $u$ est multipliée par sa dérivée $u'$."
+						},
+						{
+							"answer": "2",
+							"label": "Forme 3",
+							"message": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune",
+							"message": "L'une des trois formes convient : cherche une fonction $u$ dont la dérivée est en facteur, à un nombre près."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose $u(x)=\\mathrm{e}^{ x }+{{m}}$, donc $u'(x)=\\mathrm{e}^{ x }$.",
+					"On écrit $f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }$.",
+					"On reconnaît la forme $\\dfrac{u'}{u}$."
+				]
+			},
+			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
+		},
+		{
+			"statement": "On cherche une primitive sur $\\left]0\\,;+\\infty\\right[$ de la fonction $f$ définie par $f(x)=\\dfrac{ {{k}}\\ln x }{ x }$.\n\nÀ un facteur constant près, quelle forme reconnaît-on ?\n\n```choix\nmelanger: non\n- $2uu'$\n- $\\dfrac{u'}{u}$\n- $u'\\mathrm{e}^{u}$\n- Aucune de ces trois formes\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3|5|7|9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Forme 2",
+							"message": "Dans $\\dfrac{u'}{u}$, $u$ est au dénominateur et sa dérivée $u'$ est au numérateur."
+						},
+						{
+							"answer": "2",
+							"label": "Forme 3",
+							"message": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune",
+							"message": "L'une des trois formes convient : cherche une fonction $u$ dont la dérivée est en facteur, à un nombre près."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose $u(x)=\\ln x$, donc $u'(x)=\\dfrac{1}{x}$.",
+					"On écrit $f(x)=\\dfrac{ {{k}} }{2}\\times2\\ln x\\times\\dfrac{1}{x}$.",
+					"On reconnaît la forme $2uu'$."
+				]
+			},
+			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
+		},
+		{
+			"statement": "On cherche une primitive sur $\\left]0\\,;+\\infty\\right[$ de la fonction $f$ définie par $f(x)=\\dfrac{ \\mathrm{e}^{ 1/x } }{ x^2 }$.\n\nÀ un facteur constant près, quelle forme reconnaît-on ?\n\n```choix\nmelanger: non\n- $2uu'$\n- $\\dfrac{u'}{u}$\n- $u'\\mathrm{e}^{u}$\n- Aucune de ces trois formes\n```",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme 1",
+							"message": "Dans $2uu'$, la fonction $u$ est multipliée par sa dérivée $u'$."
+						},
+						{
+							"answer": "1",
+							"label": "Forme 2",
+							"message": "Dans $\\dfrac{u'}{u}$, $u$ est au dénominateur et sa dérivée $u'$ est au numérateur."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune",
+							"message": "L'une des trois formes convient : cherche une fonction $u$ dont la dérivée est en facteur, à un nombre près."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose $u(x)=\\dfrac{1}{x}$, donc $u'(x)=-\\dfrac{1}{x^2}$.",
+					"On écrit $f(x)=-\\left(-\\dfrac{1}{x^2}\\right)\\mathrm{e}^{ 1/x }$.",
+					"On reconnaît la forme $u'\\mathrm{e}^{u}$."
+				]
+			},
+			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
+		},
+		{
+			"statement": "On cherche une primitive sur $\\left]0\\,;+\\infty\\right[$ de la fonction $f$ définie par $f(x)=\\dfrac{ x^2+{{m}} }{ x }$.\n\nÀ un facteur constant près, quelle forme reconnaît-on ?\n\n```choix\nmelanger: non\n- $2uu'$\n- $\\dfrac{u'}{u}$\n- $u'\\mathrm{e}^{u}$\n- Aucune de ces trois formes\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme 1",
+							"message": "Dans $2uu'$, la fonction $u$ est multipliée par sa dérivée $u'$."
+						},
+						{
+							"answer": "1",
+							"label": "Forme 2",
+							"message": "Dans $\\dfrac{u'}{u}$, $u$ est au dénominateur et sa dérivée $u'$ est au numérateur."
+						},
+						{
+							"answer": "2",
+							"label": "Forme 3",
+							"message": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On sépare le quotient : $f(x)=x+\\dfrac{ {{m}} }{x}$.",
+					"On trouve alors une primitive terme à terme : aucune des trois formes n'est utile."
+				]
+			},
+			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $2 u u'$, la fonction $u$ est multipliée par sa dérivée $u'$."
+			}
+		},
+		{
+			"description": "Forme 3",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'une des trois formes convient : cherche une fonction $u$ dont la dérivée est en facteur, à un nombre près."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme 1",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $2 u u'$, la fonction $u$ est multipliée par sa dérivée $u'$."
+			}
+		},
+		{
+			"description": "Forme 3",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'une des trois formes convient : cherche une fonction $u$ dont la dérivée est en facteur, à un nombre près."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme 2",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{u}$, $u$ est au dénominateur et sa dérivée $u'$ est au numérateur."
+			}
+		},
+		{
+			"description": "Forme 3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'une des trois formes convient : cherche une fonction $u$ dont la dérivée est en facteur, à un nombre près."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme 1",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $2 u u'$, la fonction $u$ est multipliée par sa dérivée $u'$."
+			}
+		},
+		{
+			"description": "Forme 2",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{u}$, $u$ est au dénominateur et sa dérivée $u'$ est au numérateur."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'une des trois formes convient : cherche une fonction $u$ dont la dérivée est en facteur, à un nombre près."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme 1",
+			"variationIndex": 4,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $2 u u'$, la fonction $u$ est multipliée par sa dérivée $u'$."
+			}
+		},
+		{
+			"description": "Forme 2",
+			"variationIndex": 4,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{u}$, $u$ est au dénominateur et sa dérivée $u'$ est au numérateur."
+			}
+		},
+		{
+			"description": "Forme 3",
+			"variationIndex": 4,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+			}
+		}
+	]
+}

@@ -1,0 +1,13 @@
+{
+	"Quand $x$ tend vers $+\\infty$, $-2x$ tend vers $-\\infty$ : l'exponentielle tend vers $0$.": "Quand $x$ tend vers $+\\infty$, $-2 x$ tend vers $-\\infty$ : l'exponentielle tend vers $0$.",
+	"$6x$ et $8\\ln x$ tendent tous les deux vers $+\\infty$.": "$6 x$ et $8\\ln x$ tendent tous les deux vers $+\\infty$.",
+	"Cherche d'abord vers quoi tend $-3x$ quand $x$ tend vers $-\\infty$.": "Cherche d'abord vers quoi tend $-3 x$ quand $x$ tend vers $-\\infty$.",
+	"Cherche d'abord vers quoi tend $-3x$ quand $x$ tend vers $+\\infty$.": "Cherche d'abord vers quoi tend $-3 x$ quand $x$ tend vers $+\\infty$.",
+	"$\\ln x=0$ donne $x=1$, pas $x=0$.": "$\\ln x=0$ donne $x = 1$, pas $x = 0$.",
+	"C'est la valeur où $f$ s'annule : résous $f'(x)=0$.": "C'est la valeur où $f$ s'annule : résous $f'\\left( x \\right) = 0$.",
+	"$u'(x)=-2x$ : pour quelle valeur de $x$ est-il nul ?": "$u'\\left( x \\right) = -2 x$ : pour quelle valeur de $x$ est-il nul ?",
+	"$4-x^2$ tend vers $0$ : son logarithme tend vers $-\\infty$, et il est multiplié par $3$.": "$4 - x^2$ tend vers $0$ : son logarithme tend vers $-\\infty$, et il est multiplié par $3$.",
+	"Remplace $x$ par $0$ dans $f(x)$.": "Remplace $x$ par $0$ dans $f\\left( x \\right)$.",
+	"Résous $2x=0$ : le dénominateur ne s'annule jamais.": "Résous $2 x = 0$ : le dénominateur ne s'annule jamais.",
+	"$x^2+4$ tend vers $+\\infty$ des deux côtés, son logarithme aussi. Il est multiplié par $2$.": "$x^2 + 4$ tend vers $+\\infty$ des deux côtés, son logarithme aussi. Il est multiplié par $2$."
+}

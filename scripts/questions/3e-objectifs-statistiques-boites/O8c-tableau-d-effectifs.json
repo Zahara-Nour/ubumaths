@@ -1,0 +1,326 @@
+{
+	"id": "edeb61ee-cda0-4350-9c3d-14c82f54a91b",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-030"
+	},
+	"title": "Construire la boîte à moustaches d'une série : cas 3",
+	"description": "La série est donnée par un tableau d'effectifs.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici les pointures des adhérents d'un club de basket.\n\n| Pointure | Effectif |\n| --- | --- |\n| ${{eval:x0+0*s}}$ | ${{n1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ |\n| ${{eval:x0+4*s}}$ | ${{n5}}$ |\n| ${{eval:x0+5*s}}$ | ${{n6}}$ |\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 32 à 46\ntitre: Pointure\nPointures = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Pointures\n```",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "34..39"
+				},
+				{
+					"name": "s",
+					"expression": "1|1"
+				},
+				{
+					"name": "n1",
+					"expression": "1..6"
+				},
+				{
+					"name": "n2",
+					"expression": "1..6"
+				},
+				{
+					"name": "n3",
+					"expression": "1..6"
+				},
+				{
+					"name": "n4",
+					"expression": "1..6"
+				},
+				{
+					"name": "n5",
+					"expression": "1..6"
+				},
+				{
+					"name": "h",
+					"expression": "1..3"
+				},
+				{
+					"name": "n6",
+					"expression": "eval:2*h-mod(n1+n2+n3+n4+n5+1,2)"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				},
+				{
+					"name": "c6",
+					"expression": "eval:c5+n6"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:floor((c6+3)/4)"
+				},
+				{
+					"name": "rb",
+					"expression": "eval:(c6+1)/2"
+				},
+				{
+					"name": "rc",
+					"expression": "eval:floor((3*c6+3)/4)"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:x0"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:x0+min(max(ra-c1,0),1)+min(max(ra-c2,0),1)+min(max(ra-c3,0),1)+min(max(ra-c4,0),1)+min(max(ra-c5,0),1)"
+				},
+				{
+					"name": "me",
+					"expression": "eval:x0+min(max(rb-c1,0),1)+min(max(rb-c2,0),1)+min(max(rb-c3,0),1)+min(max(rb-c4,0),1)+min(max(rb-c5,0),1)"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:x0+min(max(rc-c1,0),1)+min(max(rc-c2,0),1)+min(max(rc-c3,0),1)+min(max(rc-c4,0),1)+min(max(rc-c5,0),1)"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:x0+5"
+				}
+			],
+			"conditions": ["qa < me", "me < qc"],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{c6}}$. Effectifs cumulés : ${{c1}}\\,;$ ${{c2}}\\,;$ ${{c3}}\\,;$ ${{c4}}\\,;$ ${{c5}}\\,;$ ${{c6}}$.",
+					"La médiane, valeur de rang ${{rb}}$, est ${{me}}$.",
+					"La valeur de rang ${{ra}}$ donne $Q_1={{qa}}$. La valeur de rang ${{rc}}$ donne $Q_3={{qc}}$.",
+					"Le minimum est ${{lo}}$ et le maximum est ${{hi}}$.",
+					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum."
+				]
+			},
+			"hint": "Calcule les effectifs cumulés. Ils aident à trouver la médiane et les quartiles ; le minimum et le maximum se lisent dans le tableau."
+		},
+		{
+			"statement": "On a demandé à des élèves combien de livres ils ont lus cet été.\n\n| Livres lus | Effectif |\n| --- | --- |\n| ${{eval:x0+0*s}}$ | ${{n1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ |\n| ${{eval:x0+4*s}}$ | ${{n5}}$ |\n| ${{eval:x0+5*s}}$ | ${{n6}}$ |\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 12\ntitre: Livres lus\nLivres = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Livres\n```",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0..4"
+				},
+				{
+					"name": "s",
+					"expression": "1|1"
+				},
+				{
+					"name": "n1",
+					"expression": "1..6"
+				},
+				{
+					"name": "n2",
+					"expression": "1..6"
+				},
+				{
+					"name": "n3",
+					"expression": "1..6"
+				},
+				{
+					"name": "n4",
+					"expression": "1..6"
+				},
+				{
+					"name": "n5",
+					"expression": "1..6"
+				},
+				{
+					"name": "h",
+					"expression": "1..3"
+				},
+				{
+					"name": "n6",
+					"expression": "eval:2*h-mod(n1+n2+n3+n4+n5+1,2)"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				},
+				{
+					"name": "c6",
+					"expression": "eval:c5+n6"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:floor((c6+3)/4)"
+				},
+				{
+					"name": "rb",
+					"expression": "eval:(c6+1)/2"
+				},
+				{
+					"name": "rc",
+					"expression": "eval:floor((3*c6+3)/4)"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:x0"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:x0+min(max(ra-c1,0),1)+min(max(ra-c2,0),1)+min(max(ra-c3,0),1)+min(max(ra-c4,0),1)+min(max(ra-c5,0),1)"
+				},
+				{
+					"name": "me",
+					"expression": "eval:x0+min(max(rb-c1,0),1)+min(max(rb-c2,0),1)+min(max(rb-c3,0),1)+min(max(rb-c4,0),1)+min(max(rb-c5,0),1)"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:x0+min(max(rc-c1,0),1)+min(max(rc-c2,0),1)+min(max(rc-c3,0),1)+min(max(rc-c4,0),1)+min(max(rc-c5,0),1)"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:x0+5"
+				}
+			],
+			"conditions": ["qa < me", "me < qc"],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{c6}}$. Effectifs cumulés : ${{c1}}\\,;$ ${{c2}}\\,;$ ${{c3}}\\,;$ ${{c4}}\\,;$ ${{c5}}\\,;$ ${{c6}}$.",
+					"La médiane, valeur de rang ${{rb}}$, est ${{me}}$.",
+					"La valeur de rang ${{ra}}$ donne $Q_1={{qa}}$. La valeur de rang ${{rc}}$ donne $Q_3={{qc}}$.",
+					"Le minimum est ${{lo}}$ et le maximum est ${{hi}}$.",
+					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum."
+				]
+			},
+			"hint": "Calcule les effectifs cumulés. Ils aident à trouver la médiane et les quartiles ; le minimum et le maximum se lisent dans le tableau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "37",
+				"s": "1",
+				"n1": "2",
+				"n2": "5",
+				"n3": "4",
+				"n4": "3",
+				"n5": "4",
+				"h": "1"
+			},
+			"answers": ["37", "38", "39", "41", "42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : médiane du tableau, sans les effectifs",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "37",
+				"s": "1",
+				"n1": "2",
+				"n2": "5",
+				"n3": "4",
+				"n4": "3",
+				"n5": "4",
+				"h": "1"
+			},
+			"answers": ["37", "38", "40", "41", "42"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : minimum et maximum oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "37",
+				"s": "1",
+				"n1": "2",
+				"n2": "5",
+				"n3": "4",
+				"n4": "3",
+				"n5": "4",
+				"h": "1"
+			},
+			"answers": ["38", "38", "39", "41", "41"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "1",
+				"s": "1",
+				"n1": "2",
+				"n2": "5",
+				"n3": "4",
+				"n4": "3",
+				"n5": "4",
+				"h": "1"
+			},
+			"answers": ["1", "2", "3", "5", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Q1 et Q3 échangés",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "1",
+				"s": "1",
+				"n1": "2",
+				"n2": "5",
+				"n3": "4",
+				"n4": "3",
+				"n5": "4",
+				"h": "1"
+			},
+			"answers": ["1", "5", "3", "2", "6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

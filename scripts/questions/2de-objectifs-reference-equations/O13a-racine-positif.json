@@ -1,0 +1,241 @@
+{
+	"id": "86616d1c-cbc9-423c-9830-04ad7bcce9a3",
+	"rangement": {
+		"noeud": "Fonctions > Fonction racine carrée > √x = k, √x < k",
+		"point": "2-467"
+	},
+	"title": "Résoudre √x = k : cas 1",
+	"description": "k positif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\sqrt{x}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:k^2}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\sqrt{ {{k}} } \\}",
+							"label": "Racine au lieu du carré",
+							"message": "Tu as pris la racine carrée du second membre : quel nombre a cette racine carrée ? C'est l'opération inverse."
+						},
+						{
+							"answer": "\\{ -{{eval:k^2}} ; {{eval:k^2}} \\}",
+							"label": "Deux solutions",
+							"message": "Un nombre négatif n'a pas de racine carrée : il y a une seule solution."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est le nombre positif dont la racine carrée est ${{k}}$ : c'est le carré de ${{k}}$.",
+					"$S=\\left\\{{{eval:k^2}}\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre a pour racine carrée le second membre ? Vérifie en remplaçant."
+		},
+		{
+			"statement": "$$\\sqrt{x}={{eval:n/10;d}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..15!10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:n^2/100;d}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:n^2/10;d}} \\}",
+							"label": "Virgule mal placée",
+							"message": "Vérifie le carré : pose la multiplication du nombre par lui-même."
+						},
+						{
+							"answer": "\\{ -{{eval:n^2/100;d}} ; {{eval:n^2/100;d}} \\}",
+							"label": "Deux solutions",
+							"message": "Un nombre négatif n'a pas de racine carrée : il y a une seule solution."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est le nombre positif dont la racine carrée est ${{eval:n/10;d}}$ : c'est le carré de ${{eval:n/10;d}}$.",
+					"$S=\\left\\{{{eval:n^2/100;d}}\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre a pour racine carrée le second membre ? Vérifie en remplaçant."
+		},
+		{
+			"statement": "$$\\sqrt{x}=\\dfrac{ {{p}} }{ {{q}} }$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ \\frac{ {{eval:p^2}} }{ {{eval:q^2}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\frac{ {{eval:p^2}} }{ {{q}} } \\}",
+							"label": "Dénominateur oublié",
+							"message": "Le carré porte sur toute la fraction, dénominateur compris."
+						},
+						{
+							"answer": "\\{ -\\frac{ {{eval:p^2}} }{ {{eval:q^2}} } ; \\frac{ {{eval:p^2}} }{ {{eval:q^2}} } \\}",
+							"label": "Deux solutions",
+							"message": "Un nombre négatif n'a pas de racine carrée : il y a une seule solution."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est le nombre positif dont la racine carrée est $\\dfrac{ {{p}} }{ {{q}} }$ : c'est le carré de $\\dfrac{ {{p}} }{ {{q}} }$.",
+					"$S=\\left\\{\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} }\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre a pour racine carrée le second membre ? Vérifie en remplaçant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\{ 25 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\{ \\sqrt{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la racine carrée du second membre : quel nombre a cette racine carrée ? C'est l'opération inverse."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\{ -25 ; 25 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée : il y a une seule solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\{ 0.49 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\{ 4.9 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le carré : pose la multiplication du nombre par lui-même."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\{ -0.49 ; 0.49 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée : il y a une seule solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\{ \\frac{ 4 }{ 9 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\{ \\frac{ 4 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte sur toute la fraction, dénominateur compris."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\{ -\\frac{ 4 }{ 9 } ; \\frac{ 4 }{ 9 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée : il y a une seule solution."
+			}
+		}
+	]
+}

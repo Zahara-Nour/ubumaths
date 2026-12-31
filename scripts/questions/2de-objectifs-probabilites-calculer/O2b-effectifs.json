@@ -1,0 +1,387 @@
+{
+	"id": "5931c17a-fc27-4d12-8fe6-f181bb721b56",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "2-500"
+	},
+	"title": "Calculer une probabilité quand les issues ont la même chance : cas 2",
+	"description": "Des effectifs sont donnés, le total est à calculer.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un sac contient ${{r}}$ jetons rouges, ${{v}}$ jetons verts et ${{b}}$ jetons bleus. On tire un jeton au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de tirer un jeton rouge est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..12"
+				},
+				{
+					"name": "v",
+					"expression": "3..12"
+				},
+				{
+					"name": "b",
+					"expression": "3..12"
+				}
+			],
+			"conditions": ["3*r != r+v+b", "3*r != v+b", "gcd(r,r+v+b) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r/(r+v+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/(v+b)}}",
+							"label": "Divisé par les autres",
+							"message": "Tu as divisé par le nombre des autres issues : divise par le nombre total d'issues."
+						},
+						{
+							"answer": "1/3",
+							"label": "Une couleur sur trois",
+							"message": "Les trois couleurs n'ont pas la même chance : elles n'ont pas le même nombre de jetons."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Effectif donné",
+							"message": "Tu as donné le nombre d'issues qui conviennent : divise-le par le nombre total d'issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{r}}+{{v}}+{{b}}={{eval:r+v+b}}$ jetons, dont ${{r}}$ rouges.",
+					"La probabilité est $\\dfrac{ {{r}} }{ {{eval:r+v+b}} }={{eval:r/(r+v+b)}}$."
+				]
+			},
+			"hint": "Compte les issues qui conviennent, puis toutes les issues possibles."
+		},
+		{
+			"statement": "Le tableau donne le nombre d'adhérents d'un club selon leur activité.\n\n| Activité | Adhérents |\n| --- | --- |\n| Judo | ${{a}}$ |\n| Danse | ${{b}}$ |\n| Escalade | ${{c}}$ |\n| Natation | ${{d}}$ |\n\nOn choisit un adhérent au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il fasse du judo ou de la danse est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..45"
+				},
+				{
+					"name": "b",
+					"expression": "10..45"
+				},
+				{
+					"name": "c",
+					"expression": "10..45"
+				},
+				{
+					"name": "d",
+					"expression": "10..45"
+				}
+			],
+			"conditions": [
+				"a+b != c+d",
+				"2*(a+b) != c+d",
+				"b != a",
+				"2*a != a+b+c+d",
+				"gcd(a+b,a+b+c+d) > 4"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b)/(a+b+c+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/(c+d)}}",
+							"label": "Divisé par les autres",
+							"message": "Tu as divisé par le nombre des autres issues : divise par le nombre total d'issues."
+						},
+						{
+							"answer": "{{eval:a/(a+b+c+d)}}",
+							"label": "Une seule activité",
+							"message": "Tu as compté seulement le judo : ajoute les adhérents qui font de la danse."
+						},
+						{
+							"answer": "1/2",
+							"label": "Deux activités sur quatre",
+							"message": "Les quatre activités n'ont pas le même nombre d'adhérents : compte les personnes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{a}}+{{b}}+{{c}}+{{d}}={{eval:a+b+c+d}}$ adhérents, dont ${{a}}+{{b}}={{eval:a+b}}$ au judo ou à la danse.",
+					"La probabilité est $\\dfrac{ {{eval:a+b}} }{ {{eval:a+b+c+d}} }={{eval:(a+b)/(a+b+c+d)}}$."
+				]
+			},
+			"hint": "Compte les issues qui conviennent, puis toutes les issues possibles."
+		},
+		{
+			"statement": "Une tombola a vendu tous ses billets : ${{g}}$ gagnent un gros lot, ${{p}}$ gagnent un petit lot, et les ${{q}}$ autres ne gagnent rien. On prend un billet au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il soit gagnant est $?$.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "1..5"
+				},
+				{
+					"name": "p",
+					"expression": "10..45"
+				},
+				{
+					"name": "q",
+					"expression": "100..250"
+				}
+			],
+			"conditions": ["gcd(g+p,g+p+q) > 4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(g+p)/(g+p+q)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(g+p)/q}}",
+							"label": "Divisé par les perdants",
+							"message": "Tu as divisé par le nombre des autres issues : divise par le nombre total d'issues."
+						},
+						{
+							"answer": "{{eval:p/(g+p+q)}}",
+							"label": "Gros lots oubliés",
+							"message": "Un billet qui gagne un gros lot est aussi gagnant."
+						},
+						{
+							"answer": "{{eval:q/(g+p+q)}}",
+							"label": "Perdants comptés",
+							"message": "C'est la probabilité que le billet ne gagne rien."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{g}}+{{p}}+{{q}}={{eval:g+p+q}}$ billets, dont ${{g}}+{{p}}={{eval:g+p}}$ gagnants.",
+					"La probabilité est $\\dfrac{ {{eval:g+p}} }{ {{eval:g+p+q}} }={{eval:(g+p)/(g+p+q)}}$."
+				]
+			},
+			"hint": "Compte les issues qui conviennent, puis toutes les issues possibles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"v": "5",
+				"b": "4"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"v": "5",
+				"b": "4"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par les autres",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"v": "5",
+				"b": "4"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre des autres issues : divise par le nombre total d'issues."
+			}
+		},
+		{
+			"description": "Une couleur sur trois",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"v": "5",
+				"b": "4"
+			},
+			"answers": ["1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois couleurs n'ont pas la même chance : elles n'ont pas le même nombre de jetons."
+			}
+		},
+		{
+			"description": "Effectif donné",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"v": "5",
+				"b": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre d'issues qui conviennent : divise-le par le nombre total d'issues."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "25",
+				"c": "40",
+				"d": "15"
+			},
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "25",
+				"c": "40",
+				"d": "15"
+			},
+			"answers": ["0{,}45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par les autres",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "25",
+				"c": "40",
+				"d": "15"
+			},
+			"answers": ["\\frac{9}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre des autres issues : divise par le nombre total d'issues."
+			}
+		},
+		{
+			"description": "Une seule activité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "25",
+				"c": "40",
+				"d": "15"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement le judo : ajoute les adhérents qui font de la danse."
+			}
+		},
+		{
+			"description": "Deux activités sur quatre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "25",
+				"c": "40",
+				"d": "15"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les quatre activités n'ont pas le même nombre d'adhérents : compte les personnes."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"g": "5",
+				"p": "25",
+				"q": "120"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"g": "5",
+				"p": "25",
+				"q": "120"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par les perdants",
+			"variationIndex": 2,
+			"variables": {
+				"g": "5",
+				"p": "25",
+				"q": "120"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre des autres issues : divise par le nombre total d'issues."
+			}
+		},
+		{
+			"description": "Gros lots oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"g": "5",
+				"p": "25",
+				"q": "120"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un billet qui gagne un gros lot est aussi gagnant."
+			}
+		},
+		{
+			"description": "Perdants comptés",
+			"variationIndex": 2,
+			"variables": {
+				"g": "5",
+				"p": "25",
+				"q": "120"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que le billet ne gagne rien."
+			}
+		}
+	]
+}

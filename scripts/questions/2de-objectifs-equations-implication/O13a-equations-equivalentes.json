@@ -1,0 +1,229 @@
+{
+	"id": "49868737-304f-411e-8c87-bd2d4670f996",
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-409"
+	},
+	"title": "Reconnaître des équations équivalentes",
+	"description": "Mêmes solutions, ou une solution de trop.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les équations équivalentes à l'équation ${{a}}x{{b;+}}=0$.\n\n```choix\nplusieurs: oui\n- ${{a}}x={{eval:-b}}$\n- ${{eval:k*a}}x{{eval:k*b;+}}=0$\n- ${{a}}x={{b}}$\n- $x^2={{eval:r^2}}$\n- $x({{a}}x{{b;+}})=0$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-a*r"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Cette équation n'a pas la même solution : vérifie l'opération faite sur les deux membres."
+						},
+						{
+							"answer": "3",
+							"label": "Solution en trop",
+							"message": "Cette équation a une autre solution, que la première n'a pas."
+						},
+						{
+							"answer": "4",
+							"label": "Solution en trop",
+							"message": "Cette équation a une autre solution, que la première n'a pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{b;+}}=0$ a une seule solution : ${{r}}$.",
+					"${{a}}x={{eval:-b}}$ et ${{eval:k*a}}x{{eval:k*b;+}}=0$ ont pour seule solution ${{r}}$ : elles sont équivalentes à la première.",
+					"${{a}}x={{b}}$ a pour solution ${{eval:-r}}$ ; $x^2={{eval:r^2}}$ a aussi ${{eval:-r}}$ pour solution ; $x({{a}}x{{b;+}})=0$ a aussi $0$ pour solution."
+				]
+			},
+			"hint": "Deux équations équivalentes ont exactement les mêmes solutions."
+		},
+		{
+			"statement": "Coche les équations équivalentes à l'équation ${{a}}x{{b;+}}={{c}}x{{d;+}}$.\n\n```choix\nplusieurs: oui\n- ${{eval:a-c}}x={{eval:d-b}}$\n- ${{a}}x={{c}}x{{eval:d-b;+}}$\n- ${{eval:a+c}}x={{eval:d-b}}$\n- ${{eval:a-c}}x={{eval:d+b}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c+t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["d != b", "d+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Signe du terme en x",
+							"message": "Cette équation n'a pas la même solution : vérifie l'opération faite sur les deux membres."
+						},
+						{
+							"answer": "3",
+							"label": "Signe du nombre",
+							"message": "Cette équation n'a pas la même solution : vérifie l'opération faite sur les deux membres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retire ${{c}}x$ des deux membres, puis on retire ${{b}}$ : ${{eval:a-c}}x={{eval:d-b}}$.",
+					"${{a}}x={{c}}x{{eval:d-b;+}}$ s'obtient en retirant seulement ${{b}}$.",
+					"Les deux autres ont une erreur de signe : elles n'ont pas la même solution."
+				]
+			},
+			"hint": "Deux équations équivalentes ont exactement les mêmes solutions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-3",
+				"k": "2",
+				"b": "6"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-3",
+				"k": "2",
+				"b": "6"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette équation n'a pas la même solution : vérifie l'opération faite sur les deux membres."
+			}
+		},
+		{
+			"description": "Solution en trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-3",
+				"k": "2",
+				"b": "6"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette équation a une autre solution, que la première n'a pas."
+			}
+		},
+		{
+			"description": "Solution en trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-3",
+				"k": "2",
+				"b": "6"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette équation a une autre solution, que la première n'a pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"t": "3",
+				"b": "4",
+				"d": "7",
+				"a": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du terme en x",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"t": "3",
+				"b": "4",
+				"d": "7",
+				"a": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette équation n'a pas la même solution : vérifie l'opération faite sur les deux membres."
+			}
+		},
+		{
+			"description": "Signe du nombre",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"t": "3",
+				"b": "4",
+				"d": "7",
+				"a": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette équation n'a pas la même solution : vérifie l'opération faite sur les deux membres."
+			}
+		}
+	]
+}

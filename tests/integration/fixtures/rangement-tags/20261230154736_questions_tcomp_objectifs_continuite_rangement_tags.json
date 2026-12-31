@@ -1,0 +1,250 @@
+{
+	"migration": "supabase/migrations/20261230154736_questions_tcomp_objectifs_continuite_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "6d2f529b-e575-4751-971d-4942cf67e388",
+			"title": "Interpréter une limite : cas 3",
+			"fichier": "tcomp-objectifs-continuite-limites/O6b-interpreter-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TCOMP-378"]
+		},
+		{
+			"id": "b7b6dbf6-4902-44a1-8afb-63206180a9f7",
+			"title": "Résoudre une inéquation avec des exponentielles : cas 4",
+			"fichier": "tcomp-objectifs-continuite-exponentielle/O10d-inequation-regrouper-avant.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TCOMP-344"]
+		},
+		{
+			"id": "d69a70bd-29e1-403c-829d-4035c7f0183f",
+			"title": "Résoudre une équation avec des exponentielles : cas 5",
+			"fichier": "tcomp-objectifs-continuite-exponentielle/O9e-equation-regrouper-avant.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TCOMP-237"]
+		},
+		{
+			"id": "e0fca33a-488b-461b-8c5d-ec72228bca7f",
+			"title": "Dériver une fonction composée : cas 4",
+			"fichier": "tcomp-objectifs-continuite-deriver/O11a-puissance-d-une-affine.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-341"]
+		},
+		{
+			"id": "13c8934f-085c-4306-a1e8-42e037d85da6",
+			"title": "Dériver une fonction composée : cas 5",
+			"fichier": "tcomp-objectifs-continuite-deriver/O11b-racine-ou-inverse-d-une-affine.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-341"]
+		},
+		{
+			"id": "46cba5f1-d222-45a1-92d7-17017afe7345",
+			"title": "Dériver une fonction composée : cas 6",
+			"fichier": "tcomp-objectifs-continuite-deriver/O13a-carre-d-un-polynome.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-343"]
+		},
+		{
+			"id": "29563570-2234-430c-9375-69e96a524d11",
+			"title": "Dériver une fonction composée : cas 7",
+			"fichier": "tcomp-objectifs-continuite-deriver/O13b-carre-avec-une-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-343"]
+		},
+		{
+			"id": "b43ca658-6d84-42ff-9cbd-4c448b182c6b",
+			"title": "Choisir la formule pour dériver : cas 1",
+			"fichier": "tcomp-objectifs-continuite-deriver/O15a-choisir-f-de-ax-plus-b.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-341"]
+		},
+		{
+			"id": "4f2b560b-ba2a-4649-91bc-03df7dcb4149",
+			"title": "Choisir la formule pour dériver : cas 2",
+			"fichier": "tcomp-objectifs-continuite-deriver/O15b-choisir-exponentielle-de-u.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-228"]
+		},
+		{
+			"id": "bde5e070-4c71-47a6-a181-7666e83b8752",
+			"title": "Choisir la formule pour dériver : cas 3",
+			"fichier": "tcomp-objectifs-continuite-deriver/O15c-choisir-carre-de-u.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-343"]
+		},
+		{
+			"id": "3a566d8e-7dfd-4926-b5ff-93fde03d54cf",
+			"title": "Choisir la formule pour dériver : cas 4",
+			"fichier": "tcomp-objectifs-continuite-deriver/O15d-choisir-produit-ou-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["TCOMP-229"]
+		},
+		{
+			"id": "4313b50a-7379-49b0-8f02-7de9238f11da",
+			"title": "Étudier le signe d'une dérivée : cas 4",
+			"fichier": "tcomp-objectifs-continuite-etudier/O16d-signe-derivee-avec-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TCOMP-231"]
+		},
+		{
+			"id": "35f30b0d-1cc0-4d66-a160-31a601f95463",
+			"title": "Dresser un tableau de variations : cas 4",
+			"fichier": "tcomp-objectifs-continuite-etudier/O17d-tableau-d-une-composee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TCOMP-231"]
+		},
+		{
+			"id": "f22aa1ed-c185-42bf-82d6-8fce2f9107ea",
+			"title": "Dresser un tableau de variations complet : cas 2",
+			"fichier": "tcomp-objectifs-continuite-etudier/O18b-tableau-complet-valeur-interdite.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TCOMP-230"]
+		},
+		{
+			"id": "d69bcac9-fc64-4310-9a24-0210b501d537",
+			"title": "Dresser un tableau de variations complet : cas 3",
+			"fichier": "tcomp-objectifs-continuite-etudier/O18c-tableau-complet-exponentielle-d-un-carre.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TCOMP-230"]
+		},
+		{
+			"id": "95473b17-5424-42a1-9ef0-e64c582bc26f",
+			"title": "Utiliser l'allure d'une courbe de référence : cas 1",
+			"fichier": "tcomp-objectifs-continuite-compter/O21a-nombre-de-solutions-allure.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["TCOMP-232"]
+		},
+		{
+			"id": "25c6b9c7-71c8-459e-af4a-4b6ea150f254",
+			"title": "Utiliser l'allure d'une courbe de référence : cas 2",
+			"fichier": "tcomp-objectifs-continuite-compter/O21b-inequation-allure.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["TCOMP-232"]
+		},
+		{
+			"id": "e957ecbb-065e-45b9-a4b7-22f8e6a13977",
+			"title": "Utiliser l'allure d'une courbe de référence : cas 3",
+			"fichier": "tcomp-objectifs-continuite-compter/O21c-reconnaitre-allure-situation.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["TCOMP-232"]
+		},
+		{
+			"id": "a7073be7-eb81-4b63-af0f-c59378704ad9",
+			"title": "Trouver le nombre de solutions en étudiant une fonction : cas 4",
+			"fichier": "tcomp-objectifs-continuite-compter/O24d-degre-trois-sur-un-intervalle.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TCOMP-233"]
+		},
+		{
+			"id": "b6a1097d-7a3b-46e2-a739-c425ead1ee32",
+			"title": "Trouver le nombre de solutions en étudiant une fonction : cas 5",
+			"fichier": "tcomp-objectifs-continuite-compter/O24e-exponentielle-sur-r.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TCOMP-233"]
+		},
+		{
+			"id": "86506854-d4eb-4c78-a178-6e642f17cd00",
+			"title": "Résoudre une inéquation avec un tableau de variations : cas 1",
+			"fichier": "tcomp-objectifs-continuite-compter/O27a-fonction-monotone.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["TCOMP-234"]
+		},
+		{
+			"id": "1572f358-2995-437e-95b7-21733ed30f09",
+			"title": "Résoudre une inéquation avec un tableau de variations : cas 2",
+			"fichier": "tcomp-objectifs-continuite-compter/O27b-fonction-qui-change-de-sens.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["TCOMP-234"]
+		},
+		{
+			"id": "0709764d-4856-4541-8f9a-48ebbce2fc5f",
+			"title": "Résoudre une inéquation avec un tableau de variations : cas 3",
+			"fichier": "tcomp-objectifs-continuite-compter/O27c-toujours-ou-jamais-vraie.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["TCOMP-234"]
+		},
+		{
+			"id": "35a56bfa-476d-422a-9c1c-7fcc2acbde07",
+			"title": "Calculer l'image d'un nombre par une fonction réciproque : cas 1",
+			"fichier": "tcomp-objectifs-continuite-reciproque/O29a-reciproque-par-expression.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "fonction réciproque",
+			"points": ["TCOMP-223"]
+		},
+		{
+			"id": "78f49fd3-be7f-444f-ad83-1a12b05da610",
+			"title": "Calculer l'image d'un nombre par une fonction réciproque : cas 2",
+			"fichier": "tcomp-objectifs-continuite-reciproque/O29b-reciproque-par-tableau-ou-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "fonction réciproque",
+			"points": ["TCOMP-223"]
+		},
+		{
+			"id": "5673b296-30d4-4770-bebe-4596960814a4",
+			"title": "Reconnaître ou tracer la courbe d'une fonction réciproque : cas 1",
+			"fichier": "tcomp-objectifs-continuite-reciproque/O30a-reconnaitre-la-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "fonction réciproque",
+			"points": ["TCOMP-340"]
+		},
+		{
+			"id": "a617a83e-cfd1-48f3-87c2-49bca16a3aef",
+			"title": "Reconnaître ou tracer la courbe d'une fonction réciproque : cas 2",
+			"fichier": "tcomp-objectifs-continuite-reciproque/O30b-tracer-la-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "fonction réciproque",
+			"points": ["TCOMP-340"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

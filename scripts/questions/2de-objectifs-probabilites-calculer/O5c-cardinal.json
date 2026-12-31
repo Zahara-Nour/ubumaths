@@ -1,0 +1,325 @@
+{
+	"id": "5df90bbe-53e7-4768-8c21-f1d1ac9154f4",
+	"rangement": {
+		"noeud": "Ensembles > Cardinal et produit cartésien > cardinal",
+		"point": "2-207"
+	},
+	"title": "Calculer le nombre d'éléments d'un complémentaire",
+	"description": "Card(Ā) avec Card(E) et Card(A).",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$A$ est une partie d'un ensemble $E$. On sait que $\\mathrm{Card}(E)={{n}}$ et $\\mathrm{Card}(A)={{a}}$.\n\n$\\mathrm{Card}(\\overline{A})=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..90"
+				},
+				{
+					"name": "a",
+					"expression": "6..60"
+				}
+			],
+			"conditions": ["a < n-5", "2*a != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Card(A) recopié",
+							"message": "C'est le nombre d'éléments de A : on demande ceux qui ne sont pas dans A."
+						},
+						{
+							"answer": "{{eval:n+a}}",
+							"label": "Ajouté",
+							"message": "Tu as additionné : le complémentaire ne peut pas avoir plus d'éléments que E."
+						},
+						{
+							"answer": "{{eval:1-a/n}}",
+							"label": "Probabilité au lieu d'un nombre",
+							"message": "On demande un nombre d'éléments, pas une probabilité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overline{A}$ contient les éléments de $E$ qui ne sont pas dans $A$.",
+					"$\\mathrm{Card}(\\overline{A})={{n}}-{{a}}={{eval:n-a}}$."
+				]
+			},
+			"hint": "Chaque élément de $E$ est soit dans $A$, soit dans $\\overline{A}$."
+		},
+		{
+			"statement": "$E$ est l'ensemble des nombres entiers de $1$ à ${{n}}$, et $A$ l'ensemble des multiples de ${{k}}$ qui sont dans $E$.\n\n$\\mathrm{Card}(\\overline{A})=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..9"
+				},
+				{
+					"name": "m",
+					"expression": "3..8"
+				},
+				{
+					"name": "r",
+					"expression": "1..3"
+				},
+				{
+					"name": "n",
+					"expression": "eval:m*k+r"
+				}
+			],
+			"conditions": ["m != k", "k != m+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n-m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Card(A) donné",
+							"message": "C'est le nombre de multiples : on demande les nombres qui n'en sont pas."
+						},
+						{
+							"answer": "{{eval:n-k}}",
+							"label": "Le nombre au lieu de ses multiples",
+							"message": "Retire le nombre de multiples, pas le nombre lui-même."
+						},
+						{
+							"answer": "{{eval:n-m-1}}",
+							"label": "Zéro compté",
+							"message": "Zéro n'est pas dans E : ne le compte pas parmi les multiples."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les multiples de ${{k}}$ dans $E$ vont de ${{k}}$ à ${{eval:m*k}}$ : $\\mathrm{Card}(A)={{m}}$.",
+					"$\\mathrm{Card}(\\overline{A})={{n}}-{{m}}={{eval:n-m}}$."
+				]
+			},
+			"hint": "Chaque élément de $E$ est soit dans $A$, soit dans $\\overline{A}$."
+		},
+		{
+			"statement": "$E$ est l'ensemble des élèves d'un lycée, et $A$ l'ensemble de ceux qui viennent en bus. On sait que $\\mathrm{Card}(A)={{a}}$ et $\\mathrm{Card}(\\overline{A})={{b}}$.\n\n$\\mathrm{Card}(E)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "210..480"
+				},
+				{
+					"name": "b",
+					"expression": "120..390"
+				}
+			],
+			"conditions": ["a != b", "a-b != b", "b-a != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:max(a,b)-min(a,b)}}",
+							"label": "Soustraction",
+							"message": "Tu as soustrait : E réunit les élèves de A et ceux qui ne sont pas dans A."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Card(A) recopié",
+							"message": "Ajoute les élèves qui ne viennent pas en bus."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Complémentaire recopié",
+							"message": "Ajoute les élèves qui viennent en bus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque élève est soit dans $A$, soit dans $\\overline{A}$.",
+					"$\\mathrm{Card}(E)={{a}}+{{b}}={{eval:a+b}}$."
+				]
+			},
+			"hint": "Chaque élément de $E$ est soit dans $A$, soit dans $\\overline{A}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "45",
+				"a": "17"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Card(A) recopié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "45",
+				"a": "17"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'éléments de A : on demande ceux qui ne sont pas dans A."
+			}
+		},
+		{
+			"description": "Ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "45",
+				"a": "17"
+			},
+			"answers": ["62"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : le complémentaire ne peut pas avoir plus d'éléments que E."
+			}
+		},
+		{
+			"description": "Probabilité au lieu d'un nombre",
+			"variationIndex": 0,
+			"variables": {
+				"n": "45",
+				"a": "17"
+			},
+			"answers": ["\\frac{28}{45}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande un nombre d'éléments, pas une probabilité."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"m": "4",
+				"r": "2",
+				"n": "26"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Card(A) donné",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"m": "4",
+				"r": "2",
+				"n": "26"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de multiples : on demande les nombres qui n'en sont pas."
+			}
+		},
+		{
+			"description": "Le nombre au lieu de ses multiples",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"m": "4",
+				"r": "2",
+				"n": "26"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Retire le nombre de multiples, pas le nombre lui-même."
+			}
+		},
+		{
+			"description": "Zéro compté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"m": "4",
+				"r": "2",
+				"n": "26"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Zéro n'est pas dans E : ne le compte pas parmi les multiples."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "320",
+				"b": "210"
+			},
+			"answers": ["530"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"a": "320",
+				"b": "210"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : E réunit les élèves de A et ceux qui ne sont pas dans A."
+			}
+		},
+		{
+			"description": "Card(A) recopié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "320",
+				"b": "210"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les élèves qui ne viennent pas en bus."
+			}
+		},
+		{
+			"description": "Complémentaire recopié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "320",
+				"b": "210"
+			},
+			"answers": ["210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les élèves qui viennent en bus."
+			}
+		}
+	]
+}

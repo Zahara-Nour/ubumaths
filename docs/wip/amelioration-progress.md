@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-20, premier relevé sur nos mesures._
 
 - **État** : PR 1, 2 et 3 en prod ; workflow `web-vitals.yml` réactivé le 2026-12-20, premier relevé #4362 (3 409 mesures, 28 j) : LCP p75 3,1 s, FCP 2,3 s, INP 104 ms, CLS 0,026, TTFB 274 ms ; #2094 (Speed Insights) fermée par le relevé
-- **`NAV`** (temps des changements de page) : #4366 mergée le 2026-12-20, migration appliquée en prod ; en prod au prochain `deploy:prod` (suite : journal `web-vitals-nav-progress.md`)
+- **`NAV`** (temps des changements de page) : #4366 mergée le 2026-12-20, migration appliquée en prod ; en prod depuis la 0.175.0 ; relevé #4947 (2026-12-31) : `NAV` p75 922 ms, vert ; chantier clos (journal `docs/archive/wip/web-vitals-nav-progress.md`)
 - **Prochaine action** : choisir avec David les pages à traiter dans #4362 : `/cours/[token]` (262 mesures, FCP 3,1 s), `/automaths/test` (134, LCP 4,1 s), `/grand-prix/[id]` (LCP 6,0 s), `/dashboard` (LCP 4,8 s), fiche du prof `worksheets/[id]` (INP 852 ms), INP de `/auth/login` et `/auth/register` (~400-500 ms)
 - **En attente de David** : ouvrir le site dans Safari et Firefox pour voir si des lignes arrivent (la table n'enregistre pas le navigateur)
 - **Lié** : écart L213 (Web Vitals par `POST /api/errors/log`, ~5 appels à la base par envoi), lot `erreurs-charge`, autre session
@@ -870,3 +870,22 @@ registre des traitements (`docs/systeme/conformite/registre-traitements.md`) à 
   `releve-web-vitals.test.ts` (script, 16), `env.test.ts` (+4).
 - Docs : `core-web-vitals.md` (réécrite autour de notre table), `surveillance-des-erreurs.md`,
   `environnement-de-dev.md`, registre des traitements T8 (le relevé publié), `.env.example`.
+
+## Piste 6 — `/cours/[token]` lent sur mobile (diagnostic, 2026-12-31)
+
+Choisie par David le 2026-12-31 dans la liste du relevé #4362.
+
+- Mesures, 30 jours, p75 : bureau FCP 1,7 s, TTFB 171 ms (106 mesures) ; **mobile FCP 3,9 s,
+  TTFB 741 ms** (76 mesures). Seul le mobile est lent. Sur mobile, `/auth/login` a un FCP de
+  1,4 s avec la même feuille de style : la page elle-même est en cause, ou ses visiteurs.
+- Répartition du FCP mobile : deux groupes, ~40 mesures entre 0 et 2 s, ~25 entre 3,5 et 5 s ;
+  le TTFB reste toujours sous 2 s. Une partie des visites perd ~3 s **après** la réponse du serveur.
+- Labo (Playwright, iPhone, « Slow 4G » + CPU ×4, cache vide, prod) : `/auth/login` FCP 0,8 s,
+  `/glossaire/nombre` 0,7 s. Feuille bloquante `0.*.css` 349 Ko (50 Ko compressés), polices en
+  `swap` (ne bloquent pas). Le poids du site n'explique pas les 3,9 s.
+- `chiph.re` → `www.chiph.re` : redirection 308, mais le lien du cours est construit sur
+  `page.url.origin` (www) : pas de redirection, sauf si le lien est recopié à la main.
+- Pas encore mesuré : la taille du HTML d'un vrai cours (le rôle MCP en lecture seule ne peut pas
+  appeler `get_class_course_by_share_token`). Hypothèses restantes : HTML lourd d'un gros cours
+  (tous les chapitres rendus en HTML, puis leurs données sérialisées pour le navigateur), navigateur intégré à une appli (ENT, messagerie)
+  qui démarre à froid, téléphones lents.

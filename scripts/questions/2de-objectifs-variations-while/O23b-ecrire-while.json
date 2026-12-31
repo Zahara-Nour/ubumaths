@@ -1,0 +1,57 @@
+{
+	"id": "8802a709-77dc-43f0-b166-6c8aa195b397",
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle non bornée",
+		"point": "2-227"
+	},
+	"title": "Écrire une boucle while : cas 2",
+	"description": "Une grandeur qui diminue : renvoyer sa dernière valeur.",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Un réservoir contient $500$ litres. Chaque jour, on en retire $35$ litres.\n\nÉcris la fonction `reste(s)` qui renvoie le volume du réservoir, en litres, la première fois qu'il est strictement inférieur à `s`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: reste\ndepart: |\n  def reste(s):\n      ...\nsolution: |\n  def reste(s):\n      v = 500\n      while v >= s:\n          v = v - 35\n      return v\nessais: reste(600) ; reste(500) ; reste(465) ; reste(300) ; reste(100)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`v` est le volume du réservoir.",
+					"On continue tant qu'il n'est pas strictement inférieur à `s` : `while v >= s`. À la fin, on renvoie `v`."
+				]
+			},
+			"hint": "Une seule variable suffit : la quantité qui diminue. Tant que le but n'est pas atteint, on continue. Que faut-il renvoyer ?"
+		},
+		{
+			"statement": "On lâche une balle d'une hauteur de $256$ cm. À chaque rebond, elle remonte à la moitié de la hauteur précédente.\n\nÉcris la fonction `hauteur(s)` qui renvoie la première hauteur, en centimètres, inférieure ou égale à `s`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: hauteur\ndepart: |\n  def hauteur(s):\n      ...\nsolution: |\n  def hauteur(s):\n      h = 256\n      while h > s:\n          h = h / 2\n      return h\nessais: hauteur(300) ; hauteur(256) ; hauteur(100) ; hauteur(32) ; hauteur(5)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`h` est la hauteur de la balle.",
+					"On continue tant qu'elle est strictement supérieure à `s` : `while h > s`. À la fin, on renvoie `h`."
+				]
+			},
+			"hint": "Une seule variable suffit : la quantité qui diminue. Tant que le but n'est pas atteint, on continue. Que faut-il renvoyer ?"
+		},
+		{
+			"statement": "On part d'un entier positif `n`. On lui retire $7$ autant de fois que possible, sans jamais obtenir un nombre négatif.\n\nÉcris la fonction `dernier(n)` qui renvoie le dernier nombre obtenu. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: dernier\ndepart: |\n  def dernier(n):\n      ...\nsolution: |\n  def dernier(n):\n      while n >= 7:\n          n = n - 7\n      return n\nessais: dernier(5) ; dernier(7) ; dernier(20) ; dernier(49) ; dernier(100)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On peut encore retirer $7$ tant que `n` est supérieur ou égal à $7$ : `while n >= 7`.",
+					"À la fin, on renvoie `n`."
+				]
+			},
+			"hint": "Une seule variable suffit : la quantité qui diminue. Tant que le but n'est pas atteint, on continue. Que faut-il renvoyer ?"
+		}
+	]
+}

@@ -1,0 +1,253 @@
+{
+	"id": "4f77166a-2d8a-4019-9ffe-a903e0e8e90e",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "2-267"
+	},
+	"title": "Choisir la première étape pour résoudre une équation : cas 5",
+	"description": "Cinq mêmes choix pour tous les cas.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quelle première étape mène le plus vite aux solutions de cette équation ?\n\n$$(x{{a;+}})(x{{b;+}})=x^2{{c;+}}$$\n\n```choix\nmelanger: non\n- Écrire que l'un des facteurs est nul.\n- Chercher les nombres qui ont ce carré.\n- Regrouper les $x$ d'un côté, puis isoler $x$.\n- Tout passer à gauche, puis factoriser.\n- Développer d'abord, puis réduire.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a+b != 0", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Produit nul",
+							"message": "Le membre de droite n'est pas nul : on ne peut pas utiliser cette règle."
+						},
+						{
+							"answer": "1",
+							"label": "Carré",
+							"message": "Le membre de droite dépend de $x$ : ce n'est pas un carré égal à un nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Premier degré",
+							"message": "Il faut d'abord développer pour voir que les $x^2$ s'éliminent."
+						},
+						{
+							"answer": "3",
+							"label": "Factoriser",
+							"message": "Les deux membres n'ont pas de facteur commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En développant, on obtient $x^2$ dans les deux membres : il s'élimine.",
+					"La première étape : développer d'abord, puis réduire."
+				]
+			},
+			"hint": "Y a-t-il un carré, un produit, un facteur commun ? À quoi le membre de droite est-il égal ?"
+		},
+		{
+			"statement": "Quelle première étape mène le plus vite aux solutions de cette équation ?\n\n$$(x{{a;+}})^2=x^2{{c;+}}$$\n\n```choix\nmelanger: non\n- Écrire que l'un des facteurs est nul.\n- Chercher les nombres qui ont ce carré.\n- Regrouper les $x$ d'un côté, puis isoler $x$.\n- Tout passer à gauche, puis factoriser.\n- Développer d'abord, puis réduire.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2|3|5|6|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Produit nul",
+							"message": "Le membre de droite n'est pas nul : on ne peut pas utiliser cette règle."
+						},
+						{
+							"answer": "1",
+							"label": "Carré",
+							"message": "Le membre de droite dépend de $x$ : ce n'est pas un carré égal à un nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Premier degré",
+							"message": "Il faut d'abord développer pour voir que les $x^2$ s'éliminent."
+						},
+						{
+							"answer": "3",
+							"label": "Factoriser",
+							"message": "Les deux membres n'ont pas de facteur commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En développant, on obtient $x^2$ dans les deux membres : il s'élimine.",
+					"La première étape : développer d'abord, puis réduire."
+				]
+			},
+			"hint": "Y a-t-il un carré, un produit, un facteur commun ? À quoi le membre de droite est-il égal ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit nul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite n'est pas nul : on ne peut pas utiliser cette règle."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite dépend de $x$ : ce n'est pas un carré égal à un nombre."
+			}
+		},
+		{
+			"description": "Premier degré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut d'abord développer pour voir que les $x^2$ s'éliminent."
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux membres n'ont pas de facteur commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "8"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite n'est pas nul : on ne peut pas utiliser cette règle."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite dépend de $x$ : ce n'est pas un carré égal à un nombre."
+			}
+		},
+		{
+			"description": "Premier degré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut d'abord développer pour voir que les $x^2$ s'éliminent."
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux membres n'ont pas de facteur commun."
+			}
+		}
+	]
+}

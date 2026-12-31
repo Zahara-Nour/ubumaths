@@ -55,7 +55,8 @@
 							"label": "F(p) oublié",
 							"message": "Retranche aussi la valeur de la primitive en ${{p}}$ : elle n'est pas nulle."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -109,7 +110,8 @@
 							"label": "F(p) oublié",
 							"message": "Retranche aussi la valeur de la primitive en ${{p}}$ : elle n'est pas nulle."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -205,6 +207,19 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Retranche aussi la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"q": "4",
+				"r": "2"
+			},
+			"answers": ["4{,}5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

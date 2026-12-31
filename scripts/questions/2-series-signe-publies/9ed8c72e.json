@@ -74,7 +74,8 @@
 							"message": "Tu as annulé le numérateur : la valeur interdite est celle qui annule le dénominateur.",
 							"label": "Racine du numérateur"
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"answerKind": "intervalles",
@@ -141,7 +142,8 @@
 							"message": "La valeur interdite n'est pas toujours $0$ : c'est la valeur qui annule le dénominateur.",
 							"label": "Valeur interdite 0"
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"answerKind": "intervalles",
@@ -211,7 +213,8 @@
 							"message": "Tu as annulé le numérateur : la valeur interdite est celle qui annule le dénominateur.",
 							"label": "Racine de l’autre facteur"
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"answerKind": "intervalles",
@@ -370,7 +373,8 @@
 							"message": "Tu as inversé le quotient : on divise l'opposé du terme constant par le coefficient de $x$, pas l'inverse.",
 							"label": "Quotient inversé"
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"answerKind": "intervalles",
@@ -1287,6 +1291,22 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as inversé le quotient : on divise l'opposé du terme constant par le coefficient de $x$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"a": "5",
+				"b": "9",
+				"c": "2",
+				"d": "3",
+				"k": "4"
+			},
+			"answers": ["-1{,}5", "\\varnothing"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

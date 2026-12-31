@@ -1,0 +1,303 @@
+{
+	"id": "16f66c86-28c9-493f-88ba-b47f1b6c1b59",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-315"
+	},
+	"title": "Probabilité par la formule de la densité : cas 1",
+	"description": "P(X ≤ t) ou P(X ≥ t) par une intégrale.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ 3x^2 }{ {{eval:b^3}} }$.\n\nDonne la valeur exacte. $P(X\\leqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "t",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["t < b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t^3/b^3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*t^2/b^3}}",
+							"label": "Valeur de la densité",
+							"message": "Tu as calculé $f({{t}})$ : une probabilité est une aire, il faut intégrer la densité."
+						},
+						{
+							"answer": "{{eval:1-t^3/b^3}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "{{eval:t^3/(3*b^3)}}",
+							"label": "Primitive",
+							"message": "Une primitive de $3x^2$ est $x^3$ : le coefficient $3$ s'est perdu."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\leqslant {{t}})=\\displaystyle\\int_{ 0 }^{ {{t}} }\\dfrac{ 3x^2 }{ {{eval:b^3}} }\\,\\mathrm{d}x$",
+					"$=\\left[\\dfrac{ x^3 }{ {{eval:b^3}} }\\right]_{ 0 }^{ {{t}} }={{eval:t^3/b^3}}$"
+				]
+			},
+			"hint": "Une probabilité est une intégrale de la densité. Quelles sont les bornes ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{b}}]$ par $f(x)=\\dfrac{ 2x }{ {{eval:b^2}} }$.\n\nDonne la valeur exacte. $P(X\\geqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5|7|9"
+				},
+				{
+					"name": "t",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["t < b", "(2*t/b^2) != (t^2/b^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t^2/b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*t/b^2}}",
+							"label": "Valeur de la densité",
+							"message": "Tu as calculé $f({{t}})$ : une probabilité est une aire, il faut intégrer la densité."
+						},
+						{
+							"answer": "{{eval:t^2/b^2}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "{{eval:1-t/b}}",
+							"label": "Proportionnalité",
+							"message": "La densité n'est pas constante : la probabilité n'est pas proportionnelle à la longueur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\geqslant {{t}})=\\displaystyle\\int_{ {{t}} }^{ {{b}} }\\dfrac{ 2x }{ {{eval:b^2}} }\\,\\mathrm{d}x$",
+					"$=\\left[\\dfrac{ x^2 }{ {{eval:b^2}} }\\right]_{ {{t}} }^{ {{b}} }=1-\\dfrac{ {{eval:t^2}} }{ {{eval:b^2}} }={{eval:1-t^2/b^2}}$"
+				]
+			},
+			"hint": "Une probabilité est une intégrale de la densité. Quelles sont les bornes ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[-1\\,;1]$ par $f(x)=\\dfrac{3}{4}(1-x^2)$.\n\nDonne la valeur exacte. $P\\left(X\\leqslant \\dfrac{ 1 }{ {{q}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/2+3/(4*q)-1/(4*q^3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3/4*(1-1/q^2)}}",
+							"label": "Valeur de la densité",
+							"message": "Tu as calculé $f(\\dfrac{ 1 }{ {{q}} })$ : une probabilité est une aire, il faut intégrer la densité."
+						},
+						{
+							"answer": "{{eval:1/2-3/(4*q)+1/(4*q^3)}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "{{eval:3/(4*q)-1/(4*q^3)}}",
+							"label": "Depuis 0",
+							"message": "$X$ prend ses valeurs à partir de $-1$ : l'intégrale part de $-1$, pas de $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $f$ est $F(x)=\\dfrac{3}{4}x-\\dfrac{x^3}{4}$",
+					"$F(-1)=-\\dfrac{1}{2}$",
+					"$F\\left(\\dfrac{ 1 }{ {{q}} }\\right)={{eval:3/(4*q)-1/(4*q^3)}}$",
+					"La probabilité est la différence : ${{eval:3/(4*q)-1/(4*q^3)}}+\\dfrac{1}{2}={{eval:1/2+3/(4*q)-1/(4*q^3)}}$"
+				]
+			},
+			"hint": "Une probabilité est une intégrale de la densité. Quelles sont les bornes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["\\frac{1}{64}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de la densité",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["\\frac{3}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $f\\left( 1 \\right)$ : une probabilité est une aire, il faut intégrer la densité."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["\\frac{63}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Primitive",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["\\frac{1}{192}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $3 x^2$ est $x^3$ : le coefficient $3$ s'est perdu."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"t": "1"
+			},
+			"answers": ["\\frac{24}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de la densité",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"t": "1"
+			},
+			"answers": ["\\frac{2}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $f\\left( 1 \\right)$ : une probabilité est une aire, il faut intégrer la densité."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"t": "1"
+			},
+			"answers": ["\\frac{1}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"t": "1"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La densité n'est pas constante : la probabilité n'est pas proportionnelle à la longueur."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2"
+			},
+			"answers": ["\\frac{27}{32}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de la densité",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2"
+			},
+			"answers": ["\\frac{9}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $f\\left( \\dfrac{1}{2} \\right)$ : une probabilité est une aire, il faut intégrer la densité."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2"
+			},
+			"answers": ["\\frac{5}{32}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Depuis 0",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2"
+			},
+			"answers": ["\\frac{11}{32}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ prend ses valeurs à partir de $-1$ : l'intégrale part de $-1$, pas de $0$."
+			}
+		}
+	]
+}

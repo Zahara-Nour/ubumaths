@@ -13,6 +13,7 @@
 	"shared": {
 		"cleanCoefficients": true
 	},
+	"options": {},
 	"variations": [
 		{
 			"statement": "La fonction $f$ est affine sur $\\left[{{a}}\\,;{{eval:a+L}}\\right]$. Voici sa courbe dans un repère orthonormé.\n\n```courbe\nx: {{eval:a-1}} ; {{eval:a+L+1}}\ny: -1 ; 8\ngrille: 1 ; 1\nf(x) = {{p}}+({{q}}-{{p}})*(x-({{a}}))/{{L}} sur [{{a}} ; {{eval:a+L}}]   bleu   nom=C_f\naire: f ; {{a}} ; {{eval:a+L}}\ntaille: moyenne\ndescription: Segment oblique au-dessus de l'axe des abscisses, du point ({{a}} ; {{p}}) au point ({{eval:a+L}} ; {{q}}), domaine colorié sous le segment.\n```\n\n$\\displaystyle\\int_{ {{a}} }^{ {{eval:a+L}} }f(x)\\,\\mathrm{d}x=?$",
@@ -54,7 +55,8 @@
 							"label": "Oubli du ½",
 							"message": "L'aire d'un trapèze est la somme des deux bases fois la hauteur, **divisée par 2**."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -109,7 +111,8 @@
 							"label": "Oubli du ½",
 							"message": "L'aire d'un trapèze est la somme des deux bases fois la hauteur, **divisée par 2**."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -242,6 +245,20 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "L'aire d'un trapèze est la somme des deux bases fois la hauteur, **divisée par 2**."
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"L": "3",
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["10,5"],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

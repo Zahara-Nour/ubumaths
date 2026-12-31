@@ -1,0 +1,485 @@
+{
+	"id": "4642029c-51ad-4999-be1d-89e927e29ed7",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-450"
+	},
+	"title": "Résoudre une inéquation en factorisant : cas 2",
+	"description": "Une parenthèse en facteur.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$(x{{eval:-q;+}})(x{{eval:k-p;+}})>{{k}}(x{{eval:-q;+}})$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0", "k-p != 0", "k-q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}[\\cup ]{{q}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{p}};+\\infty[",
+							"label": "Division par la parenthèse",
+							"message": "Tu as divisé par la parenthèse sans connaître son signe : passe tout d'un côté et factorise."
+						},
+						{
+							"answer": "]{{p}};{{q}}[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}]\\cup [{{q}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $(x{{eval:-q;+}})(x{{eval:k-p;+}})-{{k}}(x{{eval:-q;+}})>0$.",
+					"La parenthèse $x{{eval:-q;+}}$ est en facteur : $(x{{eval:-q;+}})[(x{{eval:k-p;+}})-{{k}}]>0$, soit $(x{{eval:-q;+}})(x{{eval:-(p);+}})>0$.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```",
+					"On lit où $f(x)$ est positif : $S=\\left]-\\infty\\,;{{p}}\\right[\\cup \\left]{{q}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		},
+		{
+			"statement": "$$(x{{eval:-p;+}})(x{{eval:k-q;+}})<{{k}}(x{{eval:-p;+}})$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0", "k-p != 0", "k-q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{p}};{{q}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{q}}[",
+							"label": "Division par la parenthèse",
+							"message": "Tu as divisé par la parenthèse sans connaître son signe : passe tout d'un côté et factorise."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[\\cup ]{{q}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "[{{p}};{{q}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $(x{{eval:-p;+}})(x{{eval:k-q;+}})-{{k}}(x{{eval:-p;+}})<0$.",
+					"La parenthèse $x{{eval:-p;+}}$ est en facteur : $(x{{eval:-p;+}})[(x{{eval:k-q;+}})-{{k}}]<0$, soit $(x{{eval:-p;+}})(x{{eval:-(q);+}})<0$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```",
+					"On lit où $f(x)$ est négatif : $S=\\left]{{p}}\\,;{{q}}\\right[$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		},
+		{
+			"statement": "$$(x{{eval:-p;+}})(x{{eval:k-q;+}})\\geqslant {{k}}(x{{eval:-p;+}})$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0", "k-p != 0", "k-q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}]\\cup [{{q}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[{{q}};+\\infty[",
+							"label": "Division par la parenthèse",
+							"message": "Tu as divisé par la parenthèse sans connaître son signe : passe tout d'un côté et factorise."
+						},
+						{
+							"answer": "[{{p}};{{q}}]",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[\\cup ]{{q}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $(x{{eval:-p;+}})(x{{eval:k-q;+}})-{{k}}(x{{eval:-p;+}})\\geqslant 0$.",
+					"La parenthèse $x{{eval:-p;+}}$ est en facteur : $(x{{eval:-p;+}})[(x{{eval:k-q;+}})-{{k}}]\\geqslant 0$, soit $(x{{eval:-p;+}})(x{{eval:-(q);+}})\\geqslant 0$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```",
+					"On lit où $f(x)$ est positif ou nul : $S=\\left]-\\infty\\,;{{p}}\\right]\\cup \\left[{{q}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		},
+		{
+			"statement": "$$(x{{eval:-q;+}})(x{{eval:k-p;+}})\\leqslant {{k}}(x{{eval:-q;+}})$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0", "k-p != 0", "k-q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{p}};{{q}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}]",
+							"label": "Division par la parenthèse",
+							"message": "Tu as divisé par la parenthèse sans connaître son signe : passe tout d'un côté et factorise."
+						},
+						{
+							"answer": "]-\\infty;{{p}}]\\cup [{{q}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]{{p}};{{q}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $(x{{eval:-q;+}})(x{{eval:k-p;+}})-{{k}}(x{{eval:-q;+}})\\leqslant 0$.",
+					"La parenthèse $x{{eval:-q;+}}$ est en facteur : $(x{{eval:-q;+}})[(x{{eval:k-p;+}})-{{k}}]\\leqslant 0$, soit $(x{{eval:-q;+}})(x{{eval:-(p);+}})\\leqslant 0$.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```",
+					"On lit où $f(x)$ est négatif ou nul : $S=\\left[{{p}}\\,;{{q}}\\right]$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la parenthèse sans connaître son signe : passe tout d'un côté et factorise."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-2;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-\\infty;-2]\\cup [1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-2;1["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par la parenthèse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-\\infty;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la parenthèse sans connaître son signe : passe tout d'un côté et factorise."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["[-2;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-\\infty;-2]\\cup [1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par la parenthèse",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["[1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la parenthèse sans connaître son signe : passe tout d'un côté et factorise."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["[-2;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["[-2;1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par la parenthèse",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-\\infty;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la parenthèse sans connaître son signe : passe tout d'un côté et factorise."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-\\infty;-2]\\cup [1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "3",
+				"k": "4",
+				"q": "1"
+			},
+			"answers": ["]-2;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		}
+	]
+}

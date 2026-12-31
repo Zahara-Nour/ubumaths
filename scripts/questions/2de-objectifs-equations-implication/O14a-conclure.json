@@ -1,0 +1,277 @@
+{
+	"id": "d9e3759a-c2d3-45d6-b668-522893803e8a",
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-410"
+	},
+	"title": "Dire ce qu'on peut conclure : cas 1",
+	"description": "L'implication permet de conclure.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que cette phrase est vraie :\n\n« Si le voyant est rouge, alors la machine est arrêtée. »\n\nOn sait aussi que le voyant est rouge. La proposition « la machine est arrêtée » est donc :\n\n```choix\nmelanger: non\n- vraie.\n- fausse.\n- vraie ou fausse : on ne peut pas savoir.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Fausse",
+							"message": "La condition est remplie, donc la conclusion l'est aussi."
+						},
+						{
+							"answer": "2",
+							"label": "On ne sait pas",
+							"message": "La condition est remplie, donc la conclusion l'est aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est remplie, donc la conclusion l'est aussi.",
+					"La proposition « la machine est arrêtée » est vraie."
+				]
+			},
+			"hint": "Sais-tu si la condition est remplie, ou si la conclusion l'est ? Dans quel sens va la propriété ?"
+		},
+		{
+			"statement": "On sait que cette phrase est vraie :\n\n« Si Zoé a son badge, alors Zoé peut entrer. »\n\nOn sait aussi que Zoé ne peut pas entrer. La proposition « Zoé a son badge » est donc :\n\n```choix\nmelanger: non\n- vraie.\n- fausse.\n- vraie ou fausse : on ne peut pas savoir.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vraie",
+							"message": "Si la condition était remplie, la conclusion serait vraie, ce qui n'est pas le cas."
+						},
+						{
+							"answer": "2",
+							"label": "On ne sait pas",
+							"message": "Si la condition était remplie, la conclusion serait vraie, ce qui n'est pas le cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si la condition était remplie, la conclusion serait vraie, ce qui n'est pas le cas.",
+					"La proposition « Zoé a son badge » est fausse."
+				]
+			},
+			"hint": "Sais-tu si la condition est remplie, ou si la conclusion l'est ? Dans quel sens va la propriété ?"
+		},
+		{
+			"statement": "Soit $x$ un réel. On sait que cette phrase est vraie :\n\n« Si $x>{{g}}$, alors $x>{{b}}$. »\n\nOn sait aussi que $x\\leqslant {{b}}$. La proposition « $x>{{g}}$ » est donc :\n\n```choix\nmelanger: non\n- vraie.\n- fausse.\n- vraie ou fausse : on ne peut pas savoir.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "-5..5"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				},
+				{
+					"name": "g",
+					"expression": "eval:b+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vraie",
+							"message": "Si la condition était remplie, la conclusion serait vraie, ce qui n'est pas le cas."
+						},
+						{
+							"answer": "2",
+							"label": "On ne sait pas",
+							"message": "Si la condition était remplie, la conclusion serait vraie, ce qui n'est pas le cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si la condition était remplie, la conclusion serait vraie, ce qui n'est pas le cas.",
+					"La proposition « $x>{{g}}$ » est fausse."
+				]
+			},
+			"hint": "Sais-tu si la condition est remplie, ou si la conclusion l'est ? Dans quel sens va la propriété ?"
+		},
+		{
+			"statement": "Soit $ABCD$ un quadrilatère. On sait que cette phrase est vraie :\n\n« Si $ABCD$ est un carré, alors $ABCD$ est un losange. »\n\nOn sait aussi que $ABCD$ est un carré. La proposition « $ABCD$ est un losange » est donc :\n\n```choix\nmelanger: non\n- vraie.\n- fausse.\n- vraie ou fausse : on ne peut pas savoir.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Fausse",
+							"message": "La condition est remplie, donc la conclusion l'est aussi."
+						},
+						{
+							"answer": "2",
+							"label": "On ne sait pas",
+							"message": "La condition est remplie, donc la conclusion l'est aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est remplie, donc la conclusion l'est aussi.",
+					"La proposition « $ABCD$ est un losange » est vraie."
+				]
+			},
+			"hint": "Sais-tu si la condition est remplie, ou si la conclusion l'est ? Dans quel sens va la propriété ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fausse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est remplie, donc la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "On ne sait pas",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est remplie, donc la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vraie",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si la condition était remplie, la conclusion serait vraie, ce qui n'est pas le cas."
+			}
+		},
+		{
+			"description": "On ne sait pas",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si la condition était remplie, la conclusion serait vraie, ce qui n'est pas le cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vraie",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si la condition était remplie, la conclusion serait vraie, ce qui n'est pas le cas."
+			}
+		},
+		{
+			"description": "On ne sait pas",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si la condition était remplie, la conclusion serait vraie, ce qui n'est pas le cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fausse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est remplie, donc la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "On ne sait pas",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est remplie, donc la conclusion l'est aussi."
+			}
+		}
+	]
+}

@@ -1,0 +1,227 @@
+{
+	"id": "ae5d0e22-5803-47f1-866a-04db878357e6",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-312"
+	},
+	"title": "Trouver le paramètre à partir d'une probabilité : cas 2",
+	"description": "La probabilité de durer moins de t est donnée.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La durée de vie $X$ d'un appareil, en années, suit une loi exponentielle. La probabilité que l'appareil tombe en panne **avant** ${{t}}$ ans est ${{eval:p/100;d}}$.\n\nArrondis au millième. Le paramètre de cette loi est $\\lambda\\approx ?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "15..65"
+				}
+			],
+			"conditions": ["p != 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-ln(1-p/100)/t;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(ln(1-p/100)/t))/1000}}",
+							"label": "Signe",
+							"message": "Le paramètre est positif : le logarithme d'un nombre plus petit que $1$ est négatif, ne perds pas le signe moins."
+						},
+						{
+							"answer": "{{eval:round(1000*(-ln(1-(1-p/100))/t))/1000}}",
+							"label": "Contraire",
+							"message": "Relis la phrase : la probabilité donnée est celle de $X\\leqslant {{t}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*(-ln(1-p/100)*t))/1000}}",
+							"label": "Multiplié par t",
+							"message": "On divise par ${{t}}$, on ne multiplie pas."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\leqslant {{t}})=1-\\mathrm{e}^{-{{t}}\\lambda}={{eval:p/100;d}}$",
+					"Donc $\\mathrm{e}^{-{{t}}\\lambda}={{eval:1-p/100;d}}$",
+					"$-{{t}}\\lambda=\\ln({{eval:1-p/100;d}})$",
+					"$\\lambda=-\\dfrac{ \\ln({{eval:1-p/100;d}}) }{ {{t}} }\\approx{{eval:-ln(1-p/100)/t;a3}}$"
+				]
+			},
+			"hint": "Écris la probabilité donnée en fonction de $\\lambda$, puis résous l'équation à l'aide du logarithme."
+		},
+		{
+			"statement": "La durée $X$ d'un appel, en minutes, suit une loi exponentielle. La probabilité qu'un appel dure **moins de** ${{t}}$ minutes est ${{eval:p/100;d}}$.\n\nArrondis au millième. Le paramètre de cette loi est $\\lambda\\approx ?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "35..85"
+				}
+			],
+			"conditions": ["p != 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-ln(1-p/100)/t;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(ln(1-p/100)/t))/1000}}",
+							"label": "Signe",
+							"message": "Le paramètre est positif : le logarithme d'un nombre plus petit que $1$ est négatif, ne perds pas le signe moins."
+						},
+						{
+							"answer": "{{eval:round(1000*(-ln(1-(1-p/100))/t))/1000}}",
+							"label": "Contraire",
+							"message": "Relis la phrase : la probabilité donnée est celle de $X\\leqslant {{t}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*(-ln(1-p/100)*t))/1000}}",
+							"label": "Multiplié par t",
+							"message": "On divise par ${{t}}$, on ne multiplie pas."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\leqslant {{t}})=1-\\mathrm{e}^{-{{t}}\\lambda}={{eval:p/100;d}}$",
+					"Donc $\\mathrm{e}^{-{{t}}\\lambda}={{eval:1-p/100;d}}$",
+					"$-{{t}}\\lambda=\\ln({{eval:1-p/100;d}})$",
+					"$\\lambda=-\\dfrac{ \\ln({{eval:1-p/100;d}}) }{ {{t}} }\\approx{{eval:-ln(1-p/100)/t;a3}}$"
+				]
+			},
+			"hint": "Écris la probabilité donnée en fonction de $\\lambda$, puis résous l'équation à l'aide du logarithme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"p": "64"
+			},
+			"answers": ["0{,}204"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"p": "64"
+			},
+			"answers": ["-0{,}204"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le paramètre est positif : le logarithme d'un nombre plus petit que $1$ est négatif, ne perds pas le signe moins."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"p": "64"
+			},
+			"answers": ["0{,}089"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : la probabilité donnée est celle de $X\\leqslant 5$."
+			}
+		},
+		{
+			"description": "Multiplié par t",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"p": "64"
+			},
+			"answers": ["5{,}108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par $5$, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5",
+				"p": "47"
+			},
+			"answers": ["0{,}127"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5",
+				"p": "47"
+			},
+			"answers": ["-0{,}127"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le paramètre est positif : le logarithme d'un nombre plus petit que $1$ est négatif, ne perds pas le signe moins."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5",
+				"p": "47"
+			},
+			"answers": ["0{,}151"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : la probabilité donnée est celle de $X\\leqslant 5$."
+			}
+		},
+		{
+			"description": "Multiplié par t",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5",
+				"p": "47"
+			},
+			"answers": ["3{,}174"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par $5$, on ne multiplie pas."
+			}
+		}
+	]
+}

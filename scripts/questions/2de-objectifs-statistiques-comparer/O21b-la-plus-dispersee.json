@@ -1,0 +1,326 @@
+{
+	"id": "84ed89ff-3d45-4b9b-9cd8-616e33816289",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-483"
+	},
+	"title": "Comparer deux séries avec la médiane et l'écart interquartile : cas 1",
+	"description": "Calculer les écarts, puis trouver la série la plus dispersée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici les quartiles des durées d'attente, en minutes, dans deux gares.\n\n| Série | $Q_1$ | $Q_3$ |\n| --- | --- | --- |\n| la gare A | ${{eval:(1-w)*p+w*q}}$ | ${{eval:(1-w)*t+w*z}}$ |\n| la gare B | ${{eval:w*p+(1-w)*q}}$ | ${{eval:w*t+(1-w)*z}}$ |\n\nÉcart interquartile pour la gare A : $?$.\n\nÉcart interquartile pour la gare B : $?$.\n\nLes durées sont les plus dispersées dans :\n\n```choix\nmelanger: non\n- la gare A\n- la gare B\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "p",
+					"expression": "10..30"
+				},
+				{
+					"name": "g",
+					"expression": "14..24"
+				},
+				{
+					"name": "y",
+					"expression": "6..12"
+				},
+				{
+					"name": "s",
+					"expression": "3..9"
+				},
+				{
+					"name": "t",
+					"expression": "eval:p+g"
+				},
+				{
+					"name": "q",
+					"expression": "eval:t+s-y"
+				},
+				{
+					"name": "z",
+					"expression": "eval:t+s"
+				}
+			],
+			"conditions": ["q > p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((1-w)*g+w*y)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-w)*(p+t)+w*(q+z)}}",
+							"label": "Somme",
+							"message": "Tu as additionné les quartiles : l'écart est leur différence."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(w*g+(1-w)*y)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:w*(p+t)+(1-w)*(q+z)}}",
+							"label": "Somme",
+							"message": "Tu as additionné les quartiles : l'écart est leur différence."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-w}}",
+							"label": "Plus grand quartile",
+							"message": "Tu as pris l'autre série : la plus dispersée est celle du plus grand écart interquartile, pas du plus grand quartile."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"la gare A : ${{eval:(1-w)*t+w*z}}-{{eval:(1-w)*p+w*q}}={{eval:((1-w)*g+w*y)}}$.",
+					"la gare B : ${{eval:w*t+(1-w)*z}}-{{eval:w*p+(1-w)*q}}={{eval:(w*g+(1-w)*y)}}$.",
+					"La série la plus dispersée est celle du plus grand écart interquartile : {{if:w==0|la gare A|la gare B}}."
+				]
+			},
+			"hint": "L'écart interquartile est la distance entre les deux quartiles."
+		},
+		{
+			"statement": "Voici les quartiles des âges, en années, des adhérents de deux clubs.\n\n| Série | $Q_1$ | $Q_3$ |\n| --- | --- | --- |\n| le club A | ${{eval:(1-w)*p+w*q}}$ | ${{eval:(1-w)*t+w*z}}$ |\n| le club B | ${{eval:w*p+(1-w)*q}}$ | ${{eval:w*t+(1-w)*z}}$ |\n\nÉcart interquartile pour le club A : $?$.\n\nÉcart interquartile pour le club B : $?$.\n\nLes âges sont les plus dispersés dans :\n\n```choix\nmelanger: non\n- le club A\n- le club B\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "p",
+					"expression": "10..30"
+				},
+				{
+					"name": "g",
+					"expression": "14..24"
+				},
+				{
+					"name": "y",
+					"expression": "6..12"
+				},
+				{
+					"name": "s",
+					"expression": "3..9"
+				},
+				{
+					"name": "t",
+					"expression": "eval:p+g"
+				},
+				{
+					"name": "q",
+					"expression": "eval:t+s-y"
+				},
+				{
+					"name": "z",
+					"expression": "eval:t+s"
+				}
+			],
+			"conditions": ["q > p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((1-w)*g+w*y)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-w)*(p+t)+w*(q+z)}}",
+							"label": "Somme",
+							"message": "Tu as additionné les quartiles : l'écart est leur différence."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(w*g+(1-w)*y)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:w*(p+t)+(1-w)*(q+z)}}",
+							"label": "Somme",
+							"message": "Tu as additionné les quartiles : l'écart est leur différence."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-w}}",
+							"label": "Plus grand quartile",
+							"message": "Tu as pris l'autre série : la plus dispersée est celle du plus grand écart interquartile, pas du plus grand quartile."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"le club A : ${{eval:(1-w)*t+w*z}}-{{eval:(1-w)*p+w*q}}={{eval:((1-w)*g+w*y)}}$.",
+					"le club B : ${{eval:w*t+(1-w)*z}}-{{eval:w*p+(1-w)*q}}={{eval:(w*g+(1-w)*y)}}$.",
+					"La série la plus dispersée est celle du plus grand écart interquartile : {{if:w==0|le club A|le club B}}."
+				]
+			},
+			"hint": "L'écart interquartile est la distance entre les deux quartiles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0",
+				"p": "12",
+				"g": "18",
+				"y": "8",
+				"s": "5",
+				"t": "30",
+				"q": "27",
+				"z": "35"
+			},
+			"answers": ["18", "8", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0",
+				"p": "12",
+				"g": "18",
+				"y": "8",
+				"s": "5",
+				"t": "30",
+				"q": "27",
+				"z": "35"
+			},
+			"answers": ["42", "8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les quartiles : l'écart est leur différence."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0",
+				"p": "12",
+				"g": "18",
+				"y": "8",
+				"s": "5",
+				"t": "30",
+				"q": "27",
+				"z": "35"
+			},
+			"answers": ["18", "62", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les quartiles : l'écart est leur différence."
+			}
+		},
+		{
+			"description": "Plus grand quartile",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0",
+				"p": "12",
+				"g": "18",
+				"y": "8",
+				"s": "5",
+				"t": "30",
+				"q": "27",
+				"z": "35"
+			},
+			"answers": ["18", "8", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre série : la plus dispersée est celle du plus grand écart interquartile, pas du plus grand quartile."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "20",
+				"g": "20",
+				"y": "10",
+				"s": "6",
+				"t": "40",
+				"q": "36",
+				"z": "46"
+			},
+			"answers": ["10", "20", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "20",
+				"g": "20",
+				"y": "10",
+				"s": "6",
+				"t": "40",
+				"q": "36",
+				"z": "46"
+			},
+			"answers": ["82", "20", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les quartiles : l'écart est leur différence."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "20",
+				"g": "20",
+				"y": "10",
+				"s": "6",
+				"t": "40",
+				"q": "36",
+				"z": "46"
+			},
+			"answers": ["10", "60", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les quartiles : l'écart est leur différence."
+			}
+		},
+		{
+			"description": "Plus grand quartile",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "20",
+				"g": "20",
+				"y": "10",
+				"s": "6",
+				"t": "40",
+				"q": "36",
+				"z": "46"
+			},
+			"answers": ["10", "20", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre série : la plus dispersée est celle du plus grand écart interquartile, pas du plus grand quartile."
+			}
+		}
+	]
+}

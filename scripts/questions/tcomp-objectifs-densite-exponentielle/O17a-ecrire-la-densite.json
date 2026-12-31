@@ -1,0 +1,201 @@
+{
+	"id": "aa4b76b4-aa09-40f4-bd9a-867e8d63320c",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-312"
+	},
+	"title": "Écrire la densité d'une loi exponentielle",
+	"description": "Paramètre entier ou décimal.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi exponentielle de paramètre $\\lambda={{n}}$.\n\nPour $x\\geqslant 0$, sa densité est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}\\mathrm{e}^{-{{n}}x}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{-{{n}}x}",
+							"label": "Facteur λ oublié",
+							"message": "Il manque le facteur $\\lambda$ devant l'exponentielle : sans lui, l'aire totale n'est pas $1$."
+						},
+						{
+							"answer": "1-\\mathrm{e}^{-{{n}}x}",
+							"label": "Répartition",
+							"message": "C'est la fonction de répartition $F(x)$ : on demande la densité."
+						},
+						{
+							"answer": "{{n}}\\mathrm{e}^{ {{n}}x}",
+							"label": "Signe",
+							"message": "L'exposant est négatif : la densité décroît."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La densité est $f(x)=\\lambda\\mathrm{e}^{-\\lambda x}$",
+					"$f(x)={{n}}\\mathrm{e}^{-{{n}}x}$"
+				]
+			},
+			"hint": "Un facteur devant l'exponentielle, un signe dans l'exposant : lesquels ?"
+		},
+		{
+			"statement": "$X$ suit la loi exponentielle de paramètre $\\lambda={{eval:k/10;d}}$.\n\nPour $x\\geqslant 0$, sa densité est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/10;d}}\\mathrm{e}^{-{{eval:k/10;d}}x}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{-{{eval:k/10;d}}x}",
+							"label": "Facteur λ oublié",
+							"message": "Il manque le facteur $\\lambda$ devant l'exponentielle : sans lui, l'aire totale n'est pas $1$."
+						},
+						{
+							"answer": "1-\\mathrm{e}^{-{{eval:k/10;d}}x}",
+							"label": "Répartition",
+							"message": "C'est la fonction de répartition $F(x)$ : on demande la densité."
+						},
+						{
+							"answer": "{{eval:k/10;d}}\\mathrm{e}^{ {{eval:k/10;d}}x}",
+							"label": "Signe",
+							"message": "L'exposant est négatif : la densité décroît."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La densité est $f(x)=\\lambda\\mathrm{e}^{-\\lambda x}$",
+					"$f(x)={{eval:k/10;d}}\\mathrm{e}^{-{{eval:k/10;d}}x}$"
+				]
+			},
+			"hint": "Un facteur devant l'exponentielle, un signe dans l'exposant : lesquels ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["7\\mathrm{e}^{-7x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur λ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\mathrm{e}^{-7x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $\\lambda$ devant l'exponentielle : sans lui, l'aire totale n'est pas $1$."
+			}
+		},
+		{
+			"description": "Répartition",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["1-\\mathrm{e}^{-7x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fonction de répartition $F\\left( x \\right)$ : on demande la densité."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["7\\mathrm{e}^{ 7x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : la densité décroît."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0{,}2\\mathrm{e}^{-0{,}2x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur λ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\mathrm{e}^{-0{,}2x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $\\lambda$ devant l'exponentielle : sans lui, l'aire totale n'est pas $1$."
+			}
+		},
+		{
+			"description": "Répartition",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1-\\mathrm{e}^{-0{,}2x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fonction de répartition $F\\left( x \\right)$ : on demande la densité."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0{,}2\\mathrm{e}^{ 0{,}2x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : la densité décroît."
+			}
+		}
+	]
+}

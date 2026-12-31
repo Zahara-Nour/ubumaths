@@ -1,0 +1,687 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Repérer un maximum : variations et extrémums",
+		"id": "c7424f00-a538-4254-a08b-74c2fdd5f73d"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "f8e9214e-aaa0-49de-ade3-f24d19c62440",
+			"titre": "2nde · Sens de variation et tableau de variations · Applications"
+		},
+		{
+			"id": "109232d2-5144-4a3b-a382-1fec63ad8ab4",
+			"titre": "2nde · Extrémums · Applications"
+		},
+		{
+			"id": "ede37150-0fec-457c-82b1-f07d2b0a707a",
+			"titre": "2nde · Extrémums · Problèmes"
+		},
+		{
+			"id": "ec1eee32-11b2-4fa1-b641-6ff9ce8b831c",
+			"titre": "2nde · Coefficient directeur et ordonnée à l'origine · Applications"
+		},
+		{
+			"id": "46c4539c-30e5-4d43-ad92-1bd9474f1975",
+			"titre": "2nde · Sens de variation et signe d'une fonction affine · Applications"
+		},
+		{
+			"id": "2e87a849-70c5-4195-b07e-ae826af03568",
+			"titre": "2nde · Équations et inéquations f(x) = k · Applications"
+		},
+		{
+			"id": "4141e1fc-65db-49ec-ac0f-65364a2002fa",
+			"titre": "2nde · Équations et inéquations f(x) = k · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Lire sur une courbe où une fonction est croissante et où elle est décroissante",
+			"group_name": "Variations et tableau de variations",
+			"entrainer": [
+				{
+					"templateId": "93bc8b5e-b2a5-4793-b64e-271601504498",
+					"modele": "Croissante ou décroissante sur un intervalle"
+				},
+				{
+					"templateId": "0c6e86f8-a937-46da-b990-b7372140f18f",
+					"modele": "Lire où une fonction est croissante sur sa courbe : cas 1"
+				},
+				{
+					"templateId": "2b7ebec8-22e8-48b3-a0ae-e080da672ada",
+					"modele": "Lire où une fonction est croissante sur sa courbe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0c6e86f8-a937-46da-b990-b7372140f18f",
+					"modele": "Lire où une fonction est croissante sur sa courbe : cas 1"
+				},
+				{
+					"templateId": "2b7ebec8-22e8-48b3-a0ae-e080da672ada",
+					"modele": "Lire où une fonction est croissante sur sa courbe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de variations d'une fonction à partir de sa courbe",
+			"group_name": "Variations et tableau de variations",
+			"entrainer": [
+				{
+					"templateId": "7f82d15a-1c46-4bd5-81bc-a9f5e21048ed",
+					"modele": "Dresser le tableau de variations d'une fonction lu sur sa courbe"
+				},
+				{
+					"templateId": "abccafcf-f4d0-4a90-a90a-cda8fa5dd463",
+					"modele": "Dresser un tableau de variations avec la courbe : cas 1"
+				},
+				{
+					"templateId": "6b6d9098-c001-4954-aa03-e67e7acbd3ea",
+					"modele": "Dresser un tableau de variations avec la courbe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "abccafcf-f4d0-4a90-a90a-cda8fa5dd463",
+					"modele": "Dresser un tableau de variations avec la courbe : cas 1"
+				},
+				{
+					"templateId": "6b6d9098-c001-4954-aa03-e67e7acbd3ea",
+					"modele": "Dresser un tableau de variations avec la courbe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire un tableau de variations",
+			"group_name": "Variations et tableau de variations",
+			"entrainer": [
+				{
+					"templateId": "9e35f8ba-9427-40ad-a62a-13422f50442b",
+					"modele": "Lire un tableau de variations"
+				},
+				{
+					"templateId": "993e1f45-2e62-4423-8688-aa7441ecf52d",
+					"modele": "Cocher les phrases vraies avec un tableau de variations"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9e35f8ba-9427-40ad-a62a-13422f50442b",
+					"modele": "Lire un tableau de variations"
+				},
+				{
+					"templateId": "993e1f45-2e62-4423-8688-aa7441ecf52d",
+					"modele": "Cocher les phrases vraies avec un tableau de variations"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la courbe qui correspond à un tableau de variations",
+			"group_name": "Variations et tableau de variations",
+			"entrainer": [
+				{
+					"templateId": "3810a06c-a433-41f6-9fbc-533c2acfaf4f",
+					"modele": "Relier courbe et tableau de variations"
+				},
+				{
+					"templateId": "94ebaf83-0c5d-4517-8097-783f9bb017fc",
+					"modele": "Reconnaître la courbe d'un tableau de variations"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "94ebaf83-0c5d-4517-8097-783f9bb017fc",
+					"modele": "Reconnaître la courbe d'un tableau de variations"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux images avec un tableau de variations",
+			"group_name": "Variations et tableau de variations",
+			"entrainer": [
+				{
+					"templateId": "852e04db-97e4-43e9-885c-4f5018a444d9",
+					"modele": "Comparer des images avec un tableau de variations"
+				},
+				{
+					"templateId": "d1995fb3-c16c-4c31-957d-6c42b2e0a150",
+					"modele": "Comparer deux images avec un tableau de variations : cas 1"
+				},
+				{
+					"templateId": "1385b31b-e9ae-44fa-b587-cc9c4d658cfb",
+					"modele": "Comparer deux images avec un tableau de variations : cas 2"
+				},
+				{
+					"templateId": "106142df-b772-4a6a-8f26-98df5dcf1ed1",
+					"modele": "Comparer deux images avec un tableau de variations : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d1995fb3-c16c-4c31-957d-6c42b2e0a150",
+					"modele": "Comparer deux images avec un tableau de variations : cas 1"
+				},
+				{
+					"templateId": "1385b31b-e9ae-44fa-b587-cc9c4d658cfb",
+					"modele": "Comparer deux images avec un tableau de variations : cas 2"
+				},
+				{
+					"templateId": "106142df-b772-4a6a-8f26-98df5dcf1ed1",
+					"modele": "Comparer deux images avec un tableau de variations : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver les variations d'une fonction avec la calculatrice",
+			"group_name": "Variations et tableau de variations",
+			"entrainer": [
+				{
+					"templateId": "69330e26-526e-4c7a-9aee-9eb937506e46",
+					"modele": "Conjecturer les variations avec la calculatrice"
+				},
+				{
+					"templateId": "221ea2b2-6f24-4a3f-b703-9ade08bba14b",
+					"modele": "Trouver les variations avec la calculatrice : cas 1"
+				},
+				{
+					"templateId": "b163e2b7-77a7-4fbb-b51e-deebcccaf92a",
+					"modele": "Trouver les variations avec la calculatrice : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "221ea2b2-6f24-4a3f-b703-9ade08bba14b",
+					"modele": "Trouver les variations avec la calculatrice : cas 1"
+				},
+				{
+					"templateId": "b163e2b7-77a7-4fbb-b51e-deebcccaf92a",
+					"modele": "Trouver les variations avec la calculatrice : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire sur une courbe le maximum et le minimum d'une fonction, et dire où ils sont atteints",
+			"group_name": "Maximum et minimum",
+			"entrainer": [
+				{
+					"templateId": "39154ac5-b4b2-4995-a953-ab980156bce1",
+					"modele": "Extremums lus sur une courbe"
+				},
+				{
+					"templateId": "29245712-5d82-495f-b117-7064e1f623ef",
+					"modele": "Lire le maximum et le minimum sur une partie d'une courbe"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "39154ac5-b4b2-4995-a953-ab980156bce1",
+					"modele": "Extremums lus sur une courbe"
+				},
+				{
+					"templateId": "29245712-5d82-495f-b117-7064e1f623ef",
+					"modele": "Lire le maximum et le minimum sur une partie d'une courbe"
+				}
+			]
+		},
+		{
+			"content": "Trouver le maximum et le minimum d'une fonction sur un intervalle avec son tableau de variations",
+			"group_name": "Maximum et minimum",
+			"entrainer": [
+				{
+					"templateId": "e372112e-c0f1-4b8d-9fad-cf84372bd1dc",
+					"modele": "Maximum et minimum sur un intervalle"
+				},
+				{
+					"templateId": "8bc8e2b3-13eb-457d-9300-37c429ccbf3d",
+					"modele": "Trouver le maximum et le minimum avec un tableau de variations : cas 1"
+				},
+				{
+					"templateId": "a7ee3358-4053-46f7-8e6a-534e38c1d0b6",
+					"modele": "Trouver le maximum et le minimum avec un tableau de variations : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8bc8e2b3-13eb-457d-9300-37c429ccbf3d",
+					"modele": "Trouver le maximum et le minimum avec un tableau de variations : cas 1"
+				},
+				{
+					"templateId": "a7ee3358-4053-46f7-8e6a-534e38c1d0b6",
+					"modele": "Trouver le maximum et le minimum avec un tableau de variations : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Encadrer f(x) avec un tableau de variations",
+			"group_name": "Maximum et minimum",
+			"entrainer": [
+				{
+					"templateId": "e372112e-c0f1-4b8d-9fad-cf84372bd1dc",
+					"modele": "Maximum et minimum sur un intervalle"
+				},
+				{
+					"templateId": "01598e57-7b55-4f20-a1eb-ddfef661dd20",
+					"modele": "Encadrer f(x) avec un tableau de variations : cas 1"
+				},
+				{
+					"templateId": "4912c3d8-d9e2-4d4b-ae0c-28df32d08814",
+					"modele": "Encadrer f(x) avec un tableau de variations : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "01598e57-7b55-4f20-a1eb-ddfef661dd20",
+					"modele": "Encadrer f(x) avec un tableau de variations : cas 1"
+				},
+				{
+					"templateId": "4912c3d8-d9e2-4d4b-ae0c-28df32d08814",
+					"modele": "Encadrer f(x) avec un tableau de variations : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème où l'on cherche la plus grande ou la plus petite valeur possible",
+			"group_name": "Maximum et minimum",
+			"entrainer": [
+				{
+					"templateId": "1f0e009d-4859-4bd5-87f2-d3dbd51c6721",
+					"modele": "Problème d'optimisation : lire un maximum"
+				},
+				{
+					"templateId": "2fd0ef8e-82c9-46b6-aa8c-01f1d3dbb0ab",
+					"modele": "Résoudre un problème de maximum : cas 1"
+				},
+				{
+					"templateId": "f09cbacf-4a1e-464c-9443-af9f800f2576",
+					"modele": "Résoudre un problème de maximum : cas 2"
+				},
+				{
+					"templateId": "2eb300b4-110e-4994-aea0-db436987750b",
+					"modele": "Résoudre un problème de maximum : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2fd0ef8e-82c9-46b6-aa8c-01f1d3dbb0ab",
+					"modele": "Résoudre un problème de maximum : cas 1"
+				},
+				{
+					"templateId": "f09cbacf-4a1e-464c-9443-af9f800f2576",
+					"modele": "Résoudre un problème de maximum : cas 2"
+				},
+				{
+					"templateId": "2eb300b4-110e-4994-aea0-db436987750b",
+					"modele": "Résoudre un problème de maximum : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver le coefficient directeur et l'ordonnée à l'origine dans l'expression d'une fonction affine",
+			"group_name": "Fonctions affines : expression et droite",
+			"entrainer": [
+				{
+					"templateId": "9414e0a3-073c-4cd2-89c4-0d769fe60825",
+					"modele": "Lire les coefficients d'une fonction affine sur son expression"
+				},
+				{
+					"templateId": "d91b23fc-cd4c-4e6c-b41f-d9cf01eed838",
+					"modele": "Trouver m et p dans l'expression d'une fonction affine : cas 1"
+				},
+				{
+					"templateId": "610298b0-7924-4bda-a5d6-6025e53da42d",
+					"modele": "Trouver m et p dans l'expression d'une fonction affine : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d91b23fc-cd4c-4e6c-b41f-d9cf01eed838",
+					"modele": "Trouver m et p dans l'expression d'une fonction affine : cas 1"
+				},
+				{
+					"templateId": "610298b0-7924-4bda-a5d6-6025e53da42d",
+					"modele": "Trouver m et p dans l'expression d'une fonction affine : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'expression d'une fonction affine à partir de sa droite",
+			"group_name": "Fonctions affines : expression et droite",
+			"entrainer": [
+				{
+					"templateId": "0d0e88f5-3825-418f-b12b-d6e541fbecba",
+					"modele": "Lire un coefficient directeur entier"
+				},
+				{
+					"templateId": "b9771108-fe6a-4f37-8b49-671b5627f5d3",
+					"modele": "Lire un coefficient directeur fractionnaire"
+				},
+				{
+					"templateId": "51a8db37-292e-4e12-8688-a71cddecc576",
+					"modele": "Lire l'expression d'une fonction affine sur sa droite"
+				},
+				{
+					"templateId": "78837d2d-c3ca-4120-83dc-b4948e39edae",
+					"modele": "Trouver l'expression d'une fonction affine avec sa droite : cas 1"
+				},
+				{
+					"templateId": "38d799f3-c420-47c0-b9a3-5bd55af9ab5f",
+					"modele": "Trouver l'expression d'une fonction affine avec sa droite : cas 2"
+				},
+				{
+					"templateId": "1c804f10-87f0-4f76-9a01-d23bca069f52",
+					"modele": "Trouver l'expression d'une fonction affine avec sa droite : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "78837d2d-c3ca-4120-83dc-b4948e39edae",
+					"modele": "Trouver l'expression d'une fonction affine avec sa droite : cas 1"
+				},
+				{
+					"templateId": "38d799f3-c420-47c0-b9a3-5bd55af9ab5f",
+					"modele": "Trouver l'expression d'une fonction affine avec sa droite : cas 2"
+				},
+				{
+					"templateId": "1c804f10-87f0-4f76-9a01-d23bca069f52",
+					"modele": "Trouver l'expression d'une fonction affine avec sa droite : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer le coefficient directeur d'une fonction affine à partir de deux images",
+			"group_name": "Fonctions affines : expression et droite",
+			"entrainer": [
+				{
+					"templateId": "ddb2bf4e-114c-4e84-9f46-4ac275755a38",
+					"modele": "Coefficient directeur et taux d'accroissement"
+				},
+				{
+					"templateId": "637a8592-c567-4b11-b7d0-d5769e0f01be",
+					"modele": "Calculer m avec deux images : cas 1"
+				},
+				{
+					"templateId": "b235a995-b885-41e0-a61c-0677f9314c6f",
+					"modele": "Calculer m avec deux images : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "637a8592-c567-4b11-b7d0-d5769e0f01be",
+					"modele": "Calculer m avec deux images : cas 1"
+				},
+				{
+					"templateId": "b235a995-b885-41e0-a61c-0677f9314c6f",
+					"modele": "Calculer m avec deux images : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'expression d'une fonction affine à partir de deux images",
+			"group_name": "Fonctions affines : expression et droite",
+			"entrainer": [
+				{
+					"templateId": "8725107f-da05-4044-a574-0fa76af92500",
+					"modele": "Déterminer une fonction affine par deux images"
+				},
+				{
+					"templateId": "8dc55a44-cf39-4ac1-9fdf-b697ad037f8c",
+					"modele": "Trouver l'expression d'une fonction affine avec deux images : cas 1"
+				},
+				{
+					"templateId": "e8880b40-79e7-4741-835c-84e1d87bba60",
+					"modele": "Trouver l'expression d'une fonction affine avec deux images : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8dc55a44-cf39-4ac1-9fdf-b697ad037f8c",
+					"modele": "Trouver l'expression d'une fonction affine avec deux images : cas 1"
+				},
+				{
+					"templateId": "e8880b40-79e7-4741-835c-84e1d87bba60",
+					"modele": "Trouver l'expression d'une fonction affine avec deux images : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer de combien f(x) varie quand x augmente, pour une fonction affine",
+			"group_name": "Fonctions affines : expression et droite",
+			"entrainer": [
+				{
+					"templateId": "ddb2bf4e-114c-4e84-9f46-4ac275755a38",
+					"modele": "Coefficient directeur et taux d'accroissement"
+				},
+				{
+					"templateId": "98b38a8c-0a4c-429c-a200-77852330d57e",
+					"modele": "Calculer de combien f(x) varie : cas 1"
+				},
+				{
+					"templateId": "26f08a4a-e05b-4866-b547-2bb0ce4c87af",
+					"modele": "Calculer de combien f(x) varie : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "98b38a8c-0a4c-429c-a200-77852330d57e",
+					"modele": "Calculer de combien f(x) varie : cas 1"
+				},
+				{
+					"templateId": "26f08a4a-e05b-4866-b547-2bb0ce4c87af",
+					"modele": "Calculer de combien f(x) varie : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner le sens de variation d'une fonction affine",
+			"group_name": "Fonctions affines : variations, signe, équations",
+			"entrainer": [
+				{
+					"templateId": "7c0ee046-124a-4f90-a84a-9a41042804f7",
+					"modele": "Déterminer le sens de variation d'une fonction affine"
+				},
+				{
+					"templateId": "5addf7d5-a98a-4b3a-b694-dd5005cdb026",
+					"modele": "Donner le sens de variation d'une fonction affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5addf7d5-a98a-4b3a-b694-dd5005cdb026",
+					"modele": "Donner le sens de variation d'une fonction affine"
+				}
+			]
+		},
+		{
+			"content": "Donner les signes de m et de p à partir de la droite d'une fonction affine",
+			"group_name": "Fonctions affines : variations, signe, équations",
+			"entrainer": [
+				{
+					"templateId": "272665a9-d1d5-4dcd-9051-303bf671d35a",
+					"modele": "Signes de m et p lus sur une droite"
+				},
+				{
+					"templateId": "e7476d57-fb98-4d23-96ad-be2cbf03098d",
+					"modele": "Donner les signes de m et de p avec la droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e7476d57-fb98-4d23-96ad-be2cbf03098d",
+					"modele": "Donner les signes de m et de p avec la droite"
+				}
+			]
+		},
+		{
+			"content": "Dire où une fonction affine est positive et où elle est négative",
+			"group_name": "Fonctions affines : variations, signe, équations",
+			"entrainer": [
+				{
+					"templateId": "6670b161-4120-44a4-a6fd-22c8db71d2a1",
+					"modele": "Fonction affine : variations, signe et droite"
+				},
+				{
+					"templateId": "c7ac22d9-1011-4005-8c17-844f855f2830",
+					"modele": "Dire où une fonction affine est positive, négative : cas 1"
+				},
+				{
+					"templateId": "b19e53b8-c3bc-491f-a887-437537ee30a8",
+					"modele": "Dire où une fonction affine est positive, négative : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c7ac22d9-1011-4005-8c17-844f855f2830",
+					"modele": "Dire où une fonction affine est positive, négative : cas 1"
+				},
+				{
+					"templateId": "b19e53b8-c3bc-491f-a887-437537ee30a8",
+					"modele": "Dire où une fonction affine est positive, négative : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre graphiquement f(x) = k ou f(x) < k pour une fonction affine",
+			"group_name": "Fonctions affines : variations, signe, équations",
+			"entrainer": [
+				{
+					"templateId": "a55ad3b4-6013-455d-83a5-7ee32516c374",
+					"modele": "Résoudre graphiquement une inéquation f(x) < k (affine)"
+				},
+				{
+					"templateId": "53276cca-ddc5-4a91-b3db-f5cd5335d0d9",
+					"modele": "Résoudre graphiquement f(x) = k (fonction affine)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a55ad3b4-6013-455d-83a5-7ee32516c374",
+					"modele": "Résoudre graphiquement une inéquation f(x) < k (affine)"
+				},
+				{
+					"templateId": "53276cca-ddc5-4a91-b3db-f5cd5335d0d9",
+					"modele": "Résoudre graphiquement f(x) = k (fonction affine)"
+				}
+			]
+		},
+		{
+			"content": "Résoudre par le calcul f(x) = k ou f(x) < k pour une fonction affine",
+			"group_name": "Fonctions affines : variations, signe, équations",
+			"entrainer": [
+				{
+					"templateId": "d49de3f3-05c3-4986-8825-9e13b4544161",
+					"modele": "Résoudre f(x) = k (fonction affine)"
+				},
+				{
+					"templateId": "aeaff491-9215-47c0-aba1-c021a335d6d0",
+					"modele": "Résoudre f(x) < k (fonction affine)"
+				},
+				{
+					"templateId": "42cf9408-f94b-45ae-aece-5cf710a4c8a2",
+					"modele": "Résoudre une inéquation avec une fonction affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d49de3f3-05c3-4986-8825-9e13b4544161",
+					"modele": "Résoudre f(x) = k (fonction affine)"
+				},
+				{
+					"templateId": "42cf9408-f94b-45ae-aece-5cf710a4c8a2",
+					"modele": "Résoudre une inéquation avec une fonction affine"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret avec une fonction affine",
+			"group_name": "Fonctions affines : variations, signe, équations",
+			"entrainer": [
+				{
+					"templateId": "2d014bcb-a938-4674-b221-33225a7ef903",
+					"modele": "Modéliser une situation par une fonction affine"
+				},
+				{
+					"templateId": "db8158bd-fbd3-4698-bc3c-dd9a8df832b6",
+					"modele": "Résoudre un problème avec une fonction affine : cas 1"
+				},
+				{
+					"templateId": "e004ffae-1f43-461f-b5cb-3cad00cf39f3",
+					"modele": "Résoudre un problème avec une fonction affine : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db8158bd-fbd3-4698-bc3c-dd9a8df832b6",
+					"modele": "Résoudre un problème avec une fonction affine : cas 1"
+				},
+				{
+					"templateId": "e004ffae-1f43-461f-b5cb-3cad00cf39f3",
+					"modele": "Résoudre un problème avec une fonction affine : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le résultat d'une boucle while",
+			"group_name": "Boucle while en Python",
+			"entrainer": [
+				{
+					"templateId": "3cacefc5-59a1-498e-a453-fc25369110f9",
+					"modele": "Boucle non bornée (while)"
+				},
+				{
+					"templateId": "7c711c94-b242-4074-8803-df30c5e71bb2",
+					"modele": "Trouver ce que renvoie une fonction Python : cas 3"
+				},
+				{
+					"templateId": "422ad8c2-732a-4a05-bebc-4c15301618b0",
+					"modele": "Trouver le résultat d'une boucle while : cas 1"
+				},
+				{
+					"templateId": "f9beb085-5032-4ff3-9c9c-67d01da45c7d",
+					"modele": "Trouver le résultat d'une boucle while : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "422ad8c2-732a-4a05-bebc-4c15301618b0",
+					"modele": "Trouver le résultat d'une boucle while : cas 1"
+				},
+				{
+					"templateId": "f9beb085-5032-4ff3-9c9c-67d01da45c7d",
+					"modele": "Trouver le résultat d'une boucle while : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une boucle while en Python",
+			"group_name": "Boucle while en Python",
+			"entrainer": [
+				{
+					"templateId": "5a0a2ea8-545e-435d-addb-47b6180cb04f",
+					"modele": "Écrire une boucle non bornée en Python"
+				},
+				{
+					"templateId": "a7917d8c-30f3-4de4-ba41-9410db15cf4d",
+					"modele": "Compléter une fonction Python avec une boucle"
+				},
+				{
+					"templateId": "a52c7c9f-957f-4ef3-bc7f-f964e8aaf5c1",
+					"modele": "Écrire une boucle while : cas 1"
+				},
+				{
+					"templateId": "8802a709-77dc-43f0-b166-6c8aa195b397",
+					"modele": "Écrire une boucle while : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a52c7c9f-957f-4ef3-bc7f-f964e8aaf5c1",
+					"modele": "Écrire une boucle while : cas 1"
+				},
+				{
+					"templateId": "8802a709-77dc-43f0-b166-6c8aa195b397",
+					"modele": "Écrire une boucle while : cas 2"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,272 @@
+{
+	"id": "ca42b002-04c5-44cd-aad8-4f6360c5a4a9",
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > variations",
+		"point": "2-355"
+	},
+	"title": "Encadrer x² quand on connaît un encadrement de x : cas 1",
+	"description": "x positif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $x$ un nombre réel tel que ${{a}}<x<{{b}}$.\n\nComplète l'encadrement.\n\n$$?<x^2<?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2}}",
+							"label": "Bornes échangées",
+							"message": "La borne de gauche doit être la plus petite."
+						},
+						{
+							"answer": "{{eval:2*a}}",
+							"label": "Double",
+							"message": "Tu as multiplié par 2 : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Bornes échangées",
+							"message": "La borne de droite doit être la plus grande."
+						},
+						{
+							"answer": "{{eval:2*b}}",
+							"label": "Double",
+							"message": "Tu as multiplié par 2 : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est positif, et la fonction carré est croissante sur $\\left[0\\,;+\\infty\\right[$ : l'ordre est conservé.",
+					"${{a}}^2<x^2<{{b}}^2$, c'est-à-dire ${{eval:a^2}}<x^2<{{eval:b^2}}$."
+				]
+			},
+			"hint": "Sur les nombres positifs, la fonction carré est-elle croissante ou décroissante ?"
+		},
+		{
+			"statement": "Soit $x$ un nombre réel tel que ${{a}}\\leqslant x\\leqslant {{b}}$.\n\nComplète l'encadrement.\n\n$$?\\leqslant x^2\\leqslant ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2}}",
+							"label": "Bornes échangées",
+							"message": "La borne de gauche doit être la plus petite."
+						},
+						{
+							"answer": "{{eval:2*a}}",
+							"label": "Double",
+							"message": "Tu as multiplié par 2 : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Bornes échangées",
+							"message": "La borne de droite doit être la plus grande."
+						},
+						{
+							"answer": "{{eval:2*b}}",
+							"label": "Double",
+							"message": "Tu as multiplié par 2 : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est positif, et la fonction carré est croissante sur $\\left[0\\,;+\\infty\\right[$ : l'ordre est conservé.",
+					"${{a}}^2\\leqslant x^2\\leqslant {{b}}^2$, c'est-à-dire ${{eval:a^2}}\\leqslant x^2\\leqslant {{eval:b^2}}$."
+				]
+			},
+			"hint": "Sur les nombres positifs, la fonction carré est-elle croissante ou décroissante ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["9", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["25", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche doit être la plus petite."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["6", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de droite doit être la plus grande."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["9", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["9", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["25", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche doit être la plus petite."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["6", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de droite doit être la plus grande."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["9", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		}
+	]
+}

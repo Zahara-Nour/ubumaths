@@ -34,37 +34,6 @@
 			]
 		},
 		{
-			"id": "02b704b0-92b3-4fe5-85dd-9b030871178c",
-			"title": "Term Comp · n-uplets · Applications",
-			"series_type": "applications",
-			"notion": "produit cartésien",
-			"notion_node_id": "93d0747b-f8df-4478-b98f-d8c51a1b4cfa",
-			"group_name": "n-uplets",
-			"part_name": "Épreuves répétées",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Couples, triplets, n-uplets",
-					"templateId": "71a12f45-f20a-483d-ae57-539128f5e4d9",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1]
-				},
-				{
-					"modele": "Un couple appartient-il à A × B ?",
-					"templateId": "db8b5dc8-2d2d-41ed-9af5-a4f5551c6aaa",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Univers d'une succession d'épreuves",
-					"templateId": "bd9b293f-ddc3-465c-8d9d-3451a897b656",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "835d21af-b8f2-4623-85dd-df36d90a0261",
 			"title": "Term Comp · Loi de Bernoulli · Cours",
 			"series_type": "course",
@@ -91,43 +60,6 @@
 					"modele": "Cours : la loi de Bernoulli (complémentaires)",
 					"templateId": "530a04b2-45f2-4f4b-8448-e333340e006b",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "2902927f-c54a-4ebf-9b30-d62f49043a34",
-			"title": "Term Comp · Loi de Bernoulli · Applications",
-			"series_type": "applications",
-			"notion": "schéma de Bernoulli",
-			"notion_node_id": "77b8ebc6-eb7a-4311-ab17-a07dff35fcb4",
-			"group_name": "Loi de Bernoulli",
-			"part_name": "Épreuves répétées",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Loi de Bernoulli : identifier la loi",
-					"templateId": "77498f1b-3625-4701-aa9c-f6132eb3b4ba",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Espérance d'une loi de Bernoulli",
-					"templateId": "4ccf75c2-eae2-4d85-8045-50bdf26add73",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [1, 2, 3]
-				},
-				{
-					"modele": "Loi de Bernoulli : variance",
-					"templateId": "1043c29e-4d7c-4128-a5d8-f35ec390900e",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Écart type d'une loi de Bernoulli",
-					"templateId": "a5fd6528-d325-4d65-8416-44861d3b6142",
-					"quantity": 2,
 					"delay": 0
 				}
 			]
@@ -177,78 +109,6 @@
 			]
 		},
 		{
-			"id": "df3331e4-3eff-428a-95f9-8312fa474116",
-			"title": "Term Comp · Schéma de Bernoulli · Applications",
-			"series_type": "applications",
-			"notion": "schéma de Bernoulli",
-			"notion_node_id": "77b8ebc6-eb7a-4311-ab17-a07dff35fcb4",
-			"group_name": "Schéma de Bernoulli",
-			"part_name": "Épreuves répétées",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "L'arbre d'un schéma de Bernoulli",
-					"templateId": "4d0ee639-65e2-4253-b958-1807e1f05889",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Arbre de trois épreuves de Bernoulli",
-					"templateId": "42bb2d66-4559-4a1b-8124-de6977fbb0b1",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Répéter une épreuve de Bernoulli",
-					"templateId": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Probabilité d'une issue (x₁, …, xₙ)",
-					"templateId": "7e357962-aa93-43cd-a3d5-3c0020f0020b",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "02ae2d14-fbd9-4b00-b7f7-df58a124895f",
-			"title": "Term Comp · Schéma de Bernoulli · Problèmes",
-			"series_type": "problems",
-			"notion": "schéma de Bernoulli",
-			"notion_node_id": "77b8ebc6-eb7a-4311-ab17-a07dff35fcb4",
-			"group_name": "Schéma de Bernoulli",
-			"part_name": "Épreuves répétées",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Probabilités d'une répétition (n ⩽ 4)",
-					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Deux épreuves indépendantes : « au moins une fois »",
-					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Succession de plusieurs épreuves indépendantes",
-					"templateId": "b535b8fd-1ae5-414d-b20d-964936a307f2",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Calculer en utilisant l'indépendance",
-					"templateId": "e82450c7-fbb5-47e4-8a97-7762b8e1c3e6",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "314544cd-8e74-4203-b729-b10bb2714d4f",
 			"title": "Term Comp · Loi uniforme · Cours",
 			"series_type": "course",
@@ -269,37 +129,6 @@
 					"templateId": "37ae6b00-5853-4b69-8f23-7dad6f03a924",
 					"quantity": 3,
 					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "60dcf70a-81e3-4fcc-a5ae-809e81a98a9b",
-			"title": "Term Comp · Loi uniforme · Applications",
-			"series_type": "applications",
-			"notion": "loi uniforme discrète",
-			"notion_node_id": "055fbf18-0547-4c59-8b44-c38611750f64",
-			"group_name": "Loi uniforme",
-			"part_name": "Épreuves répétées",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Loi uniforme sur {1, …, n} : probabilités",
-					"templateId": "3cb90b97-2ec4-4050-973e-4b194aa65fb3",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Loi uniforme sur {1, …, n} : espérance",
-					"templateId": "b71b4874-4a12-4655-b306-e56b502414e1",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Utiliser l'espérance d'une loi dans un problème",
-					"templateId": "fea56448-9589-40c5-8953-1e70b5ac229d",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [2]
 				}
 			]
 		},
@@ -501,48 +330,6 @@
 			]
 		},
 		{
-			"id": "f3fa0aa7-9bae-4954-a354-a4bd3259c473",
-			"title": "Term Comp · Coefficients binomiaux · Applications",
-			"series_type": "applications",
-			"notion": "Combinaisons",
-			"notion_node_id": "b0d50484-f7a8-4afd-83e0-c4349028cf7a",
-			"group_name": "Coefficients binomiaux",
-			"part_name": "Loi binomiale",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Coefficients binomiaux : chemins à k succès",
-					"templateId": "07ebdcbe-dc7c-45cf-ad81-df70231719a2",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Coefficients binomiaux particuliers",
-					"templateId": "4dcbae71-f935-4792-93fe-0357b18e3511",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Symétrie des coefficients binomiaux",
-					"templateId": "970dab52-4ded-45f7-988f-0ddf6e68c554",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Coefficients binomiaux au triangle de Pascal (n ⩽ 10)",
-					"templateId": "04e65a91-c47e-4aa9-a92f-aa652e03adbb",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Relation et triangle de Pascal",
-					"templateId": "ef3c495c-632b-40ec-840d-fbbf7bfc879a",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "3f6ff15d-4167-4f31-9d32-9014e56efa29",
 			"title": "Term Comp · Loi binomiale · Cours",
 			"series_type": "course",
@@ -603,111 +390,6 @@
 			]
 		},
 		{
-			"id": "897ad1ed-53da-41bb-ba39-e312953b808d",
-			"title": "Term Comp · Loi binomiale · Applications",
-			"series_type": "applications",
-			"notion": "Loi binomiale",
-			"notion_node_id": "7f0932c3-16c8-4311-9864-f98d073bef9c",
-			"group_name": "Loi binomiale",
-			"part_name": "Loi binomiale",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Loi binomiale : identifier les paramètres n et p",
-					"templateId": "4ff9d049-afd9-4fd2-be40-f8e242923af4",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Loi binomiale : P(X = k), P(X = 0), P(X ⩾ 1) à la main (n ⩽ 5)",
-					"templateId": "a95a9c0d-0d5d-4a5a-ab50-294e12bb7f47",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Loi binomiale : P(X = k), P(X ⩾ 1) à la calculatrice",
-					"templateId": "a3aa8f4a-f957-4f15-b78a-355f4976832d",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1]
-				},
-				{
-					"modele": "Loi binomiale : P(X = k) avec une table",
-					"templateId": "4943ca05-f96a-43cf-ab60-a89f56e88ea7",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Loi binomiale : P(a ⩽ X ⩽ b) avec une table",
-					"templateId": "7a58b19e-e3bf-4803-884c-0e0918b8cb6a",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Loi binomiale : P(X > k) avec une table",
-					"templateId": "f0c8c1fc-d499-4358-aee2-3becbc099f37",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "a1e91ea9-364a-4e6d-9228-856f90c1eec8",
-			"title": "Term Comp · Loi binomiale · Problèmes",
-			"series_type": "problems",
-			"notion": "Loi binomiale",
-			"notion_node_id": "7f0932c3-16c8-4311-9864-f98d073bef9c",
-			"group_name": "Loi binomiale",
-			"part_name": "Loi binomiale",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Loi binomiale : du vocabulaire à P(X ⩽ k)",
-					"templateId": "1220760b-e49c-41d5-a0d6-87ab59addbe0",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Loi binomiale : P(X = k), P(X ⩾ 1) à la calculatrice",
-					"templateId": "a3aa8f4a-f957-4f15-b78a-355f4976832d",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1]
-				}
-			]
-		},
-		{
-			"id": "9a24285b-3902-4b4d-8cea-981288729f67",
-			"title": "Term Comp · Espérance et écart type · Applications",
-			"series_type": "applications",
-			"notion": "espérance et variance",
-			"notion_node_id": "aa1217ed-f9a7-4794-8329-f32797215ba8",
-			"group_name": "Espérance et écart type",
-			"part_name": "Loi binomiale",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Loi binomiale : espérance",
-					"templateId": "dbee4649-3ab6-49f0-8a5e-5814ce15ba43",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Loi binomiale : variance et écart type",
-					"templateId": "38001c3f-f4e9-46ec-beb7-0d2a373f54d4",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Diagramme en bâtons d'une loi binomiale",
-					"templateId": "bacd052e-9780-4f1d-9f6a-2e97733168a9",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1]
-				}
-			]
-		},
-		{
 			"id": "6a78be4b-174d-4140-b18d-3f3231e619f0",
 			"title": "Term Comp · Espérance et écart type · Démonstrations",
 			"series_type": "proofs",
@@ -726,31 +408,6 @@
 			]
 		},
 		{
-			"id": "7a4e8d37-c2ba-4efb-a961-5aebd06fef8e",
-			"title": "Term Comp · Espérance et écart type · Problèmes",
-			"series_type": "problems",
-			"notion": "espérance et variance",
-			"notion_node_id": "aa1217ed-f9a7-4794-8329-f32797215ba8",
-			"group_name": "Espérance et écart type",
-			"part_name": "Loi binomiale",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Utiliser l'espérance d'une loi dans un problème",
-					"templateId": "fea56448-9589-40c5-8953-1e70b5ac229d",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 3]
-				},
-				{
-					"modele": "Problème : décider avec l'espérance d'une loi binomiale",
-					"templateId": "480b58aa-ac4c-4bdb-896c-bd053f0c6337",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "1ff76b24-47cb-495a-9443-7ce811b1a004",
 			"title": "Term Comp · Intervalle de fluctuation · Méthodes",
 			"series_type": "methods",
@@ -764,30 +421,6 @@
 					"modele": "Méthode : un intervalle pour X avec la table des probabilités cumulées (étapes)",
 					"templateId": "9c6e9e04-dcf7-45d8-bd8b-c592917b76aa",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "59beba77-2949-4050-89fe-403b5fd7d818",
-			"title": "Term Comp · Intervalle de fluctuation · Problèmes",
-			"series_type": "problems",
-			"notion": "intervalle de fluctuation",
-			"notion_node_id": "ebfc9230-6a59-4a79-8693-a7ce2dde2a96",
-			"group_name": "Intervalle de fluctuation",
-			"part_name": "Loi binomiale",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Loi binomiale : seuil et intervalle avec une table",
-					"templateId": "6c80b4ec-541d-47dc-a652-13b51f9b8b9b",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : surréservation, stock, test d'une pièce avec une table",
-					"templateId": "ac0b2c8f-79a1-48a3-9915-997edbdfdc5f",
-					"quantity": 3,
 					"delay": 0
 				}
 			]
@@ -1093,48 +726,6 @@
 			]
 		},
 		{
-			"id": "d75ec47b-266f-4bc7-bd9e-a28e6af68d02",
-			"title": "Term Comp · Arbres et probabilités totales · Applications",
-			"series_type": "applications",
-			"notion": "Probabilités conditionnelles",
-			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
-			"group_name": "Arbres et probabilités totales",
-			"part_name": "Probabilités conditionnelles",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Compléter une branche d'un arbre pondéré",
-					"templateId": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Probabilité d'un chemin dans un arbre pondéré",
-					"templateId": "1cfc575d-e122-406d-9b4e-60556d3260a5",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Formule des probabilités totales",
-					"templateId": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Construire un arbre pondéré à partir d'un énoncé",
-					"templateId": "6dd2f133-e203-4cf6-a422-6a0e716203f3",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Retrouver P(A) par la formule des probabilités totales",
-					"templateId": "0bcf9fae-bd15-43c8-94c8-92c1cb1ffa93",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "c7446f9b-7cfd-43a9-a549-e331c24a54e1",
 			"title": "Term Comp · Inverser le conditionnement · Cours",
 			"series_type": "course",
@@ -1198,92 +789,6 @@
 					"modele": "Méthode : un pourcentage, quelle probabilité ?",
 					"templateId": "406224a9-22e5-4f95-b70d-65be50c5885f",
 					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "9ee84502-5367-49d1-96ce-6d21811c4bf1",
-			"title": "Term Comp · Inverser le conditionnement · Applications",
-			"series_type": "applications",
-			"notion": "Probabilités conditionnelles",
-			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
-			"group_name": "Inverser le conditionnement",
-			"part_name": "Probabilités conditionnelles",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Probabilité « inverse » à partir d'un arbre",
-					"templateId": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Cours : inverser le conditionnement",
-					"templateId": "b90cefd3-8921-4f56-b763-a6235f367c29",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [2]
-				},
-				{
-					"modele": "Tableau croisé : probabilité de A sachant B",
-					"templateId": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Tableau croisé : probabilités conditionnelles sachant A",
-					"templateId": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
-					"templateId": "289a085b-f715-4efe-8765-13ee57d30ce8",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [1, 3]
-				}
-			]
-		},
-		{
-			"id": "1487aaed-81ee-4828-b37b-922195864f98",
-			"title": "Term Comp · Inverser le conditionnement · Problèmes",
-			"series_type": "problems",
-			"notion": "Probabilités conditionnelles",
-			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
-			"group_name": "Inverser le conditionnement",
-			"part_name": "Probabilités conditionnelles",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Test de dépistage",
-					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Faux positifs : P_M(T) ou P_T(M)",
-					"templateId": "94b22887-26db-491d-aa5e-ca3f828eafb7",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Contrôle qualité : d'où vient la pièce défectueuse ?",
-					"templateId": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème à données mélangées : retrouver P_A(B), puis P(B), puis inverser",
-					"templateId": "201e64fd-6964-44a3-b250-51d2ae164e90",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Parmi les… : modéliser un tableau croisé ou un sondage",
-					"templateId": "77d6fedc-1643-4451-a685-2451dc1616cb",
-					"quantity": 2,
 					"delay": 0
 				}
 			]

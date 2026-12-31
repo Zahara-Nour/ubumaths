@@ -1,0 +1,141 @@
+{
+	"id": "cee3e446-c794-4f31-b87b-e4d0605a4a9c",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Calculer la probabilité d'être malade quand le test est positif : cas 1",
+	"description": "Le tableau d'effectifs est donné.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un test de dépistage est essayé sur un groupe de personnes.\n\n```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Positif ; Négatif\nMalades = {{vp}} ; {{fn}}\nNon malades = {{fp}} ; {{vn}}\ncoin: État \\ Test\n```\n\nUne personne du groupe a un test positif. La probabilité qu'elle soit malade est d'environ $?\\,\\%$ (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "vp",
+					"expression": "80..190"
+				},
+				{
+					"name": "fn",
+					"expression": "5..30"
+				},
+				{
+					"name": "fp",
+					"expression": "40..75"
+				},
+				{
+					"name": "vn",
+					"expression": "700..900"
+				}
+			],
+			"conditions": ["fp != fn", "fp != vp"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*vp/(vp+fp);a1}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*vp/(vp+fn);a1}}",
+							"label": "Sensibilité",
+							"message": "C'est la part des tests positifs parmi les malades : on cherche la part des malades parmi les tests positifs."
+						},
+						{
+							"answer": "{{eval:100*vp/(vp+fn+fp+vn);a1}}",
+							"label": "Divisé par le total",
+							"message": "Tu as divisé par toutes les personnes : on sait déjà que le test est positif."
+						},
+						{
+							"answer": "{{eval:100*fp/(vp+fp);a1}}",
+							"label": "Non malades",
+							"message": "C'est la probabilité que la personne ne soit pas malade."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On sait que le test est positif : on regarde la colonne « Positif », soit ${{vp}}+{{fp}}={{eval:vp+fp}}$ personnes.",
+					"$\\dfrac{ {{vp}} }{ {{eval:vp+fp}} }\\approx{{eval:vp/(vp+fp);a3}}$, soit environ ${{eval:100*vp/(vp+fp);a1}}\\,\\%$."
+				]
+			},
+			"hint": "On sait déjà que le test est positif : quelle colonne regarder ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["71.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sensibilité",
+			"variationIndex": 0,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["92.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part des tests positifs parmi les malades : on cherche la part des malades parmi les tests positifs."
+			}
+		},
+		{
+			"description": "Divisé par le total",
+			"variationIndex": 0,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par toutes les personnes : on sait déjà que le test est positif."
+			}
+		},
+		{
+			"description": "Non malades",
+			"variationIndex": 0,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["28.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que la personne ne soit pas malade."
+			}
+		}
+	]
+}

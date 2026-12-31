@@ -1,0 +1,379 @@
+{
+	"id": "9c090bec-0144-4353-ab40-232e15ae9b92",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-318"
+	},
+	"title": "Dire si deux droites sont parallèles ou sécantes avec leurs équations : cas 1",
+	"description": "Deux équations réduites.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les droites $d$ d'équation $y={{m}}x{{p;+}}$ et $d'$ d'équation $y={{r}}{{m;+}}x$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- parallèles et distinctes\n- confondues\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p != r", "r != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Ces droites ont la même direction : compare leurs pentes."
+						},
+						{
+							"answer": "2",
+							"label": "Confondues",
+							"message": "Elles ont la même direction, mais un point de l'une n'est pas sur l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux pentes sont égales à ${{m}}$ : les droites ont la même direction.",
+					"Les ordonnées à l'origine, ${{p}}$ et ${{r}}$, sont différentes : les droites sont parallèles et distinctes."
+				]
+			},
+			"hint": "Compare les pentes des deux droites. Si elles sont égales, regarde si un point de l'une est sur l'autre."
+		},
+		{
+			"statement": "Les droites $d$ d'équation $y={{m}}x{{p;+}}$ et $d'$ d'équation $y={{eval:-m}}x{{p;+}}$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- parallèles et distinctes\n- confondues\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Ces droites n'ont pas la même direction : compare leurs pentes."
+						},
+						{
+							"answer": "2",
+							"label": "Confondues",
+							"message": "Ces droites n'ont pas la même direction : compare leurs pentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les pentes sont ${{m}}$ et ${{eval:-m}}$ : elles sont différentes, donc les droites sont sécantes. Elles se coupent en $(0\\,;\\,{{p}})$."
+				]
+			},
+			"hint": "Compare les pentes des deux droites. Si elles sont égales, regarde si un point de l'une est sur l'autre."
+		},
+		{
+			"statement": "Les droites $d$ d'équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$ et $d'$ d'équation $y={{if:n2<0|-|}}\\dfrac{ {{eval:abs(n2)}} }{ {{q2}} }x{{p;+}}$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- parallèles et distinctes\n- confondues\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "n",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:2*n"
+				},
+				{
+					"name": "q2",
+					"expression": "eval:2*q"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["gcd(abs(n),q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Ces droites ont la même direction : compare leurs pentes."
+						},
+						{
+							"answer": "1",
+							"label": "Distinctes",
+							"message": "Les deux équations sont équivalentes : elles décrivent la même droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les pentes sont égales : ${{if:n2<0|-|}}\\dfrac{ {{eval:abs(n2)}} }{ {{q2}} }={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }$.",
+					"Les ordonnées à l'origine sont aussi égales : c'est la même droite."
+				]
+			},
+			"hint": "Compare les pentes des deux droites. Si elles sont égales, regarde si un point de l'une est sur l'autre."
+		},
+		{
+			"statement": "Les droites $d$ d'équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$ et $d'$ d'équation $y={{if:n2<0|-|}}\\dfrac{ {{eval:abs(n2)}} }{ {{q2}} }x{{r;+}}$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- parallèles et distinctes\n- confondues\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "n",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:2*n"
+				},
+				{
+					"name": "q2",
+					"expression": "eval:2*q"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["gcd(abs(n),q) == 1", "p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Ces droites ont la même direction : compare leurs pentes."
+						},
+						{
+							"answer": "2",
+							"label": "Confondues",
+							"message": "Elles ont la même direction, mais un point de l'une n'est pas sur l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les pentes sont égales : ${{if:n2<0|-|}}\\dfrac{ {{eval:abs(n2)}} }{ {{q2}} }={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }$.",
+					"Les ordonnées à l'origine, ${{p}}$ et ${{r}}$, sont différentes : les droites sont parallèles et distinctes."
+				]
+			},
+			"hint": "Compare les pentes des deux droites. Si elles sont égales, regarde si un point de l'une est sur l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "5",
+				"r": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "5",
+				"r": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces droites ont la même direction : compare leurs pentes."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "5",
+				"r": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elles ont la même direction, mais un point de l'une n'est pas sur l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces droites n'ont pas la même direction : compare leurs pentes."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces droites n'ont pas la même direction : compare leurs pentes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "4",
+				"n2": "-4",
+				"q2": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "4",
+				"n2": "-4",
+				"q2": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces droites ont la même direction : compare leurs pentes."
+			}
+		},
+		{
+			"description": "Distinctes",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "4",
+				"n2": "-4",
+				"q2": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux équations sont équivalentes : elles décrivent la même droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"q": "5",
+				"n": "1",
+				"p": "-3",
+				"r": "6",
+				"n2": "2",
+				"q2": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 3,
+			"variables": {
+				"q": "5",
+				"n": "1",
+				"p": "-3",
+				"r": "6",
+				"n2": "2",
+				"q2": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces droites ont la même direction : compare leurs pentes."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 3,
+			"variables": {
+				"q": "5",
+				"n": "1",
+				"p": "-3",
+				"r": "6",
+				"n2": "2",
+				"q2": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elles ont la même direction, mais un point de l'une n'est pas sur l'autre."
+			}
+		}
+	]
+}

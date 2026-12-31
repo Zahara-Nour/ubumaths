@@ -1,0 +1,407 @@
+{
+	"id": "39092ca3-9c14-416c-a9d9-be676bf4e25a",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-446"
+	},
+	"title": "Dresser le tableau de signes d'un quotient : cas 2",
+	"description": "Le numérateur est un nombre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète le tableau de signes de $f(x)=\\dfrac{ -{{k}} }{ x{{eval:-(r);+}} }$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: -{{k}}\n  -inf,{{r}}: ?-\n  {{r}}: ?rien\n  {{r}},+inf: ?-\n\nsign: x{{eval:-(r);+}}\n  -inf,{{r}}: ?-\n  {{r}}: ?z\n  {{r}},+inf: ?+\n\nsign: f(x)\n  -inf,{{r}}: ?+\n  {{r}}: ?||\n  {{r}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9!0"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $-{{k}}$ est négatif et ne s'annule jamais.",
+					"$x{{eval:-(r);+}}=0$ pour $x={{r}}$ (valeur interdite).",
+					"Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: -{{k}}\n  -inf,{{r}}: -\n  {{r}},+inf: -\n\nsign: x{{eval:-(r);+}}\n  -inf,{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n\nsign: f(x)\n  -inf,{{r}}: +\n  {{r}}: ||\n  {{r}},+inf: -\n```"
+				]
+			},
+			"hint": "Une ligne pour le numérateur, une pour le dénominateur. Dans la dernière ligne, que mettre sous la valeur qui annule le dénominateur ?"
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=\\dfrac{ {{k}} }{ -{{a}}x{{eval:a*(r);+}} }$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: {{k}}\n  -inf,{{r}}: ?+\n  {{r}}: ?rien\n  {{r}},+inf: ?+\n\nsign: -{{a}}x{{eval:a*(r);+}}\n  -inf,{{r}}: ?+\n  {{r}}: ?z\n  {{r}},+inf: ?-\n\nsign: f(x)\n  -inf,{{r}}: ?+\n  {{r}}: ?||\n  {{r}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9!0"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Pas divisé",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre ${{k}}$ est positif et ne s'annule jamais.",
+					"$-{{a}}x{{eval:a*(r);+}}=0$ pour $x={{r}}$ (valeur interdite).",
+					"Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: {{k}}\n  -inf,{{r}}: +\n  {{r}},+inf: +\n\nsign: -{{a}}x{{eval:a*(r);+}}\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(x)\n  -inf,{{r}}: +\n  {{r}}: ||\n  {{r}},+inf: -\n```"
+				]
+			},
+			"hint": "Une ligne pour le numérateur, une pour le dénominateur. Dans la dernière ligne, que mettre sous la valeur qui annule le dénominateur ?"
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=\\dfrac{ -{{k}} }{ -{{a}}x{{eval:a*(r);+}} }$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: -{{k}}\n  -inf,{{r}}: ?-\n  {{r}}: ?rien\n  {{r}},+inf: ?-\n\nsign: -{{a}}x{{eval:a*(r);+}}\n  -inf,{{r}}: ?+\n  {{r}}: ?z\n  {{r}},+inf: ?-\n\nsign: f(x)\n  -inf,{{r}}: ?-\n  {{r}}: ?||\n  {{r}},+inf: ?+\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9!0"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Pas divisé",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $-{{k}}$ est négatif et ne s'annule jamais.",
+					"$-{{a}}x{{eval:a*(r);+}}=0$ pour $x={{r}}$ (valeur interdite).",
+					"Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: -{{k}}\n  -inf,{{r}}: -\n  {{r}},+inf: -\n\nsign: -{{a}}x{{eval:a*(r);+}}\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(x)\n  -inf,{{r}}: -\n  {{r}}: ||\n  {{r}},+inf: +\n```"
+				]
+			},
+			"hint": "Une ligne pour le numérateur, une pour le dénominateur. Dans la dernière ligne, que mettre sous la valeur qui annule le dénominateur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"r": "3"
+			},
+			"answers": ["3", "-", "rien", "-", "-", "z", "+", "+", "||", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"r": "3"
+			},
+			"answers": ["-3", "-", "rien", "-", "-", "z", "+", "+", "||", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"r": "-3"
+			},
+			"answers": ["-3", "+", "rien", "+", "+", "z", "-", "+", "||", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"r": "-3"
+			},
+			"answers": ["3", "+", "rien", "+", "+", "z", "-", "+", "||", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Pas divisé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"r": "-3"
+			},
+			"answers": ["-6", "+", "rien", "+", "+", "z", "-", "+", "||", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["2", "-", "rien", "-", "+", "z", "-", "-", "||", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["-2", "-", "rien", "-", "+", "z", "-", "-", "||", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Pas divisé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["6", "-", "rien", "-", "+", "z", "-", "-", "||", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"r": "3"
+			},
+			"answers": ["3", "-", "rien", "-", "-", "z", "+", "-", "||", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "un 0 à la place de la double barre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"r": "3"
+			},
+			"answers": ["3", "-", "rien", "-", "-", "z", "+", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"r": "-3"
+			},
+			"answers": ["-3", "+", "rien", "+", "+", "z", "-", "-", "||", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "un 0 à la place de la double barre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"r": "-3"
+			},
+			"answers": ["-3", "+", "rien", "+", "+", "z", "-", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["2", "-", "rien", "-", "+", "z", "-", "+", "||", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "un 0 à la place de la double barre",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["2", "-", "rien", "-", "+", "z", "-", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

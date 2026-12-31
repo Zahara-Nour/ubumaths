@@ -1,0 +1,116 @@
+{
+	"id": "35ca45da-bdf3-4786-93f0-0964d25f8020",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-016"
+	},
+	"title": "Développer le carré d'une somme ou d'une différence : cas 2 (3e)",
+	"description": "Carré d'une différence.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$({{a}}x-{{b}})^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}x^2-{{eval:2*a*b}}x+{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}x^2+{{eval:b^2}}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit."
+						},
+						{
+							"answer": "{{a}}x^2-{{eval:2*a*b}}x+{{eval:b^2}}",
+							"label": "Coefficient non élevé au carré",
+							"message": "Le premier carré porte aussi sur le nombre devant la lettre."
+						},
+						{
+							"answer": "{{eval:a^2}}x^2-{{eval:2*a*b}}x-{{eval:b^2}}",
+							"label": "Erreur de signe",
+							"message": "Un carré est positif : le dernier terme s'ajoute."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les carrés : $({{a}}x)^2={{eval:a^2}}x^2$ et ${{b}}^2={{eval:b^2}}$.",
+					"Le double produit : $2\\times{{a}}x\\times{{b}}={{eval:2*a*b}}x$.",
+					"Le résultat est ${{eval:a^2}}x^2-{{eval:2*a*b}}x+{{eval:b^2}}$."
+				]
+			},
+			"hint": "Le résultat a trois termes : les deux carrés et le double produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["4x^2-20x+25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["4x^2+25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit."
+			}
+		},
+		{
+			"description": "Coefficient non élevé au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["2x^2-20x+25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier carré porte aussi sur le nombre devant la lettre."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["4x^2-20x-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré est positif : le dernier terme s'ajoute."
+			}
+		}
+	]
+}

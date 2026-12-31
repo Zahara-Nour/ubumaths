@@ -1,0 +1,419 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prévoir l'attente du premier succès : la loi géométrique",
+		"id": "d9e62784-857e-4fb6-b455-2aed529e2000"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "9b8f0b3f-a6a6-4862-bfd1-955bed96b2ae",
+			"titre": "Term Comp · Calculer des probabilités · Applications"
+		},
+		{
+			"id": "efec4205-ac6f-4553-9b30-ee4ccff2e27a",
+			"titre": "Term Comp · Représentation graphique · Applications"
+		},
+		{
+			"id": "97c94ae7-4782-4645-b375-88e007662ccc",
+			"titre": "Term Comp · Identifier la loi · Applications"
+		},
+		{
+			"id": "0fe2a8c1-e620-471b-a579-d617d161ac4a",
+			"titre": "Term Comp · Espérance · Applications"
+		},
+		{
+			"id": "64d543c4-d74f-49de-a248-bc32cc30f0de",
+			"titre": "Term Comp · Absence de mémoire · Applications"
+		},
+		{
+			"id": "e9344475-33a2-4dc5-a716-e3e03faa06db",
+			"titre": "Term Comp · Temps d'attente · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Dire si une variable aléatoire suit une loi géométrique, et donner son paramètre",
+			"group_name": "Reconnaître et représenter une loi géométrique",
+			"entrainer": [
+				{
+					"templateId": "ea8d7ae6-6740-4abf-b488-cc55f8296add",
+					"modele": "Loi géométrique : identifier la loi"
+				},
+				{
+					"templateId": "b19062d4-ccd5-4a35-ad23-1a1dafc66798",
+					"modele": "Méthode : justifier qu'une variable suit une loi géométrique (étapes)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "dea053a0-c784-4a1d-be08-0b7d1944dbb7",
+					"modele": "Loi géométrique ou non : cas 1"
+				},
+				{
+					"templateId": "d5c055ea-fd4e-429b-9b1a-31b91b00f9e6",
+					"modele": "Loi géométrique ou non : cas 2"
+				},
+				{
+					"templateId": "408f3f84-65d5-4b83-8560-f6f2f3ad2f88",
+					"modele": "Loi géométrique ou non : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Choisir entre une loi binomiale, une loi géométrique ou aucune des deux",
+			"group_name": "Reconnaître et représenter une loi géométrique",
+			"entrainer": [
+				{
+					"templateId": "9d72f1fa-7ee7-4117-a32f-0d6c4a7c99d5",
+					"modele": "Loi binomiale, loi géométrique ou aucune des deux ?"
+				},
+				{
+					"templateId": "30b597c3-a350-4027-8c6f-b6678ab0868f",
+					"modele": "Loi binomiale ou non : identifier la loi"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db6f1713-4bdf-4b96-9b6b-9c37395576b6",
+					"modele": "Binomiale, géométrique ou aucune des deux : cas 1"
+				},
+				{
+					"templateId": "48135d09-1cff-4eb8-81c4-7d9ef90cab5f",
+					"modele": "Binomiale, géométrique ou aucune des deux : cas 2"
+				},
+				{
+					"templateId": "e78d0b73-ecc7-4cc3-bc7d-f3f55bc50611",
+					"modele": "Binomiale, géométrique ou aucune des deux : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Traduire une phrase comme « il faut plus de 3 essais » par une notation comme P(X > 3)",
+			"group_name": "Reconnaître et représenter une loi géométrique",
+			"entrainer": [
+				{
+					"templateId": "592249c4-79c8-46aa-8d72-f69815a73e34",
+					"modele": "Cours : la loi géométrique, rang du premier succès"
+				},
+				{
+					"templateId": "3bd19f82-85f7-4828-8cac-2a2281642f86",
+					"modele": "De la phrase à la notation"
+				},
+				{
+					"templateId": "9c04693a-33f3-4c4c-bf1a-ff801b8b15c4",
+					"modele": "De la notation à la phrase"
+				},
+				{
+					"templateId": "29467d9a-f550-4fc9-98d4-ee9356890e10",
+					"modele": "De la phrase à la notation, pour un temps d'attente : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9872b8ff-d213-4480-9c7e-b12e03acd690",
+					"modele": "De la phrase à la notation, pour un temps d'attente : cas 1"
+				},
+				{
+					"templateId": "796d8282-918e-4ca4-8d22-8d195613eee8",
+					"modele": "De la phrase à la notation, pour un temps d'attente : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître le diagramme en bâtons d'une loi géométrique",
+			"group_name": "Reconnaître et représenter une loi géométrique",
+			"entrainer": [
+				{
+					"templateId": "162adccd-5ef0-437d-aca9-68581f178dfd",
+					"modele": "Le diagramme en bâtons d'une loi géométrique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "063e83a7-5f58-4c37-b2aa-726f696d2a00",
+					"modele": "Reconnaître le diagramme d'une loi géométrique"
+				}
+			]
+		},
+		{
+			"content": "Lire le diagramme en bâtons d'une loi géométrique pour trouver p ou une probabilité",
+			"group_name": "Reconnaître et représenter une loi géométrique",
+			"entrainer": [
+				{
+					"templateId": "162adccd-5ef0-437d-aca9-68581f178dfd",
+					"modele": "Le diagramme en bâtons d'une loi géométrique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ae90490d-7e01-42bf-9424-efcf61b76532",
+					"modele": "Lire le diagramme d'une loi géométrique : cas 1"
+				},
+				{
+					"templateId": "352e85ac-e755-4784-ae66-24996d6e2b77",
+					"modele": "Lire le diagramme d'une loi géométrique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Exprimer P(X = k) en fonction de k",
+			"group_name": "Calculer des probabilités",
+			"entrainer": [
+				{
+					"templateId": "6ed30b1a-27f7-4c1e-8f14-4734d9dde1fc",
+					"modele": "L'expression de P(X = k) pour une loi géométrique"
+				},
+				{
+					"templateId": "4fbb104d-f433-453c-a7c4-478c57a86184",
+					"modele": "Méthode : loi géométrique, quelle expression pour cette probabilité ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0569409b-542e-43b1-9394-1aa3c65c4921",
+					"modele": "Exprimer P(X = k) à partir d'une situation"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité que le premier succès arrive exactement au k-ième essai",
+			"group_name": "Calculer des probabilités",
+			"entrainer": [
+				{
+					"templateId": "6ed30b1a-27f7-4c1e-8f14-4734d9dde1fc",
+					"modele": "L'expression de P(X = k) pour une loi géométrique"
+				},
+				{
+					"templateId": "13e2d419-770b-4e97-a2f8-972d467cf2fc",
+					"modele": "Loi géométrique : P(X = k), P(X ⩽ k), P(X > k)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b1aa50b3-a30a-47c5-85ff-a770d772ae7a",
+					"modele": "Premier succès exactement au k-ième essai"
+				}
+			]
+		},
+		{
+			"content": "Calculer P(X > k) ou P(X ≥ k) avec une loi géométrique",
+			"group_name": "Calculer des probabilités",
+			"entrainer": [
+				{
+					"templateId": "13e2d419-770b-4e97-a2f8-972d467cf2fc",
+					"modele": "Loi géométrique : P(X = k), P(X ⩽ k), P(X > k)"
+				},
+				{
+					"templateId": "4fbb104d-f433-453c-a7c4-478c57a86184",
+					"modele": "Méthode : loi géométrique, quelle expression pour cette probabilité ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5c335c6a-2407-467e-9a4b-02be232353e9",
+					"modele": "Plus de k essais, au moins k essais : cas 1"
+				},
+				{
+					"templateId": "39408aa8-d8b1-4338-b17e-dd9e5fbc6287",
+					"modele": "Plus de k essais, au moins k essais : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer P(X ≤ k) ou P(X < k) avec une loi géométrique",
+			"group_name": "Calculer des probabilités",
+			"entrainer": [
+				{
+					"templateId": "13e2d419-770b-4e97-a2f8-972d467cf2fc",
+					"modele": "Loi géométrique : P(X = k), P(X ⩽ k), P(X > k)"
+				},
+				{
+					"templateId": "4fbb104d-f433-453c-a7c4-478c57a86184",
+					"modele": "Méthode : loi géométrique, quelle expression pour cette probabilité ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c62f7f83-d151-4aad-8c27-c5df3fe366a4",
+					"modele": "Au plus k essais, moins de k essais : cas 1"
+				},
+				{
+					"templateId": "0271effc-19fc-4a9f-9c6e-cd2a9e63a47b",
+					"modele": "Au plus k essais, moins de k essais : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer P(a ≤ X ≤ b) avec une loi géométrique",
+			"group_name": "Calculer des probabilités",
+			"entrainer": [
+				{
+					"templateId": "9cc96505-69f6-445e-95d2-a866f365eda5",
+					"modele": "Entre a et b essais : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5ef65660-ddd6-46c8-b3e0-b8125cd42d5d",
+					"modele": "Entre a et b essais, bornes comprises"
+				}
+			]
+		},
+		{
+			"content": "Calculer le nombre moyen d'essais jusqu'au premier succès",
+			"group_name": "Espérance et seuils",
+			"entrainer": [
+				{
+					"templateId": "f9c2527c-6bbb-4772-96e2-2dbc6bd83d2a",
+					"modele": "Loi géométrique : nombre moyen d'essais et paramètre p"
+				},
+				{
+					"templateId": "76b4061b-1b1a-4513-9aeb-c991ca3d5334",
+					"modele": "Loi géométrique : nombre moyen de tentatives"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "76b4061b-1b1a-4513-9aeb-c991ca3d5334",
+					"modele": "Loi géométrique : nombre moyen de tentatives"
+				}
+			]
+		},
+		{
+			"content": "Retrouver p quand on connait le nombre moyen d'essais",
+			"group_name": "Espérance et seuils",
+			"entrainer": [
+				{
+					"templateId": "f9c2527c-6bbb-4772-96e2-2dbc6bd83d2a",
+					"modele": "Loi géométrique : nombre moyen d'essais et paramètre p"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "26e7bbc5-a62e-4ca4-97b5-02f23548e606",
+					"modele": "Retrouver p à partir du nombre moyen d'essais"
+				}
+			]
+		},
+		{
+			"content": "Utiliser l'espérance d'une loi géométrique pour prévoir un cout ou pour décider",
+			"group_name": "Espérance et seuils",
+			"entrainer": [
+				{
+					"templateId": "b43820e1-e260-4967-be83-546cf9f49220",
+					"modele": "Utiliser l'espérance d'une loi géométrique : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c244980b-b9ae-4456-a8db-c900ca8d9433",
+					"modele": "Utiliser l'espérance d'une loi géométrique : cas 1"
+				},
+				{
+					"templateId": "75b00351-8534-491e-a258-fbb291025092",
+					"modele": "Utiliser l'espérance d'une loi géométrique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver combien d'essais il faut pour que la probabilité d'avoir un succès atteigne une valeur donnée",
+			"group_name": "Espérance et seuils",
+			"entrainer": [
+				{
+					"templateId": "9418b1ee-f4b4-4992-b00d-cba87ff6b46e",
+					"modele": "Loi géométrique : trouver un seuil avec le logarithme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "58743f9d-d223-4dc9-84b9-e4eb865a6247",
+					"modele": "Combien d'essais pour une probabilité donnée : cas 1"
+				},
+				{
+					"templateId": "0c58d4e7-5075-4726-814a-0f161c0f8601",
+					"modele": "Combien d'essais pour une probabilité donnée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité quand on sait que les premiers essais ont échoué",
+			"group_name": "Absence de mémoire et problèmes",
+			"entrainer": [
+				{
+					"templateId": "7d3632bb-f590-446f-8a4e-26e1e5fdcdbf",
+					"modele": "Loi géométrique : absence de mémoire"
+				},
+				{
+					"templateId": "ccf9d5b4-88e2-4ea9-9b7c-e86fc8695f8c",
+					"modele": "Loi géométrique sans mémoire : déjà m échecs, et ensuite ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "710e9493-bd5e-4025-95db-7620c9269f71",
+					"modele": "Calculer une probabilité après des échecs : cas 1"
+				},
+				{
+					"templateId": "1777bc1a-60c9-4582-b503-4cf4226288f1",
+					"modele": "Calculer une probabilité après des échecs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si des échecs passés changent les chances de réussir ensuite",
+			"group_name": "Absence de mémoire et problèmes",
+			"entrainer": [
+				{
+					"templateId": "c8e91340-5779-444a-9b16-4f795e9f46d0",
+					"modele": "Cours : la loi géométrique est sans mémoire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b549d761-0c3e-4b28-a3bf-70f576c17e3a",
+					"modele": "Des échecs changent-ils les chances ? Cas 1"
+				},
+				{
+					"templateId": "9d703e43-c729-4ddd-8767-7ca7563a8e64",
+					"modele": "Des échecs changent-ils les chances ? Cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la loi d'une durée de vie sans mémoire",
+			"group_name": "Absence de mémoire et problèmes",
+			"entrainer": [
+				{
+					"templateId": "e7fc998e-01e9-4709-8c02-11a916ac74ce",
+					"modele": "Trouver la loi d'une durée de vie sans mémoire : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b6f3338b-e44b-4f11-a7ca-a4e3e7e047f6",
+					"modele": "Trouver la loi d'une durée de vie sans mémoire"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret de temps d'attente avec une loi géométrique",
+			"group_name": "Absence de mémoire et problèmes",
+			"entrainer": [
+				{
+					"templateId": "3f48b2c0-6c86-4905-9a34-20c7df03970c",
+					"modele": "Problème : temps d'attente du premier évènement (loi géométrique)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5aca7c9d-c816-41fd-800f-56e7dd1f8af1",
+					"modele": "Problème de temps d'attente : cas 1"
+				},
+				{
+					"templateId": "5bf9e4da-cbb2-451b-b1fa-c3f6dd876e44",
+					"modele": "Problème de temps d'attente : cas 2"
+				}
+			]
+		}
+	]
+}

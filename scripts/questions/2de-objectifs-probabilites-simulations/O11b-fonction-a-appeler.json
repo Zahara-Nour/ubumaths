@@ -1,0 +1,56 @@
+{
+	"id": "d9b408ee-7a1c-4a09-ad05-ca393ca3b505",
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-234"
+	},
+	"title": "Écrire une fonction Python qui renvoie une fréquence : cas 2",
+	"description": "L'expérience est dans une autre fonction, à appeler.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction `somme()` lance deux dés et renvoie leur somme.\n\nComplète la fonction `frequence(n)` : elle appelle `n` fois `somme()` et renvoie la fréquence du résultat ${{s}}$. Ne change pas la fonction `somme`.\n\n```python-a-ecrire\nfonction: frequence\ndepart: |\n  from random import randint\n\n  def somme():\n      a = randint(1, 6)\n      b = randint(1, 6)\n      return a + b\n\n  def frequence(n):\n      e = 0\n      for k in range(n):\n          ...\n      return ...\nsolution: |\n  from random import randint\n\n  def somme():\n      a = randint(1, 6)\n      b = randint(1, 6)\n      return a + b\n\n  def frequence(n):\n      e = 0\n      for k in range(n):\n          if somme() == {{s}}:\n              e = e + 1\n      return e / n\nessais: frequence(10) ; frequence(100) ; frequence(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6|7|8"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"À chaque tour, `somme()` lance deux nouveaux dés : `if somme() == {{s}}:`, puis `e = e + 1`.",
+					"La fréquence est `e / n`."
+				]
+			},
+			"hint": "Compte les succès dans la boucle. Que faut-il diviser à la fin ? N'oublie pas les parenthèses pour appeler `somme()`."
+		},
+		{
+			"statement": "La fonction `tir()` renvoie $1$ si le tir est réussi, $0$ sinon.\n\nComplète la fonction `frequence(n)` : elle appelle `n` fois `tir()` et renvoie la fréquence des tirs réussis. Ne change pas la fonction `tir`.\n\n```python-a-ecrire\nfonction: frequence\ndepart: |\n  from random import random\n\n  def tir():\n      if random() < 0.{{p}}:\n          return 1\n      else:\n          return 0\n\n  def frequence(n):\n      s = 0\n      for k in range(n):\n          ...\n      return ...\nsolution: |\n  from random import random\n\n  def tir():\n      if random() < 0.{{p}}:\n          return 1\n      else:\n          return 0\n\n  def frequence(n):\n      s = 0\n      for k in range(n):\n          s = s + tir()\n      return s / n\nessais: frequence(10) ; frequence(100) ; frequence(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|4|6|7"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`tir()` vaut $1$ quand le tir est réussi : `s = s + tir()` compte les tirs réussis.",
+					"La fréquence est `s / n`."
+				]
+			},
+			"hint": "Compte les succès dans la boucle. Que faut-il diviser à la fin ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -32,7 +32,8 @@
 							"label": "Signe",
 							"message": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{if:m==1|1}}{{if:m==2|1}}{{if:m==3|\\frac{1}{2}}}{{if:m==4|-\\frac{1}{2}}}",
@@ -42,7 +43,8 @@
 							"label": "Signe",
 							"message": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{if:m==1|\\left\\{ -\\frac{\\pi}{3} ; 0 ; \\frac{\\pi}{3} \\right\\}}}{{if:m==2|\\left\\{ -\\frac{2\\pi}{3} ; 0 ; \\frac{2\\pi}{3} \\right\\}}}{{if:m==3|\\left\\{ -\\frac{\\pi}{3} ; \\frac{\\pi}{3} ; \\pi \\right\\}}}{{if:m==4|\\left\\{ -\\frac{2\\pi}{3} ; \\frac{2\\pi}{3} ; \\pi \\right\\}}}",
@@ -83,7 +85,8 @@
 							"label": "Signe",
 							"message": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{if:m==1|1}}{{if:m==2|1}}{{if:m==3|\\frac{1}{2}}}{{if:m==4|-\\frac{1}{2}}}",
@@ -93,7 +96,8 @@
 							"label": "Signe",
 							"message": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{if:m==1|\\left\\{ \\frac{\\pi}{6} ; \\frac{\\pi}{2} ; \\frac{5\\pi}{6} \\right\\}}}{{if:m==2|\\left\\{ \\frac{\\pi}{2} ; \\frac{7\\pi}{6} ; \\frac{11\\pi}{6} \\right\\}}}{{if:m==3|\\left\\{ \\frac{\\pi}{6} ; \\frac{5\\pi}{6} ; \\frac{3\\pi}{2} \\right\\}}}{{if:m==4|\\left\\{ \\frac{7\\pi}{6} ; \\frac{3\\pi}{2} ; \\frac{11\\pi}{6} \\right\\}}}",
@@ -234,6 +238,32 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Il manque les solutions d'une des deux valeurs de $X$."
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["0{,}5", "1", "\\left\\{ -\\frac{\\pi}{3} ; 0 ; \\frac{\\pi}{3} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal exact, accepté",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": [
+				"0{,}5",
+				"1",
+				"\\left\\{ \\frac{\\pi}{6} ; \\frac{\\pi}{2} ; \\frac{5\\pi}{6} \\right\\}"
+			],
+			"expected": {
+				"status": "correct"
 			}
 		}
 	]

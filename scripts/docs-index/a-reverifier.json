@@ -1,15 +1,15 @@
 {
-	"calculeLe": "2026-12-29",
+	"calculeLe": "2026-12-31",
 	"docs": [
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 295
+			"count": 334
 		},
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 272
+			"count": 273
 		},
 		{
 			"doc": "systeme/ubumark.md",
@@ -19,7 +19,7 @@
 		{
 			"doc": "systeme/mathast/README.md",
 			"verifie": "2026-12-08",
-			"count": 267
+			"count": 268
 		},
 		{
 			"doc": "systeme/jeux-et-economie.md",
@@ -29,7 +29,7 @@
 		{
 			"doc": "systeme/cours-et-chapitres.md",
 			"verifie": "2026-12-08",
-			"count": 185
+			"count": 188
 		},
 		{
 			"doc": "systeme/fiches-et-pdf.md",
@@ -42,14 +42,14 @@
 			"count": 132
 		},
 		{
-			"doc": "systeme/atelier.md",
-			"verifie": "2026-12-08",
-			"count": 115
-		},
-		{
 			"doc": "systeme/comptes-classes-ecoles.md",
 			"verifie": "2026-12-11",
-			"count": 106
+			"count": 117
+		},
+		{
+			"doc": "systeme/atelier.md",
+			"verifie": "2026-12-08",
+			"count": 116
 		},
 		{
 			"doc": "systeme/exercices.md",
@@ -84,7 +84,7 @@
 		{
 			"doc": "systeme/srs.md",
 			"verifie": "2026-12-08",
-			"count": 59
+			"count": 61
 		},
 		{
 			"doc": "systeme/evaluations.md",
@@ -232,14 +232,14 @@
 			"count": 8
 		},
 		{
-			"doc": "systeme/python/architecture.md",
+			"doc": "pratiques/couvrir-un-niveau.md",
 			"verifie": "2026-12-08",
 			"count": 7
 		},
 		{
-			"doc": "pratiques/couvrir-un-niveau.md",
+			"doc": "systeme/python/architecture.md",
 			"verifie": "2026-12-08",
-			"count": 6
+			"count": 7
 		},
 		{
 			"doc": "systeme/page-erreur.md",

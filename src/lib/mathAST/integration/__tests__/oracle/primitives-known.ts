@@ -19,10 +19,6 @@ export const KNOWN_FORM_DIFF: Readonly<Record<string, string>> = {
 	'latex:0.5x^2+1.2x': 'rendu « \\dfrac{1}{6} x^3 + \\dfrac{3}{5} x^2 »',
 	'latex:x^{\\frac{3}{2}}': 'rendu « \\dfrac{2}{5} x^2 \\sqrt{x} »',
 	'latex:x^{\\frac{2}{3}}': 'rendu « \\dfrac{3}{5} x \\sqrt[3]{x^2} »',
-	'latex:\\sin^2(x)\\cos(x)': 'rendu « \\dfrac{1}{3} \\sin\\left( x \\right)^3 »',
-	'latex:\\sin(x)\\cos(x)': 'rendu « \\dfrac{1}{2} \\sin\\left( x \\right)^2 »',
-	'latex:\\cos(x)\\sin^{3}(x)': 'rendu « \\dfrac{1}{4} \\sin\\left( x \\right)^4 »',
-	'latex:-\\sin(x)\\cos^2(x)': 'rendu « \\dfrac{1}{3} \\cos\\left( x \\right)^3 »',
 	'latex:5-9.8t': 'rendu « -\\dfrac{49}{10} t^2 + 5 t »',
 	'latex:xt^2': 'rendu « \\dfrac{1}{3} t^3 x »',
 	'latex:(x-a)(x-b)':

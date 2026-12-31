@@ -1,0 +1,322 @@
+{
+	"id": "0569409b-542e-43b1-9394-1aa3c65c4921",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-364"
+	},
+	"title": "Exprimer P(X = k) à partir d'une situation",
+	"description": "Loi géométrique non nommée : reconnaître p, puis écrire la formule.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"products": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une basketteuse marque chaque lancer franc avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres. Elle lance jusqu'à son premier panier. $X$ est le nombre de lancers.\n\nPour tout entier $k\\geqslant 1$, $P(X=k)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|6"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/10;d}}^{k-1}\\times {{eval:a/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-a/10;d}}^{k}\\times {{eval:a/10;d}}",
+							"label": "Exposant k",
+							"message": "Avant le premier succès au rang $k$, il y a $k-1$ échecs, pas $k$."
+						},
+						{
+							"answer": "{{eval:a/10;d}}^{k-1}\\times {{eval:1-a/10;d}}",
+							"label": "Succès et échec échangés",
+							"message": "Tu as échangé le succès et l'échec : ce sont les échecs qui se répètent."
+						},
+						{
+							"answer": "{{eval:1-a/10;d}}^{k-1}",
+							"label": "Succès oublié",
+							"message": "Il manque le succès final, après les échecs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le succès a la probabilité ${{eval:a/10;d}}$, et l'échec ${{eval:1-a/10;d}}$",
+					"$X=k$ : $k-1$ échecs de suite, puis un succès.",
+					"$P(X=k)={{eval:1-a/10;d}}^{k-1}\\times {{eval:a/10;d}}$"
+				]
+			},
+			"hint": "Combien d'échecs avant le premier succès, si $X=k$ ?"
+		},
+		{
+			"statement": "Un vendeur appelle des clients un par un. Chacun **refuse** son offre avec la probabilité ${{eval:1-a/10;d}}$, indépendamment des autres. Il s'arrête au premier client qui accepte. $X$ est le nombre d'appels.\n\nPour tout entier $k\\geqslant 1$, $P(X=k)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2|3|4"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/10;d}}^{k-1}\\times {{eval:a/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-a/10;d}}^{k}\\times {{eval:a/10;d}}",
+							"label": "Exposant k",
+							"message": "Avant le premier succès au rang $k$, il y a $k-1$ échecs, pas $k$."
+						},
+						{
+							"answer": "{{eval:a/10;d}}^{k-1}\\times {{eval:1-a/10;d}}",
+							"label": "Succès et échec échangés",
+							"message": "Tu as échangé le succès et l'échec : ce sont les échecs qui se répètent."
+						},
+						{
+							"answer": "{{eval:1-a/10;d}}^{k-1}",
+							"label": "Succès oublié",
+							"message": "Il manque le succès final, après les échecs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le succès a la probabilité ${{eval:a/10;d}}$, et l'échec ${{eval:1-a/10;d}}$",
+					"$X=k$ : $k-1$ échecs de suite, puis un succès.",
+					"$P(X=k)={{eval:1-a/10;d}}^{k-1}\\times {{eval:a/10;d}}$"
+				]
+			},
+			"hint": "Combien d'échecs avant le premier succès, si $X=k$ ?"
+		},
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$, jusqu'à obtenir le ${{n}}$. $X$ est le nombre de lancers.\n\nPour tout entier $k\\geqslant 1$, $P(X=k)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{eval:1-1/n}}\\right)^{k-1}\\times {{eval:1/n}}",
+					"expectedErrors": [
+						{
+							"answer": "\\left({{eval:1-1/n}}\\right)^{k}\\times {{eval:1/n}}",
+							"label": "Exposant k",
+							"message": "Avant le premier succès au rang $k$, il y a $k-1$ échecs, pas $k$."
+						},
+						{
+							"answer": "\\left({{eval:1/n}}\\right)^{k-1}\\times {{eval:1-1/n}}",
+							"label": "Succès et échec échangés",
+							"message": "Tu as échangé le succès et l'échec : ce sont les échecs qui se répètent."
+						},
+						{
+							"answer": "\\left({{eval:1-1/n}}\\right)^{k-1}",
+							"label": "Succès oublié",
+							"message": "Il manque le succès final, après les échecs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le succès a la probabilité ${{eval:1/n}}$, et l'échec ${{eval:1-1/n}}$",
+					"$X=k$ : $k-1$ échecs de suite, puis un succès.",
+					"$P(X=k)=\\left({{eval:1-1/n}}\\right)^{k-1}\\times {{eval:1/n}}$"
+				]
+			},
+			"hint": "Combien d'échecs avant le premier succès, si $X=k$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0{,}4^{k-1}\\times 0{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0{,}4^{k}\\times 0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avant le premier succès au rang $k$, il y a $k - 1$ échecs, pas $k$."
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0{,}6^{k-1}\\times 0{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le succès et l'échec : ce sont les échecs qui se répètent."
+			}
+		},
+		{
+			"description": "Succès oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0{,}4^{k-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le succès final, après les échecs."
+			}
+		},
+		{
+			"description": "facteurs dans l'autre ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0{,}6\\times 0{,}4^{k-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0{,}9^{k-1}\\times 0{,}1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant k",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0{,}9^{k}\\times 0{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avant le premier succès au rang $k$, il y a $k - 1$ échecs, pas $k$."
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0{,}1^{k-1}\\times 0{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le succès et l'échec : ce sont les échecs qui se répètent."
+			}
+		},
+		{
+			"description": "Succès oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0{,}9^{k-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le succès final, après les échecs."
+			}
+		},
+		{
+			"description": "facteurs dans l'autre ordre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0{,}1\\times 0{,}9^{k-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["\\left(\\frac{9}{10}\\right)^{k-1}\\times \\frac{1}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant k",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["\\left(\\frac{9}{10}\\right)^{k}\\times \\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avant le premier succès au rang $k$, il y a $k - 1$ échecs, pas $k$."
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["\\left(\\frac{1}{10}\\right)^{k-1}\\times \\frac{9}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le succès et l'échec : ce sont les échecs qui se répètent."
+			}
+		},
+		{
+			"description": "Succès oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["\\left(\\frac{9}{10}\\right)^{k-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le succès final, après les échecs."
+			}
+		},
+		{
+			"description": "facteurs dans l'autre ordre",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["\\frac{1}{10}\\times \\left(\\frac{9}{10}\\right)^{k-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

@@ -1,0 +1,492 @@
+{
+	"id": "699df80c-421c-44ad-b587-c8e48c8dd8e5",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-319"
+	},
+	"title": "Résoudre un problème de géométrie avec des équations de droites : cas 1",
+	"description": "Le point où se coupent deux médianes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, on considère les points $A({{eval:xa}}\\,;\\,{{eval:ya}})$, $B({{eval:xb}}\\,;\\,{{eval:yb}})$ et $C({{eval:xc}}\\,;\\,{{eval:yc}})$.\n\nLes médianes du triangle $ABC$ issues de $A$ et de $B$ se coupent en $G$.\n\n$$G(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "xg",
+					"expression": "-3..3"
+				},
+				{
+					"name": "yg",
+					"expression": "-3..3"
+				},
+				{
+					"name": "m1",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "m2",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "s",
+					"expression": "1|2|-1"
+				},
+				{
+					"name": "t",
+					"expression": "1|-1|-2"
+				},
+				{
+					"name": "xa",
+					"expression": "eval:xg+2*s"
+				},
+				{
+					"name": "ya",
+					"expression": "eval:yg+2*s*m1"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xg+2*t"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:yg+2*t*m2"
+				},
+				{
+					"name": "xc",
+					"expression": "eval:xg-2*s-2*t"
+				},
+				{
+					"name": "yc",
+					"expression": "eval:yg-2*s*m1-2*t*m2"
+				},
+				{
+					"name": "p1",
+					"expression": "eval:yg-m1*xg"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:yg-m2*xg"
+				}
+			],
+			"conditions": [
+				"m1 != m2",
+				"s*m1+t*m2 != 0",
+				"p1 != 0",
+				"p2 != 0",
+				"xg != 0",
+				"yg != 0",
+				"abs(ya) <= 9",
+				"abs(yb) <= 9",
+				"abs(yc) <= 9"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:xg}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(xb+xc)/2}}",
+							"label": "Milieu d'un côté",
+							"message": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+						},
+						{
+							"answer": "{{eval:(xa+xc)/2}}",
+							"label": "Milieu d'un côté",
+							"message": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+						},
+						{
+							"answer": "{{eval:(xa+xb+xc)/2}}",
+							"label": "Division par 2",
+							"message": "Tu as divisé par 2 la somme des trois coordonnées : ce point n'est pas sur les médianes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:yg}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(yb+yc)/2}}",
+							"label": "Milieu d'un côté",
+							"message": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+						},
+						{
+							"answer": "{{eval:(ya+yc)/2}}",
+							"label": "Milieu d'un côté",
+							"message": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+						},
+						{
+							"answer": "{{eval:(ya+yb+yc)/2}}",
+							"label": "Division par 2",
+							"message": "Tu as divisé par 2 la somme des trois coordonnées : ce point n'est pas sur les médianes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiane issue de $A$ passe par le milieu $I({{eval:(xb+xc)/2}}\\,;\\,{{eval:(yb+yc)/2}})$ de $[BC]$. Celle issue de $B$ passe par le milieu $J({{eval:(xa+xc)/2}}\\,;\\,{{eval:(ya+yc)/2}})$ de $[AC]$.",
+					"$(AI)$ a pour équation $y={{eval:m1}}x{{eval:p1;+}}$ et $(BJ)$ a pour équation $y={{eval:m2}}x{{eval:p2;+}}$.",
+					"On résout ${{eval:m1}}x{{eval:p1;+}}={{eval:m2}}x{{eval:p2;+}}$ : $x={{eval:xg}}$, puis $y={{eval:yg}}$."
+				]
+			},
+			"hint": "Une médiane passe par un sommet et par le milieu du côté opposé. Trouve une équation de chacune des deux médianes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "1",
+				"yg": "-2",
+				"m1": "2",
+				"m2": "-1",
+				"s": "1",
+				"t": "1",
+				"xa": "3",
+				"ya": "2",
+				"xb": "3",
+				"yb": "-4",
+				"xc": "-3",
+				"yc": "-4",
+				"p1": "-4",
+				"p2": "-1"
+			},
+			"answers": ["1", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu d'un côté",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "1",
+				"yg": "-2",
+				"m1": "2",
+				"m2": "-1",
+				"s": "1",
+				"t": "1",
+				"xa": "3",
+				"ya": "2",
+				"xb": "3",
+				"yb": "-4",
+				"xc": "-3",
+				"yc": "-4",
+				"p1": "-4",
+				"p2": "-1"
+			},
+			"answers": ["0", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+			}
+		},
+		{
+			"description": "Milieu d'un côté",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "1",
+				"yg": "-2",
+				"m1": "2",
+				"m2": "-1",
+				"s": "1",
+				"t": "1",
+				"xa": "3",
+				"ya": "2",
+				"xb": "3",
+				"yb": "-4",
+				"xc": "-3",
+				"yc": "-4",
+				"p1": "-4",
+				"p2": "-1"
+			},
+			"answers": ["0", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+			}
+		},
+		{
+			"description": "Division par 2",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "1",
+				"yg": "-2",
+				"m1": "2",
+				"m2": "-1",
+				"s": "1",
+				"t": "1",
+				"xa": "3",
+				"ya": "2",
+				"xb": "3",
+				"yb": "-4",
+				"xc": "-3",
+				"yc": "-4",
+				"p1": "-4",
+				"p2": "-1"
+			},
+			"answers": ["\\frac{3}{2}", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 la somme des trois coordonnées : ce point n'est pas sur les médianes."
+			}
+		},
+		{
+			"description": "Milieu d'un côté",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "1",
+				"yg": "-2",
+				"m1": "2",
+				"m2": "-1",
+				"s": "1",
+				"t": "1",
+				"xa": "3",
+				"ya": "2",
+				"xb": "3",
+				"yb": "-4",
+				"xc": "-3",
+				"yc": "-4",
+				"p1": "-4",
+				"p2": "-1"
+			},
+			"answers": ["1", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+			}
+		},
+		{
+			"description": "Milieu d'un côté",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "1",
+				"yg": "-2",
+				"m1": "2",
+				"m2": "-1",
+				"s": "1",
+				"t": "1",
+				"xa": "3",
+				"ya": "2",
+				"xb": "3",
+				"yb": "-4",
+				"xc": "-3",
+				"yc": "-4",
+				"p1": "-4",
+				"p2": "-1"
+			},
+			"answers": ["1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+			}
+		},
+		{
+			"description": "Division par 2",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "1",
+				"yg": "-2",
+				"m1": "2",
+				"m2": "-1",
+				"s": "1",
+				"t": "1",
+				"xa": "3",
+				"ya": "2",
+				"xb": "3",
+				"yb": "-4",
+				"xc": "-3",
+				"yc": "-4",
+				"p1": "-4",
+				"p2": "-1"
+			},
+			"answers": ["1", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 la somme des trois coordonnées : ce point n'est pas sur les médianes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "-2",
+				"yg": "1",
+				"m1": "-3",
+				"m2": "1",
+				"s": "-1",
+				"t": "-1",
+				"xa": "-4",
+				"ya": "7",
+				"xb": "-4",
+				"yb": "-1",
+				"xc": "2",
+				"yc": "-3",
+				"p1": "-5",
+				"p2": "3"
+			},
+			"answers": ["-2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu d'un côté",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "-2",
+				"yg": "1",
+				"m1": "-3",
+				"m2": "1",
+				"s": "-1",
+				"t": "-1",
+				"xa": "-4",
+				"ya": "7",
+				"xb": "-4",
+				"yb": "-1",
+				"xc": "2",
+				"yc": "-3",
+				"p1": "-5",
+				"p2": "3"
+			},
+			"answers": ["-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+			}
+		},
+		{
+			"description": "Milieu d'un côté",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "-2",
+				"yg": "1",
+				"m1": "-3",
+				"m2": "1",
+				"s": "-1",
+				"t": "-1",
+				"xa": "-4",
+				"ya": "7",
+				"xb": "-4",
+				"yb": "-1",
+				"xc": "2",
+				"yc": "-3",
+				"p1": "-5",
+				"p2": "3"
+			},
+			"answers": ["-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+			}
+		},
+		{
+			"description": "Division par 2",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "-2",
+				"yg": "1",
+				"m1": "-3",
+				"m2": "1",
+				"s": "-1",
+				"t": "-1",
+				"xa": "-4",
+				"ya": "7",
+				"xb": "-4",
+				"yb": "-1",
+				"xc": "2",
+				"yc": "-3",
+				"p1": "-5",
+				"p2": "3"
+			},
+			"answers": ["-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 la somme des trois coordonnées : ce point n'est pas sur les médianes."
+			}
+		},
+		{
+			"description": "Milieu d'un côté",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "-2",
+				"yg": "1",
+				"m1": "-3",
+				"m2": "1",
+				"s": "-1",
+				"t": "-1",
+				"xa": "-4",
+				"ya": "7",
+				"xb": "-4",
+				"yb": "-1",
+				"xc": "2",
+				"yc": "-3",
+				"p1": "-5",
+				"p2": "3"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+			}
+		},
+		{
+			"description": "Milieu d'un côté",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "-2",
+				"yg": "1",
+				"m1": "-3",
+				"m2": "1",
+				"s": "-1",
+				"t": "-1",
+				"xa": "-4",
+				"ya": "7",
+				"xb": "-4",
+				"yb": "-1",
+				"xc": "2",
+				"yc": "-3",
+				"p1": "-5",
+				"p2": "3"
+			},
+			"answers": ["-2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le milieu d'un côté : les médianes passent par ces milieux, mais se coupent ailleurs."
+			}
+		},
+		{
+			"description": "Division par 2",
+			"variationIndex": 0,
+			"variables": {
+				"xg": "-2",
+				"yg": "1",
+				"m1": "-3",
+				"m2": "1",
+				"s": "-1",
+				"t": "-1",
+				"xa": "-4",
+				"ya": "7",
+				"xb": "-4",
+				"yb": "-1",
+				"xc": "2",
+				"yc": "-3",
+				"p1": "-5",
+				"p2": "3"
+			},
+			"answers": ["-2", "\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 la somme des trois coordonnées : ce point n'est pas sur les médianes."
+			}
+		}
+	]
+}

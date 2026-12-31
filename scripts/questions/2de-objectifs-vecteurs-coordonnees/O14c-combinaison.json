@@ -1,0 +1,267 @@
+{
+	"id": "b376fc7a-610e-49e6-ae2b-82694272bc5a",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-300"
+	},
+	"title": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 3",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{c}}\\\\{{d}}\\end{pmatrix}$.\n\nDonne les coordonnées du vecteur ${{p}}\\vec{u}{{q;+}}\\vec{v}$.\n\n$${{p}}\\vec{u}{{q;+}}\\vec{v}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"abs(p) != abs(q)",
+				"(p*a+q*c) - (p*a-q*c) != 0",
+				"(p*a+q*c) - (p*a+c) != 0",
+				"(p*a-q*c) - (p*a+c) != 0",
+				"(p*b+q*d) - (p*b-q*d) != 0",
+				"(p*b+q*d) - (p*b+d) != 0",
+				"(p*b-q*d) - (p*b+d) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*a+q*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*a-q*c}}",
+							"label": "Signe",
+							"message": "Attention au signe devant le second vecteur."
+						},
+						{
+							"answer": "{{eval:p*a+c}}",
+							"label": "Nombre oublié",
+							"message": "N'oublie pas de multiplier aussi les coordonnées du second vecteur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:p*b+q*d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*b-q*d}}",
+							"label": "Signe",
+							"message": "Attention au signe devant le second vecteur."
+						},
+						{
+							"answer": "{{eval:p*b+d}}",
+							"label": "Nombre oublié",
+							"message": "N'oublie pas de multiplier aussi les coordonnées du second vecteur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Abscisse : ${{p}}\\times{{a;()}}{{q;+}}\\times{{c;()}}={{eval:p*a+q*c}}$.",
+					"Ordonnée : ${{p}}\\times{{b;()}}{{q;+}}\\times{{d;()}}={{eval:p*b+q*d}}$."
+				]
+			},
+			"hint": "Multiplie d'abord les coordonnées de chaque vecteur, puis ajoute."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["12", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe devant le second vecteur."
+			}
+		},
+		{
+			"description": "Nombre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de multiplier aussi les coordonnées du second vecteur."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["12", "-22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe devant le second vecteur."
+			}
+		},
+		{
+			"description": "Nombre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["12", "-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de multiplier aussi les coordonnées du second vecteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["5", "-23"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["13", "-23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe devant le second vecteur."
+			}
+		},
+		{
+			"description": "Nombre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["7", "-23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de multiplier aussi les coordonnées du second vecteur."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["5", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe devant le second vecteur."
+			}
+		},
+		{
+			"description": "Nombre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "-4"
+			},
+			"answers": ["5", "-19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de multiplier aussi les coordonnées du second vecteur."
+			}
+		}
+	]
+}

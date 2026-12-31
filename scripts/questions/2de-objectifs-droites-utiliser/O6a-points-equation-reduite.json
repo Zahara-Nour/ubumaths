@@ -1,0 +1,291 @@
+{
+	"id": "f1aa55a7-9a1b-408b-bd47-fe495dc7bc01",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-439"
+	},
+	"title": "Dire si un point est sur une droite : cas 1",
+	"description": "Équation réduite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ d'équation $y={{m}}x{{p;+}}$ passe par les points de coordonnées :\n\n```choix\nplusieurs: oui\n- $({{eval:xr}}\\,;\\,{{eval:m*xr+p}})$\n- $({{eval:xs}}\\,;\\,{{eval:m*xs+p}})$\n- $({{eval:m*xr+p}}\\,;\\,{{eval:xr}})$\n- $({{eval:xs}}\\,;\\,{{eval:-m*xs+p}})$\n- $({{eval:p}}\\,;\\,{{eval:0}})$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "xr",
+					"expression": "1..5"
+				},
+				{
+					"name": "xs",
+					"expression": "-5..-1"
+				}
+			],
+			"conditions": [
+				"(m)*(m*xr+p)+p != xr",
+				"(m)*p+p != 0",
+				"(xr-(xs))*(xr-(xs))+(m*xr+p-(m*xs+p))*(m*xr+p-(m*xs+p)) != 0",
+				"(xr-(m*xr+p))*(xr-(m*xr+p))+(m*xr+p-(xr))*(m*xr+p-(xr)) != 0",
+				"(xr-(xs))*(xr-(xs))+(m*xr+p-(-m*xs+p))*(m*xr+p-(-m*xs+p)) != 0",
+				"(xr-(p))*(xr-(p))+(m*xr+p-(0))*(m*xr+p-(0)) != 0",
+				"(xs-(m*xr+p))*(xs-(m*xr+p))+(m*xs+p-(xr))*(m*xs+p-(xr)) != 0",
+				"(xs-(xs))*(xs-(xs))+(m*xs+p-(-m*xs+p))*(m*xs+p-(-m*xs+p)) != 0",
+				"(xs-(p))*(xs-(p))+(m*xs+p-(0))*(m*xs+p-(0)) != 0",
+				"(m*xr+p-(xs))*(m*xr+p-(xs))+(xr-(-m*xs+p))*(xr-(-m*xs+p)) != 0",
+				"(m*xr+p-(p))*(m*xr+p-(p))+(xr-(0))*(xr-(0)) != 0",
+				"(xs-(p))*(xs-(p))+(-m*xs+p-(0))*(-m*xs+p-(0)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "Les coordonnées sont échangées : l'abscisse, écrite en premier, remplace x."
+						},
+						{
+							"answer": "3",
+							"label": "Signe du produit",
+							"message": "Vérifie la règle des signes quand tu remplaces x par un nombre négatif."
+						},
+						{
+							"answer": "4",
+							"label": "Ordonnée à l'origine mal placée",
+							"message": "L'ordonnée à l'origine est l'ordonnée du point d'abscisse 0, pas une abscisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{xr}}$, on trouve $y={{eval:m*xr+p}}$ ; pour $x={{xs}}$, on trouve $y={{eval:m*xs+p}}$.",
+					"Pour les trois autres points, l'ordonnée ne correspond pas à l'abscisse : ils ne sont pas sur $d$."
+				]
+			},
+			"hint": "Remplace $x$ par l'abscisse du point et $y$ par son ordonnée : l'égalité est-elle vraie ?"
+		},
+		{
+			"statement": "La droite $d$ d'équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$ passe par les points de coordonnées :\n\n```choix\nplusieurs: oui\n- $({{eval:xr}}\\,;\\,{{eval:(n/q)*xr+p}})$\n- $({{eval:xs}}\\,;\\,{{eval:(n/q)*xs+p}})$\n- $({{eval:(n/q)*xr+p}}\\,;\\,{{eval:xr}})$\n- $({{eval:xs}}\\,;\\,{{eval:-(n/q)*xs+p}})$\n- $({{eval:p}}\\,;\\,{{eval:0}})$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "n",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..2"
+				},
+				{
+					"name": "t",
+					"expression": "1..2"
+				},
+				{
+					"name": "xr",
+					"expression": "eval:q*s"
+				},
+				{
+					"name": "xs",
+					"expression": "eval:-q*t"
+				}
+			],
+			"conditions": [
+				"gcd(abs(n),q) == 1",
+				"((n/q))*((n/q)*xr+p)+p != xr",
+				"((n/q))*p+p != 0",
+				"(xr-(xs))*(xr-(xs))+((n/q)*xr+p-((n/q)*xs+p))*((n/q)*xr+p-((n/q)*xs+p)) != 0",
+				"(xr-((n/q)*xr+p))*(xr-((n/q)*xr+p))+((n/q)*xr+p-(xr))*((n/q)*xr+p-(xr)) != 0",
+				"(xr-(xs))*(xr-(xs))+((n/q)*xr+p-(-(n/q)*xs+p))*((n/q)*xr+p-(-(n/q)*xs+p)) != 0",
+				"(xr-(p))*(xr-(p))+((n/q)*xr+p-(0))*((n/q)*xr+p-(0)) != 0",
+				"(xs-((n/q)*xr+p))*(xs-((n/q)*xr+p))+((n/q)*xs+p-(xr))*((n/q)*xs+p-(xr)) != 0",
+				"(xs-(xs))*(xs-(xs))+((n/q)*xs+p-(-(n/q)*xs+p))*((n/q)*xs+p-(-(n/q)*xs+p)) != 0",
+				"(xs-(p))*(xs-(p))+((n/q)*xs+p-(0))*((n/q)*xs+p-(0)) != 0",
+				"((n/q)*xr+p-(xs))*((n/q)*xr+p-(xs))+(xr-(-(n/q)*xs+p))*(xr-(-(n/q)*xs+p)) != 0",
+				"((n/q)*xr+p-(p))*((n/q)*xr+p-(p))+(xr-(0))*(xr-(0)) != 0",
+				"(xs-(p))*(xs-(p))+(-(n/q)*xs+p-(0))*(-(n/q)*xs+p-(0)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "Les coordonnées sont échangées : l'abscisse, écrite en premier, remplace x."
+						},
+						{
+							"answer": "3",
+							"label": "Signe du produit",
+							"message": "Vérifie la règle des signes quand tu remplaces x par un nombre négatif."
+						},
+						{
+							"answer": "4",
+							"label": "Ordonnée à l'origine mal placée",
+							"message": "L'ordonnée à l'origine est l'ordonnée du point d'abscisse 0, pas une abscisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{xr}}$, on trouve $y={{eval:(n/q)*xr+p}}$ ; pour $x={{xs}}$, on trouve $y={{eval:(n/q)*xs+p}}$.",
+					"Pour les trois autres points, l'ordonnée ne correspond pas à l'abscisse : ils ne sont pas sur $d$."
+				]
+			},
+			"hint": "Remplace $x$ par l'abscisse du point et $y$ par son ordonnée : l'égalité est-elle vraie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "5",
+				"xr": "4",
+				"xs": "-2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "5",
+				"xr": "4",
+				"xs": "-2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées sont échangées : l'abscisse, écrite en premier, remplace x."
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "5",
+				"xr": "4",
+				"xs": "-2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes quand tu remplaces x par un nombre négatif."
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "5",
+				"xr": "4",
+				"xs": "-2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée à l'origine est l'ordonnée du point d'abscisse 0, pas une abscisse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"n": "2",
+				"p": "-4",
+				"s": "2",
+				"t": "1",
+				"xr": "6",
+				"xs": "-3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"n": "2",
+				"p": "-4",
+				"s": "2",
+				"t": "1",
+				"xr": "6",
+				"xs": "-3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées sont échangées : l'abscisse, écrite en premier, remplace x."
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"n": "2",
+				"p": "-4",
+				"s": "2",
+				"t": "1",
+				"xr": "6",
+				"xs": "-3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes quand tu remplaces x par un nombre négatif."
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"n": "2",
+				"p": "-4",
+				"s": "2",
+				"t": "1",
+				"xr": "6",
+				"xs": "-3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée à l'origine est l'ordonnée du point d'abscisse 0, pas une abscisse."
+			}
+		}
+	]
+}

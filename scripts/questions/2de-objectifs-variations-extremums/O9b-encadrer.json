@@ -1,0 +1,920 @@
+{
+	"id": "4912c3d8-d9e2-4d4b-ae0c-28df32d08814",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-346"
+	},
+	"title": "Encadrer f(x) avec un tableau de variations : cas 2",
+	"description": "La fonction change de sens.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nDonne l'encadrement le plus précis possible.\n\nPour tout $x$ de $\\left[{{a}}\\,;{{c}}\\right]$, $?\\leqslant f(x)\\leqslant ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "0..2"
+				},
+				{
+					"name": "u",
+					"expression": "1..2"
+				},
+				{
+					"name": "w",
+					"expression": "3..4"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q-u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q-w"
+				},
+				{
+					"name": "t",
+					"expression": "eval:q+z"
+				}
+			],
+			"conditions": ["a != r", "c != q", "a != p", "c != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Mauvaise borne",
+							"message": "Compare les images des deux bornes de l'intervalle : une autre est plus petite."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Images des bornes",
+							"message": "Tu as pris les images des deux bornes : $f$ change de sens dans cet intervalle."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ change de sens en $x={{b}}$. On compare trois images : $f({{a}})={{p}}$, $f({{b}})={{q}}$ et $f({{c}})={{r}}$.",
+					"Pour tout $x$ de $\\left[{{a}}\\,;{{c}}\\right]$, ${{r}}\\leqslant f(x)\\leqslant {{q}}$."
+				]
+			},
+			"hint": "Sur cet intervalle, quelle est la plus petite image ? La plus grande ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nDonne l'encadrement le plus précis possible.\n\nPour tout $x$ de $\\left[{{a}}\\,;{{c}}\\right]$, $?\\leqslant f(x)\\leqslant ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-2..0"
+				},
+				{
+					"name": "u",
+					"expression": "1..2"
+				},
+				{
+					"name": "w",
+					"expression": "3..4"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+w"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+u"
+				},
+				{
+					"name": "t",
+					"expression": "eval:q-z"
+				}
+			],
+			"conditions": ["a != q", "c != p", "a != r", "c != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Images des bornes",
+							"message": "Tu as pris les images des deux bornes : $f$ change de sens dans cet intervalle."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Mauvaise borne",
+							"message": "Compare les images des deux bornes de l'intervalle : une autre est plus grande."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ change de sens en $x={{b}}$. On compare trois images : $f({{a}})={{p}}$, $f({{b}})={{q}}$ et $f({{c}})={{r}}$.",
+					"Pour tout $x$ de $\\left[{{a}}\\,;{{c}}\\right]$, ${{q}}\\leqslant f(x)\\leqslant {{p}}$."
+				]
+			},
+			"hint": "Sur cet intervalle, quelle est la plus petite image ? La plus grande ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nDonne l'encadrement le plus précis possible.\n\nPour tout $x$ de $\\left[{{b}}\\,;{{d}}\\right]$, $?\\leqslant f(x)\\leqslant ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "r",
+					"expression": "-2..0"
+				},
+				{
+					"name": "u",
+					"expression": "1..2"
+				},
+				{
+					"name": "w",
+					"expression": "3..4"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:r+u"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r+w"
+				},
+				{
+					"name": "p",
+					"expression": "eval:r-z"
+				}
+			],
+			"conditions": ["b != r", "d != t", "b != q", "d != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Images des bornes",
+							"message": "Tu as pris les images des deux bornes : $f$ change de sens dans cet intervalle."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Mauvaise borne",
+							"message": "Compare les images des deux bornes de l'intervalle : une autre est plus grande."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ change de sens en $x={{c}}$. On compare trois images : $f({{b}})={{q}}$, $f({{c}})={{r}}$ et $f({{d}})={{t}}$.",
+					"Pour tout $x$ de $\\left[{{b}}\\,;{{d}}\\right]$, ${{r}}\\leqslant f(x)\\leqslant {{t}}$."
+				]
+			},
+			"hint": "Sur cet intervalle, quelle est la plus petite image ? La plus grande ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nDonne l'encadrement le plus précis possible.\n\nPour tout $x$ de $\\left[{{b}}\\,;{{d}}\\right]$, $?\\leqslant f(x)\\leqslant ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "r",
+					"expression": "0..2"
+				},
+				{
+					"name": "u",
+					"expression": "1..2"
+				},
+				{
+					"name": "w",
+					"expression": "3..4"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:r-w"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r-u"
+				},
+				{
+					"name": "p",
+					"expression": "eval:r+z"
+				}
+			],
+			"conditions": ["b != q", "d != r", "b != t", "d != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Mauvaise borne",
+							"message": "Compare les images des deux bornes de l'intervalle : une autre est plus petite."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Images des bornes",
+							"message": "Tu as pris les images des deux bornes : $f$ change de sens dans cet intervalle."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ change de sens en $x={{c}}$. On compare trois images : $f({{b}})={{q}}$, $f({{c}})={{r}}$ et $f({{d}})={{t}}$.",
+					"Pour tout $x$ de $\\left[{{b}}\\,;{{d}}\\right]$, ${{q}}\\leqslant f(x)\\leqslant {{r}}$."
+				]
+			},
+			"hint": "Sur cet intervalle, quelle est la plus petite image ? La plus grande ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["-2", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les images des deux bornes de l'intervalle : une autre est plus petite."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["-5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "Images des bornes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["-2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les images des deux bornes : $f$ change de sens dans cet intervalle."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "2",
+				"w": "4",
+				"z": "1",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "0",
+				"r": "-2",
+				"t": "3"
+			},
+			"answers": ["-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["-1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Images des bornes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les images des deux bornes : $f$ change de sens dans cet intervalle."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["-5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "Mauvaise borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les images des deux bornes de l'intervalle : une autre est plus grande."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "-1",
+				"u": "1",
+				"w": "4",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "3",
+				"r": "0",
+				"t": "-3"
+			},
+			"answers": ["-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Images des bornes",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les images des deux bornes : $f$ change de sens dans cet intervalle."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["-2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "Mauvaise borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les images des deux bornes de l'intervalle : une autre est plus grande."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "0",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "1",
+				"t": "3",
+				"p": "-2"
+			},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["-1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise borne",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les images des deux bornes de l'intervalle : une autre est plus petite."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["-2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "Images des bornes",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les images des deux bornes : $f$ change de sens dans cet intervalle."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"r": "2",
+				"u": "1",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"q": "-1",
+				"t": "1",
+				"p": "4"
+			},
+			"answers": ["-1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		}
+	]
+}

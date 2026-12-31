@@ -1,0 +1,488 @@
+{
+	"id": "79c2469c-55a3-4ad2-8103-a7bb8ad4d782",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TCOMP-230"
+	},
+	"title": "Dresser le tableau de variations complet d'une fonction avec ln : cas 4",
+	"description": "Fonction monotone, limites sans forme indéterminée.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x{{b;+}}{{k;+}}\\ln x$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: 0, +inf\n\nsign: f'(x)\n  0,+inf: ?{{if:w>0|+|-}}\n\nvariation: f(x)\n  0: ?{{if:-w>0|+inf|-inf}}, {{if:w>0|bottom|top}}\n  +inf: ?{{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n  0,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:w*p"
+				},
+				{
+					"name": "k",
+					"expression": "eval:w*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "Quand $x$ tend vers $0$, $\\ln x$ tend vers $-\\infty$. Il est multiplié par ${{k}}$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "ln oublié",
+							"message": "Quand $x$ tend vers $0$, $\\ln x$ tend vers $-\\infty$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-w>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "${{a}}x$ et ${{k}}\\ln x$ tendent tous les deux vers ${{if:w>0|+\\infty|-\\infty}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}{{if:w>0|+|-}}\\dfrac{ {{q}} }{x}$. Comme $x>0$, $f'(x)$ est toujours {{if:w>0|positif|négatif}}.",
+					"En $0$, $\\ln x$ tend vers $-\\infty$, donc $f(x)$ tend vers ${{if:-w>0|+\\infty|-\\infty}}$.",
+					"En $+\\infty$, ${{a}}x$ et ${{k}}\\ln x$ tendent vers ${{if:w>0|+\\infty|-\\infty}}$, donc $f(x)$ aussi.",
+					"```variation\nvariable: x\ndomain: 0, +inf\n\nsign: f'(x)\n  0,+inf: {{if:w>0|+|-}}\n\nvariation: f(x)\n  0: {{if:-w>0|+inf|-inf}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Sur $\\left]0\\,;+\\infty\\right[$, $x$ est positif : quel est le signe de chaque terme de $f'(x)$ ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{k}}\\ln x{{if:w>0|-|+}}\\dfrac{ {{p}} }{ x }$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: 0, +inf\n\nsign: f'(x)\n  0,+inf: ?{{if:w>0|+|-}}\n\nvariation: f(x)\n  0: ?{{if:-w>0|+inf|-inf}}, {{if:w>0|bottom|top}}\n  +inf: ?{{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n  0,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "eval:w*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "Quand $x$ tend vers $0$, ${{k}}\\ln x$ et ${{if:w>0|-|}}\\dfrac{ {{p}} }{x}$ tendent tous les deux vers ${{if:-w>0|+\\infty|-\\infty}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-w>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "Le quotient tend vers $0$ : regarde ${{k}}\\ln x$."
+						},
+						{
+							"answer": "0",
+							"label": "ln oublié",
+							"message": "Le quotient tend vers $0$, mais $\\ln x$ tend vers $+\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{k}} }{x}{{if:w>0|+|-}}\\dfrac{ {{p}} }{x^2}$. Comme $x>0$, $f'(x)$ est toujours {{if:w>0|positif|négatif}}.",
+					"En $0$, ${{k}}\\ln x$ et ${{if:w>0|-|}}\\dfrac{ {{p}} }{x}$ tendent vers ${{if:-w>0|+\\infty|-\\infty}}$, donc $f(x)$ aussi.",
+					"En $+\\infty$, le quotient tend vers $0$ et ${{k}}\\ln x$ vers ${{if:w>0|+\\infty|-\\infty}}$ : $f(x)$ tend vers ${{if:w>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: 0, +inf\n\nsign: f'(x)\n  0,+inf: {{if:w>0|+|-}}\n\nvariation: f(x)\n  0: {{if:-w>0|+inf|-inf}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Sur $\\left]0\\,;+\\infty\\right[$, $x$ et $x^2$ sont positifs : quel est le signe de chaque terme de $f'(x)$ ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\ln\\left({{c}}+\\dfrac{ {{p}} }{ x }\\right)$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: 0, +inf\n\nsign: f'(x)\n  0,+inf: ?{{if:-1>0|+|-}}\n\nvariation: f(x)\n  0: ?+inf, {{if:-1>0|bottom|top}}\n  +inf: ?\\ln {{c}}, {{if:-1>0|top|bottom}}\n  0,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Quotient pris pour 0",
+							"message": "Quand $x$ tend vers $0$, $\\dfrac{ {{p}} }{x}$ tend vers $+\\infty$ : son logarithme aussi."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "ln oublié",
+							"message": "L'expression dans le logarithme tend vers ${{c}}$ : il reste à prendre son logarithme."
+						},
+						{
+							"answer": "0",
+							"label": "ln oublié",
+							"message": "L'expression dans le logarithme tend vers ${{c}}$, pas vers $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{u'(x)}{u(x)}$ avec $u(x)={{c}}+\\dfrac{ {{p}} }{x}$ positif et $u'(x)=-\\dfrac{ {{p}} }{x^2}$ négatif : $f'(x)$ est toujours négatif.",
+					"En $0$, $u(x)$ tend vers $+\\infty$, donc $f(x)$ aussi.",
+					"En $+\\infty$, $u(x)$ tend vers ${{c}}$, donc $f(x)$ tend vers $\\ln {{c}}$.",
+					"```variation\nvariable: x\ndomain: 0, +inf\n\nsign: f'(x)\n  0,+inf: {{if:-1>0|+|-}}\n\nvariation: f(x)\n  0: +inf, {{if:-1>0|bottom|top}}\n  +inf: \\ln {{c}}, {{if:-1>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive avec la formule de $\\ln u$ : le dénominateur est positif, il reste le signe de $u'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\ln\\left({{c}}+\\mathrm{e}^{ {{a}}x }\\right)$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, +inf\n\nsign: f'(x)\n  -inf,+inf: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  -inf: ?{{if:a>0|\\ln {{c}}|+inf}}, {{if:a>0|bottom|top}}\n  +inf: ?{{if:a>0|+inf|\\ln {{c}}}}, {{if:a>0|top|bottom}}\n  -inf,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|+\\infty|\\ln {{c}}}}",
+							"label": "Limites échangées",
+							"message": "Cherche d'abord vers quoi tend ${{a}}x$ quand $x$ tend vers $-\\infty$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|\\ln {{c}}|+\\infty}}",
+							"label": "Limites échangées",
+							"message": "Cherche d'abord vers quoi tend ${{a}}x$ quand $x$ tend vers $+\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{a}}\\mathrm{e}^{ {{a}}x } }{ {{c}}+\\mathrm{e}^{ {{a}}x } }$. Une exponentielle est toujours positive : $f'(x)$ est toujours {{if:a>0|positif|négatif}}.",
+					"En ${{if:a>0|-\\infty|+\\infty}}$, l'exponentielle tend vers $0$, donc $f(x)$ tend vers $\\ln {{c}}$.",
+					"En ${{if:a>0|+\\infty|-\\infty}}$, l'exponentielle tend vers $+\\infty$, donc $f(x)$ aussi.",
+					"```variation\nvariable: x\ndomain: -inf, +inf\n\nsign: f'(x)\n  -inf,+inf: {{if:a>0|+|-}}\n\nvariation: f(x)\n  -inf: {{if:a>0|\\ln {{c}}|+inf}}, {{if:a>0|bottom|top}}\n  +inf: {{if:a>0|+inf|\\ln {{c}}}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive avec la formule de $\\ln u$, puis cherche le signe de chaque facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "6",
+				"q": "8",
+				"b": "5",
+				"a": "6",
+				"k": "8"
+			},
+			"answers": ["+", "-\\infty", "↗", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "6",
+				"q": "8",
+				"b": "5",
+				"a": "6",
+				"k": "8"
+			},
+			"answers": ["+", "+\\infty", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $0$, $\\ln x$ tend vers $-\\infty$. Il est multiplié par $8$."
+			}
+		},
+		{
+			"description": "ln oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "6",
+				"q": "8",
+				"b": "5",
+				"a": "6",
+				"k": "8"
+			},
+			"answers": ["+", "5", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $0$, $\\ln x$ tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "6",
+				"q": "8",
+				"b": "5",
+				"a": "6",
+				"k": "8"
+			},
+			"answers": ["+", "-\\infty", "↗", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$6 x$ et $8\\ln x$ tendent tous les deux vers $+\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "-1",
+				"p": "4",
+				"q": "7",
+				"k": "-7"
+			},
+			"answers": ["-", "+\\infty", "↘", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "-1",
+				"p": "4",
+				"q": "7",
+				"k": "-7"
+			},
+			"answers": ["-", "-\\infty", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $0$, $-7\\ln x$ et $\\dfrac{ 4 }{x}$ tendent tous les deux vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "-1",
+				"p": "4",
+				"q": "7",
+				"k": "-7"
+			},
+			"answers": ["-", "+\\infty", "↘", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient tend vers $0$ : regarde $-7\\ln x$."
+			}
+		},
+		{
+			"description": "ln oublié (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "-1",
+				"p": "4",
+				"q": "7",
+				"k": "-7"
+			},
+			"answers": ["-", "+\\infty", "↘", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient tend vers $0$, mais $\\ln x$ tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "8",
+				"p": "4"
+			},
+			"answers": ["-", "+\\infty", "↘", "\\ln 8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient pris pour 0 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "8",
+				"p": "4"
+			},
+			"answers": ["-", "-\\infty", "↘", "\\ln 8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $0$, $\\dfrac{ 4 }{x}$ tend vers $+\\infty$ : son logarithme aussi."
+			}
+		},
+		{
+			"description": "ln oublié (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "8",
+				"p": "4"
+			},
+			"answers": ["-", "+\\infty", "↘", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'expression dans le logarithme tend vers $8$ : il reste à prendre son logarithme."
+			}
+		},
+		{
+			"description": "ln oublié (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "8",
+				"p": "4"
+			},
+			"answers": ["-", "+\\infty", "↘", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'expression dans le logarithme tend vers $8$, pas vers $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"c": "5"
+			},
+			"answers": ["-", "+\\infty", "↘", "\\ln 5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limites échangées (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"c": "5"
+			},
+			"answers": ["-", "\\ln 5", "↘", "\\ln 5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche d'abord vers quoi tend $-3 x$ quand $x$ tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Limites échangées (case 4)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"c": "5"
+			},
+			"answers": ["-", "+\\infty", "↘", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche d'abord vers quoi tend $-3 x$ quand $x$ tend vers $+\\infty$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

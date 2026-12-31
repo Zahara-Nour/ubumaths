@@ -1,0 +1,188 @@
+{
+	"id": "9d703e43-c729-4ddd-8767-7ca7563a8e64",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > absence de mémoire",
+		"point": "TCOMP-294"
+	},
+	"title": "Des échecs changent-ils les chances ? Cas 2",
+	"description": "Essais indépendants ou tirages sans remise : même question, mêmes choix.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules blanches. On tire les boules une par une, **sans les remettre**. Les ${{m}}$ premières sont blanches.\n\nQue dire des chances de tirer une boule rouge au prochain tirage, par rapport au premier tirage ?\n\n```choix\nmelanger: non\n- Elles ont augmenté.\n- Elles ont diminué.\n- Elles n'ont pas changé.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				},
+				{
+					"name": "m",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Diminution à tort",
+							"message": "Compare les deux probabilités : il reste autant de bons choix, mais moins de choix en tout."
+						},
+						{
+							"answer": "2",
+							"label": "Sans mémoire à tort",
+							"message": "Ici, les échecs sont retirés du jeu : la situation n'est plus la même qu'au départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au premier tirage, la probabilité était $\\dfrac{ {{r}} }{ {{eval:r+b}} }$",
+					"Il reste ${{r}}$ boules rouges sur ${{eval:r+b-m}}$ : elle est maintenant $\\dfrac{ {{r}} }{ {{eval:r+b-m}} }$",
+					"Elle a augmenté : les tirages sans remise ne sont pas indépendants."
+				]
+			},
+			"hint": "Après ces échecs, la situation est-elle exactement la même qu'au départ ?"
+		},
+		{
+			"statement": "Une porte s'ouvre avec une seule des ${{n}}$ clés d'un trousseau. On les essaie au hasard, en **mettant de côté** celles qui n'ouvrent pas. Les ${{m}}$ premières n'ont pas ouvert.\n\nQue dire des chances d'ouvrir avec la prochaine clé, par rapport à la première ?\n\n```choix\nmelanger: non\n- Elles ont augmenté.\n- Elles ont diminué.\n- Elles n'ont pas changé.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "9..15"
+				},
+				{
+					"name": "m",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Diminution à tort",
+							"message": "Compare les deux probabilités : il reste autant de bons choix, mais moins de choix en tout."
+						},
+						{
+							"answer": "2",
+							"label": "Sans mémoire à tort",
+							"message": "Ici, les échecs sont retirés du jeu : la situation n'est plus la même qu'au départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la première clé, la probabilité était $\\dfrac{ 1 }{ {{n}} }$",
+					"Il ne reste que ${{eval:n-m}}$ clés : elle est maintenant $\\dfrac{ 1 }{ {{eval:n-m}} }$",
+					"Elle a augmenté : les essais ne sont pas indépendants."
+				]
+			},
+			"hint": "Après ces échecs, la situation est-elle exactement la même qu'au départ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"b": "9",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diminution à tort",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"b": "9",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux probabilités : il reste autant de bons choix, mais moins de choix en tout."
+			}
+		},
+		{
+			"description": "Sans mémoire à tort",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"b": "9",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, les échecs sont retirés du jeu : la situation n'est plus la même qu'au départ."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"m": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diminution à tort",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"m": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux probabilités : il reste autant de bons choix, mais moins de choix en tout."
+			}
+		},
+		{
+			"description": "Sans mémoire à tort",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"m": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, les échecs sont retirés du jeu : la situation n'est plus la même qu'au départ."
+			}
+		}
+	]
+}

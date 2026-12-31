@@ -1,0 +1,549 @@
+{
+	"id": "10dbfcea-58e0-426a-ae94-128af45a64c2",
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-460"
+	},
+	"title": "Résoudre une inéquation |x| < k : cas 3",
+	"description": "k négatif ou nul.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\lvert x\\rvert<-{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels et aucun échangés",
+							"message": "Une valeur absolue n'est jamais négative : teste l'inéquation avec x = 0, puis avec x = 10."
+						},
+						{
+							"answer": "]-{{k}};{{k}}[",
+							"label": "Signe du second membre oublié",
+							"message": "Le second membre est négatif : regarde bien son signe."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est toujours positive ou nulle, donc strictement plus grande que $-{{k}}$.",
+					"Aucun nombre ne convient.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Une valeur absolue peut-elle être négative ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert\\leqslant -{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels et aucun échangés",
+							"message": "Une valeur absolue n'est jamais négative : teste l'inéquation avec x = 0, puis avec x = 10."
+						},
+						{
+							"answer": "[-{{k}};{{k}}]",
+							"label": "Signe du second membre oublié",
+							"message": "Le second membre est négatif : regarde bien son signe."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est toujours positive ou nulle, donc strictement plus grande que $-{{k}}$.",
+					"Aucun nombre ne convient.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Une valeur absolue peut-elle être négative ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert>-{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Tous les réels et aucun échangés",
+							"message": "Une valeur absolue n'est jamais négative : teste l'inéquation avec x = 0, puis avec x = 10."
+						},
+						{
+							"answer": "]-\\infty;-{{k}}[\\cup]{{k}};+\\infty[",
+							"label": "Signe du second membre oublié",
+							"message": "Le second membre est négatif : regarde bien son signe."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est toujours positive ou nulle, donc strictement plus grande que $-{{k}}$.",
+					"Tous les nombres conviennent.",
+					"$S=\\mathbb{R}$"
+				]
+			},
+			"hint": "Une valeur absolue peut-elle être négative ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert\\geqslant -{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Tous les réels et aucun échangés",
+							"message": "Une valeur absolue n'est jamais négative : teste l'inéquation avec x = 0, puis avec x = 10."
+						},
+						{
+							"answer": "]-\\infty;-{{k}}]\\cup[{{k}};+\\infty[",
+							"label": "Signe du second membre oublié",
+							"message": "Le second membre est négatif : regarde bien son signe."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est toujours positive ou nulle, donc strictement plus grande que $-{{k}}$.",
+					"Tous les nombres conviennent.",
+					"$S=\\mathbb{R}$"
+				]
+			},
+			"hint": "Une valeur absolue peut-elle être négative ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert<0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "0 accepté",
+							"message": "Pour x = 0, y a-t-il égalité ? L'inégalité stricte est-elle vraie ?"
+						},
+						{
+							"answer": "]-\\infty;0[",
+							"label": "Signe de x",
+							"message": "Un nombre négatif convient-il ? Teste −1, puis 1."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est toujours positive ou nulle, et nulle seulement pour $x=0$. Elle n'est jamais strictement négative.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Teste l'inéquation avec $x=0$, puis avec un nombre positif et un nombre négatif."
+		},
+		{
+			"statement": "$$\\lvert x\\rvert\\leqslant 0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "0 oublié",
+							"message": "Teste x = 0 : l'inégalité est-elle vraie ?"
+						},
+						{
+							"answer": "]-\\infty;0]",
+							"label": "Signe de x",
+							"message": "Un nombre négatif convient-il ? Teste −1, puis 1."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est toujours positive ou nulle, et nulle seulement pour $x=0$. Le seul nombre qui convient est $0$.",
+					"$S=\\{ 0 \\}$"
+				]
+			},
+			"hint": "Teste l'inéquation avec $x=0$, puis avec un nombre positif et un nombre négatif."
+		},
+		{
+			"statement": "$$\\lvert x\\rvert>0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ 0 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "0 accepté",
+							"message": "Teste x = 0 : l'inégalité stricte est-elle vraie ?"
+						},
+						{
+							"answer": "]0;+\\infty[",
+							"label": "Signe de x",
+							"message": "Un nombre négatif convient-il ? Teste −1, puis 1."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est toujours positive ou nulle, et nulle seulement pour $x=0$. Tous les nombres conviennent, sauf $0$.",
+					"$S=\\mathbb{R}\\setminus\\{ 0 \\}$"
+				]
+			},
+			"hint": "Teste l'inéquation avec $x=0$, puis avec un nombre positif et un nombre négatif."
+		},
+		{
+			"statement": "$$\\lvert x\\rvert\\geqslant 0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ 0 \\}",
+							"label": "0 oublié",
+							"message": "Teste x = 0 : l'inégalité est-elle vraie ?"
+						},
+						{
+							"answer": "[0;+\\infty[",
+							"label": "Signe de x",
+							"message": "Un nombre négatif convient-il ? Teste −1, puis 1."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue est toujours positive ou nulle, et nulle seulement pour $x=0$. Tous les nombres conviennent.",
+					"$S=\\mathbb{R}$"
+				]
+			},
+			"hint": "Teste l'inéquation avec $x=0$, puis avec un nombre positif et un nombre négatif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels et aucun échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais négative : teste l'inéquation avec x = 0, puis avec x = 10."
+			}
+		},
+		{
+			"description": "Signe du second membre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-5;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est négatif : regarde bien son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels et aucun échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais négative : teste l'inéquation avec x = 0, puis avec x = 10."
+			}
+		},
+		{
+			"description": "Signe du second membre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[-5;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est négatif : regarde bien son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels et aucun échangés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais négative : teste l'inéquation avec x = 0, puis avec x = 10."
+			}
+		},
+		{
+			"description": "Signe du second membre oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\infty;-5[\\cup]5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est négatif : regarde bien son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels et aucun échangés",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais négative : teste l'inéquation avec x = 0, puis avec x = 10."
+			}
+		},
+		{
+			"description": "Signe du second membre oublié",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\infty;-5]\\cup[5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est négatif : regarde bien son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 accepté",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour x = 0, y a-t-il égalité ? L'inégalité stricte est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["]-\\infty;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif convient-il ? Teste −1, puis 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 oublié",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste x = 0 : l'inégalité est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["]-\\infty;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif convient-il ? Teste −1, puis 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["\\mathbb{R}\\setminus\\{ 0 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 accepté",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste x = 0 : l'inégalité stricte est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif convient-il ? Teste −1, puis 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 oublié",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["\\mathbb{R}\\setminus\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste x = 0 : l'inégalité est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif convient-il ? Teste −1, puis 1."
+			}
+		}
+	]
+}

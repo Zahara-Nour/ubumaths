@@ -1,0 +1,239 @@
+{
+	"id": "df6e6cba-8a22-4813-8de3-5ce0f7beca14",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > blocs personnalisés",
+		"point": "3-050"
+	},
+	"title": "Compléter un bloc personnalisé : cas 2",
+	"description": "Le bloc dessine un polygone régulier.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Le bloc « polygone » doit tracer un polygone régulier à ${{n}}$ côtés.\n\n```scratch\ndéfinir polygone (côté)\nrépéter (a) fois\navancer de (côté) pas\ntourner ↻ de (b) degrés\nfin\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5|6|8|9|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:360/n}}",
+							"label": "Angle au lieu du nombre de tours",
+							"message": "Le nombre $a$ compte les répétitions : une par côté."
+						},
+						{
+							"answer": "360",
+							"label": "Tour complet au lieu du nombre de tours",
+							"message": "Le nombre $a$ compte les répétitions : une par côté."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:360/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-360/n}}",
+							"label": "Angle de la figure",
+							"message": "C'est l'angle à l'intérieur de la figure : le lutin tourne de l'angle extérieur."
+						},
+						{
+							"answer": "360",
+							"label": "Tour complet",
+							"message": "C'est l'angle du tour complet : il se partage entre tous les sommets."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La figure a ${{n}}$ côtés, donc $a={{n}}$.",
+					"En tout, le lutin tourne de $360$ degrés, en ${{n}}$ fois : $360\\div{{n}}={{eval:360/n}}$, donc $b={{eval:360/n}}$."
+				]
+			},
+			"hint": "Quand le lutin a fait tout le tour de la figure, il a tourné de $360$ degrés en tout."
+		},
+		{
+			"statement": "Le bloc « triangle » doit tracer un triangle équilatéral.\n\n```scratch\ndéfinir triangle (côté)\nrépéter (a) fois\navancer de (côté) pas\ntourner ↻ de (b) degrés\nfin\n```\n\nIl faut remplacer $a$ et $b$ par : $a=?$ et $b=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "eval:120"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Angle au lieu du nombre de tours",
+							"message": "Le nombre $a$ compte les répétitions : une par côté."
+						},
+						{
+							"answer": "360",
+							"label": "Tour complet au lieu du nombre de tours",
+							"message": "Le nombre $a$ compte les répétitions : une par côté."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-t}}",
+							"label": "Angle de la figure",
+							"message": "C'est l'angle à l'intérieur de la figure : le lutin tourne de l'angle extérieur."
+						},
+						{
+							"answer": "360",
+							"label": "Tour complet",
+							"message": "C'est l'angle du tour complet : il se partage entre tous les sommets."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La figure a $3$ côtés, donc $a=3$.",
+					"En tout, le lutin tourne de $360$ degrés, en $3$ fois : $360\\div3={{t}}$, donc $b={{t}}$."
+				]
+			},
+			"hint": "Quand le lutin a fait tout le tour de la figure, il a tourné de $360$ degrés en tout."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["6", "60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle au lieu du nombre de tours",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["60", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $a$ compte les répétitions : une par côté."
+			}
+		},
+		{
+			"description": "Tour complet au lieu du nombre de tours",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["360", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $a$ compte les répétitions : une par côté."
+			}
+		},
+		{
+			"description": "Angle de la figure",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["6", "120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'angle à l'intérieur de la figure : le lutin tourne de l'angle extérieur."
+			}
+		},
+		{
+			"description": "Tour complet",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["6", "360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'angle du tour complet : il se partage entre tous les sommets."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "120"
+			},
+			"answers": ["3", "120"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle au lieu du nombre de tours",
+			"variationIndex": 1,
+			"variables": {
+				"t": "120"
+			},
+			"answers": ["120", "120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $a$ compte les répétitions : une par côté."
+			}
+		},
+		{
+			"description": "Tour complet au lieu du nombre de tours",
+			"variationIndex": 1,
+			"variables": {
+				"t": "120"
+			},
+			"answers": ["360", "120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $a$ compte les répétitions : une par côté."
+			}
+		},
+		{
+			"description": "Angle de la figure",
+			"variationIndex": 1,
+			"variables": {
+				"t": "120"
+			},
+			"answers": ["3", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'angle à l'intérieur de la figure : le lutin tourne de l'angle extérieur."
+			}
+		},
+		{
+			"description": "Tour complet",
+			"variationIndex": 1,
+			"variables": {
+				"t": "120"
+			},
+			"answers": ["3", "360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'angle du tour complet : il se partage entre tous les sommets."
+			}
+		}
+	]
+}

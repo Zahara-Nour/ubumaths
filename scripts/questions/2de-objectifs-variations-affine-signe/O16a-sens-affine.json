@@ -1,0 +1,232 @@
+{
+	"id": "5addf7d5-a98a-4b3a-b694-dd5005cdb026",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > variations et signe",
+		"point": "2-348"
+	},
+	"title": "Donner le sens de variation d'une fonction affine",
+	"description": "Cocher les fonctions décroissantes parmi cinq.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les fonctions décroissantes sur $\\mathbb{R}$.\n\n```choix\nplusieurs: oui\n- $f(x)={{p}}-{{k}}x$\n- $g(x)=-\\dfrac{x}{ {{d}} }+{{q}}$\n- $h(x)=-({{q}}-x)$\n- $u(x)=\\dfrac{x}{ {{d}} }-{{p}}$\n- $v(x)=-{{q}}+{{k}}x$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..7"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Parenthèse",
+							"message": "Supprime la parenthèse : le signe « moins » change tous les signes."
+						},
+						{
+							"answer": "3",
+							"label": "Division prise pour une baisse",
+							"message": "Diviser $x$ par un nombre positif ne rend pas la fonction décroissante."
+						},
+						{
+							"answer": "4",
+							"label": "Signe du terme constant",
+							"message": "Le signe à regarder est celui du nombre qui multiplie $x$, pas celui du terme sans $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $f(x)$, $x$ est multiplié par $-{{k}}$ ; dans $g(x)$, par $-\\dfrac{1}{ {{d}} }$ : ces nombres sont négatifs, $f$ et $g$ sont décroissantes.",
+					"Pour $h$, $u$ et $v$, le nombre qui multiplie $x$ est positif : $1$, $\\dfrac{1}{ {{d}} }$ et ${{k}}$."
+				]
+			},
+			"hint": "Pour chaque fonction, quel nombre multiplie $x$ une fois l'expression réduite ? Regarde son signe."
+		},
+		{
+			"statement": "Coche les fonctions décroissantes sur $\\mathbb{R}$.\n\n```choix\nplusieurs: oui\n- $f(x)={{k}}(1-x)$\n- $g(x)=\\dfrac{ {{p}}-x}{ {{d}} }$\n- $h(x)=-{{k}}(1-x)$\n- $u(x)=\\dfrac{x-{{p}}}{ {{d}} }$\n- $v(x)=-{{p}}+x$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..7"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Parenthèse",
+							"message": "Développe : le produit de deux nombres négatifs est positif."
+						},
+						{
+							"answer": "3",
+							"label": "Signe du terme constant",
+							"message": "Le signe à regarder est celui du nombre qui multiplie $x$, pas celui du terme sans $x$."
+						},
+						{
+							"answer": "4",
+							"label": "Ordre des termes",
+							"message": "Le terme écrit en premier n'est pas toujours celui en $x$ : quel nombre multiplie $x$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $f(x)$, $x$ est multiplié par $-{{k}}$ ; dans $g(x)$, par $-\\dfrac{1}{ {{d}} }$ : ces nombres sont négatifs, $f$ et $g$ sont décroissantes.",
+					"Pour $h$, $u$ et $v$, le nombre qui multiplie $x$ est positif : ${{k}}$, $\\dfrac{1}{ {{d}} }$ et $1$."
+				]
+			},
+			"hint": "Pour chaque fonction, quel nombre multiplie $x$ une fois l'expression réduite ? Regarde son signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"d": "4",
+				"q": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"d": "4",
+				"q": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Supprime la parenthèse : le signe « moins » change tous les signes."
+			}
+		},
+		{
+			"description": "Division prise pour une baisse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"d": "4",
+				"q": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser $x$ par un nombre positif ne rend pas la fonction décroissante."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"d": "4",
+				"q": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe à regarder est celui du nombre qui multiplie $x$, pas celui du terme sans $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"d": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"d": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe : le produit de deux nombres négatifs est positif."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"d": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe à regarder est celui du nombre qui multiplie $x$, pas celui du terme sans $x$."
+			}
+		},
+		{
+			"description": "Ordre des termes",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"d": "4"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme écrit en premier n'est pas toujours celui en $x$ : quel nombre multiplie $x$ ?"
+			}
+		}
+	]
+}

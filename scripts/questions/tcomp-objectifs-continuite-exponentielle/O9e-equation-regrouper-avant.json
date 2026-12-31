@@ -1,0 +1,290 @@
+{
+	"id": "d69a70bd-29e1-403c-829d-4035c7f0183f",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TCOMP-237"
+	},
+	"title": "Résoudre une équation avec des exponentielles : cas 5",
+	"description": "Produit, quotient ou puissance à regrouper avant de résoudre.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{m}}x }\\times\\mathrm{e}^{ {{a}} }=\\mathrm{e}^{ {{c}}x{{b;+}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(m-c) > 1", "b != a", "a+b != 0", "m*a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:(b-a)/(m-c)}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:(b+a)/(m-c)}} \\right\\}",
+							"label": "Signe de a",
+							"message": "En passant dans l'autre membre, un nombre change de signe."
+						},
+						{
+							"answer": "\\left\\{ {{eval:b/(m*a-c)}} \\right\\}",
+							"label": "Exposants multipliés",
+							"message": "Dans un produit d'exponentielles, les exposants s'ajoutent, ils ne se multiplient pas."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le membre de gauche est égal à $\\mathrm{e}^{ {{m}}x{{a;+}} }$.",
+					"On compare les exposants : ${{m}}x{{a;+}}= {{c}}x{{b;+}}$, soit ${{eval:m-c}}x= {{eval:b-a}}$.",
+					"La solution est ${{eval:(b-a)/(m-c)}}$."
+				]
+			},
+			"hint": "Écris d'abord le membre de gauche avec une seule exponentielle : dans un produit, les exposants s'ajoutent."
+		},
+		{
+			"statement": "$$\\dfrac{ \\mathrm{e}^{ {{m}}x } }{ \\mathrm{e}^{ {{c}}-x } }=\\mathrm{e}^{ {{d}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["c+d != 0", "c != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:(c+d)/(m+1)}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:(c+d)/(m-1)}} \\right\\}",
+							"label": "Signe de x",
+							"message": "Tu soustrais tout l'exposant du dénominateur : soustraire $-x$, c'est ajouter $x$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:(d-c)/(m+1)}} \\right\\}",
+							"label": "Signe de c",
+							"message": "En passant dans l'autre membre, un nombre change de signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le membre de gauche est égal à $\\mathrm{e}^{ {{eval:m+1}}x-{{c}} }$, car ${{m}}x-({{c}}-x)={{eval:m+1}}x-{{c}}$.",
+					"On compare les exposants : ${{eval:m+1}}x-{{c}}= {{d}}$, soit ${{eval:m+1}}x= {{eval:c+d}}$.",
+					"La solution est ${{eval:(c+d)/(m+1)}}$."
+				]
+			},
+			"hint": "Écris d'abord le membre de gauche avec une seule exponentielle : dans un quotient, les exposants se soustraient."
+		},
+		{
+			"statement": "$$\\left(\\mathrm{e}^{ x{{a;+}} }\\right)^{ {{n}} }=\\mathrm{e}^{ {{p}}x{{b;+}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "-4..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p != 0", "p != 1", "p != -1", "n != p", "b != n*a", "abs(n-p) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:(b-n*a)/(n-p)}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:(b-a)/(n-p)}} \\right\\}",
+							"label": "Exposant à moitié multiplié",
+							"message": "C'est tout l'exposant $x{{a;+}}$ qui est multiplié par ${{n}}$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:(b-a-n)/(1-p)}} \\right\\}",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance d'exponentielle, on multiplie l'exposant par ${{n}}$, on ne l'ajoute pas."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le membre de gauche est égal à $\\mathrm{e}^{ {{n}}x{{eval:n*a;+}} }$.",
+					"On compare les exposants : ${{n}}x{{eval:n*a;+}}= {{p}}x{{b;+}}$, soit ${{eval:n-p}}x= {{eval:b-n*a}}$.",
+					"La solution est ${{eval:(b-n*a)/(n-p)}}$."
+				]
+			},
+			"hint": "Écris d'abord le membre de gauche avec une seule exponentielle : pour une puissance, on multiplie l'exposant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"a": "9",
+				"c": "-2",
+				"b": "-5"
+			},
+			"answers": ["\\left\\{ -2 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de a",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"a": "9",
+				"c": "-2",
+				"b": "-5"
+			},
+			"answers": ["\\left\\{ \\frac{4}{7} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant dans l'autre membre, un nombre change de signe."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"a": "9",
+				"c": "-2",
+				"b": "-5"
+			},
+			"answers": ["\\left\\{ -\\frac{5}{47} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un produit d'exponentielles, les exposants s'ajoutent, ils ne se multiplient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "6",
+				"d": "-2"
+			},
+			"answers": ["\\left\\{ \\frac{4}{3} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "6",
+				"d": "-2"
+			},
+			"answers": ["\\left\\{ 4 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu soustrais tout l'exposant du dénominateur : soustraire $-x$, c'est ajouter $x$."
+			}
+		},
+		{
+			"description": "Signe de c",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "6",
+				"d": "-2"
+			},
+			"answers": ["\\left\\{ -\\frac{8}{3} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant dans l'autre membre, un nombre change de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"a": "4",
+				"p": "-3",
+				"b": "3"
+			},
+			"answers": ["\\left\\{ -\\frac{17}{8} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant à moitié multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"a": "4",
+				"p": "-3",
+				"b": "3"
+			},
+			"answers": ["\\left\\{ -\\frac{1}{8} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est tout l'exposant $x + 4$ qui est multiplié par $5$."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"a": "4",
+				"p": "-3",
+				"b": "3"
+			},
+			"answers": ["\\left\\{ -\\frac{3}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance d'exponentielle, on multiplie l'exposant par $5$, on ne l'ajoute pas."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

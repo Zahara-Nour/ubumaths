@@ -1,0 +1,472 @@
+{
+	"id": "49999713-efb1-4030-bcfc-74e594402f2b",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-030"
+	},
+	"title": "Construire la boîte à moustaches d'une série : cas 2",
+	"description": "La série est écrite, non rangée.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici les notes sur $20$ de $9$ élèves.\n\n${{x6}}\\,;$ ${{x3}}\\,;$ ${{x9}}\\,;$ ${{x1}}\\,;$ ${{x7}}\\,;$ ${{x4}}\\,;$ ${{x8}}\\,;$ ${{x2}}\\,;$ ${{x5}}$\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Notes\n```",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "1..4"
+				},
+				{
+					"name": "d2",
+					"expression": "0..2"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+1*d2"
+				},
+				{
+					"name": "d3",
+					"expression": "0..2"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+1*d3"
+				},
+				{
+					"name": "d4",
+					"expression": "0..2"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+1*d4"
+				},
+				{
+					"name": "d5",
+					"expression": "0..2"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+1*d5"
+				},
+				{
+					"name": "d6",
+					"expression": "0..2"
+				},
+				{
+					"name": "x6",
+					"expression": "eval:x5+1*d6"
+				},
+				{
+					"name": "d7",
+					"expression": "0..2"
+				},
+				{
+					"name": "x7",
+					"expression": "eval:x6+1*d7"
+				},
+				{
+					"name": "d8",
+					"expression": "0..2"
+				},
+				{
+					"name": "x8",
+					"expression": "eval:x7+1*d8"
+				},
+				{
+					"name": "d9",
+					"expression": "0..2"
+				},
+				{
+					"name": "x9",
+					"expression": "eval:x8+1*d9"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:x1"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:x3"
+				},
+				{
+					"name": "me",
+					"expression": "eval:x5"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:x7"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:x9"
+				}
+			],
+			"conditions": ["qa < me", "me < qc"],
+			"correction": {
+				"steps": [
+					"On range les $9$ valeurs : ${{x1}}\\,;$ ${{x2}}\\,;$ ${{x3}}\\,;$ ${{x4}}\\,;$ ${{x5}}\\,;$ ${{x6}}\\,;$ ${{x7}}\\,;$ ${{x8}}\\,;$ ${{x9}}$.",
+					"La médiane, valeur de rang $5$, est ${{me}}$.",
+					"La valeur de rang $3$ donne $Q_1={{qa}}$. La valeur de rang $7$ donne $Q_3={{qc}}$.",
+					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum."
+				]
+			},
+			"hint": "Range d'abord les valeurs dans l'ordre croissant. Cherche ensuite la médiane et les quartiles par leurs rangs."
+		},
+		{
+			"statement": "Voici les notes sur $20$ de $11$ élèves.\n\n${{x7}}\\,;$ ${{x3}}\\,;$ ${{x10}}\\,;$ ${{x1}}\\,;$ ${{x6}}\\,;$ ${{x11}}\\,;$ ${{x4}}\\,;$ ${{x8}}\\,;$ ${{x2}}\\,;$ ${{x9}}\\,;$ ${{x5}}$\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Notes\n```",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "1..3"
+				},
+				{
+					"name": "d2",
+					"expression": "0|1|1|2"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+1*d2"
+				},
+				{
+					"name": "d3",
+					"expression": "0|1|1|2"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+1*d3"
+				},
+				{
+					"name": "d4",
+					"expression": "0|1|1|2"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+1*d4"
+				},
+				{
+					"name": "d5",
+					"expression": "0|1|1|2"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+1*d5"
+				},
+				{
+					"name": "d6",
+					"expression": "0|1|1|2"
+				},
+				{
+					"name": "x6",
+					"expression": "eval:x5+1*d6"
+				},
+				{
+					"name": "d7",
+					"expression": "0|1|1|2"
+				},
+				{
+					"name": "x7",
+					"expression": "eval:x6+1*d7"
+				},
+				{
+					"name": "d8",
+					"expression": "0|1|1|2"
+				},
+				{
+					"name": "x8",
+					"expression": "eval:x7+1*d8"
+				},
+				{
+					"name": "d9",
+					"expression": "0|1|1|2"
+				},
+				{
+					"name": "x9",
+					"expression": "eval:x8+1*d9"
+				},
+				{
+					"name": "d10",
+					"expression": "0|1|1|2"
+				},
+				{
+					"name": "x10",
+					"expression": "eval:x9+1*d10"
+				},
+				{
+					"name": "d11",
+					"expression": "0|1|1|2"
+				},
+				{
+					"name": "x11",
+					"expression": "eval:x10+1*d11"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:x1"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:x3"
+				},
+				{
+					"name": "me",
+					"expression": "eval:x6"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:x9"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:x11"
+				}
+			],
+			"conditions": ["qa < me", "me < qc"],
+			"correction": {
+				"steps": [
+					"On range les $11$ valeurs : ${{x1}}\\,;$ ${{x2}}\\,;$ ${{x3}}\\,;$ ${{x4}}\\,;$ ${{x5}}\\,;$ ${{x6}}\\,;$ ${{x7}}\\,;$ ${{x8}}\\,;$ ${{x9}}\\,;$ ${{x10}}\\,;$ ${{x11}}$.",
+					"La médiane, valeur de rang $6$, est ${{me}}$.",
+					"La valeur de rang $3$ donne $Q_1={{qa}}$. La valeur de rang $9$ donne $Q_3={{qc}}$.",
+					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum."
+				]
+			},
+			"hint": "Range d'abord les valeurs dans l'ordre croissant. Cherche ensuite la médiane et les quartiles par leurs rangs."
+		},
+		{
+			"statement": "Voici la durée du trajet, en minutes, de $8$ élèves.\n\n${{x5}}\\,;$ ${{x2}}\\,;$ ${{x8}}\\,;$ ${{x1}}\\,;$ ${{x6}}\\,;$ ${{x3}}\\,;$ ${{x7}}\\,;$ ${{x4}}$\n\nConstruis la boîte à moustaches de cette série.\n\n```boite-a-moustaches\naxe: 0 à 50, de 2 en 2\ntitre: Durée du trajet (min)\nTrajet = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\nplacer: Trajet\n```",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "2|4|6|8"
+				},
+				{
+					"name": "d2",
+					"expression": "1..3"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+2*d2"
+				},
+				{
+					"name": "d3",
+					"expression": "1..3"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+2*d3"
+				},
+				{
+					"name": "d4",
+					"expression": "1..3"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+2*d4"
+				},
+				{
+					"name": "d5",
+					"expression": "1..3"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+2*d5"
+				},
+				{
+					"name": "d6",
+					"expression": "1..3"
+				},
+				{
+					"name": "x6",
+					"expression": "eval:x5+2*d6"
+				},
+				{
+					"name": "d7",
+					"expression": "1..3"
+				},
+				{
+					"name": "x7",
+					"expression": "eval:x6+2*d7"
+				},
+				{
+					"name": "d8",
+					"expression": "1..3"
+				},
+				{
+					"name": "x8",
+					"expression": "eval:x7+2*d8"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:x1"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:x2"
+				},
+				{
+					"name": "me",
+					"expression": "eval:(x4+x5)/2"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:x6"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:x8"
+				}
+			],
+			"conditions": ["qa < me", "me < qc", "mod(x4+x5,4) == 0"],
+			"correction": {
+				"steps": [
+					"On range les $8$ valeurs : ${{x1}}\\,;$ ${{x2}}\\,;$ ${{x3}}\\,;$ ${{x4}}\\,;$ ${{x5}}\\,;$ ${{x6}}\\,;$ ${{x7}}\\,;$ ${{x8}}$.",
+					"La médiane, au milieu des valeurs de rangs $4$ et $5$, est ${{me}}$.",
+					"La valeur de rang $2$ donne $Q_1={{qa}}$. La valeur de rang $6$ donne $Q_3={{qc}}$.",
+					"La boîte va de $Q_1$ à $Q_3$, avec un trait à la médiane. Les moustaches vont jusqu'au minimum et au maximum."
+				]
+			},
+			"hint": "Range d'abord les valeurs dans l'ordre croissant. Cherche ensuite la médiane et les quartiles par leurs rangs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "3",
+				"d2": "2",
+				"d3": "2",
+				"d4": "1",
+				"d5": "2",
+				"d6": "1",
+				"d7": "1",
+				"d8": "2",
+				"d9": "2"
+			},
+			"answers": ["3", "7", "10", "12", "16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : liste non rangée",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "3",
+				"d2": "2",
+				"d3": "2",
+				"d4": "1",
+				"d5": "2",
+				"d6": "1",
+				"d7": "1",
+				"d8": "2",
+				"d9": "2"
+			},
+			"answers": ["3", "7", "7", "14", "16"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : minimum oublié",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "3",
+				"d2": "2",
+				"d3": "2",
+				"d4": "1",
+				"d5": "2",
+				"d6": "1",
+				"d7": "1",
+				"d8": "2",
+				"d9": "2"
+			},
+			"answers": ["7", "7", "10", "12", "16"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "2",
+				"d2": "1",
+				"d3": "2",
+				"d4": "1",
+				"d5": "2",
+				"d6": "1",
+				"d7": "2",
+				"d8": "1",
+				"d9": "2",
+				"d10": "1",
+				"d11": "2"
+			},
+			"answers": ["2", "5", "9", "14", "17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Q1 trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "2",
+				"d2": "1",
+				"d3": "2",
+				"d4": "1",
+				"d5": "2",
+				"d6": "1",
+				"d7": "2",
+				"d8": "1",
+				"d9": "2",
+				"d10": "1",
+				"d11": "2"
+			},
+			"answers": ["2", "3", "9", "14", "17"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "6",
+				"d2": "1",
+				"d3": "2",
+				"d4": "1",
+				"d5": "2",
+				"d6": "1",
+				"d7": "3",
+				"d8": "1"
+			},
+			"answers": ["6", "8", "16", "20", "28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une seule valeur centrale",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "6",
+				"d2": "1",
+				"d3": "2",
+				"d4": "1",
+				"d5": "2",
+				"d6": "1",
+				"d7": "3",
+				"d8": "1"
+			},
+			"answers": ["6", "8", "14", "20", "28"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

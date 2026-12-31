@@ -1,0 +1,215 @@
+{
+	"id": "53c841a8-c77c-4075-9ade-0381174d0972",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-311"
+	},
+	"title": "Donner la densité d'une loi uniforme",
+	"description": "Bornes positives, puis borne de gauche négative.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi uniforme sur $[{{a}}\\,;{{eval:a+l}}]$.\n\nPour $x$ dans $[{{a}}\\,;{{eval:a+l}}]$, sa densité est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "l",
+					"expression": "3|4|5|7|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l}}",
+							"label": "Longueur",
+							"message": "C'est la longueur de l'intervalle : la densité en est l'inverse."
+						},
+						{
+							"answer": "{{eval:1/(a+l)}}",
+							"label": "1/b",
+							"message": "L'intervalle ne part pas de $0$ : sa longueur est la différence des deux bornes."
+						},
+						{
+							"answer": "{{eval:1/(2*a+l)}}",
+							"label": "Somme des bornes",
+							"message": "La longueur de l'intervalle est la **différence** des bornes, pas leur somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle a pour longueur ${{eval:a+l}}-{{a}}={{l}}$",
+					"L'aire du rectangle vaut $1$ : $f(x)={{eval:1/l}}$"
+				]
+			},
+			"hint": "La densité est constante : quelle hauteur donne au rectangle une aire égale à $1$ ?"
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[-{{n}}\\,;{{m}}]$.\n\nPour $x$ dans $[-{{n}}\\,;{{m}}]$, sa densité est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..6"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["m != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/(n+m)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+m}}",
+							"label": "Longueur",
+							"message": "C'est la longueur de l'intervalle : la densité en est l'inverse."
+						},
+						{
+							"answer": "{{eval:1/m}}",
+							"label": "1/b",
+							"message": "L'intervalle commence en $-{{n}}$, pas en $0$ : sa longueur est plus grande que ${{m}}$."
+						},
+						{
+							"answer": "{{eval:1/(m-n)}}",
+							"label": "Signe",
+							"message": "La longueur est ${{m}}-(-{{n}})$ : soustraire $-{{n}}$, c'est ajouter ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle a pour longueur ${{m}}-(-{{n}})={{eval:n+m}}$",
+					"L'aire du rectangle vaut $1$ : $f(x)={{eval:1/(n+m)}}$"
+				]
+			},
+			"hint": "La densité est constante : quelle hauteur donne au rectangle une aire égale à $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "3"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur de l'intervalle : la densité en est l'inverse."
+			}
+		},
+		{
+			"description": "1/b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "3"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle ne part pas de $0$ : sa longueur est la différence des deux bornes."
+			}
+		},
+		{
+			"description": "Somme des bornes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "3"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur de l'intervalle est la **différence** des bornes, pas leur somme."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"m": "3"
+			},
+			"answers": ["\\frac{1}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueur",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"m": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur de l'intervalle : la densité en est l'inverse."
+			}
+		},
+		{
+			"description": "1/b",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"m": "3"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle commence en $-4$, pas en $0$ : sa longueur est plus grande que $3$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"m": "3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur est $3 - \\left( -4 \\right)$ : soustraire $-4$, c'est ajouter $4$."
+			}
+		}
+	]
+}

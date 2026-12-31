@@ -375,6 +375,47 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
 			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["\\frac{2}{\\mathrm{e}^4}", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["2/\\mathrm{e}^4", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"c": "1",
+				"b": "2"
+			},
+			"answers": ["1,2", "6"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }

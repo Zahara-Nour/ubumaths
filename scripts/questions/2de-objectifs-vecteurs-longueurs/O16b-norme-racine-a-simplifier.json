@@ -1,0 +1,273 @@
+{
+	"id": "df5155dd-3724-4086-b212-d08d9fe09acf",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > norme",
+		"point": "2-293"
+	},
+	"title": "Calculer la norme d'un vecteur : cas 2",
+	"description": "Racine à simplifier.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère le vecteur $\\vec{u}\\begin{pmatrix}{{u}}\\\\{{w}}\\end{pmatrix}$.\n\nCalcule la norme de $\\vec{u}$ (valeur exacte, sous la forme la plus simple).\n\n$$\\|\\vec{u}\\|=?$$",
+			"variables": [
+				{
+					"name": "sx",
+					"expression": "1|-1"
+				},
+				{
+					"name": "sy",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
+				},
+				{
+					"name": "x",
+					"expression": "eval:k*p"
+				},
+				{
+					"name": "y",
+					"expression": "eval:k*q"
+				},
+				{
+					"name": "m",
+					"expression": "eval:p^2+q^2"
+				},
+				{
+					"name": "u",
+					"expression": "eval:sx*x"
+				},
+				{
+					"name": "w",
+					"expression": "eval:sy*y"
+				},
+				{
+					"name": "c",
+					"expression": "eval:x^2+y^2"
+				}
+			],
+			"conditions": ["mod(m,4) != 0", "mod(m,9) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\sqrt{ {{m}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x+y}}",
+							"label": "Coordonnées ajoutées",
+							"message": "On ajoute les carrés, pas les nombres eux-mêmes ; puis on prend la racine carrée."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Racine oubliée",
+							"message": "Tu as calculé le carré de la longueur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{ {{eval:x+y}} }",
+							"label": "Carrés oubliés",
+							"message": "Élève au carré avant d'ajouter."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{ {{u;()}}^2+{{w;()}}^2 }=\\sqrt{ {{c}} }$.",
+					"On simplifie : $\\|\\vec{u}\\|=\\sqrt{ {{eval:k^2}}\\times{{m}} }={{k}}\\sqrt{ {{m}} }$."
+				]
+			},
+			"hint": "La norme est la racine carrée de la somme des carrés des coordonnées. Pense à simplifier la racine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"sx": "-1",
+				"sy": "1",
+				"k": "3",
+				"p": "1",
+				"q": "2",
+				"x": "3",
+				"y": "6",
+				"m": "5",
+				"u": "-3",
+				"w": "6",
+				"c": "45"
+			},
+			"answers": ["3\\sqrt{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"sx": "-1",
+				"sy": "1",
+				"k": "3",
+				"p": "1",
+				"q": "2",
+				"x": "3",
+				"y": "6",
+				"m": "5",
+				"u": "-3",
+				"w": "6",
+				"c": "45"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute les carrés, pas les nombres eux-mêmes ; puis on prend la racine carrée."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"sx": "-1",
+				"sy": "1",
+				"k": "3",
+				"p": "1",
+				"q": "2",
+				"x": "3",
+				"y": "6",
+				"m": "5",
+				"u": "-3",
+				"w": "6",
+				"c": "45"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Carrés oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"sx": "-1",
+				"sy": "1",
+				"k": "3",
+				"p": "1",
+				"q": "2",
+				"x": "3",
+				"y": "6",
+				"m": "5",
+				"u": "-3",
+				"w": "6",
+				"c": "45"
+			},
+			"answers": ["\\sqrt{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève au carré avant d'ajouter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"sx": "-1",
+				"sy": "1",
+				"k": "4",
+				"p": "1",
+				"q": "1",
+				"x": "4",
+				"y": "4",
+				"m": "2",
+				"u": "-4",
+				"w": "4",
+				"c": "32"
+			},
+			"answers": ["4\\sqrt{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"sx": "-1",
+				"sy": "1",
+				"k": "4",
+				"p": "1",
+				"q": "1",
+				"x": "4",
+				"y": "4",
+				"m": "2",
+				"u": "-4",
+				"w": "4",
+				"c": "32"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute les carrés, pas les nombres eux-mêmes ; puis on prend la racine carrée."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"sx": "-1",
+				"sy": "1",
+				"k": "4",
+				"p": "1",
+				"q": "1",
+				"x": "4",
+				"y": "4",
+				"m": "2",
+				"u": "-4",
+				"w": "4",
+				"c": "32"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Carrés oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"sx": "-1",
+				"sy": "1",
+				"k": "4",
+				"p": "1",
+				"q": "1",
+				"x": "4",
+				"y": "4",
+				"m": "2",
+				"u": "-4",
+				"w": "4",
+				"c": "32"
+			},
+			"answers": ["\\sqrt{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève au carré avant d'ajouter."
+			}
+		}
+	]
+}
