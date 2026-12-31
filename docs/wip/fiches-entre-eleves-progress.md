@@ -87,9 +87,9 @@ Revue : `code-reviewer` et `security-auditor`.
 
 ## PR 1 (2026-12-31)
 
-- **Choix fait en route, à confirmer par David** : la phase 0 dit « prénom seul » pour un participant du
-  même tournoi, et « mêmes résultats » pour la recherche d'amis. Retenu : la recherche le trouve par
-  son prénom et n'affiche que lui ; ses demandes d'ami envoyées restent à l'écran, avec le prénom.
+- **Tranché par David (2026-12-31)** : la recherche d'amis montre le prénom **et le nom** d'un
+  participant du même tournoi (même école, même niveau), comme avant. Le classement du tournoi, lui,
+  garde le prénom seul. Remplace le « prénom seul » de la phase 0 pour la recherche.
 - La vue du classement de tournoi est lue sans élève connecté par `finalize_tournament` et
   `redistribute_tournament_rewards` : elle garde sa jointure directe sur `profiles`, à ne pas retirer.
 - La règle d'insertion d'un échange entre amis ne lit plus `profiles` : elle appelle
@@ -98,3 +98,5 @@ Revue : `code-reviewer` et `security-auditor`.
 - `tests/helpers/database/profils-fermes.ts` répète la PR 2 dans une transaction annulée.
 - Vérifier à l'écran sur la pile de test : les `.env` priment sur les variables du shell ; passer par
   un `.env.<mode>.local` et `vite dev --mode <mode>`.
+- Rouge de CI sans rapport, corrigé dans la même PR : `sauvegarde-modeles-questions.test.ts` tirait
+  parfois deux fois la même notion (environ 1 base neuve sur 5).
