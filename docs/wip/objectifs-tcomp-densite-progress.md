@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : liste de 27 objectifs validée ; paquets du groupe 1 (objectifs 1 à 5) proposés, pas encore validés.
-- **Prochaine action** : étape 2, paquets du groupe 2 (objectifs 6 à 9), une fois le groupe 1 validé.
-- **En attente de David** : valider les paquets du groupe 1 (étape 2).
+- **État** : liste de 27 objectifs validée ; paquets du groupe 1 validés, ceux du groupe 2 (objectifs 6 à 9) proposés.
+- **Prochaine action** : étape 2, paquets du groupe 3 (objectifs 10 à 15), une fois le groupe 2 validé.
+- **En attente de David** : valider les paquets du groupe 2 (étape 2).
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite`.
 
@@ -102,7 +102,7 @@ Les 16 points attendus ont chacun au moins un objectif. Sans objectif :
 
 vN = variation N du modèle publié, comptée à partir de 1.
 
-**Densité et probabilités : proposé le 2026-12-31, à valider.** 13 modèles neufs.
+**Densité et probabilités : validé par David le 2026-12-31.** 13 modèles neufs.
 
 1. Dire si une grandeur aléatoire se modélise par une loi à densité ou par une loi discrète
    - M'entraîner : `d0082259` ; une grandeur à la fois, avec coup de pouce (**à créer**).
@@ -122,3 +122,21 @@ vN = variation N du modèle publié, comptée à partir de 1.
 5. Calculer une probabilité à partir de la formule de la densité
    - M'entraîner : `720d9824`, `2e344d57`.
    - Me tester, **3 à créer**, sans indice : P(X ≤ c) ou P(X ≥ c) ; P(a ≤ X ≤ b), piège de la borne a ; P(X = c), piège de f(c).
+
+**Fonction de répartition, espérance et variance : proposé le 2026-12-31, à valider.** 9 modèles neufs.
+
+6. Calculer une probabilité à partir de la fonction de répartition
+   - M'entraîner : `402235c3`.
+   - Me tester, **2 à créer**, sans indice, F donnée par sa formule ou par sa courbe : P(X > t), piège de F(t) ; P(a ≤ X ≤ b),
+     piège de F(b) seul.
+7. Trouver l'expression de la fonction de répartition à partir de la densité
+   - M'entraîner, **1 à créer**, avec coup de pouce : aucun modèle publié ne le travaille.
+   - Me tester, **2 à créer** : densité sur [0 ; b] ; densité sur [a ; b] avec a non nul, piège de la constante oubliée (F(a) = 0).
+8. Écrire l'espérance ou la variance d'une loi à densité sous forme d'intégrale
+   - M'entraîner : `00363538`, `85cdeead`.
+   - Me tester, **2 à créer**, sans calcul demandé : l'espérance, piège du facteur x oublié ; la variance, l'espérance étant
+     donnée, pièges du carré et de la densité oubliés.
+9. Calculer l'espérance d'une loi à densité
+   - M'entraîner : `df88eea9` (sans indice) ; un calcul avec coup de pouce (**à créer**).
+   - Me tester, **1 à créer** : formule non rappelée, densité à deux termes ou intervalle qui ne part pas de 0 ; pièges du milieu
+     de l'intervalle et de l'intégrale de f seule.
