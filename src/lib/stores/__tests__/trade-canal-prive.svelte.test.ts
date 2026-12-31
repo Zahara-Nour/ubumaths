@@ -230,7 +230,7 @@ describe('Échanges : canal privé, le broadcast ne sert que de signal', () => {
 	});
 
 	it('cartes illisibles : message à l’écran, puis nouvelle lecture au signal suivant', async () => {
-		const erreur = vi.spyOn(toaster, 'error').mockReturnValue('');
+		const erreur = vi.spyOn(toaster, 'error').mockReturnValue(undefined);
 		const state = { row: dbRow(), cardsError: true };
 		const { client } = fakeClient(state);
 		await setup(client);
