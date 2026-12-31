@@ -5,7 +5,7 @@
 		"point": "1GEN-027"
 	},
 	"title": "Méthode : signe de a(x − x1)(x − x2), les étapes",
-	"description": "Étapes à ranger pour le signe de −2(x − 1)(x − 4) (racines, ordre, règle du signe de a, conclusion) ; choix de ce qu'on regarde d'abord (racines et signe de a ; pièges : développer, discriminant, a seul)",
+	"description": "Étapes à ranger pour le signe de −2(x − 1)(x − 4) (racines, ordre, règle du signe de a, conclusion) ; choix de ce qu'on regarde d'abord (racines et signe de a ; pièges : développer, f(0), a seul)",
 	"grades": ["1_GEN"],
 	"level": 2,
 	"delay": 60,
@@ -29,7 +29,7 @@
 			"hint": "Les racines d'abord, puis le signe de a."
 		},
 		{
-			"statement": "On cherche le signe de $f(x)={{a}}(x+{{u}})(x-{{w}})$. Complète : on regarde d'abord ?\n\n```choix\n- ses racines, $-{{u}}$ et ${{w}}$, et le signe de $a={{a}}$\n- sa forme développée\n- son discriminant $\\Delta$\n- le signe de ${{a}}$ seulement\n```",
+			"statement": "On cherche le signe de $f(x)={{a}}(x+{{u}})(x-{{w}})$. Complète : on regarde d'abord ?\n\n```choix\n- ses racines, $-{{u}}$ et ${{w}}$, et le signe de $a={{a}}$\n- sa forme développée\n- la valeur de $f(0)$\n- le signe de ${{a}}$ seulement\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -53,7 +53,7 @@
 			"correction": {
 				"steps": [
 					"La forme factorisée donne tout : les $\\textcolor{{{color:primary.0}}}{\\text{racines}}$ $-{{u}}$ et ${{w}}$, et le $\\textcolor{{{color:primary.0}}}{\\text{signe de a}}$, ici négatif.",
-					"Développer fait perdre les racines ; le discriminant n'est pas utile ; le signe de $a$ seul ne dit pas où l'expression change de signe."
+					"Développer fait perdre les racines ; $f(0)$ ne donne le signe qu'en $0$ ; le signe de $a$ seul ne dit pas où l'expression change de signe."
 				]
 			},
 			"hint": "Les racines d'abord, puis le signe de a."
@@ -114,7 +114,7 @@
 			}
 		},
 		{
-			"description": "Erreur : discriminant",
+			"description": "Erreur : valeur de f(0)",
 			"variationIndex": 1,
 			"variables": {
 				"a": "-3",
