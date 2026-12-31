@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : liste de 27 objectifs validée ; paquets des groupes 1 à 4 validés, ceux du groupe 5 (objectifs 23 à 27) proposés.
-- **Prochaine action** : étape 3, écrire les modèles neufs groupe par groupe, une fois le groupe 5 validé.
-- **En attente de David** : valider les paquets du groupe 5 (étape 2).
+- **État** : liste de 27 objectifs validée ; paquets des cinq groupes validés (55 modèles neufs) ; aucun modèle neuf écrit.
+- **Prochaine action** : étape 3, écrire les modèles neufs groupe par groupe.
+- **En attente de David** : rien.
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite`.
 
@@ -188,7 +188,7 @@ vN = variation N du modèle publié, comptée à partir de 1.
     - M'entraîner : `01a856f8` ; le modèle neuf commun avec l'objectif 21.
     - Me tester, **1 à créer**, sans indice, piège de λ = E(X).
 
-**Durées de vie et absence de mémoire : proposé le 2026-12-31, à valider.** 13 modèles neufs.
+**Durées de vie et absence de mémoire : validé par David le 2026-12-31.** 13 modèles neufs.
 
 23. Retrouver le paramètre d'une loi exponentielle quand on connait une probabilité
     - M'entraîner : `01a856f8`.
