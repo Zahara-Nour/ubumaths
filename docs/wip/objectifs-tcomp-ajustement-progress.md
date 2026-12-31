@@ -10,13 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 18 modèles neufs publiés par David le 2026-12-31 ; `T_COMP-ajustement.json` généré (24 objectifs, 43 modèles),
-  simulation en prod sans refus.
-- **Prochaine action** : PR du fichier mergée → David écrit les objectifs en prod (`creer-objectifs-chapitre.ts --publier`, depuis
-  le dépôt principal) ; vérifier en base ; puis étape 5, retrait des séries en double (9 proposées).
-- **En attente de David** : l'écriture des objectifs, après le merge.
+- **État** : 24 objectifs écrits en prod par David le 2026-12-31 (#4928), « conformes » à la relecture.
+- **Prochaine action** : étape 5. Accord reçu → ôter les 9 séries de `scripts/series/chapitres/T_COMP-ajustement.json`, simuler
+  `creer-series-chapitre.ts`, PR, puis David lance `retirer-series-remplacees.ts --publier` ; puis étape 6.
+- **En attente de David** : accord pour retirer les 9 séries Applications et Problèmes (aucun usage ailleurs, chacun de leurs
+  modèles reste dans un objectif ou un Bilan).
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-fichier`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-retrait`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [ajustement affine, 1re générale](../archive/wip/objectifs-1gen-ajustement-progress.md).
