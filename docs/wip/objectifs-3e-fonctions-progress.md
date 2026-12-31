@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (3e)
 date: 2026-12-31
-status: étape 3, 19 modèles écrits et essayés en local, brouillons à créer en prod
+status: étape 3, 19 brouillons en prod, rangement par migration puis relecture de David
 ---
 
 # Objectifs de `3e-fonctions`
@@ -11,9 +11,11 @@ status: étape 3, 19 modèles écrits et essayés en local, brouillons à créer
 - **État** : liste, paquets et étape 2 validés par David le 2026-12-31. Les 19 modèles sont écrits
   (`scripts/questions/3e-objectifs-fonctions-<groupe>/`, scripts `docs/wip/questions/objectifs-3e-fonctions/`), specs vertes,
   joués juste et faux en base locale, chaque variation regardée au format téléphone.
-- **Prochaine action** : David crée les brouillons en prod depuis ce worktree (l'`id` s'écrit dans les fichiers) ; commiter les
-  `id`, écrire la migration de rangement, UNE PR pour le tout ; puis relecture dans `/dev/modeles`.
-- **En attente de David** : la création des brouillons (`create-questions.ts --dir … --publier`).
+- **Prochaine action** : PR (modèles, `id`, migration `20261231132231`), merge, `db:migrate` ; donner les adresses de relecture
+  dans `/dev/modeles` ; puis étape 4 : `docs/wip/questions/objectifs-3e-fonctions/objectifs.py` écrit le
+  fichier des objectifs (essayé : seuls refus, les 19 brouillons). Les 19 brouillons sont en prod depuis
+  le 2026-12-31 : ne plus relancer les scripts Python, ils effacent l'`id`.
+- **En attente de David** : la relecture des 19 modèles, puis leur publication (`publier-lot.ts --publier`).
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
