@@ -10,13 +10,14 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : liste de 27 objectifs validée ; paquets des cinq groupes validés ; les 55 modèles neufs sont en prod, en brouillon ; migration de rangement `20261231011308` écrite.
-- **Prochaine action** : merger la PR de la branche (CI verte), `db:migrate` depuis le dépôt principal (lister avant), puis donner à
-  David l'adresse de relecture ; ensuite `publier-lot` (simulation, David publie) et étape 4 dans un worktree neuf.
-- **En attente de David** : rien avant la relecture des brouillons.
+- **État** : 27 objectifs et paquets validés ; les 55 modèles neufs sont publiés (2026-12-31) ; fichier des objectifs écrit,
+  simulation verte (27 objectifs, 78 modèles, 0 refus).
+- **Prochaine action** : merger la PR du fichier ; David lance `creer-objectifs-chapitre.ts --publier` ; vérifier en base ; étape 5 : ôter
+  les séries retirées de `scripts/series/chapitres/T_COMP-densite.json`, puis David lance `retirer-series-remplacees.ts --publier`.
+- **En attente de David** : écrire les objectifs en prod, après le merge ; accord sur le retrait des 7 séries (étape 5).
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place. Une fois les `id` écrits,
   corriger le JSON à la main : `g*.py` et `tour.sh` les effaceraient.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite-objectifs` (étape 4).
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [loi géométrique, Tle complémentaire](../archive/wip/objectifs-tcomp-geometrique-progress.md).
@@ -240,3 +241,21 @@ O12 et O15 portent donc TCOMP-372 et les O27 TCOMP-375, comme les problèmes dé
 
 Migration `20261231011308` : test d'intégration vert avec elle, rouge (2 échecs) quand on lui ôte ses écritures. Audit de sécurité :
 aucun point bloquant, aucun accès ouvert ni retiré.
+
+Relecture des 55 brouillons validée par David le 2026-12-31. Simulation de publication verte (13 + 9 + 10 + 10 + 13). Publication, par David :
+
+```bash
+cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-densite && for d in probabilites repartition uniforme exponentielle durees; do pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tcomp-objectifs-densite-$d --publier || break; done
+```
+
+## Étape 4 : le fichier des objectifs
+
+[`gen-objectifs.mts`](questions/objectifs-tcomp-densite/gen-objectifs.mts) `<racine> <sortie>` écrit
+`scripts/objectifs/chapitres/T_COMP-densite.json` : 27 objectifs, les 55 modèles neufs tous utilisés.
+
+Simulation du 2026-12-31, après publication : 27 objectifs, 78 modèles, 0 refus.
+
+## Étape 5 : séries à retirer (proposition, à valider par David)
+
+Les 5 séries Applications et les 2 séries Problèmes : tous leurs modèles sont dans un objectif. Resteraient 13 séries : Préparation,
+5 Cours, Méthodes, 3 Algorithmes et 3 Bilans.
