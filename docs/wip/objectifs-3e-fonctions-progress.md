@@ -9,9 +9,9 @@ status: étape 2, paquets groupe par groupe
 ## Reprendre ici
 
 - **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs **validée par David le 2026-12-31**.
-- **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), groupes 1 à 3
-  validés, groupe suivant : « Une grandeur en fonction d'une autre ».
-- **En attente de David** : paquets du groupe « Une grandeur en fonction d'une autre » (proposés plus bas).
+- **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), groupes 1 à 4
+  validés ; après le groupe 5, écrire les modèles à créer (étape 3).
+- **En attente de David** : paquets du groupe « Blocs personnalisés en Scratch » (proposés plus bas).
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
@@ -118,7 +118,7 @@ variations demande un calcul.
 Écartés : `67bbbc20` (quotients), `effef972` (x³, position au-dessus ou en dessous), `7c07749c` (dit « fonction affine »,
 vue au ch. 10).
 
-### Une grandeur en fonction d'une autre — proposé le 2026-12-31, pas encore validé
+### Une grandeur en fonction d'une autre — validé par David (2026-12-31), reprise des modèles de 2de et de 4e comprise
 
 | Objectif | Modèle                                                                    | Paquets | État    |
 | -------- | ------------------------------------------------------------------------- | ------- | ------- |
@@ -140,3 +140,17 @@ vue au ch. 10).
 
 Écartés : `aea05f77`, `2067e731` (réponses en intervalles, notation de Seconde), `1250978f` (dit « fonction affine », vue au
 ch. 10), `1101af87` (trois questions, doublon des cas 1 et 2 de l'objectif 15).
+
+### Blocs personnalisés en Scratch — proposé le 2026-12-31, pas encore validé
+
+| Objectif | Modèle                                                                          | Paquets | État    |
+| -------- | ------------------------------------------------------------------------------- | ------- | ------- |
+| 17       | `0a470416` Bloc personnalisé (3e)                                               | E       | existe  |
+| 17       | `b723a630` Bloc personnalisé qui calcule une image (3e)                         | E       | existe  |
+| 17       | O17a : cas 1, un bloc qui calcule, appelé avec un nombre                        | E, T    | à créer |
+| 17       | O17b : cas 2, un bloc qui dessine, appelé plusieurs fois : longueur tracée      | E, T    | à créer |
+| 18       | O18a : cas 1, compléter un bloc qui calcule un prix ou une image                | E, T    | à créer |
+| 18       | O18b : cas 2, compléter un bloc qui dessine un polygone régulier (tours, angle) | E, T    | à créer |
+
+`0a470416` reste dans E seulement : une de ses variations fait compléter un bloc (objectif 18). `b723a630` a des nombres
+fixes, donc pas dans T.
