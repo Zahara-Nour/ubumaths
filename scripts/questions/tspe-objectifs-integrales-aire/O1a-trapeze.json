@@ -243,6 +243,26 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "L'aire d'un trapèze est la somme des deux bases fois la hauteur, **divisée par 2**."
 			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"L": "3",
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["10,5"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }

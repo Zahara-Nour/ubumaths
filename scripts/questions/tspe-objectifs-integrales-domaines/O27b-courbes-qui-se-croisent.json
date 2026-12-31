@@ -221,6 +221,25 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est l'aire d'un seul des deux morceaux : les courbes se croisent dans l'intervalle."
 			}
+		},
+		{
+			"description": "Autre écriture juste, acceptée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"b": "2",
+				"r": "-3"
+			},
+			"answers": ["2,5"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }
