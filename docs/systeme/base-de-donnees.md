@@ -227,7 +227,8 @@ Accès :
   il est actif (`is_classmate`). Il lit le profil d'un autre élève seulement s'il est ami, camarade,
   demandeur d'amitié en attente ou co-participant d'un tournoi (ce dernier cas : consentement parental
   valide requis). **Un écran d'élève ne lit jamais `from('profiles')` pour un autre que soi** : il
-  passe par `get_peer_profiles(ids)` (prénom, nom, avatar, rôle ; `src/lib/utils/peer-profiles.ts`),
+  passe par `get_peer_profiles(ids)` (prénom, nom, avatar, rôle ; co-participant de tournoi : prénom
+  et rôle seuls ; `src/lib/utils/peer-profiles.ts`),
   `search_peer_profiles(texte)` (recherche d'amis : même école et même niveau) ou
   `get_trade_offered_cards(échange)` (cartes offertes par l'autre), migration `20261231220828`, test
   `tests/integration/fiches-entre-eleves.test.ts`. Il modifie son profil sans pouvoir

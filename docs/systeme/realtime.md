@@ -315,6 +315,7 @@ endroit ouvre `trade:<id>` ; `destroy()` le ferme.
   `marketplace_trades` sous RLS (regroupement 300 ms, `SIGNAL_REFETCH_LIMIT` = 20 par 10 s, la
   relecture en trop est reportée, pas perdue). L'offre est écrite après `DEBOUNCE_DELAY` = 300 ms.
   Une carte inconnue dans l'offre de l'autre → `get_trade_offered_cards` (ses cartes offertes seules).
+  Tant qu'une carte offerte n'est pas affichée, « Confirmer » est bloqué et « Réessayer » proposé.
 - `chat_message` : éphémère (rien en base) ; seul le texte est lu, l'auteur est l'autre élève de
   la ligne d'échange ; `CHAT_MESSAGE_LIMIT` = 20 par 10 s, `MAX_CHAT_MESSAGES` = 200 gardés.
 - `presence` : battement toutes les `PRESENCE_INTERVAL` = 30 s → `partnerOnline` (`$state`) ;

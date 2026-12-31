@@ -421,6 +421,15 @@ class TradeRealtimeStore {
 	}
 
 	/**
+	 * Toutes les cartes offertes par l'autre sont lues : sans cela, « Vous recevez » est
+	 * incomplet et l'échange ne doit pas se confirmer.
+	 */
+	get partnerCardsReady(): boolean {
+		const known = new Set(this.partnerCards.map((card) => card.instanceId));
+		return this.partnerOffer.cards.every((id) => known.has(id));
+	}
+
+	/**
 	 * Check if store is initialized
 	 */
 	get isInitialized(): boolean {
@@ -459,6 +468,8 @@ class TradeRealtimeStore {
 
 			// Load trade data from database
 			await this.loadTradeData();
+			// Page quittée pendant la lecture : ne rien démarrer sur un store détruit
+			if (this.tradeId !== tradeId) return;
 
 			// Subscribe to broadcast channel
 			await this.subscribeToChannel();
@@ -1492,11 +1503,10 @@ class TradeRealtimeStore {
 	 * Rien à lire si elles sont déjà toutes connues. En panne : message à l'écran, et
 	 * nouvelle lecture au prochain signal.
 	 */
-	private async loadPartnerCards(): Promise<void> {
+	async loadPartnerCards(): Promise<void> {
 		const { supabase, tradeId } = this;
 		if (!supabase || !tradeId) return;
-		const known = new Set(this.partnerCards.map((card) => card.instanceId));
-		if (this.partnerOffer.cards.every((id) => known.has(id))) return;
+		if (this.partnerCardsReady) return;
 
 		const { data, error } = await supabase.rpc('get_trade_offered_cards', {
 			p_trade_id: tradeId
@@ -1505,7 +1515,7 @@ class TradeRealtimeStore {
 		if (this.tradeId !== tradeId) return;
 		if (error) {
 			logger.error('Cartes offertes illisibles :', error);
-			toaster.error('Cartes du partenaire illisibles. Recharger la page.');
+			toaster.error('Cartes du partenaire illisibles pour le moment.');
 			return;
 		}
 

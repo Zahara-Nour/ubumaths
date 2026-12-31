@@ -632,7 +632,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'get_peer_profiles(p_user_ids uuid[])': {
 		categorie: 'predicat-rls',
 		justification:
-			'prénom, nom, avatar, rôle de soi, camarade actif, ami, demandeur ; prof et admin'
+			'soi, camarade actif, ami, demandeur ; co-participant : prénom seul ; prof et admin'
 	},
 	'search_peer_profiles(p_query text)': {
 		categorie: 'auth-uid',

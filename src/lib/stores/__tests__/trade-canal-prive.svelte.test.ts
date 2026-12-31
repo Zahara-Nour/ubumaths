@@ -238,11 +238,25 @@ describe('Échanges : canal privé, le broadcast ne sert que de signal', () => {
 		fake.emit('offer_updated', {});
 		await vi.advanceTimersByTimeAsync(400);
 		expect(erreur).toHaveBeenCalledTimes(1);
+		// Carte offerte mais pas affichée : l'échange ne doit pas se confirmer
+		expect(tradeRealtimeStore.partnerCardsReady).toBe(false);
 
 		state.cardsError = false;
 		fake.emit('offer_updated', {});
 		await vi.advanceTimersByTimeAsync(400);
 		expect(tradeRealtimeStore.partnerCards).toHaveLength(1);
+		expect(tradeRealtimeStore.partnerCardsReady).toBe(true);
+	});
+
+	it('store détruit pendant la lecture des cartes : rien n’est écrit', async () => {
+		const { client } = fakeClient({ row: dbRow() });
+		await setup(client);
+		tradeRealtimeStore.partnerOffer = { cards: [DB_CARD], gidouilles: 0 };
+
+		const lecture = tradeRealtimeStore.loadPartnerCards();
+		tradeRealtimeStore.destroy();
+		await lecture;
+		expect(tradeRealtimeStore.partnerCards).toEqual([]);
 	});
 
 	it('validation et confirmation : la valeur relue en base s’affiche, jamais celle du payload', async () => {

@@ -5,8 +5,9 @@
 -- utilise. Cette migration ajoute les lectures bornées et y raccorde la règle de
 -- création d'échange et le classement des tournois. Elle ne retire aucun accès.
 --
--- QUI LIT QUOI DE PLUS ? Personne : mêmes élèves que les règles de `profiles`,
--- moins de colonnes.
+-- QUI LIT QUOI DE PLUS ? Pour les fiches, personne : mêmes élèves que les règles de
+-- `profiles`, moins de colonnes. Pour les cartes, le participant d'un échange en
+-- négociation lit celles que l'autre lui offre, même si l'amitié a pris fin entre-temps.
 --
 -- ROLLBACK (non destructif) :
 --   1. alter policy marketplace_trades_insert_friend_rules : remettre
@@ -35,22 +36,31 @@ stable
 security definer
 set search_path to 'public', 'pg_temp'
 as $$
-	select p.id, p.firstname, p.lastname, p.full_name, p.avatar_url, p.role
+	select
+		p.id,
+		p.firstname,
+		case when v.entiere then p.lastname end,
+		case when v.entiere then p.full_name end,
+		case when v.entiere then p.avatar_url end,
+		p.role
 	from public.profiles p
-	where p.id = any (p_user_ids)
-		and (
+	cross join lateral (
+		select
 			p.id = auth.uid()
 			or public.are_classmates(p.id)
 			or public.is_friend(p.id)
 			-- Sens unique : celui qui REÇOIT la demande lit la fiche du demandeur.
 			or public.has_pending_request_from(p.id)
 			or (p.role = 'student' and public.is_my_student(p.id))
-			or public.is_admin()
-		);
+			or public.is_admin() as entiere
+	) v
+	where p.id = any (p_user_ids)
+		-- Co-participant d'un tournoi : le prénom seul.
+		and (v.entiere or public.shares_tournament(p.id));
 $$;
 
 comment on function public.get_peer_profiles(uuid[]) is
-	'Fiche d''affichage (prénom, nom, avatar, rôle) de soi, d''un camarade actif, d''un ami ou d''un demandeur d''amitié ; prof : ses élèves ; admin : tous.';
+	'Fiche d''affichage (prénom, nom, avatar, rôle) de soi, d''un camarade actif, d''un ami ou d''un demandeur d''amitié ; co-participant de tournoi : prénom et rôle ; prof : ses élèves ; admin : tous.';
 
 revoke execute on function public.get_peer_profiles(uuid[]) from public, anon;
 grant execute on function public.get_peer_profiles(uuid[]) to authenticated, service_role;
@@ -58,7 +68,7 @@ grant execute on function public.get_peer_profiles(uuid[]) to authenticated, ser
 -- -----------------------------------------------------------------------------
 -- 2. Recherche d'amis : même école ET même niveau, filtrés ici
 -- -----------------------------------------------------------------------------
--- `shares_tournament` : la recherche trouvait déjà les co-participants d'un tournoi.
+-- Un co-participant de tournoi se trouve par son prénom, seul rendu avec son rôle.
 create or replace function public.search_peer_profiles(p_query text)
 returns table (
 	id uuid,
@@ -73,23 +83,21 @@ stable
 security definer
 set search_path to 'public', 'pg_temp'
 as $$
-	select p.id, p.firstname, p.lastname, p.full_name, p.avatar_url, p.role
-	from public.profiles me
-	join public.profiles p on p.school_id = me.school_id and p.grade = me.grade and p.id <> me.id
-	where me.id = auth.uid()
-		and char_length(btrim(p_query)) between 2 and 100
+	select f.id, f.firstname, f.lastname, f.full_name, f.avatar_url, f.role
+	from public.get_peer_profiles(array(
+		select p.id
+		from public.profiles me
+		join public.profiles p on p.school_id = me.school_id and p.grade = me.grade and p.id <> me.id
+		where me.id = auth.uid()
+	)) f
+	-- Cherché dans ce qui est RENDU : un nom masqué ne se devine pas par la recherche.
+	where char_length(btrim(p_query)) between 2 and 100
 		and (
-			strpos(lower(p.full_name), lower(btrim(p_query))) > 0
-			or strpos(lower(p.firstname), lower(btrim(p_query))) > 0
-			or strpos(lower(p.lastname), lower(btrim(p_query))) > 0
+			strpos(lower(f.full_name), lower(btrim(p_query))) > 0
+			or strpos(lower(f.firstname), lower(btrim(p_query))) > 0
+			or strpos(lower(f.lastname), lower(btrim(p_query))) > 0
 		)
-		and (
-			public.are_classmates(p.id)
-			or public.is_friend(p.id)
-			or public.has_pending_request_from(p.id)
-			or public.shares_tournament(p.id)
-		)
-	order by p.lastname, p.firstname, p.id
+	order by f.lastname, f.firstname, f.id
 	limit 20;
 $$;
 

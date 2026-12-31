@@ -157,6 +157,9 @@ export async function enrichWithParticipants<T extends Record<string, unknown>>(
  */
 const DEFAULT_MAX_TRADES_PER_DAY = 10;
 
+/** Plafond de `resolve_card_instances` par appel */
+const RESOLVE_BATCH = 500;
+
 /**
  * Default maximum number of active listings a student can have
  * Used when no class-specific configuration exists
@@ -300,12 +303,16 @@ export async function unlockCardsForEntity(entityId: string): Promise<boolean> {
  * RLS par l'utilisateur (annonces, propositions), jamais de la requête.
  */
 export async function resolveCardInstances(instanceIds: string[]) {
-	if (instanceIds.length === 0) {
-		return { data: [] as { instance_id: string; card_id: string }[], error: null };
+	const resolues: { instance_id: string; card_id: string }[] = [];
+	// Par lots : au-delà de 500 identifiants, la fonction rend zéro ligne, sans erreur.
+	for (let i = 0; i < instanceIds.length; i += RESOLVE_BATCH) {
+		const { data, error } = await createServiceRoleClient().rpc('resolve_card_instances', {
+			p_instance_ids: instanceIds.slice(i, i + RESOLVE_BATCH)
+		});
+		if (error) return { data: null, error };
+		resolues.push(...(data ?? []));
 	}
-	return createServiceRoleClient().rpc('resolve_card_instances', {
-		p_instance_ids: instanceIds
-	});
+	return { data: resolues, error: null };
 }
 
 // ============================================================================

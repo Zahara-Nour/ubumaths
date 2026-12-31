@@ -423,6 +423,8 @@
 		deadline={tradeRealtimeStore.confirmationDeadline}
 		myConfirmation={tradeRealtimeStore.myConfirmation}
 		partnerConfirmation={tradeRealtimeStore.partnerConfirmation}
+		partnerCardsReady={tradeRealtimeStore.partnerCardsReady}
+		onReloadCards={() => tradeRealtimeStore.loadPartnerCards()}
 		onConfirm={handleConfirm}
 		onRefuse={handleRefuse}
 	/>

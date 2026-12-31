@@ -49,6 +49,9 @@
 		deadline: Date | null;
 		myConfirmation: boolean;
 		partnerConfirmation: boolean;
+		/** Toutes les cartes offertes par l'autre sont affichées. Faux : confirmation bloquée. */
+		partnerCardsReady: boolean;
+		onReloadCards: () => void;
 		onConfirm: () => void;
 		onRefuse: () => void;
 	}
@@ -60,6 +63,8 @@
 		deadline,
 		myConfirmation,
 		partnerConfirmation,
+		partnerCardsReady,
+		onReloadCards,
 		onConfirm,
 		onRefuse
 	}: Props = $props();
@@ -258,8 +263,14 @@
 								</div>
 							{/each}
 						</div>
-					{:else}
+					{:else if partnerCardsReady}
 						<p class="mb-3 text-sm text-muted-foreground">Aucune carte</p>
+					{/if}
+					{#if !partnerCardsReady}
+						<div class="mb-3 text-sm" role="status">
+							<p class="mb-2">Une carte offerte n'est pas encore affichée.</p>
+							<Button variant="outline" size="sm" onclick={onReloadCards}>Réessayer</Button>
+						</div>
 					{/if}
 
 					<!-- Gidouilles -->
@@ -293,7 +304,10 @@
 					<X class="mr-2 h-4 w-4" />
 					Refuser
 				</Button>
-				<Button onclick={handleConfirm} disabled={myConfirmation || confirming}>
+				<Button
+					onclick={handleConfirm}
+					disabled={myConfirmation || confirming || !partnerCardsReady}
+				>
 					{#if confirming}
 						<Loader2 class="mr-2 h-4 w-4 animate-spin" />
 						Confirmation...

@@ -4,6 +4,7 @@
  *
  * Règle de David (2026-12-31) : un élève ne lit d'un autre que ce qu'un écran utilise.
  *   - camarade actif, ami, demandeur d'amitié : prénom, nom, avatar, rôle ;
+ *   - co-participant d'un tournoi : prénom et rôle seulement ;
  *   - recherche d'amis : même école ET même niveau, sans rendre ni l'un ni l'autre ;
  *   - échange en cours : les cartes que l'AUTRE a mises dans son offre, pas sa collection.
  *
@@ -23,7 +24,7 @@ import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
 
 type Client = SupabaseClient<Database>;
-type Qui = 'moi' | 'camarade' | 'ancien' | 'ami' | 'demandeur' | 'sollicite' | 'inconnu';
+type Qui = 'moi' | 'camarade' | 'ancien' | 'ami' | 'demandeur' | 'sollicite' | 'rival' | 'inconnu';
 
 const COLONNES = ['avatar_url', 'firstname', 'full_name', 'id', 'lastname', 'role'];
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
@@ -98,6 +99,7 @@ describe('fiches entre élèves', () => {
 			ami: null,
 			demandeur: null,
 			sollicite: null,
+			rival: null,
 			inconnu: null
 		};
 		for (const [qui, statut] of Object.entries(adhesions) as [Qui, string | null][]) {
@@ -134,6 +136,30 @@ describe('fiches entre élèves', () => {
 		await amitie('moi', 'ami', 'accepted');
 		await amitie('demandeur', 'moi', 'pending');
 		await amitie('moi', 'sollicite', 'pending');
+
+		const tournoi = await insert('minesweeper_tournaments', {
+			creator_id: enseignant.id,
+			creator_role: 'teacher',
+			scope: 'classes',
+			name: 'zz-tournoi fiches',
+			difficulty: 'beginner',
+			start_date: new Date(Date.now() - 86_400_000).toISOString(),
+			end_date: new Date(Date.now() + 86_400_000).toISOString(),
+			status: 'active'
+		});
+		for (const qui of ['moi', 'rival'] as const) {
+			await insert('minesweeper_tournament_games', {
+				tournament_id: tournoi,
+				student_id: ids[qui],
+				game_number: 1,
+				seed: `tournament-${tournoi}-game-1`,
+				status: 'won',
+				time_seconds: 30,
+				grid_3bv: 20,
+				score: 100,
+				completed_at: new Date().toISOString()
+			});
+		}
 
 		const carte = (cardId: string, usedAt: string | null = null) => ({
 			cardId,
@@ -175,9 +201,9 @@ describe('fiches entre élèves', () => {
 	});
 
 	describe('get_peer_profiles', () => {
-		it('rend soi, camarade actif, ami et demandeur ; ni ancien, ni sollicité, ni inconnu', async () => {
+		it('rend soi, camarade actif, ami, demandeur, rival ; ni ancien, ni sollicité, ni inconnu', async () => {
 			const vus = (await fiches(moi, Object.values(ids))).map((f) => f.id).sort();
-			expect(vus).toEqual([ids.moi, ids.camarade, ids.ami, ids.demandeur].sort());
+			expect(vus).toEqual([ids.moi, ids.camarade, ids.ami, ids.demandeur, ids.rival].sort());
 		});
 
 		it('ne rend que les colonnes d’affichage', async () => {
@@ -187,13 +213,27 @@ describe('fiches entre élèves', () => {
 			expect(fiche.lastname).toBe('Ficheami');
 		});
 
+		/** Sa fiche est rendue quand même : sans elle, une demande envoyée disparaît de l'écran. */
+		it('d’un co-participant de tournoi, le prénom et le rôle seulement', async () => {
+			expect(await fiches(moi, [ids.rival])).toEqual([
+				{
+					id: ids.rival,
+					firstname: 'Zedrival',
+					lastname: null,
+					full_name: null,
+					avatar_url: null,
+					role: 'student'
+				}
+			]);
+		});
+
 		it('la demande d’ami n’ouvre pas la fiche dans l’autre sens', async () => {
 			const demandeur = await createAuthenticatedClient(emails.demandeur);
 			expect(await fiches(demandeur, [ids.moi])).toEqual([]);
 		});
 
 		it('le prof lit tous les élèves', async () => {
-			expect(await fiches(prof, Object.values(ids))).toHaveLength(7);
+			expect(await fiches(prof, Object.values(ids))).toHaveLength(8);
 		});
 
 		it('un visiteur est refusé', async () => {
@@ -210,12 +250,18 @@ describe('fiches entre élèves', () => {
 	describe('search_peer_profiles', () => {
 		it('trouve les élèves lisibles de mon école et de mon niveau, sans moi', async () => {
 			const vus = (await cherche(moi, 'zed')).map((f) => f.id).sort();
-			expect(vus).toEqual([ids.camarade, ids.demandeur].sort());
+			expect(vus).toEqual([ids.camarade, ids.demandeur, ids.rival].sort());
 		});
 
 		it('ne rend que les colonnes d’affichage : ni école, ni niveau', async () => {
 			const [fiche] = await cherche(moi, 'Zedcamarade');
 			expect(Object.keys(fiche).sort()).toEqual(COLONNES);
+		});
+
+		it('un co-participant se trouve par son prénom, jamais par son nom', async () => {
+			expect((await cherche(moi, 'zedrival')).map((f) => f.id)).toEqual([ids.rival]);
+			expect(await cherche(moi, 'ficherival')).toEqual([]);
+			expect((await cherche(moi, 'fichecamarade')).map((f) => f.id)).toEqual([ids.camarade]);
 		});
 
 		it('un « % » est un caractère, pas un joker ; un seul caractère ne cherche rien', async () => {
@@ -249,7 +295,7 @@ describe('fiches entre élèves', () => {
 					.length,
 				recherche: (await pg.query(`select id from search_peer_profiles('zed')`)).rows.length
 			}));
-			expect(vus).toEqual({ direct: [ids.moi], fiches: 4, recherche: 2 });
+			expect(vus).toEqual({ direct: [ids.moi], fiches: 5, recherche: 3 });
 		});
 
 		it('un échange se crée toujours avec un ami, jamais avec un camarade', async () => {

@@ -69,4 +69,15 @@ describe('helpers du marché : RPC réservées au serveur', () => {
 		expect(data).toEqual([]);
 		expect(rpc).not.toHaveBeenCalled();
 	});
+
+	it('resolveCardInstances découpe par 500 : au-delà, la base rendrait zéro ligne', async () => {
+		rpc.mockImplementation(async (_nom: string, args: { p_instance_ids: string[] }) => ({
+			data: args.p_instance_ids.map((id) => ({ instance_id: id, card_id: 'm' })),
+			error: null
+		}));
+		const ids = Array.from({ length: 501 }, (_, i) => `inst-${i}`);
+		const { data } = await resolveCardInstances(ids);
+		expect(rpc).toHaveBeenCalledTimes(2);
+		expect(data).toHaveLength(501);
+	});
 });
