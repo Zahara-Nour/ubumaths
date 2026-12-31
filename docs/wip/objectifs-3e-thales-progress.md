@@ -16,8 +16,8 @@ status: étape 3, écriture des 35 modèles
   `scripts/objectifs/chapitres/3-thales.json` (prêt, seuls refus : modèles non publiés) ; étape 5, retrait des séries.
 - **Outils** (`docs/wip/questions/objectifs-3e-thales/`) : `essai.sh g2 <dossier> <sortie>`, `photos.sh`, `clavier.ts` (saisie en
   majuscules au doigt), `../essai-du-lot.ts`.
-- **En attente de David** : relecture sur `/dev/modeles?statut=draft&noeud=3~cef797b1-4c6f-4796-8a20-8273fc381e9a` ; mise à jour en prod de
-  O5a, O5b, O6a et O6b (`create-questions --mettre-a-jour --publier` sur le dossier `-longueur`), retouchés après la création.
+- **En attente de David** : relecture sur `/dev/modeles?statut=draft&noeud=3~cef797b1-4c6f-4796-8a20-8273fc381e9a` (O5a, O5b, O6a, O6b
+  mis à jour en prod le 2026-12-31).
 - **Pièges** : traits du bloc `associer` faux au verso des flash-cards (V448) → `geste: étiquettes` ; `19889310` (graphique et Thalès, point 3-037) sert au chapitre des fonctions linéaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-3e-thales`, `feat/objectifs-3e-thales-ecriture`.
 
