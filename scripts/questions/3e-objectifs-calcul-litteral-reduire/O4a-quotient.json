@@ -1,0 +1,139 @@
+{
+	"id": "12173330-6f3c-40d4-94b9-1830acae1f5d",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "3-012"
+	},
+	"title": "Simplifier un quotient avec des lettres : cas 1 (3e)",
+	"description": "La lettre reste au numérateur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Simplifie le plus possible ($x$ ne vaut pas $0$).\n\n$$\\dfrac{ {{p}}x^2 }{ {{q}}x }=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				},
+				{
+					"name": "p",
+					"expression": "eval:g*m"
+				},
+				{
+					"name": "q",
+					"expression": "eval:g*n"
+				}
+			],
+			"conditions": ["gcd(m,n) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{m}}x }{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{m}}x^2 }{ {{n}} }",
+							"label": "Lettre non simplifiée",
+							"message": "La lettre aussi se simplifie : elle est au numérateur et au dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{m}} }{ {{n}} }",
+							"label": "Lettre disparue",
+							"message": "Il y a deux facteurs $x$ en haut et un seul en bas."
+						},
+						{
+							"answer": "\\frac{ {{n}}x }{ {{m}} }",
+							"label": "Quotient inversé",
+							"message": "Le quotient est inversé : ce qui est au dénominateur y reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{p}} }{ {{q}} }=\\dfrac{ {{g}}\\times{{m}} }{ {{g}}\\times{{n}} }$ : on simplifie par ${{g}}$.",
+					"Pour les lettres : $x^2=x\\times x$, on simplifie une fois par $x$.",
+					"Le résultat est $\\dfrac{ {{m}}x }{ {{n}} }$."
+				]
+			},
+			"hint": "Écris le numérateur et le dénominateur comme des produits, puis cherche les facteurs communs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"m": "4",
+				"n": "3",
+				"p": "8",
+				"q": "6"
+			},
+			"answers": ["\\frac{ 4x }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lettre non simplifiée",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"m": "4",
+				"n": "3",
+				"p": "8",
+				"q": "6"
+			},
+			"answers": ["\\frac{ 4x^2 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre aussi se simplifie : elle est au numérateur et au dénominateur."
+			}
+		},
+		{
+			"description": "Lettre disparue",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"m": "4",
+				"n": "3",
+				"p": "8",
+				"q": "6"
+			},
+			"answers": ["\\frac{ 4 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux facteurs $x$ en haut et un seul en bas."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"m": "4",
+				"n": "3",
+				"p": "8",
+				"q": "6"
+			},
+			"answers": ["\\frac{ 3x }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est inversé : ce qui est au dénominateur y reste."
+			}
+		}
+	]
+}

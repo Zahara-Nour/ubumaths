@@ -1,0 +1,32 @@
+0a470416-e296-4f2b-b11d-dee7150ebc7a|Bloc personnalisé
+0b8bc905-fda6-4bec-8801-b91926edbe2c|Exprimer une grandeur en fonction d'une autre : cas 1
+15bffb49-d09b-4c3f-9bb2-635ab3ced0e0|Écrire une égalité f(a) = b à partir d'une phrase
+15dd2a0f-2dc0-45af-974e-e58af07f468a|Programme de calcul et lettre
+21340b60-5820-4c9e-bdff-b68d1e2af3fa|Méthode : calculer une image, les étapes
+2c7c2bc1-7130-4aa5-8591-4e80c0b1621b|Méthode : écrire une formule à partir d'une situation
+354e327c-df84-4361-ac80-26483b08f1f7|Méthode : lire une image ou des antécédents sur une courbe (3e)
+4aaa75c0-835b-43c4-bd19-19b03fba0fcd|Calculer des images puis placer les points de la courbe
+4b80957a-8746-4b64-8c9c-99786a6c5e06|Lire les antécédents d'un nombre sur une courbe : cas 1
+4bada881-3358-4e4c-ab5f-34b26c4150aa|Résoudre un problème avec une fonction : cas 1
+4e2defd2-ad85-444a-8338-52319feee2a9|Problème : hauteur d'une balle lue sur sa courbe
+5d405174-a7d2-4674-8be5-cac34ed740b7|Traduire un programme de calcul par une fonction : cas 2
+6897aa8b-6685-4a6a-95ff-25c155e1578d|Traduire f(a) = b avec image et antécédent
+6bbd1e37-5759-4893-9c6d-c1371fdeceb4|Calculer une image avec la formule d'une fonction : cas 2
+7948c26b-4806-497e-95da-20d5b2bbda32|Traduire un programme de calcul par une fonction : cas 1
+8b0c4cbd-11a5-4192-92f1-f6c1b8936169|Exprimer une grandeur en fonction d'une autre : cas 2
+a03dec0a-c449-4656-a96e-95c427f24bf2|Lire une image sur une courbe : cas 2
+a399d3c0-26fe-492f-9f35-f45affd29de6|Lire une image sur une courbe : cas 1
+b0e71751-4f5f-4e46-ab0b-a5e9c82d2ada|Calculer une image avec la formule d'une fonction : cas 1
+b723a630-4461-463b-ab17-687dd81188a4|Bloc personnalisé qui calcule une image
+b941b068-7ceb-466d-b520-783ed89ef4a2|Repérer les points de la courbe d'une fonction : cas 1
+c2882548-63e1-4529-8b04-00f7f5bf2835|Lire les antécédents d'un nombre sur une courbe : cas 2
+c519d0b8-a9bb-46a6-8a50-811b1079cbee|Méthode : lire une image ou des antécédents dans un tableau de valeurs
+c94c0a9d-e904-4c0e-9476-fc6fb3ea554e|Méthode : image ou antécédent, quel calcul ?
+cb545bd7-befe-4bec-94f2-1fe37328b73b|Produire une formule
+cf57d03f-9643-44ef-98bc-10d49a8597af|Exprimer une grandeur en fonction d'une autre : cas 3
+d7283f95-3122-4f6c-81f4-fddacc9de099|Interpréter la courbe d'une situation : cas 1
+e5ef7fc4-adf1-449d-91cd-d375d6eeb271|Calculer l'antécédent d'un nombre : formule avec parenthèses
+e75e03f3-2c1d-4405-a772-24ca601cab18|Méthode : traduire un programme de calcul
+ee6c678b-73b2-4f78-bbd7-8d9e8d7ac15c|Interpréter la courbe d'une situation : cas 2
+f12528c8-429e-40ed-9e8f-4eceef11e15d|Calculer l'antécédent d'un nombre : fonction affine
+f287422e-eff1-4942-a380-60efd957c076|Problème : aire d'un rectangle de périmètre fixé

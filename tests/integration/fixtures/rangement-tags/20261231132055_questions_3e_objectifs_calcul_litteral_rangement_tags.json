@@ -1,0 +1,394 @@
+{
+	"migration": "supabase/migrations/20261231132055_questions_3e_objectifs_calcul_litteral_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "a049e974-d5b7-4ebe-9f45-362d839da9c7",
+			"title": "Reconnaître les produits (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O1-somme-ou-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "6c4e33f2-106f-4165-849d-db3cb185fbfd",
+			"title": "Réduire un produit : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O2a-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": ["3-012"]
+		},
+		{
+			"id": "6a91b4de-743c-4f42-bd71-cf096f5033bb",
+			"title": "Réduire un produit : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O2b-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": ["3-012"]
+		},
+		{
+			"id": "94bec0a3-0566-453e-92f3-43beca2d9baa",
+			"title": "Réduire un produit : cas 3 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O2c-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": ["3-012"]
+		},
+		{
+			"id": "e8952345-8c64-48d0-a804-c5c1678eed7a",
+			"title": "Réduire une somme : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O3a-somme.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": []
+		},
+		{
+			"id": "57e0ec53-87b2-46a1-a3f0-fd1283d04d0f",
+			"title": "Réduire une somme : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O3b-somme.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": []
+		},
+		{
+			"id": "12173330-6f3c-40d4-94b9-1830acae1f5d",
+			"title": "Simplifier un quotient avec des lettres : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O4a-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": ["3-012"]
+		},
+		{
+			"id": "33734ead-8628-4b7d-966f-e1becbe5bad9",
+			"title": "Simplifier un quotient avec des lettres : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O4b-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": ["3-012"]
+		},
+		{
+			"id": "afbcb7aa-7a53-4f89-ab8e-54c87d65b707",
+			"title": "Simplifier un quotient avec des lettres : cas 3 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O4c-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": ["3-012"]
+		},
+		{
+			"id": "b85111a3-02d8-43d4-96d3-d39aa6537fa8",
+			"title": "Écrire l'opposé d'une expression sans parenthèses (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O5-oppose.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "opposé d'une expression",
+			"points": ["3-011"]
+		},
+		{
+			"id": "426b2d89-0eb7-4963-be89-44bd70c25f4a",
+			"title": "Supprimer les parenthèses, puis réduire : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O6a-parentheses.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "opposé d'une expression",
+			"points": ["3-011"]
+		},
+		{
+			"id": "ba108b48-e395-49c5-922e-550eef36c567",
+			"title": "Supprimer les parenthèses, puis réduire : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-reduire/O6b-parentheses.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "opposé d'une expression",
+			"points": ["3-011"]
+		},
+		{
+			"id": "1604f0cc-bf6f-49c6-97b2-b23b311c9991",
+			"title": "Développer et réduire une expression : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-developper/O10a-terme-et-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["3-013"]
+		},
+		{
+			"id": "f9c422a0-2c9e-43a6-ac56-623d2135ec4c",
+			"title": "Développer et réduire une expression : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-developper/O10b-moins-devant-un-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["3-013"]
+		},
+		{
+			"id": "db7a7d28-6168-48ea-a16d-64197ca845c2",
+			"title": "Développer et réduire une expression : cas 3 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-developper/O10c-deux-identites.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-016"]
+		},
+		{
+			"id": "a6f804a2-4031-4883-bb8a-cb8173b1d529",
+			"title": "Développer un produit de deux parenthèses : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-developper/O7a-double-distributivite.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["3-013"]
+		},
+		{
+			"id": "21b0c462-1180-4f14-a58c-de809cbf86f6",
+			"title": "Développer un produit de deux parenthèses : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-developper/O7b-double-distributivite.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["3-013"]
+		},
+		{
+			"id": "ee753fc2-4646-46b1-95c9-c4ffbe1425e7",
+			"title": "Développer le carré d'une somme ou d'une différence : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-developper/O8a-carre.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-016"]
+		},
+		{
+			"id": "35ca45da-bdf3-4786-93f0-0964d25f8020",
+			"title": "Développer le carré d'une somme ou d'une différence : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-developper/O8b-carre.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-016"]
+		},
+		{
+			"id": "bad53056-5885-4c1e-aec1-58488b9d0cf0",
+			"title": "Développer le produit d'une somme par une différence (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-developper/O9-somme-par-difference.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-016"]
+		},
+		{
+			"id": "e4ca8d79-e4c3-458f-b25a-4586ba409826",
+			"title": "Factoriser avec un facteur commun : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-factoriser/O11a-facteur-commun.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["3-054"]
+		},
+		{
+			"id": "02eaf144-0412-42fd-9c52-d157c8da24cf",
+			"title": "Factoriser avec un facteur commun : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-factoriser/O11b-facteur-commun.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["3-054"]
+		},
+		{
+			"id": "f23ab9b6-506a-48d1-83ab-a18f6f4e20ec",
+			"title": "Factoriser avec un facteur commun : cas 3 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-factoriser/O11c-facteur-commun.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["3-054"]
+		},
+		{
+			"id": "97e464d9-089f-4491-9347-fb987a1ed5f9",
+			"title": "Factoriser avec un facteur commun : cas 4 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-factoriser/O11d-facteur-commun.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["3-054"]
+		},
+		{
+			"id": "269ee4a8-ed1b-4216-9e07-e04a1a6acfe0",
+			"title": "Factoriser avec un facteur commun : cas 5 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-factoriser/O11e-facteur-commun.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["3-054"]
+		},
+		{
+			"id": "24fafbb2-05b2-4f4d-ba81-6bf314647be9",
+			"title": "Factoriser une différence de deux carrés (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-factoriser/O12-difference-de-deux-carres.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-058"]
+		},
+		{
+			"id": "0d8ed2d2-2861-4b56-97af-967cb6eb2a68",
+			"title": "Factoriser avec le carré d'une somme ou d'une différence (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-factoriser/O13a-carre.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-058"]
+		},
+		{
+			"id": "011ca7ed-6abe-412f-b515-364fc7ada0cb",
+			"title": "Reconnaître le carré d'une somme ou d'une différence (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-factoriser/O13b-reconnaitre-un-carre.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-058"]
+		},
+		{
+			"id": "e9df6d70-95b2-45d4-8088-5830b4a34591",
+			"title": "Choisir l'écriture la plus pratique : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-utiliser/O15a-ecriture-pratique.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "06b17430-d523-4563-b5e3-743b5c934d0c",
+			"title": "Choisir l'écriture la plus pratique : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-utiliser/O15b-ecriture-pratique.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "ba7aa319-979d-4a27-ac33-5e9d3f9c5d9e",
+			"title": "Choisir l'écriture la plus pratique : cas 3 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-utiliser/O15c-ecriture-pratique.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "7f9ee7cd-aa50-48d6-ac2a-dba02eb9a968",
+			"title": "Calculer sans calculatrice avec une identité remarquable : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-utiliser/O16a-carre.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-016"]
+		},
+		{
+			"id": "844cada9-8f8f-4a06-b137-618d37074aa5",
+			"title": "Calculer sans calculatrice avec une identité remarquable : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-utiliser/O16b-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-016"]
+		},
+		{
+			"id": "b4a7450f-2be9-46ba-ade5-c78656475ba2",
+			"title": "Calculer sans calculatrice avec une identité remarquable : cas 3 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-utiliser/O16c-difference-de-carres.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-058"]
+		},
+		{
+			"id": "a203fcc3-f70b-49c3-bc8a-68c69204de0d",
+			"title": "Exprimer une aire en fonction de x : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-utiliser/O17a-rectangle-moins-carre.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["3-013"]
+		},
+		{
+			"id": "ebd443be-10cd-4c61-9c71-4cae13309b81",
+			"title": "Exprimer une aire en fonction de x : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-utiliser/O17b-carre-dans-un-carre.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-058"]
+		},
+		{
+			"id": "fe3a4e60-6557-4d30-97d9-974e825f51ec",
+			"title": "Trouver la valeur d'une variable à la fin d'un programme : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-variables/O19a-deux-variables.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "variables et affectation",
+			"points": ["3-047"]
+		},
+		{
+			"id": "44379a34-bfb6-4f86-870d-50a6599881d1",
+			"title": "Trouver la valeur d'une variable à la fin d'un programme : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-variables/O19b-boucle.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "variables et affectation",
+			"points": ["3-047"]
+		},
+		{
+			"id": "5cbac4c0-e94c-4603-bc80-b2bcf6b89430",
+			"title": "Trouver la valeur d'une variable à la fin d'un programme : cas 3 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-variables/O19c-echange.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "variables et affectation",
+			"points": ["3-047"]
+		},
+		{
+			"id": "b78f3687-b974-4994-b833-a03471b64253",
+			"title": "Écrire en fonction de x le résultat d'un programme : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-variables/O20a-une-variable.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "variables et affectation",
+			"points": ["3-047"]
+		},
+		{
+			"id": "35cb5f63-c7c1-44ae-9dfb-b14c8524ded2",
+			"title": "Écrire en fonction de x le résultat d'un programme : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-variables/O20b-deux-variables.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "variables et affectation",
+			"points": ["3-047"]
+		},
+		{
+			"id": "7a5d1584-ef62-4352-ab8a-df8ae3b3c43a",
+			"title": "Écrire un programme avec deux variables : cas 1 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-variables/O21a-produit.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "variables et affectation",
+			"points": ["3-047"]
+		},
+		{
+			"id": "64ac6ad1-2214-4aed-9573-4698595eb3cb",
+			"title": "Écrire un programme avec deux variables : cas 2 (3e)",
+			"fichier": "3e-objectifs-calcul-litteral-variables/O21b-deux-tirelires.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "variables et affectation",
+			"points": ["3-047"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,177 @@
+{
+	"id": "b78f3687-b974-4994-b833-a03471b64253",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "3-047"
+	},
+	"title": "Écrire en fonction de x le résultat d'un programme : cas 1 (3e)",
+	"description": "Une variable modifiée trois fois.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [y v] à ((x) + ({{a}}))\nmettre [y v] à ((y) * (y))\nmettre [y v] à ((y) - ({{b}}))\n```\n\nÉcris la valeur finale de $y$ sous forme développée et réduite.\n\n$$y=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a^2 != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "x^2+{{eval:2*a}}x{{eval:a^2-b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "x^2{{eval:a^2-b;+}}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit."
+						},
+						{
+							"answer": "x^2+{{eval:2*a}}x+{{eval:a^2}}",
+							"label": "Dernière instruction oubliée",
+							"message": "La dernière instruction change encore la valeur de $y$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après la première instruction, $y=x+{{a}}$. Après la deuxième, $y=(x+{{a}})^2$.",
+					"$(x+{{a}})^2=x^2+{{eval:2*a}}x+{{eval:a^2}}$.",
+					"On soustrait ${{b}}$ : $y=x^2+{{eval:2*a}}x{{eval:a^2-b;+}}$."
+				]
+			},
+			"hint": "Écris, après chaque instruction, ce que contient la variable en fonction de $x$."
+		},
+		{
+			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [y v] à ((x) - ({{a}}))\nmettre [y v] à ((y) * (y))\nmettre [y v] à ((y) - ({{b}}))\n```\n\nÉcris la valeur finale de $y$ sous forme développée et réduite.\n\n$$y=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a^2 != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "x^2-{{eval:2*a}}x{{eval:a^2-b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "x^2{{eval:a^2-b;+}}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit."
+						},
+						{
+							"answer": "x^2-{{eval:2*a}}x+{{eval:a^2}}",
+							"label": "Dernière instruction oubliée",
+							"message": "La dernière instruction change encore la valeur de $y$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après la première instruction, $y=x-{{a}}$. Après la deuxième, $y=(x-{{a}})^2$.",
+					"$(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}$.",
+					"On soustrait ${{b}}$ : $y=x^2-{{eval:2*a}}x{{eval:a^2-b;+}}$."
+				]
+			},
+			"hint": "Écris, après chaque instruction, ce que contient la variable en fonction de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["x^2+8x+11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["x^2+11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit."
+			}
+		},
+		{
+			"description": "Dernière instruction oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["x^2+8x+16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière instruction change encore la valeur de $y$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["x^2-8x+11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["x^2+11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit."
+			}
+		},
+		{
+			"description": "Dernière instruction oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["x^2-8x+16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière instruction change encore la valeur de $y$."
+			}
+		}
+	]
+}

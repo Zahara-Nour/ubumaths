@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, entrée « Sauvegarde » au menu admin mergée (#4949)._
+_Mis à jour le 2026-12-31, page « Sauvegarde des banques » réorganisée (#4957)._
 
 - **État** : lot A mergé (#4907). Lot B1 mergé (#4940) : sauvegarde chiffrée chaque nuit, ménage
   strict à 30 jours, répétition de restauration par semaine dans la pile de test fermée au réseau.
-  Entrée « Sauvegarde » au menu admin mergée (#4949), en prod au prochain `deploy:prod`.
+  Entrée « Sauvegarde » au menu admin (#4949) et page réorganisée en deux cartes, « Sauvegarde des
+  banques » (#4957) : mergées, en prod au prochain `deploy:prod`. Pas vérifié : une vraie
+  restauration depuis la page réorganisée. À trancher : aperçu avant restauration des exercices.
   Lot B2 pas commencé. Mot de passe rangé dans le trousseau (2026-12-31). Pas encore vu : une vraie nuit lancée par launchd (trousseau ouvert à 2 h ?) : lire le premier `pnpm nuit`.
 - **Prochaine action** : lot B2, la commande de restauration réelle et la fiche « piratage »
   (phase 0 validée). Il faut un second projet Supabase vide, que David seul peut créer.
@@ -177,3 +179,8 @@ David le jour même, journal créé à sa demande le 2026-12-24.
 - 2026-12-31 — Mot de passe du chiffrement rangé par David dans le trousseau du Mac mini (élément
   vérifié présent, contenu non lu).
 - 2026-12-31 — David ne trouve pas la page dans l'administration : elle n'a jamais eu d'entrée au menu. Entrée « Sauvegarde » ajoutée au menu admin (`dashboard-nav.ts`), vue à l'écran ; en prod au prochain `deploy:prod`.
+- 2026-12-31 — David : le titre « Backup & Restauration des Corvées » ne dit pas ce que fait la page.
+  Page réorganisée (validé par David) : titre « Sauvegarde des banques », deux cartes de même forme
+  (`ExerciseBankBackup`, `QuestionBankBackup`), tuiles et bouton « Actualiser » retirés, JSON et SQL
+  en « autres formats », libellés en français courant, bilan en phrases. Zone de dépôt remplacée
+  par un bouton. Non fait, à trancher : aperçu avant restauration pour les exercices (route à créer).

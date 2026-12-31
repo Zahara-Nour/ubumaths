@@ -8,14 +8,16 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées ; étape 3 : les 41 modèles neufs sont écrits et essayés en base locale, dans
-  `scripts/questions/3e-objectifs-puissances-{exposants,calculer,notation,problemes}/` (10, 11, 11, 9).
-- **Prochaine action** : PR des modèles, puis David crée les brouillons en prod (`create-questions.ts --dir … --publier`,
-  un dossier à la fois), puis migration de rangement et relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant le merge.
+- **État** : étapes 1 et 2 validées ; étape 3 : les 41 modèles neufs sont en brouillon en prod et rangés (#4951, #4954,
+  migration `20261231132054` appliquée le 2026-12-31, 41/41 contrôlés en base).
+- **Prochaine action** : après la relecture, corriger s'il le faut (JSON, puis `create-questions --mettre-a-jour` par David),
+  simuler `publier-lot.ts` pour chacun des quatre dossiers `scripts/questions/3e-objectifs-puissances-*`, David publie ;
+  ensuite étape 4 (fichier des objectifs, généré depuis les paquets ci-dessous).
+- **En attente de David** : la relecture des 41 brouillons dans `/dev/modeles` (points 3-004, 3-005, 3-052, 3-006, 3-007 ;
+  objectif 11 sans point : recherche par titre « Calculer une expression avec des puissances »).
 - **Pièges** : plusieurs modèles servent aussi en 4e, en 2de et en 1re générale (`78029184`, `2e9b26b0`, `bb9cff7b`,
   `15368b02`, `58e55361`…) : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, branche `feat/objectifs-3e-puissances`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-puissances`, retiré après #4954 ; en rouvrir un pour la suite.
 
 Démarche : skill `/objectifs-chapitre`.
 
@@ -196,5 +198,7 @@ Sans `3` dans leurs niveaux : `9530b38d`, `c3f8e006` (2de).
 - Scripts : `docs/wip/questions/objectifs-3e-puissances/g1.py` à `g4.py`. Une fois les `id` écrits dans les JSON,
   corriger le JSON, ne plus relancer les scripts.
 - Espace insécable devant « : » partout (fonction `insecable` de `commun.py`) : sinon il passe seul à la ligne sur téléphone.
+- Rangement : O10 sur « produit de puissances » (3-005), comme son voisin publié `78029184` ; O11 sur la notion
+  « Puissances : calculs », sans point ; O9 sur « quotient » (3-052), O16 en 3-006, O17 en 3-007 (un seul point par modèle).
 - La forme demandée est dite quand elle est exigée (« Écris le résultat sans puissance », « (nombre entier) »,
   « en notation scientifique »). Une forme différente mais égale est signalée comme telle, pas comptée fausse.

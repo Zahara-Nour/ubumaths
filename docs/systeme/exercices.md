@@ -195,8 +195,8 @@ ou sans solution.
 
 ![La page publique d'un exercice sur téléphone : curseur des niveaux de guidage, énoncé, « Afficher la solution »](images/exercice-public.webp)
 
-**L'admin** — page « Backup & Restauration des Corvées » : sauvegarder tous les exercices, privés du
-prof compris (avec toutes leurs versions) et les restaurer.
+**L'admin** — menu « Sauvegarde », page « Sauvegarde des banques », carte « Exercices » : sauvegarder
+tous les exercices, privés du prof compris (avec toutes leurs versions) et les restaurer.
 
 ### Les décisions et pourquoi
 

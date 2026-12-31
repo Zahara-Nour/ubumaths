@@ -1,0 +1,139 @@
+{
+	"id": "33734ead-8628-4b7d-966f-e1becbe5bad9",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "3-012"
+	},
+	"title": "Simplifier un quotient avec des lettres : cas 2 (3e)",
+	"description": "La lettre reste au dénominateur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Simplifie le plus possible ($x$ ne vaut pas $0$).\n\n$$\\dfrac{ {{p}}x }{ {{q}}x^2 }=?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				},
+				{
+					"name": "p",
+					"expression": "eval:g*m"
+				},
+				{
+					"name": "q",
+					"expression": "eval:g*n"
+				}
+			],
+			"conditions": ["gcd(m,n) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{m}} }{ {{n}}x }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{m}}x }{ {{n}} }",
+							"label": "Lettre au numérateur",
+							"message": "Il y a plus de facteurs $x$ en bas qu'en haut : où reste-t-il un $x$ ?"
+						},
+						{
+							"answer": "\\frac{ {{m}} }{ {{n}} }",
+							"label": "Lettre disparue",
+							"message": "Il y a deux facteurs $x$ en bas et un seul en haut."
+						},
+						{
+							"answer": "\\frac{ {{n}}x }{ {{m}} }",
+							"label": "Quotient inversé",
+							"message": "Le quotient est inversé : ce qui est au dénominateur y reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{p}} }{ {{q}} }=\\dfrac{ {{g}}\\times{{m}} }{ {{g}}\\times{{n}} }$ : on simplifie par ${{g}}$.",
+					"Pour les lettres : $x^2=x\\times x$, on simplifie une fois par $x$.",
+					"Le résultat est $\\dfrac{ {{m}} }{ {{n}}x }$."
+				]
+			},
+			"hint": "Écris le numérateur et le dénominateur comme des produits, puis cherche les facteurs communs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "5",
+				"m": "3",
+				"n": "2",
+				"p": "15",
+				"q": "10"
+			},
+			"answers": ["\\frac{ 3 }{ 2x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lettre au numérateur",
+			"variationIndex": 0,
+			"variables": {
+				"g": "5",
+				"m": "3",
+				"n": "2",
+				"p": "15",
+				"q": "10"
+			},
+			"answers": ["\\frac{ 3x }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a plus de facteurs $x$ en bas qu'en haut : où reste-t-il un $x$ ?"
+			}
+		},
+		{
+			"description": "Lettre disparue",
+			"variationIndex": 0,
+			"variables": {
+				"g": "5",
+				"m": "3",
+				"n": "2",
+				"p": "15",
+				"q": "10"
+			},
+			"answers": ["\\frac{ 3 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux facteurs $x$ en bas et un seul en haut."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "5",
+				"m": "3",
+				"n": "2",
+				"p": "15",
+				"q": "10"
+			},
+			"answers": ["\\frac{ 2x }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est inversé : ce qui est au dénominateur y reste."
+			}
+		}
+	]
+}

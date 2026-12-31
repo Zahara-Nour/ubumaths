@@ -10,14 +10,18 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : lot réservé, relevé en prod fait, liste de 21 objectifs validée (étape 1), paquets des quatre groupes validés (étape 2), 16 modèles neufs écrits
-  (`docs/wip/questions/objectifs-3e-fractions/lot.py` → `scripts/questions/3e-objectifs-fractions-*`), simulation verte.
-- **Prochaine action** : merger la PR des 16 modèles (joués en base locale et vus à l'écran, 39 variations sur 39), puis David crée les brouillons en prod.
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 validées ; étape 3 : 16 modèles neufs en brouillon en prod (#4948), rangés et tagués par la migration
+  `20261231132010` (#4956, appliquée et vérifiée le 2026-12-31).
+- **Prochaine action** : après la relecture, simuler `scripts/questions/publier-lot.ts` sur les quatre dossiers `scripts/questions/3e-objectifs-fractions-*`,
+  que David publie ; puis étape 4 (`scripts/objectifs/chapitres/3-fractions.json`, section « Les exercices » à proposer).
+- **En attente de David** : relire les 16 brouillons (aucun autre brouillon mêlé) :
+  - divisibilité (1) : `https://www.chiph.re/dev/modeles?statut=draft&noeud=3~0437884a-1089-4db7-8d0e-135585b00995`
+  - écritures et comparaison (4) : `https://www.chiph.re/dev/modeles?statut=draft&noeud=3~df0b929e-ea8b-4f76-a7e3-8c19c7886184`
+  - calculs et problèmes (11) : `https://www.chiph.re/dev/modeles?statut=draft&noeud=3~20b2daba-a64f-4020-96a7-8b13cad55139`
 - **Pièges** : les calculs (n° 11 à 15) sont un automatisme du BO de 3e sans point de 3e ; leurs modèles sont classés
   en 4e et en 5e, à dire au moment des paquets. Modèles partagés : ne pas les découper sur place. `create-questions.ts --mettre-a-jour` ignore la
   consigne d'exercice (`exercise_instruction`) : un brouillon dont la consigne change ne la reçoit pas.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-fractions`, branche `feat/objectifs-3e-fractions`.
+- **Worktree** : aucun (retiré après #4956) ; en rouvrir un pour l'étape 4, branche `feat/objectifs-3e-fractions-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 

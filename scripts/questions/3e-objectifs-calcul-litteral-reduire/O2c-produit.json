@@ -1,0 +1,108 @@
+{
+	"id": "94bec0a3-0566-453e-92f3-43beca2d9baa",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "3-012"
+	},
+	"title": "Réduire un produit : cas 3 (3e)",
+	"description": "Carré d'un produit.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Réduis.",
+	"variations": [
+		{
+			"statement": "$$(-{{a}}x)^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}x^2",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:a^2}}x^2",
+							"label": "Erreur de signe",
+							"message": "Un nombre multiplié par lui-même donne un résultat positif."
+						},
+						{
+							"answer": "{{a}}x^2",
+							"label": "Coefficient non élevé au carré",
+							"message": "Le carré porte sur toute la parenthèse, nombre compris."
+						},
+						{
+							"answer": "-{{eval:2*a}}x",
+							"label": "Double au lieu du carré",
+							"message": "Élever au carré, c'est multiplier par lui-même, pas doubler."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-{{a}}x)^2=(-{{a}}x)\\times(-{{a}}x)$.",
+					"Les nombres : $(-{{a}})\\times(-{{a}})={{eval:a^2}}$. Les lettres : $x\\times x=x^2$.",
+					"Le résultat est ${{eval:a^2}}x^2$."
+				]
+			},
+			"hint": "Écris le carré comme un produit de deux facteurs égaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["9x^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-9x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre multiplié par lui-même donne un résultat positif."
+			}
+		},
+		{
+			"description": "Coefficient non élevé au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte sur toute la parenthèse, nombre compris."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-6x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élever au carré, c'est multiplier par lui-même, pas doubler."
+			}
+		}
+	]
+}

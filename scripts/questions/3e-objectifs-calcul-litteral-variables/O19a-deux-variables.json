@@ -1,0 +1,239 @@
+{
+	"id": "fe3a4e60-6557-4d30-97d9-974e825f51ec",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "3-047"
+	},
+	"title": "Trouver la valeur d'une variable à la fin d'un programme : cas 1 (3e)",
+	"description": "Deux variables modifiées l'une après l'autre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nmettre [a v] à ({{n}})\nmettre [b v] à ({{m}})\nmettre [a v] à ((a) + (b))\nmettre [b v] à ((a) * ({{k}}))\n```\n\nÀ la fin du programme, $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..12"
+				},
+				{
+					"name": "m",
+					"expression": "2..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["k*n != m", "n != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Valeur du départ",
+							"message": "La valeur de cette variable a changé pendant le programme."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k*(n+m)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*n}}",
+							"label": "Ancienne valeur utilisée",
+							"message": "Quand on calcule cette variable, l'autre a déjà changé : utilise sa nouvelle valeur."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Valeur du départ",
+							"message": "La valeur de cette variable a changé pendant le programme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, $a={{n}}$ et $b={{m}}$.",
+					"Puis $a$ prend la valeur ${{n}}+{{m}}={{eval:n+m}}$.",
+					"Enfin $b$ prend la valeur ${{eval:n+m}}\\times{{k}}={{eval:k*(n+m)}}$."
+				]
+			},
+			"hint": "Suis le programme ligne par ligne, et note la valeur de chaque variable après chaque instruction."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nmettre [a v] à ({{n}})\nmettre [b v] à ({{m}})\nmettre [b v] à ((a) + (b))\nmettre [a v] à ((b) - ({{k}}))\n```\n\nÀ la fin du programme, $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..12"
+				},
+				{
+					"name": "m",
+					"expression": "2..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["m != k", "m-k != n", "n != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+m-k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m-k}}",
+							"label": "Ancienne valeur utilisée",
+							"message": "Quand on calcule cette variable, l'autre a déjà changé : utilise sa nouvelle valeur."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Valeur du départ",
+							"message": "La valeur de cette variable a changé pendant le programme."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:n+m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Valeur du départ",
+							"message": "La valeur de cette variable a changé pendant le programme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, $a={{n}}$ et $b={{m}}$.",
+					"Puis $b$ prend la valeur ${{n}}+{{m}}={{eval:n+m}}$.",
+					"Enfin $a$ prend la valeur ${{eval:n+m}}-{{k}}={{eval:n+m-k}}$."
+				]
+			},
+			"hint": "Suis le programme ligne par ligne, et note la valeur de chaque variable après chaque instruction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["7", "14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur du départ",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["4", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur de cette variable a changé pendant le programme."
+			}
+		},
+		{
+			"description": "Ancienne valeur utilisée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["7", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on calcule cette variable, l'autre a déjà changé : utilise sa nouvelle valeur."
+			}
+		},
+		{
+			"description": "Valeur du départ",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["7", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur de cette variable a changé pendant le programme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "7",
+				"k": "3"
+			},
+			"answers": ["9", "12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ancienne valeur utilisée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "7",
+				"k": "3"
+			},
+			"answers": ["4", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on calcule cette variable, l'autre a déjà changé : utilise sa nouvelle valeur."
+			}
+		},
+		{
+			"description": "Valeur du départ",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "7",
+				"k": "3"
+			},
+			"answers": ["5", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur de cette variable a changé pendant le programme."
+			}
+		},
+		{
+			"description": "Valeur du départ",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "7",
+				"k": "3"
+			},
+			"answers": ["9", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur de cette variable a changé pendant le programme."
+			}
+		}
+	]
+}
