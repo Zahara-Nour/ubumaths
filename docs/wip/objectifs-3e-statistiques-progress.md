@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résumer une série : médiane et quartiles » (3e)
 date: 2026-12-31
-status: étapes 1 et 2 validées, étape 3 — 26 modèles mergés, brouillons à créer
+status: étapes 1 et 2 validées, étape 3 — 26 brouillons en prod, rangement puis relecture
 ---
 
 # Objectifs du chapitre « Résumer une série : médiane et quartiles » (3e)
@@ -10,12 +10,11 @@ status: étapes 1 et 2 validées, étape 3 — 26 modèles mergés, brouillons �
 
 _Mis à jour le 2026-12-31._
 
-- **État** : 11 objectifs et paquets validés. Les 26 modèles sont mergés (#4952), rien en prod. Essayés en local : 26/26
-  jugés juste, 65 variations sur 68 vues à l'écran (les 3 autres ont le même habillage), aucun débordement.
-- **Prochaine action** : après les brouillons, commiter les ids écrits dans les JSON, migration de rangement, relecture
-  dans `/dev/modeles`, puis étape 4 (fichier des objectifs).
-- **En attente de David** : la création des 26 brouillons en prod (`create-questions.ts --publier`, trois dossiers, depuis
-  le worktree ci-dessous ; simulation verte).
+- **État** : 11 objectifs et paquets validés. Les 26 brouillons sont en prod (2026-12-31), ids dans les JSON. Migration de
+  rangement `20261231134931` écrite : 5 tests verts, 4 rouges sans elle, `security-auditor` sans finding.
+- **Prochaine action** : merger la PR de la migration, `pnpm db:migrate`, puis relecture par David dans `/dev/modeles`.
+  Ensuite publication (David), puis étape 4 (fichier des objectifs).
+- **En attente de David** : rien tant que la migration n'est pas appliquée.
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
 - **Worktree** : `../ubumaths-wt-objectifs-3e-statistiques`, branche `feat/objectifs-3e-statistiques-brouillons`.
