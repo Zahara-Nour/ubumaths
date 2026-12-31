@@ -2,22 +2,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, lot B1 revu et corrigé, PR ouverte._
+_Mis à jour le 2026-12-31, lot B1 mergé (#4940)._
 
-- **État** : lot A mergé (#4907). Lot B1 (sauvegarde de nuit + répétition hebdomadaire) codé, revu
-  (`code-reviewer` et `security-auditor`, tout traité). Essai complet réussi sur la prod en lecture seule, base de test
-  fermée au réseau pendant la répétition (prouvé par une sonde). Lot B2 pas commencé.
-- **Prochaine action** : PR de B1 ouverte, la merger dès la CI verte (`pnpm pr:merger`), puis poser
-  la question (1). Puis B2 (commande de restauration réelle + fiche « piratage »), phase 0 validée.
+- **État** : lot A mergé (#4907). Lot B1 mergé (#4940) : sauvegarde chiffrée chaque nuit, ménage
+  strict à 30 jours, répétition de restauration par semaine dans la pile de test fermée au réseau.
+  Lot B2 pas commencé. Pas encore vu : une vraie nuit lancée par launchd.
+- **Prochaine action** : lot B2, la commande de restauration réelle et la fiche « piratage »
+  (phase 0 validée). Il faut un second projet Supabase vide, que David seul peut créer.
 - **En attente de David** : (1) trois essais de la nuit du 2026-12-31 ont restauré les vraies
   données dans la base de test avant qu'elle soit fermée au réseau : l'inscrire ou non comme
-  incident (critères : `docs/systeme/conformite/violation-de-donnees.md`). (2) Après le merge :
-  ranger le mot de passe dans le trousseau
-  (`security add-generic-password -a chiphre -s chiphre-sauvegarde -w`, 16 caractères au moins).
+  incident (critères : `docs/systeme/conformite/violation-de-donnees.md`). (2) Ranger le mot de
+  passe dans le trousseau, sinon la nuit signale une panne :
+  `security add-generic-password -a chiphre -s chiphre-sauvegarde -w` (16 caractères au moins).
+  (3) Créer le second projet Supabase vide pour B2.
 - **Pièges en cours** : `--essai` lit la base locale ; `--essai --prod` lit les vraies données,
   seulement pour une raison dite à David. La politique v1.15 n'est en ligne qu'au prochain
   `deploy:prod`. La prod a un Supabase plus récent que la pile locale (`auth.one_time_tokens`).
-- **Worktree / branche** : `../ubumaths-wt-sauvegarde-nuit` · `feat/sauvegarde-nuit` (lot B1).
+- **Worktree / branche** : aucun (retirés au merge) ; B2 = nouveau worktree `ubumaths-wt-sauvegarde`.
 
 ## Pourquoi
 
