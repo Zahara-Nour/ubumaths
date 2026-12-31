@@ -1,0 +1,583 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Choisir la bonne écriture : développer et factoriser",
+		"id": "c2d943de-210c-49bc-9565-bb0b4ef21d4c"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "c299d831-681e-44e5-9658-5a48e310fe66",
+			"titre": "3e · Réduire une expression · Applications"
+		},
+		{
+			"id": "6d93799e-22f4-48c0-9e7d-e888dccab7ed",
+			"titre": "3e · Double distributivité · Applications"
+		},
+		{
+			"id": "6a519132-6122-4c4f-8583-a5136502f0da",
+			"titre": "3e · Factoriser · Applications"
+		},
+		{
+			"id": "88fa0ced-eccc-41e8-bd25-4906adfc0ba1",
+			"titre": "3e · Développer avec les identités remarquables · Applications"
+		},
+		{
+			"id": "4055d384-6a08-46d5-87c4-ad5b6d2205f0",
+			"titre": "3e · Factoriser avec les identités remarquables · Applications"
+		},
+		{
+			"id": "a37ddcdf-13a1-479d-ad61-c16f7d54fcae",
+			"titre": "3e · Calculer astucieusement · Problèmes"
+		},
+		{
+			"id": "70d3262d-ed7e-41a8-89d6-16d059554441",
+			"titre": "3e · Variables en programmation · Algorithmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Dire si une expression est une somme ou un produit",
+			"group_name": "Réduire une expression",
+			"entrainer": [
+				{
+					"templateId": "ee9256c0-476f-47e9-a217-8e58821ea6ec",
+					"modele": "Somme ou produit ?"
+				},
+				{
+					"templateId": "39f4bee0-450f-4811-ac3c-e1ff04ec8053",
+					"modele": "Méthode : somme ou produit ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a049e974-d5b7-4ebe-9f45-362d839da9c7",
+					"modele": "Reconnaître les produits (3e)"
+				}
+			]
+		},
+		{
+			"content": "Réduire un produit",
+			"group_name": "Réduire une expression",
+			"entrainer": [
+				{
+					"templateId": "93a5f7a9-61f2-4553-a529-6f89c37b569c",
+					"modele": "Réduire un produit"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6c4e33f2-106f-4165-849d-db3cb185fbfd",
+					"modele": "Réduire un produit : cas 1 (3e)"
+				},
+				{
+					"templateId": "6a91b4de-743c-4f42-bd71-cf096f5033bb",
+					"modele": "Réduire un produit : cas 2 (3e)"
+				},
+				{
+					"templateId": "94bec0a3-0566-453e-92f3-43beca2d9baa",
+					"modele": "Réduire un produit : cas 3 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Réduire une somme",
+			"group_name": "Réduire une expression",
+			"entrainer": [
+				{
+					"templateId": "77b82211-31f1-43c2-a2f4-04a55efb066e",
+					"modele": "Réduire une somme"
+				},
+				{
+					"templateId": "378f7535-ea7f-44ef-98ea-bb7d9c3c105f",
+					"modele": "Réduire une somme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e8952345-8c64-48d0-a804-c5c1678eed7a",
+					"modele": "Réduire une somme : cas 1 (3e)"
+				},
+				{
+					"templateId": "57e0ec53-87b2-46a1-a3f0-fd1283d04d0f",
+					"modele": "Réduire une somme : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Simplifier un quotient avec des lettres",
+			"group_name": "Réduire une expression",
+			"entrainer": [
+				{
+					"templateId": "9282919f-5f38-4978-b3a5-cd60025fbf50",
+					"modele": "Simplifier un quotient d'expressions littérales"
+				},
+				{
+					"templateId": "12173330-6f3c-40d4-94b9-1830acae1f5d",
+					"modele": "Simplifier un quotient avec des lettres : cas 1 (3e)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "12173330-6f3c-40d4-94b9-1830acae1f5d",
+					"modele": "Simplifier un quotient avec des lettres : cas 1 (3e)"
+				},
+				{
+					"templateId": "33734ead-8628-4b7d-966f-e1becbe5bad9",
+					"modele": "Simplifier un quotient avec des lettres : cas 2 (3e)"
+				},
+				{
+					"templateId": "afbcb7aa-7a53-4f89-ab8e-54c87d65b707",
+					"modele": "Simplifier un quotient avec des lettres : cas 3 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Écrire l'opposé d'une expression sans parenthèses",
+			"group_name": "Réduire une expression",
+			"entrainer": [
+				{
+					"templateId": "aeb86af9-7bf1-440a-be17-735a41b5ce46",
+					"modele": "Déterminer l'opposé d'une expression"
+				},
+				{
+					"templateId": "843c3186-afc6-4ccd-83f7-beab64d3e420",
+					"modele": "Déterminer l'opposé d'une expression"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b85111a3-02d8-43d4-96d3-d39aa6537fa8",
+					"modele": "Écrire l'opposé d'une expression sans parenthèses (3e)"
+				}
+			]
+		},
+		{
+			"content": "Supprimer les parenthèses dans une somme ou une différence, puis réduire",
+			"group_name": "Réduire une expression",
+			"entrainer": [
+				{
+					"templateId": "c32ebff9-7e10-400e-bc06-c376f6991ea8",
+					"modele": "Enlever les parenthèses"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "426b2d89-0eb7-4963-be89-44bd70c25f4a",
+					"modele": "Supprimer les parenthèses, puis réduire : cas 1 (3e)"
+				},
+				{
+					"templateId": "ba108b48-e395-49c5-922e-550eef36c567",
+					"modele": "Supprimer les parenthèses, puis réduire : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Développer un produit de deux parenthèses",
+			"group_name": "Développer",
+			"entrainer": [
+				{
+					"templateId": "62528060-640b-4ca5-90fc-7f5ccebe08d9",
+					"modele": "Développer avec un tableau"
+				},
+				{
+					"templateId": "1703620c-ceb3-48ec-bc08-de90d54086a1",
+					"modele": "Développer un double produit"
+				},
+				{
+					"templateId": "9fefb94c-283f-44aa-9adf-203221a2edc0",
+					"modele": "Développer un double produit"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a6f804a2-4031-4883-bb8a-cb8173b1d529",
+					"modele": "Développer un produit de deux parenthèses : cas 1 (3e)"
+				},
+				{
+					"templateId": "21b0c462-1180-4f14-a58c-de809cbf86f6",
+					"modele": "Développer un produit de deux parenthèses : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Développer le carré d'une somme ou d'une différence",
+			"group_name": "Développer",
+			"entrainer": [
+				{
+					"templateId": "66de03a6-eb4f-4fb4-9de1-e287eb18f17e",
+					"modele": "Méthode : quelle identité remarquable pour développer"
+				},
+				{
+					"templateId": "18e2afca-3e36-4dfc-b92b-38c9a6f4bb1a",
+					"modele": "Développer (a + b)² et (a − b)²"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ee753fc2-4646-46b1-95c9-c4ffbe1425e7",
+					"modele": "Développer le carré d'une somme ou d'une différence : cas 1 (3e)"
+				},
+				{
+					"templateId": "35ca45da-bdf3-4786-93f0-0964d25f8020",
+					"modele": "Développer le carré d'une somme ou d'une différence : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Développer un produit comme (x + 5)(x − 5)",
+			"group_name": "Développer",
+			"entrainer": [
+				{
+					"templateId": "a6a6c491-be89-4a81-8a9d-6412c2396f2d",
+					"modele": "Développer $(a+b)(a-b)$"
+				},
+				{
+					"templateId": "32cf5766-85eb-46c0-8885-4b6a00ee8a97",
+					"modele": "Développer $(a+b)(a-b)$"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bad53056-5885-4c1e-aec1-58488b9d0cf0",
+					"modele": "Développer le produit d'une somme par une différence (3e)"
+				}
+			]
+		},
+		{
+			"content": "Développer et réduire une expression qui contient plusieurs termes",
+			"group_name": "Développer",
+			"entrainer": [
+				{
+					"templateId": "152d379c-a007-455b-99f7-5f76b1059724",
+					"modele": "Méthode : un signe moins devant un produit, par quoi commencer"
+				},
+				{
+					"templateId": "47c6c1b7-b418-46af-b428-a7fc53b388c1",
+					"modele": "Méthode : développer et réduire, étape par étape"
+				},
+				{
+					"templateId": "8c291e87-ce64-48e6-aae6-2405b1e17de2",
+					"modele": "Développer et réduire une expression"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1604f0cc-bf6f-49c6-97b2-b23b311c9991",
+					"modele": "Développer et réduire une expression : cas 1 (3e)"
+				},
+				{
+					"templateId": "f9c422a0-2c9e-43a6-ac56-623d2135ec4c",
+					"modele": "Développer et réduire une expression : cas 2 (3e)"
+				},
+				{
+					"templateId": "db7a7d28-6168-48ea-a16d-64197ca845c2",
+					"modele": "Développer et réduire une expression : cas 3 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Factoriser avec un facteur commun",
+			"group_name": "Factoriser",
+			"entrainer": [
+				{
+					"templateId": "2120ce5f-57f3-45cb-bd76-dcf8f8b41e52",
+					"modele": "Factoriser"
+				},
+				{
+					"templateId": "c86f2b5e-30aa-46e3-88fa-ce11e2b68e74",
+					"modele": "Méthode : repérer le facteur commun"
+				},
+				{
+					"templateId": "50b73c29-9542-459c-a655-d039837e6f73",
+					"modele": "Méthode : factoriser par un facteur commun, étape par étape"
+				},
+				{
+					"templateId": "dcaabf69-d84c-4498-a0d3-4584d5972cd4",
+					"modele": "Factoriser avec un facteur commun"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e4ca8d79-e4c3-458f-b25a-4586ba409826",
+					"modele": "Factoriser avec un facteur commun : cas 1 (3e)"
+				},
+				{
+					"templateId": "02eaf144-0412-42fd-9c52-d157c8da24cf",
+					"modele": "Factoriser avec un facteur commun : cas 2 (3e)"
+				},
+				{
+					"templateId": "f23ab9b6-506a-48d1-83ab-a18f6f4e20ec",
+					"modele": "Factoriser avec un facteur commun : cas 3 (3e)"
+				},
+				{
+					"templateId": "97e464d9-089f-4491-9347-fb987a1ed5f9",
+					"modele": "Factoriser avec un facteur commun : cas 4 (3e)"
+				},
+				{
+					"templateId": "269ee4a8-ed1b-4216-9e07-e04a1a6acfe0",
+					"modele": "Factoriser avec un facteur commun : cas 5 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Factoriser une différence de deux carrés",
+			"group_name": "Factoriser",
+			"entrainer": [
+				{
+					"templateId": "ff8082bd-fe4d-4747-bddc-19eced72839f",
+					"modele": "Factoriser $a^2-b^2$"
+				},
+				{
+					"templateId": "ff9bb2fb-9104-43af-98a8-344df090f716",
+					"modele": "Factoriser $a^2-b^2$"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "24fafbb2-05b2-4f4d-ba81-6bf314647be9",
+					"modele": "Factoriser une différence de deux carrés (3e)"
+				}
+			]
+		},
+		{
+			"content": "Factoriser une expression comme x² + 6x + 9",
+			"group_name": "Factoriser",
+			"entrainer": [
+				{
+					"templateId": "eef988e6-95ca-4336-8b9c-2ea1afa18054",
+					"modele": "Factoriser a² + 2ab + b² et a² − 2ab + b²"
+				},
+				{
+					"templateId": "60720d45-ea02-4399-aaa3-743fa051c542",
+					"modele": "Méthode : vérifier le double produit avant de factoriser"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0d8ed2d2-2861-4b56-97af-967cb6eb2a68",
+					"modele": "Factoriser avec le carré d'une somme ou d'une différence (3e)"
+				},
+				{
+					"templateId": "011ca7ed-6abe-412f-b515-364fc7ada0cb",
+					"modele": "Reconnaître le carré d'une somme ou d'une différence (3e)"
+				}
+			]
+		},
+		{
+			"content": "Choisir la méthode pour factoriser une expression",
+			"group_name": "Factoriser",
+			"entrainer": [
+				{
+					"templateId": "70b88da1-d65a-4d84-bb99-8c86a62b2a54",
+					"modele": "Méthode : quelle identité remarquable pour factoriser"
+				},
+				{
+					"templateId": "1ea30a49-f068-42fd-b34b-ed556cc691ea",
+					"modele": "Méthode : facteur commun ou identité remarquable pour factoriser"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3db7c66c-3861-457c-9c1a-f9175aa1de07",
+					"modele": "Choisir la méthode pour factoriser : cas 1"
+				},
+				{
+					"templateId": "449c5001-e5d8-42f0-88e2-ead1c94eb656",
+					"modele": "Choisir la méthode pour factoriser : cas 2"
+				},
+				{
+					"templateId": "d8ff76a3-3735-49da-8e73-f1dcacf2bc1e",
+					"modele": "Choisir la méthode pour factoriser : cas 3"
+				},
+				{
+					"templateId": "36952adc-24a5-4a5d-bc82-3774f74e71e7",
+					"modele": "Choisir la méthode pour factoriser : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Choisir l'écriture la plus pratique pour calculer la valeur d'une expression",
+			"group_name": "Utiliser le calcul littéral",
+			"entrainer": [
+				{
+					"templateId": "e9df6d70-95b2-45d4-8088-5830b4a34591",
+					"modele": "Choisir l'écriture la plus pratique : cas 1 (3e)"
+				},
+				{
+					"templateId": "06b17430-d523-4563-b5e3-743b5c934d0c",
+					"modele": "Choisir l'écriture la plus pratique : cas 2 (3e)"
+				},
+				{
+					"templateId": "ba7aa319-979d-4a27-ac33-5e9d3f9c5d9e",
+					"modele": "Choisir l'écriture la plus pratique : cas 3 (3e)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e9df6d70-95b2-45d4-8088-5830b4a34591",
+					"modele": "Choisir l'écriture la plus pratique : cas 1 (3e)"
+				},
+				{
+					"templateId": "06b17430-d523-4563-b5e3-743b5c934d0c",
+					"modele": "Choisir l'écriture la plus pratique : cas 2 (3e)"
+				},
+				{
+					"templateId": "ba7aa319-979d-4a27-ac33-5e9d3f9c5d9e",
+					"modele": "Choisir l'écriture la plus pratique : cas 3 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Calculer sans calculatrice avec une identité remarquable",
+			"group_name": "Utiliser le calcul littéral",
+			"entrainer": [
+				{
+					"templateId": "ea76da91-df3e-400f-939c-172556169e87",
+					"modele": "Calculer astucieusement avec une identité remarquable"
+				},
+				{
+					"templateId": "b3f6aaf8-12f5-4c10-a5ac-7d546963a073",
+					"modele": "Calculer mentalement avec une identité remarquable"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7f9ee7cd-aa50-48d6-ac2a-dba02eb9a968",
+					"modele": "Calculer sans calculatrice avec une identité remarquable : cas 1 (3e)"
+				},
+				{
+					"templateId": "844cada9-8f8f-4a06-b137-618d37074aa5",
+					"modele": "Calculer sans calculatrice avec une identité remarquable : cas 2 (3e)"
+				},
+				{
+					"templateId": "b4a7450f-2be9-46ba-ade5-c78656475ba2",
+					"modele": "Calculer sans calculatrice avec une identité remarquable : cas 3 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Exprimer une aire en fonction de x",
+			"group_name": "Utiliser le calcul littéral",
+			"entrainer": [
+				{
+					"templateId": "8def23f0-2a6a-4d23-b444-f5f44f3be26f",
+					"modele": "Problème : de combien l'aire d'un carré change-t-elle ?"
+				},
+				{
+					"templateId": "b3df9a4b-9cd5-4744-b830-a3553e97ad79",
+					"modele": "Problème : l'aire d'une allée autour d'une pelouse"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a203fcc3-f70b-49c3-bc8a-68c69204de0d",
+					"modele": "Exprimer une aire en fonction de x : cas 1 (3e)"
+				},
+				{
+					"templateId": "ebd443be-10cd-4c61-9c71-4cae13309b81",
+					"modele": "Exprimer une aire en fonction de x : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux programmes de calcul donnent toujours le même résultat",
+			"group_name": "Utiliser le calcul littéral",
+			"entrainer": [
+				{
+					"templateId": "bfbd40fc-0d37-4af1-9c4f-4fe5c793a74c",
+					"modele": "Programmes de calcul équivalents"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "50c173cb-c8f5-4715-955c-97196e506276",
+					"modele": "Comparer deux programmes de calcul : cas 1"
+				},
+				{
+					"templateId": "e86789c7-ee24-4a7c-bad1-01c278d8b480",
+					"modele": "Comparer deux programmes de calcul : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la valeur d'une variable à la fin d'un programme",
+			"group_name": "Variables dans un programme",
+			"entrainer": [
+				{
+					"templateId": "20cb9b55-7ce1-4872-87e9-f2f82904b41b",
+					"modele": "Manipuler une variable"
+				},
+				{
+					"templateId": "fe3a4e60-6557-4d30-97d9-974e825f51ec",
+					"modele": "Trouver la valeur d'une variable à la fin d'un programme : cas 1 (3e)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fe3a4e60-6557-4d30-97d9-974e825f51ec",
+					"modele": "Trouver la valeur d'une variable à la fin d'un programme : cas 1 (3e)"
+				},
+				{
+					"templateId": "44379a34-bfb6-4f86-870d-50a6599881d1",
+					"modele": "Trouver la valeur d'une variable à la fin d'un programme : cas 2 (3e)"
+				},
+				{
+					"templateId": "5cbac4c0-e94c-4603-bc80-b2bcf6b89430",
+					"modele": "Trouver la valeur d'une variable à la fin d'un programme : cas 3 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Écrire en fonction de x le résultat d'un programme",
+			"group_name": "Variables dans un programme",
+			"entrainer": [
+				{
+					"templateId": "15dd2a0f-2dc0-45af-974e-e58af07f468a",
+					"modele": "Programme de calcul et lettre"
+				},
+				{
+					"templateId": "793d322e-3feb-40a3-b409-1a5facfd875f",
+					"modele": "Programme Scratch : la valeur d'une variable comme expression de x"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b78f3687-b974-4994-b833-a03471b64253",
+					"modele": "Écrire en fonction de x le résultat d'un programme : cas 1 (3e)"
+				},
+				{
+					"templateId": "35cb5f63-c7c1-44ae-9dfb-b14c8524ded2",
+					"modele": "Écrire en fonction de x le résultat d'un programme : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Écrire un programme avec deux variables",
+			"group_name": "Variables dans un programme",
+			"entrainer": [
+				{
+					"templateId": "01109f75-71fd-4d1f-b093-844c896f1984",
+					"modele": "Utiliser une variable"
+				},
+				{
+					"templateId": "dbab36af-697d-4734-ae52-468cca749db2",
+					"modele": "Plusieurs variables en blocs"
+				},
+				{
+					"templateId": "a0b27395-9cd5-4b02-8118-d0c124f68e5d",
+					"modele": "Deux variables (tortue)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7a5d1584-ef62-4352-ab8a-df8ae3b3c43a",
+					"modele": "Écrire un programme avec deux variables : cas 1 (3e)"
+				},
+				{
+					"templateId": "64ac6ad1-2214-4aed-9573-4698595eb3cb",
+					"modele": "Écrire un programme avec deux variables : cas 2 (3e)"
+				}
+			]
+		}
+	]
+}
