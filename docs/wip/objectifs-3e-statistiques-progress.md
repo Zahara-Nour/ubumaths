@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résumer une série : médiane et quartiles » (3e)
 date: 2026-12-31
-status: étapes 1 et 2 validées, étape 3 — objectifs écrits en prod, retrait des séries en double accordé
+status: étapes 1 et 2 validées, étape 3 — objectifs écrits en prod, séries en double retirées, reste une question du Bilan
 ---
 
 # Objectifs du chapitre « Résumer une série : médiane et quartiles » (3e)
@@ -15,13 +15,14 @@ _Mis à jour le 2026-12-31._
 - **Publication** : les 26 modèles relus et publiés par David le 2026-12-31.
 - **Étape 4** : `scripts/objectifs/chapitres/3-statistiques.json` (#4963) écrit en prod par David le 2026-12-31 : 11
   objectifs, 35 modèles, relus en base.
-- **Étape 5** : retrait des six séries accordé par David le 2026-12-31, préparé dans les deux fichiers (PR de retrait).
-- **Prochaine action** : David lance `retirer-series-remplacees.ts --fichier … --publier` ; vérifier en base (8 séries
-  restent), puis étape 6. Trancher aussi la variation 5 de `1bd7378d` au Bilan (écart interquartile, hors programme de 3e).
-- **En attente de David** : la commande de retrait ; son avis sur la variation 5 du Bilan.
+- **Étape 5** : six séries retirées par David le 2026-12-31 (#4968), relu en base : 8 séries restent, objectifs conformes.
+- **Prochaine action** : si David l'accorde, ôter du Bilan (`06d9b0ab`) la variation 5 de `1bd7378d` (`[0,1,2,6]`, simulation
+  verte) : petite PR, puis `creer-series-chapitre.ts --retoucher … --publier` par David. Ensuite étape 6 : aperçu, lot « fait »,
+  journal archivé (les pièges sont déjà dans la skill).
+- **En attente de David** : son avis sur cette question du Bilan (écart interquartile, au programme de 2de seulement).
 - **Pièges** : les modèles de 3e servent aussi à la 2de (Préparation, Bilan, Cours) et ceux de 4e au chapitre de 4e : créer à
   côté, jamais découper sur place. L'écart interquartile n'est pas au programme de 3e (il est en 2de).
-- **Worktree** : aucun (retiré au merge) ; en ouvrir un pour l'étape 5.
+- **Worktree** : aucun ; en ouvrir un pour la retouche du Bilan.
 
 Démarche : skill `/objectifs-chapitre`. Voisin : [statistiques de 2de](../archive/wip/objectifs-2de-statistiques-progress.md).
 

@@ -151,7 +151,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Variable `i` réservée aussi (nombre complexe) : un tableau de cas `{{if:i==0|…}}` tombe toujours sur le dernier.
 - Bloc `barres` à lire à l'unité : `valeurs: oui`, sinon la hauteur est illisible ; au plus 7 bâtons, la dernière étiquette est coupée au-delà.
 - Escalier à construire (`construire 3`) : u₁, u₂, u₃ doivent rester bien séparés à l'écran (pente de 2/3 et u₀ loin du point
-  fixe). `docs/wip/questions/essai-du-lot.ts` joue ce geste au clavier, les points à placer, le bloc `associer`, et les
+  fixe). `docs/wip/questions/essai-du-lot.ts` joue ce geste au clavier, la boîte à moustaches à construire, les points à placer, le bloc `associer`, et les
   signes et flèches d'un tableau de variations.
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.
 - Formule suivie de « . », « , » ou « : » en bout de ligne : la ponctuation passe seule à la ligne sur téléphone (V443) ; finir la phrase
@@ -164,6 +164,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Essai local refait après correction : `create-questions.ts --mettre-a-jour --publier`, sinon l'écran montre l'ancien texte.
   La consigne d'exercice (`exercise_instruction`) n'est pas mise à jour (V449) : la vérifier en base.
 - Deux nombres autour de « : » dans une correction (« Exactement 4 : 3 échecs ») se lisent comme un rapport : écrire une phrase.
+- Liste de valeurs `$a$ ; $b$` : le « ; » passe seul en début de ligne, même avec une espace insécable ; l'écrire dans la formule (`$a\,;$`).
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
 - Correction qui réduit une fraction : `= …` seulement si `gcd(n,d)>1`, sinon l'élève lit « 7/11 = 7/11 ». Heure « 7 h 30 » : espaces
   insécables. Graduation `1/n` d'un graphique : éviter n = 3, 6, 7, 9 (l'axe affiche 0,111111).
@@ -171,7 +172,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
 - Une réponse juste écrite autrement est refusée par défaut (`bad_form`), specs vertes. Énoncé sans forme imposée → `acceptDecimal`
   sur la case (0,5 pour 1/2 ; David, 2026-12-31) ; réponse avec e, ln ou √ → `form: off` et `spaces: off`. Contrôler le lot et les
-  modèles repris : `pnpm tsx scripts/questions/sonde-ecritures.ts --dir <lot>`, puis `--chapitre <fichier>`.
+  modèles repris : `pnpm tsx scripts/questions/sonde-ecritures.ts --dir <lot>`, puis `--chapitre <fichier>` ; « 0 écritures essayées » ne prouve rien.
 - Bloc `associer` avec des traits à relier : traits faux au verso des flash-cards (V448) ; prendre `geste: étiquettes`.
 - Virgule seule en début de ligne après une formule (énumération) : passer en liste à puces. « On a … : formule. » : la formule va
   sur sa propre étape.
@@ -180,6 +181,9 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une
   plus récente → horodatage neuf (fichier et fixture), pour rester dans l'ordre.
+- Horodatage déjà pris par une autre session, à la seconde près : `pr:merger` refuse. `pnpm migration:horodatage`, renommer le SQL, la
+  fixture et le nom écrit dedans, rejouer le test.
+- `pr:merger` retire le worktree : en rouvrir un pour que David crée les brouillons, les `id` s'écrivent dans les JSON.
 - Titre déjà pris à la même difficulté, même pour une autre année (modèle voisin de Tle spé) : `create-questions.ts` refuse tout
   le lot ; choisir un autre titre dès l'écriture.
 - Sessions en parallèle : deux migrations générées à la même seconde ont le même horodatage. Avant de commiter, comparer avec
