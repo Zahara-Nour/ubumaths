@@ -25,6 +25,7 @@ couvre:
   - src/lib/utils/lesson-agenda.ts
   - src/lib/utils/busy-day.ts
   - 'src/routes/api/teacher/busy-day/**'
+  - 'src/routes/api/teacher/current-lesson/**'
   - src/lib/utils/lesson-calendar.ts
   - 'src/routes/(public)/agenda/**'
   - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
@@ -709,6 +710,9 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `src/lib/utils/class-lessons.ts`. Déplacer et annuler passent par `move_class_lesson` et
   `cancel_class_lesson` (droits de l'appelant), qui refusent un cours passé. « Et les suivants »
   laisse en place les cours déjà déplacés ou annulés à part ; à l'annulation, la suite est effacée.
+  `GET /api/teacher/current-lesson` (professeur, admin ; `loadCurrentLesson`) rend la classe et les
+  heures du cours prévu qui a lieu maintenant, ou `null` ; usage :
+  [cours-et-chapitres.md](cours-et-chapitres.md) (`findCurrentClass`).
 - **Abonnement de l'agenda du professeur** (2026-12-27) : carte
   `src/lib/components/classes/CalendarLinkCard.svelte`, action `replaceCalendarLink`,
   `src/lib/server/lesson-calendar.ts`. `/agenda/[token]` rend, sans compte, les cours de toutes les

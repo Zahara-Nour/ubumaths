@@ -32,6 +32,9 @@ export type ClassLesson = Pick<
 	| 'during_holidays'
 >;
 
+/** Le cours qui a lieu maintenant : sa classe et ses heures (de Paris). */
+export type CurrentLesson = Pick<ClassLesson, 'class_id' | 'start_time' | 'end_time'>;
+
 // ============================================================================
 // CONSTANTS
 // ============================================================================

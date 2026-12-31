@@ -176,11 +176,21 @@ beforeAll(async () => {
 	draftId = crypto.randomUUID();
 
 	const pg = await getPostgresClient();
-	// Deux notions de niveaux différents : un modèle porte au plus un point par programme
+	// Deux notions DISTINCTES, de niveaux différents : un modèle porte au plus un point par
+	// programme. Une même notion peut porter des points de deux niveaux, et les identifiants
+	// changent à chaque base neuve : sans `spot.node <> f.node`, le test échouait par hasard.
 	const { rows } = await pg.query(
-		`select distinct on (p.grade) n.id as node, p.id as point, p.grade
-		   from public.classification_nodes n join public.curriculum_points p on p.node_id = n.id
-		  where n.kind = 'notion' and n.archived_at is null order by p.grade, n.id, p.id limit 2`
+		`with spot as (
+			select n.id as node, p.id as point, p.grade
+			  from public.classification_nodes n join public.curriculum_points p on p.node_id = n.id
+			 where n.kind = 'notion' and n.archived_at is null
+		), f as (select * from spot order by grade, node, point limit 1),
+		s as (
+			select spot.* from spot, f
+			 where spot.node <> f.node and spot.grade <> f.grade
+			 order by spot.grade, spot.node, spot.point limit 1
+		)
+		select * from f union all select * from s order by grade`
 	);
 	spots = rows;
 	expect(spots, 'la base de test doit porter deux notions avec un point').toHaveLength(2);

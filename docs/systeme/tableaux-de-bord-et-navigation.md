@@ -93,7 +93,8 @@ titre, qui mène toujours à la même page parente.
 
 - la **période** en cours (trimestre, semestre…), en haut à droite ;
 - le choix de la **classe** (le bloc s'intitule « Mon Bataillon ») : une liste (`MySelect`) pour choisir la classe et un bouton **« Auto-détecter »**, qui
-  trouve la classe d'après l'emploi du temps, le jour et l'heure. Le week-end, sans emploi du
+  trouve la classe du cours particulier qui a lieu maintenant, week-end compris, ou à défaut celle
+  de l'emploi du temps, d'après le jour et l'heure. Le week-end, sans emploi du
   temps ou sans cours à cette heure, il le dit ;
 - une fois la classe choisie, la **roue de la fortune** (tirer un élève au sort ; grisée tant que
   la classe est vide) et les cinq **cartes VIP** à jouer en classe : Batman & Robin, Mathémagie,
@@ -276,8 +277,10 @@ s'ouvre par sa carte de « Mon travail » ou par un chapitre de cours.
 
 - La période scolaire en cours.
 - **Ma classe** : choix de la classe (retenu dans le navigateur, store `selectedClass`) et
-  « Auto-détecter ». Ce bouton cherche la classe dont l'emploi du temps correspond au jour et
-  à l'heure, d'après la semaine de l'école (`weekConfig`). Un week-end, une absence de classe ou
+  « Auto-détecter ». Ce bouton demande d'abord au serveur le cours particulier en cours, à l'heure
+  de Paris (`fetchCurrentLesson`, `/api/teacher/current-lesson`) : il passe avant tout, week-end
+  compris ; lecture en panne : message, rien n'est choisi. Sinon, il cherche la classe dont
+  l'emploi du temps correspond au jour et à l'heure, d'après la semaine de l'école (`weekConfig`). Un week-end, une absence de classe ou
   d'emploi du temps donnent un message.
 - **Boutons de classe** : la roue de la fortune (tirage d'un élève, `Wheel`) et cinq cartes VIP
   (`VipCardUseDialog` : Batman & Robin, Mathémagie, Jeu, Help !, Trou de mémoire).

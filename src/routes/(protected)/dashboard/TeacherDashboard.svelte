@@ -29,7 +29,6 @@
 	import type { PageData } from './$types';
 	import type { ClassWithData } from '#lib/server/students.ts';
 	import type { Database } from '#lib/types/database.ts';
-	import type { Class, ClassSchedule } from '#lib/types/database-helpers.ts';
 
 	type AcademicPeriod = Database['public']['Tables']['academic_periods']['Row'];
 
@@ -55,11 +54,12 @@
 	} from '#lib/stores/selectedClass.svelte.ts';
 	import { getSelectedPeriodId, setSelectedPeriod } from '#lib/stores/selectedPeriod.svelte.ts';
 	import {
-		findCurrentSchedule,
+		findCurrentClass,
 		formatScheduleMatch,
 		getNoClassMessage,
 		isWeekend
 	} from '#lib/utils/timeMatching.ts';
+	import { fetchCurrentLesson } from '#lib/utils/current-lesson.ts';
 	import { findCurrentPeriod, getPeriodName } from '#lib/utils/academic-period.ts';
 	import { teacherCache } from '#lib/stores/teacherDashboardCache.svelte.ts';
 
@@ -154,6 +154,9 @@
 	 * Loading state while fetching students
 	 */
 	let isLoadingStudents = $state(false);
+
+	/** Recherche de la classe en cours (« Auto-détecter ») */
+	let isFindingClass = $state(false);
 
 	/**
 	 * Les classes ont déjà été demandées au serveur depuis l'ouverture de la page.
@@ -330,8 +333,8 @@
 	/**
 	 * Handle "Find Current Class" button click
 	 *
-	 * Matches current day/time against all class schedules:
-	 * 1. Validates teacher has classes and schedules configured
+	 * Le cours particulier en cours d'abord (M85), l'emploi du temps sinon :
+	 * 1. Demande au serveur le cours daté qui a lieu maintenant ; s'il y en a un, étape 4
 	 * 2. Vérifie que le jour est travaillé, d'après `week_config` de l'école
 	 * 3. Finds schedule entry matching current time
 	 * 4. Auto-selects matching class in dropdown
@@ -344,31 +347,39 @@
 	 * - No class at current time → Info toast
 	 * - Class found → Success toast with details + auto-select
 	 */
-	function handleFindCurrentClass() {
+	async function handleFindCurrentClass() {
 		// Edge case 1: Teacher has no classes assigned
 		if (classes.length === 0) {
 			toaster.error(`Aucun ${lore.entities.class} assigné`);
 			return;
 		}
 
-		// Edge case 2 : jour chômé, selon la semaine de CETTE école
-		if (isWeekend(data.weekConfig)) {
-			toaster.warning("Pas de cours aujourd'hui (week-end)");
+		isFindingClass = true;
+		const lesson = await fetchCurrentLesson();
+		isFindingClass = false;
+
+		if (lesson === undefined) {
+			toaster.error('Impossible de chercher la classe en cours. Réessayez.');
 			return;
 		}
 
-		// Edge case 3: Classes exist but no schedules configured
-		const hasAnySchedules = classes.some((cls) => cls.schedules && cls.schedules.length > 0);
-		if (!hasAnySchedules) {
-			toaster.error('Aucun emploi du temps configuré');
-			return;
+		// Un cours particulier a lieu aussi le week-end, et sans emploi du temps
+		if (!lesson) {
+			// Edge case 2 : jour chômé, selon la semaine de CETTE école
+			if (isWeekend(data.weekConfig)) {
+				toaster.warning("Pas de cours aujourd'hui (week-end)");
+				return;
+			}
+
+			// Edge case 3: Classes exist but no schedules configured
+			const hasAnySchedules = classes.some((cls) => cls.schedules && cls.schedules.length > 0);
+			if (!hasAnySchedules) {
+				toaster.error('Aucun emploi du temps configuré');
+				return;
+			}
 		}
 
-		// Find matching schedule for current day/time
-		// ClassWithData extends Class and includes all required fields
-		const match = findCurrentSchedule(
-			classes as unknown as Array<Class & { schedules?: ClassSchedule[] }>
-		);
+		const match = findCurrentClass(classes, lesson);
 
 		if (match) {
 			// SUCCESS: Class found at current time
@@ -380,13 +391,12 @@
 			// Format: "Math 6A - Mathématiques - Salle 101 (8h00-9h00)"
 			const details = formatScheduleMatch(match);
 			toaster.success(`Classe trouvée : ${details}`);
+		} else if (lesson) {
+			// Liste gardée en mémoire, lue avant la création de cette classe
+			toaster.info('Un cours particulier a lieu, mais sa classe manque ici : rechargez la page.');
 		} else {
 			// NO MATCH: Valid school day/time, but no class scheduled
-			const message = getNoClassMessage(
-				classes as unknown as Array<Class & { schedules?: ClassSchedule[] }>,
-				data.weekConfig
-			);
-			toaster.info(message);
+			toaster.info(getNoClassMessage(classes, data.weekConfig));
 		}
 	}
 
@@ -576,7 +586,12 @@
 				</div>
 
 				<!-- Find current class button -->
-				<Button onclick={handleFindCurrentClass} variant="outline" size="sm">
+				<Button
+					onclick={handleFindCurrentClass}
+					disabled={isFindingClass}
+					variant="outline"
+					size="sm"
+				>
 					<Clock class="mr-2 h-4 w-4" />
 					Auto-détecter
 				</Button>

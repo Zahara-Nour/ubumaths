@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, PR de V434._
+_Mis à jour le 2026-12-31, PR de M85._
 
-- **État** : V434 corrigé (ligne des chapitres par #4881, autre session ; en-tête ici), PR à merger.
-  M85 vérifié dans le code, rien codé
-- **Prochaine action** : poser Q2 (M85) à David, puis tests d'abord
-- **En attente de David** : Q2
-- **Pièges** : la base locale contient des classes au nom de prénoms ; regarder l'écran sur « Seconde
-  Locale » (`44444444-4444-4444-8444-444444444444`) seulement
-- **Worktree / branche** : `../ubumaths-wt-ecarts-cours-ecrans`, `fix/ecarts-cours-ecrans`, port 5176
+- **État** : V434 mergé (#4967). M85 codé, revu (code et sécurité), PR à merger
+- **Prochaine action** : après le merge, clore le lot (registre, `ecarts-lots.md`, archiver ce journal)
+- **En attente de David** : rien
+- **Pièges** : la base locale contient des classes au nom de prénoms ; classe d'essai « Essai M85 »
+  (code `ESSAIM85`) à effacer de la base locale à la fin ; Google est coupé
+  (`GOOGLE_CLASSROOM_ENABLED`), le tiroir du tableau blanc ne s'essaie pas à l'écran
+- **Worktree / branche** : `../ubumaths-wt-ecarts-cours-ecrans-m85`, `fix/ecarts-cours-ecrans-m85`,
+  port 5177
 
 ## Constats (2026-12-30)
 
@@ -42,7 +43,8 @@ souris : rien ne change. Réponse (2026-12-31) : **oui**.
 
 **Q2 (M85), à poser après Q1.** Pendant un cours daté, sa classe est proposée sur les trois écrans,
 samedi et dimanche compris ; cours annulé ou sauté : non proposé. À trancher : si une classe du
-lycée a cours à la même heure, laquelle proposer ? Réponse : _pas encore posée_.
+lycée a cours à la même heure, laquelle proposer ? Réponse (2026-12-31) : **oui**, et le
+cours particulier passe d'abord.
 
 ## Journal
 
@@ -50,3 +52,7 @@ lycée a cours à la même heure, laquelle proposer ? Réponse : _pas encore pos
   l'en-tête (« Nouveau chapitre » finissait à 596 px pour 390) : boutons sous le nom de la classe.
   Test `e2e/verifs/cours-classe-telephone.spec.ts`, rouge avant, vert après (Chrome, Android) ;
   rendu iPhone regardé par `pnpm voir`.
+- 2026-12-31, M85 : une route, `GET /api/teacher/current-lesson`, lue par les trois écrans avant
+  l'emploi du temps (`findCurrentClass`). Classe absente de la liste de l'écran, ou lecture en panne :
+  rien n'est proposé (relevé par les deux revues : la classe du lycée serait la mauvaise). Essai à
+  l'écran un samedi simulé : `e2e/verifs/classe-en-cours-particulier.spec.ts`.
