@@ -1,0 +1,214 @@
+{
+	"migration": "supabase/migrations/20270101125739_questions_objectifs_3e_equations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "8f560331-8cfe-4715-b005-9a88caadfcd3",
+			"title": "Résoudre une équation du type ax + b = c : cas 1 (3e)",
+			"fichier": "3e-objectifs-equations-premier-degre/O2a-ax-plus-b.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": []
+		},
+		{
+			"id": "222e910e-86b2-4bf9-bf99-73fe62009a1b",
+			"title": "Résoudre une équation du type ax + b = c : cas 2 (3e)",
+			"fichier": "3e-objectifs-equations-premier-degre/O2b-b-moins-ax.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": []
+		},
+		{
+			"id": "cc55ee22-36b6-4c64-8836-c1440c268b33",
+			"title": "Résoudre une équation du type ax + b = cx + d : cas 1 (3e)",
+			"fichier": "3e-objectifs-equations-premier-degre/O3a-x-des-deux-cotes.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": []
+		},
+		{
+			"id": "5bd9ae17-6155-46a7-87a3-0697e6794d0a",
+			"title": "Résoudre une équation du type ax + b = cx + d : cas 2 (3e)",
+			"fichier": "3e-objectifs-equations-premier-degre/O3b-signes-contraires.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": []
+		},
+		{
+			"id": "eef08283-a977-4e9c-87c0-645de793b16b",
+			"title": "Résoudre une équation du type ax + b = cx + d : cas 3 (3e)",
+			"fichier": "3e-objectifs-equations-premier-degre/O3c-parentheses.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": []
+		},
+		{
+			"id": "39307980-5e75-49ea-b983-fa6e857ef2ea",
+			"title": "Résoudre une équation en factorisant avec une identité remarquable : cas 1 (3e)",
+			"fichier": "3e-objectifs-equations-produit-nul/O5a-difference-de-carres.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["3-015"]
+		},
+		{
+			"id": "e9521c68-ebb9-44a9-b8b5-078c8d32d539",
+			"title": "Résoudre une équation en factorisant avec une identité remarquable : cas 2 (3e)",
+			"fichier": "3e-objectifs-equations-produit-nul/O5b-carre-parfait.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["3-015"]
+		},
+		{
+			"id": "e7dea89b-12f6-4c0c-81c3-dd5a100b5f77",
+			"title": "Résoudre un problème de longueurs à l'aide d'une équation (3e)",
+			"fichier": "3e-objectifs-equations-problemes/O8a-longueurs.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "dec744f6-82b3-44a0-af3a-3ed2ec3073f8",
+			"title": "Garder les solutions d'une équation qui conviennent au problème : cas 1 (3e)",
+			"fichier": "3e-objectifs-equations-problemes/O9a-positif.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["3-017"]
+		},
+		{
+			"id": "dd9fb6fe-a86d-4052-a4a7-95e06998b653",
+			"title": "Garder les solutions d'une équation qui conviennent au problème : cas 2 (3e)",
+			"fichier": "3e-objectifs-equations-problemes/O9b-entier.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["3-017"]
+		},
+		{
+			"id": "660f29c6-7899-4bd1-b035-f76ae58511e1",
+			"title": "Résoudre une inéquation du type ax ⩾ b : cas 1 (3e)",
+			"fichier": "3e-objectifs-equations-inequations/O11a-sens-garde.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-014"]
+		},
+		{
+			"id": "7d8a20d9-3b99-48d2-a1ec-4c93fbf965ba",
+			"title": "Résoudre une inéquation du type ax ⩾ b : cas 2 (3e)",
+			"fichier": "3e-objectifs-equations-inequations/O11b-sens-change.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-014"]
+		},
+		{
+			"id": "f014e39e-ecc6-4f77-90a8-04dd0046071f",
+			"title": "Représenter les solutions d'une inéquation déjà résolue (3e)",
+			"fichier": "3e-objectifs-equations-inequations/O12a-representer.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-014"]
+		},
+		{
+			"id": "4aea60cb-6d68-49a2-9a66-ef332ce86e33",
+			"title": "Résoudre graphiquement une inéquation du type ax ⩾ b : cas 1 (3e)",
+			"fichier": "3e-objectifs-equations-inequations/O13a-droite-qui-monte.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-057"]
+		},
+		{
+			"id": "564eba2c-2774-4ca9-86a4-e12b3d757181",
+			"title": "Résoudre graphiquement une inéquation du type ax ⩾ b : cas 2 (3e)",
+			"fichier": "3e-objectifs-equations-inequations/O13b-droite-qui-descend.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-057"]
+		},
+		{
+			"id": "3aed194b-caa2-4259-8ea1-1d6e9f623443",
+			"title": "Résoudre un problème à l'aide d'une inéquation : cas 1 (3e)",
+			"fichier": "3e-objectifs-equations-inequations/O14a-au-plus.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-014"]
+		},
+		{
+			"id": "7a393ba5-30a1-4240-af76-b34157d62358",
+			"title": "Résoudre un problème à l'aide d'une inéquation : cas 2 (3e)",
+			"fichier": "3e-objectifs-equations-inequations/O14b-au-moins.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-014"]
+		},
+		{
+			"id": "edf8f302-b88d-4027-8e2c-d08e1f21eab5",
+			"title": "Cocher les nombres qui rendent vraie une condition composée : cas 1",
+			"fichier": "3e-objectifs-equations-conditions/O15a-et.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "instructions conditionnelles",
+			"points": ["3-048"]
+		},
+		{
+			"id": "e654795f-6441-48f3-9677-64d8dd8a09d5",
+			"title": "Cocher les nombres qui rendent vraie une condition composée : cas 2",
+			"fichier": "3e-objectifs-equations-conditions/O15b-ou.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "instructions conditionnelles",
+			"points": ["3-048"]
+		},
+		{
+			"id": "6cc9adca-3d27-4d8a-b5a5-ef361e358301",
+			"title": "Trouver le résultat d'un programme avec une condition composée : cas 1",
+			"fichier": "3e-objectifs-equations-conditions/O16a-et.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "instructions conditionnelles",
+			"points": ["3-048"]
+		},
+		{
+			"id": "ff265641-3a36-4d39-b7f2-e3c2156d9cbe",
+			"title": "Trouver le résultat d'un programme avec une condition composée : cas 2",
+			"fichier": "3e-objectifs-equations-conditions/O16b-ou.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "instructions conditionnelles",
+			"points": ["3-048"]
+		},
+		{
+			"id": "ab933ef8-bb87-4d55-b444-bc1746809cef",
+			"title": "Écrire un programme avec une condition composée : cas 1",
+			"fichier": "3e-objectifs-equations-conditions/O17a-et.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "instructions conditionnelles",
+			"points": ["3-048"]
+		},
+		{
+			"id": "5f14a00f-1379-4398-a817-b0c1246e10be",
+			"title": "Écrire un programme avec une condition composée : cas 2",
+			"fichier": "3e-objectifs-equations-conditions/O17b-ou.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "instructions conditionnelles",
+			"points": ["3-048"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
