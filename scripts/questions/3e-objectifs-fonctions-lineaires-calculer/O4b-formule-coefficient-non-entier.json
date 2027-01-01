@@ -1,0 +1,234 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Trouver la formule d'une fonction linéaire : cas 2",
+	"description": "Coefficient non entier.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est linéaire et $f({{eval:q*m}})={{eval:p*m}}$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["gcd(p, q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{p}} }{ {{q}} }x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{q}} }{ {{p}} }x",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise l'image par le nombre de départ."
+						},
+						{
+							"answer": "x{{eval:p*m-q*m;+}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un nombre : une fonction linéaire multiplie, elle n'ajoute pas."
+						},
+						{
+							"answer": "{{eval:p*m}}x",
+							"label": "Image prise comme coefficient",
+							"message": "Ce nombre est une image : pour trouver le coefficient, divise-la par le nombre de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=ax$, donc $a\\times{{eval:q*m}}={{eval:p*m}}$.",
+					"$a=\\dfrac{ {{eval:p*m}} }{ {{eval:q*m}} }=\\dfrac{ {{p}} }{ {{q}} }$, donc $f(x)=\\dfrac{ {{p}} }{ {{q}} }x$."
+				]
+			},
+			"hint": "Une fonction linéaire s'écrit $f(x)=ax$. Cherche le nombre $a$ par lequel on a multiplié pour passer de $x$ à $f(x)$."
+		},
+		{
+			"statement": "La fonction $f$ est linéaire et $f({{eval:q*m}})={{eval:-p*m}}$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["gcd(p, q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ {{p}} }{ {{q}} }x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{ {{q}} }{ {{p}} }x",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise l'image par le nombre de départ."
+						},
+						{
+							"answer": "x{{eval:-p*m-q*m;+}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un nombre : une fonction linéaire multiplie, elle n'ajoute pas."
+						},
+						{
+							"answer": "{{eval:-p*m}}x",
+							"label": "Image prise comme coefficient",
+							"message": "Ce nombre est une image : pour trouver le coefficient, divise-la par le nombre de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=ax$, donc $a\\times{{eval:q*m}}={{eval:-p*m}}$.",
+					"$a=\\dfrac{ {{eval:-p*m}} }{ {{eval:q*m}} }=-\\dfrac{ {{p}} }{ {{q}} }$, donc $f(x)=-\\dfrac{ {{p}} }{ {{q}} }x$."
+				]
+			},
+			"hint": "Une fonction linéaire s'écrit $f(x)=ax$. Cherche le nombre $a$ par lequel on a multiplié pour passer de $x$ à $f(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "2"
+			},
+			"answers": ["\\frac{ 2 }{ 3 }x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "2"
+			},
+			"answers": ["\\frac{ 3 }{ 2 }x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise l'image par le nombre de départ."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "2"
+			},
+			"answers": ["x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un nombre : une fonction linéaire multiplie, elle n'ajoute pas."
+			}
+		},
+		{
+			"description": "Image prise comme coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "2"
+			},
+			"answers": ["4x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est une image : pour trouver le coefficient, divise-la par le nombre de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "4",
+				"m": "2"
+			},
+			"answers": ["-\\frac{ 5 }{ 4 }x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "4",
+				"m": "2"
+			},
+			"answers": ["-\\frac{ 4 }{ 5 }x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise l'image par le nombre de départ."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "4",
+				"m": "2"
+			},
+			"answers": ["x-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un nombre : une fonction linéaire multiplie, elle n'ajoute pas."
+			}
+		},
+		{
+			"description": "Image prise comme coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "4",
+				"m": "2"
+			},
+			"answers": ["-10x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est une image : pour trouver le coefficient, divise-la par le nombre de départ."
+			}
+		}
+	]
+}

@@ -1,0 +1,385 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-064"
+	},
+	"title": "Calculer un antécédent par une fonction linéaire : cas 2",
+	"description": "Coefficient en fraction ou décimal.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{p}} }{ {{q}} }x$.\n\nL'antécédent de ${{k}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "eval:p*m"
+				},
+				{
+					"name": "n",
+					"expression": "eval:q*m"
+				}
+			],
+			"conditions": [
+				"gcd(p, q) == 1",
+				"p != q",
+				"(k*q/p) - (k*p/q) != 0",
+				"(k*q/p) - (k*q) != 0",
+				"(k*q/p) - (k/p) != 0",
+				"(k*p/q) - (k*q) != 0",
+				"(k*p/q) - (k/p) != 0",
+				"(k*q) - (k/p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*q/p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*p/q}}",
+							"label": "Image calculée",
+							"message": "Tu as calculé l'image de ce nombre : ici, il est le résultat."
+						},
+						{
+							"answer": "{{eval:k*q}}",
+							"label": "Numérateur oublié",
+							"message": "Tu as multiplié par ${{q}}$ ; il reste à diviser par ${{p}}$."
+						},
+						{
+							"answer": "{{eval:k/p}}",
+							"label": "Dénominateur oublié",
+							"message": "Tu as divisé par ${{p}}$ ; il reste à multiplier par ${{q}}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $\\dfrac{ {{p}} }{ {{q}} }x={{k}}$.",
+					"Diviser par une fraction, c'est multiplier par son inverse : $x={{k}}\\times\\dfrac{ {{q}} }{ {{p}} }={{n}}$."
+				]
+			},
+			"hint": "L'antécédent est le nombre $x$ tel que $f(x)={{k}}$ : il reste une équation à résoudre."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=-\\dfrac{ {{p}} }{ {{q}} }x$.\n\nL'antécédent de ${{k}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "eval:-p*m"
+				},
+				{
+					"name": "n",
+					"expression": "eval:q*m"
+				}
+			],
+			"conditions": [
+				"gcd(p, q) == 1",
+				"p != q",
+				"(-1*k*q/p) - (-1*k*p/q) != 0",
+				"(-1*k*q/p) - (k*q) != 0",
+				"(-1*k*q/p) - (k/p) != 0",
+				"(-1*k*p/q) - (k*q) != 0",
+				"(-1*k*p/q) - (k/p) != 0",
+				"(k*q) - (k/p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-k*q/p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k*p/q}}",
+							"label": "Image calculée",
+							"message": "Tu as calculé l'image de ce nombre : ici, il est le résultat."
+						},
+						{
+							"answer": "{{eval:k*q}}",
+							"label": "Numérateur oublié",
+							"message": "Tu as multiplié par ${{q}}$ ; il reste à diviser par ${{p}}$."
+						},
+						{
+							"answer": "{{eval:k/p}}",
+							"label": "Dénominateur oublié",
+							"message": "Tu as divisé par ${{p}}$ ; il reste à multiplier par ${{q}}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $-\\dfrac{ {{p}} }{ {{q}} }x={{k}}$.",
+					"Diviser par une fraction, c'est multiplier par son inverse : $x={{k}}\\times\\left(-\\dfrac{ {{q}} }{ {{p}} }\\right)={{n}}$."
+				]
+			},
+			"hint": "L'antécédent est le nombre $x$ tel que $f(x)={{k}}$ : il reste une équation à résoudre."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{eval:c/2;d}}x$.\n\nL'antécédent de ${{k}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1|3|5|7"
+				},
+				{
+					"name": "n",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c*n/2"
+				}
+			],
+			"conditions": [
+				"(n) - (c*n*c/4) != 0",
+				"(n) - (c*n/2-c/2) != 0",
+				"(n) - (n/10) != 0",
+				"(c*n*c/4) - (c*n/2-c/2) != 0",
+				"(c*n*c/4) - (n/10) != 0",
+				"(c*n/2-c/2) - (n/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*c/2}}",
+							"label": "Image calculée",
+							"message": "Tu as calculé l'image de ce nombre : ici, il est le résultat."
+						},
+						{
+							"answer": "{{eval:k-c/2}}",
+							"label": "Soustraction",
+							"message": "Tu as soustrait le coefficient : il multiplie $x$, donc il faut diviser."
+						},
+						{
+							"answer": "{{eval:n/10}}",
+							"label": "Virgule",
+							"message": "Vérifie la place de la virgule dans ta division."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que ${{eval:c/2;d}}x={{eval:k;d}}$.",
+					"$x=\\dfrac{ {{eval:k;d}} }{ {{eval:c/2;d}} }={{n}}$."
+				]
+			},
+			"hint": "L'antécédent est le nombre $x$ tel que $f(x)={{eval:k;d}}$ : il reste une équation à résoudre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "4",
+				"k": "8",
+				"n": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "4",
+				"k": "8",
+				"n": "12"
+			},
+			"answers": ["\\frac{16}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de ce nombre : ici, il est le résultat."
+			}
+		},
+		{
+			"description": "Numérateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "4",
+				"k": "8",
+				"n": "12"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $3$ ; il reste à diviser par $2$."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "4",
+				"k": "8",
+				"n": "12"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $2$ ; il reste à multiplier par $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "2",
+				"k": "-6",
+				"n": "10"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "2",
+				"k": "-6",
+				"n": "10"
+			},
+			"answers": ["\\frac{18}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de ce nombre : ici, il est le résultat."
+			}
+		},
+		{
+			"description": "Numérateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "2",
+				"k": "-6",
+				"n": "10"
+			},
+			"answers": ["-30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $5$ ; il reste à diviser par $3$."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "2",
+				"k": "-6",
+				"n": "10"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $3$ ; il reste à multiplier par $5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"n": "6",
+				"k": "15"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"n": "6",
+				"k": "15"
+			},
+			"answers": ["\\frac{75}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de ce nombre : ici, il est le résultat."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"n": "6",
+				"k": "15"
+			},
+			"answers": ["\\frac{25}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient : il multiplie $x$, donc il faut diviser."
+			}
+		},
+		{
+			"description": "Virgule",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"n": "6",
+				"k": "15"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la place de la virgule dans ta division."
+			}
+		}
+	]
+}

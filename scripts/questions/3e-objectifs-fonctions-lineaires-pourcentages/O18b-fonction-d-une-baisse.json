@@ -1,0 +1,291 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "3-063"
+	},
+	"title": "Écrire la fonction linéaire d'une évolution en pourcentage : cas 2",
+	"description": "La quantité diminue.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un magasin baisse tous ses prix de ${{t}}~\\%$. Un article coûtait $x$ euros ; il coûte maintenant $f(x)$ euros.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "12|15|18|20|25|30|35|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t/100;d}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100;d}}x",
+							"label": "Évolution seule",
+							"message": "C'est seulement ce qui change : il faut partir de la quantité entière."
+						},
+						{
+							"answer": "x-{{t}}",
+							"label": "Pourcentage pris comme un nombre",
+							"message": "Un pourcentage dépend de la quantité de départ : on ne l'ajoute pas et on ne le retire pas comme un nombre."
+						},
+						{
+							"answer": "{{eval:1+t/100;d}}x",
+							"label": "Sens de l'évolution",
+							"message": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur est $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"Donc $f(x)={{eval:1-t/100;d}}x$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on la quantité de départ $x$ ?"
+		},
+		{
+			"statement": "Un club comptait $x$ membres. Leur nombre a diminué de ${{t}}~\\%$ : il y en a maintenant $f(x)$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "12|15|18|20|25|30|35|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t/100;d}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100;d}}x",
+							"label": "Évolution seule",
+							"message": "C'est seulement ce qui change : il faut partir de la quantité entière."
+						},
+						{
+							"answer": "x-{{t}}",
+							"label": "Pourcentage pris comme un nombre",
+							"message": "Un pourcentage dépend de la quantité de départ : on ne l'ajoute pas et on ne le retire pas comme un nombre."
+						},
+						{
+							"answer": "{{eval:1+t/100;d}}x",
+							"label": "Sens de l'évolution",
+							"message": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur est $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"Donc $f(x)={{eval:1-t/100;d}}x$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on la quantité de départ $x$ ?"
+		},
+		{
+			"statement": "Un loyer de $x$ euros baisse de ${{t}}~\\%$. Le nouveau loyer est de $f(x)$ euros.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t/100;d}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100;d}}x",
+							"label": "Évolution seule",
+							"message": "C'est seulement ce qui change : il faut partir de la quantité entière."
+						},
+						{
+							"answer": "x-{{t}}",
+							"label": "Pourcentage pris comme un nombre",
+							"message": "Un pourcentage dépend de la quantité de départ : on ne l'ajoute pas et on ne le retire pas comme un nombre."
+						},
+						{
+							"answer": "{{eval:1+t/100;d}}x",
+							"label": "Sens de l'évolution",
+							"message": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur est $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"Donc $f(x)={{eval:1-t/100;d}}x$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on la quantité de départ $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["0.85x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évolution seule",
+			"variationIndex": 0,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["0.15x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement ce qui change : il faut partir de la quantité entière."
+			}
+		},
+		{
+			"description": "Pourcentage pris comme un nombre",
+			"variationIndex": 0,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["x-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage dépend de la quantité de départ : on ne l'ajoute pas et on ne le retire pas comme un nombre."
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 0,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["1.15x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["0.8x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évolution seule",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["0.2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement ce qui change : il faut partir de la quantité entière."
+			}
+		},
+		{
+			"description": "Pourcentage pris comme un nombre",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["x-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage dépend de la quantité de départ : on ne l'ajoute pas et on ne le retire pas comme un nombre."
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["1.2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["0.97x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évolution seule",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["0.03x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement ce qui change : il faut partir de la quantité entière."
+			}
+		},
+		{
+			"description": "Pourcentage pris comme un nombre",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage dépend de la quantité de départ : on ne l'ajoute pas et on ne le retire pas comme un nombre."
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["1.03x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		}
+	]
+}

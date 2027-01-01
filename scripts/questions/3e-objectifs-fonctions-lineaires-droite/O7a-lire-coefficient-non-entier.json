@@ -1,0 +1,211 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Lire le coefficient d'une fonction linéaire sur sa droite : coefficient non entier",
+	"description": "Aucun point donné.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ({{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```\n\nLe coefficient de $f$ est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["gcd(p, q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q/p}}",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise l'ordonnée du point par son abscisse."
+						},
+						{
+							"answer": "{{eval:-p/q}}",
+							"label": "Signe",
+							"message": "Regarde si la droite monte ou descend : cela donne le signe du coefficient."
+						},
+						{
+							"answer": "{{eval:p}}",
+							"label": "Ordonnée seule",
+							"message": "C'est l'ordonnée d'un point : il reste à la diviser par son abscisse."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passe par le point $A({{q}}\\,;{{p}})$.",
+					"```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ({{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\npoints: A({{q}} ; {{p}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```",
+					"On a $f({{q}})={{p}}$, donc le coefficient est $\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Cherche un point de la droite, autre que l'origine, placé sur un croisement du quadrillage. Divise son ordonnée par son abscisse."
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = (-{{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```\n\nLe coefficient de $f$ est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["gcd(p, q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-q/p}}",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise l'ordonnée du point par son abscisse."
+						},
+						{
+							"answer": "{{eval:p/q}}",
+							"label": "Signe",
+							"message": "Regarde si la droite monte ou descend : cela donne le signe du coefficient."
+						},
+						{
+							"answer": "{{eval:-p}}",
+							"label": "Ordonnée seule",
+							"message": "C'est l'ordonnée d'un point : il reste à la diviser par son abscisse."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passe par le point $A({{q}}\\,;-{{p}})$.",
+					"```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = (-{{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\npoints: A({{q}} ; -{{p}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```",
+					"On a $f({{q}})=-{{p}}$, donc le coefficient est $-\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Cherche un point de la droite, autre que l'origine, placé sur un croisement du quadrillage. Divise son ordonnée par son abscisse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise l'ordonnée du point par son abscisse."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la droite monte ou descend : cela donne le signe du coefficient."
+			}
+		},
+		{
+			"description": "Ordonnée seule",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée d'un point : il reste à la diviser par son abscisse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["-\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["-\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise l'ordonnée du point par son abscisse."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la droite monte ou descend : cela donne le signe du coefficient."
+			}
+		},
+		{
+			"description": "Ordonnée seule",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée d'un point : il reste à la diviser par son abscisse."
+			}
+		}
+	]
+}

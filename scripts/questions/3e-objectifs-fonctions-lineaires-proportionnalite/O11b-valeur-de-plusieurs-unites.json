@@ -1,0 +1,339 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Écrire la fonction linéaire d'une situation : cas 2",
+	"description": "Valeur donnée pour plusieurs unités.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "${{m}}$ kg de cerises coûtent ${{eval:t;d}}$ euros, et le prix est proportionnel à la masse. On note $f(x)$ le prix, en euros, de $x$ kg de cerises.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..6"
+				},
+				{
+					"name": "c",
+					"expression": "9|11|13|15"
+				},
+				{
+					"name": "t",
+					"expression": "eval:m*c/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/2;d}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t;d}}x",
+							"label": "Valeur totale",
+							"message": "Ce nombre est la valeur pour plusieurs unités : cherche-la pour une seule."
+						},
+						{
+							"answer": "\\frac{x}{ {{eval:c/2;d}} }",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise la valeur totale par le nombre d'unités."
+						},
+						{
+							"answer": "{{eval:c/2;d}}",
+							"label": "x oublié",
+							"message": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour un seul kilogramme, on divise : ${{eval:t;d}}\\div{{m}}={{eval:c/2;d}}$.",
+					"Donc $f(x)={{eval:c/2;d}}x$."
+				]
+			},
+			"hint": "Cherche d'abord la valeur pour une seule unité, puis multiplie-la par $x$."
+		},
+		{
+			"statement": "En ${{m}}$ minutes, un robinet au débit constant verse ${{eval:t;d}}$ litres d'eau. On note $f(x)$ le volume, en litres, versé en $x$ minutes.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..8"
+				},
+				{
+					"name": "c",
+					"expression": "15|17|19|21|24"
+				},
+				{
+					"name": "t",
+					"expression": "eval:m*c/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/2;d}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t;d}}x",
+							"label": "Valeur totale",
+							"message": "Ce nombre est la valeur pour plusieurs unités : cherche-la pour une seule."
+						},
+						{
+							"answer": "\\frac{x}{ {{eval:c/2;d}} }",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise la valeur totale par le nombre d'unités."
+						},
+						{
+							"answer": "{{eval:c/2;d}}",
+							"label": "x oublié",
+							"message": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une seule minute, on divise : ${{eval:t;d}}\\div{{m}}={{eval:c/2;d}}$.",
+					"Donc $f(x)={{eval:c/2;d}}x$."
+				]
+			},
+			"hint": "Cherche d'abord la valeur pour une seule unité, puis multiplie-la par $x$."
+		},
+		{
+			"statement": "Une machine fabrique toujours le même nombre de pièces par heure. En ${{m}}$ heures, elle en fabrique ${{eval:t;d}}$. On note $f(x)$ le nombre de pièces fabriquées en $x$ heures.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..8"
+				},
+				{
+					"name": "c",
+					"expression": "60|70|80|90|110"
+				},
+				{
+					"name": "t",
+					"expression": "eval:m*c/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/2;d}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t;d}}x",
+							"label": "Valeur totale",
+							"message": "Ce nombre est la valeur pour plusieurs unités : cherche-la pour une seule."
+						},
+						{
+							"answer": "\\frac{x}{ {{eval:c/2;d}} }",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise la valeur totale par le nombre d'unités."
+						},
+						{
+							"answer": "{{eval:c/2;d}}",
+							"label": "x oublié",
+							"message": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une seule heure, on divise : ${{eval:t;d}}\\div{{m}}={{eval:c/2;d}}$.",
+					"Donc $f(x)={{eval:c/2;d}}x$."
+				]
+			},
+			"hint": "Cherche d'abord la valeur pour une seule unité, puis multiplie-la par $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"c": "9",
+				"t": "13.5"
+			},
+			"answers": ["4.5x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur totale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"c": "9",
+				"t": "13.5"
+			},
+			"answers": ["13.5x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est la valeur pour plusieurs unités : cherche-la pour une seule."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"c": "9",
+				"t": "13.5"
+			},
+			"answers": ["\\frac{x}{ 4.5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise la valeur totale par le nombre d'unités."
+			}
+		},
+		{
+			"description": "x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"c": "9",
+				"t": "13.5"
+			},
+			"answers": ["4.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"c": "15",
+				"t": "30"
+			},
+			"answers": ["7.5x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur totale",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"c": "15",
+				"t": "30"
+			},
+			"answers": ["30x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est la valeur pour plusieurs unités : cherche-la pour une seule."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"c": "15",
+				"t": "30"
+			},
+			"answers": ["\\frac{x}{ 7.5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise la valeur totale par le nombre d'unités."
+			}
+		},
+		{
+			"description": "x oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"c": "15",
+				"t": "30"
+			},
+			"answers": ["7.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"c": "80",
+				"t": "200"
+			},
+			"answers": ["40x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur totale",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"c": "80",
+				"t": "200"
+			},
+			"answers": ["200x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est la valeur pour plusieurs unités : cherche-la pour une seule."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"c": "80",
+				"t": "200"
+			},
+			"answers": ["\\frac{x}{ 40 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise la valeur totale par le nombre d'unités."
+			}
+		},
+		{
+			"description": "x oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"c": "80",
+				"t": "200"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+			}
+		}
+	]
+}

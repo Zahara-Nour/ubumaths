@@ -1,0 +1,265 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-041"
+	},
+	"title": "Reconnaître la droite d'une fonction linéaire parmi plusieurs tracés",
+	"description": "Droites et courbes.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche tous les tracés qui représentent une fonction linéaire.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=d_1\ng(x) = (-1)/2*x+2   rouge   nom=d_2\nh(x) = 0.5*x^2   vert   nom=d_3\nk(x) = (-{{p}})/2*x   orange   nom=d_4\ntaille: moyenne\ndescription: Quatre tracés nommés d1 à d4.\n```\n\n```choix\nplusieurs: oui\nmelanger: non\n- $d_1$\n- $d_2$\n- $d_3$\n- $d_4$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1|2"
+				},
+				{
+					"name": "p",
+					"expression": "1|2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Ne passe pas par l'origine",
+							"message": "C'est bien une droite, mais elle ne passe pas par l'origine."
+						},
+						{
+							"answer": "2",
+							"label": "Pas une droite",
+							"message": "Ce tracé passe par l'origine, mais ce n'est pas une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fonction linéaire est représentée par une droite qui passe par l'origine.",
+					"C'est le cas de $d_1$ et de $d_4$. La droite $d_2$ ne passe pas par l'origine, et $d_3$ n'est pas une droite."
+				]
+			},
+			"hint": "Regarde deux choses : le tracé est-il une droite ? Passe-t-il par l'origine du repère ?"
+		},
+		{
+			"statement": "Coche tous les tracés qui représentent une fonction linéaire.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = -4   bleu   nom=d_1\ng(x) = (-{{p}})/2*x   rouge   nom=d_2\nh(x) = ({{m}})*x   vert   nom=d_3\nk(x) = (-0.4)*x^2   orange   nom=d_4\ntaille: moyenne\ndescription: Quatre tracés nommés d1 à d4.\n```\n\n```choix\nplusieurs: oui\nmelanger: non\n- $d_1$\n- $d_2$\n- $d_3$\n- $d_4$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1|2"
+				},
+				{
+					"name": "p",
+					"expression": "1|2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Ne passe pas par l'origine",
+							"message": "C'est bien une droite, mais elle ne passe pas par l'origine."
+						},
+						{
+							"answer": "3",
+							"label": "Pas une droite",
+							"message": "Ce tracé passe par l'origine, mais ce n'est pas une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fonction linéaire est représentée par une droite qui passe par l'origine.",
+					"C'est le cas de $d_2$ et de $d_3$. La droite $d_1$ ne passe pas par l'origine, et $d_4$ n'est pas une droite."
+				]
+			},
+			"hint": "Regarde deux choses : le tracé est-il une droite ? Passe-t-il par l'origine du repère ?"
+		},
+		{
+			"statement": "Coche tous les tracés qui représentent une fonction linéaire.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = 0.5*x^2   bleu   nom=d_1\ng(x) = ({{m}})*x-3   rouge   nom=d_2\nh(x) = (-{{p}})/2*x   vert   nom=d_3\nk(x) = (-1)/2*x+2   orange   nom=d_4\ntaille: moyenne\ndescription: Quatre tracés nommés d1 à d4.\n```\n\n```choix\nplusieurs: oui\nmelanger: non\n- $d_1$\n- $d_2$\n- $d_3$\n- $d_4$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1|2"
+				},
+				{
+					"name": "p",
+					"expression": "1|2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pas une droite",
+							"message": "Ce tracé passe par l'origine, mais ce n'est pas une droite."
+						},
+						{
+							"answer": "1",
+							"label": "Ne passe pas par l'origine",
+							"message": "C'est bien une droite, mais elle ne passe pas par l'origine."
+						},
+						{
+							"answer": "3",
+							"label": "Ne passe pas par l'origine",
+							"message": "C'est bien une droite, mais elle ne passe pas par l'origine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fonction linéaire est représentée par une droite qui passe par l'origine.",
+					"C'est le cas de $d_3$ seulement. Les droites $d_2$ et $d_4$ ne passent pas par l'origine, et $d_1$ n'est pas une droite."
+				]
+			},
+			"hint": "Regarde deux choses : le tracé est-il une droite ? Passe-t-il par l'origine du repère ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "3"
+			},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ne passe pas par l'origine",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "3"
+			},
+			"answers": ["0;3;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien une droite, mais elle ne passe pas par l'origine."
+			}
+		},
+		{
+			"description": "Pas une droite",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "3"
+			},
+			"answers": ["0;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce tracé passe par l'origine, mais ce n'est pas une droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"p": "2"
+			},
+			"answers": ["1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ne passe pas par l'origine",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"p": "2"
+			},
+			"answers": ["1;2;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien une droite, mais elle ne passe pas par l'origine."
+			}
+		},
+		{
+			"description": "Pas une droite",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"p": "2"
+			},
+			"answers": ["1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce tracé passe par l'origine, mais ce n'est pas une droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"p": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas une droite",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"p": "1"
+			},
+			"answers": ["2;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce tracé passe par l'origine, mais ce n'est pas une droite."
+			}
+		},
+		{
+			"description": "Ne passe pas par l'origine",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"p": "1"
+			},
+			"answers": ["2;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien une droite, mais elle ne passe pas par l'origine."
+			}
+		},
+		{
+			"description": "Ne passe pas par l'origine",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"p": "1"
+			},
+			"answers": ["2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien une droite, mais elle ne passe pas par l'origine."
+			}
+		}
+	]
+}
