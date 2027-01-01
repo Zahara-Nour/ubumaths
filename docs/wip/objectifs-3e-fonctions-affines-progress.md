@@ -1,16 +1,17 @@
 ---
 title: Objectifs du chapitre « Lire une droite : les fonctions affines » (3e)
 date: 2027-01-01
-status: en cours, paquets validés, modèles à écrire
+status: en cours, modèles écrits, brouillons à créer en prod
 ---
 
 # Objectifs de `3e-fonctions-affines`
 
 ## Reprendre ici
 
-- **État** : chapitre lu en prod, liste (15 objectifs) et paquets des quatre groupes validés (validations 1 et 2). Aucun modèle écrit.
-- **Prochaine action** : écrire les 26 modèles neufs (étape 3 de la skill), un dossier par groupe.
-- **En attente de David** : rien.
+- **État** : chapitre lu en prod, liste (15 objectifs) et paquets des quatre groupes validés (validations 1 et 2). Les 25 modèles neufs sont écrits, vérifiés et joués en local (toutes les variations vues à l'écran) ; 3 coups de pouce prêts.
+- **Prochaine action** : une fois les brouillons créés, commiter les `id`, générer la migration de rangement et celle des coups de pouce
+  (`migration-contenu.ts --dir scripts/questions/3e-objectifs-fonctions-affines-coups-de-pouce`), puis une seule PR.
+- **En attente de David** : créer les brouillons (`bash docs/wip/questions/objectifs-3e-fonctions-affines/creer.sh --publier`, depuis ce worktree).
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines`.
 
@@ -82,7 +83,7 @@ E = « M'entraîner », T = « Me tester ». (2de) = modèle de Seconde, repris 
 | 2        | O2b : donner a et b, cas 2 (a ou b nul : f(x) = 5x, f(x) = 5)                         | E, T    | à créer |
 | 2        | O2c : donner a et b, cas 3 (il faut d'abord développer ou réduire)                    | E, T    | à créer |
 | 3        | `15ddcc75` Déterminer une image par une fonction affine                               | E       | existe  |
-| 3        | O3a : calculer une image, cas 1 (nombres négatifs)                                    | E, T    | à créer |
+| 3        | O3a = `3a5e4e20`, déjà publié (calculer une image, nombres négatifs)                  | E, T    | existe  |
 | 3        | O3b : calculer une image, cas 2 (coefficient en fraction)                             | E, T    | à créer |
 | 4        | `c94c0a9d` Méthode : image ou antécédent, quel calcul ?                               | E       | existe  |
 | 4        | `f12528c8` Calculer l'antécédent d'un nombre : fonction affine (2de)                  | E, T    | existe  |
@@ -156,4 +157,4 @@ pointillés (asymptote) : pas de droite verticale dans O6a. `216555e7` (1re) éc
 Écartés : `cb545bd7` (4e : deux de ses variations ne sont pas affines) ; `db8158bd` (2de : mélange les objectifs 14 et 15) ;
 `e004ffae`, `bc10c7a1` (2de : inéquation ; équation de droite par deux points).
 
-Bilan des quatre groupes : 26 modèles neufs (11, 4, 6, 5) et 3 modèles publiés à compléter d'un coup de pouce.
+Bilan des quatre groupes : 25 modèles neufs (10, 4, 6, 5 ; O3a existait déjà à l'identique, `3a5e4e20`, chapitre 5) et 3 modèles publiés à compléter d'un coup de pouce.
