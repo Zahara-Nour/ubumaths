@@ -11,8 +11,8 @@ status: étape 2, paquets à proposer
 _Mis à jour le 2027-01-01._
 
 - **État** : relevé en prod fait ; liste de 17 objectifs validée par David le 2027-01-01.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2), une validation par groupe.
-- **En attente de David** : valider les paquets du groupe « Équations du premier degré ».
+- **Prochaine action** : paquets des groupes suivants (étape 2), une validation par groupe ; groupe 1 validé.
+- **En attente de David** : valider les paquets du groupe « Équations produit nul ».
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
@@ -71,7 +71,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 
 Aucun modèle publié n'est découpé ni modifié : les « Me tester » neufs se créent à côté. (vN = variation N, à partir de 0)
 
-**Équations du premier degré : proposé le 2027-01-01, à valider.** 5 modèles à créer, 1 modèle de 2de repris.
+**Équations du premier degré : validé par David le 2027-01-01**, modèles de 4e et de 2de compris. 5 modèles à créer, 1 modèle de 2de repris.
 
 1. Dire si un nombre est solution
    - M'entraîner : `fd20acd6` (calculer les deux membres, puis conclure), `20d08525` (4e, une solution parmi quatre nombres).
@@ -85,3 +85,21 @@ Aucun modèle publié n'est découpé ni modifié : les « Me tester » neufs se
 
 Dans aucun paquet : `dcf060e6`, `e32c95b0` (ax + b = 0, couvert par `c81c5852`), `06360e4d`, `834c734f` et les autres modèles de
 2de (solution à écrire sous la forme S = {…}, ou équations sans solution).
+
+**Équations produit nul : proposé le 2027-01-01, à valider.** 2 modèles à créer, 9 modèles de 2de repris.
+
+4. Équation comme (x − 3)(2x + 5) = 0
+   - M'entraîner : `ae04a28c`, `39ad8de0` (2de, avec coup de pouce).
+   - Me tester, rien à créer, trois modèles de 2de : `ae04a28c` (deux parenthèses), `39ad8de0` (3x(x + 2) = 0, solution 0),
+     `2296fd79` ((2x + 3)² = 0, une seule solution).
+5. Factoriser d'abord
+   - M'entraîner : `2ab49a6f` (neuf cas mélangés), `380089fb` (trouver des nombres), et le second modèle neuf.
+   - Me tester : `5e610a7e` (2de, x² = 7x, 3x² + 5x = 0), `0ebf2e70` (2de, facteur commun entre parenthèses) ; à créer :
+     9x² − 25 = 0 ; x² − 10x + 25 = 0, une seule solution.
+6. Choisir la première étape
+   - M'entraîner : `f5ba9615`.
+   - Me tester, rien à créer, quatre modèles de 2de, mêmes cinq choix : `cfd0b806` (produit nul), `8b92bf98` (tout passer à
+     gauche et factoriser), `a6f53308` (premier degré), `4f77166a` (développer d'abord). `c4c8fbe3` (x² = a) est écarté :
+     chapitre suivant.
+
+Un objectif prend un modèle entier, jamais une partie de ses variations : `2ab49a6f` ne va donc pas dans l'objectif 4.
