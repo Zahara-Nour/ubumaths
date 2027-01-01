@@ -8,8 +8,8 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (20 objectifs) ; étape 2 en cours, groupe « Utiliser une translation ».
-- **Prochaine action** : proposer les paquets du groupe 1, puis des trois autres, un groupe par validation.
+- **État** : étape 1 validée (20 objectifs) ; étape 2 : groupe 1 validé (10 modèles à créer), groupe 2 proposé.
+- **Prochaine action** : réponse de David sur le groupe 2, puis proposer les groupes 3 et 4.
 - **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : les modèles de 4e sur la translation (`e7ef2835`, `0150ef82`…) n'ont pas le niveau 3e ; `1191f8d2`, `d157dfb2`,
   `787cc937`, `ff3bd841`, `fd7b5085`, `c30aba98` servent aussi au chapitre de 2de : ne pas les modifier.
@@ -75,7 +75,7 @@ Démarche : skill `/objectifs-chapitre`.
 
 Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
 
-**Utiliser une translation : proposé le 2027-01-01, à valider.** 10 modèles à créer.
+**Utiliser une translation : validé par David le 2027-01-01, modèles de 4e compris.** 10 modèles à créer.
 
 1. Construire l'image d'un point par une translation
    - M'entraîner : `a24bb462` (quelle démarche), O1a, O1b.
@@ -100,3 +100,29 @@ translation(M, vecteur=(A, B))`).
 `0150ef82`, `e7ef2835`, `8b30506f` et `c06a09ce` sont des modèles de 4e, sans le niveau 3e ; les deux premiers sont déjà dans des séries de
 ce chapitre. Aucun modèle publié n'est modifié. `0b5e8250` (pavage) va au n° 16. Pas pris : `5cc5aa3b`, `115afed6` (méthode, 4e), `a32c8fee`
 (tortue, 4e), cartes et vrai ou faux de cours.
+
+**Reconnaître et utiliser des vecteurs égaux : proposé le 2027-01-01, à valider.** 5 modèles à créer.
+
+Quatre modèles de 2de, écrits pour les objectifs de ce niveau, posent exactement ces questions avec des mots de 3e (coups de pouce, corrections et
+messages relus dans les JSON) : repris tels quels plutôt que recopiés.
+
+6. Reconnaître des vecteurs égaux sur une figure
+   - M'entraîner : `ff3bd841`, `c6109b7d`, `8042b194` (2de).
+   - Me tester : `c6109b7d` (flèches sur un quadrillage), `8042b194` (réseau de parallélogrammes). Rien à créer.
+7. Reconnaître des vecteurs opposés sur une figure
+   - M'entraîner : `ff3bd841`, O7a, O7b.
+   - Me tester, à créer, « coche tous les vecteurs opposés à… » : O7a, flèches sur un quadrillage (piège : vecteur égal) ; O7b, réseau de
+     parallélogrammes, vecteurs nommés par leurs points (AB et BA compris).
+8. Placer un point défini par une égalité de vecteurs
+   - M'entraîner : `fd7b5085`, `21a47698`, `900581a8` (2de).
+   - Me tester : `21a47698` (CD = AB), `900581a8` (DC = AB), l'élève place le point. Rien à créer.
+9. Passer d'une égalité de vecteurs à un parallélogramme, et inversement
+   - M'entraîner : `35f4b5cb`, `ff3bd841`, O9a, O9b.
+   - Me tester, à créer, sans figure : O9a, une égalité donnée, quel quadrilatère est un parallélogramme ; O9b, un parallélogramme donné,
+     « coche toutes les égalités vraies » (piège : l'ordre des lettres).
+10. Traduire « I est le milieu de [AB] »
+    - M'entraîner : `35f4b5cb`, O10a.
+    - Me tester, à créer : O10a, « coche toutes les égalités qui veulent dire que… », sans produit par un nombre (pièges : AI = BI, longueurs
+      égales, AI + IB = AB). `ea7e2613` et `58e50dc0` (2de) emploient 2 AI et 1/2 AB : pas pris.
+
+Le vecteur nul est dans `ff3bd841` (AB = 0) ; il revient au groupe 3.
