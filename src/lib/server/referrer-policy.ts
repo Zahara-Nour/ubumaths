@@ -34,6 +34,7 @@ export const TOKEN_ROUTE_IDS: ReadonlySet<string> = new Set([
 	'/(public)/cours/[token]',
 	'/(public)/cours/[token]/fiche/[id]',
 	'/(public)/cours/[token]/document/[id]',
+	'/(public)/cours/[token]/serie/[id]',
 	'/(public)/cahier/[token]',
 	'/(public)/cahier/[token]/fiche/[id]',
 	'/(public)/consent/[token]',

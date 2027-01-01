@@ -14,6 +14,8 @@ describe('referrerPolicyFor (écart L148)', () => {
 		'/(public)/cours/[token]',
 		'/(public)/cours/[token]/fiche/[id]',
 		'/(public)/cours/[token]/document/[id]',
+		// Le 303 vers l'entraînement : sans strict-origin, le jeton partirait dans le referrer
+		'/(public)/cours/[token]/serie/[id]',
 		'/(public)/cahier/[token]',
 		'/(public)/cahier/[token]/fiche/[id]',
 		'/(public)/consent/[token]'
