@@ -889,3 +889,12 @@ Choisie par David le 2026-12-31 dans la liste du relevé #4362.
   appeler `get_class_course_by_share_token`). Hypothèses restantes : HTML lourd d'un gros cours
   (tous les chapitres rendus en HTML, puis leurs données sérialisées pour le navigateur), navigateur intégré à une appli (ENT, messagerie)
   qui démarre à froid, téléphones lents.
+- **Mesure d'une vraie page (2026-12-31, accord de David, une seule visite, `/api/**` bloqué)** :
+  le cours le plus gros (3 chapitres, 58 séries) pèse **209 Ko de HTML (24 Ko compressés)**, contre
+  41 Ko pour `/auth/login`. Labo mobile lent : HTML fini à 959 ms (262 ms pour la connexion), la
+  feuille de style ne part qu'à 874 ms, **FCP 1 464 ms** (788 ms pour la connexion).
+- Coupable principal : **le lien de lancement de chaque série** (`launchHref`, composition dans
+  l'URL, JSON encodé **deux fois** : `%2522`), jusqu'à 3 432 caractères. Il est écrit deux fois :
+  dans le `href` et dans les données envoyées au navigateur (`launchHref`). Liens remplacés par une
+  adresse courte : 214 → 112 Ko, **33 → 18 Ko compressés**.
+- Une vingtaine de modules JS se chargent après le premier affichage, sans le retarder.
