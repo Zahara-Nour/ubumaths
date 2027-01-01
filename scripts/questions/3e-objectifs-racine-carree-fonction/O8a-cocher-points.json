@@ -1,0 +1,255 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > définition et courbe",
+		"point": "3-046"
+	},
+	"title": "Cocher les points de la courbe de la fonction carré",
+	"description": "Cinq points, coordonnées entières ou décimales.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les points de la courbe de la fonction carré.\n\n```choix\nplusieurs: oui\n- $(-{{n}}\\,;{{eval:n^2}})$\n- $({{eval:d/10;d}}\\,;{{eval:d^2/100;d}})$\n- $({{m}}\\,;{{eval:2*m}})$\n- $({{eval:k^2}}\\,;{{k}})$\n- $(-{{j}}\\,;{{eval:-j^2}})$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "j",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Ordonnée double",
+							"message": "L'ordonnée est le double de l'abscisse, pas son carré."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées échangées",
+							"message": "C'est l'abscisse qui est le carré de l'ordonnée, et non l'inverse."
+						},
+						{
+							"answer": "4",
+							"label": "Ordonnée négative",
+							"message": "Un carré n'est jamais négatif : l'ordonnée ne peut pas être négative."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour chaque point, on calcule le carré de l'abscisse et on le compare à l'ordonnée.",
+					"$(-{{n}})^2={{eval:n^2}}$ et ${{eval:d/10;d}}^2={{eval:d^2/100;d}}$"
+				]
+			},
+			"hint": "Un point est sur la courbe si son ordonnée est le carré de son abscisse : fais le calcul pour chaque point."
+		},
+		{
+			"statement": "Coche les points de la courbe de la fonction carré.\n\n```choix\nplusieurs: oui\n- $({{n}}\\,;{{eval:n^2}})$\n- $({{eval:-d/10;d}}\\,;{{eval:d^2/100;d}})$\n- $(-{{m}}\\,;{{eval:2*m}})$\n- $({{eval:k^2}}\\,;-{{k}})$\n- $({{j}}\\,;{{eval:-j^2}})$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "j",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Ordonnée double",
+							"message": "L'ordonnée est le double de l'abscisse, pas son carré."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées échangées",
+							"message": "C'est l'abscisse qui est le carré de l'ordonnée, et non l'inverse."
+						},
+						{
+							"answer": "4",
+							"label": "Ordonnée négative",
+							"message": "Un carré n'est jamais négatif : l'ordonnée ne peut pas être négative."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour chaque point, on calcule le carré de l'abscisse et on le compare à l'ordonnée.",
+					"${{n}}^2={{eval:n^2}}$ et $({{eval:-d/10;d}})^2={{eval:d^2/100;d}}$"
+				]
+			},
+			"hint": "Un point est sur la courbe si son ordonnée est le carré de son abscisse : fais le calcul pour chaque point."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"d": "5",
+				"m": "4",
+				"k": "3",
+				"j": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée double",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"d": "5",
+				"m": "4",
+				"k": "3",
+				"j": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée est le double de l'abscisse, pas son carré."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"d": "5",
+				"m": "4",
+				"k": "3",
+				"j": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse qui est le carré de l'ordonnée, et non l'inverse."
+			}
+		},
+		{
+			"description": "Ordonnée négative",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"d": "5",
+				"m": "4",
+				"k": "3",
+				"j": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : l'ordonnée ne peut pas être négative."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"d": "5",
+				"m": "4",
+				"k": "3",
+				"j": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée double",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"d": "5",
+				"m": "4",
+				"k": "3",
+				"j": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée est le double de l'abscisse, pas son carré."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"d": "5",
+				"m": "4",
+				"k": "3",
+				"j": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse qui est le carré de l'ordonnée, et non l'inverse."
+			}
+		},
+		{
+			"description": "Ordonnée négative",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"d": "5",
+				"m": "4",
+				"k": "3",
+				"j": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : l'ordonnée ne peut pas être négative."
+			}
+		}
+	]
+}

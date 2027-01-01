@@ -1,0 +1,232 @@
+{
+	"migration": "supabase/migrations/20270101114850_questions_3e_objectifs_fonctions_affines_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "e0be587c-c29e-4262-9c94-071cd7f0c9d3",
+			"title": "Cocher les fonctions affines : cas 1",
+			"fichier": "3e-objectifs-fonctions-affines-expression/O1a-reconnaitre.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-044"]
+		},
+		{
+			"id": "6d0ea2ec-08dc-4d5b-9382-2d0674750e15",
+			"title": "Cocher les fonctions affines : cas 2",
+			"fichier": "3e-objectifs-fonctions-affines-expression/O1b-reconnaitre-developper.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-044"]
+		},
+		{
+			"id": "e51af5ac-decd-4f60-8671-0afb9916a764",
+			"title": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 1",
+			"fichier": "3e-objectifs-fonctions-affines-expression/O2a-coefficients-ordre.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-044"]
+		},
+		{
+			"id": "78b0cbc1-85a7-4dc6-8686-f8b849ddee4a",
+			"title": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 2",
+			"fichier": "3e-objectifs-fonctions-affines-expression/O2b-coefficients-nuls.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-044"]
+		},
+		{
+			"id": "df5a7817-b44e-4ee5-b0e9-64ab01cd6c6d",
+			"title": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 3",
+			"fichier": "3e-objectifs-fonctions-affines-expression/O2c-coefficients-developper.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-044"]
+		},
+		{
+			"id": "f76c9135-dca9-460a-9ae5-429e4d776c3c",
+			"title": "Calculer une image par une fonction affine : coefficient en fraction",
+			"fichier": "3e-objectifs-fonctions-affines-expression/O3b-image-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		},
+		{
+			"id": "33ece9e8-1f99-4787-b40a-0f98e482f68b",
+			"title": "Calculer un antécédent par une fonction affine : coefficient en fraction",
+			"fichier": "3e-objectifs-fonctions-affines-expression/O4a-antecedent-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		},
+		{
+			"id": "d2ffbb4a-48e3-478b-840a-0d6407c0521d",
+			"title": "Trouver une fonction affine avec f(0) et une autre image, étape par étape",
+			"fichier": "3e-objectifs-fonctions-affines-expression/O5a-deux-images-guide.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-066"]
+		},
+		{
+			"id": "3aaa6acf-5221-40c9-9cb5-6ec32afa570e",
+			"title": "Trouver une fonction affine avec f(0) et une autre image : cas 1",
+			"fichier": "3e-objectifs-fonctions-affines-expression/O5b-deux-images-entier.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-066"]
+		},
+		{
+			"id": "85d50878-4401-4ce3-a29d-33009c1d553e",
+			"title": "Trouver une fonction affine avec f(0) et une autre image : cas 2",
+			"fichier": "3e-objectifs-fonctions-affines-expression/O5c-deux-images-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-066"]
+		},
+		{
+			"id": "32111c32-ef2a-4952-8518-48eed4e17c99",
+			"title": "Cocher les tracés qui représentent une fonction affine",
+			"fichier": "3e-objectifs-fonctions-affines-droite/O6a-cocher-traces.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-044"]
+		},
+		{
+			"id": "1d1f6d88-4542-4e1a-b1f4-ce9de1547cf3",
+			"title": "Cocher les points de la droite d'une fonction affine : cas 1",
+			"fichier": "3e-objectifs-fonctions-affines-droite/O7a-cocher-points-entier.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		},
+		{
+			"id": "d5a182a0-19fc-407b-9222-6739b0f43df9",
+			"title": "Cocher les points de la droite d'une fonction affine : cas 2",
+			"fichier": "3e-objectifs-fonctions-affines-droite/O7b-cocher-points-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		},
+		{
+			"id": "9a7ecaf5-055c-4b0a-95e6-4aa8d6a4a2ab",
+			"title": "Tracer la droite d'une fonction affine : cas 3",
+			"fichier": "3e-objectifs-fonctions-affines-droite/O8a-tracer-constante.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-044"]
+		},
+		{
+			"id": "09b47020-8588-432c-b7b5-5d619d4d2dfa",
+			"title": "Lire le coefficient directeur : graduations différentes de 1",
+			"fichier": "3e-objectifs-fonctions-affines-lecture/O10a-lire-a-graduations.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-067"]
+		},
+		{
+			"id": "c12c649d-2b4e-4e6b-ad54-ce70a3a232f3",
+			"title": "Trouver l'expression d'une fonction affine à partir de sa droite : coefficient entier",
+			"fichier": "3e-objectifs-fonctions-affines-lecture/O11a-expression-entier.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-067"]
+		},
+		{
+			"id": "c780edd5-3a5b-4a87-aac3-2682dce6ba26",
+			"title": "Retrouver la droite d'une fonction affine, étape par étape",
+			"fichier": "3e-objectifs-fonctions-affines-lecture/O12a-choisir-droite-guide.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-067"]
+		},
+		{
+			"id": "0a1b03f8-76ee-415a-8577-83f8b57f0c29",
+			"title": "Retrouver la droite d'une fonction affine parmi quatre : cas 1",
+			"fichier": "3e-objectifs-fonctions-affines-lecture/O12b-choisir-droite-entier.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-067"]
+		},
+		{
+			"id": "f45ac529-7813-4ec0-bf0c-c98f63ff9c18",
+			"title": "Retrouver la droite d'une fonction affine parmi quatre : cas 2",
+			"fichier": "3e-objectifs-fonctions-affines-lecture/O12c-choisir-droite-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-067"]
+		},
+		{
+			"id": "e45985df-1326-4838-ae74-1a6c4c6c8d61",
+			"title": "Lire l'ordonnée à l'origine : graduations différentes de 1",
+			"fichier": "3e-objectifs-fonctions-affines-lecture/O9a-lire-b-graduations.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-045"]
+		},
+		{
+			"id": "5896ec32-099a-4f1b-8336-b2cf24cf6901",
+			"title": "Écrire la fonction affine qui traduit une situation",
+			"fichier": "3e-objectifs-fonctions-affines-situations/O13a-traduire-situation.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		},
+		{
+			"id": "82ad6749-b2dd-4b0c-9e4b-4026ee88e10c",
+			"title": "Résoudre un problème avec une fonction affine : calculer un résultat",
+			"fichier": "3e-objectifs-fonctions-affines-situations/O14a-probleme-image.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		},
+		{
+			"id": "e8b56032-dc31-472f-adf0-2e3195dde9b0",
+			"title": "Résoudre un problème avec une fonction affine : retrouver le nombre de départ",
+			"fichier": "3e-objectifs-fonctions-affines-situations/O14b-probleme-antecedent.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		},
+		{
+			"id": "b3bea237-6bb3-4666-8bc1-0fbac86aa6ec",
+			"title": "Comparer deux tarifs : trouver quand ils sont égaux",
+			"fichier": "3e-objectifs-fonctions-affines-situations/O15a-tarifs-egaux.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		},
+		{
+			"id": "cbca8321-8d55-4462-b20f-9641790e1d6c",
+			"title": "Comparer deux tarifs sur un graphique",
+			"fichier": "3e-objectifs-fonctions-affines-situations/O15b-tarifs-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

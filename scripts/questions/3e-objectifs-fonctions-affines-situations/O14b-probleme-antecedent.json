@@ -1,0 +1,326 @@
+{
+	"id": "e8b56032-dc31-472f-adf0-2e3195dde9b0",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Résoudre un problème avec une fonction affine : retrouver le nombre de départ",
+	"description": "Aucune formule donnée.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une salle d'escalade demande ${{p}}~\\unit{€}$ d'inscription, puis ${{r}}~\\unit{€}$ par séance.\n\nAvec ${{y}}~\\unit{€}$ en tout, on a payé $?$ séances.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20..50"
+				},
+				{
+					"name": "r",
+					"expression": "6..12"
+				},
+				{
+					"name": "n",
+					"expression": "4..15"
+				},
+				{
+					"name": "y",
+					"expression": "eval:r*n+p"
+				}
+			],
+			"conditions": ["r != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y/r}}",
+							"label": "Inscription oubliée",
+							"message": "Enlève d'abord l'inscription du prix payé, puis divise."
+						},
+						{
+							"answer": "{{eval:y-p}}",
+							"label": "Division oubliée",
+							"message": "Tu as trouvé le prix des séances : divise-le par le prix d'une séance."
+						},
+						{
+							"answer": "{{eval:(y+p)/r}}",
+							"label": "Inscription ajoutée",
+							"message": "Il faut enlever l'inscription du prix payé, pas l'ajouter."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ séances, on paie ${{r}}x+{{p}}$ euros : on cherche $x$ tel que ${{r}}x+{{p}}={{y}}$.",
+					"${{r}}x={{y}}-{{p}}={{eval:r*n}}$.",
+					"$x=\\dfrac{ {{eval:r*n}} }{ {{r}} }={{n}}$."
+				]
+			},
+			"hint": "Note $x$ le nombre cherché et écris la quantité étudiée en fonction de $x$. À quel nombre doit-elle être égale ?"
+		},
+		{
+			"statement": "Une bougie mesure ${{p}}$ cm. Allumée, elle raccourcit de ${{r}}$ cm par heure.\n\nElle mesure ${{y}}$ cm au bout de $?$ heures.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20..30"
+				},
+				{
+					"name": "r",
+					"expression": "2|3"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "y",
+					"expression": "eval:p-r*n"
+				}
+			],
+			"conditions": ["y > 0", "y != r*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y/r}}",
+							"label": "Départ oublié",
+							"message": "Cherche d'abord la longueur qui a brûlé, puis divise."
+						},
+						{
+							"answer": "{{eval:p-y}}",
+							"label": "Division oubliée",
+							"message": "Tu as trouvé la longueur qui a brûlé : divise-la par la longueur brûlée en une heure."
+						},
+						{
+							"answer": "{{eval:(p+y)/r}}",
+							"label": "Longueurs ajoutées",
+							"message": "La longueur brûlée est la différence entre les deux longueurs, pas leur somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $x$ heures, elle mesure ${{p}}-{{r}}x$ cm : on cherche $x$ tel que ${{p}}-{{r}}x={{y}}$.",
+					"${{r}}x={{p}}-{{y}}={{eval:r*n}}$.",
+					"$x=\\dfrac{ {{eval:r*n}} }{ {{r}} }={{n}}$."
+				]
+			},
+			"hint": "Note $x$ le nombre cherché et écris la quantité étudiée en fonction de $x$. À quel nombre doit-elle être égale ?"
+		},
+		{
+			"statement": "Au pied d'une montagne, il fait ${{p}}$ °C. La température baisse de $6$ °C à chaque kilomètre de montée.\n\nIl fait ${{y}}$ °C après $?$ kilomètres de montée.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "5..20"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "y",
+					"expression": "eval:p-6*n"
+				}
+			],
+			"conditions": ["y != 0", "p+y != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p-y}}",
+							"label": "Division oubliée",
+							"message": "Tu as trouvé la baisse totale : divise-la par la baisse à chaque kilomètre."
+						},
+						{
+							"answer": "{{eval:(p+y)/6}}",
+							"label": "Erreur de signe",
+							"message": "La baisse est la différence entre les deux températures : attention au signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après $x$ kilomètres, il fait ${{p}}-6x$ degrés : on cherche $x$ tel que ${{p}}-6x={{y}}$.",
+					"$6x={{p}}-{{eval:y;()}}={{eval:6*n}}$.",
+					"$x=\\dfrac{ {{eval:6*n}} }{6}={{n}}$."
+				]
+			},
+			"hint": "Note $x$ le nombre cherché et écris la quantité étudiée en fonction de $x$. À quel nombre doit-elle être égale ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30",
+				"r": "8",
+				"n": "10",
+				"y": "110"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inscription oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30",
+				"r": "8",
+				"n": "10",
+				"y": "110"
+			},
+			"answers": ["\\frac{55}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Enlève d'abord l'inscription du prix payé, puis divise."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30",
+				"r": "8",
+				"n": "10",
+				"y": "110"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le prix des séances : divise-le par le prix d'une séance."
+			}
+		},
+		{
+			"description": "Inscription ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30",
+				"r": "8",
+				"n": "10",
+				"y": "110"
+			},
+			"answers": ["\\frac{35}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut enlever l'inscription du prix payé, pas l'ajouter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"r": "2",
+				"n": "5",
+				"y": "14"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Départ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"r": "2",
+				"n": "5",
+				"y": "14"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche d'abord la longueur qui a brûlé, puis divise."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"r": "2",
+				"n": "5",
+				"y": "14"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la longueur qui a brûlé : divise-la par la longueur brûlée en une heure."
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"r": "2",
+				"n": "5",
+				"y": "14"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur brûlée est la différence entre les deux longueurs, pas leur somme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"n": "3",
+				"y": "-8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"n": "3",
+				"y": "-8"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la baisse totale : divise-la par la baisse à chaque kilomètre."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"n": "3",
+				"y": "-8"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La baisse est la différence entre les deux températures : attention au signe."
+			}
+		}
+	]
+}

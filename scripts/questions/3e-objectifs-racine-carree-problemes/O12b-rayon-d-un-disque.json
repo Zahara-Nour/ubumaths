@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Calculer une longueur à partir d'une aire : cas 2 (3e)",
+	"description": "Rayon d'un disque, arrondi au dixième.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un disque a une aire de ${{a}}~\\unit{cm^2}$.\n\nArrondi au dixième, son rayon est $?$ centimètres.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..300"
+				}
+			],
+			"conditions": [
+				"mod(round(10*(sqrt(a/\\pi))),10) != 0",
+				"floor(sqrt(a/\\pi)) != sqrt(a/\\pi)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(a/\\pi)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(sqrt(a)))/10;d}}",
+							"label": "π oublié",
+							"message": "Tu as pris la racine carrée de l'aire sans diviser par $\\pi$"
+						},
+						{
+							"answer": "{{eval:round(10*(a/\\pi))/10;d}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré du rayon : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(a)/\\pi))/10;d}}",
+							"label": "Racine avant la division",
+							"message": "La racine carrée se prend après avoir divisé par $\\pi$"
+						},
+						{
+							"answer": "{{eval:(2*floor(10*(sqrt(a/\\pi)))+1-round(10*(sqrt(a/\\pi))))/10;d}}",
+							"label": "Mauvais arrondi",
+							"message": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un disque de rayon $r$ est $\\pi r^2$, donc $r^2={{a}}\\div\\pi$",
+					"$r=\\sqrt{ {{a}}\\div\\pi }\\approx{{eval:round(10*(sqrt(a/\\pi)))/10;d}}$"
+				]
+			},
+			"hint": "L'aire d'un disque de rayon $r$ est $\\pi r^2$ : isole d'abord $r^2$."
+		},
+		{
+			"statement": "Une place ronde a une aire de ${{a}}~\\unit{m^2}$.\n\nArrondi au dixième, son rayon est $?$ mètres.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..300"
+				}
+			],
+			"conditions": [
+				"mod(round(10*(sqrt(a/\\pi))),10) != 0",
+				"floor(sqrt(a/\\pi)) != sqrt(a/\\pi)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(a/\\pi)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(sqrt(a)))/10;d}}",
+							"label": "π oublié",
+							"message": "Tu as pris la racine carrée de l'aire sans diviser par $\\pi$"
+						},
+						{
+							"answer": "{{eval:round(10*(a/\\pi))/10;d}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré du rayon : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(a)/\\pi))/10;d}}",
+							"label": "Racine avant la division",
+							"message": "La racine carrée se prend après avoir divisé par $\\pi$"
+						},
+						{
+							"answer": "{{eval:(2*floor(10*(sqrt(a/\\pi)))+1-round(10*(sqrt(a/\\pi))))/10;d}}",
+							"label": "Mauvais arrondi",
+							"message": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un disque de rayon $r$ est $\\pi r^2$, donc $r^2={{a}}\\div\\pi$",
+					"$r=\\sqrt{ {{a}}\\div\\pi }\\approx{{eval:round(10*(sqrt(a/\\pi)))/10;d}}$"
+				]
+			},
+			"hint": "L'aire d'un disque de rayon $r$ est $\\pi r^2$ : isole d'abord $r^2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60"
+			},
+			"answers": ["4.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "π oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60"
+			},
+			"answers": ["7.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la racine carrée de l'aire sans diviser par $\\pi$"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60"
+			},
+			"answers": ["19.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré du rayon : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Racine avant la division",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60"
+			},
+			"answers": ["2.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée se prend après avoir divisé par $\\pi$"
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60"
+			},
+			"answers": ["4.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "210"
+			},
+			"answers": ["8.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "π oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "210"
+			},
+			"answers": ["14.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la racine carrée de l'aire sans diviser par $\\pi$"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "210"
+			},
+			"answers": ["66.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré du rayon : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Racine avant la division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "210"
+			},
+			"answers": ["4.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée se prend après avoir divisé par $\\pi$"
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 1,
+			"variables": {
+				"a": "210"
+			},
+			"answers": ["8.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		}
+	]
+}

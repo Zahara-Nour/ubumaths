@@ -1,0 +1,268 @@
+{
+	"id": "33ece9e8-1f99-4787-b40a-0f98e482f68b",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Calculer un antécédent par une fonction affine : coefficient en fraction",
+	"description": "Équation du premier degré.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)=\\dfrac{x}{ {{q}} }{{b;+}}$.\n\nL'antécédent de ${{y}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "-9..9!0"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "eval:m+b"
+				}
+			],
+			"conditions": [
+				"y != 0",
+				"(q*m) - (m) != 0",
+				"(q*m) - (q*y-b) != 0",
+				"(q*m) - (q*(y+b)) != 0",
+				"(m) - (q*y-b) != 0",
+				"(m) - (q*(y+b)) != 0",
+				"(q*y-b) - (q*(y+b)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Multiplication oubliée",
+							"message": "Tu as trouvé $x$ divisé par ${{q}}$ : il reste à multiplier par ${{q}}$."
+						},
+						{
+							"answer": "{{eval:q*y-b}}",
+							"label": "Ordre des opérations",
+							"message": "Enlève d'abord le nombre ajouté, puis multiplie."
+						},
+						{
+							"answer": "{{eval:q*(y+b)}}",
+							"label": "Signe",
+							"message": "Le nombre ajouté change de signe quand il passe de l'autre côté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $\\dfrac{x}{ {{q}} }{{b;+}}={{y}}$.",
+					"Alors $\\dfrac{x}{ {{q}} }={{y}}{{eval:-b;+}}={{m}}$.",
+					"Donc $x={{m}}\\times{{q}}={{eval:q*m}}$."
+				]
+			},
+			"hint": "On connaît le résultat, ${{y}}$. Enlève d'abord le nombre ajouté, puis cherche par quoi $x$ a été multiplié."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)=\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}$.\n\nL'antécédent de ${{y}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "eval:k*m+b"
+				}
+			],
+			"conditions": [
+				"gcd(k,q) == 1",
+				"y != 0",
+				"(q*m) - (m) != 0",
+				"(q*m) - (k*m) != 0",
+				"(q*m) - (k*m*k/q) != 0",
+				"(m) - (k*m) != 0",
+				"(m) - (k*m*k/q) != 0",
+				"(k*m) - (k*m*k/q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m}}",
+							"label": "Dénominateur oublié",
+							"message": "Tu as divisé par le numérateur : il reste à multiplier par le dénominateur."
+						},
+						{
+							"answer": "{{eval:k*m}}",
+							"label": "Division oubliée",
+							"message": "Tu as enlevé le nombre ajouté : il reste à diviser par la fraction."
+						},
+						{
+							"answer": "{{eval:k*m*k/q}}",
+							"label": "Multiplication au lieu de division",
+							"message": "Pour retrouver $x$, divise par la fraction au lieu de multiplier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}={{y}}$.",
+					"Alors $\\dfrac{ {{k}} }{ {{q}} }x={{y}}{{eval:-b;+}}={{eval:k*m}}$.",
+					"Diviser par $\\dfrac{ {{k}} }{ {{q}} }$, c'est multiplier par $\\dfrac{ {{q}} }{ {{k}} }$.",
+					"Donc $x={{eval:k*m}}\\times\\dfrac{ {{q}} }{ {{k}} }={{eval:q*m}}$."
+				]
+			},
+			"hint": "On connaît le résultat, ${{y}}$. Enlève d'abord le nombre ajouté, puis cherche par quoi $x$ a été multiplié."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"m": "4",
+				"b": "-2",
+				"y": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"m": "4",
+				"b": "-2",
+				"y": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé $x$ divisé par $3$ : il reste à multiplier par $3$."
+			}
+		},
+		{
+			"description": "Ordre des opérations",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"m": "4",
+				"b": "-2",
+				"y": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Enlève d'abord le nombre ajouté, puis multiplie."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"m": "4",
+				"b": "-2",
+				"y": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ajouté change de signe quand il passe de l'autre côté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"m": "-2",
+				"b": "5",
+				"y": "1"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"m": "-2",
+				"b": "5",
+				"y": "1"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le numérateur : il reste à multiplier par le dénominateur."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"m": "-2",
+				"b": "5",
+				"y": "1"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé le nombre ajouté : il reste à diviser par la fraction."
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"m": "-2",
+				"b": "5",
+				"y": "1"
+			},
+			"answers": ["-\\frac{8}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour retrouver $x$, divise par la fraction au lieu de multiplier."
+			}
+		}
+	]
+}

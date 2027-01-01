@@ -1,0 +1,347 @@
+{
+	"id": "e51af5ac-decd-4f60-8671-0afb9916a764",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-044"
+	},
+	"title": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 1",
+	"description": "Écritures dans le désordre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{b}}-{{k}}x$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b != k", "b != -k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Signe oublié",
+							"message": "Garde le signe écrit devant : il fait partie du coefficient directeur."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Nombres échangés",
+							"message": "Le coefficient directeur est le nombre qui multiplie $x$, même s'il est écrit en second."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k}}",
+							"label": "Nombres échangés",
+							"message": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Nombres échangés",
+							"message": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remet dans l'ordre : $f(x)=-{{k}}x{{b;+}}$.",
+					"Le nombre qui multiplie $x$ est $a=-{{k}}$ ; l'autre nombre est $b={{b}}$."
+				]
+			},
+			"hint": "Le coefficient directeur est le nombre qui multiplie $x$, avec son signe ; l'ordonnée à l'origine est le nombre ajouté, sans $x$."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{b}}-x$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe oublié",
+							"message": "Garde le signe écrit devant : il fait partie du coefficient directeur."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Nombres échangés",
+							"message": "Le coefficient directeur est le nombre qui multiplie $x$, même s'il est écrit en second."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Nombres échangés",
+							"message": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-x$ veut dire $-1\\times x$ : on a $f(x)=-1\\times x{{b;+}}$.",
+					"Le coefficient directeur est $a=-1$ et l'ordonnée à l'origine est $b={{b}}$."
+				]
+			},
+			"hint": "Quand aucun nombre n'est écrit devant $x$, par quel nombre $x$ est-il multiplié ?"
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)=\\dfrac{x}{ {{c}} }{{b;+}}$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{ {{c}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Division oubliée",
+							"message": "Ici, $x$ est divisé par ce nombre, pas multiplié."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Nombres échangés",
+							"message": "Le coefficient directeur est le nombre qui multiplie $x$, même s'il est écrit en second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{ {{c}} }",
+							"label": "Nombres échangés",
+							"message": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Nombres échangés",
+							"message": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par ${{c}}$, c'est multiplier par $\\dfrac{1}{ {{c}} }$ : $f(x)=\\dfrac{1}{ {{c}} }x{{b;+}}$.",
+					"Le coefficient directeur est $a=\\dfrac{1}{ {{c}} }$ et l'ordonnée à l'origine est $b={{b}}$."
+				]
+			},
+			"hint": "Diviser $x$ par un nombre, c'est le multiplier par quelle fraction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe écrit devant : il fait partie du coefficient directeur."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est le nombre qui multiplie $x$, même s'il est écrit en second."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["-2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["-1", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe écrit devant : il fait partie du coefficient directeur."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est le nombre qui multiplie $x$, même s'il est écrit en second."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4",
+				"b": "-3"
+			},
+			"answers": ["\\frac{1}{ 4 }", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4",
+				"b": "-3"
+			},
+			"answers": ["4", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, $x$ est divisé par ce nombre, pas multiplié."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4",
+				"b": "-3"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est le nombre qui multiplie $x$, même s'il est écrit en second."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4",
+				"b": "-3"
+			},
+			"answers": ["\\frac{1}{ 4 }", "\\frac{1}{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4",
+				"b": "-3"
+			},
+			"answers": ["\\frac{1}{ 4 }", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+			}
+		}
+	]
+}

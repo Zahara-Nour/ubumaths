@@ -1,0 +1,143 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle non bornée",
+		"point": "3-049"
+	},
+	"title": "Écrire un programme avec une boucle « répéter jusqu'à » : cas 1",
+	"description": "Afficher la valeur atteinte.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Le nombre choisi est la somme, en euros, dans la tirelire de Léa. Chaque semaine, elle y ajoute ${{p}}$ euros.\n\nÉcris un programme qui affiche la première somme strictement plus grande que ${{s}}$ euros.\n\n```calcul\nniveau: 3e\nattendu: mettre x à nombre ; répéter jusqu’à x > {{s}} [ ajouter {{p}} à x ] ; afficher x\nessais: 0 ; 5 ; 17 ; {{eval:s-p}} ; {{eval:s+3}}\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..9"
+				},
+				{
+					"name": "s",
+					"expression": "50|60|80|100"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Une variable **x** vaut d'abord le nombre choisi.",
+					"On répète : ajouter ${{p}}$ à **x**, jusqu'à ce que **x** soit plus grand que ${{s}}$",
+					"Après la boucle, on affiche **x**"
+				]
+			},
+			"hint": "Il faut une variable qui part du nombre choisi. Quand la boucle doit-elle s'arrêter ?"
+		},
+		{
+			"statement": "On triple le nombre choisi, puis on triple le résultat, et ainsi de suite.\n\nÉcris un programme qui affiche le premier résultat strictement plus grand que ${{s}}$ (ou le nombre choisi, s'il l'est déjà).\n\n```calcul\nniveau: 3e\nattendu: mettre x à nombre ; répéter jusqu’à x > {{s}} [ mettre x à x × 3 ] ; afficher x\nessais: 1 ; 2 ; 5 ; {{s}} ; {{eval:s+3}}\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "60|90|100|150|200"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Une variable **x** vaut d'abord le nombre choisi.",
+					"On répète : mettre **x** à **x** $\\times3$, jusqu'à ce que **x** soit plus grand que ${{s}}$",
+					"Après la boucle, on affiche **x**"
+				]
+			},
+			"hint": "Il faut une variable qui part du nombre choisi. Quand la boucle doit-elle s'arrêter ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "référence",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"s": "60"
+			},
+			"answers": ["mettre x à nombre ; répéter jusqu’à x > 60 [ ajouter 7 à x ] ; afficher x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "supérieur ou égal",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"s": "60"
+			},
+			"answers": ["mettre x à nombre ; répéter jusqu’à x ≥ 60 [ ajouter 7 à x ] ; afficher x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "condition contraire",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"s": "60"
+			},
+			"answers": ["mettre x à nombre ; répéter jusqu’à x < 60 [ ajouter 7 à x ] ; afficher x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "sans boucle",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"s": "60"
+			},
+			"answers": ["afficher nombre + 7"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "référence",
+			"variationIndex": 1,
+			"variables": {
+				"s": "90"
+			},
+			"answers": ["mettre x à nombre ; répéter jusqu’à x > 90 [ mettre x à x × 3 ] ; afficher x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "supérieur ou égal",
+			"variationIndex": 1,
+			"variables": {
+				"s": "90"
+			},
+			"answers": ["mettre x à nombre ; répéter jusqu’à x ≥ 90 [ mettre x à x × 3 ] ; afficher x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ajoute 3",
+			"variationIndex": 1,
+			"variables": {
+				"s": "90"
+			},
+			"answers": ["mettre x à nombre ; répéter jusqu’à x > 90 [ ajouter 3 à x ] ; afficher x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

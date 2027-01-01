@@ -1,0 +1,275 @@
+{
+	"id": "3aaa6acf-5221-40c9-9cb5-6ec32afa570e",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-066"
+	},
+	"title": "Trouver une fonction affine avec f(0) et une autre image : cas 1",
+	"description": "Coefficient directeur entier.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$f$ est une fonction affine telle que $f(0)={{b}}$ et $f({{n}})={{y}}$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*n+b"
+				}
+			],
+			"conditions": [
+				"y != 0",
+				"(a) - (b) != 0",
+				"(a) - (a*n) != 0",
+				"(a) - (y) != 0",
+				"(b) - (a*n) != 0",
+				"(b) - (y) != 0",
+				"(a*n) - (y) != 0",
+				"abs(b) > 1",
+				"abs(y) > 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x{{b;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{y}}x{{b;+}}",
+							"label": "Image prise pour le coefficient",
+							"message": "Le coefficient directeur n'est pas une image : calcule de combien l'image change, puis divise."
+						},
+						{
+							"answer": "{{eval:a*n}}x{{b;+}}",
+							"label": "Division oubliée",
+							"message": "Tu as trouvé la différence des images : il reste à la diviser par ${{n}}$."
+						},
+						{
+							"answer": "{{b}}x{{a;+}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres : l'image de $0$ est le nombre sans $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée à l'origine est l'image de $0$ donc $b={{b}}$.",
+					"Quand $x$ augmente de ${{n}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:a*n}}$.",
+					"Le coefficient directeur est $a=\\dfrac{ {{eval:a*n}} }{ {{n}} }={{a}}$.",
+					"Donc $f(x)={{a}}x{{b;+}}$."
+				]
+			},
+			"hint": "L'image de $0$ donne directement l'un des deux nombres. Ensuite, de $0$ à ${{n}}$, de combien l'image change-t-elle ?"
+		},
+		{
+			"statement": "$f$ est une fonction affine telle que $f({{n}})={{y}}$ et $f(0)={{b}}$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*n+b"
+				}
+			],
+			"conditions": [
+				"y != 0",
+				"(a) - (b) != 0",
+				"(a) - (a*n) != 0",
+				"(a) - (y) != 0",
+				"(b) - (a*n) != 0",
+				"(b) - (y) != 0",
+				"(a*n) - (y) != 0",
+				"abs(b) > 1",
+				"abs(y) > 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x{{b;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{y}}x{{b;+}}",
+							"label": "Image prise pour le coefficient",
+							"message": "Le coefficient directeur n'est pas une image : calcule de combien l'image change, puis divise."
+						},
+						{
+							"answer": "{{eval:a*n}}x{{b;+}}",
+							"label": "Division oubliée",
+							"message": "Tu as trouvé la différence des images : il reste à la diviser par ${{n}}$."
+						},
+						{
+							"answer": "{{b}}x{{a;+}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres : l'image de $0$ est le nombre sans $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée à l'origine est l'image de $0$ donc $b={{b}}$.",
+					"Quand $x$ augmente de ${{n}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:a*n}}$.",
+					"Le coefficient directeur est $a=\\dfrac{ {{eval:a*n}} }{ {{n}} }={{a}}$.",
+					"Donc $f(x)={{a}}x{{b;+}}$."
+				]
+			},
+			"hint": "L'image de $0$ donne directement l'un des deux nombres. Ensuite, de $0$ à ${{n}}$, de combien l'image change-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "2",
+				"y": "10"
+			},
+			"answers": ["3x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image prise pour le coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "2",
+				"y": "10"
+			},
+			"answers": ["10x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur n'est pas une image : calcule de combien l'image change, puis divise."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "2",
+				"y": "10"
+			},
+			"answers": ["6x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la différence des images : il reste à la diviser par $2$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "2",
+				"y": "10"
+			},
+			"answers": ["4x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : l'image de $0$ est le nombre sans $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"n": "4",
+				"y": "-3"
+			},
+			"answers": ["-2x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image prise pour le coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"n": "4",
+				"y": "-3"
+			},
+			"answers": ["-3x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur n'est pas une image : calcule de combien l'image change, puis divise."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"n": "4",
+				"y": "-3"
+			},
+			"answers": ["-8x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la différence des images : il reste à la diviser par $4$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"n": "4",
+				"y": "-3"
+			},
+			"answers": ["5x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : l'image de $0$ est le nombre sans $x$."
+			}
+		}
+	]
+}

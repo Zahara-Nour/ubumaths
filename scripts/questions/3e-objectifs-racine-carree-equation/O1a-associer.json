@@ -1,0 +1,169 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "3-008"
+	},
+	"title": "Associer une équation x² = a à son nombre de solutions",
+	"description": "Quatre équations, a positif, nul ou négatif.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Associe chaque équation à son nombre de solutions.\n\n```associer\ngeste: étiquettes\n- $x^2={{a}}$ -> deux solutions\n- $x^2=0$ -> une seule solution\n- $x^2={{eval:-n^2}}$ -> aucune solution\n- $x^2=\\dfrac{ 1 }{ {{eval:q^2}} }$ -> deux solutions\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|10|11|13"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Nombre de droite positif : deux nombres opposés ont ce carré, donc deux solutions.",
+					"Nombre de droite égal à $0$ : seul $0$ a pour carré $0$, donc une seule solution.",
+					"Nombre de droite négatif : un carré n'est jamais négatif, donc aucune solution."
+				]
+			},
+			"hint": "Combien de nombres ont ce carré ? Regarde le signe du nombre de droite."
+		},
+		{
+			"statement": "Associe chaque équation à son nombre de solutions.\n\n```associer\ngeste: étiquettes\n- $x^2={{eval:n^2}}$ -> deux solutions\n- $x^2=-{{a}}$ -> aucune solution\n- $x^2=0$ -> une seule solution\n- $x^2={{eval:-q/10;d}}$ -> aucune solution\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|10|11|13"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Nombre de droite positif : deux nombres opposés ont ce carré, donc deux solutions.",
+					"Nombre de droite égal à $0$ : seul $0$ a pour carré $0$, donc une seule solution.",
+					"Nombre de droite négatif : un carré n'est jamais négatif, donc aucune solution."
+				]
+			},
+			"hint": "Combien de nombres ont ce carré ? Regarde le signe du nombre de droite."
+		},
+		{
+			"statement": "Associe chaque équation à son nombre de solutions.\n\n```associer\ngeste: étiquettes\n- $x^2={{eval:n^2}}$ -> deux solutions\n- $x^2={{eval:-n^2}}$ -> aucune solution\n- $x^2={{a}}$ -> deux solutions\n- $x^2=-{{a}}$ -> aucune solution\n-  -> une seule solution\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|10|11|13"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Nombre de droite positif : deux nombres opposés ont ce carré, donc deux solutions.",
+					"Nombre de droite égal à $0$ : seul $0$ a pour carré $0$, donc une seule solution.",
+					"Nombre de droite négatif : un carré n'est jamais négatif, donc aucune solution."
+				]
+			},
+			"hint": "Combien de nombres ont ce carré ? Regarde le signe du nombre de droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"n": "3",
+				"q": "2"
+			},
+			"answers": ["2", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux étiquettes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"n": "3",
+				"q": "2"
+			},
+			"answers": ["0", "2", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"n": "3",
+				"q": "4"
+			},
+			"answers": ["2", "0", "1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux étiquettes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"n": "3",
+				"q": "4"
+			},
+			"answers": ["0", "2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"n": "3"
+			},
+			"answers": ["2", "0", "2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux étiquettes échangées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"n": "3"
+			},
+			"answers": ["0", "2", "2", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
