@@ -1,0 +1,212 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": null
+	},
+	"title": "Résoudre une équation du type ax + b = c : cas 1 (3e)",
+	"description": "Nombre positif devant x ; solution entière ou en fraction.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x{{b;+}}={{c}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*k+b"
+				}
+			],
+			"conditions": [
+				"((c-b)/(a)) - ((c+b)/a) != 0",
+				"((c-b)/(a)) - (c-b) != 0",
+				"((c+b)/a) - (c-b) != 0",
+				"c != 0",
+				"c != b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c-b)/(a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(c+b)/a}}",
+							"label": "Signe du nombre déplacé",
+							"message": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+						},
+						{
+							"answer": "{{eval:c-b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe les nombres à droite : ${{a}}x={{c}}{{eval:-b;+}}$",
+					"${{a}}x={{eval:c-b}}$",
+					"On divise les deux membres par ${{eval:a}}$",
+					"$x=\\dfrac{ {{eval:c-b}} }{ {{eval:a}} }={{eval:(c-b)/(a)}}$"
+				]
+			},
+			"hint": "Isole d'abord le terme en $x$, puis divise par le nombre qui multiplie $x$"
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}={{c}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..20;±"
+				}
+			],
+			"conditions": [
+				"((c-b)/(a)) - ((c+b)/a) != 0",
+				"((c-b)/(a)) - (c-b) != 0",
+				"((c+b)/a) - (c-b) != 0",
+				"gcd(abs(c-b),abs(a)) == 1",
+				"c != 0",
+				"c != b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c-b)/(a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(c+b)/a}}",
+							"label": "Signe du nombre déplacé",
+							"message": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+						},
+						{
+							"answer": "{{eval:c-b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe les nombres à droite : ${{a}}x={{c}}{{eval:-b;+}}$",
+					"${{a}}x={{eval:c-b}}$",
+					"On divise les deux membres par ${{eval:a}}$",
+					"$x={{eval:(c-b)/(a)}}$"
+				]
+			},
+			"hint": "Isole d'abord le terme en $x$, puis divise par le nombre qui multiplie $x$"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"k": "4",
+				"c": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du nombre déplacé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"k": "4",
+				"c": "7"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"k": "4",
+				"c": "7"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "2"
+			},
+			"answers": ["\\frac{7}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du nombre déplacé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "2"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$"
+			}
+		}
+	]
+}

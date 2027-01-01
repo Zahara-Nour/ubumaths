@@ -1,0 +1,198 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "3-015"
+	},
+	"title": "Résoudre une équation en factorisant avec une identité remarquable : cas 2 (3e)",
+	"description": "Carré d'une différence ou d'une somme, une seule solution.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$x^2-{{eval:2*k}}x+{{eval:k^2}}=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{k}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{k}} \\}",
+							"label": "Erreur de signe",
+							"message": "Remplace $x$ par ta valeur : la parenthèse doit être nulle."
+						},
+						{
+							"answer": "\\{ -{{k}} ; {{k}} \\}",
+							"label": "Deux solutions opposées",
+							"message": "Ce n'est pas une différence de deux carrés : les deux facteurs sont les mêmes."
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:2*k}} \\}",
+							"label": "Dernier terme oublié",
+							"message": "Tu as factorisé sans le dernier terme : il fait partie de l'identité remarquable."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît le carré d'une différence.",
+					"$(x-{{k}})^2=0$",
+					"Un carré est nul seulement si le nombre est nul : $x-{{k}}=0$",
+					"$S=\\{ {{k}} \\}$"
+				]
+			},
+			"hint": "Reconnais une identité remarquable, puis factorise pour obtenir un produit nul."
+		},
+		{
+			"statement": "$$x^2+{{eval:2*k}}x+{{eval:k^2}}=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{k}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{k}} \\}",
+							"label": "Erreur de signe",
+							"message": "Remplace $x$ par ta valeur : la parenthèse doit être nulle."
+						},
+						{
+							"answer": "\\{ -{{k}} ; {{k}} \\}",
+							"label": "Deux solutions opposées",
+							"message": "Ce n'est pas une différence de deux carrés : les deux facteurs sont les mêmes."
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:-2*k}} \\}",
+							"label": "Dernier terme oublié",
+							"message": "Tu as factorisé sans le dernier terme : il fait partie de l'identité remarquable."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît le carré d'une somme.",
+					"$(x+{{k}})^2=0$",
+					"Un carré est nul seulement si le nombre est nul : $x+{{k}}=0$",
+					"$S=\\{ -{{k}} \\}$"
+				]
+			},
+			"hint": "Reconnais une identité remarquable, puis factorise pour obtenir un produit nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\{ 5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\{ -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ta valeur : la parenthèse doit être nulle."
+			}
+		},
+		{
+			"description": "Deux solutions opposées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\{ -5 ; 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas une différence de deux carrés : les deux facteurs sont les mêmes."
+			}
+		},
+		{
+			"description": "Dernier terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\{ 0 ; 10 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as factorisé sans le dernier terme : il fait partie de l'identité remarquable."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\{ -3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ta valeur : la parenthèse doit être nulle."
+			}
+		},
+		{
+			"description": "Deux solutions opposées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas une différence de deux carrés : les deux facteurs sont les mêmes."
+			}
+		},
+		{
+			"description": "Dernier terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\{ 0 ; -6 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as factorisé sans le dernier terme : il fait partie de l'identité remarquable."
+			}
+		}
+	]
+}

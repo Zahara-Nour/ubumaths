@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > instructions conditionnelles",
+		"point": "3-048"
+	},
+	"title": "Écrire un programme avec une condition composée : cas 2",
+	"description": "Condition avec « ou ».",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Écris un programme qui affiche $1$ si le nombre choisi est strictement plus petit que ${{p}}$ **ou** strictement plus grand que ${{q}}$ et qui affiche $0$ sinon.\n\n```calcul\nniveau: 3e\nattendu: si nombre < {{p}} ou nombre > {{q}} alors [ afficher 1 ] sinon [ afficher 0 ]\nessais: {{eval:p-1}} ; {{p}} ; {{eval:p+1}} ; {{q}} ; {{eval:q+1}}\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "l",
+					"expression": "8..15"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+l"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Une seule des deux parties suffit : on les relie par **ou**",
+					"Avec **et**, la condition serait toujours fausse : aucun nombre n'est à la fois plus petit que ${{p}}$ et plus grand que ${{q}}$",
+					"Alors on affiche $1$, sinon on affiche $0$"
+				]
+			},
+			"hint": "Écris d'abord les deux parties de la condition. Doivent-elles être vraies toutes les deux, ou une seule suffit-elle ?"
+		},
+		{
+			"statement": "Un musée est à prix réduit pour les personnes qui ont **strictement moins** de ${{p}}$ ans **ou** **strictement plus** de ${{q}}$ ans. Le nombre choisi est l'âge d'une personne.\n\nÉcris un programme qui affiche ${{r}}$ (le prix réduit) ou ${{t}}$ (le prix normal).\n\n```calcul\nniveau: 3e\nattendu: si nombre < {{p}} ou nombre > {{q}} alors [ afficher {{r}} ] sinon [ afficher {{t}} ]\nessais: {{eval:p-1}} ; {{p}} ; 40 ; {{q}} ; {{eval:q+1}}\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "12|16|18"
+				},
+				{
+					"name": "q",
+					"expression": "60|62|65"
+				},
+				{
+					"name": "r",
+					"expression": "3..6"
+				},
+				{
+					"name": "t",
+					"expression": "8..12"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'âge doit être plus petit que ${{p}}$ ou plus grand que ${{q}}$",
+					"Une seule des deux parties suffit : on les relie par **ou**",
+					"Alors on affiche ${{r}}$, sinon on affiche ${{t}}$"
+				]
+			},
+			"hint": "Écris d'abord les deux parties de la condition. Doivent-elles être vraies toutes les deux, ou une seule suffit-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "référence",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"l": "15",
+				"q": "20"
+			},
+			"answers": ["si nombre < 5 ou nombre > 20 alors [ afficher 1 ] sinon [ afficher 0 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "condition contraire",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"l": "15",
+				"q": "20"
+			},
+			"answers": ["si nombre ≥ 5 et nombre ≤ 20 alors [ afficher 0 ] sinon [ afficher 1 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "et au lieu de ou",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"l": "15",
+				"q": "20"
+			},
+			"answers": ["si nombre < 5 et nombre > 20 alors [ afficher 1 ] sinon [ afficher 0 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "inégalités larges",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"l": "15",
+				"q": "20"
+			},
+			"answers": ["si nombre ≤ 5 ou nombre ≥ 20 alors [ afficher 1 ] sinon [ afficher 0 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "référence",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"q": "60",
+				"r": "4",
+				"t": "9"
+			},
+			"answers": ["si nombre < 12 ou nombre > 60 alors [ afficher 4 ] sinon [ afficher 9 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "et au lieu de ou",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"q": "60",
+				"r": "4",
+				"t": "9"
+			},
+			"answers": ["si nombre < 12 et nombre > 60 alors [ afficher 4 ] sinon [ afficher 9 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "prix échangés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"q": "60",
+				"r": "4",
+				"t": "9"
+			},
+			"answers": ["si nombre < 12 ou nombre > 60 alors [ afficher 9 ] sinon [ afficher 4 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Trouver toutes les solutions : équations et inéquations » (3e)
 date: 2027-01-01
-status: étape 3, modèles à écrire
+status: étape 3, modèles en PR
 ---
 
 # Objectifs du chapitre « Trouver toutes les solutions : équations et inéquations » (3e)
@@ -11,8 +11,9 @@ status: étape 3, modèles à écrire
 _Mis à jour le 2027-01-01._
 
 - **État** : relevé en prod fait ; liste de 17 objectifs et paquets des 5 groupes validés par David le 2027-01-01.
-- **Prochaine action** : étape 3, écrire les 23 modèles neufs (`docs/wip/questions/objectifs-3e-equations/`), les essayer en
-  local, les voir à l'écran, puis PR.
+- **Écrit** : les 23 modèles neufs (`docs/wip/questions/objectifs-3e-equations/g1.py` à `g5.py`), specs vertes, en PR.
+- **Prochaine action** : PR mergée → rouvrir un worktree, simuler, puis David crée les brouillons (`create-questions.ts
+--dir <chemin absolu> --publier`, cinq dossiers) ; commiter les `id` ; migration de rangement ; relecture `/dev/modeles`.
 - **En attente de David** : rien.
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
@@ -156,3 +157,11 @@ chapitre).
     - M'entraîner : `c3db6174` (4e, condition simple), `a63f24b7`.
     - Me tester, à créer, en blocs : condition « et » (multiple de 4 et plus petit que 30) ; condition « ou » (plus petit
       que 5 ou plus grand que 20).
+
+## Étape 3 : les modèles neufs
+
+- Cinq dossiers `scripts/questions/3e-objectifs-equations-<premier-degre|produit-nul|problemes|inequations|conditions>/`.
+- Vus en local au format téléphone : les 52 variations, énoncé et correction. Joués, une réponse juste et une fausse : 21 modèles sur
+  23 (la droite graduée par `droite.ts`). Pas joués : O17a et O17b (blocs à assembler), jugés par leurs specs seulement.
+- Inéquations à borne fractionnaire : dénominateurs 3, 6, 7, 9 seulement, le juge refuse « x < 1,5 » pour 3/2.
+- Hors du lot : au verso d'une flash-card, le bas d'une fraction est rogné (inscrit au registre des écarts).

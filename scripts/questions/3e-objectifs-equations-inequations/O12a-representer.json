@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré > ax + b < c",
+		"point": "3-014"
+	},
+	"title": "Représenter les solutions d'une inéquation déjà résolue (3e)",
+	"description": "Borne entière ; x à gauche ou à droite du symbole.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Représente sur la droite graduée les nombres $x$ tels que $x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}$\n\n```line\nstart: {{g}}\nend: {{eval:g+10}}\nstep: 1\narrows: true\nrepresenter: {{if:s==0|]-inf, {{k}}[|{{if:s==1|]-inf, {{k}}]|{{if:s==2|]{{k}}, +inf[|[{{k}}, +inf[}}}}}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				},
+				{
+					"name": "m",
+					"expression": "3..7"
+				},
+				{
+					"name": "g",
+					"expression": "eval:k-m"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Ce sont les nombres {{if:s==0|strictement plus petits que|{{if:s==1|plus petits que ou égaux à|{{if:s==2|strictement plus grands que|plus grands que ou égaux à}}}}}} ${{k}}$",
+					"{{if:s==0|La borne ${{k}}$ n'est pas une solution : le crochet tourne le dos aux solutions.|{{if:s==1|La borne ${{k}}$ est une solution : le crochet est tourné vers les solutions.|{{if:s==2|La borne ${{k}}$ n'est pas une solution : le crochet tourne le dos aux solutions.|La borne ${{k}}$ est une solution : le crochet est tourné vers les solutions.}}}}}}",
+					"```line\nstart: {{g}}\nend: {{eval:g+10}}\nstep: 1\narrows: true\nsegments: {{if:s==0|]-inf, {{k}}[|{{if:s==1|]-inf, {{k}}]|{{if:s==2|]{{k}}, +inf[|[{{k}}, +inf[}}}}}}\n```"
+				]
+			},
+			"hint": "La borne est-elle une solution ? Si oui, le crochet est tourné vers les solutions ; sinon, il leur tourne le dos."
+		},
+		{
+			"statement": "Représente sur la droite graduée les nombres $x$ tels que ${{k}}{{if:s==0|>|{{if:s==1|\\geqslant |{{if:s==2|<|\\leqslant }}}}}}x$\n\n```line\nstart: {{g}}\nend: {{eval:g+10}}\nstep: 1\narrows: true\nrepresenter: {{if:s==0|]-inf, {{k}}[|{{if:s==1|]-inf, {{k}}]|{{if:s==2|]{{k}}, +inf[|[{{k}}, +inf[}}}}}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				},
+				{
+					"name": "m",
+					"expression": "3..7"
+				},
+				{
+					"name": "g",
+					"expression": "eval:k-m"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On lit aussi $x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}$ : ce sont les nombres {{if:s==0|strictement plus petits que|{{if:s==1|plus petits que ou égaux à|{{if:s==2|strictement plus grands que|plus grands que ou égaux à}}}}}} ${{k}}$",
+					"{{if:s==0|La borne ${{k}}$ n'est pas une solution : le crochet tourne le dos aux solutions.|{{if:s==1|La borne ${{k}}$ est une solution : le crochet est tourné vers les solutions.|{{if:s==2|La borne ${{k}}$ n'est pas une solution : le crochet tourne le dos aux solutions.|La borne ${{k}}$ est une solution : le crochet est tourné vers les solutions.}}}}}}",
+					"```line\nstart: {{g}}\nend: {{eval:g+10}}\nstep: 1\narrows: true\nsegments: {{if:s==0|]-inf, {{k}}[|{{if:s==1|]-inf, {{k}}]|{{if:s==2|]{{k}}, +inf[|[{{k}}, +inf[}}}}}}\n```"
+				]
+			},
+			"hint": "La borne est-elle une solution ? Si oui, le crochet est tourné vers les solutions ; sinon, il leur tourne le dos."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"s": "0",
+				"m": "5",
+				"g": "-2"
+			},
+			"answers": ["]-∞ ; 3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "mauvais crochet",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"s": "0",
+				"m": "5",
+				"g": "-2"
+			},
+			"answers": ["]-∞ ; 3]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"s": "0",
+				"m": "5",
+				"g": "-2"
+			},
+			"answers": ["]3 ; +∞["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2",
+				"s": "3",
+				"m": "5",
+				"g": "-7"
+			},
+			"answers": ["[-2 ; +∞["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "mauvais crochet",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2",
+				"s": "3",
+				"m": "5",
+				"g": "-7"
+			},
+			"answers": ["]-2 ; +∞["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2",
+				"s": "3",
+				"m": "5",
+				"g": "-7"
+			},
+			"answers": ["]-∞ ; -2]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"s": "0",
+				"m": "5",
+				"g": "-2"
+			},
+			"answers": ["]-∞ ; 3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "mauvais crochet",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"s": "0",
+				"m": "5",
+				"g": "-2"
+			},
+			"answers": ["]-∞ ; 3]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"s": "0",
+				"m": "5",
+				"g": "-2"
+			},
+			"answers": ["]3 ; +∞["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2",
+				"s": "3",
+				"m": "5",
+				"g": "-7"
+			},
+			"answers": ["[-2 ; +∞["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "mauvais crochet",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2",
+				"s": "3",
+				"m": "5",
+				"g": "-7"
+			},
+			"answers": ["]-2 ; +∞["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2",
+				"s": "3",
+				"m": "5",
+				"g": "-7"
+			},
+			"answers": ["]-∞ ; -2]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

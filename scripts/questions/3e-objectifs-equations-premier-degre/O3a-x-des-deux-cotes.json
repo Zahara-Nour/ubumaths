@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": null
+	},
+	"title": "Résoudre une équation du type ax + b = cx + d : cas 1 (3e)",
+	"description": "Nombres positifs devant x dans les deux membres.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x{{b;+}}={{c}}x{{d;+}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a-c)*k+b"
+				}
+			],
+			"conditions": [
+				"((d-b)/(a-c)) - ((d-b)/(a+c)) != 0",
+				"((d-b)/(a-c)) - ((d+b)/(a-c)) != 0",
+				"((d-b)/(a-c)) - (d-b) != 0",
+				"((d-b)/(a+c)) - ((d+b)/(a-c)) != 0",
+				"((d-b)/(a+c)) - (d-b) != 0",
+				"((d+b)/(a-c)) - (d-b) != 0",
+				"a-c >= 2",
+				"d != 0",
+				"d != b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(d-b)/(a-c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d-b)/(a+c)}}",
+							"label": "Signe du terme en x",
+							"message": "Le terme en $x$ qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+						},
+						{
+							"answer": "{{eval:(d+b)/(a-c)}}",
+							"label": "Signe du nombre déplacé",
+							"message": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+						},
+						{
+							"answer": "{{eval:d-b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe les termes en $x$ à gauche et les nombres à droite.",
+					"${{a}}x-{{c}}x={{d}}{{eval:-b;+}}$",
+					"${{eval:a-c}}x={{eval:d-b}}$",
+					"On divise les deux membres par ${{eval:a-c}}$",
+					"$x=\\dfrac{ {{eval:d-b}} }{ {{eval:a-c}} }={{eval:(d-b)/(a-c)}}$"
+				]
+			},
+			"hint": "Regroupe les termes en $x$ dans un membre et les nombres dans l'autre."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}={{c}}x{{d;+}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..12;±"
+				}
+			],
+			"conditions": [
+				"((d-b)/(a-c)) - ((d-b)/(a+c)) != 0",
+				"((d-b)/(a-c)) - ((d+b)/(a-c)) != 0",
+				"((d-b)/(a-c)) - (d-b) != 0",
+				"((d-b)/(a+c)) - ((d+b)/(a-c)) != 0",
+				"((d-b)/(a+c)) - (d-b) != 0",
+				"((d+b)/(a-c)) - (d-b) != 0",
+				"gcd(abs(d-b),abs(a-c)) == 1",
+				"a-c >= 2",
+				"d != 0",
+				"d != b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(d-b)/(a-c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d-b)/(a+c)}}",
+							"label": "Signe du terme en x",
+							"message": "Le terme en $x$ qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+						},
+						{
+							"answer": "{{eval:(d+b)/(a-c)}}",
+							"label": "Signe du nombre déplacé",
+							"message": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+						},
+						{
+							"answer": "{{eval:d-b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe les termes en $x$ à gauche et les nombres à droite.",
+					"${{a}}x-{{c}}x={{d}}{{eval:-b;+}}$",
+					"${{eval:a-c}}x={{eval:d-b}}$",
+					"On divise les deux membres par ${{eval:a-c}}$",
+					"$x={{eval:(d-b)/(a-c)}}$"
+				]
+			},
+			"hint": "Regroupe les termes en $x$ dans un membre et les nombres dans l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"b": "2",
+				"k": "-5",
+				"d": "-8"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du terme en x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"b": "2",
+				"k": "-5",
+				"d": "-8"
+			},
+			"answers": ["-\\frac{5}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $x$ qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "Signe du nombre déplacé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"b": "2",
+				"k": "-5",
+				"d": "-8"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"b": "2",
+				"k": "-5",
+				"d": "-8"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"c": "4",
+				"b": "2",
+				"d": "-5"
+			},
+			"answers": ["-\\frac{7}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du terme en x",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"c": "4",
+				"b": "2",
+				"d": "-5"
+			},
+			"answers": ["-\\frac{7}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $x$ qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "Signe du nombre déplacé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"c": "4",
+				"b": "2",
+				"d": "-5"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"c": "4",
+				"b": "2",
+				"d": "-5"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$"
+			}
+		}
+	]
+}

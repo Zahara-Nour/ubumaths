@@ -1,0 +1,225 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré > ax + b < c",
+		"point": "3-014"
+	},
+	"title": "Résoudre un problème à l'aide d'une inéquation : cas 2 (3e)",
+	"description": "Le plus petit entier qui convient.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un collège transporte ${{t}}$ élèves dans des cars de ${{p}}$ places.\n\nIl faut au moins $?$ cars.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "45..60"
+				},
+				{
+					"name": "t",
+					"expression": "200..600"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(t,p)"
+				}
+			],
+			"conditions": ["10*r > p", "10*r < 9*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(t/p)+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(t/p)}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Avec ce nombre, il en manque encore."
+						},
+						{
+							"answer": "{{eval:round(10*t/p)/10;d}}",
+							"label": "Quotient décimal",
+							"message": "On compte des objets : la réponse est un nombre entier."
+						},
+						{
+							"answer": "{{eval:t-p}}",
+							"label": "Soustraction",
+							"message": "La même quantité est comptée plusieurs fois : il faut diviser, pas soustraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de cars : ${{p}}x\\geqslant {{t}}$",
+					"$x\\geqslant \\dfrac{ {{t}} }{ {{p}} }$ avec $\\dfrac{ {{t}} }{ {{p}} }\\approx{{eval:round(10*t/p)/10;d}}$",
+					"Le plus petit nombre entier qui convient est ${{eval:floor(t/p)+1}}$"
+				]
+			},
+			"hint": "Appelle $x$ le nombre cherché et traduis « au plus » ou « au moins » par une inéquation. La réponse est un nombre entier."
+		},
+		{
+			"statement": "On veut verser au moins ${{t}}$ litres d'eau dans un bassin avec un seau de ${{p}}$ litres.\n\nIl faut verser au moins $?$ seaux pleins.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "8..15"
+				},
+				{
+					"name": "t",
+					"expression": "80..250"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(t,p)"
+				}
+			],
+			"conditions": ["10*r > p", "10*r < 9*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(t/p)+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(t/p)}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Avec ce nombre, il en manque encore."
+						},
+						{
+							"answer": "{{eval:round(10*t/p)/10;d}}",
+							"label": "Quotient décimal",
+							"message": "On compte des objets : la réponse est un nombre entier."
+						},
+						{
+							"answer": "{{eval:t-p}}",
+							"label": "Soustraction",
+							"message": "La même quantité est comptée plusieurs fois : il faut diviser, pas soustraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de seaux : ${{p}}x\\geqslant {{t}}$",
+					"$x\\geqslant \\dfrac{ {{t}} }{ {{p}} }$ avec $\\dfrac{ {{t}} }{ {{p}} }\\approx{{eval:round(10*t/p)/10;d}}$",
+					"Le plus petit nombre entier qui convient est ${{eval:floor(t/p)+1}}$"
+				]
+			},
+			"hint": "Appelle $x$ le nombre cherché et traduis « au plus » ou « au moins » par une inéquation. La réponse est un nombre entier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "52",
+				"t": "340",
+				"r": "28"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "52",
+				"t": "340",
+				"r": "28"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce nombre, il en manque encore."
+			}
+		},
+		{
+			"description": "Quotient décimal",
+			"variationIndex": 0,
+			"variables": {
+				"p": "52",
+				"t": "340",
+				"r": "28"
+			},
+			"answers": ["6.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des objets : la réponse est un nombre entier."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"p": "52",
+				"t": "340",
+				"r": "28"
+			},
+			"answers": ["288"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La même quantité est comptée plusieurs fois : il faut diviser, pas soustraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"t": "100",
+				"r": "4"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"t": "100",
+				"r": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce nombre, il en manque encore."
+			}
+		},
+		{
+			"description": "Quotient décimal",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"t": "100",
+				"r": "4"
+			},
+			"answers": ["8.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des objets : la réponse est un nombre entier."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"t": "100",
+				"r": "4"
+			},
+			"answers": ["88"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La même quantité est comptée plusieurs fois : il faut diviser, pas soustraire."
+			}
+		}
+	]
+}

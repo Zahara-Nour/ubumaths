@@ -1,0 +1,464 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > instructions conditionnelles",
+		"point": "3-048"
+	},
+	"title": "Trouver le résultat d'un programme avec une condition composée : cas 2",
+	"description": "Condition avec « ou ».",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nmettre [x v] à ({{n}})\nsi <<(x) < [{{p}}]> ou <(x) > [{{q}}]>> alors\nmettre [x v] à ((x) * ({{a}}))\nsinon\najouter ({{b}}) à [x v]\nfin\ndire (x)\n```\n\nÀ la fin, le programme dit $?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..12"
+				},
+				{
+					"name": "l",
+					"expression": "6..10"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+l"
+				},
+				{
+					"name": "h",
+					"expression": "1..5"
+				},
+				{
+					"name": "n",
+					"expression": "eval:q+h"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "6..20"
+				}
+			],
+			"conditions": [
+				"(n*a) - (n+b) != 0",
+				"(n*a) - (n*a+b) != 0",
+				"(n*a) - (n) != 0",
+				"(n+b) - (n*a+b) != 0",
+				"(n+b) - (n) != 0",
+				"(n*a+b) - (n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+b}}",
+							"label": "Mauvaises instructions",
+							"message": "Ce ne sont pas ces instructions qui sont exécutées : teste à nouveau les deux parties de la condition."
+						},
+						{
+							"answer": "{{eval:n*a+b}}",
+							"label": "Toutes les instructions",
+							"message": "Un seul des deux groupes d'instructions est exécuté, jamais les deux."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Valeur de départ",
+							"message": "C'est la valeur de départ : la variable change ensuite dans le programme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« $x<{{p}}$ » est fausse, mais « $x>{{q}}$ » est vraie.",
+					"Avec « ou », la condition est vraie dès qu'une des deux parties est vraie.",
+					"La condition est vraie : $x$ devient ${{n}}\\times{{a}}={{eval:n*a}}$"
+				]
+			},
+			"hint": "Remplace chaque variable par sa valeur et teste les deux parties de la condition. Quelles instructions sont alors exécutées ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nmettre [x v] à ({{n}})\nsi <<(x) < [{{p}}]> ou <(x) > [{{q}}]>> alors\nmettre [x v] à ((x) * ({{a}}))\nsinon\najouter ({{b}}) à [x v]\nfin\ndire (x)\n```\n\nÀ la fin, le programme dit $?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..12"
+				},
+				{
+					"name": "l",
+					"expression": "6..10"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+l"
+				},
+				{
+					"name": "h",
+					"expression": "0..5"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+h"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "6..20"
+				}
+			],
+			"conditions": [
+				"(n*a) - (n+b) != 0",
+				"(n*a) - (n*a+b) != 0",
+				"(n*a) - (n) != 0",
+				"(n+b) - (n*a+b) != 0",
+				"(n+b) - (n) != 0",
+				"(n*a+b) - (n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*a}}",
+							"label": "Mauvaises instructions",
+							"message": "Ce ne sont pas ces instructions qui sont exécutées : teste à nouveau les deux parties de la condition."
+						},
+						{
+							"answer": "{{eval:n*a+b}}",
+							"label": "Toutes les instructions",
+							"message": "Un seul des deux groupes d'instructions est exécuté, jamais les deux."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Valeur de départ",
+							"message": "C'est la valeur de départ : la variable change ensuite dans le programme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« $x<{{p}}$ » est fausse et « $x>{{q}}$ » est fausse.",
+					"Avec « ou », la condition est vraie dès qu'une des deux parties est vraie.",
+					"La condition est fausse : $x$ devient ${{n}}+{{b}}={{eval:n+b}}$"
+				]
+			},
+			"hint": "Remplace chaque variable par sa valeur et teste les deux parties de la condition. Quelles instructions sont alors exécutées ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nmettre [x v] à ({{n}})\nmettre [y v] à ({{y}})\nsi <<(x) > [{{p}}]> ou <(y) > [{{q}}]>> alors\nmettre [x v] à ((x) * ({{a}}))\nsinon\najouter ({{b}}) à [x v]\nfin\ndire (x)\n```\n\nÀ la fin, le programme dit $?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..12"
+				},
+				{
+					"name": "l",
+					"expression": "6..10"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+l"
+				},
+				{
+					"name": "h",
+					"expression": "1..5"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+h"
+				},
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:q-j"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "6..20"
+				}
+			],
+			"conditions": [
+				"(n*a) - (n+b) != 0",
+				"(n*a) - (n*a+b) != 0",
+				"(n*a) - (n) != 0",
+				"(n+b) - (n*a+b) != 0",
+				"(n+b) - (n) != 0",
+				"(n*a+b) - (n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+b}}",
+							"label": "Mauvaises instructions",
+							"message": "Ce ne sont pas ces instructions qui sont exécutées : teste à nouveau les deux parties de la condition."
+						},
+						{
+							"answer": "{{eval:n*a+b}}",
+							"label": "Toutes les instructions",
+							"message": "Un seul des deux groupes d'instructions est exécuté, jamais les deux."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Valeur de départ",
+							"message": "C'est la valeur de départ : la variable change ensuite dans le programme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« $x>{{p}}$ » est vraie, et « $y>{{q}}$ » est fausse.",
+					"Avec « ou », la condition est vraie dès qu'une des deux parties est vraie.",
+					"La condition est vraie : $x$ devient ${{n}}\\times{{a}}={{eval:n*a}}$"
+				]
+			},
+			"hint": "Remplace chaque variable par sa valeur et teste les deux parties de la condition. Quelles instructions sont alors exécutées ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "2",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "14"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaises instructions",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "2",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "14"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce ne sont pas ces instructions qui sont exécutées : teste à nouveau les deux parties de la condition."
+			}
+		},
+		{
+			"description": "Toutes les instructions",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "2",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "14"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul des deux groupes d'instructions est exécuté, jamais les deux."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "2",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "14"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de départ : la variable change ensuite dans le programme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "3",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "7"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaises instructions",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "3",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "7"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce ne sont pas ces instructions qui sont exécutées : teste à nouveau les deux parties de la condition."
+			}
+		},
+		{
+			"description": "Toutes les instructions",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "3",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "7"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul des deux groupes d'instructions est exécuté, jamais les deux."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "3",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de départ : la variable change ensuite dans le programme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "2",
+				"j": "3",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "6",
+				"y": "9"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaises instructions",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "2",
+				"j": "3",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "6",
+				"y": "9"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce ne sont pas ces instructions qui sont exécutées : teste à nouveau les deux parties de la condition."
+			}
+		},
+		{
+			"description": "Toutes les instructions",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "2",
+				"j": "3",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "6",
+				"y": "9"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul des deux groupes d'instructions est exécuté, jamais les deux."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4",
+				"l": "8",
+				"h": "2",
+				"j": "3",
+				"a": "3",
+				"b": "10",
+				"q": "12",
+				"n": "6",
+				"y": "9"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de départ : la variable change ensuite dans le programme."
+			}
+		}
+	]
+}
