@@ -1,0 +1,198 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-041"
+	},
+	"title": "Reconnaître des fonctions linéaires à leur formule : cas 1",
+	"description": "Coefficient visible.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche toutes les fonctions linéaires.\n\n```choix\nplusieurs: oui\n- $x \\mapsto {{a}}x$\n- $x \\mapsto -{{b}}x$\n- $x \\mapsto {{a}}x+{{b}}$\n- $x \\mapsto {{a}}x^2$\n- $x \\mapsto \\dfrac{ {{b}} }{ x }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(a) - (b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre ajouté",
+							"message": "Un nombre est ajouté ou soustrait : l'image de zéro n'est pas zéro."
+						},
+						{
+							"answer": "3",
+							"label": "Carré",
+							"message": "Ici, on multiplie le carré de $x$, pas $x$ : ce n'est pas linéaire."
+						},
+						{
+							"answer": "4",
+							"label": "Division par x",
+							"message": "Ici, on divise par $x$ au lieu de le multiplier par un nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fonction linéaire s'écrit $f(x)=ax$ : on multiplie $x$ par un nombre fixe, sans rien ajouter.",
+					"$x \\mapsto {{a}}x$ et $x \\mapsto -{{b}}x$ sont linéaires, de coefficients ${{a}}$ et $-{{b}}$.",
+					"Les autres ne le sont pas : l'une ajoute un nombre, l'autre utilise $x^2$ et la dernière divise par $x$."
+				]
+			},
+			"hint": "Une fonction linéaire multiplie toujours $x$ par le même nombre, et n'ajoute rien."
+		},
+		{
+			"statement": "Coche toutes les fonctions linéaires.\n\n```choix\nplusieurs: oui\n- $x \\mapsto {{eval:k/10;d}}x$\n- $x \\mapsto -{{a}}x$\n- $x \\mapsto {{b}}x$\n- $x \\mapsto {{a}}x-{{b}}$\n- $x \\mapsto {{b}}x^2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(a) - (b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Nombre ajouté",
+							"message": "Un nombre est ajouté ou soustrait : l'image de zéro n'est pas zéro."
+						},
+						{
+							"answer": "4",
+							"label": "Carré",
+							"message": "Ici, on multiplie le carré de $x$, pas $x$ : ce n'est pas linéaire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fonction linéaire s'écrit $f(x)=ax$ : on multiplie $x$ par un nombre fixe, sans rien ajouter.",
+					"$x \\mapsto {{eval:k/10;d}}x$, $x \\mapsto -{{a}}x$ et $x \\mapsto {{b}}x$ sont linéaires.",
+					"Les deux autres ne le sont pas : l'une soustrait un nombre et l'autre utilise $x^2$."
+				]
+			},
+			"hint": "Une fonction linéaire multiplie toujours $x$ par le même nombre, et n'ajoute rien."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre est ajouté ou soustrait : l'image de zéro n'est pas zéro."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on multiplie le carré de $x$, pas $x$ : ce n'est pas linéaire."
+			}
+		},
+		{
+			"description": "Division par x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on divise par $x$ au lieu de le multiplier par un nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "6"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "6"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre est ajouté ou soustrait : l'image de zéro n'est pas zéro."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "6"
+			},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on multiplie le carré de $x$, pas $x$ : ce n'est pas linéaire."
+			}
+		}
+	]
+}

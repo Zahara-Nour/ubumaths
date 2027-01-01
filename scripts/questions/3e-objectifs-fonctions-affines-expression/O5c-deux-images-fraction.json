@@ -1,0 +1,257 @@
+{
+	"id": "85d50878-4401-4ce3-a29d-33009c1d553e",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-066"
+	},
+	"title": "Trouver une fonction affine avec f(0) et une autre image : cas 2",
+	"description": "Coefficient directeur en fraction.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$f$ est une fonction affine telle que $f(0)={{b}}$ et $f({{q}})={{y}}$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "eval:k+b"
+				}
+			],
+			"conditions": ["k > 1", "gcd(k,q) == 1", "y != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{k}} }{ {{q}} }x{{b;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{q}} }{ {{k}} }x{{b;+}}",
+							"label": "Fraction renversée",
+							"message": "Divise la différence des images par la différence des nombres de départ, pas l'inverse."
+						},
+						{
+							"answer": "{{eval:k}}x{{b;+}}",
+							"label": "Division oubliée",
+							"message": "Tu as trouvé la différence des images : il reste à la diviser par ${{q}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée à l'origine est l'image de $0$ donc $b={{b}}$.",
+					"Quand $x$ augmente de ${{q}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:k}}$.",
+					"Le coefficient directeur est $a=\\dfrac{ {{k}} }{ {{q}} }$.",
+					"Donc $f(x)=\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}$."
+				]
+			},
+			"hint": "L'image de $0$ donne directement l'un des deux nombres. Ensuite, de $0$ à ${{q}}$, de combien l'image change-t-elle ?"
+		},
+		{
+			"statement": "$f$ est une fonction affine telle que $f({{q}})={{y}}$ et $f(0)={{b}}$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "eval:-k+b"
+				}
+			],
+			"conditions": ["k > 1", "gcd(k,q) == 1", "y != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ {{k}} }{ {{q}} }x{{b;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{ {{q}} }{ {{k}} }x{{b;+}}",
+							"label": "Fraction renversée",
+							"message": "Divise la différence des images par la différence des nombres de départ, pas l'inverse."
+						},
+						{
+							"answer": "{{eval:-k}}x{{b;+}}",
+							"label": "Division oubliée",
+							"message": "Tu as trouvé la différence des images : il reste à la diviser par ${{q}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée à l'origine est l'image de $0$ donc $b={{b}}$.",
+					"Quand $x$ augmente de ${{q}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:-k}}$.",
+					"Le coefficient directeur est $a=-\\dfrac{ {{k}} }{ {{q}} }$.",
+					"Donc $f(x)=-\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}$."
+				]
+			},
+			"hint": "L'image de $0$ donne directement l'un des deux nombres. Ensuite, de $0$ à ${{q}}$, de combien l'image change-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"b": "4",
+				"y": "6"
+			},
+			"answers": ["\\frac{ 2 }{ 3 }x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"b": "4",
+				"y": "6"
+			},
+			"answers": ["\\frac{ 3 }{ 2 }x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la différence des images par la différence des nombres de départ, pas l'inverse."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"b": "4",
+				"y": "6"
+			},
+			"answers": ["2x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la différence des images : il reste à la diviser par $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"k": "2",
+				"b": "-3",
+				"y": "-5"
+			},
+			"answers": ["-\\frac{ 2 }{ 5 }x-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"k": "2",
+				"b": "-3",
+				"y": "-5"
+			},
+			"answers": ["-\\frac{ 5 }{ 2 }x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la différence des images par la différence des nombres de départ, pas l'inverse."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"k": "2",
+				"b": "-3",
+				"y": "-5"
+			},
+			"answers": ["-2x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la différence des images : il reste à la diviser par $5$."
+			}
+		},
+		{
+			"description": "autre ordre",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"b": "4",
+				"y": "6"
+			},
+			"answers": ["4+\\frac{2}{3}x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "fraction sur x",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"b": "4",
+				"y": "6"
+			},
+			"answers": ["\\frac{2x}{3}+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "décimal",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"k": "2",
+				"b": "-3",
+				"y": "-5"
+			},
+			"answers": ["-0.4x-3"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

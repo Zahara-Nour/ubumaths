@@ -1,0 +1,400 @@
+{
+	"id": "df5a7817-b44e-4ee5-b0e9-64ab01cd6c6d",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-044"
+	},
+	"title": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 3",
+	"description": "Il faut développer ou réduire.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{k}}(x{{m;+}}){{n;+}}$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["k*m+n != 0", "m+n != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parenthèse non développée",
+							"message": "Développe la parenthèse : $x$ est multiplié par le nombre écrit devant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k*m+n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m+n}}",
+							"label": "Développement incomplet",
+							"message": "Le nombre devant la parenthèse multiplie aussi le second terme."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Parenthèse oubliée",
+							"message": "Développe la parenthèse : elle donne aussi un nombre à ajouter."
+						},
+						{
+							"answer": "{{eval:k*m}}",
+							"label": "Terme oublié",
+							"message": "Il reste à ajouter le nombre écrit après la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : ${{k}}(x{{m;+}}){{n;+}}={{k}}x{{eval:k*m;+}}{{n;+}}$.",
+					"On réduit : $f(x)={{k}}x{{eval:k*m+n;+}}$.",
+					"Donc $a={{k}}$ et $b={{eval:k*m+n}}$."
+				]
+			},
+			"hint": "Développe et réduis d'abord, pour obtenir une écriture de la forme $ax+b$."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{k}}x{{b;+}}{{p;+}}x$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["abs(k+p) > 1", "b != p", "b != k+p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k+p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Un seul terme en x",
+							"message": "Il y a deux termes en $x$ : réduis-les avant de lire."
+						},
+						{
+							"answer": "{{eval:k-p}}",
+							"label": "Erreur de signe",
+							"message": "Regarde le signe écrit devant le second terme en $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k+p}}",
+							"label": "Nombres échangés",
+							"message": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Nombres échangés",
+							"message": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe les termes en $x$ : ${{k}}x{{p;+}}x={{eval:k+p}}x$.",
+					"On obtient $f(x)={{eval:k+p}}x{{b;+}}$, donc $a={{eval:k+p}}$ et $b={{b}}$."
+				]
+			},
+			"hint": "Développe et réduis d'abord, pour obtenir une écriture de la forme $ax+b$."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{m}}-{{k}}(x+{{n}})$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["m-k*n != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Signe oublié",
+							"message": "Garde le signe écrit devant : il fait partie du coefficient directeur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m-k*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m+k*n}}",
+							"label": "Erreur de signe",
+							"message": "Le signe moins devant la parenthèse change aussi le signe du second terme."
+						},
+						{
+							"answer": "{{eval:m-n}}",
+							"label": "Développement incomplet",
+							"message": "Le nombre devant la parenthèse multiplie aussi le second terme."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Parenthèse oubliée",
+							"message": "Développe la parenthèse : elle donne aussi un nombre à enlever."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : ${{m}}-{{k}}(x+{{n}})={{m}}-{{k}}x-{{eval:k*n}}$.",
+					"On réduit : $f(x)=-{{k}}x{{eval:m-k*n;+}}$.",
+					"Donc $a=-{{k}}$ et $b={{eval:m-k*n}}$."
+				]
+			},
+			"hint": "Développe et réduis d'abord, pour obtenir une écriture de la forme $ax+b$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "-2",
+				"n": "1"
+			},
+			"answers": ["3", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèse non développée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "-2",
+				"n": "1"
+			},
+			"answers": ["1", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe la parenthèse : $x$ est multiplié par le nombre écrit devant."
+			}
+		},
+		{
+			"description": "Développement incomplet",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "-2",
+				"n": "1"
+			},
+			"answers": ["3", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant la parenthèse multiplie aussi le second terme."
+			}
+		},
+		{
+			"description": "Parenthèse oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "-2",
+				"n": "1"
+			},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe la parenthèse : elle donne aussi un nombre à ajouter."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "-2",
+				"n": "1"
+			},
+			"answers": ["3", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à ajouter le nombre écrit après la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"b": "4",
+				"p": "-2"
+			},
+			"answers": ["3", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul terme en x",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"b": "4",
+				"p": "-2"
+			},
+			"answers": ["5", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux termes en $x$ : réduis-les avant de lire."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"b": "4",
+				"p": "-2"
+			},
+			"answers": ["7", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe écrit devant le second terme en $x$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"b": "4",
+				"p": "-2"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"b": "4",
+				"p": "-2"
+			},
+			"answers": ["3", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"k": "2",
+				"n": "5"
+			},
+			"answers": ["-2", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"k": "2",
+				"n": "5"
+			},
+			"answers": ["2", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe écrit devant : il fait partie du coefficient directeur."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"k": "2",
+				"n": "5"
+			},
+			"answers": ["-2", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins devant la parenthèse change aussi le signe du second terme."
+			}
+		},
+		{
+			"description": "Développement incomplet",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"k": "2",
+				"n": "5"
+			},
+			"answers": ["-2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant la parenthèse multiplie aussi le second terme."
+			}
+		},
+		{
+			"description": "Parenthèse oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"k": "2",
+				"n": "5"
+			},
+			"answers": ["-2", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe la parenthèse : elle donne aussi un nombre à enlever."
+			}
+		}
+	]
+}

@@ -1,0 +1,492 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-064"
+	},
+	"title": "Calculer une image par une fonction linéaire : coefficient en fraction",
+	"description": "Nombre positif ou négatif.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{p}} }{ {{q}} }x$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "eval:k*q"
+				}
+			],
+			"conditions": [
+				"gcd(p, q) == 1",
+				"p != q",
+				"(p*n/q) - (p*n) != 0",
+				"(p*n/q) - (q*n/p) != 0",
+				"(p*n/q) - (-1*(p)*n/q) != 0",
+				"(p*n) - (q*n/p) != 0",
+				"(p*n) - (-1*(p)*n/q) != 0",
+				"(q*n/p) - (-1*(p)*n/q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*n}}",
+							"label": "Division oubliée",
+							"message": "Tu as multiplié par le numérateur ; il reste à diviser par ${{q}}$."
+						},
+						{
+							"answer": "{{eval:q*n/p}}",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : on multiplie par ${{p}}$ et on divise par ${{q}}$."
+						},
+						{
+							"answer": "{{eval:-(p)*n/q}}",
+							"label": "Signe",
+							"message": "Vérifie le signe du produit."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{n}}$ : $f({{n}})=\\dfrac{ {{p}} }{ {{q}} }\\times{{eval:n;()}}$.",
+					"$f({{n}})={{eval:p*n/q}}$."
+				]
+			},
+			"hint": "Remplace $x$ par ${{n}}$ : on prend la fraction de ce nombre. Simplifie avant de multiplier si tu peux."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{p}} }{ {{q}} }x$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "eval:-k*q"
+				}
+			],
+			"conditions": [
+				"gcd(p, q) == 1",
+				"p != q",
+				"(p*n/q) - (p*n) != 0",
+				"(p*n/q) - (q*n/p) != 0",
+				"(p*n/q) - (-1*(p)*n/q) != 0",
+				"(p*n) - (q*n/p) != 0",
+				"(p*n) - (-1*(p)*n/q) != 0",
+				"(q*n/p) - (-1*(p)*n/q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*n}}",
+							"label": "Division oubliée",
+							"message": "Tu as multiplié par le numérateur ; il reste à diviser par ${{q}}$."
+						},
+						{
+							"answer": "{{eval:q*n/p}}",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : on multiplie par ${{p}}$ et on divise par ${{q}}$."
+						},
+						{
+							"answer": "{{eval:-(p)*n/q}}",
+							"label": "Signe",
+							"message": "Vérifie le signe du produit."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{n}}$ : $f({{n}})=\\dfrac{ {{p}} }{ {{q}} }\\times{{eval:n;()}}$.",
+					"$f({{n}})={{eval:p*n/q}}$."
+				]
+			},
+			"hint": "Remplace $x$ par ${{n}}$ : on prend la fraction de ce nombre. Simplifie avant de multiplier si tu peux."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=-\\dfrac{ {{p}} }{ {{q}} }x$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "eval:k*q"
+				}
+			],
+			"conditions": [
+				"gcd(p, q) == 1",
+				"p != q",
+				"(-p*n/q) - (-p*n) != 0",
+				"(-p*n/q) - (-1*q*n/p) != 0",
+				"(-p*n/q) - (-1*(-p)*n/q) != 0",
+				"(-p*n) - (-1*q*n/p) != 0",
+				"(-p*n) - (-1*(-p)*n/q) != 0",
+				"(-1*q*n/p) - (-1*(-p)*n/q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-p*n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-p*n}}",
+							"label": "Division oubliée",
+							"message": "Tu as multiplié par le numérateur ; il reste à diviser par ${{q}}$."
+						},
+						{
+							"answer": "{{eval:-q*n/p}}",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : on multiplie par ${{p}}$ et on divise par ${{q}}$."
+						},
+						{
+							"answer": "{{eval:-(-p)*n/q}}",
+							"label": "Signe",
+							"message": "Vérifie le signe du produit."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{n}}$ : $f({{n}})=-\\dfrac{ {{p}} }{ {{q}} }\\times{{eval:n;()}}$.",
+					"$f({{n}})={{eval:-p*n/q}}$."
+				]
+			},
+			"hint": "Remplace $x$ par ${{n}}$ : on prend la fraction de ce nombre. Simplifie avant de multiplier si tu peux."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{p}} }{ {{q}} }x$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [
+				"gcd(p, q) == 1",
+				"p != q",
+				"(p*n/q) - (p*n) != 0",
+				"(p*n/q) - (q*n/p) != 0",
+				"(p*n/q) - (-1*(p)*n/q) != 0",
+				"(p*n) - (q*n/p) != 0",
+				"(p*n) - (-1*(p)*n/q) != 0",
+				"(q*n/p) - (-1*(p)*n/q) != 0",
+				"gcd(n, q) == 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*n}}",
+							"label": "Division oubliée",
+							"message": "Tu as multiplié par le numérateur ; il reste à diviser par ${{q}}$."
+						},
+						{
+							"answer": "{{eval:q*n/p}}",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : on multiplie par ${{p}}$ et on divise par ${{q}}$."
+						},
+						{
+							"answer": "{{eval:-(p)*n/q}}",
+							"label": "Signe",
+							"message": "Vérifie le signe du produit."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{n}}$ : $f({{n}})=\\dfrac{ {{p}} }{ {{q}} }\\times{{eval:n;()}}$.",
+					"$f({{n}})={{eval:p*n/q}}$."
+				]
+			},
+			"hint": "Remplace $x$ par ${{n}}$ : on prend la fraction de ce nombre. Simplifie avant de multiplier si tu peux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"k": "4",
+				"n": "12"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"k": "4",
+				"n": "12"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le numérateur ; il reste à diviser par $3$."
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"k": "4",
+				"n": "12"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on multiplie par $2$ et on divise par $3$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"k": "4",
+				"n": "12"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "4",
+				"k": "2",
+				"n": "-8"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "4",
+				"k": "2",
+				"n": "-8"
+			},
+			"answers": ["-24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le numérateur ; il reste à diviser par $4$."
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "4",
+				"k": "2",
+				"n": "-8"
+			},
+			"answers": ["-\\frac{32}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on multiplie par $3$ et on divise par $4$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "4",
+				"k": "2",
+				"n": "-8"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"k": "3",
+				"n": "6"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"k": "3",
+				"n": "6"
+			},
+			"answers": ["-30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le numérateur ; il reste à diviser par $2$."
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"k": "3",
+				"n": "6"
+			},
+			"answers": ["-\\frac{12}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on multiplie par $5$ et on divise par $2$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"k": "3",
+				"n": "6"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"n": "5"
+			},
+			"answers": ["\\frac{10}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"n": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le numérateur ; il reste à diviser par $3$."
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"n": "5"
+			},
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on multiplie par $2$ et on divise par $3$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"n": "5"
+			},
+			"answers": ["-\\frac{10}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit."
+			}
+		}
+	]
+}

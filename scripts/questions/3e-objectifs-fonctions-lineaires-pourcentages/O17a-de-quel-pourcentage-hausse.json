@@ -1,0 +1,427 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "3-036"
+	},
+	"title": "Calculer de quel pourcentage une quantité a changé : cas 1",
+	"description": "La quantité augmente.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le prix d'un article passe de ${{a}}$ euros à ${{b}}$ euros. C'est :\n\n```choix\nmelanger: non\n- une augmentation\n- une diminution\n```\n\nElle est de $?~\\%$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..15"
+				},
+				{
+					"name": "a",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30|35|40|45"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+a*t/100"
+				}
+			],
+			"conditions": ["(t) - (b-a) != 0", "(t) - (100+t) != 0", "(b-a) - (100+t) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de l'évolution",
+							"message": "Compare la valeur de départ et la nouvelle valeur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-a}}",
+							"label": "Différence",
+							"message": "C'est la différence entre les deux valeurs : compare-la à la valeur de départ."
+						},
+						{
+							"answer": "{{eval:100+t}}",
+							"label": "Quotient seul",
+							"message": "Tu as comparé la nouvelle valeur à l'ancienne : il reste à trouver ce qui a changé."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Pas en pourcentage",
+							"message": "Écris ce nombre en pourcentage : compte les centièmes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise la nouvelle valeur par l'ancienne : ${{b}}\\div{{a}}={{eval:1+t/100;d}}$.",
+					"${{eval:1+t/100;d}}-1={{eval:t/100;d}}$ : c'est une augmentation de ${{t}}~\\%$."
+				]
+			},
+			"hint": "Par quel nombre a-t-on multiplié la quantité de départ ? Divise la nouvelle valeur par l'ancienne."
+		},
+		{
+			"statement": "Le nombre de membres d'un club passe de ${{a}}$ à ${{b}}$. C'est :\n\n```choix\nmelanger: non\n- une augmentation\n- une diminution\n```\n\nElle est de $?~\\%$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..15"
+				},
+				{
+					"name": "a",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30|35|40|45"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+a*t/100"
+				}
+			],
+			"conditions": ["(t) - (b-a) != 0", "(t) - (100+t) != 0", "(b-a) - (100+t) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de l'évolution",
+							"message": "Compare la valeur de départ et la nouvelle valeur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-a}}",
+							"label": "Différence",
+							"message": "C'est la différence entre les deux valeurs : compare-la à la valeur de départ."
+						},
+						{
+							"answer": "{{eval:100+t}}",
+							"label": "Quotient seul",
+							"message": "Tu as comparé la nouvelle valeur à l'ancienne : il reste à trouver ce qui a changé."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Pas en pourcentage",
+							"message": "Écris ce nombre en pourcentage : compte les centièmes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise la nouvelle valeur par l'ancienne : ${{b}}\\div{{a}}={{eval:1+t/100;d}}$.",
+					"${{eval:1+t/100;d}}-1={{eval:t/100;d}}$ : c'est une augmentation de ${{t}}~\\%$."
+				]
+			},
+			"hint": "Par quel nombre a-t-on multiplié la quantité de départ ? Divise la nouvelle valeur par l'ancienne."
+		},
+		{
+			"statement": "La population d'un village passe de ${{a}}$ à ${{b}}$ habitants. C'est :\n\n```choix\nmelanger: non\n- une augmentation\n- une diminution\n```\n\nElle est de $?~\\%$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..15"
+				},
+				{
+					"name": "a",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30|35|40|45"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+a*t/100"
+				}
+			],
+			"conditions": ["(t) - (b-a) != 0", "(t) - (100+t) != 0", "(b-a) - (100+t) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de l'évolution",
+							"message": "Compare la valeur de départ et la nouvelle valeur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-a}}",
+							"label": "Différence",
+							"message": "C'est la différence entre les deux valeurs : compare-la à la valeur de départ."
+						},
+						{
+							"answer": "{{eval:100+t}}",
+							"label": "Quotient seul",
+							"message": "Tu as comparé la nouvelle valeur à l'ancienne : il reste à trouver ce qui a changé."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Pas en pourcentage",
+							"message": "Écris ce nombre en pourcentage : compte les centièmes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise la nouvelle valeur par l'ancienne : ${{b}}\\div{{a}}={{eval:1+t/100;d}}$.",
+					"${{eval:1+t/100;d}}-1={{eval:t/100;d}}$ : c'est une augmentation de ${{t}}~\\%$."
+				]
+			},
+			"hint": "Par quel nombre a-t-on multiplié la quantité de départ ? Divise la nouvelle valeur par l'ancienne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "15",
+				"a": "80",
+				"b": "92"
+			},
+			"answers": ["0", "15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "15",
+				"a": "80",
+				"b": "92"
+			},
+			"answers": ["1", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la valeur de départ et la nouvelle valeur."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "15",
+				"a": "80",
+				"b": "92"
+			},
+			"answers": ["0", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la différence entre les deux valeurs : compare-la à la valeur de départ."
+			}
+		},
+		{
+			"description": "Quotient seul",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "15",
+				"a": "80",
+				"b": "92"
+			},
+			"answers": ["0", "115"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé la nouvelle valeur à l'ancienne : il reste à trouver ce qui a changé."
+			}
+		},
+		{
+			"description": "Pas en pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "15",
+				"a": "80",
+				"b": "92"
+			},
+			"answers": ["0", "0.15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage : compte les centièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"t": "5",
+				"a": "60",
+				"b": "63"
+			},
+			"answers": ["0", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"t": "5",
+				"a": "60",
+				"b": "63"
+			},
+			"answers": ["1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la valeur de départ et la nouvelle valeur."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"t": "5",
+				"a": "60",
+				"b": "63"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la différence entre les deux valeurs : compare-la à la valeur de départ."
+			}
+		},
+		{
+			"description": "Quotient seul",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"t": "5",
+				"a": "60",
+				"b": "63"
+			},
+			"answers": ["0", "105"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé la nouvelle valeur à l'ancienne : il reste à trouver ce qui a changé."
+			}
+		},
+		{
+			"description": "Pas en pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"t": "5",
+				"a": "60",
+				"b": "63"
+			},
+			"answers": ["0", "0.05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage : compte les centièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"t": "25",
+				"a": "160",
+				"b": "200"
+			},
+			"answers": ["0", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"t": "25",
+				"a": "160",
+				"b": "200"
+			},
+			"answers": ["1", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la valeur de départ et la nouvelle valeur."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"t": "25",
+				"a": "160",
+				"b": "200"
+			},
+			"answers": ["0", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la différence entre les deux valeurs : compare-la à la valeur de départ."
+			}
+		},
+		{
+			"description": "Quotient seul",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"t": "25",
+				"a": "160",
+				"b": "200"
+			},
+			"answers": ["0", "125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé la nouvelle valeur à l'ancienne : il reste à trouver ce qui a changé."
+			}
+		},
+		{
+			"description": "Pas en pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"t": "25",
+				"a": "160",
+				"b": "200"
+			},
+			"answers": ["0", "0.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage : compte les centièmes."
+			}
+		}
+	]
+}

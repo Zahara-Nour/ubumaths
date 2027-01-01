@@ -1,0 +1,294 @@
+{
+	"id": "5896ec32-099a-4f1b-8336-b2cf24cf6901",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Écrire la fonction affine qui traduit une situation",
+	"description": "Le nombre qui se répète est donné en premier.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une plombière demande ${{r}}~\\unit{€}$ par heure de travail, plus ${{p}}~\\unit{€}$ de déplacement. On note $f(x)$ le prix, en euros, pour $x$ heures de travail.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "30..60"
+				},
+				{
+					"name": "p",
+					"expression": "15..29"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}x+{{p}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{p}}x+{{r}}",
+							"label": "Nombres échangés",
+							"message": "Cherche quel nombre se répète : c'est lui qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:r+p}}x",
+							"label": "Tout multiplié",
+							"message": "Une partie ne se compte qu'une fois : elle ne multiplie pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les $x$ heures coûtent ${{r}}\\times x$ ; le déplacement se paie une seule fois, ${{p}}$.",
+					"$f(x)={{r}}x+{{p}}$."
+				]
+			},
+			"hint": "Écris le calcul pour $2$, puis pour $3$ : quel nombre est multiplié à chaque fois, quel nombre ne change pas ?"
+		},
+		{
+			"statement": "Un site vend des affiches à ${{r}}~\\unit{€}$ l'une, avec ${{p}}~\\unit{€}$ de frais de livraison pour toute la commande. On note $f(x)$ le prix, en euros, d'une commande de $x$ affiches.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "6..15"
+				},
+				{
+					"name": "p",
+					"expression": "3..5"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}x+{{p}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{p}}x+{{r}}",
+							"label": "Nombres échangés",
+							"message": "Cherche quel nombre se répète : c'est lui qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:r+p}}x",
+							"label": "Tout multiplié",
+							"message": "Une partie ne se compte qu'une fois : elle ne multiplie pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les $x$ affiches coûtent ${{r}}\\times x$ ; la livraison se paie une seule fois, ${{p}}$.",
+					"$f(x)={{r}}x+{{p}}$."
+				]
+			},
+			"hint": "Écris le calcul pour $2$, puis pour $3$ : quel nombre est multiplié à chaque fois, quel nombre ne change pas ?"
+		},
+		{
+			"statement": "Une pompe enlève ${{r}}$ litres d'eau par minute. Au départ, le bassin contient ${{p}}$ litres. On note $f(x)$ le volume d'eau, en litres, qui reste dans le bassin au bout de $x$ minutes.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "5..20"
+				},
+				{
+					"name": "m",
+					"expression": "20..40"
+				},
+				{
+					"name": "p",
+					"expression": "eval:r*m"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}-{{r}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{p}}+{{r}}x",
+							"label": "Sens de variation",
+							"message": "La quantité diminue : il faut soustraire."
+						},
+						{
+							"answer": "{{r}}x-{{p}}",
+							"label": "Ordre de la soustraction",
+							"message": "On part de la quantité de départ, et on enlève ce qui disparaît."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, il y a ${{p}}$ litres ; en $x$ minutes, la pompe enlève ${{r}}\\times x$.",
+					"$f(x)={{p}}-{{r}}x$."
+				]
+			},
+			"hint": "Écris le calcul pour $2$, puis pour $3$ : quel nombre est multiplié à chaque fois, quel nombre ne change pas ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "40",
+				"p": "25"
+			},
+			"answers": ["40x+25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"r": "40",
+				"p": "25"
+			},
+			"answers": ["25x+40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche quel nombre se répète : c'est lui qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Tout multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "40",
+				"p": "25"
+			},
+			"answers": ["65x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une partie ne se compte qu'une fois : elle ne multiplie pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "9",
+				"p": "4"
+			},
+			"answers": ["9x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"r": "9",
+				"p": "4"
+			},
+			"answers": ["4x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche quel nombre se répète : c'est lui qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Tout multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"r": "9",
+				"p": "4"
+			},
+			"answers": ["13x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une partie ne se compte qu'une fois : elle ne multiplie pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "10",
+				"m": "30",
+				"p": "300"
+			},
+			"answers": ["300-10x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 2,
+			"variables": {
+				"r": "10",
+				"m": "30",
+				"p": "300"
+			},
+			"answers": ["300+10x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité diminue : il faut soustraire."
+			}
+		},
+		{
+			"description": "Ordre de la soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"r": "10",
+				"m": "30",
+				"p": "300"
+			},
+			"answers": ["10x-300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On part de la quantité de départ, et on enlève ce qui disparaît."
+			}
+		},
+		{
+			"description": "autre ordre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "40",
+				"p": "25"
+			},
+			"answers": ["25+40x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "autre ordre",
+			"variationIndex": 2,
+			"variables": {
+				"r": "10",
+				"m": "30",
+				"p": "300"
+			},
+			"answers": ["-10x+300"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

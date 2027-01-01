@@ -1,0 +1,226 @@
+{
+	"id": "e45985df-1326-4838-ae74-1a6c4c6c8d61",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-045"
+	},
+	"title": "Lire l'ordonnée à l'origine : graduations différentes de 1",
+	"description": "Axe gradué de 5 en 5 ou de 10 en 10.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -30 ; 30\ngrille: 1 ; 5\nf(x) = ({{eval:5*j;d}})*x+({{eval:5*u}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f.\n```\n\nL'ordonnée à l'origine de $f$ est $b=?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "j",
+					"expression": "1|2|-2"
+				}
+			],
+			"conditions": [
+				"(5*u) - (u) != 0",
+				"(5*u) - (-(5*u)/(5*j)) != 0",
+				"(5*u) - (-(5*u)) != 0",
+				"(u) - (-(5*u)/(5*j)) != 0",
+				"(u) - (-(5*u)) != 0",
+				"(-(5*u)/(5*j)) - (-(5*u)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Carreaux comptés",
+							"message": "Tu as compté les carreaux : regarde combien vaut un carreau sur l'axe des ordonnées."
+						},
+						{
+							"answer": "{{eval:-(5*u)/(5*j)}}",
+							"label": "Mauvais axe",
+							"message": "Tu as lu le point où la droite coupe l'axe des abscisses : regarde l'axe des ordonnées."
+						},
+						{
+							"answer": "{{eval:-(5*u)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le point est-il au-dessus ou en dessous de $0$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées.",
+					"Un carreau vaut $5$ sur cet axe : la droite le coupe en $B(0\\,;{{eval:5*u}})$.",
+					"```courbe\nx: -6 ; 6\ny: -30 ; 30\ngrille: 1 ; 5\nf(x) = ({{eval:5*j;d}})*x+({{eval:5*u}})   bleu   nom=\\mathcal{C}_f\npoints: B(0 ; {{eval:5*u}})\ntaille: moyenne\ndescription: Droite représentant f et son point B sur l'axe des ordonnées.\n```",
+					"Donc $b={{eval:5*u}}$."
+				]
+			},
+			"hint": "Repère le point de la droite qui est sur l'axe des ordonnées, puis lis bien la graduation."
+		},
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -60 ; 60\ngrille: 1 ; 10\nf(x) = ({{eval:10*j;d}})*x+({{eval:10*u}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f.\n```\n\nL'ordonnée à l'origine de $f$ est $b=?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "j",
+					"expression": "1|2|-2"
+				}
+			],
+			"conditions": [
+				"(10*u) - (u) != 0",
+				"(10*u) - (-(10*u)/(10*j)) != 0",
+				"(10*u) - (-(10*u)) != 0",
+				"(u) - (-(10*u)/(10*j)) != 0",
+				"(u) - (-(10*u)) != 0",
+				"(-(10*u)/(10*j)) - (-(10*u)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Carreaux comptés",
+							"message": "Tu as compté les carreaux : regarde combien vaut un carreau sur l'axe des ordonnées."
+						},
+						{
+							"answer": "{{eval:-(10*u)/(10*j)}}",
+							"label": "Mauvais axe",
+							"message": "Tu as lu le point où la droite coupe l'axe des abscisses : regarde l'axe des ordonnées."
+						},
+						{
+							"answer": "{{eval:-(10*u)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le point est-il au-dessus ou en dessous de $0$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées.",
+					"Un carreau vaut $10$ sur cet axe : la droite le coupe en $B(0\\,;{{eval:10*u}})$.",
+					"```courbe\nx: -6 ; 6\ny: -60 ; 60\ngrille: 1 ; 10\nf(x) = ({{eval:10*j;d}})*x+({{eval:10*u}})   bleu   nom=\\mathcal{C}_f\npoints: B(0 ; {{eval:10*u}})\ntaille: moyenne\ndescription: Droite représentant f et son point B sur l'axe des ordonnées.\n```",
+					"Donc $b={{eval:10*u}}$."
+				]
+			},
+			"hint": "Repère le point de la droite qui est sur l'axe des ordonnées, puis lis bien la graduation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"j": "-2"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carreaux comptés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"j": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les carreaux : regarde combien vaut un carreau sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Mauvais axe",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"j": "-2"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point où la droite coupe l'axe des abscisses : regarde l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"j": "-2"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le point est-il au-dessus ou en dessous de $0$ ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"j": "2"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carreaux comptés",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"j": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les carreaux : regarde combien vaut un carreau sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Mauvais axe",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point où la droite coupe l'axe des abscisses : regarde l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"j": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le point est-il au-dessus ou en dessous de $0$ ?"
+			}
+		}
+	]
+}

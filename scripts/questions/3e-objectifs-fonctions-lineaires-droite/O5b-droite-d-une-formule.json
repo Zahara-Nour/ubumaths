@@ -1,0 +1,363 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-041"
+	},
+	"title": "Choisir la droite qui représente une fonction linéaire",
+	"description": "Quatre droites passant par l'origine.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x$. Quelle droite représente $f$ ?\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = (1)/({{a}})*x   bleu   nom=d_1\ng(x) = ({{a}})*x   rouge   nom=d_2\nh(x) = (-{{a}})*x   vert   nom=d_3\nk(x) = (-1)/({{a}})*x   orange   nom=d_4\ntaille: moyenne\ndescription: Quatre droites d1 à d4 passant par l'origine.\n```\n\n```choix\nmelanger: non\n- $d_1$\n- $d_2$\n- $d_3$\n- $d_4$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée du point calculé."
+						},
+						{
+							"answer": "2",
+							"label": "Signe du coefficient",
+							"message": "Regarde le signe du coefficient : positif, la droite monte ; négatif, elle descend."
+						},
+						{
+							"answer": "3",
+							"label": "Signe et coordonnées",
+							"message": "Calcule l'image d'un nombre et place le point : la droite doit passer par lui."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(1)={{a}}$ donne le point de coordonnées $(1\\,;{{a}})$.",
+					"La droite passe par l'origine et par ce point : c'est $d_2$."
+				]
+			},
+			"hint": "Calcule l'image d'un nombre simple, puis cherche la droite qui passe par le point obtenu."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=-{{a}}x$. Quelle droite représente $f$ ?\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ({{a}})*x   bleu   nom=d_1\ng(x) = (-1)/({{a}})*x   rouge   nom=d_2\nh(x) = (1)/({{a}})*x   vert   nom=d_3\nk(x) = (-{{a}})*x   orange   nom=d_4\ntaille: moyenne\ndescription: Quatre droites d1 à d4 passant par l'origine.\n```\n\n```choix\nmelanger: non\n- $d_1$\n- $d_2$\n- $d_3$\n- $d_4$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe du coefficient",
+							"message": "Regarde le signe du coefficient : positif, la droite monte ; négatif, elle descend."
+						},
+						{
+							"answer": "1",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée du point calculé."
+						},
+						{
+							"answer": "2",
+							"label": "Signe et coordonnées",
+							"message": "Calcule l'image d'un nombre et place le point : la droite doit passer par lui."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(1)=-{{a}}$ donne le point de coordonnées $(1\\,;-{{a}})$.",
+					"La droite passe par l'origine et par ce point : c'est $d_4$."
+				]
+			},
+			"hint": "Calcule l'image d'un nombre simple, puis cherche la droite qui passe par le point obtenu."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ 1 }{ {{a}} }x$. Quelle droite représente $f$ ?\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = (1)/({{a}})*x   bleu   nom=d_1\ng(x) = (-{{a}})*x   rouge   nom=d_2\nh(x) = ({{a}})*x   vert   nom=d_3\nk(x) = (-1)/({{a}})*x   orange   nom=d_4\ntaille: moyenne\ndescription: Quatre droites d1 à d4 passant par l'origine.\n```\n\n```choix\nmelanger: non\n- $d_1$\n- $d_2$\n- $d_3$\n- $d_4$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe et coordonnées",
+							"message": "Calcule l'image d'un nombre et place le point : la droite doit passer par lui."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée du point calculé."
+						},
+						{
+							"answer": "3",
+							"label": "Signe du coefficient",
+							"message": "Regarde le signe du coefficient : positif, la droite monte ; négatif, elle descend."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{a}})=1$ donne le point de coordonnées $({{a}}\\,;1)$.",
+					"La droite passe par l'origine et par ce point : c'est $d_1$."
+				]
+			},
+			"hint": "Calcule l'image d'un nombre simple, puis cherche la droite qui passe par le point obtenu."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=-\\dfrac{ 1 }{ {{a}} }x$. Quelle droite représente $f$ ?\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = (-{{a}})*x   bleu   nom=d_1\ng(x) = ({{a}})*x   rouge   nom=d_2\nh(x) = (-1)/({{a}})*x   vert   nom=d_3\nk(x) = (1)/({{a}})*x   orange   nom=d_4\ntaille: moyenne\ndescription: Quatre droites d1 à d4 passant par l'origine.\n```\n\n```choix\nmelanger: non\n- $d_1$\n- $d_2$\n- $d_3$\n- $d_4$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée du point calculé."
+						},
+						{
+							"answer": "1",
+							"label": "Signe et coordonnées",
+							"message": "Calcule l'image d'un nombre et place le point : la droite doit passer par lui."
+						},
+						{
+							"answer": "3",
+							"label": "Signe du coefficient",
+							"message": "Regarde le signe du coefficient : positif, la droite monte ; négatif, elle descend."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{a}})=-1$ donne le point de coordonnées $({{a}}\\,;-1)$.",
+					"La droite passe par l'origine et par ce point : c'est $d_3$."
+				]
+			},
+			"hint": "Calcule l'image d'un nombre simple, puis cherche la droite qui passe par le point obtenu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point calculé."
+			}
+		},
+		{
+			"description": "Signe du coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du coefficient : positif, la droite monte ; négatif, elle descend."
+			}
+		},
+		{
+			"description": "Signe et coordonnées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'image d'un nombre et place le point : la droite doit passer par lui."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du coefficient : positif, la droite monte ; négatif, elle descend."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point calculé."
+			}
+		},
+		{
+			"description": "Signe et coordonnées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'image d'un nombre et place le point : la droite doit passer par lui."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe et coordonnées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'image d'un nombre et place le point : la droite doit passer par lui."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point calculé."
+			}
+		},
+		{
+			"description": "Signe du coefficient",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du coefficient : positif, la droite monte ; négatif, elle descend."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point calculé."
+			}
+		},
+		{
+			"description": "Signe et coordonnées",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'image d'un nombre et place le point : la droite doit passer par lui."
+			}
+		},
+		{
+			"description": "Signe du coefficient",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du coefficient : positif, la droite monte ; négatif, elle descend."
+			}
+		}
+	]
+}

@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "3-036"
+	},
+	"title": "Trouver l'évolution traduite par une fonction linéaire",
+	"description": "De la formule au pourcentage.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{eval:1+t/100;d}}x$. Quelle évolution traduit-elle ?\n\n```choix\n- une augmentation de ${{t}}~\\%$\n- une diminution de ${{t}}~\\%$\n- une augmentation de ${{eval:100+t}}~\\%$\n- une diminution de ${{eval:100+t}}~\\%$\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "5..9|12|15|20|25|30|35|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de l'évolution",
+							"message": "Compare le coefficient à un : plus grand, la quantité augmente ; plus petit, elle diminue."
+						},
+						{
+							"answer": "2",
+							"label": "Coefficient recopié",
+							"message": "Tu as lu le coefficient comme un pourcentage : compare-le d'abord à un."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficient recopié",
+							"message": "Tu as lu le coefficient comme un pourcentage : compare-le d'abord à un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:1+t/100;d}}=1+{{eval:t/100;d}}$ : la fonction traduit une augmentation de ${{t}}~\\%$."
+				]
+			},
+			"hint": "Calcule l'image de $100$ : que devient une quantité de $100$ ?"
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{eval:1-t/100;d}}x$. Quelle évolution traduit-elle ?\n\n```choix\n- une diminution de ${{t}}~\\%$\n- une augmentation de ${{t}}~\\%$\n- une augmentation de ${{eval:100-t}}~\\%$\n- une diminution de ${{eval:100-t}}~\\%$\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "5..9|12|15|20|25|30|35|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de l'évolution",
+							"message": "Compare le coefficient à un : plus grand, la quantité augmente ; plus petit, elle diminue."
+						},
+						{
+							"answer": "2",
+							"label": "Coefficient recopié",
+							"message": "Tu as lu le coefficient comme un pourcentage : compare-le d'abord à un."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficient recopié",
+							"message": "Tu as lu le coefficient comme un pourcentage : compare-le d'abord à un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:1-t/100;d}}=1-{{eval:t/100;d}}$ : la fonction traduit une diminution de ${{t}}~\\%$."
+				]
+			},
+			"hint": "Calcule l'image de $100$ : que devient une quantité de $100$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 0,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le coefficient à un : plus grand, la quantité augmente ; plus petit, elle diminue."
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 0,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le coefficient comme un pourcentage : compare-le d'abord à un."
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 0,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le coefficient comme un pourcentage : compare-le d'abord à un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le coefficient à un : plus grand, la quantité augmente ; plus petit, elle diminue."
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le coefficient comme un pourcentage : compare-le d'abord à un."
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le coefficient comme un pourcentage : compare-le d'abord à un."
+			}
+		}
+	]
+}
