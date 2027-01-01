@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V452 · L289 · M85 · C72 · D67 · T63 · E128
+Derniers numéros : V453 · L289 · M85 · C72 · D67 · T63 · E128
 
 ## Écarts
 
@@ -963,3 +963,4 @@ Derniers numéros : V452 · L289 · M85 · C72 · D67 · T63 · E128
 - V451 · bug visible · questions · Carte de correction, réponse fausse à une case « vecteur » : la solution encadrée s'affiche sur une ligne, (123), au lieu d'une colonne 1, 2, 3 ; le dos de la flash-card, sans cadre, est juste. Vu le 2026-12-31 sur /dev/correction-simple (Chrome, ordinateur) ; piste : pmatrix dans le cadre mesuré (framedLatex) dans un aligned, matrices sans doute aussi · preuve : à la main · à faire
 - ~~L289 · bug latent · tests · tests/integration/sauvegarde-modeles-questions.test.ts (« point que la base refuse (autre notion) ») rouge au hasard en CI, sans rapport avec la PR : le décor prend une notion par niveau en triant sur n.id, tiré au hasard à chaque base (gen_random_uuid) ; 3 notions sont communes à 1_GEN et 1_SPE, les deux points tombent parfois sur la même notion et la base ne refuse plus rien (environ 1 fois sur 5). Exiger deux notions différentes dans la requête du beforeAll. Vu sur #4970 le 2026-12-31 · preuve : à la main · à faire~~ · clos le 2027-01-01 (#4970, deux notions distinctes exigées)
 - V452 · bug visible · courriels · Sur un serveur de développement ou de test (base locale), l'admin qui invite un élève en cours particulier lit « Invitation envoyée » alors que le courriel est seulement enregistré dans .captures/courriels : il croit le parent prévenu. sendEmail (src/lib/server/email/brevo.ts) rend success sans dire que le courriel a été capturé, et la page (dashboard/admin/cours-particuliers) ne le signale pas. Attendu : dire que rien n'est parti ; regarder aussi les autres pages qui envoient un courriel. Arrivé pour de vrai le 2026-12-26 · preuve : à la main · à faire
+- V453 · bug visible · questions · Verso d'une flash-card, téléphone (390 px, Chrome, aperçu admin) : le bas d'une fraction de la réponse est rogné (−8/5, {−10/9 ; 10/9}, x ⩾ 2/3 : dénominateur coupé), encore après 3 secondes. Vu le 2027-01-01 en local. Cause probable, non vérifiée : .correct-answer de FlashCard.svelte a overflow-x: auto, qui rend aussi la zone défilante en hauteur et coupe ce qui dépasse · preuve : à la main · à faire
