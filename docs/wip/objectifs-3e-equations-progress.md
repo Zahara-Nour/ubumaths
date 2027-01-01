@@ -11,8 +11,8 @@ status: étape 2, paquets à proposer
 _Mis à jour le 2027-01-01._
 
 - **État** : relevé en prod fait ; liste de 17 objectifs validée par David le 2027-01-01.
-- **Prochaine action** : paquets des groupes suivants (étape 2), une validation par groupe ; groupe 1 validé.
-- **En attente de David** : valider les paquets du groupe « Équations produit nul ».
+- **Prochaine action** : paquets des groupes suivants (étape 2), une validation par groupe ; groupes 1 et 2 validés.
+- **En attente de David** : valider les paquets du groupe « Problèmes et équations » et le nouveau titre de l'objectif 7.
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
@@ -86,7 +86,7 @@ Aucun modèle publié n'est découpé ni modifié : les « Me tester » neufs se
 Dans aucun paquet : `dcf060e6`, `e32c95b0` (ax + b = 0, couvert par `c81c5852`), `06360e4d`, `834c734f` et les autres modèles de
 2de (solution à écrire sous la forme S = {…}, ou équations sans solution).
 
-**Équations produit nul : proposé le 2027-01-01, à valider.** 2 modèles à créer, 9 modèles de 2de repris.
+**Équations produit nul : validé par David le 2027-01-01**, modèles de 2de compris. 2 modèles à créer, 9 modèles de 2de repris.
 
 4. Équation comme (x − 3)(2x + 5) = 0
    - M'entraîner : `ae04a28c`, `39ad8de0` (2de, avec coup de pouce).
@@ -103,3 +103,20 @@ Dans aucun paquet : `dcf060e6`, `e32c95b0` (ax + b = 0, couvert par `c81c5852`),
      chapitre suivant.
 
 Un objectif prend un modèle entier, jamais une partie de ses variations : `2ab49a6f` ne va donc pas dans l'objectif 4.
+
+**Problèmes et équations : proposé le 2027-01-01, à valider.** 3 modèles à créer, 5 modèles de 2de repris.
+
+7. Trouver l'équation qui traduit un problème (titre proposé : l'élève choisit l'équation, il ne l'écrit pas)
+   - M'entraîner : `7ce8bdcc` (4e, exprimer une quantité avec x), `5ffeba88` (2de, avec coup de pouce).
+   - Me tester, rien à créer, trois modèles de 2de : `5ffeba88` (deux tarifs, deux cuves), `8e512f89` (total − x),
+     `5d8fba4c` (périmètre, aire).
+8. Résoudre un problème à l'aide d'une équation
+   - M'entraîner : `bf8a9d2d` (4e et 3e, six problèmes), `5e2db3d1` (4e).
+   - Me tester : `028d1bbc` (2de, deux tarifs, deux cuves), `1d8a686b` (2de, total − x) ; à créer : problème de longueurs
+     (deux figures de même périmètre ; côté d'un carré augmenté, aire augmentée).
+9. Écarter les solutions qui ne conviennent pas
+   - M'entraîner : `8c9af3f0`, `f702d75c`.
+   - Me tester : `f702d75c` (un côté serait nul) ; à créer : une solution négative ou nulle pour une longueur ou un âge ;
+     une solution non entière pour un nombre de personnes ou d'objets.
+
+Dans aucun paquet : `c178b28c` (2de, redit les tarifs et le rectangle).
