@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g4.py (objectifs de la trigonométrie, 3e).
 
-Paquets : docs/wip/objectifs-3e-trigonometrie-progress.md. Un cas = une variation, avec ses lettres et sa figure en clair.
+Paquets : docs/archive/wip/objectifs-3e-trigonometrie-progress.md. Un cas = une variation, avec ses lettres et sa figure en clair.
 Lettres d'un triangle : (sommet de l'angle droit, sommet de l'angle aigu étudié, troisième sommet).
 """
 import json

@@ -161,6 +161,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Guillemet « » » seul en début de ligne sur téléphone : lier les guillemets à leur mot par une espace insécable
   (`docs/wip/questions/objectifs-2de-tableaux-croises/commun.py`).
 - Après une formule, l'espace insécable ne retient ni « € » ni « km » : écrire l'unité en lettres (« euros »).
+- Photos en délai dépassé : toute écriture sous `scripts/questions/` recharge le serveur de dev. Finir d'écrire, puis photographier.
+- Arrondi au dixième : interdire par une condition les tirages au résultat entier ou exact (« 15 », « ≈ 4,5 » avec cos 60°).
 - Essai local refait après correction : `create-questions.ts --mettre-a-jour --publier`, sinon l'écran montre l'ancien texte.
   La consigne d'exercice (`exercise_instruction`) n'est pas mise à jour (V449) : la vérifier en base.
 - Deux nombres autour de « : » dans une correction (« Exactement 4 : 3 échecs ») se lisent comme un rapport : écrire une phrase.

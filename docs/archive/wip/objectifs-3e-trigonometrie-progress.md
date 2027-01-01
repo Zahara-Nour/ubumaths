@@ -1,20 +1,20 @@
 ---
 title: Objectifs de « Relier angles et longueurs : la trigonométrie » (3e)
 date: 2027-01-01
-status: en cours
+status: clos
 ---
 
 # Objectifs du chapitre « Relier angles et longueurs : la trigonométrie » (3e)
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies, 35 modèles publiés en prod le 2027-01-01 (accord de David dans la session, sans verdict noté dans la
-  page) ; étape 4 : `scripts/objectifs/chapitres/3-trigonometrie.json` écrit (16 objectifs, 50 modèles, simulation verte).
-- **Prochaine action** : PR du fichier mergée, David lance `creer-objectifs-chapitre.ts --publier`, contrôle en base ; puis étape 5,
-  retrait de 5 séries (3 Applications, 2 Problèmes) avec son accord ; étape 6, archivage.
-- **En attente de David** : l'écriture des objectifs, puis l'accord pour le retrait des séries.
-- **Pièges** : `57c73be1`, `dbd5debf` et `1e018c93` servent aussi aux séries de préparation de 1re spé : ne pas les découper.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie-fichier`.
+- **État** : clos le 2027-01-01. 16 objectifs en prod (50 modèles, dont 35 neufs), 5 séries retirées, 8 gardées (#4982, #4989, #4994).
+- **Prochaine action** : aucune.
+- **Non vu** : les modèles ont été regardés à l'écran (format téléphone simulé), pas joués comme un élève dans le navigateur ; photos
+  non refaites après les dernières conditions de tirage ; l'aperçu du chapitre n'a pas été ouvert.
+- **À savoir** : les règles de sécurité de l'objectif 15 (escalier, échelle, cerf-volant, câble de mât) sont des valeurs choisies, sans
+  texte officiel. `57c73be1`, `dbd5debf` et `1e018c93` servent aussi en 1re spé : ne pas les découper.
+- **Outils** : `docs/wip/questions/objectifs-3e-trigonometrie/`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit : Thalès, `docs/archive/wip/objectifs-3e-thales-progress.md`.
 
