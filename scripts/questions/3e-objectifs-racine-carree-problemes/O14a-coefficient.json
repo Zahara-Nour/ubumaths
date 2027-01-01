@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Trouver une grandeur avec une formule qui contient un carré : cas 1",
+	"description": "Un nombre multiplie le carré.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un objet qu'on lâche tombe de $d$ mètres en $t$ secondes, avec $d=5t^2$ (formule approchée).\n\nPour tomber de ${{eval:5*n^2}}$ mètres, il met $?$ secondes.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la grandeur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{ {{eval:5*n^2}} }",
+							"label": "Division oubliée",
+							"message": "Il faut diviser par $5$ avant de prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:n^2/2;d}}",
+							"label": "Moitié",
+							"message": "Le carré d'un nombre n'est pas son double : prends la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$5t^2={{eval:5*n^2}}$, donc $t^2={{eval:n^2}}$",
+					"$t$ est positif, donc $t=\\sqrt{ {{eval:n^2}} }={{n}}$"
+				]
+			},
+			"hint": "Remplace dans la formule la grandeur connue par sa valeur, puis isole le carré avant de prendre la racine carrée."
+		},
+		{
+			"statement": "L'aire totale $A$ d'un cube d'arête $c$ est donnée par la formule $A=6c^2$ (six faces carrées).\n\nUn cube a une aire totale de ${{eval:6*n^2}}~\\unit{cm^2}$. Son arête mesure $?$ centimètres.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la grandeur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{ {{eval:6*n^2}} }",
+							"label": "Division oubliée",
+							"message": "Il faut diviser par $6$ avant de prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:n^2/2;d}}",
+							"label": "Moitié",
+							"message": "Le carré d'un nombre n'est pas son double : prends la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$6c^2={{eval:6*n^2}}$, donc $c^2={{eval:n^2}}$",
+					"$c$ est positif, donc $c=\\sqrt{ {{eval:n^2}} }={{n}}$"
+				]
+			},
+			"hint": "Remplace dans la formule la grandeur connue par sa valeur, puis isole le carré avant de prendre la racine carrée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la grandeur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\sqrt{ 80 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut diviser par $5$ avant de prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre n'est pas son double : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la grandeur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["\\sqrt{ 150 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut diviser par $6$ avant de prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre n'est pas son double : prends la racine carrée."
+			}
+		}
+	]
+}

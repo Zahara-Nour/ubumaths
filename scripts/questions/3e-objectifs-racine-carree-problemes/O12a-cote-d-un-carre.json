@@ -1,0 +1,243 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Calculer une longueur à partir d'une aire : cas 1 (3e)",
+	"description": "Côté d'un carré, valeur exacte.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un jardin carré a une aire de ${{eval:n^2}}~\\unit{m^2}$.\n\nSon côté mesure exactement $?$ mètres.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n^2)/4;d}}",
+							"label": "Aire divisée par 4",
+							"message": "Diviser par quatre donne le côté à partir du périmètre, pas de l'aire."
+						},
+						{
+							"answer": "{{eval:(n^2)/2;d}}",
+							"label": "Aire divisée par 2",
+							"message": "Le carré d'un nombre n'est pas son double."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un carré de côté $c$ est $c^2$, donc $c^2={{eval:n^2}}$",
+					"$c$ est positif et ${{n}}^2={{eval:n^2}}$, donc $c={{n}}$"
+				]
+			},
+			"hint": "L'aire d'un carré de côté $c$ est $c^2$ : cherche le nombre positif qui a ce carré."
+		},
+		{
+			"statement": "Un jardin carré a une aire de ${{a}}~\\unit{m^2}$.\n\nSon côté mesure exactement $?$ mètres.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..99"
+				}
+			],
+			"conditions": ["mod(a,4) != 0", "mod(a,9) != 0", "mod(a,25) != 0", "mod(a,49) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{ {{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)/4;d}}",
+							"label": "Aire divisée par 4",
+							"message": "Diviser par quatre donne le côté à partir du périmètre, pas de l'aire."
+						},
+						{
+							"answer": "{{eval:(a)/2;d}}",
+							"label": "Aire divisée par 2",
+							"message": "Le carré d'un nombre n'est pas son double."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(a)))/10;d}}",
+							"label": "Valeur arrondie",
+							"message": "C'est une valeur arrondie : la valeur exacte garde la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un carré de côté $c$ est $c^2$, donc $c^2={{eval:a}}$",
+					"${{a}}$ n'est pas le carré d'un entier : la valeur exacte est $c=\\sqrt{ {{a}} }$"
+				]
+			},
+			"hint": "L'aire d'un carré de côté $c$ est $c^2$ : cherche le nombre positif qui a ce carré."
+		},
+		{
+			"statement": "Une vitre carrée a une aire de ${{eval:n^2/100;d}}~\\unit{m^2}$.\n\nSon côté mesure exactement $?$ mètres.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6|7|8|9|11|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n^2/100)/4;d}}",
+							"label": "Aire divisée par 4",
+							"message": "Diviser par quatre donne le côté à partir du périmètre, pas de l'aire."
+						},
+						{
+							"answer": "{{eval:(n^2/100)/2;d}}",
+							"label": "Aire divisée par 2",
+							"message": "Le carré d'un nombre n'est pas son double."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un carré de côté $c$ est $c^2$, donc $c^2={{eval:n^2/100;d}}$",
+					"$c$ est positif et ${{eval:n/10;d}}^2={{eval:n^2/100;d}}$, donc $c={{eval:n/10;d}}$"
+				]
+			},
+			"hint": "L'aire d'un carré de côté $c$ est $c^2$ : cherche le nombre positif qui a ce carré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire divisée par 4",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["20.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par quatre donne le côté à partir du périmètre, pas de l'aire."
+			}
+		},
+		{
+			"description": "Aire divisée par 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["40.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre n'est pas son double."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["\\sqrt{ 30 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire divisée par 4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["7.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par quatre donne le côté à partir du périmètre, pas de l'aire."
+			}
+		},
+		{
+			"description": "Aire divisée par 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre n'est pas son double."
+			}
+		},
+		{
+			"description": "Valeur arrondie",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["5.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une valeur arrondie : la valeur exacte garde la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["0.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire divisée par 4",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["0.1225"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par quatre donne le côté à partir du périmètre, pas de l'aire."
+			}
+		},
+		{
+			"description": "Aire divisée par 2",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["0.245"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre n'est pas son double."
+			}
+		}
+	]
+}

@@ -1,0 +1,262 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle non bornée",
+		"point": "3-049"
+	},
+	"title": "Trouver le résultat d'une boucle « répéter jusqu'à ce que » : cas 2",
+	"description": "Deux variables changent dans la boucle.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nmettre [a v] à ({{n}})\nmettre [b v] à (0)\nrépéter jusqu'à ce que <(a) > [{{s}}]>\najouter ({{p}}) à [a v]\najouter (a) à [b v]\nfin\ndire (b)\n```\n\nÀ la fin, le programme dit $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..6"
+				},
+				{
+					"name": "p",
+					"expression": "3..6"
+				},
+				{
+					"name": "r",
+					"expression": "0..2"
+				},
+				{
+					"name": "s",
+					"expression": "eval:n+2*p+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*n+6*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*n+3*p}}",
+							"label": "Un tour de moins",
+							"message": "La condition n'est pas encore vraie à ce moment : la boucle fait un tour de plus."
+						},
+						{
+							"answer": "{{eval:n+3*p}}",
+							"label": "Autre variable",
+							"message": "C'est la valeur de l'autre variable : regarde laquelle le programme dit à la fin."
+						},
+						{
+							"answer": "{{eval:3*n+3*p}}",
+							"label": "Ancienne valeur",
+							"message": "À chaque tour, la première variable change d'abord, et c'est sa nouvelle valeur qui est ajoutée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est testée avant chaque tour.",
+					"Tour 1 : $a={{eval:n+p}}$, puis $b={{eval:n+p}}$",
+					"Tour 2 : $a={{eval:n+2*p}}$, puis $b={{eval:2*n+3*p}}$",
+					"Tour 3 : $a={{eval:n+3*p}}$, puis $b={{eval:3*n+6*p}}$. La boucle s'arrête."
+				]
+			},
+			"hint": "Note la valeur de chaque variable à la fin de chaque tour, et teste la condition avant d'en commencer un autre."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nmettre [x v] à ({{n}})\nmettre [y v] à ({{c}})\nrépéter jusqu'à ce que <(x) > [{{s}}]>\nmettre [x v] à ((x) * (2))\najouter ({{p}}) à [y v]\nfin\ndire (y)\n```\n\nÀ la fin, le programme dit $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "5..15"
+				},
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "t",
+					"expression": "3..4"
+				},
+				{
+					"name": "r",
+					"expression": "1..5"
+				},
+				{
+					"name": "s",
+					"expression": "eval:n*2^(t-1)+r"
+				}
+			],
+			"conditions": ["abs(n*2^t-c-t*p) > p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c+t*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+(t-1)*p}}",
+							"label": "Un tour de moins",
+							"message": "La condition n'est pas encore vraie à ce moment : la boucle fait un tour de plus."
+						},
+						{
+							"answer": "{{eval:c+(t+1)*p}}",
+							"label": "Un tour de trop",
+							"message": "La boucle s'arrête dès que la condition est vraie, et elle l'était déjà au tour précédent."
+						},
+						{
+							"answer": "{{eval:n*2^t}}",
+							"label": "Autre variable",
+							"message": "C'est la valeur de l'autre variable : regarde laquelle le programme dit à la fin."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est testée avant chaque tour.",
+					"Au bout de {{eval:t-1}} tours, $x={{eval:n*2^(t-1)}}$ : la condition est encore fausse.",
+					"Au tour suivant, $x={{eval:n*2^t}}$ et la boucle s'arrête.",
+					"$y$ a augmenté ${{t}}$ fois de ${{p}}$ : $y={{c}}+{{t}}\\times{{p}}={{eval:c+t*p}}$"
+				]
+			},
+			"hint": "Note la valeur de chaque variable à la fin de chaque tour, et teste la condition avant d'en commencer un autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"p": "4",
+				"r": "1",
+				"s": "11"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour de moins",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"p": "4",
+				"r": "1",
+				"s": "11"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition n'est pas encore vraie à ce moment : la boucle fait un tour de plus."
+			}
+		},
+		{
+			"description": "Autre variable",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"p": "4",
+				"r": "1",
+				"s": "11"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de l'autre variable : regarde laquelle le programme dit à la fin."
+			}
+		},
+		{
+			"description": "Ancienne valeur",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"p": "4",
+				"r": "1",
+				"s": "11"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque tour, la première variable change d'abord, et c'est sa nouvelle valeur qui est ajoutée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"c": "5",
+				"p": "4",
+				"t": "3",
+				"r": "2",
+				"s": "14"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour de moins",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"c": "5",
+				"p": "4",
+				"t": "3",
+				"r": "2",
+				"s": "14"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition n'est pas encore vraie à ce moment : la boucle fait un tour de plus."
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"c": "5",
+				"p": "4",
+				"t": "3",
+				"r": "2",
+				"s": "14"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boucle s'arrête dès que la condition est vraie, et elle l'était déjà au tour précédent."
+			}
+		},
+		{
+			"description": "Autre variable",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"c": "5",
+				"p": "4",
+				"t": "3",
+				"r": "2",
+				"s": "14"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de l'autre variable : regarde laquelle le programme dit à la fin."
+			}
+		}
+	]
+}

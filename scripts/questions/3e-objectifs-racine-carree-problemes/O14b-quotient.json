@@ -1,0 +1,196 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Trouver une grandeur avec une formule qui contient un carré : cas 2",
+	"description": "Le carré est divisé par un nombre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Sur route sèche, une voiture qui roule à $v$ km/h freine sur $d$ mètres, avec $d=\\dfrac{v^2}{200}$ (formule approchée).\n\nElle a freiné sur ${{eval:v^2/200;d}}$ mètres. Elle roulait à $?$ kilomètres par heure.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "40|60|80|100|120"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la vitesse : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:v^2/2}}",
+							"label": "Moitié",
+							"message": "Le carré d'un nombre n'est pas son double : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{ {{eval:v^2/200}} }",
+							"label": "Multiplication oubliée",
+							"message": "Il faut multiplier par $200$ avant de prendre la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{v^2}{200}={{eval:v^2/200;d}}$, donc $v^2=200\\times{{eval:v^2/200;d}}={{eval:v^2}}$",
+					"$v$ est positive, donc $v=\\sqrt{ {{eval:v^2}} }={{v}}$"
+				]
+			},
+			"hint": "Remplace dans la formule la grandeur connue par sa valeur, puis isole le carré avant de prendre la racine carrée."
+		},
+		{
+			"statement": "Sur route mouillée, une voiture qui roule à $v$ km/h freine sur $d$ mètres, avec $d=\\dfrac{v^2}{100}$ (formule approchée).\n\nElle a freiné sur ${{eval:v^2/100;d}}$ mètres. Elle roulait à $?$ kilomètres par heure.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "30|40|50|60|70|80|90|110"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la vitesse : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:v^2/2}}",
+							"label": "Moitié",
+							"message": "Le carré d'un nombre n'est pas son double : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{ {{eval:v^2/100}} }",
+							"label": "Multiplication oubliée",
+							"message": "Il faut multiplier par $100$ avant de prendre la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{v^2}{100}={{eval:v^2/100;d}}$, donc $v^2=100\\times{{eval:v^2/100;d}}={{eval:v^2}}$",
+					"$v$ est positive, donc $v=\\sqrt{ {{eval:v^2}} }={{v}}$"
+				]
+			},
+			"hint": "Remplace dans la formule la grandeur connue par sa valeur, puis isole le carré avant de prendre la racine carrée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"v": "80"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"v": "80"
+			},
+			"answers": ["6400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la vitesse : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 0,
+			"variables": {
+				"v": "80"
+			},
+			"answers": ["3200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre n'est pas son double : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"v": "80"
+			},
+			"answers": ["\\sqrt{ 32 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut multiplier par $200$ avant de prendre la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"v": "50"
+			},
+			"answers": ["2500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la vitesse : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 1,
+			"variables": {
+				"v": "50"
+			},
+			"answers": ["1250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre n'est pas son double : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"v": "50"
+			},
+			"answers": ["\\sqrt{ 25 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut multiplier par $100$ avant de prendre la racine carrée."
+			}
+		}
+	]
+}
