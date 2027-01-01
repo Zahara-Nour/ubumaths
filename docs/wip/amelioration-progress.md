@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, piste 6 (`/cours/[token]` lent sur mobile) en PR._
+_Mis à jour le 2026-12-31, piste 6 mergée (#4993)._
 
 - **État** : PR 1, 2 et 3 en prod ; workflow `web-vitals.yml` réactivé le 2026-12-20, premier relevé #4362 (3 409 mesures, 28 j) : LCP p75 3,1 s, FCP 2,3 s, INP 104 ms, CLS 0,026, TTFB 274 ms ; #2094 (Speed Insights) fermée par le relevé
 - **`NAV`** (temps des changements de page) : #4366 mergée le 2026-12-20, migration appliquée en prod ; en prod depuis la 0.175.0 ; relevé #4947 (2026-12-31) : `NAV` p75 922 ms, vert ; chantier clos (journal `docs/archive/wip/web-vitals-nav-progress.md`)
-- **Piste 6** (choisie par David le 2026-12-31) : `/cours/[token]` FCP mobile 3,9 s ; cause mesurée : liens de série de 3 400 car. écrits deux fois (page de 209 Ko) ; adresse courte `/cours/<jeton>/serie/<id>` validée, phase 0 validée, branche `perf/cours-liens-series`
-- **Prochaine action** : merger la PR de la piste 6 ; après `deploy:prod` (David), relevé de `/cours/[token]` sur mobile ; puis pages suivantes de #4362 : `/automaths/test` (LCP 4,1 s), `/grand-prix/[id]` (6,0 s), `/dashboard` (4,8 s), `worksheets/[id]` (INP 852 ms), INP de `/auth/login` et `/auth/register`
+- **Piste 6** (choisie par David le 2026-12-31) : `/cours/[token]` FCP mobile 3,9 s ; cause mesurée : liens de série de 3 400 car. écrits deux fois (page de 209 Ko) ; adresse courte `/cours/<jeton>/serie/<id>` : **#4993 mergée le 2026-12-31**, pas encore en prod
+- **Prochaine action** : après le prochain `deploy:prod` (David), attendre ~1 semaine puis relevé de `/cours/[token]` sur mobile ; puis pages suivantes de #4362 : `/automaths/test` (LCP 4,1 s), `/grand-prix/[id]` (6,0 s), `/dashboard` (4,8 s), `worksheets/[id]` (INP 852 ms), INP de `/auth/login` et `/auth/register`
 - **En attente de David** : ouvrir le site dans Safari et Firefox pour voir si des lignes arrivent (la table n'enregistre pas le navigateur)
 - **Lié** : écart L213 (Web Vitals par `POST /api/errors/log`, ~5 appels à la base par envoi), lot `erreurs-charge`, autre session
 - **Tranché** : ne rien payer à Vercel ; table anonyme chez nous, lecture admin seul, 90 jours, Q1 à Q4 validées ; une ligne par visite et par indicateur, envoyée au premier passage en arrière-plan (David, 2026-11-21) ; le reste inchangé, cf. sections ci-dessous
 - **Pièges en cours** : pour lire la table en PR 3 : l'accueil est `/(public)`, pas `/` ; lire sans ordre d'arrivée ; TTFB et CLS suivent la définition de Google (pas celle du journal des erreurs) ; pas de CLS sous Safari ; le CLS est rattaché à la page affichée à l'envoi ; pages d'admin et `/dev` absentes ; page de moins de 10 mesures = « peu fiable » ; le serveur ne peut insérer que `route`, `metric`, `value`, `device_type` ; le projet Vercel s'appelle `chiphre` (`.vercel/project.json` garde l'ancien nom)
-- **Worktree / branche** : `ubumaths-wt-amelioration-liens-series` · `perf/cours-liens-series` ; jeton d'essai local `LocalEssaiSerie2` (classe `4444…`, base locale) à retirer au merge
+- **Worktree / branche** : aucun (retirés au merge de #4993 ; jeton d'essai local retiré)
 
 ## Temps des changements de page (`NAV`) : phase 0 (2026-12-20, validée)
 
