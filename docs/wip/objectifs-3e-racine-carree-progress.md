@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste (19 objectifs) et paquets validés le 2027-01-01 ; les 28 modèles sont écrits, vérifiés en local, en PR.
-- **Prochaine action** : PR mergée → rouvrir un worktree, simuler, puis David crée les brouillons (`create-questions.ts
---dir <chemin absolu> --publier`, quatre dossiers) ; commiter les `id` ; migration de rangement ; relecture `/dev/modeles`.
-- **En attente de David** : rien.
+- **État** : 28 modèles en brouillon en prod, rangés et tagués (PR 4973 et 4980, migration appliquée le 2027-01-01).
+- **Prochaine action** : lire les verdicts de David, corriger les JSON (ne plus relancer g1 à g4), publication des quatre
+  dossiers par David, puis étape 4 (fichier des objectifs, PR).
+- **En attente de David** : relire les 28 (adresses en fin de journal) ; assembler un programme dans O19a et O19b (non joués).
 - **Pièges** : la courbe (`7407f328`) et la résolution graphique (`8cb2cdfd`) servent aussi dans une série de 2de : ne pas
   les découper sur place. L'extraction de racines carrées est un prolongement du programme : pas d'objectif.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-racine-carree`, branche `feat/objectifs-3e-racine-carree`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-racine-carree`, branche `feat/objectifs-3e-racine-carree-fichier`.
 
 Démarche : skill `/objectifs-chapitre`.
 
@@ -181,3 +181,10 @@ Sans `3` dans ses niveaux : `ca10d441` (4e).
 - Specs vertes, sonde des courbes et des écritures sans refus, simulation verte contre la prod.
 - En base locale, largeur de téléphone : chaque variation vue une fois ; 26 modèles joués (une réponse juste, une fausse), bien jugés.
 - **Non joués** : O19a et O19b (écrire un programme) : `essai-du-lot.ts` ne sait pas assembler des blocs. Seules les specs les jugent.
+
+## Relecture (ouverte le 2027-01-01)
+
+- équation (5) : `https://www.chiph.re/dev/modeles?noeud=3~56e495a5-ffa7-4a4e-a950-b59d7acbfb15&statut=draft`
+- fonction carré (7) : `https://www.chiph.re/dev/modeles?noeud=3~fef2a93e-22b4-48b3-9dd4-2bd1b043e9dc&statut=draft`
+- problèmes (10) : `https://www.chiph.re/dev/modeles?noeud=3~3a66f13e-8bcd-4388-9eca-3a9fb794c7e1&statut=draft`
+- boucles (6) : `https://www.chiph.re/dev/modeles?noeud=3~04da83a6-8fb2-4896-b4ae-834eade061c1&statut=draft`
