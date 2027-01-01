@@ -11,8 +11,8 @@ status: étape 2, paquets à proposer
 _Mis à jour le 2027-01-01._
 
 - **État** : relevé en prod fait ; liste de 17 objectifs validée par David le 2027-01-01.
-- **Prochaine action** : paquets des groupes suivants (étape 2), une validation par groupe ; groupes 1 et 2 validés.
-- **En attente de David** : valider les paquets du groupe « Problèmes et équations » et le nouveau titre de l'objectif 7.
+- **Prochaine action** : paquets des groupes suivants (étape 2), une validation par groupe ; groupes 1 à 3 validés.
+- **En attente de David** : valider les paquets du groupe « Inéquations ».
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
@@ -42,7 +42,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 
 **Problèmes et équations**
 
-7. Écrire l'équation qui traduit un problème
+7. Trouver l'équation qui traduit un problème (« Écrire » dans la première liste ; titre changé par David à l'étape 2)
 8. Résoudre un problème à l'aide d'une équation
 9. Écarter les solutions qui ne conviennent pas au problème
 
@@ -104,9 +104,9 @@ Dans aucun paquet : `dcf060e6`, `e32c95b0` (ax + b = 0, couvert par `c81c5852`),
 
 Un objectif prend un modèle entier, jamais une partie de ses variations : `2ab49a6f` ne va donc pas dans l'objectif 4.
 
-**Problèmes et équations : proposé le 2027-01-01, à valider.** 3 modèles à créer, 5 modèles de 2de repris.
+**Problèmes et équations : validé par David le 2027-01-01**, modèles de 2de compris. 3 modèles à créer, 5 modèles de 2de repris.
 
-7. Trouver l'équation qui traduit un problème (titre proposé : l'élève choisit l'équation, il ne l'écrit pas)
+7. Trouver l'équation qui traduit un problème (titre validé : l'élève choisit l'équation, il ne l'écrit pas)
    - M'entraîner : `7ce8bdcc` (4e, exprimer une quantité avec x), `5ffeba88` (2de, avec coup de pouce).
    - Me tester, rien à créer, trois modèles de 2de : `5ffeba88` (deux tarifs, deux cuves), `8e512f89` (total − x),
      `5d8fba4c` (périmètre, aire).
@@ -120,3 +120,24 @@ Un objectif prend un modèle entier, jamais une partie de ses variations : `2ab4
      une solution non entière pour un nombre de personnes ou d'objets.
 
 Dans aucun paquet : `c178b28c` (2de, redit les tarifs et le rectangle).
+
+**Inéquations : proposé le 2027-01-01, à valider.** 7 modèles à créer, 1 modèle de 2de repris.
+
+10. Dire si un nombre est solution
+    - M'entraîner et Me tester, rien à créer : `22a1c796` (2de), cocher les solutions de ax + b < c parmi cinq nombres, dont la
+      valeur limite.
+11. Inéquation comme 3x ⩾ 12
+    - M'entraîner : `bf0a07dc`, `24aff7b0`.
+    - Me tester, à créer, réponse « x ⩾ 4 » : 3x ⩾ −12, le sens ne change pas ; −2x < 6, le sens change.
+12. Droite graduée
+    - M'entraîner, à créer : représenter x < 3, l'inéquation étant déjà résolue, avec coup de pouce.
+    - Me tester : `06601c87` (résoudre, puis représenter).
+13. Graphiquement
+    - M'entraîner : `13b63bec`, `320f5ac7`.
+    - Me tester, à créer : 2x ⩾ 6, droite qui monte ; −2x < 4, droite qui descend.
+14. Problème
+    - M'entraîner : `509369d6`.
+    - Me tester, à créer : « au plus », le plus grand entier ; « au moins », le plus petit entier.
+
+Dans aucun paquet : `0f81ff21`, `4e2c0359`, `cf796fab` (2de, réponse en intervalle, pas vu en 3e) ; `bd4416d6`, `74f01b71`, `ab668c94` (2de,
+ax + b ⩽ c, au-delà du programme de 3e) ; `77500c81`, `f63c8200` (f(x) ⩽ k, chapitre des fonctions linéaires).
