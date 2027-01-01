@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-027"
+	},
+	"title": "Compléter une égalité avec la relation de Chasles",
+	"description": "Toutes les sommes égales à un vecteur donné.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche **toutes** les sommes qui sont égales au vecteur $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }+\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n- $\\overrightarrow{ {{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }$\n- $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }+\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }+\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteurs pas bout à bout",
+							"message": "Ces vecteurs ne sont pas bout à bout : l'extrémité de l'un doit être l'origine du suivant."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteurs pas bout à bout",
+							"message": "Ces vecteurs ne sont pas bout à bout : l'extrémité de l'un doit être l'origine du suivant."
+						},
+						{
+							"answer": "4",
+							"label": "Sens contraire",
+							"message": "Le trajet est fait à l'envers : regarde le point de départ et le point d'arrivée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ à ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$, on peut passer par ${{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}$ ou par ${{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}$ : chaque vecteur part de l'extrémité du précédent.",
+					"Les sommes justes sont $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }+\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$ et $\\overrightarrow{ {{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }$."
+				]
+			},
+			"hint": "Le trajet doit partir de ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ et arriver en ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$. Tu peux changer l'ordre des vecteurs d'une somme."
+		},
+		{
+			"statement": "Coche **toutes** les sommes qui sont égales au vecteur $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }+\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }+\\overrightarrow{ {{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n- $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }+\\overrightarrow{ {{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }+\\overrightarrow{ {{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Une étape manque",
+							"message": "Il manque une étape : le trajet s'interrompt entre deux points."
+						},
+						{
+							"answer": "3",
+							"label": "Sens contraire",
+							"message": "Le trajet est fait à l'envers : regarde le point de départ et le point d'arrivée."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteurs pas bout à bout",
+							"message": "Ces vecteurs ne sont pas bout à bout : l'extrémité de l'un doit être l'origine du suivant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ à ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$, on peut passer par ${{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}$, ou par ${{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}$ puis par ${{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}$.",
+					"Les sommes justes sont $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }+\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }+\\overrightarrow{ {{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$ et $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }$."
+				]
+			},
+			"hint": "Le trajet doit partir de ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ et arriver en ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$. Tu peux changer l'ordre des vecteurs d'une somme."
+		},
+		{
+			"statement": "Coche **toutes** les sommes qui sont égales au vecteur $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }$\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }+\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }$\n- $\\overrightarrow{ {{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}} }$\n- $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteurs pas bout à bout",
+							"message": "Ces vecteurs ne sont pas bout à bout : l'extrémité de l'un doit être l'origine du suivant."
+						},
+						{
+							"answer": "3",
+							"label": "Sens contraire",
+							"message": "Le trajet est fait à l'envers : regarde le point de départ et le point d'arrivée."
+						},
+						{
+							"answer": "4",
+							"label": "Une étape manque",
+							"message": "Il manque une étape : le trajet s'interrompt entre deux points."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}$ à ${{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}$, on peut passer par ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ ou par ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ : chaque vecteur part de l'extrémité du précédent.",
+					"Les sommes justes sont $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }$ et $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}} }+\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$."
+				]
+			},
+			"hint": "Le trajet doit partir de ${{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|B|}}$ et arriver en ${{if:j==0|N|}}{{if:j==1|P|}}{{if:j==2|D|}}$. Tu peux changer l'ordre des vecteurs d'une somme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteurs pas bout à bout",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs ne sont pas bout à bout : l'extrémité de l'un doit être l'origine du suivant."
+			}
+		},
+		{
+			"description": "Vecteurs pas bout à bout",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs ne sont pas bout à bout : l'extrémité de l'un doit être l'origine du suivant."
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trajet est fait à l'envers : regarde le point de départ et le point d'arrivée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une étape manque",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une étape : le trajet s'interrompt entre deux points."
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trajet est fait à l'envers : regarde le point de départ et le point d'arrivée."
+			}
+		},
+		{
+			"description": "Vecteurs pas bout à bout",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs ne sont pas bout à bout : l'extrémité de l'un doit être l'origine du suivant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteurs pas bout à bout",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs ne sont pas bout à bout : l'extrémité de l'un doit être l'origine du suivant."
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trajet est fait à l'envers : regarde le point de départ et le point d'arrivée."
+			}
+		},
+		{
+			"description": "Une étape manque",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une étape : le trajet s'interrompt entre deux points."
+			}
+		}
+	]
+}

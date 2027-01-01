@@ -1,0 +1,241 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Trouver un périmètre ou une aire grâce à une translation",
+	"description": "Données réparties entre la figure et son image.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le triangle $A'B'C'$ est l'image du triangle $ABC$ par une translation (la figure n'est pas à l'échelle).\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 9\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et son image A'B'C', plus à droite.\n---\nA = point(1.5, 2, etiquette=\"bas-gauche\")\nB = point(6.5, 1.5, etiquette=\"bas-droite\")\nC = point(3, 5.5, etiquette=\"haut-gauche\")\nA' = point(8.5, 4, etiquette=\"bas-gauche\")\nB' = point(13.5, 3.5, etiquette=\"bas-droite\")\nC' = point(10, 7.5, etiquette=\"haut-gauche\")\npolygone(A, B, C)\npolygone(A', B', C')\n```\n\nOn sait que :\n\n- $AB={{x}}~\\unit{cm}$\n- $BC={{y}}~\\unit{cm}$\n- $A'C'={{z}}~\\unit{cm}$\n- $AA'={{t}}~\\unit{cm}$\n\nLe périmètre du triangle $A'B'C'$ est égal à $?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "5..9"
+				},
+				{
+					"name": "y",
+					"expression": "5..9"
+				},
+				{
+					"name": "z",
+					"expression": "5..9"
+				},
+				{
+					"name": "t",
+					"expression": "10..14"
+				}
+			],
+			"conditions": ["x != y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x+y+z}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x+y+z+t}}",
+							"label": "Glissement ajouté",
+							"message": "N'ajoute pas la longueur du glissement : le triangle ne change pas de taille."
+						},
+						{
+							"answer": "{{eval:x+y}}",
+							"label": "Un côté oublié",
+							"message": "Il manque un côté : un triangle en a trois."
+						},
+						{
+							"answer": "{{eval:2*(x+y+z)}}",
+							"label": "Deux triangles",
+							"message": "Tu as compté les deux triangles : on demande le périmètre d'un seul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation conserve les longueurs. Les côtés de $A'B'C'$ ont donc les mêmes longueurs que ceux de $ABC$.",
+					"${{x}}+{{y}}+{{z}}={{eval:x+y+z}}$, donc le périmètre est ${{eval:x+y+z}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Les deux triangles ont les mêmes longueurs de côtés. Une des quatre données ne sert pas."
+		},
+		{
+			"statement": "Le triangle $A'B'C'$ est l'image du triangle $ABC$, rectangle en $A$, par une translation (la figure n'est pas à l'échelle).\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 9\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC, rectangle en A, et son image A'B'C', plus à droite.\n---\nA = point(1.5, 1.5, etiquette=\"bas-gauche\")\nB = point(6.5, 1.5, etiquette=\"bas-droite\")\nC = point(1.5, 5, etiquette=\"haut-gauche\")\nA' = point(8.5, 4.0, etiquette=\"bas-gauche\")\nB' = point(13.5, 4.0, etiquette=\"bas-droite\")\nC' = point(8.5, 7.5, etiquette=\"haut-gauche\")\npolygone(A, B, C)\npolygone(A', B', C')\nangle(B, A, C, marque=\"carre\")\n```\n\nOn sait que :\n\n- $AB={{x}}~\\unit{cm}$\n- $A'C'={{y}}~\\unit{cm}$\n- $AA'={{t}}~\\unit{cm}$\n\nL'aire du triangle $A'B'C'$ est égale à $?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "4..12"
+				},
+				{
+					"name": "y",
+					"expression": "3..11"
+				},
+				{
+					"name": "t",
+					"expression": "4..14"
+				}
+			],
+			"conditions": [
+				"mod(x*y,2) == 0",
+				"x != y",
+				"x != t",
+				"(x*y/2) - (x*y) != 0",
+				"(x*y/2) - (x*t/2) != 0",
+				"(x*y/2) - (x+y) != 0",
+				"(x*y) - (x*t/2) != 0",
+				"(x*y) - (x+y) != 0",
+				"(x*t/2) - (x+y) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x*y/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x*y}}",
+							"label": "Moitié oubliée",
+							"message": "Tu as calculé l'aire d'un rectangle : le triangle en est la moitié."
+						},
+						{
+							"answer": "{{eval:x*t/2}}",
+							"label": "Glissement pris pour un côté",
+							"message": "Tu as utilisé la longueur du glissement : ce n'est pas un côté du triangle."
+						},
+						{
+							"answer": "{{eval:x+y}}",
+							"label": "Longueurs ajoutées",
+							"message": "Pour une aire, on multiplie les deux côtés de l'angle droit, puis on prend la moitié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation conserve les longueurs et les angles : $A'B'={{x}}~\\unit{cm}$ et le triangle $A'B'C'$ est rectangle en $A'$",
+					"${{x}}\\times{{y}}\\div2={{eval:x*y/2}}$, donc l'aire est ${{eval:x*y/2}}~\\unit{cm^2}$"
+				]
+			},
+			"hint": "Quels sont les deux côtés de l'angle droit ? Une des trois données ne sert pas."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "6",
+				"y": "8",
+				"z": "7",
+				"t": "10"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Glissement ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"x": "6",
+				"y": "8",
+				"z": "7",
+				"t": "10"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'ajoute pas la longueur du glissement : le triangle ne change pas de taille."
+			}
+		},
+		{
+			"description": "Un côté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"x": "6",
+				"y": "8",
+				"z": "7",
+				"t": "10"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un côté : un triangle en a trois."
+			}
+		},
+		{
+			"description": "Deux triangles",
+			"variationIndex": 0,
+			"variables": {
+				"x": "6",
+				"y": "8",
+				"z": "7",
+				"t": "10"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les deux triangles : on demande le périmètre d'un seul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "8",
+				"y": "5",
+				"t": "11"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x": "8",
+				"y": "5",
+				"t": "11"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire d'un rectangle : le triangle en est la moitié."
+			}
+		},
+		{
+			"description": "Glissement pris pour un côté",
+			"variationIndex": 1,
+			"variables": {
+				"x": "8",
+				"y": "5",
+				"t": "11"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la longueur du glissement : ce n'est pas un côté du triangle."
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"x": "8",
+				"y": "5",
+				"t": "11"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une aire, on multiplie les deux côtés de l'angle droit, puis on prend la moitié."
+			}
+		}
+	]
+}
