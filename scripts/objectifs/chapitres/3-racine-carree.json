@@ -1,0 +1,531 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Résoudre x² = a : racine carrée et fonction carré",
+		"id": "4cdc72a5-0938-48ea-93f0-d570232dfb8b"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "3daa40f6-2d78-45ed-b6a1-dead9f618598",
+			"titre": "3e · Résoudre x² = a · Applications"
+		},
+		{
+			"id": "55a494f2-89b1-42d8-8115-88d2d1f3709b",
+			"titre": "3e · Racine carrée en situation · Problèmes"
+		},
+		{
+			"id": "b7bf840a-b474-4f39-9b9d-30eb64a41258",
+			"titre": "3e · La fonction carré · Applications"
+		},
+		{
+			"id": "be3305ea-abcb-4a00-b3c6-4879602ff1b5",
+			"titre": "3e · Résoudre graphiquement · Applications"
+		},
+		{
+			"id": "9966a49c-649f-497a-aa36-c42587caaeab",
+			"titre": "3e · Approcher une racine carrée · Algorithmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Donner le nombre de solutions d'une équation du type x² = a",
+			"group_name": "Équation x² = a",
+			"entrainer": [
+				{
+					"templateId": "f60a19d4-298c-4a78-847d-8506c4d9612e",
+					"modele": "Cours : combien de solutions pour x² = a ?"
+				},
+				{
+					"templateId": "8dc611b3-ae5d-4629-acac-aa4d62f2f715",
+					"modele": "Associer une équation x² = a à son nombre de solutions"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8dc611b3-ae5d-4629-acac-aa4d62f2f715",
+					"modele": "Associer une équation x² = a à son nombre de solutions"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation du type x² = a",
+			"group_name": "Équation x² = a",
+			"entrainer": [
+				{
+					"templateId": "db6c7a1b-e395-4f5f-8007-60bf6d4fc343",
+					"modele": "Résoudre une équation x² = a : cas 1"
+				},
+				{
+					"templateId": "66a4eee1-eae2-4c5d-95bc-ccf1b131d04a",
+					"modele": "Résoudre une équation x² = a : cas 2"
+				},
+				{
+					"templateId": "bc48e3aa-b662-4c00-92cf-54f87ab390bd",
+					"modele": "Résoudre une équation x² = a : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db6c7a1b-e395-4f5f-8007-60bf6d4fc343",
+					"modele": "Résoudre une équation x² = a : cas 1"
+				},
+				{
+					"templateId": "66a4eee1-eae2-4c5d-95bc-ccf1b131d04a",
+					"modele": "Résoudre une équation x² = a : cas 2"
+				},
+				{
+					"templateId": "bc48e3aa-b662-4c00-92cf-54f87ab390bd",
+					"modele": "Résoudre une équation x² = a : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Donner une valeur approchée des solutions d'une équation du type x² = a",
+			"group_name": "Équation x² = a",
+			"entrainer": [
+				{
+					"templateId": "89e1416a-62f6-4ec9-8e18-b23094d6c6b0",
+					"modele": "Donner une valeur approchée des solutions de x² = a"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "89e1416a-62f6-4ec9-8e18-b23094d6c6b0",
+					"modele": "Donner une valeur approchée des solutions de x² = a"
+				}
+			]
+		},
+		{
+			"content": "Choisir la première étape pour résoudre une équation avec x²",
+			"group_name": "Équation x² = a",
+			"entrainer": [
+				{
+					"templateId": "f398f591-9919-473e-bf25-01055a6b6138",
+					"modele": "Méthode : par quoi commencer pour résoudre une équation avec x² ?"
+				},
+				{
+					"templateId": "3ba04fe9-6ebc-46fa-ba20-96254d15d742",
+					"modele": "Méthode : les étapes pour résoudre une équation avec x²"
+				},
+				{
+					"templateId": "094bf4c8-f6f8-4a47-b3e8-79ca4b1bdb51",
+					"modele": "Choisir la première étape pour résoudre une équation avec x² : cas 1"
+				},
+				{
+					"templateId": "6c076a56-4ed4-4bf8-856c-77030615aaa2",
+					"modele": "Choisir la première étape pour résoudre une équation avec x² : cas 2"
+				},
+				{
+					"templateId": "e5223c9d-bca7-4128-bcf7-f262fb70b131",
+					"modele": "Choisir la première étape pour résoudre une équation avec x² : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "094bf4c8-f6f8-4a47-b3e8-79ca4b1bdb51",
+					"modele": "Choisir la première étape pour résoudre une équation avec x² : cas 1"
+				},
+				{
+					"templateId": "6c076a56-4ed4-4bf8-856c-77030615aaa2",
+					"modele": "Choisir la première étape pour résoudre une équation avec x² : cas 2"
+				},
+				{
+					"templateId": "e5223c9d-bca7-4128-bcf7-f262fb70b131",
+					"modele": "Choisir la première étape pour résoudre une équation avec x² : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation qui se ramène à x² = a",
+			"group_name": "Équation x² = a",
+			"entrainer": [
+				{
+					"templateId": "3806ee3d-efc7-4f7d-ba23-966101aff103",
+					"modele": "Résoudre x² = a"
+				},
+				{
+					"templateId": "d91dd44b-35cc-490d-9abb-1581ffd3b1c3",
+					"modele": "Se ramener à x² = a : cas 1"
+				},
+				{
+					"templateId": "94cf0030-b3e1-49a0-ac69-67e36fb59f3c",
+					"modele": "Se ramener à x² = a : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d91dd44b-35cc-490d-9abb-1581ffd3b1c3",
+					"modele": "Se ramener à x² = a : cas 1"
+				},
+				{
+					"templateId": "94cf0030-b3e1-49a0-ac69-67e36fb59f3c",
+					"modele": "Se ramener à x² = a : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'image d'un nombre par la fonction carré",
+			"group_name": "Fonction carré",
+			"entrainer": [
+				{
+					"templateId": "913fbf2b-a159-408b-b8bf-1e53b76bbc36",
+					"modele": "Calculer une image par la fonction carré : cas 1 (3e)"
+				},
+				{
+					"templateId": "6c1179a9-1263-4fc7-a95b-d707f6d5c8d8",
+					"modele": "Calculer une image par la fonction carré : cas 2 (3e)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "913fbf2b-a159-408b-b8bf-1e53b76bbc36",
+					"modele": "Calculer une image par la fonction carré : cas 1 (3e)"
+				},
+				{
+					"templateId": "6c1179a9-1263-4fc7-a95b-d707f6d5c8d8",
+					"modele": "Calculer une image par la fonction carré : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la courbe de la fonction carré",
+			"group_name": "Fonction carré",
+			"entrainer": [
+				{
+					"templateId": "467b85f6-ead9-4ecc-bc33-d09a724f9d8c",
+					"modele": "Reconnaître la courbe de la fonction carré (3e)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "467b85f6-ead9-4ecc-bc33-d09a724f9d8c",
+					"modele": "Reconnaître la courbe de la fonction carré (3e)"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point est sur la courbe de la fonction carré",
+			"group_name": "Fonction carré",
+			"entrainer": [
+				{
+					"templateId": "22e96227-280b-4ea1-9003-949e293c6f26",
+					"modele": "Cocher les points de la courbe de la fonction carré"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "22e96227-280b-4ea1-9003-949e293c6f26",
+					"modele": "Cocher les points de la courbe de la fonction carré"
+				}
+			]
+		},
+		{
+			"content": "Placer des points de la courbe de la fonction carré",
+			"group_name": "Fonction carré",
+			"entrainer": [
+				{
+					"templateId": "b66aef33-ebe4-4722-9b4f-149c6db18ebb",
+					"modele": "Placer les points d'un tableau de valeurs"
+				},
+				{
+					"templateId": "4aaa75c0-835b-43c4-bd19-19b03fba0fcd",
+					"modele": "Calculer des images puis placer les points de la courbe"
+				},
+				{
+					"templateId": "a2a83ba4-72bd-475f-93b0-fb57a2d7dcd6",
+					"modele": "Placer des points de la courbe de la fonction carré"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a2a83ba4-72bd-475f-93b0-fb57a2d7dcd6",
+					"modele": "Placer des points de la courbe de la fonction carré"
+				}
+			]
+		},
+		{
+			"content": "Résoudre graphiquement une équation du type x² = a",
+			"group_name": "Fonction carré",
+			"entrainer": [
+				{
+					"templateId": "ed48ea34-ea47-4292-a4d8-6ab31dd70676",
+					"modele": "Méthode : résoudre x² = a avec la courbe"
+				},
+				{
+					"templateId": "8cb2cdfd-d905-4e37-bff4-cceeb774fdc9",
+					"modele": "Résoudre x² = a graphiquement"
+				},
+				{
+					"templateId": "79e8205c-eb44-4142-a7cb-6dfa33ed2b74",
+					"modele": "Résoudre graphiquement une équation x² = a : cas 1 (3e)"
+				},
+				{
+					"templateId": "248896a8-7c6e-4ce0-b378-7f123bda4de1",
+					"modele": "Résoudre graphiquement une équation x² = a : cas 2 (3e)"
+				},
+				{
+					"templateId": "c86cc8ab-5598-4623-88c2-7b29bb7afc58",
+					"modele": "Valeurs approchées des solutions de x² = a sur la courbe"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "79e8205c-eb44-4142-a7cb-6dfa33ed2b74",
+					"modele": "Résoudre graphiquement une équation x² = a : cas 1 (3e)"
+				},
+				{
+					"templateId": "248896a8-7c6e-4ce0-b378-7f123bda4de1",
+					"modele": "Résoudre graphiquement une équation x² = a : cas 2 (3e)"
+				},
+				{
+					"templateId": "c86cc8ab-5598-4623-88c2-7b29bb7afc58",
+					"modele": "Valeurs approchées des solutions de x² = a sur la courbe"
+				}
+			]
+		},
+		{
+			"content": "Choisir le calcul qui donne une longueur",
+			"group_name": "Problèmes avec la racine carrée",
+			"entrainer": [
+				{
+					"templateId": "ec7a6b9d-7d6b-4b98-9e44-e1fb02f82e7e",
+					"modele": "Méthode : quel calcul donne la longueur ?"
+				},
+				{
+					"templateId": "c1722279-2e0b-4537-830a-39f87060b3b2",
+					"modele": "Choisir le calcul qui donne une longueur : cas 1"
+				},
+				{
+					"templateId": "ed1255b2-02ee-4e89-bac3-c12f0c3dcdb2",
+					"modele": "Choisir le calcul qui donne une longueur : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c1722279-2e0b-4537-830a-39f87060b3b2",
+					"modele": "Choisir le calcul qui donne une longueur : cas 1"
+				},
+				{
+					"templateId": "ed1255b2-02ee-4e89-bac3-c12f0c3dcdb2",
+					"modele": "Choisir le calcul qui donne une longueur : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer le côté d'un carré ou le rayon d'un disque dont on connaît l'aire",
+			"group_name": "Problèmes avec la racine carrée",
+			"entrainer": [
+				{
+					"templateId": "70449b92-5917-4aa1-97db-2ae9774ce8e7",
+					"modele": "Problèmes avec la racine carrée"
+				},
+				{
+					"templateId": "b0734be0-e0fd-445c-abc2-fcf98a4b1ea9",
+					"modele": "Calculer une longueur à partir d'une aire : cas 1 (3e)"
+				},
+				{
+					"templateId": "8ce13128-1939-49c8-b8fc-4c00907c6a7e",
+					"modele": "Calculer une longueur à partir d'une aire : cas 2 (3e)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0734be0-e0fd-445c-abc2-fcf98a4b1ea9",
+					"modele": "Calculer une longueur à partir d'une aire : cas 1 (3e)"
+				},
+				{
+					"templateId": "8ce13128-1939-49c8-b8fc-4c00907c6a7e",
+					"modele": "Calculer une longueur à partir d'une aire : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Calculer une longueur dans un triangle rectangle",
+			"group_name": "Problèmes avec la racine carrée",
+			"entrainer": [
+				{
+					"templateId": "b14419e7-d24f-4e82-a564-a48723b2dd24",
+					"modele": "Échelle contre un mur"
+				},
+				{
+					"templateId": "ca10d441-b0c6-49eb-a79f-f76f4e71c80a",
+					"modele": "Problème : Pythagore en situation"
+				},
+				{
+					"templateId": "ae40c8a3-df17-42cf-aaf9-e889b78e89e3",
+					"modele": "Calculer une longueur dans une situation avec un triangle rectangle : cas 1"
+				},
+				{
+					"templateId": "51e8aaa6-ecf8-4ea5-9c9e-670c67179a63",
+					"modele": "Calculer une longueur dans une situation avec un triangle rectangle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ae40c8a3-df17-42cf-aaf9-e889b78e89e3",
+					"modele": "Calculer une longueur dans une situation avec un triangle rectangle : cas 1"
+				},
+				{
+					"templateId": "51e8aaa6-ecf8-4ea5-9c9e-670c67179a63",
+					"modele": "Calculer une longueur dans une situation avec un triangle rectangle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Utiliser une formule qui contient un carré",
+			"group_name": "Problèmes avec la racine carrée",
+			"entrainer": [
+				{
+					"templateId": "c42216f0-f0ee-4577-a6bc-945b0e628374",
+					"modele": "Trouver une grandeur avec une formule qui contient un carré : cas 1"
+				},
+				{
+					"templateId": "da67ff6a-8465-46f5-9154-89abd6755ce7",
+					"modele": "Trouver une grandeur avec une formule qui contient un carré : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c42216f0-f0ee-4577-a6bc-945b0e628374",
+					"modele": "Trouver une grandeur avec une formule qui contient un carré : cas 1"
+				},
+				{
+					"templateId": "da67ff6a-8465-46f5-9154-89abd6755ce7",
+					"modele": "Trouver une grandeur avec une formule qui contient un carré : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème en plusieurs étapes avec une racine carrée",
+			"group_name": "Problèmes avec la racine carrée",
+			"entrainer": [
+				{
+					"templateId": "88052bb9-4f38-475a-9bb6-9096a025d05c",
+					"modele": "Problème : la chute d'un objet et le périmètre d'un carré"
+				},
+				{
+					"templateId": "d9eb247d-70e3-49f2-b96a-1f5686cb7e66",
+					"modele": "Agrandir une aire"
+				},
+				{
+					"templateId": "9fa43ab4-12a1-49f4-8ecc-f44383c073c4",
+					"modele": "Une droite et un cercle"
+				},
+				{
+					"templateId": "c07f4e71-6a7d-4e08-8a67-506ef11fa1e3",
+					"modele": "Résoudre un problème en plusieurs étapes avec une racine carrée : cas 1"
+				},
+				{
+					"templateId": "337f5f8c-8511-47b8-93f5-3338351b236c",
+					"modele": "Résoudre un problème en plusieurs étapes avec une racine carrée : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c07f4e71-6a7d-4e08-8a67-506ef11fa1e3",
+					"modele": "Résoudre un problème en plusieurs étapes avec une racine carrée : cas 1"
+				},
+				{
+					"templateId": "337f5f8c-8511-47b8-93f5-3338351b236c",
+					"modele": "Résoudre un problème en plusieurs étapes avec une racine carrée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le résultat d'un programme avec une boucle « répéter jusqu'à ce que »",
+			"group_name": "Boucle « répéter jusqu'à ce que »",
+			"entrainer": [
+				{
+					"templateId": "4ce8eb3c-e00a-4a26-adf7-d4f215b8cc3b",
+					"modele": "Boucle « répéter jusqu'à ce que »"
+				},
+				{
+					"templateId": "0e696da4-eb55-4a3a-9df2-84a853c59525",
+					"modele": "Approcher une racine carrée par balayage"
+				},
+				{
+					"templateId": "88397c2d-f476-4b65-8e92-e093956e978b",
+					"modele": "Trouver le résultat d'une boucle « répéter jusqu'à ce que » : cas 1"
+				},
+				{
+					"templateId": "78bbc62b-fa7b-440f-97d6-7b1dcf7f8907",
+					"modele": "Trouver le résultat d'une boucle « répéter jusqu'à ce que » : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "88397c2d-f476-4b65-8e92-e093956e978b",
+					"modele": "Trouver le résultat d'une boucle « répéter jusqu'à ce que » : cas 1"
+				},
+				{
+					"templateId": "78bbc62b-fa7b-440f-97d6-7b1dcf7f8907",
+					"modele": "Trouver le résultat d'une boucle « répéter jusqu'à ce que » : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver combien de fois une boucle « répéter jusqu'à ce que » est exécutée",
+			"group_name": "Boucle « répéter jusqu'à ce que »",
+			"entrainer": [
+				{
+					"templateId": "15e1b246-8fcf-4b10-a9f9-97f96d031367",
+					"modele": "Compter les tours d'une boucle « répéter jusqu'à ce que »"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "15e1b246-8fcf-4b10-a9f9-97f96d031367",
+					"modele": "Compter les tours d'une boucle « répéter jusqu'à ce que »"
+				}
+			]
+		},
+		{
+			"content": "Choisir la condition d'arrêt d'une boucle",
+			"group_name": "Boucle « répéter jusqu'à ce que »",
+			"entrainer": [
+				{
+					"templateId": "ee0bb30c-5d44-4edb-9c64-6244751b0976",
+					"modele": "Balayage : la condition d'arrêt de la boucle"
+				},
+				{
+					"templateId": "a4626a35-60e5-4e11-880b-0f110a28e874",
+					"modele": "Choisir la condition d'arrêt d'une boucle dans une situation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a4626a35-60e5-4e11-880b-0f110a28e874",
+					"modele": "Choisir la condition d'arrêt d'une boucle dans une situation"
+				}
+			]
+		},
+		{
+			"content": "Écrire un programme avec une boucle « répéter jusqu'à ce que »",
+			"group_name": "Boucle « répéter jusqu'à ce que »",
+			"entrainer": [
+				{
+					"templateId": "ee87b7b1-5c23-465d-b506-d00d18bfc96b",
+					"modele": "Boucle « répéter jusqu'à » en blocs"
+				},
+				{
+					"templateId": "ef142114-90fa-4988-baa0-31e16a7cc663",
+					"modele": "Écrire un programme avec une boucle « répéter jusqu'à » : cas 1"
+				},
+				{
+					"templateId": "fb9bec53-a1f7-4b2c-95cd-73025925fe11",
+					"modele": "Écrire un programme avec une boucle « répéter jusqu'à » : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ef142114-90fa-4988-baa0-31e16a7cc663",
+					"modele": "Écrire un programme avec une boucle « répéter jusqu'à » : cas 1"
+				},
+				{
+					"templateId": "fb9bec53-a1f7-4b2c-95cd-73025925fe11",
+					"modele": "Écrire un programme avec une boucle « répéter jusqu'à » : cas 2"
+				}
+			]
+		}
+	]
+}
