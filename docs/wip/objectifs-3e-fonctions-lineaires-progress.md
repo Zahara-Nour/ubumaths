@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2027-01-01._
 
-- **État** : chapitre relevé en prod, liste de 18 objectifs validée par David (2027-01-01) ; paquets des groupes 1 et 2 validés, groupe 3 proposé.
-- **Prochaine action** : groupe 3 validé → le noter, puis proposer les paquets du groupe 4 (pourcentages).
-- **En attente de David** : la validation des paquets du groupe 3.
+- **État** : chapitre relevé en prod, liste de 18 objectifs validée par David (2027-01-01) ; paquets des groupes 1, 2 et 3 validés, groupe 4 (le dernier) proposé.
+- **Prochaine action** : groupe 4 validé → le noter, puis écrire les modèles à créer (étape 3), un dossier par groupe.
+- **En attente de David** : la validation des paquets du groupe 4.
 - **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
   (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires`.
@@ -106,7 +106,7 @@ la série Bilan. Cas 1 et cas 2 ont le même énoncé.
 `77500c81` tire au sort droite qui monte ou qui descend : pas dans T, où les deux doivent être réussies. Il sert aussi au
 chapitre `3e-equations` (série « Graphiquement · Applications »), pris par une autre session : ne pas y toucher.
 
-### Proportionnalité — proposé le 2027-01-01, à valider
+### Proportionnalité — validé par David (2027-01-01), reprise du modèle de 5e et 6e comprise
 
 | Objectif | Modèle                                                                                                                           | Paquets | État    |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- |
@@ -121,3 +121,30 @@ chapitre `3e-equations` (série « Graphiquement · Applications »), pris par u
 | 13       | O13a : compléter l'égalité de Thalès sur le graphique                                                                            | E, T    | à créer |
 
 `19889310` mêle le choix de l'égalité et un calcul d'ordonnée : E seulement. `45247528` (prix et distance) reste écarté.
+
+### Augmentations et diminutions en pourcentage — proposé le 2027-01-01, à valider
+
+| Objectif | Modèle                                                                                | Paquets | État    |
+| -------- | ------------------------------------------------------------------------------------- | ------- | ------- |
+| 14       | `ea1ada2e` Méthode : évolution en pourcentage, quel calcul ? (3e)                     | E       | existe  |
+| 14       | `290dcf6f` Augmentation (3e)                                                          | E       | existe  |
+| 14       | `24f7a007` Diminution (3e)                                                            | E       | existe  |
+| 14       | `28c649de` Calculer une valeur après une évolution : cas 1 (2de, hausse)              | E, T    | existe  |
+| 14       | `a5e85466` Calculer une valeur après une évolution : cas 2 (2de, baisse)              | E, T    | existe  |
+| 15, 16   | `08eb0cb4` Méthode : du taux au coefficient et du coefficient au taux (4e)            | E       | existe  |
+| 15       | `e12e58cb` Trouver le coefficient multiplicateur (2de, hausse)                        | E, T    | existe  |
+| 15       | `d98aa53a` Trouver le coefficient multiplicateur (2de, baisse)                        | E, T    | existe  |
+| 15       | O15a : hausse ou baisse d'un pourcentage à un chiffre (piège : 1,4 au lieu de 1,04)   | E, T    | à créer |
+| 16       | `2562438e` Trouver le pourcentage d'augmentation (2de)                                | E       | existe  |
+| 16       | `e05bb79b` Trouver le pourcentage de diminution (2de)                                 | E       | existe  |
+| 16       | O16a : cas 1, « multiplié par 1,35 » : hausse ou baisse, et de combien                | E, T    | à créer |
+| 16       | O16b : cas 2, même énoncé, coefficient plus petit que 1                               | E, T    | à créer |
+| 17       | `348422f6` Méthode : calculer une évolution avec le coefficient (4e)                  | E       | existe  |
+| 17       | O17a : cas 1, un prix passe de 80 € à 92 € : hausse ou baisse, et de quel pourcentage | E, T    | à créer |
+| 17       | O17b : cas 2, même énoncé, baisse                                                     | E, T    | à créer |
+| 18       | O18a : cas 1, hausse : compléter f(x) = …                                             | E, T    | à créer |
+| 18       | O18b : cas 2, même énoncé, baisse                                                     | E, T    | à créer |
+| 18       | O18c : à l'envers, quelle évolution traduit f(x) = 0,85x ?                            | E       | à créer |
+
+Écartés : `ccb51039` et `76f5f143` mélangent trois objectifs (ils restent dans Problèmes et Bilan) ; `60fbf773`, `da7b4bef`
+et `d470d26a` (2de) disent « taux d'évolution » ou « variation absolue », mots de Seconde, avec des réponses négatives.
