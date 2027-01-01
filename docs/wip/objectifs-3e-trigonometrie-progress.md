@@ -8,13 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies ; étape 3 : 35 modèles écrits, specs vertes, photographiés en base locale et relus à l'écran ;
-  PR des modèles ouverte.
-- **Prochaine action** : PR mergée, David crée les 35 brouillons en prod (`create-questions.ts`), puis ids dans les JSON,
-  migration de rangement, relecture dans `/dev/modeles`, publication.
-- **En attente de David** : rien avant le merge ; ensuite la création des brouillons.
+- **État** : étapes 1 et 2 finies ; étape 3 : 35 modèles mergés (#4982) et créés en brouillon en prod le 2027-01-01, ids dans
+  les JSON ; migration de rangement `20270101121314` écrite, test d'intégration vert.
+- **Prochaine action** : PR de rangement mergée, puis `pnpm db:migrate` depuis le dépôt principal (lister avant : deux autres
+  sessions ont des migrations du même jour) ; ensuite relecture dans `/dev/modeles`, publication par David, étape 4.
+  Ne plus relancer `g1.py` à `g4.py` : ils effaceraient les ids.
+- **En attente de David** : rien avant `db:migrate` ; ensuite la relecture et la publication.
 - **Pièges** : `57c73be1`, `dbd5debf` et `1e018c93` servent aussi aux séries de préparation de 1re spé : ne pas les découper.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie-brouillons`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit : Thalès, `docs/archive/wip/objectifs-3e-thales-progress.md`.
 

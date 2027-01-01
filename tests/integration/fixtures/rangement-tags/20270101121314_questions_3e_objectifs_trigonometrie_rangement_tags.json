@@ -1,0 +1,322 @@
+{
+	"migration": "supabase/migrations/20270101121314_questions_3e_objectifs_trigonometrie_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "a296f796-47d7-4236-a4b3-4ff413764f80",
+			"title": "Reconnaître l'hypoténuse, le côté adjacent et le côté opposé : cas 1",
+			"fichier": "3-objectifs-trigonometrie-rapports/O1a-cotes-un-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "095f5274-150a-4708-91e6-92dd210a37b1",
+			"title": "Reconnaître l'hypoténuse, le côté adjacent et le côté opposé : cas 2",
+			"fichier": "3-objectifs-trigonometrie-rapports/O1b-cotes-avec-hauteur.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "eabe7f9a-fcf6-4f2c-b040-c20549ff3698",
+			"title": "Écrire cos, sin ou tan avec les côtés du triangle : cas 1",
+			"fichier": "3-objectifs-trigonometrie-rapports/O2a-ecrire-cos-sin.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "24e6df07-dd61-4e58-ae48-316b5b80c0e5",
+			"title": "Écrire cos, sin ou tan avec les côtés du triangle : cas 2",
+			"fichier": "3-objectifs-trigonometrie-rapports/O2b-ecrire-tan.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "821e8dbd-22d4-45c1-aaaf-8132739cfe1b",
+			"title": "Écrire cos, sin ou tan avec les côtés du triangle : cas 3",
+			"fichier": "3-objectifs-trigonometrie-rapports/O2c-ecrire-avec-hauteur.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "026f74a9-d1da-4467-a4ec-8a080f9bbebb",
+			"title": "Calculer le cosinus, le sinus ou la tangente d'un angle : cas 1",
+			"fichier": "3-objectifs-trigonometrie-rapports/O3a-calculer-trois-longueurs.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "45756720-2cff-4ec6-991f-4c8684cfb2c4",
+			"title": "Calculer le cosinus, le sinus ou la tangente d'un angle : cas 2",
+			"fichier": "3-objectifs-trigonometrie-rapports/O3b-calculer-avec-pythagore.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "2447fa9e-9cff-47ad-b608-85308e9a3b06",
+			"title": "Choisir entre le cosinus, le sinus et la tangente : cas 1",
+			"fichier": "3-objectifs-trigonometrie-rapports/O4a-choisir-pour-une-longueur.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-061"]
+		},
+		{
+			"id": "9197d9a6-c78d-4e36-9150-79f5bb788c3d",
+			"title": "Choisir entre le cosinus, le sinus et la tangente : cas 2",
+			"fichier": "3-objectifs-trigonometrie-rapports/O4b-choisir-pour-un-angle.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "5b0ba531-c561-4d18-a5a9-22ce719563e2",
+			"title": "Trouver une longueur dans une égalité avec cos, sin ou tan : cas 1",
+			"fichier": "3-objectifs-trigonometrie-longueurs/O5a-egalite-numerateur.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "c4227400-e3a3-4e94-bb89-e1d25bbd8f8a",
+			"title": "Trouver une longueur dans une égalité avec cos, sin ou tan : cas 2",
+			"fichier": "3-objectifs-trigonometrie-longueurs/O5b-egalite-denominateur.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "38ea0202-8d9d-45c9-9a36-b357353dc1fd",
+			"title": "Calculer un côté de l'angle droit : cas 1",
+			"fichier": "3-objectifs-trigonometrie-longueurs/O6a-cote-hypotenuse-connue.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "763ec158-9c22-4b79-9520-6c040ec4be51",
+			"title": "Calculer un côté de l'angle droit : cas 2",
+			"fichier": "3-objectifs-trigonometrie-longueurs/O6b-cote-oppose-tangente.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "a97b3a4a-b986-48cb-b3ba-f188eb7a3d1d",
+			"title": "Calculer un côté de l'angle droit : cas 3",
+			"fichier": "3-objectifs-trigonometrie-longueurs/O6c-cote-adjacent-tangente.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "8deb23f0-6abc-43ff-9efe-43dca36fce2f",
+			"title": "Calculer l'hypoténuse : cas 1",
+			"fichier": "3-objectifs-trigonometrie-longueurs/O7a-hypotenuse-figure.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "9fe759e7-2a36-4995-8c7e-3df5abb1d201",
+			"title": "Calculer l'hypoténuse : cas 2",
+			"fichier": "3-objectifs-trigonometrie-longueurs/O7b-hypotenuse-sans-figure.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "dc94aefa-bd8f-49d8-943c-b07247e42141",
+			"title": "Calculer une longueur avec deux triangles rectangles : cas 1",
+			"fichier": "3-objectifs-trigonometrie-longueurs/O8a-deux-triangles-trigo.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "0339de36-2a7a-4b8d-9ef1-aa7ff320ad3b",
+			"title": "Calculer une longueur avec deux triangles rectangles : cas 2",
+			"fichier": "3-objectifs-trigonometrie-longueurs/O8b-deux-triangles-pythagore.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "fd495224-4c1a-4cce-b15e-71cf03067fd1",
+			"title": "Calculer un angle quand on connaît deux côtés : cas 1",
+			"fichier": "3-objectifs-trigonometrie-angles/O10a-angle-hypotenuse-connue.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "044f40f6-8809-47e7-84a1-5b4a3f7659f5",
+			"title": "Calculer un angle quand on connaît deux côtés : cas 2",
+			"fichier": "3-objectifs-trigonometrie-angles/O10b-angle-tangente.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "105b4677-9ea3-4449-b0e1-41d9747d8fab",
+			"title": "Calculer les deux angles aigus d'un triangle rectangle",
+			"fichier": "3-objectifs-trigonometrie-angles/O11a-deux-angles-aigus.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "d9c38157-e378-4aa4-b874-2cb4272117ee",
+			"title": "Choisir entre trigonométrie, Pythagore et somme des angles : cas 1",
+			"fichier": "3-objectifs-trigonometrie-angles/O12a-methode-pour-une-longueur.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "a6a65cf6-580a-4ca8-a250-b69b49fdd931",
+			"title": "Choisir entre trigonométrie, Pythagore et somme des angles : cas 2",
+			"fichier": "3-objectifs-trigonometrie-angles/O12b-methode-pour-un-angle.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "e2853405-bb28-482d-a321-c14e25e14ede",
+			"title": "Trouver un angle dont on connaît le cosinus, le sinus ou la tangente : cas 1",
+			"fichier": "3-objectifs-trigonometrie-angles/O9a-valeur-decimale.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "97a1797f-0da9-4ccb-935b-d6a1cfe52b68",
+			"title": "Trouver un angle dont on connaît le cosinus, le sinus ou la tangente : cas 2",
+			"fichier": "3-objectifs-trigonometrie-angles/O9b-valeur-quotient.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "84390fc1-e31b-489f-a56d-d01f8e73f4fd",
+			"title": "Calculer une hauteur ou une distance avec la trigonométrie : cas 1",
+			"fichier": "3-objectifs-trigonometrie-problemes/O13a-hauteur.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "bb3ca65a-b1ab-46b8-8763-3f81b351e42a",
+			"title": "Calculer une hauteur ou une distance avec la trigonométrie : cas 2",
+			"fichier": "3-objectifs-trigonometrie-problemes/O13b-distance-au-sol.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "12fdb9e8-dc97-4265-9aa4-2c329bf93649",
+			"title": "Calculer une hauteur ou une distance avec la trigonométrie : cas 3",
+			"fichier": "3-objectifs-trigonometrie-problemes/O13c-longueur-en-pente.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "ca712e92-0c49-486a-8e28-6c466fd56cb7",
+			"title": "Calculer l'angle d'une pente, d'une rampe ou d'une échelle : cas 1",
+			"fichier": "3-objectifs-trigonometrie-problemes/O14a-pente-longueur-connue.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "389bced0-ca77-42e1-86e6-7257690a3157",
+			"title": "Calculer l'angle d'une pente, d'une rampe ou d'une échelle : cas 2",
+			"fichier": "3-objectifs-trigonometrie-problemes/O14b-pente-hauteur-et-distance.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "8d78c124-1767-423f-8813-bfb692dee41f",
+			"title": "Vérifier une règle de sécurité ou une norme : cas 1",
+			"fichier": "3-objectifs-trigonometrie-problemes/O15a-regle-sur-un-angle.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "7e2d9a4d-3d0c-4237-bec8-fefae293278c",
+			"title": "Vérifier une règle de sécurité ou une norme : cas 2",
+			"fichier": "3-objectifs-trigonometrie-problemes/O15b-regle-sur-une-longueur.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "96e58eab-0113-4a56-90a3-5aeab2687194",
+			"title": "Résoudre un problème de trigonométrie en plusieurs étapes : cas 1",
+			"fichier": "3-objectifs-trigonometrie-problemes/O16a-difference-de-hauteurs.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "98160771-02c6-4897-ae1c-ade9e708d929",
+			"title": "Résoudre un problème de trigonométrie en plusieurs étapes : cas 2",
+			"fichier": "3-objectifs-trigonometrie-problemes/O16b-longueur-puis-duree-ou-prix.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "38cc8b93-eefc-42ec-9e53-f0b4ba303e90",
+			"title": "Résoudre un problème de trigonométrie en plusieurs étapes : cas 3",
+			"fichier": "3-objectifs-trigonometrie-problemes/O16c-angle-puis-longueur.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
