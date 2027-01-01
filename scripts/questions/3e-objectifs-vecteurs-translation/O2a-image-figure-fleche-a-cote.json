@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Construire l'image d'une figure par une translation : cas 1",
+	"description": "Flèche dessinée à côté de la figure, sur un quadrillage.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trace l'image du triangle $EFG$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 11\ngrille: 1\nverifier: translation de A vers B\n---\nE = point(1, 1, etiquette=\"bas-gauche\")\nF = point(4, 1, etiquette=\"bas-droite\")\nG = point(2, 4, etiquette=\"haut-gauche\")\npolygone(E, F, G)\nA = point(2, 8, etiquette=\"{{if:b>0|bas|haut}}-{{if:a>0|gauche|droite}}\")\nB = point({{eval:2+a}}, {{eval:8+b}}, etiquette=\"{{if:b>0|haut|bas}}-{{if:a>0|droite|gauche}}\")\nvecteur(A, B)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"On fait glisser chaque sommet de la figure de la même façon, puis on relie les images dans le même ordre."
+				]
+			},
+			"hint": "Commence par un sommet : fais, à partir de lui, le déplacement de $A$ à $B$. Recommence avec les autres sommets."
+		},
+		{
+			"statement": "Trace l'image du quadrilatère $EFGH$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 11\ngrille: 1\nverifier: translation de A vers B\n---\nE = point(9, 3, etiquette=\"bas-gauche\")\nF = point(13, 3, etiquette=\"bas-droite\")\nG = point(12, 6, etiquette=\"haut-droite\")\nH = point(10, 6, etiquette=\"haut-gauche\")\npolygone(E, F, G, H)\nA = point(12, 10, etiquette=\"{{if:b>0|bas|haut}}-{{if:a>0|gauche|droite}}\")\nB = point({{eval:12+a}}, {{eval:10+b}}, etiquette=\"{{if:b>0|haut|bas}}-{{if:a>0|droite|gauche}}\")\nvecteur(A, B)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-8..-5"
+				},
+				{
+					"name": "b",
+					"expression": "-2..-1"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"On fait glisser chaque sommet de la figure de la même façon, puis on relie les images dans le même ordre."
+				]
+			},
+			"hint": "Commence par un sommet : fais, à partir de lui, le déplacement de $A$ à $B$. Recommence avec les autres sommets."
+		},
+		{
+			"statement": "Trace l'image du triangle $EFG$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 11\ngrille: 1\nverifier: translation de A vers B\n---\nE = point(6, 1, etiquette=\"bas-gauche\")\nF = point(9, 2, etiquette=\"bas-droite\")\nG = point(7, 4, etiquette=\"haut-gauche\")\npolygone(E, F, G)\nA = point(1, 2, etiquette=\"{{if:b>0|bas|haut}}-{{if:a>0|gauche|droite}}\")\nB = point({{eval:1+a}}, {{eval:2+b}}, etiquette=\"{{if:b>0|haut|bas}}-{{if:a>0|droite|gauche}}\")\nvecteur(A, B)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"On fait glisser chaque sommet de la figure de la même façon, puis on relie les images dans le même ordre."
+				]
+			},
+			"hint": "Commence par un sommet : fais, à partir de lui, le déplacement de $A$ à $B$. Recommence avec les autres sommets."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "1"
+			},
+			"answers": ["segment(7;2;10;2)|segment(10;2;8;5)|segment(8;5;7;2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un côté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "1"
+			},
+			"answers": ["segment(7;2;10;2)|segment(10;2;8;5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un carreau de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "1"
+			},
+			"answers": ["segment(6;2;9;2)|segment(9;2;7;5)|segment(7;5;6;2)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-7",
+				"b": "-2"
+			},
+			"answers": ["segment(2;1;6;1)|segment(6;1;5;4)|segment(5;4;3;4)|segment(3;4;2;1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un côté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-7",
+				"b": "-2"
+			},
+			"answers": ["segment(2;1;6;1)|segment(6;1;5;4)|segment(5;4;3;4)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un carreau de moins",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-7",
+				"b": "-2"
+			},
+			"answers": ["segment(3;1;7;1)|segment(7;1;6;4)|segment(6;4;4;4)|segment(4;4;3;1)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["segment(8;6;11;7)|segment(11;7;9;9)|segment(9;9;8;6)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un côté oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["segment(8;6;11;7)|segment(11;7;9;9)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un carreau de moins",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["segment(7;6;10;7)|segment(10;7;8;9)|segment(8;9;7;6)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

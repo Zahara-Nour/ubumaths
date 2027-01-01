@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Trouver sur une figure un vecteur égal à une somme : cas 2",
+	"description": "Un des deux vecteurs est à remplacer par un vecteur égal.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs qui sont égaux à la somme $\\overrightarrow{AB}+\\overrightarrow{AD}$\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{AE}$\n- $\\overrightarrow{BF}$\n- $\\overrightarrow{IE}$\n- $\\overrightarrow{EH}$\n- $\\overrightarrow{DB}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens contraire",
+							"message": "Regarde l'ordre des lettres : ce vecteur va dans le sens contraire."
+						},
+						{
+							"answer": "3",
+							"label": "Un seul des deux vecteurs",
+							"message": "Ce vecteur est égal à un seul des deux vecteurs de la somme."
+						},
+						{
+							"answer": "4",
+							"label": "Autre diagonale",
+							"message": "C'est l'autre diagonale du parallélogramme : ce vecteur n'a pas la bonne direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $\\overrightarrow{AD}$ par un vecteur égal qui part de $B$ : c'est $\\overrightarrow{BE}$.",
+					"On va de $A$ à $B$, puis de $B$ à $E$ : la somme est $\\overrightarrow{AE}$.",
+					"Les vecteurs égaux à cette somme sont $\\overrightarrow{AE}$ et $\\overrightarrow{BF}$."
+				]
+			},
+			"hint": "Les deux flèches ne sont pas bout à bout. Cherche une flèche égale à $\\overrightarrow{AD}$ qui part de $B$."
+		},
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs qui sont égaux à la somme $\\overrightarrow{EH}+\\overrightarrow{ED}$\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{EG}$\n- $\\overrightarrow{CE}$\n- $\\overrightarrow{EC}$\n- $\\overrightarrow{IH}$\n- $\\overrightarrow{HD}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens contraire",
+							"message": "Regarde l'ordre des lettres : ce vecteur va dans le sens contraire."
+						},
+						{
+							"answer": "3",
+							"label": "Un seul des deux vecteurs",
+							"message": "Ce vecteur est égal à un seul des deux vecteurs de la somme."
+						},
+						{
+							"answer": "4",
+							"label": "Autre diagonale",
+							"message": "C'est l'autre diagonale du parallélogramme : ce vecteur n'a pas la bonne direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $\\overrightarrow{ED}$ par un vecteur égal qui part de $H$ : c'est $\\overrightarrow{HG}$.",
+					"On va de $E$ à $H$, puis de $H$ à $G$ : la somme est $\\overrightarrow{EG}$.",
+					"Les vecteurs égaux à cette somme sont $\\overrightarrow{EG}$ et $\\overrightarrow{CE}$."
+				]
+			},
+			"hint": "Les deux flèches ne sont pas bout à bout. Cherche une flèche égale à $\\overrightarrow{ED}$ qui part de $H$."
+		},
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs qui sont égaux à la somme $\\overrightarrow{BE}+\\overrightarrow{GH}$\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{AE}$\n- $\\overrightarrow{DH}$\n- $\\overrightarrow{EA}$\n- $\\overrightarrow{EF}$\n- $\\overrightarrow{BD}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens contraire",
+							"message": "Regarde l'ordre des lettres : ce vecteur va dans le sens contraire."
+						},
+						{
+							"answer": "3",
+							"label": "Un seul des deux vecteurs",
+							"message": "Ce vecteur est égal à un seul des deux vecteurs de la somme."
+						},
+						{
+							"answer": "4",
+							"label": "Autre diagonale",
+							"message": "C'est l'autre diagonale du parallélogramme : ce vecteur n'a pas la bonne direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $\\overrightarrow{GH}$ par un vecteur égal qui part de $E$ : c'est $\\overrightarrow{EF}$.",
+					"On va de $B$ à $E$, puis de $E$ à $F$ : la somme est $\\overrightarrow{BF}$.",
+					"Les vecteurs égaux à cette somme sont $\\overrightarrow{AE}$ et $\\overrightarrow{DH}$."
+				]
+			},
+			"hint": "Les deux flèches ne sont pas bout à bout. Cherche une flèche égale à $\\overrightarrow{GH}$ qui part de $E$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'ordre des lettres : ce vecteur va dans le sens contraire."
+			}
+		},
+		{
+			"description": "Un seul des deux vecteurs",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est égal à un seul des deux vecteurs de la somme."
+			}
+		},
+		{
+			"description": "Autre diagonale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre diagonale du parallélogramme : ce vecteur n'a pas la bonne direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"n": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"n": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'ordre des lettres : ce vecteur va dans le sens contraire."
+			}
+		},
+		{
+			"description": "Un seul des deux vecteurs",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"n": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est égal à un seul des deux vecteurs de la somme."
+			}
+		},
+		{
+			"description": "Autre diagonale",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"n": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre diagonale du parallélogramme : ce vecteur n'a pas la bonne direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-1",
+				"n": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-1",
+				"n": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'ordre des lettres : ce vecteur va dans le sens contraire."
+			}
+		},
+		{
+			"description": "Un seul des deux vecteurs",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-1",
+				"n": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est égal à un seul des deux vecteurs de la somme."
+			}
+		},
+		{
+			"description": "Autre diagonale",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-1",
+				"n": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre diagonale du parallélogramme : ce vecteur n'a pas la bonne direction."
+			}
+		}
+	]
+}

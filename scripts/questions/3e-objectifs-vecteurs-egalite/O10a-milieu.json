@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "3-025"
+	},
+	"title": "Traduire un milieu par une égalité de vecteurs de 3e",
+	"description": "Sans produit par un nombre : toutes les phrases qui conviennent.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche **toutes** les phrases qui veulent dire que ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}]$.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }=\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$\n- $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }=\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }$\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}={{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}$ (longueurs)\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }+\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens contraires",
+							"message": "Si c'est le milieu, ces deux vecteurs ont des sens contraires : ils sont opposés, pas égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Longueurs seulement",
+							"message": "Deux longueurs égales ne suffisent pas : le point peut être en dehors du segment."
+						},
+						{
+							"answer": "4",
+							"label": "Toujours vraie",
+							"message": "Cette égalité est vraie pour n'importe quel point : c'est la relation de Chasles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}$ à ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$, puis de ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ à ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}$, on fait deux fois le même déplacement : $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }=\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$",
+					"Dans l'autre sens, l'égalité est vraie aussi. Une égalité de longueurs ne suffit pas : elle ne dit rien de la direction."
+				]
+			},
+			"hint": "Fais un dessin, avec le milieu, et trace les flèches. Regarde leur sens."
+		},
+		{
+			"statement": "Coche **toutes** les phrases qui veulent dire que ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}]$.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }$\n- $\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$ est l'opposé de $\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$\n- $\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }=\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }$\n- ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}={{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}$ (longueurs)\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens contraires",
+							"message": "Si c'est le milieu, ces deux vecteurs ont des sens contraires : ils sont opposés, pas égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Extrémité prise pour le milieu",
+							"message": "Cette égalité dit que c'est une extrémité du segment qui est le milieu."
+						},
+						{
+							"answer": "4",
+							"label": "Longueurs seulement",
+							"message": "Deux longueurs égales ne suffisent pas : le point peut être en dehors du segment."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}$ à ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$, puis de ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ à ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}$, on fait deux fois le même déplacement : $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }=\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$",
+					"Dans l'autre sens, l'égalité est vraie aussi. Une égalité de longueurs ne suffit pas : elle ne dit rien de la direction."
+				]
+			},
+			"hint": "Fais un dessin, avec le milieu, et trace les flèches. Regarde leur sens."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraires",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si c'est le milieu, ces deux vecteurs ont des sens contraires : ils sont opposés, pas égaux."
+			}
+		},
+		{
+			"description": "Longueurs seulement",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux longueurs égales ne suffisent pas : le point peut être en dehors du segment."
+			}
+		},
+		{
+			"description": "Toujours vraie",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette égalité est vraie pour n'importe quel point : c'est la relation de Chasles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraires",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si c'est le milieu, ces deux vecteurs ont des sens contraires : ils sont opposés, pas égaux."
+			}
+		},
+		{
+			"description": "Extrémité prise pour le milieu",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette égalité dit que c'est une extrémité du segment qui est le milieu."
+			}
+		},
+		{
+			"description": "Longueurs seulement",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux longueurs égales ne suffisent pas : le point peut être en dehors du segment."
+			}
+		}
+	]
+}

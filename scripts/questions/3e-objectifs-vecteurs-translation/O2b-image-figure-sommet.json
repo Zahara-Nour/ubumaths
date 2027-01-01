@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Construire l'image d'une figure par une translation : cas 2",
+	"description": "La translation envoie un sommet de la figure sur un point donné.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trace l'image du triangle $EFG$ par la translation qui transforme $E$ en $P$.\n\n```figure-a-completer\nfenetre: 0 ; 13 ; 0 ; 11\ngrille: 1\nverifier: translation de E vers P\n---\nE = point(4, 3, etiquette=\"bas-gauche\")\nF = point(9, 4, etiquette=\"bas-droite\")\nG = point(5, 8, etiquette=\"haut-gauche\")\npolygone(E, F, G)\nP = point({{eval:4+a}}, {{eval:3+b}}, etiquette=\"haut-gauche\")\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [
+				"abs(a)+abs(b) >= 3",
+				"a*b != 0",
+				"(5)*b-(1)*a != 0",
+				"(-4)*b-(4)*a != 0",
+				"(-1)*b-(-5)*a != 0"
+			],
+			"correction": {
+				"steps": [
+					"De $E$ à $P$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"On fait glisser chaque sommet de la figure de la même façon, puis on relie les images dans le même ordre."
+				]
+			},
+			"hint": "L'image de $E$ est déjà placée : c'est $P$. Fais le même déplacement à partir des autres sommets ; l'image peut chevaucher la figure."
+		},
+		{
+			"statement": "Trace l'image du quadrilatère $EFGH$ par la translation qui transforme $G$ en $P$.\n\n```figure-a-completer\nfenetre: 0 ; 13 ; 0 ; 11\ngrille: 1\nverifier: translation de G vers P\n---\nE = point(4, 3, etiquette=\"bas-gauche\")\nF = point(9, 4, etiquette=\"bas-droite\")\nG = point(8, 7, etiquette=\"haut-droite\")\nH = point(5, 8, etiquette=\"haut-gauche\")\npolygone(E, F, G, H)\nP = point({{eval:8+a}}, {{eval:7+b}}, etiquette=\"haut-gauche\")\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [
+				"abs(a)+abs(b) >= 3",
+				"a*b != 0",
+				"(5)*b-(1)*a != 0",
+				"(-1)*b-(3)*a != 0",
+				"(-3)*b-(1)*a != 0",
+				"(-1)*b-(-5)*a != 0"
+			],
+			"correction": {
+				"steps": [
+					"De $G$ à $P$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"On fait glisser chaque sommet de la figure de la même façon, puis on relie les images dans le même ordre."
+				]
+			},
+			"hint": "L'image de $G$ est déjà placée : c'est $P$. Fais le même déplacement à partir des autres sommets ; l'image peut chevaucher la figure."
+		},
+		{
+			"statement": "Trace l'image du triangle $EFG$ par la translation qui transforme $G$ en $P$.\n\n```figure-a-completer\nfenetre: 0 ; 13 ; 0 ; 11\ngrille: 1\nverifier: translation de G vers P\n---\nE = point(4, 3, etiquette=\"bas-gauche\")\nF = point(9, 4, etiquette=\"bas-droite\")\nG = point(5, 8, etiquette=\"haut-gauche\")\npolygone(E, F, G)\nP = point({{eval:5+a}}, {{eval:8+b}}, etiquette=\"haut-gauche\")\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [
+				"abs(a)+abs(b) >= 3",
+				"a*b != 0",
+				"(5)*b-(1)*a != 0",
+				"(-4)*b-(4)*a != 0",
+				"(-1)*b-(-5)*a != 0"
+			],
+			"correction": {
+				"steps": [
+					"De $G$ à $P$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"On fait glisser chaque sommet de la figure de la même façon, puis on relie les images dans le même ordre."
+				]
+			},
+			"hint": "L'image de $G$ est déjà placée : c'est $P$. Fais le même déplacement à partir des autres sommets ; l'image peut chevaucher la figure."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["segment(7;1;12;2)|segment(12;2;8;6)|segment(8;6;7;1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["segment(1;5;6;6)|segment(6;6;2;10)|segment(2;10;1;5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : déplacement d'un carreau de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["segment(8;1;13;2)|segment(13;2;9;6)|segment(9;6;8;1)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["segment(7;1;12;2)|segment(12;2;11;5)|segment(11;5;8;6)|segment(8;6;7;1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["segment(1;5;6;6)|segment(6;6;5;9)|segment(5;9;2;10)|segment(2;10;1;5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : déplacement d'un carreau de trop",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["segment(8;1;13;2)|segment(13;2;12;5)|segment(12;5;9;6)|segment(9;6;8;1)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["segment(7;1;12;2)|segment(12;2;8;6)|segment(8;6;7;1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens contraire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["segment(1;5;6;6)|segment(6;6;2;10)|segment(2;10;1;5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : déplacement d'un carreau de trop",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["segment(8;1;13;2)|segment(13;2;9;6)|segment(9;6;8;1)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

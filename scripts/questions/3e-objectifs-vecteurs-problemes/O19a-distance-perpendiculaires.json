@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Calculer la distance entre le départ et l'arrivée : cas 1",
+	"description": "Deux directions perpendiculaires.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une randonneuse marche {{a}} km vers l'est, puis {{b}} km vers le nord.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{km}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:p^2-q^2"
+				},
+				{
+					"name": "b",
+					"expression": "eval:2*p*q"
+				},
+				{
+					"name": "c",
+					"expression": "eval:p^2+q^2"
+				}
+			],
+			"conditions": ["p > q", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Longueurs ajoutées",
+							"message": "C'est la longueur du trajet : en ligne droite, c'est plus court."
+						},
+						{
+							"answer": "{{eval:a^2+b^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "Tu as trouvé le carré de la distance : il reste à prendre sa racine carrée."
+						},
+						{
+							"answer": "{{eval:abs(a-b)}}",
+							"label": "Longueurs soustraites",
+							"message": "Les deux directions sont perpendiculaires : elles ne se compensent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux déplacements sont perpendiculaires : le départ, l'étape et l'arrivée forment un triangle rectangle.",
+					"On utilise le théorème de Pythagore : ${{a}}^2+{{b}}^2={{eval:a^2+b^2}}$",
+					"Or ${{c}}^2={{eval:a^2+b^2}}$, donc la distance est ${{c}}~\\unit{km}$"
+				]
+			},
+			"hint": "Fais un dessin : les deux déplacements forment un angle droit. Quel théorème donne la troisième longueur ?"
+		},
+		{
+			"statement": "Un drone part du sol. Il monte de {{a}} m à la verticale, puis avance de {{b}} m à l'horizontale.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:p^2-q^2"
+				},
+				{
+					"name": "b",
+					"expression": "eval:2*p*q"
+				},
+				{
+					"name": "c",
+					"expression": "eval:p^2+q^2"
+				}
+			],
+			"conditions": ["p > q", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Longueurs ajoutées",
+							"message": "C'est la longueur du trajet : en ligne droite, c'est plus court."
+						},
+						{
+							"answer": "{{eval:a^2+b^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "Tu as trouvé le carré de la distance : il reste à prendre sa racine carrée."
+						},
+						{
+							"answer": "{{eval:abs(a-b)}}",
+							"label": "Longueurs soustraites",
+							"message": "Les deux directions sont perpendiculaires : elles ne se compensent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux déplacements sont perpendiculaires : le départ, l'étape et l'arrivée forment un triangle rectangle.",
+					"On utilise le théorème de Pythagore : ${{a}}^2+{{b}}^2={{eval:a^2+b^2}}$",
+					"Or ${{c}}^2={{eval:a^2+b^2}}$, donc la distance est ${{c}}~\\unit{m}$"
+				]
+			},
+			"hint": "Fais un dessin : les deux déplacements forment un angle droit. Quel théorème donne la troisième longueur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"a": "5",
+				"b": "12",
+				"c": "13"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"a": "5",
+				"b": "12",
+				"c": "13"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du trajet : en ligne droite, c'est plus court."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"a": "5",
+				"b": "12",
+				"c": "13"
+			},
+			"answers": ["169"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la distance : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"a": "5",
+				"b": "12",
+				"c": "13"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux directions sont perpendiculaires : elles ne se compensent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "1",
+				"a": "15",
+				"b": "8",
+				"c": "17"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "1",
+				"a": "15",
+				"b": "8",
+				"c": "17"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du trajet : en ligne droite, c'est plus court."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "1",
+				"a": "15",
+				"b": "8",
+				"c": "17"
+			},
+			"answers": ["289"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la distance : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "1",
+				"a": "15",
+				"b": "8",
+				"c": "17"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux directions sont perpendiculaires : elles ne se compensent pas."
+			}
+		}
+	]
+}

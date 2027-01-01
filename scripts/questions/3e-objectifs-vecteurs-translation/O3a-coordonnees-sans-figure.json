@@ -1,0 +1,459 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Calculer les coordonnées de l'image d'un point par une translation",
+	"description": "Sans figure, coordonnées négatives comprises.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, on connaît trois points :\n\n- $A({{xa}}\\,;\\,{{ya}})$\n- $B({{eval:xa+a}}\\,;\\,{{eval:ya+b}})$\n- $M({{xm}}\\,;\\,{{ym}})$\n\nLe point $M'$ est l'image de $M$ par la translation qui transforme $A$ en $B$.\n\n$M'(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-9..9"
+				},
+				{
+					"name": "ya",
+					"expression": "-9..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "xm",
+					"expression": "-9..9"
+				},
+				{
+					"name": "ym",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"(xm+a) - (xm-a) != 0",
+				"(xm+a) - (a) != 0",
+				"(xm+a) - (xm+xa+a) != 0",
+				"(xm-a) - (a) != 0",
+				"(xm-a) - (xm+xa+a) != 0",
+				"(a) - (xm+xa+a) != 0",
+				"(ym+b) - (ym-b) != 0",
+				"(ym+b) - (b) != 0",
+				"(ym+b) - (ym+ya+b) != 0",
+				"(ym-b) - (b) != 0",
+				"(ym-b) - (ym+ya+b) != 0",
+				"(b) - (ym+ya+b) != 0",
+				"abs(xa+a) <= 9",
+				"abs(ya+b) <= 9",
+				"abs(xm+a) <= 15",
+				"xa != 0",
+				"ya != 0",
+				"a*(ym-ya)-b*(xm-xa) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:xm+a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:xm-a}}",
+							"label": "Sens contraire",
+							"message": "Tu as fait le déplacement de $B$ vers $A$ : il va de $A$ vers $B$."
+						},
+						{
+							"answer": "{{eval:a}}",
+							"label": "Déplacement seul",
+							"message": "C'est le déplacement de $A$ à $B$ : il reste à le faire à partir de $M$."
+						},
+						{
+							"answer": "{{eval:xm+xa+a}}",
+							"label": "Coordonnées ajoutées",
+							"message": "Tu as ajouté les coordonnées de $B$ : ajoute plutôt le déplacement de $A$ à $B$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:ym+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ym-b}}",
+							"label": "Sens contraire",
+							"message": "Tu as fait le déplacement de $B$ vers $A$ : il va de $A$ vers $B$."
+						},
+						{
+							"answer": "{{eval:b}}",
+							"label": "Déplacement seul",
+							"message": "C'est le déplacement de $A$ à $B$ : il reste à le faire à partir de $M$."
+						},
+						{
+							"answer": "{{eval:ym+ya+b}}",
+							"label": "Coordonnées ajoutées",
+							"message": "Tu as ajouté les coordonnées de $B$ : ajoute plutôt le déplacement de $A$ à $B$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, l'abscisse {{if:a>0|augmente|diminue}} de {{eval:abs(a)}} et l'ordonnée {{if:b>0|augmente|diminue}} de {{eval:abs(b)}}.",
+					"On fait le même déplacement à partir de $M$.",
+					"Abscisse : ${{xm}}{{a;+}}={{eval:xm+a}}$",
+					"Ordonnée : ${{ym}}{{b;+}}={{eval:ym+b}}$"
+				]
+			},
+			"hint": "Cherche d'abord de combien l'abscisse change de $A$ à $B$, puis de combien l'ordonnée change."
+		},
+		{
+			"statement": "Dans un repère, on connaît trois points :\n\n- $E({{xa}}\\,;\\,{{ya}})$\n- $F({{eval:xa+a}}\\,;\\,{{eval:ya+b}})$\n- $C({{xm}}\\,;\\,{{ym}})$\n\nLe point $D$ est l'image de $C$ par la translation de vecteur $\\overrightarrow{EF}$.\n\n$D(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-9..9"
+				},
+				{
+					"name": "ya",
+					"expression": "-9..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "xm",
+					"expression": "-9..9"
+				},
+				{
+					"name": "ym",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"(xm+a) - (xm-a) != 0",
+				"(xm+a) - (a) != 0",
+				"(xm+a) - (xm+xa+a) != 0",
+				"(xm-a) - (a) != 0",
+				"(xm-a) - (xm+xa+a) != 0",
+				"(a) - (xm+xa+a) != 0",
+				"(ym+b) - (ym-b) != 0",
+				"(ym+b) - (b) != 0",
+				"(ym+b) - (ym+ya+b) != 0",
+				"(ym-b) - (b) != 0",
+				"(ym-b) - (ym+ya+b) != 0",
+				"(b) - (ym+ya+b) != 0",
+				"abs(xa+a) <= 9",
+				"abs(ya+b) <= 9",
+				"abs(xm+a) <= 15",
+				"xa != 0",
+				"ya != 0",
+				"a*(ym-ya)-b*(xm-xa) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:xm+a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:xm-a}}",
+							"label": "Sens contraire",
+							"message": "Tu as fait le déplacement de $F$ vers $E$ : il va de $E$ vers $F$."
+						},
+						{
+							"answer": "{{eval:a}}",
+							"label": "Déplacement seul",
+							"message": "C'est le déplacement de $E$ à $F$ : il reste à le faire à partir de $C$."
+						},
+						{
+							"answer": "{{eval:xm+xa+a}}",
+							"label": "Coordonnées ajoutées",
+							"message": "Tu as ajouté les coordonnées de $F$ : ajoute plutôt le déplacement de $E$ à $F$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:ym+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ym-b}}",
+							"label": "Sens contraire",
+							"message": "Tu as fait le déplacement de $F$ vers $E$ : il va de $E$ vers $F$."
+						},
+						{
+							"answer": "{{eval:b}}",
+							"label": "Déplacement seul",
+							"message": "C'est le déplacement de $E$ à $F$ : il reste à le faire à partir de $C$."
+						},
+						{
+							"answer": "{{eval:ym+ya+b}}",
+							"label": "Coordonnées ajoutées",
+							"message": "Tu as ajouté les coordonnées de $F$ : ajoute plutôt le déplacement de $E$ à $F$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $E$ à $F$, l'abscisse {{if:a>0|augmente|diminue}} de {{eval:abs(a)}} et l'ordonnée {{if:b>0|augmente|diminue}} de {{eval:abs(b)}}.",
+					"On fait le même déplacement à partir de $C$.",
+					"Abscisse : ${{xm}}{{a;+}}={{eval:xm+a}}$",
+					"Ordonnée : ${{ym}}{{b;+}}={{eval:ym+b}}$"
+				]
+			},
+			"hint": "Cherche d'abord de combien l'abscisse change de $E$ à $F$, puis de combien l'ordonnée change."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["4", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["-6", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement de $B$ vers $A$ : il va de $A$ vers $B$."
+			}
+		},
+		{
+			"description": "Déplacement seul",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["5", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le déplacement de $A$ à $B$ : il reste à le faire à partir de $M$."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["1", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de $B$ : ajoute plutôt le déplacement de $A$ à $B$."
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement de $B$ vers $A$ : il va de $A$ vers $B$."
+			}
+		},
+		{
+			"description": "Déplacement seul",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["4", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le déplacement de $A$ à $B$ : il reste à le faire à partir de $M$."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de $B$ : ajoute plutôt le déplacement de $A$ à $B$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["4", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["-6", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement de $F$ vers $E$ : il va de $E$ vers $F$."
+			}
+		},
+		{
+			"description": "Déplacement seul",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["5", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le déplacement de $E$ à $F$ : il reste à le faire à partir de $C$."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["1", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de $F$ : ajoute plutôt le déplacement de $E$ à $F$."
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement de $F$ vers $E$ : il va de $E$ vers $F$."
+			}
+		},
+		{
+			"description": "Déplacement seul",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["4", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le déplacement de $E$ à $F$ : il reste à le faire à partir de $C$."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"a": "5",
+				"b": "-6",
+				"xm": "-1",
+				"ym": "2"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de $F$ : ajoute plutôt le déplacement de $E$ à $F$."
+			}
+		}
+	]
+}

@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Reconnaître un parallélogramme à partir d'une translation : cas 2",
+	"description": "Sur une figure : tous les parallélogrammes.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La translation qui transforme $A$ en $B$ transforme aussi $C$ en $D$, et $E$ en $F$.\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 11\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Trois flèches égales, de A à B, de C à D et de E à F.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point({{eval:1+(4)+c}}, {{eval:1+(1)}}, etiquette=\"haut-droite\")\nvecteur(A, B)\nC = point(3, 5, etiquette=\"bas-gauche\")\nD = point({{eval:3+(4)+c}}, {{eval:5+(1)}}, etiquette=\"haut-droite\")\nvecteur(C, D)\nE = point(8, 2, etiquette=\"bas-gauche\")\nF = point({{eval:8+(4)+c}}, {{eval:2+(1)}}, etiquette=\"haut-droite\")\nvecteur(E, F)\n```\n\nCoche **tous** les parallélogrammes.\n\n```choix\nplusieurs: oui\n- $ABDC$\n- $ABFE$\n- $ABCD$\n- $ABEF$\n- $CDEF$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Quadrilatère croisé",
+							"message": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+						},
+						{
+							"answer": "3",
+							"label": "Quadrilatère croisé",
+							"message": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+						},
+						{
+							"answer": "4",
+							"label": "Quadrilatère croisé",
+							"message": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une flèche et son image sont les côtés opposés d'un parallélogramme.",
+					"On fait le tour sans croiser les côtés : $ABDC$ et $ABFE$ sont des parallélogrammes."
+				]
+			},
+			"hint": "Suis les lettres avec le doigt : si les côtés se croisent, ce n'est pas un parallélogramme."
+		},
+		{
+			"statement": "La translation qui transforme $M$ en $N$ transforme aussi $P$ en $Q$, et $R$ en $S$.\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 11\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Trois flèches égales, de M à N, de P à Q et de R à S.\n---\nM = point(2, 8, etiquette=\"bas-gauche\")\nN = point({{eval:2+(4)+c}}, {{eval:8+(1)}}, etiquette=\"haut-droite\")\nvecteur(M, N)\nP = point(1, 4, etiquette=\"bas-gauche\")\nQ = point({{eval:1+(4)+c}}, {{eval:4+(1)}}, etiquette=\"haut-droite\")\nvecteur(P, Q)\nR = point(7, 1, etiquette=\"bas-gauche\")\nS = point({{eval:7+(4)+c}}, {{eval:1+(1)}}, etiquette=\"haut-droite\")\nvecteur(R, S)\n```\n\nCoche **tous** les parallélogrammes.\n\n```choix\nplusieurs: oui\n- $MNQP$\n- $RSQP$\n- $MNPQ$\n- $MNRS$\n- $PQRS$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Quadrilatère croisé",
+							"message": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+						},
+						{
+							"answer": "3",
+							"label": "Quadrilatère croisé",
+							"message": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+						},
+						{
+							"answer": "4",
+							"label": "Quadrilatère croisé",
+							"message": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une flèche et son image sont les côtés opposés d'un parallélogramme.",
+					"On fait le tour sans croiser les côtés : $MNQP$ et $RSQP$ sont des parallélogrammes."
+				]
+			},
+			"hint": "Suis les lettres avec le doigt : si les côtés se croisent, ce n'est pas un parallélogramme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quadrilatère croisé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+			}
+		},
+		{
+			"description": "Quadrilatère croisé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+			}
+		},
+		{
+			"description": "Quadrilatère croisé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quadrilatère croisé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+			}
+		},
+		{
+			"description": "Quadrilatère croisé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+			}
+		},
+		{
+			"description": "Quadrilatère croisé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Suis les lettres dans l'ordre : ce quadrilatère est croisé."
+			}
+		}
+	]
+}

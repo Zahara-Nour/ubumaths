@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Construire l'image d'un point par une translation : cas 2",
+	"description": "Sur papier uni, au compas.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(1, 6, etiquette=\"bas-gauche\")\nB = point(4, 7, etiquette=\"haut-droite\")\nM = point(5, 2, etiquette=\"bas-gauche\")\nvecteur(A, B)\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$ABM'M$ doit être un parallélogramme : ses côtés opposés ont la même longueur.",
+					"Avec le compas, on reporte la longueur $AB$ à partir de $M$, puis la longueur $AM$ à partir de $B$.",
+					"Les deux arcs se coupent en deux points : $M'$ est celui pour lequel $ABM'M$ n'est pas croisé."
+				]
+			},
+			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
+		},
+		{
+			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(2, 2, etiquette=\"haut-gauche\")\nB = point(6, 1, etiquette=\"bas-droite\")\nM = point(4, 5, etiquette=\"haut-gauche\")\nvecteur(A, B)\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$ABM'M$ doit être un parallélogramme : ses côtés opposés ont la même longueur.",
+					"Avec le compas, on reporte la longueur $AB$ à partir de $M$, puis la longueur $AM$ à partir de $B$.",
+					"Les deux arcs se coupent en deux points : $M'$ est celui pour lequel $ABM'M$ n'est pas croisé."
+				]
+			},
+			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
+		},
+		{
+			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(10, 2, etiquette=\"bas-droite\")\nB = point(6, 3, etiquette=\"haut-gauche\")\nM = point(9, 5, etiquette=\"haut-droite\")\nvecteur(A, B)\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$ABM'M$ doit être un parallélogramme : ses côtés opposés ont la même longueur.",
+					"Avec le compas, on reporte la longueur $AB$ à partir de $M$, puis la longueur $AM$ à partir de $B$.",
+					"Les deux arcs se coupent en deux points : $M'$ est celui pour lequel $ABM'M$ n'est pas croisé."
+				]
+			},
+			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
+		},
+		{
+			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(2, 7, etiquette=\"haut-gauche\")\nB = point(3, 3, etiquette=\"bas-droite\")\nM = point(7, 6, etiquette=\"bas-gauche\")\nvecteur(A, B)\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$ABM'M$ doit être un parallélogramme : ses côtés opposés ont la même longueur.",
+					"Avec le compas, on reporte la longueur $AB$ à partir de $M$, puis la longueur $AM$ à partir de $B$.",
+					"Les deux arcs se coupent en deux points : $M'$ est celui pour lequel $ABM'M$ n'est pas croisé."
+				]
+			},
+			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["report(5;2;1;6;4;7)|report(4;7;1;6;5;2)|point(8;3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quadrilatère croisé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["report(5;2;1;6;4;7)|report(4;7;1;6;5;2)|point(1.846;1.769)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens contraire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["point(2;1)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["report(4;5;2;2;6;1)|report(6;1;2;2;4;5)|point(8;4)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quadrilatère croisé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["report(4;5;2;2;6;1)|report(6;1;2;2;4;5)|point(2.4;1.2)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens contraire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["point(0;6)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["report(9;5;10;2;6;3)|report(6;3;10;2;9;5)|point(5;6)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quadrilatère croisé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["report(9;5;10;2;6;3)|report(6;3;10;2;9;5)|point(8.385;0.923)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens contraire",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["point(13;4)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["report(7;6;2;7;3;3)|report(3;3;2;7;7;6)|point(8;2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quadrilatère croisé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["report(7;6;2;7;3;3)|report(3;3;2;7;7;6)|point(3.44;8.08)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens contraire",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["point(6;10)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
