@@ -1,0 +1,327 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": null
+	},
+	"title": "Résoudre un problème de longueurs à l'aide d'une équation (3e)",
+	"description": "Figures de même périmètre ; carré agrandi.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un carré et un triangle équilatéral ont le même périmètre. Un côté du triangle mesure ${{a}}$ centimètres de plus qu'un côté du carré.\n\nUn côté du carré mesure $?$ centimètres.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(3*a) - (a) != 0",
+				"(3*a) - (4*a) != 0",
+				"(3*a) - (12*a) != 0",
+				"(a) - (4*a) != 0",
+				"(a) - (12*a) != 0",
+				"(4*a) - (12*a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*a;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a;d}}",
+							"label": "Parenthèse oubliée",
+							"message": "Les trois côtés du triangle sont plus longs : l'écart compte trois fois."
+						},
+						{
+							"answer": "{{eval:4*a;d}}",
+							"label": "Côté du triangle",
+							"message": "C'est le côté du triangle : on demande celui du carré."
+						},
+						{
+							"answer": "{{eval:12*a;d}}",
+							"label": "Périmètre",
+							"message": "C'est le périmètre des deux figures : on demande un côté du carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ un côté du carré. Un côté du triangle mesure $x+{{a}}$",
+					"Les périmètres sont égaux : $4x=3(x+{{a}})$",
+					"$4x=3x+{{eval:3*a}}$, donc $x={{eval:3*a}}$"
+				]
+			},
+			"hint": "Appelle $x$ la longueur cherchée, écris les autres longueurs avec $x$, puis traduis la phrase par une égalité."
+		},
+		{
+			"statement": "Un rectangle a le même périmètre qu'un carré de côté ${{c}}$ centimètres. La longueur du rectangle mesure ${{a}}$ centimètres de plus que sa largeur.\n\nLa largeur du rectangle mesure $?$ centimètres.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|6|8|10"
+				},
+				{
+					"name": "c",
+					"expression": "10..25"
+				}
+			],
+			"conditions": [
+				"(c-a/2) - ((4*c-a)/2) != 0",
+				"(c-a/2) - (c+a/2) != 0",
+				"(c-a/2) - (c-a) != 0",
+				"((4*c-a)/2) - (c+a/2) != 0",
+				"((4*c-a)/2) - (c-a) != 0",
+				"(c+a/2) - (c-a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c-a/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(4*c-a)/2;d}}",
+							"label": "Demi-périmètre compté comme périmètre",
+							"message": "Le périmètre compte deux largeurs et deux longueurs."
+						},
+						{
+							"answer": "{{eval:c+a/2;d}}",
+							"label": "Longueur",
+							"message": "C'est la longueur du rectangle : on demande sa largeur."
+						},
+						{
+							"answer": "{{eval:c-a;d}}",
+							"label": "Écart retiré au côté du carré",
+							"message": "La largeur est plus petite que le côté du carré, mais la longueur est plus grande : écris l'égalité des périmètres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ la largeur. La longueur mesure $x+{{a}}$",
+					"Les périmètres sont égaux : $2x+2(x+{{a}})=4\\times{{c}}$",
+					"$4x+{{eval:2*a}}={{eval:4*c}}$, donc $4x={{eval:4*c-2*a}}$",
+					"$x={{eval:c-a/2}}$"
+				]
+			},
+			"hint": "Appelle $x$ la longueur cherchée, écris les autres longueurs avec $x$, puis traduis la phrase par une égalité."
+		},
+		{
+			"statement": "Quand on augmente de ${{a}}$ centimètres les côtés d'un carré, son aire augmente de ${{d}}$ centimètres carrés.\n\nAu départ, un côté du carré mesure $?$ centimètres.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "x0",
+					"expression": "3..12"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*a*x0+a^2"
+				}
+			],
+			"conditions": [
+				"(x0) - (d/(2*a)) != 0",
+				"(x0) - ((d-a^2)/a) != 0",
+				"(x0) - (x0+a) != 0",
+				"(d/(2*a)) - ((d-a^2)/a) != 0",
+				"(d/(2*a)) - (x0+a) != 0",
+				"((d-a^2)/a) - (x0+a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d/(2*a);d}}",
+							"label": "Carré de l'augmentation oublié",
+							"message": "En développant le carré de la somme, il y a trois termes : le carré de l'augmentation compte aussi."
+						},
+						{
+							"answer": "{{eval:(d-a^2)/a;d}}",
+							"label": "Double produit oublié",
+							"message": "En développant le carré de la somme, le terme en $x$ est un double produit."
+						},
+						{
+							"answer": "{{eval:x0+a;d}}",
+							"label": "Côté après agrandissement",
+							"message": "C'est le côté du grand carré : on demande celui de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le côté de départ. L'aire passe de $x^2$ à $(x+{{a}})^2$",
+					"$(x+{{a}})^2=x^2+{{d}}$",
+					"On développe : $x^2+{{eval:2*a}}x+{{eval:a^2}}=x^2+{{d}}$",
+					"${{eval:2*a}}x={{eval:d-a^2}}$, donc $x={{x0}}$"
+				]
+			},
+			"hint": "Appelle $x$ la longueur cherchée, écris les autres longueurs avec $x$, puis traduis la phrase par une égalité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèse oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois côtés du triangle sont plus longs : l'écart compte trois fois."
+			}
+		},
+		{
+			"description": "Côté du triangle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le côté du triangle : on demande celui du carré."
+			}
+		},
+		{
+			"description": "Périmètre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre des deux figures : on demande un côté du carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "12"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-périmètre compté comme périmètre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "12"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre compte deux largeurs et deux longueurs."
+			}
+		},
+		{
+			"description": "Longueur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "12"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du rectangle : on demande sa largeur."
+			}
+		},
+		{
+			"description": "Écart retiré au côté du carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "12"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La largeur est plus petite que le côté du carré, mais la longueur est plus grande : écris l'égalité des périmètres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"x0": "7",
+				"d": "51"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré de l'augmentation oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"x0": "7",
+				"d": "51"
+			},
+			"answers": ["8.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En développant le carré de la somme, il y a trois termes : le carré de l'augmentation compte aussi."
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"x0": "7",
+				"d": "51"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En développant le carré de la somme, le terme en $x$ est un double produit."
+			}
+		},
+		{
+			"description": "Côté après agrandissement",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"x0": "7",
+				"d": "51"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le côté du grand carré : on demande celui de départ."
+			}
+		}
+	]
+}

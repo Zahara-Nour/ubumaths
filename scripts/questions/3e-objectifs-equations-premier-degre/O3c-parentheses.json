@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": null
+	},
+	"title": "Résoudre une équation du type ax + b = cx + d : cas 3 (3e)",
+	"description": "Une parenthèse à développer d'abord.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}(x{{b;+}})=x{{d;+}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..8;±"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a-1)*k+a*b"
+				}
+			],
+			"conditions": [
+				"((d-a*b)/(a-1)) - ((d-b)/(a-1)) != 0",
+				"((d-a*b)/(a-1)) - ((d+a*b)/(a-1)) != 0",
+				"((d-a*b)/(a-1)) - (d-a*b) != 0",
+				"((d-b)/(a-1)) - ((d+a*b)/(a-1)) != 0",
+				"((d-b)/(a-1)) - (d-a*b) != 0",
+				"((d+a*b)/(a-1)) - (d-a*b) != 0",
+				"d != 0",
+				"abs(d) <= 30"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(d-a*b)/(a-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d-b)/(a-1)}}",
+							"label": "Parenthèse mal développée",
+							"message": "Le nombre placé devant la parenthèse multiplie les deux termes de la parenthèse."
+						},
+						{
+							"answer": "{{eval:(d+a*b)/(a-1)}}",
+							"label": "Signe du nombre déplacé",
+							"message": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+						},
+						{
+							"answer": "{{eval:d-a*b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : ${{a}}x{{eval:a*b;+}}=x{{d;+}}$",
+					"On regroupe les termes en $x$ à gauche et les nombres à droite.",
+					"${{a}}x-x={{d}}{{eval:-a*b;+}}$",
+					"${{eval:a-1}}x={{eval:d-a*b}}$",
+					"On divise les deux membres par ${{eval:a-1}}$",
+					"$x=\\dfrac{ {{eval:d-a*b}} }{ {{eval:a-1}} }={{eval:(d-a*b)/(a-1)}}$"
+				]
+			},
+			"hint": "Développe d'abord la parenthèse, puis regroupe les termes en $x$ dans un membre."
+		},
+		{
+			"statement": "$${{a}}(x{{b;+}})={{c}}x{{d;+}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..8"
+				},
+				{
+					"name": "k",
+					"expression": "2..8;±"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a-c)*k+a*b"
+				}
+			],
+			"conditions": [
+				"((d-a*b)/(a-c)) - ((d-b)/(a-c)) != 0",
+				"((d-a*b)/(a-c)) - ((d+a*b)/(a-c)) != 0",
+				"((d-a*b)/(a-c)) - (d-a*b) != 0",
+				"((d-b)/(a-c)) - ((d+a*b)/(a-c)) != 0",
+				"((d-b)/(a-c)) - (d-a*b) != 0",
+				"((d+a*b)/(a-c)) - (d-a*b) != 0",
+				"d != 0",
+				"abs(d) <= 30",
+				"abs(a-c) >= 2"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(d-a*b)/(a-c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d-b)/(a-c)}}",
+							"label": "Parenthèse mal développée",
+							"message": "Le nombre placé devant la parenthèse multiplie les deux termes de la parenthèse."
+						},
+						{
+							"answer": "{{eval:(d+a*b)/(a-c)}}",
+							"label": "Signe du nombre déplacé",
+							"message": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+						},
+						{
+							"answer": "{{eval:d-a*b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : ${{a}}x{{eval:a*b;+}}={{c}}x{{d;+}}$",
+					"On regroupe les termes en $x$ à gauche et les nombres à droite.",
+					"${{a}}x-{{c}}x={{d}}{{eval:-a*b;+}}$",
+					"${{eval:a-c}}x={{eval:d-a*b}}$",
+					"On divise les deux membres par ${{eval:a-c}}$",
+					"$x=\\dfrac{ {{eval:d-a*b}} }{ {{eval:a-c}} }={{eval:(d-a*b)/(a-c)}}$"
+				]
+			},
+			"hint": "Développe d'abord la parenthèse, puis regroupe les termes en $x$ dans un membre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"k": "5",
+				"d": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèse mal développée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"k": "5",
+				"d": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre placé devant la parenthèse multiplie les deux termes de la parenthèse."
+			}
+		},
+		{
+			"description": "Signe du nombre déplacé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"k": "5",
+				"d": "4"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"k": "5",
+				"d": "4"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"k": "-4",
+				"d": "2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèse mal développée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"k": "-4",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre placé devant la parenthèse multiplie les deux termes de la parenthèse."
+			}
+		},
+		{
+			"description": "Signe du nombre déplacé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"k": "-4",
+				"d": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui change de membre doit changer de signe : on fait la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"k": "-4",
+				"d": "2"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$"
+			}
+		}
+	]
+}

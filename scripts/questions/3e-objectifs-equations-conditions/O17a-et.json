@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > instructions conditionnelles",
+		"point": "3-048"
+	},
+	"title": "Écrire un programme avec une condition composée : cas 1",
+	"description": "Condition avec « et ».",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Écris un programme qui affiche $1$ si le nombre choisi est un multiple de ${{m}}$ **et** est strictement plus petit que ${{s}}$ et qui affiche $0$ sinon.\n\n```calcul\nniveau: 3e\nattendu: si reste de nombre par {{m}} = 0 et nombre < {{s}} alors [ afficher 1 ] sinon [ afficher 0 ]\nessais: {{eval:s-m}} ; {{eval:s-1}} ; {{s}} ; {{eval:s+m}} ; {{eval:s+1}}\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3|4|5|6"
+				},
+				{
+					"name": "k",
+					"expression": "4..9"
+				},
+				{
+					"name": "s",
+					"expression": "eval:m*k"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Multiple de ${{m}}$ : le reste de la division de **nombre** par ${{m}}$ est égal à $0$",
+					"Les deux parties doivent être vraies en même temps : on les relie par **et**",
+					"Alors on affiche $1$, sinon on affiche $0$"
+				]
+			},
+			"hint": "Écris d'abord les deux parties de la condition. Doivent-elles être vraies toutes les deux, ou une seule suffit-elle ?"
+		},
+		{
+			"statement": "Un cinéma propose un tarif réduit aux personnes qui ont **strictement plus** de ${{p}}$ ans et **strictement moins** de ${{q}}$ ans. Le nombre choisi est l'âge d'une personne.\n\nÉcris un programme qui affiche ${{r}}$ (le tarif réduit) ou ${{t}}$ (le tarif normal).\n\n```calcul\nniveau: 3e\nattendu: si nombre > {{p}} et nombre < {{q}} alors [ afficher {{r}} ] sinon [ afficher {{t}} ]\nessais: {{eval:p-1}} ; {{p}} ; {{eval:p+1}} ; {{eval:q-1}} ; {{q}} ; {{eval:q+1}}\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11|12|13|14"
+				},
+				{
+					"name": "q",
+					"expression": "18|21|25|26"
+				},
+				{
+					"name": "r",
+					"expression": "4..6"
+				},
+				{
+					"name": "t",
+					"expression": "8..11"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'âge doit être plus grand que ${{p}}$ et plus petit que ${{q}}$",
+					"Les deux parties doivent être vraies en même temps : on les relie par **et**",
+					"Alors on affiche ${{r}}$, sinon on affiche ${{t}}$"
+				]
+			},
+			"hint": "Écris d'abord les deux parties de la condition. Doivent-elles être vraies toutes les deux, ou une seule suffit-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "référence",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "7",
+				"s": "28"
+			},
+			"answers": [
+				"si reste de nombre par 4 = 0 et nombre < 28 alors [ afficher 1 ] sinon [ afficher 0 ]"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "parties échangées",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "7",
+				"s": "28"
+			},
+			"answers": [
+				"si nombre < 28 et reste de nombre par 4 = 0 alors [ afficher 1 ] sinon [ afficher 0 ]"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ou au lieu de et",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "7",
+				"s": "28"
+			},
+			"answers": [
+				"si reste de nombre par 4 = 0 ou nombre < 28 alors [ afficher 1 ] sinon [ afficher 0 ]"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "inégalité large",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "7",
+				"s": "28"
+			},
+			"answers": [
+				"si reste de nombre par 4 = 0 et nombre ≤ 28 alors [ afficher 1 ] sinon [ afficher 0 ]"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "affichages échangés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "7",
+				"s": "28"
+			},
+			"answers": [
+				"si reste de nombre par 4 = 0 et nombre < 28 alors [ afficher 0 ] sinon [ afficher 1 ]"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "référence",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"q": "18",
+				"r": "5",
+				"t": "9"
+			},
+			"answers": ["si nombre > 12 et nombre < 18 alors [ afficher 5 ] sinon [ afficher 9 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ou au lieu de et",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"q": "18",
+				"r": "5",
+				"t": "9"
+			},
+			"answers": ["si nombre > 12 ou nombre < 18 alors [ afficher 5 ] sinon [ afficher 9 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "inégalités larges",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"q": "18",
+				"r": "5",
+				"t": "9"
+			},
+			"answers": ["si nombre ≥ 12 et nombre ≤ 18 alors [ afficher 5 ] sinon [ afficher 9 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,225 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré > ax + b < c",
+		"point": "3-014"
+	},
+	"title": "Résoudre un problème à l'aide d'une inéquation : cas 1 (3e)",
+	"description": "Le plus grand entier qui convient.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une étagère supporte une masse de ${{t}}$ kilogrammes au plus. On y pose des cartons de ${{p}}$ kilogrammes chacun.\n\nOn peut poser au plus $?$ cartons.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "7..15"
+				},
+				{
+					"name": "t",
+					"expression": "80..200"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(t,p)"
+				}
+			],
+			"conditions": ["10*r > p", "10*r < 9*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(t/p)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(t/p)+1}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Avec ce nombre, on dépasse la limite."
+						},
+						{
+							"answer": "{{eval:round(10*t/p)/10;d}}",
+							"label": "Quotient décimal",
+							"message": "On compte des objets : la réponse est un nombre entier."
+						},
+						{
+							"answer": "{{eval:t-p}}",
+							"label": "Soustraction",
+							"message": "La même quantité est comptée plusieurs fois : il faut diviser, pas soustraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de cartons : ${{p}}x\\leqslant {{t}}$",
+					"$x\\leqslant \\dfrac{ {{t}} }{ {{p}} }$ avec $\\dfrac{ {{t}} }{ {{p}} }\\approx{{eval:round(10*t/p)/10;d}}$",
+					"Le plus grand nombre entier qui convient est ${{eval:floor(t/p)}}$"
+				]
+			},
+			"hint": "Appelle $x$ le nombre cherché et traduis « au plus » ou « au moins » par une inéquation. La réponse est un nombre entier."
+		},
+		{
+			"statement": "On découpe des bracelets de ${{p}}$ centimètres dans un ruban de ${{t}}$ centimètres.\n\nOn peut découper au plus $?$ bracelets.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "16..24"
+				},
+				{
+					"name": "t",
+					"expression": "150..400"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(t,p)"
+				}
+			],
+			"conditions": ["10*r > p", "10*r < 9*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(t/p)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(t/p)+1}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Avec ce nombre, on dépasse la limite."
+						},
+						{
+							"answer": "{{eval:round(10*t/p)/10;d}}",
+							"label": "Quotient décimal",
+							"message": "On compte des objets : la réponse est un nombre entier."
+						},
+						{
+							"answer": "{{eval:t-p}}",
+							"label": "Soustraction",
+							"message": "La même quantité est comptée plusieurs fois : il faut diviser, pas soustraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de bracelets : ${{p}}x\\leqslant {{t}}$",
+					"$x\\leqslant \\dfrac{ {{t}} }{ {{p}} }$ avec $\\dfrac{ {{t}} }{ {{p}} }\\approx{{eval:round(10*t/p)/10;d}}$",
+					"Le plus grand nombre entier qui convient est ${{eval:floor(t/p)}}$"
+				]
+			},
+			"hint": "Appelle $x$ le nombre cherché et traduis « au plus » ou « au moins » par une inéquation. La réponse est un nombre entier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"t": "100",
+				"r": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"t": "100",
+				"r": "4"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce nombre, on dépasse la limite."
+			}
+		},
+		{
+			"description": "Quotient décimal",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"t": "100",
+				"r": "4"
+			},
+			"answers": ["8.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des objets : la réponse est un nombre entier."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"t": "100",
+				"r": "4"
+			},
+			"answers": ["88"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La même quantité est comptée plusieurs fois : il faut diviser, pas soustraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "18",
+				"t": "250",
+				"r": "16"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "18",
+				"t": "250",
+				"r": "16"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce nombre, on dépasse la limite."
+			}
+		},
+		{
+			"description": "Quotient décimal",
+			"variationIndex": 1,
+			"variables": {
+				"p": "18",
+				"t": "250",
+				"r": "16"
+			},
+			"answers": ["13.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des objets : la réponse est un nombre entier."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"p": "18",
+				"t": "250",
+				"r": "16"
+			},
+			"answers": ["232"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La même quantité est comptée plusieurs fois : il faut diviser, pas soustraire."
+			}
+		}
+	]
+}

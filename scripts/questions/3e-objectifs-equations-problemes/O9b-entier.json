@@ -1,0 +1,336 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "3-017"
+	},
+	"title": "Garder les solutions d'une équation qui conviennent au problème : cas 2 (3e)",
+	"description": "Une solution non entière à écarter : nombre de personnes ou d'objets.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une salle a $x$ tables de ${{a}}$ places, autant de tables de ${{b}}$ places, et ${{c}}$ places sur des bancs. Il y a ${{n}}$ places en tout.\n\nL'ensemble des valeurs possibles de $x$ est $S=?$ (Écris $\\varnothing$ s'il n'y en a aucune.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "7|8|10"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "60..150"
+				}
+			],
+			"conditions": ["mod(n-c,a+b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(n-c)/(a+b)}} \\}",
+							"label": "Solution non entière gardée",
+							"message": "On compte des objets ou des personnes : ce nombre doit être entier."
+						},
+						{
+							"answer": "\\{ {{eval:floor((n-c)/(a+b))}} \\}",
+							"label": "Solution arrondie",
+							"message": "Un nombre arrondi n'est plus solution de l'équation."
+						},
+						{
+							"answer": "\\{ {{eval:floor((n-c)/(a+b))+1}} \\}",
+							"label": "Solution arrondie",
+							"message": "Un nombre arrondi n'est plus solution de l'équation."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On traduit la situation : ${{a}}x+{{b}}x+{{c}}={{n}}$",
+					"${{eval:a+b}}x={{eval:n-c}}$, donc $x={{eval:(n-c)/(a+b)}}$",
+					"$x$ est un nombre de tables : il doit être entier, et cette solution ne l'est pas.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Résous l'équation, puis demande-toi pour chaque solution si elle a un sens dans la situation."
+		},
+		{
+			"statement": "Une salle a $x$ tables de ${{a}}$ places, autant de tables de ${{b}}$ places, et ${{c}}$ places sur des bancs. Il y a ${{n}}$ places en tout.\n\nL'ensemble des valeurs possibles de $x$ est $S=?$ (Écris $\\varnothing$ s'il n'y en a aucune.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "7|8|10"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(a+b)*k+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:(n-c)/(a+b)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Solution écartée à tort",
+							"message": "Cette solution est un nombre entier positif : elle convient."
+						},
+						{
+							"answer": "\\{ {{eval:n-c}} \\}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le nombre de places des deux sortes de tables."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On traduit la situation : ${{a}}x+{{b}}x+{{c}}={{n}}$",
+					"${{eval:a+b}}x={{eval:n-c}}$, donc $x={{eval:(n-c)/(a+b)}}$",
+					"$x$ est un nombre de tables : cette solution est entière et positive, elle convient.",
+					"$S=\\{ {{eval:(n-c)/(a+b)}} \\}$"
+				]
+			},
+			"hint": "Résous l'équation, puis demande-toi pour chaque solution si elle a un sens dans la situation."
+		},
+		{
+			"statement": "Un groupe compte $x$ élèves. Un calcul a montré que $x$ est solution de cette équation.\n\n$$(x-{{p}})(2x-{{r}})=0$$\n\nL'ensemble des valeurs possibles de $x$ est $S=?$ (Écris $\\varnothing$ s'il n'y en a aucune.)",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "12..30"
+				},
+				{
+					"name": "m",
+					"expression": "8..30"
+				},
+				{
+					"name": "r",
+					"expression": "eval:2*m+1"
+				}
+			],
+			"conditions": ["r != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{p}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{p}} ; {{eval:r/2}} \\}",
+							"label": "Solution non entière gardée",
+							"message": "On compte des objets ou des personnes : ce nombre doit être entier."
+						},
+						{
+							"answer": "\\{ {{eval:r/2}} \\}",
+							"label": "Mauvaise solution gardée",
+							"message": "On compte des objets ou des personnes : ce nombre doit être entier."
+						},
+						{
+							"answer": "\\{ {{p}} ; {{r}} \\}",
+							"label": "Division oubliée",
+							"message": "Dans le second facteur, il reste à diviser par le nombre qui multiplie $x$"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions de l'équation sont ${{p}}$ et ${{eval:r/2}}$",
+					"$x$ est un nombre d'élèves : il doit être entier, donc ${{eval:r/2}}$ ne convient pas.",
+					"$S=\\{ {{p}} \\}$"
+				]
+			},
+			"hint": "Résous l'équation, puis demande-toi pour chaque solution si elle a un sens dans la situation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"c": "5",
+				"n": "100"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution non entière gardée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"c": "5",
+				"n": "100"
+			},
+			"answers": ["\\{ \\frac{95}{12} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des objets ou des personnes : ce nombre doit être entier."
+			}
+		},
+		{
+			"description": "Solution arrondie",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"c": "5",
+				"n": "100"
+			},
+			"answers": ["\\{ 7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre arrondi n'est plus solution de l'équation."
+			}
+		},
+		{
+			"description": "Solution arrondie",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"c": "5",
+				"n": "100"
+			},
+			"answers": ["\\{ 8 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre arrondi n'est plus solution de l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"c": "5",
+				"k": "6",
+				"n": "77"
+			},
+			"answers": ["\\{ 6 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution écartée à tort",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"c": "5",
+				"k": "6",
+				"n": "77"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette solution est un nombre entier positif : elle convient."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"c": "5",
+				"k": "6",
+				"n": "77"
+			},
+			"answers": ["\\{ 72 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre de places des deux sortes de tables."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "24",
+				"m": "17",
+				"r": "35"
+			},
+			"answers": ["\\{ 24 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution non entière gardée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "24",
+				"m": "17",
+				"r": "35"
+			},
+			"answers": ["\\{ 24 ; \\frac{35}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des objets ou des personnes : ce nombre doit être entier."
+			}
+		},
+		{
+			"description": "Mauvaise solution gardée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "24",
+				"m": "17",
+				"r": "35"
+			},
+			"answers": ["\\{ \\frac{35}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte des objets ou des personnes : ce nombre doit être entier."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "24",
+				"m": "17",
+				"r": "35"
+			},
+			"answers": ["\\{ 24 ; 35 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le second facteur, il reste à diviser par le nombre qui multiplie $x$"
+			}
+		}
+	]
+}
