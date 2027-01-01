@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (20 objectifs) ; étape 2 : groupes 1 à 3 validés (10, 5 et 10 modèles à créer), groupe 4 proposé.
-- **Prochaine action** : réponse de David sur le groupe 4, puis l'étape 3 : écrire les modèles, un dossier par groupe.
-- **En attente de David** : la validation des paquets, groupe par groupe.
+- **État** : étape 1 validée (20 objectifs) ; étape 2 : les quatre groupes validés (35 modèles à créer). Étape 3 : écriture des modèles commencée.
+- **Prochaine action** : écrire les modèles, un dossier par groupe (`scripts/questions/3e-objectifs-vecteurs-<groupe>/`), simulation, essai local.
+- **En attente de David** : rien.
 - **Pièges** : les modèles de 4e sur la translation (`e7ef2835`, `0150ef82`…) n'ont pas le niveau 3e ; `1191f8d2`, `d157dfb2`,
   `787cc937`, `ff3bd841`, `fd7b5085`, `c30aba98` servent aussi au chapitre de 2de : ne pas les modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-vecteurs`, branche `feat/objectifs-3e-vecteurs`.
@@ -152,7 +152,7 @@ Le vecteur nul est dans `ff3bd841` (AB = 0) ; il revient au groupe 3.
 `f824c16e` : un de ses messages d'erreur dit « remplace « enlever un vecteur » par « ajouter son opposé » » ; il ne sort que si l'élève répond « on ne peut pas
 simplifier ».
 
-**Résoudre un problème avec des translations ou des vecteurs : proposé le 2027-01-01, à valider.** 10 modèles à créer.
+**Résoudre un problème avec des translations ou des vecteurs : validé par David le 2027-01-01.** 10 modèles à créer.
 
 16. Trouver l'image d'un motif dans une frise ou un pavage
     - M'entraîner : `c8306505`, `0b5e8250`, O16a.
