@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2027-01-01._
 
-- **État** : chapitre relevé en prod, liste de 18 objectifs validée par David (2027-01-01) ; paquets du groupe 1 proposés.
-- **Prochaine action** : groupe 1 validé → le noter, puis proposer les paquets du groupe 2 (la droite).
-- **En attente de David** : la validation des paquets du groupe 1.
+- **État** : chapitre relevé en prod, liste de 18 objectifs validée par David (2027-01-01) ; paquets du groupe 1 validés, groupe 2 proposé.
+- **Prochaine action** : groupe 2 validé → le noter, puis proposer les paquets du groupe 3 (proportionnalité).
+- **En attente de David** : la validation des paquets du groupe 2.
 - **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
   (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires`.
@@ -66,7 +66,7 @@ Les 10 points sont couverts. Laissés de côté : retrouver la quantité de dép
 
 E = « M'entraîner », T = « Me tester ».
 
-### Calculer avec une fonction linéaire — proposé le 2027-01-01, à valider
+### Calculer avec une fonction linéaire — validé par David (2027-01-01)
 
 | Objectif | Modèle                                                                            | Paquets | État    |
 | -------- | --------------------------------------------------------------------------------- | ------- | ------- |
@@ -84,3 +84,24 @@ E = « M'entraîner », T = « Me tester ».
 
 Écartés : `0612be84` mélange formules, tracés et fonction constante ; `45247528` mélange quatre objectifs. Ils restent dans
 la série Bilan. Cas 1 et cas 2 ont le même énoncé.
+
+### La droite d'une fonction linéaire — proposé le 2027-01-01, à valider
+
+| Objectif | Modèle                                                                                                         | Paquets | État    |
+| -------- | -------------------------------------------------------------------------------------------------------------- | ------- | ------- |
+| 5        | O5a : choisir tous les tracés qui représentent une fonction linéaire (dont une courbe qui passe par l'origine) | E, T    | à créer |
+| 5        | O5b : quatre droites passant par l'origine, choisir celle de f(x) = −2x (pièges : signe, coefficient inversé)  | E, T    | à créer |
+| 6        | `98c4172a` Méthode : quels points pour tracer la droite d'une fonction linéaire ? (3e)                         | E       | existe  |
+| 6        | `aa186981` Tracer la droite d'une fonction linéaire (3e)                                                       | E, T    | existe  |
+| 6        | O6a : tracer, coefficient en fraction seulement                                                                | E, T    | à créer |
+| 7        | `10d707b8` Lire le coefficient d'une fonction linéaire sur sa droite (3e)                                      | E, T    | existe  |
+| 7        | O7a : coefficient non entier, aucun point donné                                                                | E, T    | à créer |
+| 8, 9     | `f63c8200` Méthode : résoudre graphiquement avec une fonction linéaire (3e)                                    | E       | existe  |
+| 8        | `eb04ebf7` Résoudre f(x) = k sur un graphique (3e)                                                             | E, T    | existe  |
+| 8        | O8a : même question, coefficient en fraction                                                                   | E, T    | à créer |
+| 9        | `77500c81` Résoudre f(x) ⩽ k sur un graphique (3e)                                                             | E       | existe  |
+| 9        | O9a : cas 1, droite qui monte                                                                                  | E, T    | à créer |
+| 9        | O9b : cas 2, même énoncé, droite qui descend (le sens change)                                                  | E, T    | à créer |
+
+`77500c81` tire au sort droite qui monte ou qui descend : pas dans T, où les deux doivent être réussies. Il sert aussi au
+chapitre `3e-equations` (série « Graphiquement · Applications »), pris par une autre session : ne pas y toucher.
