@@ -1,0 +1,470 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Lire une droite : les fonctions affines",
+		"id": "112d8ebb-68c8-4ca2-b96a-d6f2903632fd"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [],
+	"objectifs": [
+		{
+			"content": "Reconnaître une fonction affine à partir de son expression",
+			"group_name": "L'expression d'une fonction affine",
+			"entrainer": [
+				{
+					"templateId": "0d43f797-8217-4dfe-a2be-9ee040f1ca35",
+					"modele": "Reconnaître une fonction affine"
+				},
+				{
+					"templateId": "e0be587c-c29e-4262-9c94-071cd7f0c9d3",
+					"modele": "Cocher les fonctions affines : cas 1"
+				},
+				{
+					"templateId": "6d0ea2ec-08dc-4d5b-9382-2d0674750e15",
+					"modele": "Cocher les fonctions affines : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e0be587c-c29e-4262-9c94-071cd7f0c9d3",
+					"modele": "Cocher les fonctions affines : cas 1"
+				},
+				{
+					"templateId": "6d0ea2ec-08dc-4d5b-9382-2d0674750e15",
+					"modele": "Cocher les fonctions affines : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner le coefficient directeur et l'ordonnée à l'origine à partir de l'expression",
+			"group_name": "L'expression d'une fonction affine",
+			"entrainer": [
+				{
+					"templateId": "2d29792b-f7d7-4950-90db-9530ca3b02c4",
+					"modele": "Vocabulaire des fonctions affines"
+				},
+				{
+					"templateId": "9414e0a3-073c-4cd2-89c4-0d769fe60825",
+					"modele": "Lire les coefficients d'une fonction affine sur son expression"
+				},
+				{
+					"templateId": "e51af5ac-decd-4f60-8671-0afb9916a764",
+					"modele": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 1"
+				},
+				{
+					"templateId": "78b0cbc1-85a7-4dc6-8686-f8b849ddee4a",
+					"modele": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 2"
+				},
+				{
+					"templateId": "df5a7817-b44e-4ee5-b0e9-64ab01cd6c6d",
+					"modele": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e51af5ac-decd-4f60-8671-0afb9916a764",
+					"modele": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 1"
+				},
+				{
+					"templateId": "78b0cbc1-85a7-4dc6-8686-f8b849ddee4a",
+					"modele": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 2"
+				},
+				{
+					"templateId": "df5a7817-b44e-4ee5-b0e9-64ab01cd6c6d",
+					"modele": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une image par une fonction affine",
+			"group_name": "L'expression d'une fonction affine",
+			"entrainer": [
+				{
+					"templateId": "15ddcc75-6c66-4ad1-a9e9-cd843241d006",
+					"modele": "Déterminer une image par une fonction affine"
+				},
+				{
+					"templateId": "3a5e4e20-e12b-45e7-921f-20459e2f8ca4",
+					"modele": "Calculer une image : formule du premier degré"
+				},
+				{
+					"templateId": "f76c9135-dca9-460a-9ae5-429e4d776c3c",
+					"modele": "Calculer une image par une fonction affine : coefficient en fraction"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3a5e4e20-e12b-45e7-921f-20459e2f8ca4",
+					"modele": "Calculer une image : formule du premier degré"
+				},
+				{
+					"templateId": "f76c9135-dca9-460a-9ae5-429e4d776c3c",
+					"modele": "Calculer une image par une fonction affine : coefficient en fraction"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'antécédent d'un nombre par une fonction affine",
+			"group_name": "L'expression d'une fonction affine",
+			"entrainer": [
+				{
+					"templateId": "c94c0a9d-e904-4c0e-9476-fc6fb3ea554e",
+					"modele": "Méthode : image ou antécédent, quel calcul ?"
+				},
+				{
+					"templateId": "f12528c8-429e-40ed-9e8f-4eceef11e15d",
+					"modele": "Calculer l'antécédent d'un nombre : fonction affine"
+				},
+				{
+					"templateId": "33ece9e8-1f99-4787-b40a-0f98e482f68b",
+					"modele": "Calculer un antécédent par une fonction affine : coefficient en fraction"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f12528c8-429e-40ed-9e8f-4eceef11e15d",
+					"modele": "Calculer l'antécédent d'un nombre : fonction affine"
+				},
+				{
+					"templateId": "33ece9e8-1f99-4787-b40a-0f98e482f68b",
+					"modele": "Calculer un antécédent par une fonction affine : coefficient en fraction"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'expression d'une fonction affine quand on connaît f(0) et une autre image",
+			"group_name": "L'expression d'une fonction affine",
+			"entrainer": [
+				{
+					"templateId": "d2ffbb4a-48e3-478b-840a-0d6407c0521d",
+					"modele": "Trouver une fonction affine avec f(0) et une autre image, étape par étape"
+				},
+				{
+					"templateId": "3aaa6acf-5221-40c9-9cb5-6ec32afa570e",
+					"modele": "Trouver une fonction affine avec f(0) et une autre image : cas 1"
+				},
+				{
+					"templateId": "85d50878-4401-4ce3-a29d-33009c1d553e",
+					"modele": "Trouver une fonction affine avec f(0) et une autre image : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3aaa6acf-5221-40c9-9cb5-6ec32afa570e",
+					"modele": "Trouver une fonction affine avec f(0) et une autre image : cas 1"
+				},
+				{
+					"templateId": "85d50878-4401-4ce3-a29d-33009c1d553e",
+					"modele": "Trouver une fonction affine avec f(0) et une autre image : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître une fonction affine à partir de sa représentation graphique",
+			"group_name": "La droite d'une fonction affine",
+			"entrainer": [
+				{
+					"templateId": "1c5bce2c-5cdd-4c36-b11e-8b222844252f",
+					"modele": "Reconnaître une fonction affine"
+				},
+				{
+					"templateId": "32111c32-ef2a-4952-8518-48eed4e17c99",
+					"modele": "Cocher les tracés qui représentent une fonction affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "32111c32-ef2a-4952-8518-48eed4e17c99",
+					"modele": "Cocher les tracés qui représentent une fonction affine"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point est sur la droite d'une fonction affine",
+			"group_name": "La droite d'une fonction affine",
+			"entrainer": [
+				{
+					"templateId": "7c66b3fa-ae52-401d-a69d-3c694ec820ba",
+					"modele": "Un point est-il sur la courbe ? Formule du premier degré"
+				},
+				{
+					"templateId": "7c07749c-c90d-4393-a087-370f518e93e6",
+					"modele": "Déterminer si un point appartient à la courbe représentative d'une fonction affine"
+				},
+				{
+					"templateId": "1d1f6d88-4542-4e1a-b1f4-ce9de1547cf3",
+					"modele": "Cocher les points de la droite d'une fonction affine : cas 1"
+				},
+				{
+					"templateId": "d5a182a0-19fc-407b-9222-6739b0f43df9",
+					"modele": "Cocher les points de la droite d'une fonction affine : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1d1f6d88-4542-4e1a-b1f4-ce9de1547cf3",
+					"modele": "Cocher les points de la droite d'une fonction affine : cas 1"
+				},
+				{
+					"templateId": "d5a182a0-19fc-407b-9222-6739b0f43df9",
+					"modele": "Cocher les points de la droite d'une fonction affine : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Tracer la droite d'une fonction affine",
+			"group_name": "La droite d'une fonction affine",
+			"entrainer": [
+				{
+					"templateId": "3b107d4d-297e-432a-81be-af9e0690a2af",
+					"modele": "Méthode : quels points pour tracer la droite d'une fonction affine ?"
+				},
+				{
+					"templateId": "b213f446-242b-4177-851a-2c50978a9f5f",
+					"modele": "Représenter graphiquement une fonction affine"
+				},
+				{
+					"templateId": "cb6ffb18-3974-495e-9f60-22ced7f53025",
+					"modele": "Tracer la droite d'une fonction affine : cas 1"
+				},
+				{
+					"templateId": "6696fe6a-2b9b-4463-803e-d74481e21818",
+					"modele": "Tracer la droite d'une fonction affine : cas 2"
+				},
+				{
+					"templateId": "9a7ecaf5-055c-4b0a-95e6-4aa8d6a4a2ab",
+					"modele": "Tracer la droite d'une fonction affine : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cb6ffb18-3974-495e-9f60-22ced7f53025",
+					"modele": "Tracer la droite d'une fonction affine : cas 1"
+				},
+				{
+					"templateId": "6696fe6a-2b9b-4463-803e-d74481e21818",
+					"modele": "Tracer la droite d'une fonction affine : cas 2"
+				},
+				{
+					"templateId": "9a7ecaf5-055c-4b0a-95e6-4aa8d6a4a2ab",
+					"modele": "Tracer la droite d'une fonction affine : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Lire l'ordonnée à l'origine sur une droite",
+			"group_name": "Lire une droite",
+			"entrainer": [
+				{
+					"templateId": "bd86ee42-a529-43fb-ae24-a3d15265f719",
+					"modele": "Méthode : lire a et b sur la droite d'une fonction affine"
+				},
+				{
+					"templateId": "c64028b0-2001-4320-a02b-5d0692089d1a",
+					"modele": "Lire l'ordonnée à l'origine"
+				},
+				{
+					"templateId": "e45985df-1326-4838-ae74-1a6c4c6c8d61",
+					"modele": "Lire l'ordonnée à l'origine : graduations différentes de 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c64028b0-2001-4320-a02b-5d0692089d1a",
+					"modele": "Lire l'ordonnée à l'origine"
+				},
+				{
+					"templateId": "e45985df-1326-4838-ae74-1a6c4c6c8d61",
+					"modele": "Lire l'ordonnée à l'origine : graduations différentes de 1"
+				}
+			]
+		},
+		{
+			"content": "Lire le coefficient directeur sur une droite",
+			"group_name": "Lire une droite",
+			"entrainer": [
+				{
+					"templateId": "bd86ee42-a529-43fb-ae24-a3d15265f719",
+					"modele": "Méthode : lire a et b sur la droite d'une fonction affine"
+				},
+				{
+					"templateId": "0d0e88f5-3825-418f-b12b-d6e541fbecba",
+					"modele": "Lire un coefficient directeur entier"
+				},
+				{
+					"templateId": "b9771108-fe6a-4f37-8b49-671b5627f5d3",
+					"modele": "Lire un coefficient directeur fractionnaire"
+				},
+				{
+					"templateId": "09b47020-8588-432c-b7b5-5d619d4d2dfa",
+					"modele": "Lire le coefficient directeur : graduations différentes de 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0d0e88f5-3825-418f-b12b-d6e541fbecba",
+					"modele": "Lire un coefficient directeur entier"
+				},
+				{
+					"templateId": "b9771108-fe6a-4f37-8b49-671b5627f5d3",
+					"modele": "Lire un coefficient directeur fractionnaire"
+				},
+				{
+					"templateId": "09b47020-8588-432c-b7b5-5d619d4d2dfa",
+					"modele": "Lire le coefficient directeur : graduations différentes de 1"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'expression d'une fonction affine à partir de sa droite",
+			"group_name": "Lire une droite",
+			"entrainer": [
+				{
+					"templateId": "51a8db37-292e-4e12-8688-a71cddecc576",
+					"modele": "Lire l'expression d'une fonction affine sur sa droite"
+				},
+				{
+					"templateId": "c12c649d-2b4e-4e6b-ad54-ce70a3a232f3",
+					"modele": "Trouver l'expression d'une fonction affine à partir de sa droite : coefficient entier"
+				},
+				{
+					"templateId": "e13e163a-0c54-46fe-a156-2abec1629da2",
+					"modele": "Trouver l'expression d'une fonction affine à partir de sa droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c12c649d-2b4e-4e6b-ad54-ce70a3a232f3",
+					"modele": "Trouver l'expression d'une fonction affine à partir de sa droite : coefficient entier"
+				},
+				{
+					"templateId": "e13e163a-0c54-46fe-a156-2abec1629da2",
+					"modele": "Trouver l'expression d'une fonction affine à partir de sa droite"
+				}
+			]
+		},
+		{
+			"content": "Retrouver la droite d'une fonction affine parmi plusieurs",
+			"group_name": "Lire une droite",
+			"entrainer": [
+				{
+					"templateId": "c780edd5-3a5b-4a87-aac3-2682dce6ba26",
+					"modele": "Retrouver la droite d'une fonction affine, étape par étape"
+				},
+				{
+					"templateId": "0a1b03f8-76ee-415a-8577-83f8b57f0c29",
+					"modele": "Retrouver la droite d'une fonction affine parmi quatre : cas 1"
+				},
+				{
+					"templateId": "f45ac529-7813-4ec0-bf0c-c98f63ff9c18",
+					"modele": "Retrouver la droite d'une fonction affine parmi quatre : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0a1b03f8-76ee-415a-8577-83f8b57f0c29",
+					"modele": "Retrouver la droite d'une fonction affine parmi quatre : cas 1"
+				},
+				{
+					"templateId": "f45ac529-7813-4ec0-bf0c-c98f63ff9c18",
+					"modele": "Retrouver la droite d'une fonction affine parmi quatre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Traduire une situation par une fonction affine",
+			"group_name": "Situations concrètes",
+			"entrainer": [
+				{
+					"templateId": "0b8bc905-fda6-4bec-8801-b91926edbe2c",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 1"
+				},
+				{
+					"templateId": "5896ec32-099a-4f1b-8336-b2cf24cf6901",
+					"modele": "Écrire la fonction affine qui traduit une situation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0b8bc905-fda6-4bec-8801-b91926edbe2c",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 1"
+				},
+				{
+					"templateId": "5896ec32-099a-4f1b-8336-b2cf24cf6901",
+					"modele": "Écrire la fonction affine qui traduit une situation"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème avec une fonction affine",
+			"group_name": "Situations concrètes",
+			"entrainer": [
+				{
+					"templateId": "1250978f-1852-469b-970b-365d060fb3dc",
+					"modele": "Problème : un tarif affine, image et antécédent"
+				},
+				{
+					"templateId": "2d014bcb-a938-4674-b221-33225a7ef903",
+					"modele": "Modéliser une situation par une fonction affine"
+				},
+				{
+					"templateId": "8df7498a-57b2-484f-b1cd-941206c3a6db",
+					"modele": "Problème : lire a et b sur une droite en contexte"
+				},
+				{
+					"templateId": "82ad6749-b2dd-4b0c-9e4b-4026ee88e10c",
+					"modele": "Résoudre un problème avec une fonction affine : calculer un résultat"
+				},
+				{
+					"templateId": "e8b56032-dc31-472f-adf0-2e3195dde9b0",
+					"modele": "Résoudre un problème avec une fonction affine : retrouver le nombre de départ"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8df7498a-57b2-484f-b1cd-941206c3a6db",
+					"modele": "Problème : lire a et b sur une droite en contexte"
+				},
+				{
+					"templateId": "82ad6749-b2dd-4b0c-9e4b-4026ee88e10c",
+					"modele": "Résoudre un problème avec une fonction affine : calculer un résultat"
+				},
+				{
+					"templateId": "e8b56032-dc31-472f-adf0-2e3195dde9b0",
+					"modele": "Résoudre un problème avec une fonction affine : retrouver le nombre de départ"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux tarifs",
+			"group_name": "Situations concrètes",
+			"entrainer": [
+				{
+					"templateId": "d65fe544-5d34-44ee-aa50-be49d40ae126",
+					"modele": "Problème : comparer deux tarifs"
+				},
+				{
+					"templateId": "b3bea237-6bb3-4666-8bc1-0fbac86aa6ec",
+					"modele": "Comparer deux tarifs : trouver quand ils sont égaux"
+				},
+				{
+					"templateId": "cbca8321-8d55-4462-b20f-9641790e1d6c",
+					"modele": "Comparer deux tarifs sur un graphique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d65fe544-5d34-44ee-aa50-be49d40ae126",
+					"modele": "Problème : comparer deux tarifs"
+				},
+				{
+					"templateId": "b3bea237-6bb3-4666-8bc1-0fbac86aa6ec",
+					"modele": "Comparer deux tarifs : trouver quand ils sont égaux"
+				},
+				{
+					"templateId": "cbca8321-8d55-4462-b20f-9641790e1d6c",
+					"modele": "Comparer deux tarifs sur un graphique"
+				}
+			]
+		}
+	]
+}

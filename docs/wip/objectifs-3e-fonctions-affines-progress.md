@@ -8,11 +8,11 @@ status: en cours, modèles écrits, brouillons à créer en prod
 
 ## Reprendre ici
 
-- **État** : 25 modèles neufs rangés en prod, encore en brouillon ; 3 coups de pouce en place (#4979, migrations appliquées le
-  2027-01-01). Simulation de publication verte sur les quatre dossiers.
-- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger, puis publication et étape 4 (fichier d'objectifs).
-- **En attente de David** : relire `https://www.chiph.re/dev/modeles?noeud=3~01303d39-dbe9-4183-b3bf-ed703598aec1&statut=draft`
-  (26 brouillons ; « Relier une droite à sa fonction affine », du 2026-11-14, n'est pas du lot), puis publier.
+- **État** : 25 modèles neufs rangés (#4979) et validés par David (« je valide », 2027-01-01) ; fichier des 15 objectifs généré
+  (`scripts/objectifs/chapitres/3-fonctions-affines.json`), simulé : seuls refus, les 25 brouillons pas encore publiés.
+- **Prochaine action** : après publication, resimuler, accord sur le retrait des séries, PR, puis écriture par David.
+- **En attente de David** : publier (`bash docs/wip/questions/objectifs-3e-fonctions-affines/publier.sh --publier`, depuis ce worktree).
+  Retrait proposé : 3 Applications et 2 Problèmes (`f1b57bb8`, `4a8d0a7b`, `5c873085`, `f9eab6c0`, `44601a7c`).
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines-objectifs`.
 
