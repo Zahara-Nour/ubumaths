@@ -104,7 +104,7 @@ corrections lus, du niveau de 3e).
 Écartés : `6b58ade5` ((x − c)² = k, 2de) ; `ac9579d6` (2de, mêle tout) ; `1e08c2d2` et `88362fd6` (cours, restent dans la
 série « Cours »).
 
-**Fonction carré : proposé le 2027-01-01, à valider.** 7 modèles à créer.
+**Fonction carré : validé par David le 2027-01-01.** 7 modèles à créer.
 
 6. Image d'un nombre
    - M'entraîner : les deux modèles neufs.
@@ -126,3 +126,27 @@ série « Cours »).
 
 Écartés : `7407f328` (mêle 6, 7 et 8, et sert en 2de ; reste dans le Bilan) ; `71e6890c` (2de, avec la fonction cube) ;
 `37f39db3` (2de, antécédents de x² + c) ; `30483b6a` (vrai ou faux, reste dans la série « Cours »).
+
+**Problèmes avec la racine carrée : proposé le 2027-01-01, à valider.** 10 modèles à créer.
+
+11. Choisir le calcul
+    - M'entraîner : `ec7a6b9d`, et les deux modèles neufs.
+    - Me tester, à créer, même question (« Quel calcul donne cette longueur ? ») : O11a, à partir d'une aire, carré ou
+      disque (erreurs : diviser par 4, diviser par π après la racine) ; O11b, dans un triangle rectangle, hypoténuse ou
+      côté de l'angle droit (erreurs : ajouter au lieu de soustraire, racine oubliée).
+12. Côté d'un carré, rayon d'un disque
+    - M'entraîner : `70449b92`, et les deux modèles neufs.
+    - Me tester, à créer : O12a, côté d'un carré, valeur exacte ; O12b, rayon d'un disque, arrondi au dixième.
+13. Triangle rectangle
+    - M'entraîner : `b14419e7`, `ca10d441` (4e), et les deux modèles neufs.
+    - Me tester, à créer, en situation : O13a, l'hypoténuse (diagonale d'un terrain) ; O13b, un côté de l'angle droit
+      (câble, rampe).
+14. Formule avec un carré
+    - M'entraîner et Me tester, à créer, l'inconnue est sous le carré : O14a, un coefficient (d = 5t² ; erreur : prendre la
+      racine avant de diviser) ; O14b, un quotient (distance de freinage d = v²/200 ; erreur : diviser au lieu de multiplier).
+15. Plusieurs étapes
+    - M'entraîner : `88052bb9`, `d9eb247d`, `9fa43ab4`, et les deux modèles neufs.
+    - Me tester, à créer : O15a, la racine carrée puis un calcul (aire d'un carré → longueur de la clôture) ; O15b, un
+      calcul puis la racine carrée (carré de même aire qu'un rectangle, ou d'aire triple).
+
+Sans `3` dans ses niveaux : `ca10d441` (4e).
