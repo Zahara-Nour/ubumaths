@@ -33,31 +33,6 @@
 			]
 		},
 		{
-			"id": "ee1577a7-f91d-4a91-9ddd-23af6b2108e7",
-			"title": "3e · Définition et image · Applications",
-			"series_type": "applications",
-			"notion": "fonction linéaire",
-			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
-			"group_name": "Définition et image",
-			"part_name": "Fonctions linéaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Reconnaître une fonction linéaire",
-					"templateId": "0612be84-01ce-42a3-aa33-2e2051502450",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1]
-				},
-				{
-					"modele": "Calculer une image par une fonction linéaire",
-					"templateId": "81dda1bd-cd4f-4055-9427-072d8f7f513c",
-					"quantity": 4,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "68b2e9db-94e1-46c4-84d8-0f71beb7be0f",
 			"title": "3e · Coefficient et proportionnalité · Méthodes",
 			"series_type": "methods",
@@ -76,50 +51,6 @@
 				{
 					"modele": "Méthode : antécédent par une fonction linéaire",
 					"templateId": "f1d532d5-d40f-4a59-8b74-57097035db53",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "4bfe19cf-6e52-4913-aee8-12e341a4bcb4",
-			"title": "3e · Coefficient et proportionnalité · Applications",
-			"series_type": "applications",
-			"notion": "fonction linéaire",
-			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
-			"group_name": "Coefficient et proportionnalité",
-			"part_name": "Fonctions linéaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Fonction linéaire et proportionnalité",
-					"templateId": "45247528-23f3-44cc-860e-afe643abaf2b",
-					"quantity": 5,
-					"delay": 0,
-					"variations": [0, 1, 4, 5, 6]
-				}
-			]
-		},
-		{
-			"id": "94a85b0c-234c-4162-a4c8-8dd558cc91df",
-			"title": "3e · Coefficient et proportionnalité · Problèmes",
-			"series_type": "problems",
-			"notion": "fonction linéaire",
-			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
-			"group_name": "Coefficient et proportionnalité",
-			"part_name": "Fonctions linéaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Fonction linéaire et proportionnalité",
-					"templateId": "45247528-23f3-44cc-860e-afe643abaf2b",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [2, 3]
-				},
-				{
-					"modele": "Problème : une grandeur proportionnelle, image et antécédent",
-					"templateId": "5f535e68-105c-4eae-bfa9-cc766217e8f4",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -162,49 +93,6 @@
 				{
 					"modele": "Méthode : résoudre graphiquement avec une fonction linéaire",
 					"templateId": "f63c8200-9b91-40b6-9ec9-d365c3d4dd73",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "711672a9-090e-4a29-8568-d21057ea5788",
-			"title": "3e · Représentation graphique · Applications",
-			"series_type": "applications",
-			"notion": "fonction linéaire",
-			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
-			"group_name": "Représentation graphique",
-			"part_name": "Fonctions linéaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Reconnaître une fonction linéaire",
-					"templateId": "0612be84-01ce-42a3-aa33-2e2051502450",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [2]
-				},
-				{
-					"modele": "Résoudre f(x) = k sur un graphique",
-					"templateId": "eb04ebf7-8476-4c01-8e6b-25fc488a1acb",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre f(x) ⩽ k sur un graphique",
-					"templateId": "77500c81-ffb6-4404-a096-89476d219565",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Tracer la droite d'une fonction linéaire",
-					"templateId": "aa186981-fe41-4e3d-84a9-b578c71ec350",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Lire le coefficient d'une fonction linéaire sur sa droite",
-					"templateId": "10d707b8-186c-4d0f-80f3-d42504c48444",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -327,24 +215,6 @@
 			]
 		},
 		{
-			"id": "a856a397-b403-4ee5-aae1-2b21b3b3fe7a",
-			"title": "3e · Proportionnalité et Thalès · Applications",
-			"series_type": "applications",
-			"notion": "caractérisation",
-			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
-			"group_name": "Proportionnalité et Thalès",
-			"part_name": "Proportionnalité et pourcentages",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Proportionnalité, graphique et Thalès",
-					"templateId": "19889310-745e-4dba-b236-38b3f813e71d",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "14bb5a8b-0819-4504-a51b-5748f5db2b9b",
 			"title": "3e · Pourcentages · Cours",
 			"series_type": "course",
@@ -390,70 +260,6 @@
 					"templateId": "ea1ada2e-a1b9-4112-97b3-5ab4bb10cfdf",
 					"quantity": 3,
 					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "fbad8882-49b5-4aa3-ad84-aa88ea3fefa8",
-			"title": "3e · Pourcentages · Applications",
-			"series_type": "applications",
-			"notion": "variations en pourcentage",
-			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
-			"group_name": "Pourcentages",
-			"part_name": "Proportionnalité et pourcentages",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Augmentation",
-					"templateId": "290dcf6f-02ee-4c2b-a38f-fa4e860e601c",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Diminution",
-					"templateId": "24f7a007-bb6a-42a4-b1b0-de257308b375",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Augmentation et coefficient multiplicateur",
-					"templateId": "ccb51039-cf8d-4edf-8d8e-9288e8fa11e2",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 2]
-				},
-				{
-					"modele": "Diminution et coefficient multiplicateur",
-					"templateId": "76f5f143-14c0-4181-8e8c-525aa4f99292",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 2]
-				}
-			]
-		},
-		{
-			"id": "50cfce1e-a2e1-4d41-a72e-877d0bc40752",
-			"title": "3e · Pourcentages · Problèmes",
-			"series_type": "problems",
-			"notion": "variations en pourcentage",
-			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
-			"group_name": "Pourcentages",
-			"part_name": "Proportionnalité et pourcentages",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Augmentation et coefficient multiplicateur",
-					"templateId": "ccb51039-cf8d-4edf-8d8e-9288e8fa11e2",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [3, 4]
-				},
-				{
-					"modele": "Diminution et coefficient multiplicateur",
-					"templateId": "76f5f143-14c0-4181-8e8c-525aa4f99292",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [3, 4]
 				}
 			]
 		},

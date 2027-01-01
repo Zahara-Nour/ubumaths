@@ -1,0 +1,23 @@
+81dda1bd-cd4f-4055-9427-072d8f7f513c|Calculer une image par une fonction linéaire
+f1d532d5-d40f-4a59-8b74-57097035db53|Méthode : antécédent par une fonction linéaire
+65774413-4d91-4b33-8d36-6cecf7e985a3|Méthode : trouver le coefficient d'une fonction linéaire
+98c4172a-db95-45ae-84fd-fa7568119fab|Méthode : quels points pour tracer la droite d'une fonction linéaire ?
+aa186981-fe41-4e3d-84a9-b578c71ec350|Tracer la droite d'une fonction linéaire
+10d707b8-186c-4d0f-80f3-d42504c48444|Lire le coefficient d'une fonction linéaire sur sa droite
+f63c8200-9b91-40b6-9ec9-d365c3d4dd73|Méthode : résoudre graphiquement avec une fonction linéaire
+eb04ebf7-8476-4c01-8e6b-25fc488a1acb|Résoudre f(x) = k sur un graphique
+77500c81-ffb6-4404-a096-89476d219565|Résoudre f(x) ⩽ k sur un graphique
+06df72fd-21ad-4c0e-9f3b-13dcfa03a015|Reconnaître des situations de proportionnalité
+5f535e68-105c-4eae-bfa9-cc766217e8f4|Problème : une grandeur proportionnelle, image et antécédent
+19889310-745e-4dba-b236-38b3f813e71d|Proportionnalité, graphique et Thalès
+ea1ada2e-a1b9-4112-97b3-5ab4bb10cfdf|Méthode : évolution en pourcentage, quel calcul ? (3e)
+290dcf6f-02ee-4c2b-a38f-fa4e860e601c|Augmentation
+24f7a007-bb6a-42a4-b1b0-de257308b375|Diminution
+28c649de-2571-4796-adbd-611079b1f684|Calculer une valeur après une évolution : cas 1
+a5e85466-5e8a-4c29-bdcb-b82c04e22271|Calculer une valeur après une évolution : cas 2
+08eb0cb4-96d4-46b9-85fc-5f47e9e7139a|Méthode : du taux au coefficient et du coefficient au taux
+e12e58cb-1630-4bfe-bb43-5726c325a918|Trouver le coefficient multiplicateur
+d98aa53a-2a3f-4c2f-b702-9abbc5065e6a|Trouver le coefficient multiplicateur
+2562438e-4ad7-4c95-b9a4-0b3534ceaed0|Trouver le pourcentage d'augmentation
+e05bb79b-f304-4bab-a856-ee73b5a20e6a|Trouver le pourcentage de diminution
+348422f6-3aa2-4192-bed6-2d6b59f64e90|Méthode : calculer une évolution avec le coefficient
