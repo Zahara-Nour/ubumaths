@@ -12,7 +12,7 @@ _Mis à jour le 2027-01-01._
 
 - **État** : relevé en prod fait ; liste de 17 objectifs validée par David le 2027-01-01.
 - **Prochaine action** : proposer les paquets groupe par groupe (étape 2), une validation par groupe.
-- **En attente de David** : rien pour l'instant.
+- **En attente de David** : valider les paquets du groupe « Équations du premier degré ».
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
@@ -66,3 +66,22 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 - Sans point relié : 2 (automatisme du BO de 3e) ; 3, 7, 8 (acquis de 4e, nécessaires pour les problèmes).
 - Laissés à d'autres chapitres : x² = a (« Résoudre x² = a »), f(x) = 6 et f(x) ⩽ 6 sur un graphique (« Les fonctions
   linéaires »), boucle conditionnelle (« Résoudre x² = a »).
+
+## Étape 2 : les deux paquets de chaque objectif
+
+Aucun modèle publié n'est découpé ni modifié : les « Me tester » neufs se créent à côté. (vN = variation N, à partir de 0)
+
+**Équations du premier degré : proposé le 2027-01-01, à valider.** 5 modèles à créer, 1 modèle de 2de repris.
+
+1. Dire si un nombre est solution
+   - M'entraîner : `fd20acd6` (calculer les deux membres, puis conclure), `20d08525` (4e, une solution parmi quatre nombres).
+   - Me tester, rien à créer : `ee013e42` (2de), cocher les solutions d'une équation avec x² ; une ou deux sont justes.
+2. Équation comme 3x + 5 = 11
+   - M'entraîner : `53834a24` (4e, nombres positifs), `c81c5852` (4e, tous signes, quotients).
+   - Me tester, à créer : 3x − 5 = 11, solution entière ou en fraction ; 7 − 2x = 15, un − devant x.
+3. Équation comme 5x + 2 = 3x − 8
+   - M'entraîner : `8c173562` (4e, que des +), `779ee55a` (4e, tous signes, puis parenthèses).
+   - Me tester, à créer : 5x + 2 = 3x − 8 ; 2x − 3 = 7 − 4x, les x de signes contraires ; 3(x − 2) = x + 5, parenthèses.
+
+Dans aucun paquet : `dcf060e6`, `e32c95b0` (ax + b = 0, couvert par `c81c5852`), `06360e4d`, `834c734f` et les autres modèles de
+2de (solution à écrire sous la forme S = {…}, ou équations sans solution).
