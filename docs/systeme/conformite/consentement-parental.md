@@ -355,6 +355,9 @@ Migration `20261014110000_lecture_seule_garde_base` :
 - `i_have_full_access()` — la même règle pour le compte connecté lui-même, utilisable dans une policy.
   Elle ferme les parties d'un tournoi de démineur, donc son classement (migration `20261228060220`, test
   `tests/integration/classement-tournois-consentement.test.ts`).
+- Trigger `guard_author_is_caller_trg`, sur les mêmes tables et **avant** lui (ordre alphabétique) : une
+  ligne écrite en direct au nom d'un autre est refusée, toujours par le même message. Une table qui
+  reçoit la garde de lecture seule doit recevoir celle-ci (test `marche-ecole-auteur`).
 - Trigger `guard_read_only_author_trg` (BEFORE INSERT, fonction `guard_read_only_author`) sur 11
   tables. Il regarde l'**auteur** de la ligne et lève `42501` « Consentement parental requis » :
   `messages`, `private_messages`, `marketplace_chat_messages` (`sender_id`) ;

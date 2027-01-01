@@ -898,3 +898,24 @@ Choisie par David le 2026-12-31 dans la liste du relevé #4362.
   dans le `href` et dans les données envoyées au navigateur (`launchHref`). Liens remplacés par une
   adresse courte : 214 → 112 Ko, **33 → 18 Ko compressés**.
 - Une vingtaine de modules JS se chargent après le premier affichage, sans le retarder.
+
+### Piste 6 — décision et phase 0 (2026-12-31)
+
+**Tranché par David le 2026-12-31** (« je valide », après mes recommandations) : chaque série de
+« Mon cours » reçoit une adresse propre au cours, `/cours/<jeton>/serie/<id de la série>` ; au clic,
+le serveur relit le cours et renvoie vers `/automaths/test?modeles=…` avec la composition du moment.
+**Écarté** : les liens courts `/l/<code>` (création réservée au prof ; il aurait fallu des droits
+pleins côté serveur ou une fonction ouverte aux visiteurs sans compte ; codes éternels et figés).
+
+Comportements proposés (en attente de validation) :
+
+- **Nominal** : le lien de la série mène à la même page d'entraînement qu'aujourd'hui, même
+  composition, même mode. La page du cours ne contient plus la longue adresse.
+- **Série modifiée par le prof** : le lien ouvre la composition du jour.
+- **Limites** : série illisible → pas de bouton, comme aujourd'hui ; une même série présente deux
+  fois dans le cours → la même adresse.
+- **Erreurs** (toutes : même 404 « lien invalide » que la page du cours, sans dire pourquoi) : jeton
+  mal formé, retiré ou expiré ; série dépubliée, d'un chapitre masqué, d'une autre classe ou
+  inexistante ; identifiant qui n'est pas un UUID.
+- **Inchangé** : les liens des séries chez l'élève connecté et chez le prof ; pas d'indexation
+  (`noindex`) ; le renvoi n'est pas mis en cache.

@@ -10,8 +10,8 @@ _Mis à jour le 2027-01-01, PR 1 fusionnée (#4971)._
 
 - **État** : PR 1 (#4971, additive) fusionnée le 2027-01-01, sa migration `20261231220828` appliquée en
   production ; le code, lui, attend le `deploy:prod`.
-- **À côté** : #4983 fusionnée et migration `20270101115752` appliquée le 2027-01-01 (la base vérifie les
-  cartes offertes au Marché) ; rien à déployer pour elle.
+- **À côté** : #4983 et #4990 fusionnées, migrations `20270101115752` et `20270101122213` appliquées le
+  2027-01-01 (cartes offertes, école et auteur vérifiés par la base) ; rien à déployer pour elles.
 - **Prochaine action** : PR 2 (retrait des quatre anciennes règles de lecture entre élèves), seulement
   après le `deploy:prod` qui livre la PR 1. Expliquer à David avant tout `DROP`, coller le grep des
   usages, ne pas merger sans son go. `profils-bornes.test.ts` est à adapter.

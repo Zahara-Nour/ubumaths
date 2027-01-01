@@ -1,0 +1,25 @@
+f12528c8-429e-40ed-9e8f-4eceef11e15d|Calculer l'antécédent d'un nombre : fonction affine
+3a5e4e20-e12b-45e7-921f-20459e2f8ca4|Calculer une image : formule du premier degré
+7c07749c-c90d-4393-a087-370f518e93e6|Déterminer si un point appartient à la courbe représentative d'une fonction affine
+15ddcc75-6c66-4ad1-a9e9-cd843241d006|Déterminer une image par une fonction affine
+0b8bc905-fda6-4bec-8801-b91926edbe2c|Exprimer une grandeur en fonction d'une autre : cas 1
+51a8db37-292e-4e12-8688-a71cddecc576|Lire l'expression d'une fonction affine sur sa droite
+c64028b0-2001-4320-a02b-5d0692089d1a|Lire l'ordonnée à l'origine
+9414e0a3-073c-4cd2-89c4-0d769fe60825|Lire les coefficients d'une fonction affine sur son expression
+0d0e88f5-3825-418f-b12b-d6e541fbecba|Lire un coefficient directeur entier
+b9771108-fe6a-4f37-8b49-671b5627f5d3|Lire un coefficient directeur fractionnaire
+c94c0a9d-e904-4c0e-9476-fc6fb3ea554e|Méthode : image ou antécédent, quel calcul ?
+bd86ee42-a529-43fb-ae24-a3d15265f719|Méthode : lire a et b sur la droite d'une fonction affine
+3b107d4d-297e-432a-81be-af9e0690a2af|Méthode : quels points pour tracer la droite d'une fonction affine ?
+2d014bcb-a938-4674-b221-33225a7ef903|Modéliser une situation par une fonction affine
+d65fe544-5d34-44ee-aa50-be49d40ae126|Problème : comparer deux tarifs
+8df7498a-57b2-484f-b1cd-941206c3a6db|Problème : lire a et b sur une droite en contexte
+1250978f-1852-469b-970b-365d060fb3dc|Problème : un tarif affine, image et antécédent
+0d43f797-8217-4dfe-a2be-9ee040f1ca35|Reconnaître une fonction affine
+1c5bce2c-5cdd-4c36-b11e-8b222844252f|Reconnaître une fonction affine
+b213f446-242b-4177-851a-2c50978a9f5f|Représenter graphiquement une fonction affine
+cb6ffb18-3974-495e-9f60-22ced7f53025|Tracer la droite d'une fonction affine : cas 1
+6696fe6a-2b9b-4463-803e-d74481e21818|Tracer la droite d'une fonction affine : cas 2
+e13e163a-0c54-46fe-a156-2abec1629da2|Trouver l'expression d'une fonction affine à partir de sa droite
+7c66b3fa-ae52-401d-a69d-3c694ec820ba|Un point est-il sur la courbe ? Formule du premier degré
+2d29792b-f7d7-4950-90db-9530ca3b02c4|Vocabulaire des fonctions affines
