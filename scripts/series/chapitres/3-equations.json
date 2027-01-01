@@ -51,50 +51,6 @@
 			]
 		},
 		{
-			"id": "634563e1-9608-49f3-8a25-3672017d242f",
-			"title": "3e · Équation produit nul · Applications",
-			"series_type": "applications",
-			"notion": "produit nul",
-			"notion_node_id": "17987933-6e37-44f1-9b8b-05941722f52b",
-			"group_name": "Équation produit nul",
-			"part_name": "Équations",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre une équation produit nul",
-					"templateId": "2ab49a6f-2fc4-4583-9cbb-46ace580c019",
-					"quantity": 8,
-					"delay": 0,
-					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
-				}
-			]
-		},
-		{
-			"id": "b76a6428-66f7-4907-80a7-ee682dfb2f50",
-			"title": "3e · Équation produit nul · Problèmes",
-			"series_type": "problems",
-			"notion": "produit nul",
-			"notion_node_id": "17987933-6e37-44f1-9b8b-05941722f52b",
-			"group_name": "Équation produit nul",
-			"part_name": "Équations",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre une équation produit nul",
-					"templateId": "2ab49a6f-2fc4-4583-9cbb-46ace580c019",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [8]
-				},
-				{
-					"modele": "Problème : trouver des nombres par un produit nul",
-					"templateId": "380089fb-5e22-4a6b-a0a2-d158d8011982",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "da75bc2f-b0b0-4504-96d4-b6f59b6ed8ab",
 			"title": "3e · Analyse et synthèse · Cours",
 			"series_type": "course",
@@ -131,49 +87,6 @@
 				{
 					"modele": "Méthode : résoudre un problème par analyse-synthèse",
 					"templateId": "8c9af3f0-2ad7-4aac-8b3e-83518e77c59b",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "b6b93bcb-c4f6-4ef5-821f-2fca1655dc15",
-			"title": "3e · Analyse et synthèse · Applications",
-			"series_type": "applications",
-			"notion": "Équations : premier degré",
-			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
-			"group_name": "Analyse et synthèse",
-			"part_name": "Équations",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Tester si un nombre est solution d'une équation",
-					"templateId": "fd20acd6-6d27-40e7-bd57-566e6a41200e",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "cd669f46-a466-42fd-b4ec-61615a455063",
-			"title": "3e · Analyse et synthèse · Problèmes",
-			"series_type": "problems",
-			"notion": "Équations : premier degré",
-			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
-			"group_name": "Analyse et synthèse",
-			"part_name": "Équations",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre un problème par une équation",
-					"templateId": "bf8a9d2d-5d7a-442e-8180-9b55dbc2b53f",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 2, 3, 4, 5]
-				},
-				{
-					"modele": "Carré et rectangle de même aire : une solution à écarter",
-					"templateId": "f702d75c-2590-4ea6-8251-663c1116aeef",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -289,48 +202,6 @@
 			]
 		},
 		{
-			"id": "cef39237-9a19-4188-80a2-8d023778f334",
-			"title": "3e · Par le calcul · Applications",
-			"series_type": "applications",
-			"notion": "ax + b < c",
-			"notion_node_id": "eab18112-d59d-4eec-9454-c9aec7404615",
-			"group_name": "Par le calcul",
-			"part_name": "Inéquations",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre une inéquation ax ⩾ b",
-					"templateId": "24aff7b0-dded-4530-b743-1072643bd7be",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Représenter les solutions d'une inéquation ax ⩾ b",
-					"templateId": "06601c87-7abb-4a3d-a0fc-750d61760faa",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "fdf1e538-ceab-4b99-83f6-0f99588a86f7",
-			"title": "3e · Par le calcul · Problèmes",
-			"series_type": "problems",
-			"notion": "ax + b < c",
-			"notion_node_id": "eab18112-d59d-4eec-9454-c9aec7404615",
-			"group_name": "Par le calcul",
-			"part_name": "Inéquations",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problème : mettre en inéquation",
-					"templateId": "509369d6-4c4b-4d0c-b7f0-85cc88549503",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "e39b1edc-388c-48e7-b5a0-00f58774820c",
 			"title": "3e · Graphiquement · Méthodes",
 			"series_type": "methods",
@@ -350,30 +221,6 @@
 				{
 					"modele": "Méthode : résoudre ax ⩾ b graphiquement",
 					"templateId": "13b63bec-bf20-491e-b1c5-fb9b5a3bb410",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "1e31b64a-ce11-4231-8e99-c4008e3568d5",
-			"title": "3e · Graphiquement · Applications",
-			"series_type": "applications",
-			"notion": "ax + b < c",
-			"notion_node_id": "eab18112-d59d-4eec-9454-c9aec7404615",
-			"group_name": "Graphiquement",
-			"part_name": "Inéquations",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre ax ⩾ b graphiquement",
-					"templateId": "320f5ac7-b16a-48a7-b136-704d62854138",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre f(x) ⩽ k sur un graphique",
-					"templateId": "77500c81-ffb6-4404-a096-89476d219565",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -429,31 +276,6 @@
 					"templateId": "13b63bec-bf20-491e-b1c5-fb9b5a3bb410",
 					"quantity": 1,
 					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "8740a513-68d3-4829-9b9d-0c784f2354ec",
-			"title": "3e · Conditions composées · Algorithmes",
-			"series_type": "algorithms",
-			"notion": "instructions conditionnelles",
-			"notion_node_id": "195147df-81b9-4bc6-8470-6ebc4ad72174",
-			"group_name": "Conditions composées",
-			"part_name": "Conditions composées",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Conditions composées",
-					"templateId": "9f9bddbd-19cc-43cc-90b9-e67c9058468d",
-					"quantity": 6,
-					"delay": 0
-				},
-				{
-					"modele": "Conditions composées en blocs",
-					"templateId": "a63f24b7-f21c-4ac9-8c54-6f57e01d2397",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 2]
 				}
 			]
 		},

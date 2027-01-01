@@ -1,0 +1,41 @@
+028d1bbc-9aaa-41e5-9892-34916c559dd9|Résoudre un problème par une équation : cas 1
+06601c87-7abb-4a3d-a0fc-750d61760faa|Représenter les solutions d'une inéquation ax ⩾ b
+0ebf2e70-219c-452d-9a8b-0a8dd5bc84b4|Résoudre en factorisant : cas 2
+13b63bec-bf20-491e-b1c5-fb9b5a3bb410|Méthode : résoudre ax ⩾ b graphiquement
+1d8a686b-c77c-4db7-b3ea-94e6b8c46944|Résoudre un problème par une équation : cas 2
+20d08525-9b5e-4f22-ac6d-14ba38ea6991|Choisir la solution d'une équation parmi quatre nombres
+2296fd79-27cf-4f41-ba92-ab35c7947d39|Résoudre une équation produit nul : cas 3
+22a1c796-b20e-49d7-b8d0-d0741c0f094d|Dire si un nombre est solution : une inéquation
+24aff7b0-dded-4530-b743-1072643bd7be|Résoudre une inéquation ax ⩾ b
+2ab49a6f-2fc4-4583-9cbb-46ace580c019|Résoudre une équation produit nul
+320f5ac7-b16a-48a7-b136-704d62854138|Résoudre ax ⩾ b graphiquement
+380089fb-5e22-4a6b-a0a2-d158d8011982|Problème : trouver des nombres par un produit nul
+39ad8de0-7aa4-443d-8db7-91601fc69f2e|Résoudre une équation produit nul : cas 2
+4f77166a-2d8a-4019-9ffe-a903e0e8e90e|Choisir la première étape pour résoudre une équation : cas 5
+509369d6-4c4b-4d0c-b7f0-85cc88549503|Problème : mettre en inéquation
+53834a24-7e69-4ce6-a2be-b98cf56de981|Équation linéaire du premier degré
+5d8fba4c-9723-4a04-b1ab-c88b0216248a|Choisir l'équation qui traduit un problème : cas 3
+5e2db3d1-9ba5-4e90-8f64-24a40b6b2caf|Mettre en équation ax + b = cx + d
+5e610a7e-3e96-40ca-85cf-6793310420ec|Résoudre en factorisant : cas 1
+5ffeba88-64c2-4f75-802d-148891a2b917|Choisir l'équation qui traduit un problème : cas 1
+6c9c9649-5334-4f78-b3a4-3330424e14e5|Représenter une condition
+779ee55a-2fc4-4778-b7b0-4ea4b99e5646|Équation linéaire du premier degré
+7ce8bdcc-1308-4a5b-8880-81e449d932f9|Méthode : exprimer une quantité en fonction de x
+8b6f9e98-fb32-4dcb-857b-241890890f95|Instruction conditionnelle
+8b92bf98-d102-4633-af1a-c5bc91767649|Choisir la première étape pour résoudre une équation : cas 4
+8c173562-4cfe-4a98-9d03-ca33313ff4e2|Équation linéaire du premier degré
+8c9af3f0-2ad7-4aac-8b3e-83518e77c59b|Méthode : résoudre un problème par analyse-synthèse
+8e512f89-ab13-4cb5-90e9-972544b3f9af|Choisir l'équation qui traduit un problème : cas 2
+9f9bddbd-19cc-43cc-90b9-e67c9058468d|Conditions composées
+a63f24b7-f21c-4ac9-8c54-6f57e01d2397|Conditions composées en blocs
+a6f53308-3d1a-40d0-9c3a-df2fd1afdfd4|Choisir la première étape pour résoudre une équation : cas 3
+ae04a28c-a645-454e-8f41-1a9adfe23ed4|Résoudre une équation produit nul : cas 1
+bf0a07dc-6d75-415d-b88d-72fb6ee0213f|Méthode : inéquation ax ⩾ b, quel calcul et quel sens ?
+bf8a9d2d-5d7a-442e-8180-9b55dbc2b53f|Résoudre un problème par une équation
+c3db6174-0271-44cd-bb99-8dfd4b802824|Écrire une condition
+c81c5852-9be1-4bd0-bc87-855faabb54f5|Équation linéaire du premier degré
+cfd0b806-e67f-4863-bec7-fe35dc342b00|Choisir la première étape pour résoudre une équation : cas 1
+ee013e42-7195-47da-87b9-f47d5bf145b3|Dire si un nombre est solution : une équation
+f5ba9615-1d0a-4742-a186-f791d36babfa|Méthode : équation produit nul, quelle première étape ?
+f702d75c-2590-4ea6-8251-663c1116aeef|Carré et rectangle de même aire : une solution à écarter
+fd20acd6-6d27-40e7-bd57-566e6a41200e|Tester si un nombre est solution d'une équation

@@ -1,0 +1,463 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Trouver toutes les solutions : équations et inéquations",
+		"id": "d5d46267-e9a6-4f60-97fe-01a31003d692"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "634563e1-9608-49f3-8a25-3672017d242f",
+			"titre": "3e · Équation produit nul · Applications"
+		},
+		{
+			"id": "b76a6428-66f7-4907-80a7-ee682dfb2f50",
+			"titre": "3e · Équation produit nul · Problèmes"
+		},
+		{
+			"id": "b6b93bcb-c4f6-4ef5-821f-2fca1655dc15",
+			"titre": "3e · Analyse et synthèse · Applications"
+		},
+		{
+			"id": "cd669f46-a466-42fd-b4ec-61615a455063",
+			"titre": "3e · Analyse et synthèse · Problèmes"
+		},
+		{
+			"id": "cef39237-9a19-4188-80a2-8d023778f334",
+			"titre": "3e · Par le calcul · Applications"
+		},
+		{
+			"id": "fdf1e538-ceab-4b99-83f6-0f99588a86f7",
+			"titre": "3e · Par le calcul · Problèmes"
+		},
+		{
+			"id": "1e31b64a-ce11-4231-8e99-c4008e3568d5",
+			"titre": "3e · Graphiquement · Applications"
+		},
+		{
+			"id": "8740a513-68d3-4829-9b9d-0c784f2354ec",
+			"titre": "3e · Conditions composées · Algorithmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Dire si un nombre est solution d'une équation",
+			"group_name": "Équations du premier degré",
+			"entrainer": [
+				{
+					"templateId": "fd20acd6-6d27-40e7-bd57-566e6a41200e",
+					"modele": "Tester si un nombre est solution d'une équation"
+				},
+				{
+					"templateId": "20d08525-9b5e-4f22-ac6d-14ba38ea6991",
+					"modele": "Choisir la solution d'une équation parmi quatre nombres"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ee013e42-7195-47da-87b9-f47d5bf145b3",
+					"modele": "Dire si un nombre est solution : une équation"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation comme 3x + 5 = 11",
+			"group_name": "Équations du premier degré",
+			"entrainer": [
+				{
+					"templateId": "53834a24-7e69-4ce6-a2be-b98cf56de981",
+					"modele": "Équation linéaire du premier degré"
+				},
+				{
+					"templateId": "c81c5852-9be1-4bd0-bc87-855faabb54f5",
+					"modele": "Équation linéaire du premier degré"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8f560331-8cfe-4715-b005-9a88caadfcd3",
+					"modele": "Résoudre une équation du type ax + b = c : cas 1 (3e)"
+				},
+				{
+					"templateId": "222e910e-86b2-4bf9-bf99-73fe62009a1b",
+					"modele": "Résoudre une équation du type ax + b = c : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation comme 5x + 2 = 3x − 8",
+			"group_name": "Équations du premier degré",
+			"entrainer": [
+				{
+					"templateId": "8c173562-4cfe-4a98-9d03-ca33313ff4e2",
+					"modele": "Équation linéaire du premier degré"
+				},
+				{
+					"templateId": "779ee55a-2fc4-4778-b7b0-4ea4b99e5646",
+					"modele": "Équation linéaire du premier degré"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cc55ee22-36b6-4c64-8836-c1440c268b33",
+					"modele": "Résoudre une équation du type ax + b = cx + d : cas 1 (3e)"
+				},
+				{
+					"templateId": "5bd9ae17-6155-46a7-87a3-0697e6794d0a",
+					"modele": "Résoudre une équation du type ax + b = cx + d : cas 2 (3e)"
+				},
+				{
+					"templateId": "eef08283-a977-4e9c-87c0-645de793b16b",
+					"modele": "Résoudre une équation du type ax + b = cx + d : cas 3 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation comme (x − 3)(2x + 5) = 0",
+			"group_name": "Équations produit nul",
+			"entrainer": [
+				{
+					"templateId": "ae04a28c-a645-454e-8f41-1a9adfe23ed4",
+					"modele": "Résoudre une équation produit nul : cas 1"
+				},
+				{
+					"templateId": "39ad8de0-7aa4-443d-8db7-91601fc69f2e",
+					"modele": "Résoudre une équation produit nul : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ae04a28c-a645-454e-8f41-1a9adfe23ed4",
+					"modele": "Résoudre une équation produit nul : cas 1"
+				},
+				{
+					"templateId": "39ad8de0-7aa4-443d-8db7-91601fc69f2e",
+					"modele": "Résoudre une équation produit nul : cas 2"
+				},
+				{
+					"templateId": "2296fd79-27cf-4f41-ba92-ab35c7947d39",
+					"modele": "Résoudre une équation produit nul : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation qu'il faut d'abord factoriser",
+			"group_name": "Équations produit nul",
+			"entrainer": [
+				{
+					"templateId": "2ab49a6f-2fc4-4583-9cbb-46ace580c019",
+					"modele": "Résoudre une équation produit nul"
+				},
+				{
+					"templateId": "380089fb-5e22-4a6b-a0a2-d158d8011982",
+					"modele": "Problème : trouver des nombres par un produit nul"
+				},
+				{
+					"templateId": "e9521c68-ebb9-44a9-b8b5-078c8d32d539",
+					"modele": "Résoudre une équation en factorisant avec une identité remarquable : cas 2 (3e)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5e610a7e-3e96-40ca-85cf-6793310420ec",
+					"modele": "Résoudre en factorisant : cas 1"
+				},
+				{
+					"templateId": "0ebf2e70-219c-452d-9a8b-0a8dd5bc84b4",
+					"modele": "Résoudre en factorisant : cas 2"
+				},
+				{
+					"templateId": "39307980-5e75-49ea-b983-fa6e857ef2ea",
+					"modele": "Résoudre une équation en factorisant avec une identité remarquable : cas 1 (3e)"
+				},
+				{
+					"templateId": "e9521c68-ebb9-44a9-b8b5-078c8d32d539",
+					"modele": "Résoudre une équation en factorisant avec une identité remarquable : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Choisir la première étape pour résoudre une équation",
+			"group_name": "Équations produit nul",
+			"entrainer": [
+				{
+					"templateId": "f5ba9615-1d0a-4742-a186-f791d36babfa",
+					"modele": "Méthode : équation produit nul, quelle première étape ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cfd0b806-e67f-4863-bec7-fe35dc342b00",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 1"
+				},
+				{
+					"templateId": "8b92bf98-d102-4633-af1a-c5bc91767649",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 4"
+				},
+				{
+					"templateId": "a6f53308-3d1a-40d0-9c3a-df2fd1afdfd4",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 3"
+				},
+				{
+					"templateId": "4f77166a-2d8a-4019-9ffe-a903e0e8e90e",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 5"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'équation qui traduit un problème",
+			"group_name": "Problèmes et équations",
+			"entrainer": [
+				{
+					"templateId": "7ce8bdcc-1308-4a5b-8880-81e449d932f9",
+					"modele": "Méthode : exprimer une quantité en fonction de x"
+				},
+				{
+					"templateId": "5ffeba88-64c2-4f75-802d-148891a2b917",
+					"modele": "Choisir l'équation qui traduit un problème : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5ffeba88-64c2-4f75-802d-148891a2b917",
+					"modele": "Choisir l'équation qui traduit un problème : cas 1"
+				},
+				{
+					"templateId": "8e512f89-ab13-4cb5-90e9-972544b3f9af",
+					"modele": "Choisir l'équation qui traduit un problème : cas 2"
+				},
+				{
+					"templateId": "5d8fba4c-9723-4a04-b1ab-c88b0216248a",
+					"modele": "Choisir l'équation qui traduit un problème : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème à l'aide d'une équation",
+			"group_name": "Problèmes et équations",
+			"entrainer": [
+				{
+					"templateId": "bf8a9d2d-5d7a-442e-8180-9b55dbc2b53f",
+					"modele": "Résoudre un problème par une équation"
+				},
+				{
+					"templateId": "5e2db3d1-9ba5-4e90-8f64-24a40b6b2caf",
+					"modele": "Mettre en équation ax + b = cx + d"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "028d1bbc-9aaa-41e5-9892-34916c559dd9",
+					"modele": "Résoudre un problème par une équation : cas 1"
+				},
+				{
+					"templateId": "1d8a686b-c77c-4db7-b3ea-94e6b8c46944",
+					"modele": "Résoudre un problème par une équation : cas 2"
+				},
+				{
+					"templateId": "e7dea89b-12f6-4c0c-81c3-dd5a100b5f77",
+					"modele": "Résoudre un problème de longueurs à l'aide d'une équation (3e)"
+				}
+			]
+		},
+		{
+			"content": "Écarter les solutions qui ne conviennent pas au problème",
+			"group_name": "Problèmes et équations",
+			"entrainer": [
+				{
+					"templateId": "8c9af3f0-2ad7-4aac-8b3e-83518e77c59b",
+					"modele": "Méthode : résoudre un problème par analyse-synthèse"
+				},
+				{
+					"templateId": "f702d75c-2590-4ea6-8251-663c1116aeef",
+					"modele": "Carré et rectangle de même aire : une solution à écarter"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f702d75c-2590-4ea6-8251-663c1116aeef",
+					"modele": "Carré et rectangle de même aire : une solution à écarter"
+				},
+				{
+					"templateId": "dec744f6-82b3-44a0-af3a-3ed2ec3073f8",
+					"modele": "Garder les solutions d'une équation qui conviennent au problème : cas 1 (3e)"
+				},
+				{
+					"templateId": "dd9fb6fe-a86d-4052-a4a7-95e06998b653",
+					"modele": "Garder les solutions d'une équation qui conviennent au problème : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Dire si un nombre est solution d'une inéquation",
+			"group_name": "Inéquations",
+			"entrainer": [
+				{
+					"templateId": "22a1c796-b20e-49d7-b8d0-d0741c0f094d",
+					"modele": "Dire si un nombre est solution : une inéquation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "22a1c796-b20e-49d7-b8d0-d0741c0f094d",
+					"modele": "Dire si un nombre est solution : une inéquation"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation comme 3x ⩾ 12",
+			"group_name": "Inéquations",
+			"entrainer": [
+				{
+					"templateId": "bf0a07dc-6d75-415d-b88d-72fb6ee0213f",
+					"modele": "Méthode : inéquation ax ⩾ b, quel calcul et quel sens ?"
+				},
+				{
+					"templateId": "24aff7b0-dded-4530-b743-1072643bd7be",
+					"modele": "Résoudre une inéquation ax ⩾ b"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "660f29c6-7899-4bd1-b035-f76ae58511e1",
+					"modele": "Résoudre une inéquation du type ax ⩾ b : cas 1 (3e)"
+				},
+				{
+					"templateId": "7d8a20d9-3b99-48d2-a1ec-4c93fbf965ba",
+					"modele": "Résoudre une inéquation du type ax ⩾ b : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Représenter les solutions d'une inéquation sur une droite graduée",
+			"group_name": "Inéquations",
+			"entrainer": [
+				{
+					"templateId": "f014e39e-ecc6-4f77-90a8-04dd0046071f",
+					"modele": "Représenter les solutions d'une inéquation déjà résolue (3e)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "06601c87-7abb-4a3d-a0fc-750d61760faa",
+					"modele": "Représenter les solutions d'une inéquation ax ⩾ b"
+				}
+			]
+		},
+		{
+			"content": "Résoudre graphiquement une inéquation comme 2x ⩾ 6",
+			"group_name": "Inéquations",
+			"entrainer": [
+				{
+					"templateId": "13b63bec-bf20-491e-b1c5-fb9b5a3bb410",
+					"modele": "Méthode : résoudre ax ⩾ b graphiquement"
+				},
+				{
+					"templateId": "320f5ac7-b16a-48a7-b136-704d62854138",
+					"modele": "Résoudre ax ⩾ b graphiquement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4aea60cb-6d68-49a2-9a66-ef332ce86e33",
+					"modele": "Résoudre graphiquement une inéquation du type ax ⩾ b : cas 1 (3e)"
+				},
+				{
+					"templateId": "564eba2c-2774-4ca9-86a4-e12b3d757181",
+					"modele": "Résoudre graphiquement une inéquation du type ax ⩾ b : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème à l'aide d'une inéquation",
+			"group_name": "Inéquations",
+			"entrainer": [
+				{
+					"templateId": "509369d6-4c4b-4d0c-b7f0-85cc88549503",
+					"modele": "Problème : mettre en inéquation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3aed194b-caa2-4259-8ea1-1d6e9f623443",
+					"modele": "Résoudre un problème à l'aide d'une inéquation : cas 1 (3e)"
+				},
+				{
+					"templateId": "7a393ba5-30a1-4240-af76-b34157d62358",
+					"modele": "Résoudre un problème à l'aide d'une inéquation : cas 2 (3e)"
+				}
+			]
+		},
+		{
+			"content": "Dire si une condition avec « et » ou « ou » est vraie",
+			"group_name": "Conditions composées dans un programme",
+			"entrainer": [
+				{
+					"templateId": "6c9c9649-5334-4f78-b3a4-3330424e14e5",
+					"modele": "Représenter une condition"
+				},
+				{
+					"templateId": "9f9bddbd-19cc-43cc-90b9-e67c9058468d",
+					"modele": "Conditions composées"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "edf8f302-b88d-4027-8e2c-d08e1f21eab5",
+					"modele": "Cocher les nombres qui rendent vraie une condition composée : cas 1"
+				},
+				{
+					"templateId": "e654795f-6441-48f3-9677-64d8dd8a09d5",
+					"modele": "Cocher les nombres qui rendent vraie une condition composée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le résultat d'un programme avec une condition composée",
+			"group_name": "Conditions composées dans un programme",
+			"entrainer": [
+				{
+					"templateId": "9f9bddbd-19cc-43cc-90b9-e67c9058468d",
+					"modele": "Conditions composées"
+				},
+				{
+					"templateId": "8b6f9e98-fb32-4dcb-857b-241890890f95",
+					"modele": "Instruction conditionnelle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6cc9adca-3d27-4d8a-b5a5-ef361e358301",
+					"modele": "Trouver le résultat d'un programme avec une condition composée : cas 1"
+				},
+				{
+					"templateId": "ff265641-3a36-4d39-b7f2-e3c2156d9cbe",
+					"modele": "Trouver le résultat d'un programme avec une condition composée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire un programme avec une condition composée",
+			"group_name": "Conditions composées dans un programme",
+			"entrainer": [
+				{
+					"templateId": "c3db6174-0271-44cd-bb99-8dfd4b802824",
+					"modele": "Écrire une condition"
+				},
+				{
+					"templateId": "a63f24b7-f21c-4ac9-8c54-6f57e01d2397",
+					"modele": "Conditions composées en blocs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ab933ef8-bb87-4d55-b444-bc1746809cef",
+					"modele": "Écrire un programme avec une condition composée : cas 1"
+				},
+				{
+					"templateId": "5f14a00f-1379-4398-a817-b0c1246e10be",
+					"modele": "Écrire un programme avec une condition composée : cas 2"
+				}
+			]
+		}
+	]
+}

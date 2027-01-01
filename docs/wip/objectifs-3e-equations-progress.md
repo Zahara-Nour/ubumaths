@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Trouver toutes les solutions : équations et inéquations » (3e)
 date: 2027-01-01
-status: étape 3, relecture
+status: étape 4, objectifs à écrire
 ---
 
 # Objectifs du chapitre « Trouver toutes les solutions : équations et inéquations » (3e)
@@ -12,14 +12,15 @@ _Mis à jour le 2027-01-01._
 
 - **État** : relevé en prod fait ; liste de 17 objectifs et paquets des 5 groupes validés par David le 2027-01-01.
 - **Écrit** : les 23 modèles neufs, mergés (#4984), en brouillon en prod depuis le 2027-01-01 (`id` dans les JSON).
-- **Rangés** : migration `20270101125739` mergée (#4991) et appliquée en prod, vérifiée en base.
-- **Prochaine action** : verdicts de David lus en base (`question_template_reviews`), corrections, puis simulation de
-  `publier-lot.ts` sur les cinq dossiers ; ensuite étape 4 (fichier des objectifs).
-- **En attente de David** : relire les 23 modèles (adresses en bas de ce journal).
+- **Publiés** : les 23, rangés (#4991), validés puis publiés par David le 2027-01-01.
+- **Fichier des objectifs** : `scripts/objectifs/chapitres/3-equations.json` (17 objectifs, 64 modèles), simulation sans refus ; huit
+  séries en double ôtées de `scripts/series/chapitres/3-equations.json`.
+- **Prochaine action** : PR mergée → David écrit les objectifs, vérifier en base, puis étape 5 (retrait des huit séries).
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis son accord pour le retrait des séries.
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
-- **Worktree** : aucun (retiré au merge de #4991) ; en rouvrir un `../ubumaths-wt-objectifs-3e-equations`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-equations` jusqu'au merge ; la suite se fait depuis le dépôt principal.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
