@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1, liste de 20 objectifs proposée à David, **pas encore validée**.
-- **Prochaine action** : après la réponse de David sur la liste, l'étape 2 (paquets, groupe par groupe).
-- **En attente de David** : la validation de la liste.
+- **État** : étape 1 validée (20 objectifs) ; étape 2 en cours, groupe « Utiliser une translation ».
+- **Prochaine action** : proposer les paquets du groupe 1, puis des trois autres, un groupe par validation.
+- **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : les modèles de 4e sur la translation (`e7ef2835`, `0150ef82`…) n'ont pas le niveau 3e ; `1191f8d2`, `d157dfb2`,
   `787cc937`, `ff3bd841`, `fd7b5085`, `c30aba98` servent aussi au chapitre de 2de : ne pas les modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-vecteurs`, branche `feat/objectifs-3e-vecteurs`.
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`.
 - 4 points du programme, tous attendus : 3-024, 3-025, 3-026, 3-027.
 - Gestes déjà employés en 2de : l'élève place un point (`placer:`), trace une flèche (`tracer: vecteur`).
 
-## Étape 1 : la liste (proposée le 2027-01-01, à valider)
+## Étape 1 : la liste (validée par David le 2027-01-01, telle quelle)
 
 **Utiliser une translation**
 
