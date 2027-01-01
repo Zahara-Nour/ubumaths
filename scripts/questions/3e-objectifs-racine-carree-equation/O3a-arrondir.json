@@ -1,0 +1,224 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "3-008"
+	},
+	"title": "Donner une valeur approchée des solutions de x² = a",
+	"description": "Deux solutions arrondies au dixième, calculatrice permise.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$x^2={{a}}$$\n\nArrondies au dixième, les solutions sont $?$ et $?$ (la plus petite d'abord).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..99"
+				}
+			],
+			"conditions": ["floor(sqrt(a))^2 != a", "mod(round(10*sqrt(a)),10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-round(10*sqrt(a))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(sqrt(a)))/10;d}}",
+							"label": "Solution négative oubliée",
+							"message": "La plus petite solution est négative : deux nombres opposés ont le même carré."
+						},
+						{
+							"answer": "{{eval:-a/2;d}}",
+							"label": "Moitié",
+							"message": "Tu as divisé par deux : cherche le nombre qui, multiplié par lui-même, donne le nombre de droite."
+						},
+						{
+							"answer": "{{eval:-(2*floor(10*sqrt(a))+1-round(10*sqrt(a)))/10;d}}",
+							"label": "Mauvais arrondi",
+							"message": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(a)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/2;d}}",
+							"label": "Moitié",
+							"message": "Tu as divisé par deux : cherche le nombre qui, multiplié par lui-même, donne le nombre de droite."
+						},
+						{
+							"answer": "{{eval:(2*floor(10*(sqrt(a)))+1-round(10*(sqrt(a))))/10;d}}",
+							"label": "Mauvais arrondi",
+							"message": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions exactes sont $-\\sqrt{ {{a}} }$ et $\\sqrt{ {{a}} }$.",
+					"La calculatrice affiche $\\sqrt{ {{a}} }\\approx{{eval:floor(1000*sqrt(a))/1000;d}}$",
+					"Arrondies au dixième, les solutions sont $-{{eval:round(10*(sqrt(a)))/10;d}}$ et ${{eval:round(10*(sqrt(a)))/10;d}}$"
+				]
+			},
+			"hint": "Écris d'abord les deux solutions exactes, avec une racine carrée, puis prends la calculatrice."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-2.6", "2.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2.6", "2.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus petite solution est négative : deux nombres opposés ont le même carré."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-3.5", "2.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par deux : cherche le nombre qui, multiplié par lui-même, donne le nombre de droite."
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-2.7", "2.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-2.6", "3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par deux : cherche le nombre qui, multiplié par lui-même, donne le nombre de droite."
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-2.6", "2.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["-3.5", "3.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["3.5", "3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus petite solution est négative : deux nombres opposés ont le même carré."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["-6", "3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par deux : cherche le nombre qui, multiplié par lui-même, donne le nombre de droite."
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["-3.4", "3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["-3.5", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par deux : cherche le nombre qui, multiplié par lui-même, donne le nombre de droite."
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["-3.5", "3.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		}
+	]
+}

@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Choisir le calcul qui donne une longueur : cas 2",
+	"description": "Dans un triangle rectangle.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un écran rectangulaire mesure ${{a}}$ centimètres de large et ${{b}}$ centimètres de haut.\n\nQuel calcul donne la longueur de sa diagonale, en centimètres ?\n\n```choix\n- $\\sqrt{ {{a}}^2+{{b}}^2 }$\n- $\\sqrt{ {{a}}^2-{{b}}^2 }$\n- ${{a}}+{{b}}$\n- ${{a}}^2+{{b}}^2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "40..90"
+				},
+				{
+					"name": "b",
+					"expression": "20..39"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "La diagonale est l'hypoténuse : son carré est la somme des deux autres carrés."
+						},
+						{
+							"answer": "2",
+							"label": "Longueurs ajoutées",
+							"message": "Ce sont les carrés des longueurs qui s'ajoutent, pas les longueurs."
+						},
+						{
+							"answer": "3",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La diagonale est l'hypoténuse d'un triangle rectangle de côtés ${{a}}$ et ${{b}}$",
+					"Son carré est ${{a}}^2+{{b}}^2$, donc elle mesure $\\sqrt{ {{a}}^2+{{b}}^2 }$"
+				]
+			},
+			"hint": "Fais un dessin et repère l'hypoténuse. Écris ensuite l'égalité de Pythagore."
+		},
+		{
+			"statement": "Un câble tendu de ${{l}}$ mètres relie le haut d'un mât vertical à un piquet planté dans le sol, à ${{d}}$ mètres du pied du mât.\n\nQuel calcul donne la hauteur du mât, en mètres ?\n\n```choix\n- $\\sqrt{ {{l}}^2-{{d}}^2 }$\n- $\\sqrt{ {{l}}^2+{{d}}^2 }$\n- ${{l}}-{{d}}$\n- ${{l}}^2-{{d}}^2$\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "8..20"
+				},
+				{
+					"name": "d",
+					"expression": "3..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Addition",
+							"message": "Le câble est l'hypoténuse : pour un autre côté, on soustrait les carrés."
+						},
+						{
+							"answer": "2",
+							"label": "Longueurs soustraites",
+							"message": "Ce sont les carrés des longueurs qui se soustraient, pas les longueurs."
+						},
+						{
+							"answer": "3",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le câble est l'hypoténuse. On note $h$ la hauteur.",
+					"${{l}}^2=h^2+{{d}}^2$, donc $h^2={{l}}^2-{{d}}^2$",
+					"$h=\\sqrt{ {{l}}^2-{{d}}^2 }$"
+				]
+			},
+			"hint": "Fais un dessin et repère l'hypoténuse. Écris ensuite l'égalité de Pythagore."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "34"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "34"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La diagonale est l'hypoténuse : son carré est la somme des deux autres carrés."
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "34"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les carrés des longueurs qui s'ajoutent, pas les longueurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "34"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"l": "12",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"l": "12",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le câble est l'hypoténuse : pour un autre côté, on soustrait les carrés."
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"l": "12",
+				"d": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les carrés des longueurs qui se soustraient, pas les longueurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"l": "12",
+				"d": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		}
+	]
+}

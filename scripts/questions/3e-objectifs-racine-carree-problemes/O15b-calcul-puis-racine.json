@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Résoudre un problème en plusieurs étapes avec une racine carrée : cas 2",
+	"description": "Un calcul d'aire, puis la racine carrée.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On échange un terrain rectangulaire de ${{eval:m*k^2}}$ mètres sur ${{m}}$ mètres contre un terrain carré de même aire.\n\nLe côté du terrain carré mesure $?$ mètres.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m^2*k^2}}",
+							"label": "Aire au lieu du côté",
+							"message": "Tu as trouvé l'aire : il reste à chercher le côté du carré."
+						},
+						{
+							"answer": "{{eval:m*(k^2+1)/2;d}}",
+							"label": "Moyenne des côtés",
+							"message": "Un carré de même périmètre n'a pas la même aire : calcule d'abord l'aire du rectangle."
+						},
+						{
+							"answer": "{{eval:m^2*k^2/4;d}}",
+							"label": "Aire divisée par 4",
+							"message": "Diviser par quatre donne le côté à partir du périmètre, pas de l'aire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire du rectangle est ${{eval:m*k^2}}\\times{{m}}={{eval:m^2*k^2}}$ mètres carrés.",
+					"Le côté du carré mesure $\\sqrt{ {{eval:m^2*k^2}} }={{eval:m*k}}$ mètres."
+				]
+			},
+			"hint": "Quelle grandeur est la même pour les deux terrains ? Calcule-la d'abord."
+		},
+		{
+			"statement": "Un potager carré a un côté de ${{c}}$ mètres. On veut un autre potager carré, d'aire ${{k}}$ fois plus grande.\n\nArrondi au dixième, son côté mesurera $?$ mètres.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4..12"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5"
+				}
+			],
+			"conditions": ["mod(round(10*(sqrt(k*c^2))),10) != 0", "floor(sqrt(k*c^2)) != sqrt(k*c^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(k*c^2)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*c}}",
+							"label": "Côté multiplié",
+							"message": "Si on multiplie le côté, l'aire est multipliée par le carré de ce nombre."
+						},
+						{
+							"answer": "{{eval:k*c^2}}",
+							"label": "Aire au lieu du côté",
+							"message": "Tu as trouvé la nouvelle aire : il reste à chercher le côté du carré."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(k*c)))/10;d}}",
+							"label": "Aire du départ oubliée",
+							"message": "L'aire du premier potager est le carré de son côté."
+						},
+						{
+							"answer": "{{eval:(2*floor(10*(sqrt(k*c^2)))+1-round(10*(sqrt(k*c^2))))/10;d}}",
+							"label": "Mauvais arrondi",
+							"message": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"La nouvelle aire est ${{k}}\\times{{c}}^2={{eval:k*c^2}}$ mètres carrés.",
+					"Le côté mesure $\\sqrt{ {{eval:k*c^2}} }\\approx{{eval:round(10*(sqrt(k*c^2)))/10;d}}$ mètres."
+				]
+			},
+			"hint": "Calcule d'abord l'aire du premier potager, puis celle du second."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"k": "2"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire au lieu du côté",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"k": "2"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé l'aire : il reste à chercher le côté du carré."
+			}
+		},
+		{
+			"description": "Moyenne des côtés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"k": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré de même périmètre n'a pas la même aire : calcule d'abord l'aire du rectangle."
+			}
+		},
+		{
+			"description": "Aire divisée par 4",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"k": "2"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par quatre donne le côté à partir du périmètre, pas de l'aire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"k": "3"
+			},
+			"answers": ["12.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"k": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si on multiplie le côté, l'aire est multipliée par le carré de ce nombre."
+			}
+		},
+		{
+			"description": "Aire au lieu du côté",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"k": "3"
+			},
+			"answers": ["147"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la nouvelle aire : il reste à chercher le côté du carré."
+			}
+		},
+		{
+			"description": "Aire du départ oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"k": "3"
+			},
+			"answers": ["4.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire du premier potager est le carré de son côté."
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"k": "3"
+			},
+			"answers": ["12.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		}
+	]
+}

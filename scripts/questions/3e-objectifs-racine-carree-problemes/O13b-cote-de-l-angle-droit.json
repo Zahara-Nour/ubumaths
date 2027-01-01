@@ -1,0 +1,263 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Calculer une longueur dans une situation avec un triangle rectangle : cas 2",
+	"description": "Un côté de l'angle droit, arrondi au dixième.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un câble tendu de ${{l}}$ mètres relie le haut d'un mât vertical à un piquet planté dans le sol, à ${{d}}$ mètres du pied du mât.\n\nLe mât mesure $?$ mètres (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "8..20"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"mod(round(10*(sqrt(l^2-d^2))),10) != 0",
+				"floor(sqrt(l^2-d^2)) != sqrt(l^2-d^2)",
+				"2*d < l + d/2"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(l^2-d^2)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l-d}}",
+							"label": "Longueurs soustraites",
+							"message": "Ce sont les carrés des longueurs qui se soustraient, pas les longueurs."
+						},
+						{
+							"answer": "{{eval:l^2-d^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(l^2+d^2)))/10;d}}",
+							"label": "Addition",
+							"message": "On cherche un côté de l'angle droit : on soustrait les carrés."
+						},
+						{
+							"answer": "{{eval:(2*floor(10*(sqrt(l^2-d^2)))+1-round(10*(sqrt(l^2-d^2))))/10;d}}",
+							"label": "Mauvais arrondi",
+							"message": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le câble est l'hypoténuse. On note $h$ la hauteur.",
+					"${{l}}^2=h^2+{{d}}^2$",
+					"$h^2={{l}}^2-{{d}}^2={{eval:l^2-d^2}}$",
+					"$h=\\sqrt{ {{eval:l^2-d^2}} }\\approx{{eval:round(10*(sqrt(l^2-d^2)))/10;d}}$"
+				]
+			},
+			"hint": "Fais un dessin et repère l'hypoténuse. Écris ensuite l'égalité de Pythagore."
+		},
+		{
+			"statement": "Un cerf-volant est au bout d'un fil tendu de ${{l}}$ mètres, accroché au sol. Il vole juste au-dessus d'un arbuste planté à ${{d}}$ mètres du bout du fil.\n\nLe cerf-volant est à $?$ mètres du sol (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "25..60"
+				},
+				{
+					"name": "d",
+					"expression": "10..30"
+				}
+			],
+			"conditions": [
+				"mod(round(10*(sqrt(l^2-d^2))),10) != 0",
+				"floor(sqrt(l^2-d^2)) != sqrt(l^2-d^2)",
+				"2*d < l + d/2"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(l^2-d^2)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l-d}}",
+							"label": "Longueurs soustraites",
+							"message": "Ce sont les carrés des longueurs qui se soustraient, pas les longueurs."
+						},
+						{
+							"answer": "{{eval:l^2-d^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(l^2+d^2)))/10;d}}",
+							"label": "Addition",
+							"message": "On cherche un côté de l'angle droit : on soustrait les carrés."
+						},
+						{
+							"answer": "{{eval:(2*floor(10*(sqrt(l^2-d^2)))+1-round(10*(sqrt(l^2-d^2))))/10;d}}",
+							"label": "Mauvais arrondi",
+							"message": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le fil est l'hypoténuse. On note $h$ la hauteur.",
+					"${{l}}^2=h^2+{{d}}^2$",
+					"$h^2={{l}}^2-{{d}}^2={{eval:l^2-d^2}}$",
+					"$h=\\sqrt{ {{eval:l^2-d^2}} }\\approx{{eval:round(10*(sqrt(l^2-d^2)))/10;d}}$"
+				]
+			},
+			"hint": "Fais un dessin et repère l'hypoténuse. Écris ensuite l'égalité de Pythagore."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "12",
+				"d": "5"
+			},
+			"answers": ["10.9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 0,
+			"variables": {
+				"l": "12",
+				"d": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les carrés des longueurs qui se soustraient, pas les longueurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"l": "12",
+				"d": "5"
+			},
+			"answers": ["119"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"l": "12",
+				"d": "5"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche un côté de l'angle droit : on soustrait les carrés."
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"l": "12",
+				"d": "5"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"l": "40",
+				"d": "15"
+			},
+			"answers": ["37.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"l": "40",
+				"d": "15"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les carrés des longueurs qui se soustraient, pas les longueurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"l": "40",
+				"d": "15"
+			},
+			"answers": ["1375"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"l": "40",
+				"d": "15"
+			},
+			"answers": ["42.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche un côté de l'angle droit : on soustrait les carrés."
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 1,
+			"variables": {
+				"l": "40",
+				"d": "15"
+			},
+			"answers": ["37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		}
+	]
+}
