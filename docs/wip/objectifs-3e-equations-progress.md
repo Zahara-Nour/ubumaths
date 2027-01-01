@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Trouver toutes les solutions : équations et inéquations » (3e)
 date: 2027-01-01
-status: étape 4, objectifs à écrire
+status: étape 5, retrait des séries
 ---
 
 # Objectifs du chapitre « Trouver toutes les solutions : équations et inéquations » (3e)
@@ -13,14 +13,13 @@ _Mis à jour le 2027-01-01._
 - **État** : relevé en prod fait ; liste de 17 objectifs et paquets des 5 groupes validés par David le 2027-01-01.
 - **Écrit** : les 23 modèles neufs, mergés (#4984), en brouillon en prod depuis le 2027-01-01 (`id` dans les JSON).
 - **Publiés** : les 23, rangés (#4991), validés puis publiés par David le 2027-01-01.
-- **Fichier des objectifs** : `scripts/objectifs/chapitres/3-equations.json` (17 objectifs, 64 modèles), simulation sans refus ; huit
-  séries en double ôtées de `scripts/series/chapitres/3-equations.json`.
-- **Prochaine action** : PR mergée → David écrit les objectifs, vérifier en base, puis étape 5 (retrait des huit séries).
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis son accord pour le retrait des séries.
+- **Objectifs écrits** en prod par David le 2027-01-01 (fichier mergé, #4996) : 17, conformes au fichier.
+- **Prochaine action** : retrait des huit séries en double (simulation verte), puis étape 6 (tableau des lots, journal archivé).
+- **En attente de David** : son accord pour le retrait, et la commande `retirer-series-remplacees.ts --publier`.
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-equations` jusqu'au merge ; la suite se fait depuis le dépôt principal.
+- **Worktree** : aucun ; la suite se fait depuis le dépôt principal.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
