@@ -40,5 +40,5 @@ export const load: PageServerLoad = async ({ params, locals, setHeaders }) => {
 		course.chapters.flatMap((ch) => ch.series.map((s) => s.notion_node_id ?? null)),
 		locals.supabase
 	);
-	return { course: buildPublicCourseView(course, notions), token: parsed.data };
+	return { course: buildPublicCourseView(course, parsed.data, notions), token: parsed.data };
 };

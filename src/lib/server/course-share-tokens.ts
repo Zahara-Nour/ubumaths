@@ -272,9 +272,43 @@ export function safeExternalUrl(raw: string | null): string | null {
 	}
 }
 
+/**
+ * L'adresse d'une série dans le lien du cours. Courte : la composition n'est
+ * fabriquée qu'au clic (`findCourseSeriesLaunchHref`). Écrite dans la page,
+ * elle l'alourdissait de moitié (jusqu'à 3 400 caractères par série, deux fois).
+ */
+export function courseSeriesHref(token: string, chapterSeriesId: string): string {
+	return `/cours/${token}/serie/${chapterSeriesId}`;
+}
+
+/** Lien d'entraînement, comme chez l'élève (`toChapterSeries`) : libre, sans note, la composition dans l'URL. */
+function seriesLaunchHref(s: PublicCourseChapter['series'][number]): string | null {
+	// `items` a été relue dans la nouvelle forme par `resolveCourseShareToken`
+	const items = seriesItemsSchema.safeParse(s.items);
+	return items.success ? buildSeriesLink('', items.data, { mode: s.form }) : null;
+}
+
+/**
+ * Le lien d'entraînement d'une série du cours, désignée par sa ligne de
+ * chapitre (`chapter_series.id` : la forme est celle de cet emplacement), ou
+ * `null` si elle n'est pas dans le cours rendu par la base (dépubliée,
+ * chapitre masqué, autre classe) ou si sa composition est illisible.
+ */
+export function findCourseSeriesLaunchHref(
+	course: PublicCourse,
+	chapterSeriesId: string
+): string | null {
+	for (const chapter of course.chapters) {
+		const s = chapter.series.find((x) => x.id === chapterSeriesId);
+		if (s) return seriesLaunchHref(s);
+	}
+	return null;
+}
+
 function toPublicSeries(
 	s: PublicCourseChapter['series'][number],
-	notions: ReadonlyMap<string, NotionRead>
+	notions: ReadonlyMap<string, NotionRead>,
+	token: string
 ): PublicCourseSeries {
 	// `items` a été relue dans la nouvelle forme par `resolveCourseShareToken`
 	const items = seriesItemsSchema.safeParse(s.items);
@@ -285,9 +319,8 @@ function toPublicSeries(
 		title: s.title,
 		form: s.form,
 		questionCount: lisible ? totalQuestions(lisible) : 0,
-		// Même lien que chez l'élève (`toChapterSeries`) : entraînement libre, sans
-		// note, la composition dans l'URL. Relatif : la même page sert tout le monde.
-		launchHref: lisible ? buildSeriesLink('', lisible, { mode: s.form }) : null,
+		// Adresse courte, renvoyée au clic vers l'entraînement (`serie/[id]/+server.ts`)
+		launchHref: lisible ? courseSeriesHref(token, s.id) : null,
 		seriesType: toSeriesType(s.series_type),
 		notion: notion ? { id: notion.id, name: notion.name } : null,
 		notionPart: notion?.part ?? null,
@@ -306,7 +339,8 @@ function toPublicSeries(
  */
 function buildPublicChapterPlan(
 	chapter: PublicCourseChapter,
-	notions: ReadonlyMap<string, NotionRead>
+	notions: ReadonlyMap<string, NotionRead>,
+	token: string
 ): PublicPlanSection[] {
 	type Place = { sectionId: string | null; order: number; item: PublicPlanItem };
 
@@ -335,7 +369,7 @@ function buildPublicChapterPlan(
 		...chapter.series.map((s) => ({
 			sectionId: s.section_id,
 			order: s.section_order,
-			item: { kind: 'series' as const, series: toPublicSeries(s, notions) }
+			item: { kind: 'series' as const, series: toPublicSeries(s, notions, token) }
 		})),
 		...chapter.worksheets.map((w) => ({
 			sectionId: w.section_id,
@@ -418,6 +452,7 @@ function splitPublicCheckSeries(plan: PublicPlanSection[]): {
  */
 export function buildPublicCourseView(
 	course: PublicCourse,
+	token: string,
 	notions: ReadonlyMap<string, NotionRead> = new Map()
 ): PublicCourseView {
 	return {
@@ -426,7 +461,9 @@ export function buildPublicCourseView(
 		chapters: [...course.chapters]
 			.sort((a, b) => a.display_order - b.display_order)
 			.map((ch) => {
-				const { plan, checkSeries } = splitPublicCheckSeries(buildPublicChapterPlan(ch, notions));
+				const { plan, checkSeries } = splitPublicCheckSeries(
+					buildPublicChapterPlan(ch, notions, token)
+				);
 				return {
 					id: ch.id,
 					title: ch.title,
