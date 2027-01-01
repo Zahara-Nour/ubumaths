@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 19 objectifs validée le 2027-01-01.
-- **Prochaine action** : proposer les paquets, groupe par groupe (étape 2) ; le premier est « Équation x² = a ».
-- **En attente de David** : validation des paquets du groupe proposé (étape 2).
+- **État** : liste (19 objectifs) et paquets des quatre groupes validés le 2027-01-01 ; 28 modèles à créer, aucun écrit.
+- **Prochaine action** : étape 3, écrire les modèles (`scripts/questions/3e-objectifs-racine-carree-<groupe>/`).
+- **En attente de David** : rien.
 - **Pièges** : la courbe (`7407f328`) et la résolution graphique (`8cb2cdfd`) servent aussi dans une série de 2de : ne pas
   les découper sur place. L'extraction de racines carrées est un prolongement du programme : pas d'objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-racine-carree`, branche `feat/objectifs-3e-racine-carree`.
@@ -151,7 +151,7 @@ série « Cours »).
 
 Sans `3` dans ses niveaux : `ca10d441` (4e).
 
-**Boucle « répéter jusqu'à ce que » : proposé le 2027-01-01, à valider.** 6 modèles à créer.
+**Boucle « répéter jusqu'à ce que » : validé par David le 2027-01-01.** 6 modèles à créer.
 
 16. Résultat d'un programme
     - M'entraîner : `4ce8eb3c`, `0e696da4` (balayage), et les deux modèles neufs.
