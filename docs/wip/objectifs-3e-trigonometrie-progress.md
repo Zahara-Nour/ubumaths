@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 16 objectifs validée ; étape 2 (les deux paquets) en cours, groupe 1.
-- **Prochaine action** : paquets du groupe 1 à faire valider, puis groupes 2, 3 et 4.
-- **En attente de David** : la validation des paquets du groupe 1.
+- **État** : étape 1 finie, liste de 16 objectifs validée ; étape 2 (les deux paquets) en cours, groupe 1 validé.
+- **Prochaine action** : paquets du groupe 2 à faire valider, puis groupes 3 et 4.
+- **En attente de David** : la validation des paquets du groupe 2.
 - **Pièges** : `57c73be1`, `dbd5debf` et `1e018c93` servent aussi aux séries de préparation de 1re spé : ne pas les découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie`.
 
@@ -67,7 +67,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarit : Thalès, `docs/archive/wip/ob
 
 Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
 
-**Écrire un cosinus, un sinus ou une tangente : proposé le 2027-01-01, à valider.** 9 modèles à créer. Figure toujours donnée,
+**Écrire un cosinus, un sinus ou une tangente : validé par David le 2027-01-01.** 9 modèles à créer. Figure toujours donnée,
 triangle posé ou penché, angle droit à gauche ou à droite.
 
 1. Reconnaître l'hypoténuse, le côté adjacent et le côté opposé à un angle
@@ -88,3 +88,25 @@ triangle posé ou penché, angle droit à gauche ou à droite.
 
 Pas pris : `1044ba78` (carte de cours), `9a57f548` (vrai ou faux de cours) : ils restent dans leur série.
 `dbd5debf` mélange l'écriture et le calcul, et sert à la 1re spé : pas découpé.
+
+**Calculer une longueur : proposé le 2027-01-01, à valider.** 9 modèles à créer. Même énoncé partout (« Calcule …, arrondie au
+dixième »), l'unité est déjà écrite après la case.
+
+5. Trouver une longueur dans une égalité comme cos(35°) = AB/8
+   - M'entraîner : `4484919e`, O5a, O5b.
+   - Me tester, à créer, cosinus, sinus ou tangente au hasard : O5a, la longueur cherchée est au numérateur ; O5b, au dénominateur
+     (piège : multiplier au lieu de diviser).
+6. Calculer un côté de l'angle droit
+   - M'entraîner : `7b3c989e` (étapes à ranger), `1e018c93`, `57c73be1`, O6a, O6b, O6c.
+   - Me tester, à créer, figure donnée : O6a, l'hypoténuse est connue, cosinus ou sinus ; O6b, tangente, on cherche le côté opposé ;
+     O6c, tangente, on cherche le côté adjacent (piège : multiplier).
+7. Calculer l'hypoténuse
+   - M'entraîner : `1e018c93`, `57c73be1`, O7a, O7b.
+   - Me tester, à créer : O7a, figure donnée ; O7b, sans figure, l'élève fait son schéma (piège : se tromper de côté adjacent).
+8. Calculer une longueur dans une figure qui a deux triangles rectangles
+   - M'entraîner et me tester, à créer (aucun modèle existant), une seule réponse, la dernière : O8a, trigonométrie dans les deux
+     triangles, qui ont un côté commun ; O8b, trigonométrie dans l'un, Pythagore dans l'autre. L'énoncé demande de garder les
+     valeurs exactes dans la calculatrice jusqu'au dernier calcul.
+
+`4484919e` et `57c73be1` mélangent longueurs et angles ; ils servent aux séries : pas découpés. `a81d1cdc` (Pythagore ou
+trigonométrie) va à l'objectif 12.
