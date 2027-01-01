@@ -33,12 +33,12 @@ modele('O11a-aire', T11 % 1, 'À partir de l\'aire d\'un carré ou d\'un disque.
        [{'a': 7}, {'a': 30}], delay=45)
 H11B = 'Fais un dessin et repère l\'hypoténuse. Écris ensuite l\'égalité de Pythagore.'
 modele('O11b-triangle-rectangle', T11 % 2, 'Dans un triangle rectangle.', P,
-       [calculer('Un écran rectangulaire mesure ${{a}}$ cm de large et ${{b}}$ cm de haut.\n\nQuel calcul donne la longueur de sa diagonale, en centimètres ?', ['$\\sqrt{ {{a}}^2+{{b}}^2 }$', '$\\sqrt{ {{a}}^2-{{b}}^2 }$', '${{a}}+{{b}}$', '${{a}}^2+{{b}}^2$'],
+       [calculer('Un écran rectangulaire mesure ${{a}}$ centimètres de large et ${{b}}$ centimètres de haut.\n\nQuel calcul donne la longueur de sa diagonale, en centimètres ?', ['$\\sqrt{ {{a}}^2+{{b}}^2 }$', '$\\sqrt{ {{a}}^2-{{b}}^2 }$', '${{a}}+{{b}}$', '${{a}}^2+{{b}}^2$'],
                  [('Soustraction', 'La diagonale est l\'hypoténuse : son carré est la somme des deux autres carrés.'), ('Longueurs ajoutées', 'Ce sont les carrés des longueurs qui s\'ajoutent, pas les longueurs.'), ('Racine oubliée', RACINE)],
                  [var('a', '40..90'), var('b', '20..39')], ['La diagonale est l\'hypoténuse d\'un triangle rectangle de côtés ${{a}}$ et ${{b}}$', 'Son carré est ${{a}}^2+{{b}}^2$, donc elle mesure $\\sqrt{ {{a}}^2+{{b}}^2 }$'], H11B),
-        calculer('Un câble tendu de ${{l}}$ m relie le haut d\'un mât vertical à un piquet planté dans le sol, à ${{d}}$ m du pied du mât.\n\nQuel calcul donne la hauteur du mât, en mètres ?', ['$\\sqrt{ {{l}}^2-{{d}}^2 }$', '$\\sqrt{ {{l}}^2+{{d}}^2 }$', '${{l}}-{{d}}$', '${{l}}^2-{{d}}^2$'],
+        calculer('Un câble tendu de ${{l}}$ mètres relie le haut d\'un mât vertical à un piquet planté dans le sol, à ${{d}}$ mètres du pied du mât.\n\nQuel calcul donne la hauteur du mât, en mètres ?', ['$\\sqrt{ {{l}}^2-{{d}}^2 }$', '$\\sqrt{ {{l}}^2+{{d}}^2 }$', '${{l}}-{{d}}$', '${{l}}^2-{{d}}^2$'],
                  [('Addition', 'Le câble est l\'hypoténuse : pour un autre côté, on soustrait les carrés.'), ('Longueurs soustraites', 'Ce sont les carrés des longueurs qui se soustraient, pas les longueurs.'), ('Racine oubliée', RACINE)],
-                 [var('l', '8..20'), var('d', '3..7')], ['Le câble est l\'hypoténuse : ${{l}}^2=h^2+{{d}}^2$, où $h$ est la hauteur.', 'Donc $h^2={{l}}^2-{{d}}^2$, et $h=\\sqrt{ {{l}}^2-{{d}}^2 }$'], H11B)],
+                 [var('l', '8..20'), var('d', '3..7')], ['Le câble est l\'hypoténuse. On note $h$ la hauteur.', '${{l}}^2=h^2+{{d}}^2$, donc $h^2={{l}}^2-{{d}}^2$', '$h=\\sqrt{ {{l}}^2-{{d}}^2 }$'], H11B)],
        [{'a': 60, 'b': 34}, {'l': 12, 'd': 5}], delay=45)
 
 # --- Objectif 12 : côté d'un carré, rayon d'un disque ------------------------------------------------------------
@@ -84,21 +84,21 @@ def hypotenuse(enonce, va, vb, qui):
 
 
 modele('O13a-hypotenuse', T13 % 1, 'L\'hypoténuse, arrondie au dixième.', P,
-       [hypotenuse('Un randonneur marche ${{a}}$ km vers le nord, puis ${{b}}$ km vers l\'est.\n\nÀ vol d\'oiseau, il est à $?$ kilomètres de son point de départ (arrondis au dixième).', '5..12', '2..8', 'Le trajet à vol d\'oiseau'),
-        hypotenuse('Un écran rectangulaire mesure ${{a}}$ cm de large et ${{b}}$ cm de haut.\n\nSa diagonale mesure $?$ centimètres (arrondis au dixième).', '40..90', '20..39', 'La diagonale')],
+       [hypotenuse('Un randonneur marche ${{a}}$ kilomètres vers le nord, puis ${{b}}$ kilomètres vers l\'est.\n\nÀ vol d\'oiseau, il est à $?$ kilomètres de son point de départ (arrondis au dixième).', '5..12', '2..8', 'Le trajet à vol d\'oiseau'),
+        hypotenuse('Un écran rectangulaire mesure ${{a}}$ centimètres de large et ${{b}}$ centimètres de haut.\n\nSa diagonale mesure $?$ centimètres (arrondis au dixième).', '40..90', '20..39', 'La diagonale')],
        [{'a': 7, 'b': 4}, {'a': 60, 'b': 30}], delay=90)
 
 
 def autre_cote(enonce, vl, vd, hyp):
     return variation(enonce, [var('l', vl), var('d', vd)],
                      [arrondi(M, [(ev('l-d'), 'Longueurs soustraites', 'Ce sont les carrés des longueurs qui se soustraient, pas les longueurs.'), (ev('l^2-d^2'), 'Racine oubliée', RACINE), (dixieme('sqrt(l^2+d^2)'), 'Addition', 'On cherche un côté de l\'angle droit : on soustrait les carrés.')])],
-                     ['%s est l\'hypoténuse : ${{l}}^2=h^2+{{d}}^2$, où $h$ est la hauteur.' % hyp, '$h^2={{l}}^2-{{d}}^2=%s$' % ev('l^2-d^2'), '$h=\\sqrt{ %s }\\approx%s$' % (ev('l^2-d^2'), dixieme(M))],
+                     ['%s est l\'hypoténuse. On note $h$ la hauteur.' % hyp, '${{l}}^2=h^2+{{d}}^2$', '$h^2={{l}}^2-{{d}}^2=%s$' % ev('l^2-d^2'), '$h=\\sqrt{ %s }\\approx%s$' % (ev('l^2-d^2'), dixieme(M))],
                      H11B, vrai_dixieme(M) + ['2*d < l + d/2'])
 
 
 modele('O13b-cote-de-l-angle-droit', T13 % 2, 'Un côté de l\'angle droit, arrondi au dixième.', P,
-       [autre_cote('Un câble tendu de ${{l}}$ m relie le haut d\'un mât vertical à un piquet planté dans le sol, à ${{d}}$ m du pied du mât.\n\nLe mât mesure $?$ mètres (arrondis au dixième).', '8..20', '3..9', 'Le câble'),
-        autre_cote('Un cerf-volant est au bout d\'un fil tendu de ${{l}}$ m, accroché au sol. Il vole juste au-dessus d\'un arbuste planté à ${{d}}$ m du bout du fil.\n\nLe cerf-volant est à $?$ mètres du sol (arrondis au dixième).', '25..60', '10..30', 'Le fil')],
+       [autre_cote('Un câble tendu de ${{l}}$ mètres relie le haut d\'un mât vertical à un piquet planté dans le sol, à ${{d}}$ mètres du pied du mât.\n\nLe mât mesure $?$ mètres (arrondis au dixième).', '8..20', '3..9', 'Le câble'),
+        autre_cote('Un cerf-volant est au bout d\'un fil tendu de ${{l}}$ mètres, accroché au sol. Il vole juste au-dessus d\'un arbuste planté à ${{d}}$ mètres du bout du fil.\n\nLe cerf-volant est à $?$ mètres du sol (arrondis au dixième).', '25..60', '10..30', 'Le fil')],
        [{'l': 12, 'd': 5}, {'l': 40, 'd': 15}], delay=90)
 
 # --- Objectif 14 : formule qui contient un carré -----------------------------------------------------------------
@@ -112,13 +112,13 @@ def coefficient(enonce, k, lettre, v):
 
 
 modele('O14a-coefficient', T14 % 1, 'Un nombre multiplie le carré.', P,
-       [coefficient('Un objet qu\'on lâche tombe de $d$ mètres en $t$ secondes, avec $d=5t^2$ (formule approchée).\n\nPour tomber de $%s$ m, il met $?$ secondes.' % ev('5*n^2'), 5, 't', '3..9'),
+       [coefficient('Un objet qu\'on lâche tombe de $d$ mètres en $t$ secondes, avec $d=5t^2$ (formule approchée).\n\nPour tomber de $%s$ mètres, il met $?$ secondes.' % ev('5*n^2'), 5, 't', '3..9'),
         coefficient('L\'aire totale $A$ d\'un cube d\'arête $c$ est donnée par la formule $A=6c^2$ ci-contre.\n\nUn cube a une aire totale de $%s%s. Son arête mesure $?$ centimètres.'.replace(' ci-contre', '').replace('$.\n\nUn', '$ (six faces carrées).\n\nUn') % (ev('6*n^2'), CM2), 6, 'c', '3..12')],
        [{'n': 4}, {'n': 5}], delay=60)
 
 
 def quotient(k, route, vitesses):
-    return variation('Sur route %s, une voiture qui roule à $v$ km/h freine sur $d$ mètres, avec $d=\\dfrac{v^2}{%d}$ (formule approchée).\n\nElle a freiné sur $%s$ m. Elle roulait à $?$ kilomètres par heure.' % (route, k, ev('v^2/%d' % k, 'd')), [var('v', vitesses)],
+    return variation('Sur route %s, une voiture qui roule à $v$ km/h freine sur $d$ mètres, avec $d=\\dfrac{v^2}{%d}$ (formule approchée).\n\nElle a freiné sur $%s$ mètres. Elle roulait à $?$ kilomètres par heure.' % (route, k, ev('v^2/%d' % k, 'd')), [var('v', vitesses)],
                      [case('{{v}}', [err(ev('v^2'), 'Racine oubliée', 'Tu as trouvé le carré de la vitesse : il reste à prendre la racine carrée.'), err(ev('v^2/2'), 'Moitié', 'Le carré d\'un nombre n\'est pas son double : prends la racine carrée.'), err('\\sqrt{ %s }' % ev('v^2/%d' % k), 'Multiplication oubliée', 'Il faut multiplier par $%d$ avant de prendre la racine carrée.' % k)])],
                      ['$\\dfrac{v^2}{%d}=%s$, donc $v^2=%d\\times%s=%s$' % (k, ev('v^2/%d' % k, 'd'), k, ev('v^2/%d' % k, 'd'), ev('v^2')), '$v$ est positive, donc $v=\\sqrt{ %s }={{v}}$' % ev('v^2')], H14)
 
@@ -132,16 +132,16 @@ modele('O15a-racine-puis-calcul', T15 % 1, 'La racine carrée, puis un autre cal
        [variation('Un enclos carré a une aire de $%s%s. On l\'entoure d\'une clôture.\n\nIl faut $?$ mètres de clôture.' % (ev('n^2'), M2), [var('n', '5..15')],
                   [case(ev('4*n'), [err('{{n}}', 'Côté au lieu du périmètre', 'Tu as trouvé la longueur d\'un côté : la clôture fait tout le tour.'), err(ev('4*n^2'), 'Aire multipliée par 4', 'Le périmètre se calcule avec le côté, pas avec l\'aire.'), err(ev('n^2'), 'Aire recopiée', 'C\'est l\'aire : on cherche la longueur du tour.')])],
                   ['Le côté mesure $\\sqrt{ %s }={{n}}$ mètres.' % ev('n^2'), 'Le tour mesure $4\\times{{n}}=%s$ mètres.' % ev('4*n')], 'Trouve d\'abord la longueur d\'un côté. De quoi as-tu besoin ensuite ?'),
-        variation('Une mosaïque carrée est faite de $%s$ petits carreaux carrés de ${{c}}$ cm de côté, sans espace entre eux.\n\nLe côté de la mosaïque mesure $?$ centimètres.' % ev('n^2'), [var('n', '6..15'), var('c', '2..5')],
+        variation('Une mosaïque carrée est faite de $%s$ petits carreaux carrés de ${{c}}$ centimètres de côté, sans espace entre eux.\n\nLe côté de la mosaïque mesure $?$ centimètres.' % ev('n^2'), [var('n', '6..15'), var('c', '2..5')],
                   [case(ev('n*c'), [err('{{n}}', 'Nombre de carreaux', 'Tu as trouvé le nombre de carreaux sur un côté : il reste à calculer la longueur.'), err(ev('n^2*c'), 'Racine oubliée', 'Cherche d\'abord combien de carreaux il y a sur un seul côté.'), err(ev('n^2*c^2'), 'Aire', 'C\'est l\'aire de la mosaïque : on cherche la longueur de son côté.')])],
                   ['Sur un côté, il y a $\\sqrt{ %s }={{n}}$ carreaux.' % ev('n^2'), 'Le côté mesure ${{n}}\\times{{c}}=%s$ centimètres.' % ev('n*c')], 'Combien y a-t-il de carreaux sur un seul côté de la mosaïque ?')],
        [{'n': 9}, {'n': 12, 'c': 3}], delay=60)
 T = 'sqrt(k*c^2)'
 modele('O15b-calcul-puis-racine', T15 % 2, 'Un calcul d\'aire, puis la racine carrée.', P,
-       [variation('On échange un terrain rectangulaire de $%s$ m sur ${{m}}$ m contre un terrain carré de même aire.\n\nLe côté du terrain carré mesure $?$ mètres.' % ev('m*k^2'), [var('m', '5..12'), var('k', '2..4')],
+       [variation('On échange un terrain rectangulaire de $%s$ mètres sur ${{m}}$ mètres contre un terrain carré de même aire.\n\nLe côté du terrain carré mesure $?$ mètres.' % ev('m*k^2'), [var('m', '5..12'), var('k', '2..4')],
                   [case(ev('m*k'), [err(ev('m^2*k^2'), 'Aire au lieu du côté', 'Tu as trouvé l\'aire : il reste à chercher le côté du carré.'), err('{{eval:m*(k^2+1)/2;d}}', 'Moyenne des côtés', 'Un carré de même périmètre n\'a pas la même aire : calcule d\'abord l\'aire du rectangle.'), err('{{eval:m^2*k^2/4;d}}', 'Aire divisée par 4', 'Diviser par quatre donne le côté à partir du périmètre, pas de l\'aire.')])],
                   ['L\'aire du rectangle est $%s\\times{{m}}=%s$ mètres carrés.' % (ev('m*k^2'), ev('m^2*k^2')), 'Le côté du carré mesure $\\sqrt{ %s }=%s$ mètres.' % (ev('m^2*k^2'), ev('m*k'))], 'Quelle grandeur est la même pour les deux terrains ? Calcule-la d\'abord.'),
-        variation('Un potager carré a un côté de ${{c}}$ m. On veut un autre potager carré, d\'aire ${{k}}$ fois plus grande.\n\nArrondi au dixième, son côté mesurera $?$ mètres.', [var('c', '4..12'), var('k', '2|3|5')],
+        variation('Un potager carré a un côté de ${{c}}$ mètres. On veut un autre potager carré, d\'aire ${{k}}$ fois plus grande.\n\nArrondi au dixième, son côté mesurera $?$ mètres.', [var('c', '4..12'), var('k', '2|3|5')],
                   [arrondi(T, [(ev('k*c'), 'Côté multiplié', 'Si on multiplie le côté, l\'aire est multipliée par le carré de ce nombre.'), (ev('k*c^2'), 'Aire au lieu du côté', 'Tu as trouvé la nouvelle aire : il reste à chercher le côté du carré.'), (dixieme('sqrt(k*c)'), 'Aire du départ oubliée', 'L\'aire du premier potager est le carré de son côté.')])],
                   ['La nouvelle aire est ${{k}}\\times{{c}}^2=%s$ mètres carrés.' % ev('k*c^2'), 'Le côté mesure $\\sqrt{ %s }\\approx%s$ mètres.' % (ev('k*c^2'), dixieme(T))], 'Calcule d\'abord l\'aire du premier potager, puis celle du second.', vrai_dixieme(T))],
        [{'m': 8, 'k': 2}, {'c': 7, 'k': 3}], delay=90)

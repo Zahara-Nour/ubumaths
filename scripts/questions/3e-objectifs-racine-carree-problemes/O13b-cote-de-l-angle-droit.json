@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un câble tendu de ${{l}}$ m relie le haut d'un mât vertical à un piquet planté dans le sol, à ${{d}}$ m du pied du mât.\n\nLe mât mesure $?$ mètres (arrondis au dixième).",
+			"statement": "Un câble tendu de ${{l}}$ mètres relie le haut d'un mât vertical à un piquet planté dans le sol, à ${{d}}$ mètres du pied du mât.\n\nLe mât mesure $?$ mètres (arrondis au dixième).",
 			"variables": [
 				{
 					"name": "l",
@@ -63,7 +63,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Le câble est l'hypoténuse : ${{l}}^2=h^2+{{d}}^2$, où $h$ est la hauteur.",
+					"Le câble est l'hypoténuse. On note $h$ la hauteur.",
+					"${{l}}^2=h^2+{{d}}^2$",
 					"$h^2={{l}}^2-{{d}}^2={{eval:l^2-d^2}}$",
 					"$h=\\sqrt{ {{eval:l^2-d^2}} }\\approx{{eval:round(10*(sqrt(l^2-d^2)))/10;d}}$"
 				]
@@ -71,7 +72,7 @@
 			"hint": "Fais un dessin et repère l'hypoténuse. Écris ensuite l'égalité de Pythagore."
 		},
 		{
-			"statement": "Un cerf-volant est au bout d'un fil tendu de ${{l}}$ m, accroché au sol. Il vole juste au-dessus d'un arbuste planté à ${{d}}$ m du bout du fil.\n\nLe cerf-volant est à $?$ mètres du sol (arrondis au dixième).",
+			"statement": "Un cerf-volant est au bout d'un fil tendu de ${{l}}$ mètres, accroché au sol. Il vole juste au-dessus d'un arbuste planté à ${{d}}$ mètres du bout du fil.\n\nLe cerf-volant est à $?$ mètres du sol (arrondis au dixième).",
 			"variables": [
 				{
 					"name": "l",
@@ -120,7 +121,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Le fil est l'hypoténuse : ${{l}}^2=h^2+{{d}}^2$, où $h$ est la hauteur.",
+					"Le fil est l'hypoténuse. On note $h$ la hauteur.",
+					"${{l}}^2=h^2+{{d}}^2$",
 					"$h^2={{l}}^2-{{d}}^2={{eval:l^2-d^2}}$",
 					"$h=\\sqrt{ {{eval:l^2-d^2}} }\\approx{{eval:round(10*(sqrt(l^2-d^2)))/10;d}}$"
 				]

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On échange un terrain rectangulaire de ${{eval:m*k^2}}$ m sur ${{m}}$ m contre un terrain carré de même aire.\n\nLe côté du terrain carré mesure $?$ mètres.",
+			"statement": "On échange un terrain rectangulaire de ${{eval:m*k^2}}$ mètres sur ${{m}}$ mètres contre un terrain carré de même aire.\n\nLe côté du terrain carré mesure $?$ mètres.",
 			"variables": [
 				{
 					"name": "m",
@@ -57,7 +57,7 @@
 			"hint": "Quelle grandeur est la même pour les deux terrains ? Calcule-la d'abord."
 		},
 		{
-			"statement": "Un potager carré a un côté de ${{c}}$ m. On veut un autre potager carré, d'aire ${{k}}$ fois plus grande.\n\nArrondi au dixième, son côté mesurera $?$ mètres.",
+			"statement": "Un potager carré a un côté de ${{c}}$ mètres. On veut un autre potager carré, d'aire ${{k}}$ fois plus grande.\n\nArrondi au dixième, son côté mesurera $?$ mètres.",
 			"variables": [
 				{
 					"name": "c",

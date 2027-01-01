@@ -8,8 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste (19 objectifs) et paquets des quatre groupes validés le 2027-01-01 ; 28 modèles à créer, aucun écrit.
-- **Prochaine action** : étape 3, écrire les modèles (`scripts/questions/3e-objectifs-racine-carree-<groupe>/`).
+- **État** : liste (19 objectifs) et paquets validés le 2027-01-01 ; les 28 modèles sont écrits, vérifiés en local, en PR.
+- **Prochaine action** : PR mergée → rouvrir un worktree, simuler, puis David crée les brouillons (`create-questions.ts
+--dir <chemin absolu> --publier`, quatre dossiers) ; commiter les `id` ; migration de rangement ; relecture `/dev/modeles`.
 - **En attente de David** : rien.
 - **Pièges** : la courbe (`7407f328`) et la résolution graphique (`8cb2cdfd`) servent aussi dans une série de 2de : ne pas
   les découper sur place. L'extraction de racines carrées est un prolongement du programme : pas d'objectif.
@@ -172,3 +173,11 @@ Sans `3` dans ses niveaux : `ca10d441` (4e).
 `4ce8eb3c` mêle les n° 16 et 17 : pour s'entraîner seulement.
 
 **Total : 28 modèles à créer** (5, 7, 10 et 6).
+
+## Étape 3 : les modèles (2027-01-01)
+
+- Quatre dossiers : `scripts/questions/3e-objectifs-racine-carree-{equation,fonction,problemes,boucles}/` (5, 7, 10 et 6), générés par
+  `docs/wip/questions/objectifs-3e-racine-carree/g1.py` à `g4.py`. Une fois les `id` écrits, ne plus relancer ces scripts.
+- Specs vertes, sonde des courbes et des écritures sans refus, simulation verte contre la prod.
+- En base locale, largeur de téléphone : chaque variation vue une fois ; 26 modèles joués (une réponse juste, une fausse), bien jugés.
+- **Non joués** : O19a et O19b (écrire un programme) : `essai-du-lot.ts` ne sait pas assembler des blocs. Seules les specs les jugent.

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici quatre courbes dans un même repère.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 9\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_{{eval:mod(p+0,4)+1}}\ng(x) = -x^2   rouge   nom=C_{{eval:mod(p+1,4)+1}}\nh(x) = x^2+{{c}}   vert   nom=C_{{eval:mod(p+2,4)+1}}\nk(x) = {{m}}*x   orange   nom=C_{{eval:mod(p+3,4)+1}}\ntaille: moyenne\ndescription: Quatre tracés nommés C1 à C4 : trois paraboles et une droite.\n```\n\nQuelle est la courbe de la fonction carré ?\n\n```choix\nmelanger: non\n- $C_1$\n- $C_2$\n- $C_3$\n- $C_4$\n```",
+			"statement": "Voici quatre courbes dans un même repère.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 9\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_{{eval:mod(p+0,4)+1}}\ng(x) = -x^2   rouge   nom=C_{{eval:mod(p+1,4)+1}}\nh(x) = x^2+{{c}}   vert   nom=C_{{eval:mod(p+2,4)+1}}\nk(x) = {{m}}*x   orange   nom=C_{{eval:mod(p+3,4)+1}}\ntaille: moyenne\ndescription: Quatre tracés nommés C1 à C4 : trois paraboles et une droite.\n```\n\nQuelle est la courbe de la fonction carré ?\n\n```choix\nmelanger: non\n- $C_1$\n- $C_2$\n- $C_3$\n- $C_4$\n```",
 			"variables": [
 				{
 					"name": "c",
@@ -61,7 +61,7 @@
 			"hint": "Cherche la courbe qui passe par les points de coordonnées $(0\\,;0)$, $(1\\,;1)$, $(-1\\,;1)$ et $(2\\,;4)$ du repère."
 		},
 		{
-			"statement": "Voici quatre courbes dans un même repère.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 9\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_{{eval:mod(p+0,4)+1}}\ng(x) = -x^2   rouge   nom=C_{{eval:mod(p+1,4)+1}}\nh(x) = (x-({{d}}))^2   vert   nom=C_{{eval:mod(p+2,4)+1}}\nk(x) = {{m}}*x   orange   nom=C_{{eval:mod(p+3,4)+1}}\ntaille: moyenne\ndescription: Quatre tracés nommés C1 à C4 : trois paraboles et une droite.\n```\n\nQuelle est la courbe de la fonction carré ?\n\n```choix\nmelanger: non\n- $C_1$\n- $C_2$\n- $C_3$\n- $C_4$\n```",
+			"statement": "Voici quatre courbes dans un même repère.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 9\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_{{eval:mod(p+0,4)+1}}\ng(x) = -x^2   rouge   nom=C_{{eval:mod(p+1,4)+1}}\nh(x) = (x-({{d}}))^2   vert   nom=C_{{eval:mod(p+2,4)+1}}\nk(x) = {{m}}*x   orange   nom=C_{{eval:mod(p+3,4)+1}}\ntaille: moyenne\ndescription: Quatre tracés nommés C1 à C4 : trois paraboles et une droite.\n```\n\nQuelle est la courbe de la fonction carré ?\n\n```choix\nmelanger: non\n- $C_1$\n- $C_2$\n- $C_3$\n- $C_4$\n```",
 			"variables": [
 				{
 					"name": "d",

@@ -36,7 +36,7 @@
 					"Après la boucle, on affiche **x**"
 				]
 			},
-			"hint": "Il faut une variable qui part du nombre choisi. Quand la boucle doit-elle s'arrêter ?"
+			"hint": "Il faut une variable qui part du nombre choisi. Quand la boucle doit-elle s'arrêter ?"
 		},
 		{
 			"statement": "On triple le nombre choisi, puis on triple le résultat, et ainsi de suite.\n\nÉcris un programme qui affiche le premier résultat strictement plus grand que ${{s}}$ (ou le nombre choisi, s'il l'est déjà).\n\n```calcul\nniveau: 3e\nattendu: mettre x à nombre ; répéter jusqu’à x > {{s}} [ mettre x à x × 3 ] ; afficher x\nessais: 1 ; 2 ; 5 ; {{s}} ; {{eval:s+3}}\n```",
@@ -54,7 +54,7 @@
 					"Après la boucle, on affiche **x**"
 				]
 			},
-			"hint": "Il faut une variable qui part du nombre choisi. Quand la boucle doit-elle s'arrêter ?"
+			"hint": "Il faut une variable qui part du nombre choisi. Quand la boucle doit-elle s'arrêter ?"
 		}
 	],
 	"testSpecs": [

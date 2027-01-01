@@ -15,6 +15,19 @@ _s = importlib.util.spec_from_file_location('commun3puissances', os.path.join(IC
 p3 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(p3)
 suites = p3.c2._suites
+_insecable = p3.insecable
+
+
+def insecable(x):
+    """Comme en 3e-puissances, et aussi devant « ? » en fin de phrase et autour des guillemets."""
+    if isinstance(x, str):
+        return re.sub(r' \?(?=\n|$)', '\u00a0?', _insecable(x)).replace('« ', '«\u00a0').replace(' »', '\u00a0»')
+    if isinstance(x, list):
+        return [insecable(y) for y in x]
+    return {k: insecable(v) for k, v in x.items()} if isinstance(x, dict) else x
+
+
+p3.insecable = insecable
 case, cocher, distinctes, echange, err, ev, geste, groupe, positions, qcm, spec, var, variation = (
     p3.case, p3.cocher, p3.distinctes, p3.echange, p3.err, p3.ev, p3.geste, p3.groupe, p3.positions, p3.qcm, p3.spec, p3.var, p3.variation)
 

@@ -103,7 +103,7 @@ OUBLI = 'Un seul point lu : regarde aussi de l\'autre côté de l\'axe vertical.
 def graphique(a, attendu, erreurs, variables, etapes, droite=False):
     trace = 'f(x) = x^2   bleu   nom=C_f' + ('\ng(x) = %s   rouge   pointillé' % a if droite else '')
     c = case(attendu, [err(*e) for e in erreurs], answerKind='intervalles')
-    return variation('Voici la courbe de la fonction carré%s.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\n%s\ntaille: moyenne\ndescription: Courbe de la fonction carré%s.\n```\n\nRésous graphiquement l\'équation $x^2=%s$ ci-dessous.\n\n$S=?$ (Écris $\\varnothing$ s\'il n\'y a aucune solution.)'
+    return variation('Voici la courbe de la fonction carré%s.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\n%s\ntaille: moyenne\ndescription: Courbe de la fonction carré%s.\n```\n\nRésous graphiquement cette équation.\n\n$$x^2=%s$$\n\n$S=?$ (Écris $\\varnothing$ s\'il n\'y a aucune solution.)'
                      % (' et la droite d\'équation $y=%s$ en pointillé' % a if droite else '', trace, ' et droite horizontale en pointillé' if droite else '', a), variables, [c], etapes, H10)
 
 

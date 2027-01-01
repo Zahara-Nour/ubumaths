@@ -17,7 +17,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Léo a ${{d}}$ euros et ajoute ${{p}}$ euros chaque mois. Ce programme doit dire au bout de combien de mois il aura plus de ${{s}}$ euros.\n\n```scratch\nmettre [somme v] à ({{d}})\nmettre [mois v] à (0)\nrépéter jusqu'à ce que <>\najouter ({{p}}) à [somme v]\najouter (1) à [mois v]\nfin\ndire (mois)\n```\n\nQuelle condition écrire après « répéter jusqu'à ce que » ?\n\n```choix\n- **somme** $>{{s}}$\n- **somme** $<{{s}}$\n- **somme** $={{s}}$\n- **mois** $>{{s}}$\n```",
+			"statement": "Léo a ${{d}}$ euros et ajoute ${{p}}$ euros chaque mois. Ce programme doit dire au bout de combien de mois il aura plus de ${{s}}$ euros.\n\n```scratch\nmettre [somme v] à ({{d}})\nmettre [mois v] à (0)\nrépéter jusqu'à ce que <>\najouter ({{p}}) à [somme v]\najouter (1) à [mois v]\nfin\ndire (mois)\n```\n\nQuelle condition écrire après « répéter jusqu'à ce que » ?\n\n```choix\n- **somme** $>{{s}}$\n- **somme** $<{{s}}$\n- **somme** $={{s}}$\n- **mois** $>{{s}}$\n```",
 			"variables": [
 				{
 					"name": "d",
@@ -60,10 +60,10 @@
 					"La boucle doit s'arrêter dès que la variable **somme** est plus grande que ${{s}}$"
 				]
 			},
-			"hint": "La boucle s'arrête quand la condition devient vraie : que doit-on avoir obtenu à ce moment ?"
+			"hint": "La boucle s'arrête quand la condition devient vraie : que doit-on avoir obtenu à ce moment ?"
 		},
 		{
-			"statement": "Un village de ${{d}}$ habitants en perd ${{p}}$ chaque année. Ce programme doit dire au bout de combien d'années il aura moins de ${{s}}$ habitants.\n\n```scratch\nmettre [habitants v] à ({{d}})\nmettre [années v] à (0)\nrépéter jusqu'à ce que <>\nmettre [habitants v] à ((habitants) - ({{p}}))\najouter (1) à [années v]\nfin\ndire (années)\n```\n\nQuelle condition écrire après « répéter jusqu'à ce que » ?\n\n```choix\n- **habitants** $<{{s}}$\n- **habitants** $>{{s}}$\n- **habitants** $={{s}}$\n- **années** $<{{s}}$\n```",
+			"statement": "Un village de ${{d}}$ habitants en perd ${{p}}$ chaque année. Ce programme doit dire au bout de combien d'années il aura moins de ${{s}}$ habitants.\n\n```scratch\nmettre [habitants v] à ({{d}})\nmettre [années v] à (0)\nrépéter jusqu'à ce que <>\nmettre [habitants v] à ((habitants) - ({{p}}))\najouter (1) à [années v]\nfin\ndire (années)\n```\n\nQuelle condition écrire après « répéter jusqu'à ce que » ?\n\n```choix\n- **habitants** $<{{s}}$\n- **habitants** $>{{s}}$\n- **habitants** $={{s}}$\n- **années** $<{{s}}$\n```",
 			"variables": [
 				{
 					"name": "d",
@@ -106,7 +106,7 @@
 					"La boucle doit s'arrêter dès que la variable **habitants** est plus petite que ${{s}}$"
 				]
 			},
-			"hint": "La boucle s'arrête quand la condition devient vraie : que doit-on avoir obtenu à ce moment ?"
+			"hint": "La boucle s'arrête quand la condition devient vraie : que doit-on avoir obtenu à ce moment ?"
 		}
 	],
 	"testSpecs": [

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un écran rectangulaire mesure ${{a}}$ cm de large et ${{b}}$ cm de haut.\n\nQuel calcul donne la longueur de sa diagonale, en centimètres ?\n\n```choix\n- $\\sqrt{ {{a}}^2+{{b}}^2 }$\n- $\\sqrt{ {{a}}^2-{{b}}^2 }$\n- ${{a}}+{{b}}$\n- ${{a}}^2+{{b}}^2$\n```",
+			"statement": "Un écran rectangulaire mesure ${{a}}$ centimètres de large et ${{b}}$ centimètres de haut.\n\nQuel calcul donne la longueur de sa diagonale, en centimètres ?\n\n```choix\n- $\\sqrt{ {{a}}^2+{{b}}^2 }$\n- $\\sqrt{ {{a}}^2-{{b}}^2 }$\n- ${{a}}+{{b}}$\n- ${{a}}^2+{{b}}^2$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -57,7 +57,7 @@
 			"hint": "Fais un dessin et repère l'hypoténuse. Écris ensuite l'égalité de Pythagore."
 		},
 		{
-			"statement": "Un câble tendu de ${{l}}$ m relie le haut d'un mât vertical à un piquet planté dans le sol, à ${{d}}$ m du pied du mât.\n\nQuel calcul donne la hauteur du mât, en mètres ?\n\n```choix\n- $\\sqrt{ {{l}}^2-{{d}}^2 }$\n- $\\sqrt{ {{l}}^2+{{d}}^2 }$\n- ${{l}}-{{d}}$\n- ${{l}}^2-{{d}}^2$\n```",
+			"statement": "Un câble tendu de ${{l}}$ mètres relie le haut d'un mât vertical à un piquet planté dans le sol, à ${{d}}$ mètres du pied du mât.\n\nQuel calcul donne la hauteur du mât, en mètres ?\n\n```choix\n- $\\sqrt{ {{l}}^2-{{d}}^2 }$\n- $\\sqrt{ {{l}}^2+{{d}}^2 }$\n- ${{l}}-{{d}}$\n- ${{l}}^2-{{d}}^2$\n```",
 			"variables": [
 				{
 					"name": "l",
@@ -93,8 +93,9 @@
 			],
 			"correction": {
 				"steps": [
-					"Le câble est l'hypoténuse : ${{l}}^2=h^2+{{d}}^2$, où $h$ est la hauteur.",
-					"Donc $h^2={{l}}^2-{{d}}^2$, et $h=\\sqrt{ {{l}}^2-{{d}}^2 }$"
+					"Le câble est l'hypoténuse. On note $h$ la hauteur.",
+					"${{l}}^2=h^2+{{d}}^2$, donc $h^2={{l}}^2-{{d}}^2$",
+					"$h=\\sqrt{ {{l}}^2-{{d}}^2 }$"
 				]
 			},
 			"hint": "Fais un dessin et repère l'hypoténuse. Écris ensuite l'égalité de Pythagore."

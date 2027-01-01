@@ -50,10 +50,10 @@
 					"Le tour mesure $4\\times{{n}}={{eval:4*n}}$ mètres."
 				]
 			},
-			"hint": "Trouve d'abord la longueur d'un côté. De quoi as-tu besoin ensuite ?"
+			"hint": "Trouve d'abord la longueur d'un côté. De quoi as-tu besoin ensuite ?"
 		},
 		{
-			"statement": "Une mosaïque carrée est faite de ${{eval:n^2}}$ petits carreaux carrés de ${{c}}$ cm de côté, sans espace entre eux.\n\nLe côté de la mosaïque mesure $?$ centimètres.",
+			"statement": "Une mosaïque carrée est faite de ${{eval:n^2}}$ petits carreaux carrés de ${{c}}$ centimètres de côté, sans espace entre eux.\n\nLe côté de la mosaïque mesure $?$ centimètres.",
 			"variables": [
 				{
 					"name": "n",
@@ -93,7 +93,7 @@
 					"Le côté mesure ${{n}}\\times{{c}}={{eval:n*c}}$ centimètres."
 				]
 			},
-			"hint": "Combien y a-t-il de carreaux sur un seul côté de la mosaïque ?"
+			"hint": "Combien y a-t-il de carreaux sur un seul côté de la mosaïque ?"
 		}
 	],
 	"testSpecs": [

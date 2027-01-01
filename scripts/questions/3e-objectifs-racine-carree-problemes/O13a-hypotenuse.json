@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un randonneur marche ${{a}}$ km vers le nord, puis ${{b}}$ km vers l'est.\n\nÀ vol d'oiseau, il est à $?$ kilomètres de son point de départ (arrondis au dixième).",
+			"statement": "Un randonneur marche ${{a}}$ kilomètres vers le nord, puis ${{b}}$ kilomètres vers l'est.\n\nÀ vol d'oiseau, il est à $?$ kilomètres de son point de départ (arrondis au dixième).",
 			"variables": [
 				{
 					"name": "a",
@@ -71,7 +71,7 @@
 			"hint": "Fais un dessin et repère l'hypoténuse. Écris ensuite l'égalité de Pythagore."
 		},
 		{
-			"statement": "Un écran rectangulaire mesure ${{a}}$ cm de large et ${{b}}$ cm de haut.\n\nSa diagonale mesure $?$ centimètres (arrondis au dixième).",
+			"statement": "Un écran rectangulaire mesure ${{a}}$ centimètres de large et ${{b}}$ centimètres de haut.\n\nSa diagonale mesure $?$ centimètres (arrondis au dixième).",
 			"variables": [
 				{
 					"name": "a",

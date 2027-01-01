@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un objet qu'on lâche tombe de $d$ mètres en $t$ secondes, avec $d=5t^2$ (formule approchée).\n\nPour tomber de ${{eval:5*n^2}}$ m, il met $?$ secondes.",
+			"statement": "Un objet qu'on lâche tombe de $d$ mètres en $t$ secondes, avec $d=5t^2$ (formule approchée).\n\nPour tomber de ${{eval:5*n^2}}$ mètres, il met $?$ secondes.",
 			"variables": [
 				{
 					"name": "n",

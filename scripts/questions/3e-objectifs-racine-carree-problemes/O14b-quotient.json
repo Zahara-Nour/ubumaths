@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Sur route sèche, une voiture qui roule à $v$ km/h freine sur $d$ mètres, avec $d=\\dfrac{v^2}{200}$ (formule approchée).\n\nElle a freiné sur ${{eval:v^2/200;d}}$ m. Elle roulait à $?$ kilomètres par heure.",
+			"statement": "Sur route sèche, une voiture qui roule à $v$ km/h freine sur $d$ mètres, avec $d=\\dfrac{v^2}{200}$ (formule approchée).\n\nElle a freiné sur ${{eval:v^2/200;d}}$ mètres. Elle roulait à $?$ kilomètres par heure.",
 			"variables": [
 				{
 					"name": "v",
@@ -58,7 +58,7 @@
 			"hint": "Remplace dans la formule la grandeur connue par sa valeur, puis isole le carré avant de prendre la racine carrée."
 		},
 		{
-			"statement": "Sur route mouillée, une voiture qui roule à $v$ km/h freine sur $d$ mètres, avec $d=\\dfrac{v^2}{100}$ (formule approchée).\n\nElle a freiné sur ${{eval:v^2/100;d}}$ m. Elle roulait à $?$ kilomètres par heure.",
+			"statement": "Sur route mouillée, une voiture qui roule à $v$ km/h freine sur $d$ mètres, avec $d=\\dfrac{v^2}{100}$ (formule approchée).\n\nElle a freiné sur ${{eval:v^2/100;d}}$ mètres. Elle roulait à $?$ kilomètres par heure.",
 			"variables": [
 				{
 					"name": "v",

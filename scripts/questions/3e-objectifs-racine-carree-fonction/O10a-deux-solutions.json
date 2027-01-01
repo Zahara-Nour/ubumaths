@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici la courbe de la fonction carré.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction carré.\n```\n\nRésous graphiquement l'équation $x^2={{eval:r^2}}$ ci-dessous.\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"statement": "Voici la courbe de la fonction carré.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction carré.\n```\n\nRésous graphiquement cette équation.\n\n$$x^2={{eval:r^2}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
 			"variables": [
 				{
 					"name": "r",
@@ -55,7 +55,7 @@
 			"hint": "Cherche les points de la courbe qui ont cette ordonnée, puis lis leurs abscisses. Il peut y en avoir deux, un seul ou aucun."
 		},
 		{
-			"statement": "Voici la courbe de la fonction carré et la droite d'équation $y={{eval:r^2}}$ en pointillé.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{eval:r^2}}   rouge   pointillé\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite horizontale en pointillé.\n```\n\nRésous graphiquement l'équation $x^2={{eval:r^2}}$ ci-dessous.\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"statement": "Voici la courbe de la fonction carré et la droite d'équation $y={{eval:r^2}}$ en pointillé.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{eval:r^2}}   rouge   pointillé\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite horizontale en pointillé.\n```\n\nRésous graphiquement cette équation.\n\n$$x^2={{eval:r^2}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
 			"variables": [
 				{
 					"name": "r",

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une nappe carrée a une aire de ${{a}}~\\unit{m^2}$.\n\nQuel calcul donne la longueur de son côté, en mètres ?\n\n```choix\n- $\\sqrt{ {{a}} }$\n- ${{a}}\\div4$\n- ${{a}}\\div2$\n- ${{a}}^2$\n```",
+			"statement": "Une nappe carrée a une aire de ${{a}}~\\unit{m^2}$.\n\nQuel calcul donne la longueur de son côté, en mètres ?\n\n```choix\n- $\\sqrt{ {{a}} }$\n- ${{a}}\\div4$\n- ${{a}}\\div2$\n- ${{a}}^2$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -53,7 +53,7 @@
 			"hint": "Écris la formule de l'aire avec la longueur cherchée, puis isole cette longueur."
 		},
 		{
-			"statement": "Une piscine ronde a une surface de ${{a}}~\\unit{m^2}$.\n\nQuel calcul donne son rayon, en mètres ?\n\n```choix\n- $\\sqrt{ {{a}}\\div\\pi }$\n- $\\sqrt{ {{a}} }\\div\\pi$\n- ${{a}}\\div\\pi$\n- ${{a}}\\div(2\\pi)$\n```",
+			"statement": "Une piscine ronde a une surface de ${{a}}~\\unit{m^2}$.\n\nQuel calcul donne son rayon, en mètres ?\n\n```choix\n- $\\sqrt{ {{a}}\\div\\pi }$\n- $\\sqrt{ {{a}} }\\div\\pi$\n- ${{a}}\\div\\pi$\n- ${{a}}\\div(2\\pi)$\n```",
 			"variables": [
 				{
 					"name": "a",
