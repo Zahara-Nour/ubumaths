@@ -173,6 +173,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Une réponse juste écrite autrement est refusée par défaut (`bad_form`), specs vertes. Énoncé sans forme imposée → `acceptDecimal`
   sur la case (0,5 pour 1/2 ; David, 2026-12-31) ; réponse avec e, ln ou √ → `form: off` et `spaces: off`. Contrôler le lot et les
   modèles repris : `pnpm tsx scripts/questions/sonde-ecritures.ts --dir <lot>`, puis `--chapitre <fichier>` ; « 0 écritures essayées » ne prouve rien.
+- Réponse en inégalité (`x < 3/2`) : « x < 1,5 » est refusé (`bad_form`). Tirer des bornes non décimales (tiers, sixièmes, septièmes, neuvièmes).
+- Droite graduée à représenter : `essai-du-lot.ts` ne joue pas ce geste ; `docs/wip/questions/objectifs-3e-equations/droite.ts` le joue au clavier.
 - Bloc `associer` avec des traits à relier : traits faux au verso des flash-cards (V448) ; prendre `geste: étiquettes`.
 - Virgule seule en début de ligne après une formule (énumération) : passer en liste à puces. « On a … : formule. » : la formule va
   sur sa propre étape.

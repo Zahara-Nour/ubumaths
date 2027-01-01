@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Trouver toutes les solutions : équations et inéquations » (3e)
 date: 2027-01-01
-status: étape 5, retrait des séries
+status: terminé
 ---
 
 # Objectifs du chapitre « Trouver toutes les solutions : équations et inéquations » (3e)
@@ -10,18 +10,17 @@ status: étape 5, retrait des séries
 
 _Mis à jour le 2027-01-01._
 
-- **État** : relevé en prod fait ; liste de 17 objectifs et paquets des 5 groupes validés par David le 2027-01-01.
-- **Écrit** : les 23 modèles neufs, mergés (#4984), en brouillon en prod depuis le 2027-01-01 (`id` dans les JSON).
-- **Publiés** : les 23, rangés (#4991), validés puis publiés par David le 2027-01-01.
-- **Objectifs écrits** en prod par David le 2027-01-01 (fichier mergé, #4996) : 17, conformes au fichier.
-- **Prochaine action** : retrait des huit séries en double (simulation verte), puis étape 6 (tableau des lots, journal archivé).
-- **En attente de David** : son accord pour le retrait, et la commande `retirer-series-remplacees.ts --publier`.
+- **État** : chantier clos le 2027-01-01. En prod : 23 modèles neufs publiés, 17 objectifs dans « Les exercices », 8 séries
+  en double retirées, 10 restent (PR #4984, #4991, #4996).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Jamais vu à l'écran par la session** : un programme assemblé pour O17a et O17b ; l'aperçu du chapitre ; une partie des
+  écrans rephotographiés après les dernières corrections de texte.
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
-- **Worktree** : aucun ; la suite se fait depuis le dépôt principal.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2027-01-01)
 

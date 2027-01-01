@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g5.py (objectifs de « Équations et inéquations », 3e).
 
-Paquets validés : docs/wip/objectifs-3e-equations-progress.md, étape 2. À lancer depuis la racine du dépôt.
+Paquets validés : docs/archive/wip/objectifs-3e-equations-progress.md, étape 2. À lancer depuis la racine du dépôt.
 """
 import importlib.util
 import os
