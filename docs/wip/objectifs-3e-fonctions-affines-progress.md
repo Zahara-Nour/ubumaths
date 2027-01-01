@@ -8,10 +8,10 @@ status: en cours, modèles écrits, brouillons à créer en prod
 
 ## Reprendre ici
 
-- **État** : chapitre lu en prod, liste (15 objectifs) et paquets des quatre groupes validés (validations 1 et 2). Les 25 modèles neufs sont écrits, vérifiés et joués en local (toutes les variations vues à l'écran) ; 3 coups de pouce prêts.
-- **Prochaine action** : une fois les brouillons créés, commiter les `id`, générer la migration de rangement et celle des coups de pouce
-  (`migration-contenu.ts --dir scripts/questions/3e-objectifs-fonctions-affines-coups-de-pouce`), puis une seule PR.
-- **En attente de David** : créer les brouillons (`bash docs/wip/questions/objectifs-3e-fonctions-affines/creer.sh --publier`, depuis ce worktree).
+- **État** : liste et paquets validés ; 25 modèles neufs créés en brouillon en prod (2027-01-01), `id` dans les JSON ; migrations de
+  rangement (`20270101114850`) et des 3 coups de pouce (`20270101114854`) écrites et testées, dans la PR de la branche.
+- **Prochaine action** : PR mergée → `db:migrate`, puis relecture dans `/dev/modeles`, publication (`publier-lot.ts`), étape 4.
+- **En attente de David** : rien avant la relecture.
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines`.
 
