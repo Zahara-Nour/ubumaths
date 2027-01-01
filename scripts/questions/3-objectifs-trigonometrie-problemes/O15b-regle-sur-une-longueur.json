@@ -26,6 +26,7 @@
 				}
 			],
 			"conditions": [
+				"abs(10*(k*sin(b*\\pi/180))-round(10*(k*sin(b*\\pi/180)))) > 0.001",
 				"k*sin(b*\\pi/180) <= 50",
 				"abs(k*sin(b*\\pi/180)-50) >= 50*0.04",
 				"abs(k*sin(b*\\pi/180)-50) <= 50*0.35"
@@ -67,6 +68,7 @@
 				}
 			],
 			"conditions": [
+				"abs(10*(k*sin(b*\\pi/180))-round(10*(k*sin(b*\\pi/180)))) > 0.001",
 				"k*sin(b*\\pi/180) > 50",
 				"abs(k*sin(b*\\pi/180)-50) >= 50*0.04",
 				"abs(k*sin(b*\\pi/180)-50) <= 50*0.35"
@@ -108,6 +110,7 @@
 				}
 			],
 			"conditions": [
+				"abs(10*(k*cos(b*\\pi/180))-round(10*(k*cos(b*\\pi/180)))) > 0.001",
 				"k*cos(b*\\pi/180) >= 6",
 				"abs(k*cos(b*\\pi/180)-6) >= 6*0.04",
 				"abs(k*cos(b*\\pi/180)-6) <= 6*0.35"
@@ -149,6 +152,7 @@
 				}
 			],
 			"conditions": [
+				"abs(10*(k*cos(b*\\pi/180))-round(10*(k*cos(b*\\pi/180)))) > 0.001",
 				"k*cos(b*\\pi/180) < 6",
 				"abs(k*cos(b*\\pi/180)-6) >= 6*0.04",
 				"abs(k*cos(b*\\pi/180)-6) <= 6*0.35"

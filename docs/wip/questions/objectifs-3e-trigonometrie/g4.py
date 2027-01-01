@@ -80,7 +80,7 @@ def regle_longueur(f, noms, sens, cherche, texte, question, comparer, oui, b, k,
     signe, borne = comparer
     x = f'k*{f_de(f, "b")}'
     vrai = f'{x} {signe} {borne}'
-    marge = [vrai if oui else f'{x} {">" if signe == "<=" else "<"} {borne}', f'abs({x}-{borne}) >= {borne}*0.04', f'abs({x}-{borne}) <= {borne}*0.35']
+    marge = [f'abs(10*({x})-round(10*({x}))) > 0.001', vrai if oui else f'{x} {">" if signe == "<=" else "<"} {borne}', f'abs({x}-{borne}) >= {borne}*0.04', f'abs({x}-{borne}) <= {borne}*0.35']
     return qcm(f'{texte} On donne :\n\n{puces(long(c["hyp"], "{{k}}", "m") + f" et ${hat(noms)}={deg(chr(123) * 2 + chr(98) + chr(125) * 2)}$")}\n\n{triangle(noms, "b", *sens)}\n\n{question}', ['Oui', 'Non'], 0 if oui else 1,
                {(1 if oui else 0): (('Non à tort', 'Ne compare pas la longueur donnée à la règle : calcule d\'abord la bonne longueur avec la trigonométrie.') if oui
                                     else ('Oui à tort', 'La figure ne suffit pas. Calcule la longueur demandée par la règle, puis compare.'))},
