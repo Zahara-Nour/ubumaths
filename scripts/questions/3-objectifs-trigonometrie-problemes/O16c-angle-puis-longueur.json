@@ -1,0 +1,289 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Résoudre un problème de trigonométrie en plusieurs étapes : cas 3",
+	"description": "Un angle, puis une longueur dans un autre triangle.",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 270,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Deux échelles $[PH]$ et $[QK]$ sont posées contre un mur vertical. Elles font le même angle avec le sol horizontal. On donne :\n\n- $PS={{eval:m;d}}~\\unit{m}$ et $HP={{eval:n;d}}~\\unit{m}$\n- $KQ={{k}}~\\unit{m}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.4\ndescription: Triangles SPH et SQK rectangles en S, avec le même angle en P et en Q.\n---\nS = point(9, 1, etiquette=\"bas-droite\")\nQ = point({{eval:round(100*(9-min(7.6/cos(acos(m/n)),5.6/sin(acos(m/n)))*cos(acos(m/n))))/100;d}}, 1, etiquette=\"bas-gauche\")\nK = point(9, {{eval:round(100*(1+min(7.6/cos(acos(m/n)),5.6/sin(acos(m/n)))*sin(acos(m/n))))/100;d}}, etiquette=\"droite\")\nP = point({{eval:round(100*(9-(n/k)*min(7.6/cos(acos(m/n)),5.6/sin(acos(m/n)))*cos(acos(m/n))))/100;d}}, 1, etiquette=\"bas\")\nH = point(9, {{eval:round(100*(1+(n/k)*min(7.6/cos(acos(m/n)),5.6/sin(acos(m/n)))*sin(acos(m/n))))/100;d}}, etiquette=\"droite\")\nsegment(Q, S)\nsegment(S, K)\nsegment(P, H)\nsegment(Q, K)\nangle(Q, S, K, marque=\"carre\")\nangle(H, P, S)\nangle(K, Q, S)\n```\n\nCalcule la hauteur atteinte par la grande échelle, c'est-à-dire $KS$ arrondie au dixième. Garde les valeurs exactes dans la calculatrice jusqu'au dernier calcul.\n\n$KS\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "mm",
+					"expression": "10..25"
+				},
+				{
+					"name": "nn",
+					"expression": "30..50"
+				},
+				{
+					"name": "m",
+					"expression": "eval:mm/10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:nn/10"
+				},
+				{
+					"name": "k",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [
+				"mm < nn",
+				"acos(m/n)*180/\\pi >= 55",
+				"acos(m/n)*180/\\pi <= 76",
+				"n/k >= 0.35",
+				"n/k <= 0.75",
+				"abs(10*(k*sin(acos(m/n)))-round(10*(k*sin(acos(m/n))))) < 0.4",
+				"mod(round(10*(k*sin(acos(m/n)))),10) != 0",
+				"abs(10*(k*sin(acos(m/n)))-round(10*(k*sin(acos(m/n))))) > 0.001",
+				"abs((k*sin(acos(m/n)))-(k*cos(acos(m/n)))) > 0.11",
+				"abs((k*sin(acos(m/n)))-(k/sin(acos(m/n)))) > 0.11",
+				"abs((k*cos(acos(m/n)))-(k/sin(acos(m/n)))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*sin(acos(m/n))))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*cos(acos(m/n))))/10;d}}",
+							"label": "Mauvais côté",
+							"message": "Tu as calculé l'autre côté de l'angle droit. Ici, on cherche KS : il faut le sinus."
+						},
+						{
+							"answer": "{{eval:round(10*(k/sin(acos(m/n))))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "KQ est l'hypoténuse et KS est au numérateur : on multiplie."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin(round(acos(m/n)*180/\\pi)*\\pi/180)))/10;d}}",
+							"label": "Arrondi trop tôt",
+							"message": "Tu as arrondi un résultat avant la fin. Garde les valeurs exactes dans la calculatrice."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $SPH$ on connaît deux côtés : on peut calculer l'angle.",
+					"$$\\cos\\widehat{HPS}=\\dfrac{PS}{HP}=\\dfrac{ {{eval:m;d}} }{ {{eval:n;d}} }$$",
+					"Avec la touche $\\cos^{-1}$ de la calculatrice, on trouve environ ${{eval:round(100*acos(m/n)*180/\\pi)/100;d}}^{\\circ}$ pour cet angle.",
+					"L'angle est le même dans le triangle $SQK$ et on connaît son hypoténuse.",
+					"$$\\sin\\widehat{KQS}=\\dfrac{KS}{KQ}$$",
+					"$$KS={{k}}\\times\\sin\\widehat{KQS}$$",
+					"$KS\\approx {{eval:round(10*(k*sin(acos(m/n))))/10;d}}~\\unit{m}$ au dixième près."
+				]
+			},
+			"hint": "L'angle avec le sol est le même dans les deux triangles. Calcule-le dans celui où tu connais deux côtés."
+		},
+		{
+			"statement": "Deux rampes $[AR]$ et $[DT]$ montent contre un même mur vertical. Elles font le même angle avec le sol horizontal. On donne :\n\n- $RS={{eval:m;d}}~\\unit{m}$ et $AR={{eval:n;d}}~\\unit{m}$\n- $DT={{k}}~\\unit{m}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.4\ndescription: Triangles SAR et SDT rectangles en S, avec le même angle en A et en D.\n---\nS = point(1, 1, etiquette=\"bas-gauche\")\nD = point({{eval:round(100*(1+min(7.6/cos(asin(m/n)),5.6/sin(asin(m/n)))*cos(asin(m/n))))/100;d}}, 1, etiquette=\"bas-droite\")\nT = point(1, {{eval:round(100*(1+min(7.6/cos(asin(m/n)),5.6/sin(asin(m/n)))*sin(asin(m/n))))/100;d}}, etiquette=\"gauche\")\nA = point({{eval:round(100*(1+(n/k)*min(7.6/cos(asin(m/n)),5.6/sin(asin(m/n)))*cos(asin(m/n))))/100;d}}, 1, etiquette=\"bas\")\nR = point(1, {{eval:round(100*(1+(n/k)*min(7.6/cos(asin(m/n)),5.6/sin(asin(m/n)))*sin(asin(m/n))))/100;d}}, etiquette=\"gauche\")\nsegment(D, S)\nsegment(S, T)\nsegment(A, R)\nsegment(D, T)\nangle(D, S, T, marque=\"carre\")\nangle(R, A, S)\nangle(T, D, S)\n```\n\nCalcule la distance au sol de la grande rampe, c'est-à-dire $DS$ arrondie au dixième. Garde les valeurs exactes dans la calculatrice jusqu'au dernier calcul.\n\n$DS\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "mm",
+					"expression": "10..35"
+				},
+				{
+					"name": "nn",
+					"expression": "30..60"
+				},
+				{
+					"name": "m",
+					"expression": "eval:mm/10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:nn/10"
+				},
+				{
+					"name": "k",
+					"expression": "6..14"
+				}
+			],
+			"conditions": [
+				"mm < nn",
+				"asin(m/n)*180/\\pi >= 18",
+				"asin(m/n)*180/\\pi <= 40",
+				"n/k >= 0.35",
+				"n/k <= 0.75",
+				"abs(10*(k*cos(asin(m/n)))-round(10*(k*cos(asin(m/n))))) < 0.4",
+				"mod(round(10*(k*cos(asin(m/n)))),10) != 0",
+				"abs(10*(k*cos(asin(m/n)))-round(10*(k*cos(asin(m/n))))) > 0.001",
+				"abs((k*cos(asin(m/n)))-(k*sin(asin(m/n)))) > 0.11",
+				"abs((k*cos(asin(m/n)))-(k/cos(asin(m/n)))) > 0.11",
+				"abs((k*sin(asin(m/n)))-(k/cos(asin(m/n)))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*cos(asin(m/n))))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*sin(asin(m/n))))/10;d}}",
+							"label": "Mauvais côté",
+							"message": "Tu as calculé l'autre côté de l'angle droit. Ici, on cherche DS : il faut le cosinus."
+						},
+						{
+							"answer": "{{eval:round(10*(k/cos(asin(m/n))))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "DT est l'hypoténuse et DS est au numérateur : on multiplie."
+						},
+						{
+							"answer": "{{eval:round(10*(k*cos(round(asin(m/n)*180/\\pi)*\\pi/180)))/10;d}}",
+							"label": "Arrondi trop tôt",
+							"message": "Tu as arrondi un résultat avant la fin. Garde les valeurs exactes dans la calculatrice."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $SAR$ on connaît deux côtés : on peut calculer l'angle.",
+					"$$\\sin\\widehat{RAS}=\\dfrac{RS}{AR}=\\dfrac{ {{eval:m;d}} }{ {{eval:n;d}} }$$",
+					"Avec la touche $\\sin^{-1}$ de la calculatrice, on trouve environ ${{eval:round(100*asin(m/n)*180/\\pi)/100;d}}^{\\circ}$ pour cet angle.",
+					"L'angle est le même dans le triangle $SDT$ et on connaît son hypoténuse.",
+					"$$\\cos\\widehat{SDT}=\\dfrac{DS}{DT}$$",
+					"$$DS={{k}}\\times\\cos\\widehat{SDT}$$",
+					"$DS\\approx {{eval:round(10*(k*cos(asin(m/n))))/10;d}}~\\unit{m}$ au dixième près."
+				]
+			},
+			"hint": "L'angle avec le sol est le même dans les deux triangles. Calcule-le dans celui où tu connais deux côtés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"mm": "25",
+				"nn": "49",
+				"k": "11",
+				"m": "2.5",
+				"n": "4.9"
+			},
+			"answers": ["9.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"mm": "25",
+				"nn": "49",
+				"k": "11",
+				"m": "2.5",
+				"n": "4.9"
+			},
+			"answers": ["5.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'autre côté de l'angle droit. Ici, on cherche KS : il faut le sinus."
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"mm": "25",
+				"nn": "49",
+				"k": "11",
+				"m": "2.5",
+				"n": "4.9"
+			},
+			"answers": ["12.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "KQ est l'hypoténuse et KS est au numérateur : on multiplie."
+			}
+		},
+		{
+			"description": "Arrondi trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"mm": "25",
+				"nn": "49",
+				"k": "11",
+				"m": "2.5",
+				"n": "4.9"
+			},
+			"answers": ["9.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi un résultat avant la fin. Garde les valeurs exactes dans la calculatrice."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"mm": "30",
+				"nn": "48",
+				"k": "7",
+				"m": "3",
+				"n": "4.8"
+			},
+			"answers": ["5.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"mm": "30",
+				"nn": "48",
+				"k": "7",
+				"m": "3",
+				"n": "4.8"
+			},
+			"answers": ["4.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'autre côté de l'angle droit. Ici, on cherche DS : il faut le cosinus."
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"mm": "30",
+				"nn": "48",
+				"k": "7",
+				"m": "3",
+				"n": "4.8"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "DT est l'hypoténuse et DS est au numérateur : on multiplie."
+			}
+		},
+		{
+			"description": "Arrondi trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"mm": "30",
+				"nn": "48",
+				"k": "7",
+				"m": "3",
+				"n": "4.8"
+			},
+			"answers": ["5.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi un résultat avant la fin. Garde les valeurs exactes dans la calculatrice."
+			}
+		}
+	]
+}

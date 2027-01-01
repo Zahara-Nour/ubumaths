@@ -1,0 +1,475 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle",
+		"point": "3-061"
+	},
+	"title": "Choisir entre le cosinus, le sinus et la tangente : cas 1",
+	"description": "On cherche une longueur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$ sur cette figure. On connaît $BC={{k}}~\\unit{cm}$ et $\\widehat{ABC}={{b}}^{\\circ}$ dans ce triangle. On cherche la longueur $AB$ en un seul calcul.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle ABC rectangle en A, angle en B marqué.\n---\nA = point({{eval:round(100*(5+3.1*cos((15+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((15+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nB = point({{eval:round(100*(5-3.1*cos((15-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((15-(b))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nC = point({{eval:round(100*(5+3.1*cos((15-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((15-(b))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\nPour cela, on utilise :\n\n```choix\nmelanger: non\n- le cosinus\n- le sinus\n- la tangente\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..65"
+				},
+				{
+					"name": "k",
+					"expression": "4..15"
+				}
+			],
+			"conditions": ["b != 45"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sinus à tort",
+							"message": "Le sinus utilise le côté opposé et l'hypoténuse. Ici, les deux côtés en jeu sont le côté adjacent et l'hypoténuse."
+						},
+						{
+							"answer": "2",
+							"label": "Tangente à tort",
+							"message": "La tangente utilise les deux côtés de l'angle droit. Ici, les deux côtés en jeu sont le côté adjacent et l'hypoténuse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Regarde l'angle $\\widehat{ABC}$ de ce triangle. L'hypoténuse est $[BC]$ (en face de l'angle droit), le côté adjacent est $[AB]$ (il touche l'angle) et le côté opposé est $[AC]$ (en face de l'angle).",
+					"Les deux côtés en jeu sont le côté adjacent et l'hypoténuse. Le cosinus est le quotient du côté adjacent par l'hypoténuse."
+				]
+			},
+			"hint": "Repère les deux côtés dont on parle : hypoténuse, côté adjacent ou côté opposé ? Puis cherche le quotient qui utilise ces deux-là."
+		},
+		{
+			"statement": "Le triangle $RST$ est rectangle en $R$ sur cette figure. On connaît $ST={{k}}~\\unit{cm}$ et $\\widehat{RST}={{b}}^{\\circ}$ dans ce triangle. On cherche la longueur $RT$ en un seul calcul.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle RST rectangle en R, angle en S marqué.\n---\nR = point({{eval:round(100*(5+3.1*cos((200-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((200-(b))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nS = point({{eval:round(100*(5-3.1*cos((200+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((200+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nT = point({{eval:round(100*(5+3.1*cos((200+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((200+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nsegment(R, S)\nsegment(S, T)\nsegment(T, R)\nangle(S, R, T, marque=\"carre\")\nangle(T, S, R)\n```\n\nPour cela, on utilise :\n\n```choix\nmelanger: non\n- le cosinus\n- le sinus\n- la tangente\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..65"
+				},
+				{
+					"name": "k",
+					"expression": "4..15"
+				}
+			],
+			"conditions": ["b != 45"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cosinus à tort",
+							"message": "Le cosinus utilise le côté adjacent et l'hypoténuse. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse."
+						},
+						{
+							"answer": "2",
+							"label": "Tangente à tort",
+							"message": "La tangente utilise les deux côtés de l'angle droit. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Regarde l'angle $\\widehat{RST}$ de ce triangle. L'hypoténuse est $[ST]$ (en face de l'angle droit), le côté adjacent est $[RS]$ (il touche l'angle) et le côté opposé est $[RT]$ (en face de l'angle).",
+					"Les deux côtés en jeu sont le côté opposé et l'hypoténuse. Le sinus est le quotient du côté opposé par l'hypoténuse."
+				]
+			},
+			"hint": "Repère les deux côtés dont on parle : hypoténuse, côté adjacent ou côté opposé ? Puis cherche le quotient qui utilise ces deux-là."
+		},
+		{
+			"statement": "Le triangle $EFG$ est rectangle en $E$ sur cette figure. On connaît $EF={{k}}~\\unit{cm}$ et $\\widehat{EFG}={{b}}^{\\circ}$ dans ce triangle. On cherche la longueur $EG$ en un seul calcul.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle EFG rectangle en E, angle en F marqué.\n---\nE = point({{eval:round(100*(5+3.1*cos((110-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((110-(b))*\\pi/180)))/100;d}}, etiquette=\"haut\")\nF = point({{eval:round(100*(5-3.1*cos((110+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((110+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nG = point({{eval:round(100*(5+3.1*cos((110+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((110+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nsegment(E, F)\nsegment(F, G)\nsegment(G, E)\nangle(F, E, G, marque=\"carre\")\nangle(G, F, E)\n```\n\nPour cela, on utilise :\n\n```choix\nmelanger: non\n- le cosinus\n- le sinus\n- la tangente\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..65"
+				},
+				{
+					"name": "k",
+					"expression": "4..15"
+				}
+			],
+			"conditions": ["b != 45"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cosinus à tort",
+							"message": "Le cosinus utilise le côté adjacent et l'hypoténuse. Ici, les deux côtés en jeu sont les deux côtés de l'angle droit."
+						},
+						{
+							"answer": "1",
+							"label": "Sinus à tort",
+							"message": "Le sinus utilise le côté opposé et l'hypoténuse. Ici, les deux côtés en jeu sont les deux côtés de l'angle droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Regarde l'angle $\\widehat{EFG}$ de ce triangle. L'hypoténuse est $[FG]$ (en face de l'angle droit), le côté adjacent est $[EF]$ (il touche l'angle) et le côté opposé est $[EG]$ (en face de l'angle).",
+					"Les deux côtés en jeu sont le côté opposé et le côté adjacent. La tangente est le quotient du côté opposé par le côté adjacent."
+				]
+			},
+			"hint": "Repère les deux côtés dont on parle : hypoténuse, côté adjacent ou côté opposé ? Puis cherche le quotient qui utilise ces deux-là."
+		},
+		{
+			"statement": "Le triangle $KLM$ est rectangle en $K$ sur cette figure. On connaît $KL={{k}}~\\unit{cm}$ et $\\widehat{KLM}={{b}}^{\\circ}$ dans ce triangle. On cherche la longueur $LM$ en un seul calcul.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle KLM rectangle en K, angle en L marqué.\n---\nK = point({{eval:round(100*(5+3.1*cos((0+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nL = point({{eval:round(100*(5-3.1*cos((0-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((0-(b))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nM = point({{eval:round(100*(5+3.1*cos((0-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0-(b))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nsegment(K, L)\nsegment(L, M)\nsegment(M, K)\nangle(L, K, M, marque=\"carre\")\nangle(M, L, K)\n```\n\nPour cela, on utilise :\n\n```choix\nmelanger: non\n- le cosinus\n- le sinus\n- la tangente\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..65"
+				},
+				{
+					"name": "k",
+					"expression": "4..15"
+				}
+			],
+			"conditions": ["b != 45"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sinus à tort",
+							"message": "Le sinus utilise le côté opposé et l'hypoténuse. Ici, les deux côtés en jeu sont le côté adjacent et l'hypoténuse."
+						},
+						{
+							"answer": "2",
+							"label": "Tangente à tort",
+							"message": "La tangente utilise les deux côtés de l'angle droit. Ici, les deux côtés en jeu sont le côté adjacent et l'hypoténuse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Regarde l'angle $\\widehat{KLM}$ de ce triangle. L'hypoténuse est $[LM]$ (en face de l'angle droit), le côté adjacent est $[KL]$ (il touche l'angle) et le côté opposé est $[KM]$ (en face de l'angle).",
+					"Les deux côtés en jeu sont le côté adjacent et l'hypoténuse. Le cosinus est le quotient du côté adjacent par l'hypoténuse."
+				]
+			},
+			"hint": "Repère les deux côtés dont on parle : hypoténuse, côté adjacent ou côté opposé ? Puis cherche le quotient qui utilise ces deux-là."
+		},
+		{
+			"statement": "Le triangle $DIJ$ est rectangle en $D$ sur cette figure. On connaît $DJ={{k}}~\\unit{cm}$ et $\\widehat{DIJ}={{b}}^{\\circ}$ dans ce triangle. On cherche la longueur $IJ$ en un seul calcul.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle DIJ rectangle en D, angle en I marqué.\n---\nD = point({{eval:round(100*(5+3.1*cos((180-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180-(b))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nI = point({{eval:round(100*(5-3.1*cos((180+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((180+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nJ = point({{eval:round(100*(5+3.1*cos((180+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nsegment(D, I)\nsegment(I, J)\nsegment(J, D)\nangle(I, D, J, marque=\"carre\")\nangle(J, I, D)\n```\n\nPour cela, on utilise :\n\n```choix\nmelanger: non\n- le cosinus\n- le sinus\n- la tangente\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..65"
+				},
+				{
+					"name": "k",
+					"expression": "4..15"
+				}
+			],
+			"conditions": ["b != 45"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cosinus à tort",
+							"message": "Le cosinus utilise le côté adjacent et l'hypoténuse. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse."
+						},
+						{
+							"answer": "2",
+							"label": "Tangente à tort",
+							"message": "La tangente utilise les deux côtés de l'angle droit. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Regarde l'angle $\\widehat{DIJ}$ de ce triangle. L'hypoténuse est $[IJ]$ (en face de l'angle droit), le côté adjacent est $[DI]$ (il touche l'angle) et le côté opposé est $[DJ]$ (en face de l'angle).",
+					"Les deux côtés en jeu sont le côté opposé et l'hypoténuse. Le sinus est le quotient du côté opposé par l'hypoténuse."
+				]
+			},
+			"hint": "Repère les deux côtés dont on parle : hypoténuse, côté adjacent ou côté opposé ? Puis cherche le quotient qui utilise ces deux-là."
+		},
+		{
+			"statement": "Le triangle $PUV$ est rectangle en $P$ sur cette figure. On connaît $PV={{k}}~\\unit{cm}$ et $\\widehat{PUV}={{b}}^{\\circ}$ dans ce triangle. On cherche la longueur $PU$ en un seul calcul.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle PUV rectangle en P, angle en U marqué.\n---\nP = point({{eval:round(100*(5+3.1*cos((-40-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-40-(b))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nU = point({{eval:round(100*(5-3.1*cos((-40+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((-40+(b))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nV = point({{eval:round(100*(5+3.1*cos((-40+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-40+(b))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nsegment(P, U)\nsegment(U, V)\nsegment(V, P)\nangle(U, P, V, marque=\"carre\")\nangle(V, U, P)\n```\n\nPour cela, on utilise :\n\n```choix\nmelanger: non\n- le cosinus\n- le sinus\n- la tangente\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..65"
+				},
+				{
+					"name": "k",
+					"expression": "4..15"
+				}
+			],
+			"conditions": ["b != 45"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cosinus à tort",
+							"message": "Le cosinus utilise le côté adjacent et l'hypoténuse. Ici, les deux côtés en jeu sont les deux côtés de l'angle droit."
+						},
+						{
+							"answer": "1",
+							"label": "Sinus à tort",
+							"message": "Le sinus utilise le côté opposé et l'hypoténuse. Ici, les deux côtés en jeu sont les deux côtés de l'angle droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Regarde l'angle $\\widehat{PUV}$ de ce triangle. L'hypoténuse est $[UV]$ (en face de l'angle droit), le côté adjacent est $[PU]$ (il touche l'angle) et le côté opposé est $[PV]$ (en face de l'angle).",
+					"Les deux côtés en jeu sont le côté opposé et le côté adjacent. La tangente est le quotient du côté opposé par le côté adjacent."
+				]
+			},
+			"hint": "Repère les deux côtés dont on parle : hypoténuse, côté adjacent ou côté opposé ? Puis cherche le quotient qui utilise ces deux-là."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sinus à tort",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sinus utilise le côté opposé et l'hypoténuse. Ici, les deux côtés en jeu sont le côté adjacent et l'hypoténuse."
+			}
+		},
+		{
+			"description": "Tangente à tort",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente utilise les deux côtés de l'angle droit. Ici, les deux côtés en jeu sont le côté adjacent et l'hypoténuse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50",
+				"k": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus à tort",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50",
+				"k": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus utilise le côté adjacent et l'hypoténuse. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse."
+			}
+		},
+		{
+			"description": "Tangente à tort",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50",
+				"k": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente utilise les deux côtés de l'angle droit. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "40",
+				"k": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus à tort",
+			"variationIndex": 2,
+			"variables": {
+				"b": "40",
+				"k": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus utilise le côté adjacent et l'hypoténuse. Ici, les deux côtés en jeu sont les deux côtés de l'angle droit."
+			}
+		},
+		{
+			"description": "Sinus à tort",
+			"variationIndex": 2,
+			"variables": {
+				"b": "40",
+				"k": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sinus utilise le côté opposé et l'hypoténuse. Ici, les deux côtés en jeu sont les deux côtés de l'angle droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"b": "32",
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sinus à tort",
+			"variationIndex": 3,
+			"variables": {
+				"b": "32",
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sinus utilise le côté opposé et l'hypoténuse. Ici, les deux côtés en jeu sont le côté adjacent et l'hypoténuse."
+			}
+		},
+		{
+			"description": "Tangente à tort",
+			"variationIndex": 3,
+			"variables": {
+				"b": "32",
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente utilise les deux côtés de l'angle droit. Ici, les deux côtés en jeu sont le côté adjacent et l'hypoténuse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"b": "58",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus à tort",
+			"variationIndex": 4,
+			"variables": {
+				"b": "58",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus utilise le côté adjacent et l'hypoténuse. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse."
+			}
+		},
+		{
+			"description": "Tangente à tort",
+			"variationIndex": 4,
+			"variables": {
+				"b": "58",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente utilise les deux côtés de l'angle droit. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"b": "44",
+				"k": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus à tort",
+			"variationIndex": 5,
+			"variables": {
+				"b": "44",
+				"k": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus utilise le côté adjacent et l'hypoténuse. Ici, les deux côtés en jeu sont les deux côtés de l'angle droit."
+			}
+		},
+		{
+			"description": "Sinus à tort",
+			"variationIndex": 5,
+			"variables": {
+				"b": "44",
+				"k": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sinus utilise le côté opposé et l'hypoténuse. Ici, les deux côtés en jeu sont les deux côtés de l'angle droit."
+			}
+		}
+	]
+}

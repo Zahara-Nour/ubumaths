@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Trouver une longueur dans une égalité avec cos, sin ou tan : cas 2",
+	"description": "La longueur est au dénominateur.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que $\\cos({{b}}^{\\circ})=\\dfrac{ {{k}} }{BC}$ et que $BC$ est une longueur en centimètres.\n\nCalcule la longueur $BC$ arrondie au dixième.\n\n$BC\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..70"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(10*(k/cos(b*\\pi/180))-round(10*(k/cos(b*\\pi/180)))) < 0.4",
+				"mod(round(10*(k/cos(b*\\pi/180))),10) != 0",
+				"abs(10*(k/cos(b*\\pi/180))-round(10*(k/cos(b*\\pi/180)))) > 0.001",
+				"abs((k/cos(b*\\pi/180))-(k*cos(b*\\pi/180))) > 0.11",
+				"abs((k/cos(b*\\pi/180))-(k/cos(b))) > 0.11",
+				"abs((k*cos(b*\\pi/180))-(k/cos(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k/cos(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*cos(b*\\pi/180)))/10;d}}",
+							"label": "Multiplication au lieu de division",
+							"message": "BC est au dénominateur : on divise, on ne multiplie pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k/cos(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur cherchée est au dénominateur : avec un produit en croix, on divise ${{k}}$ par le cosinus de l'angle.",
+					"$$BC=\\dfrac{ {{k}} }{\\cos({{b}}^{\\circ})}$$",
+					"$BC\\approx {{eval:round(10*(k/cos(b*\\pi/180)))/10;d}}~\\unit{cm}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Écris l'égalité comme une égalité de deux quotients, puis fais un produit en croix. Vérifie que la calculatrice est en degrés."
+		},
+		{
+			"statement": "On sait que $\\sin({{b}}^{\\circ})=\\dfrac{ {{k}} }{ST}$ et que $ST$ est une longueur en centimètres.\n\nCalcule la longueur $ST$ arrondie au dixième.\n\n$ST\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..70"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(10*(k/sin(b*\\pi/180))-round(10*(k/sin(b*\\pi/180)))) < 0.4",
+				"mod(round(10*(k/sin(b*\\pi/180))),10) != 0",
+				"abs(10*(k/sin(b*\\pi/180))-round(10*(k/sin(b*\\pi/180)))) > 0.001",
+				"abs((k/sin(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k/sin(b*\\pi/180))-(k/sin(b))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k/sin(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k/sin(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}",
+							"label": "Multiplication au lieu de division",
+							"message": "ST est au dénominateur : on divise, on ne multiplie pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k/sin(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur cherchée est au dénominateur : avec un produit en croix, on divise ${{k}}$ par le sinus de l'angle.",
+					"$$ST=\\dfrac{ {{k}} }{\\sin({{b}}^{\\circ})}$$",
+					"$ST\\approx {{eval:round(10*(k/sin(b*\\pi/180)))/10;d}}~\\unit{cm}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Écris l'égalité comme une égalité de deux quotients, puis fais un produit en croix. Vérifie que la calculatrice est en degrés."
+		},
+		{
+			"statement": "On sait que $\\tan({{b}}^{\\circ})=\\dfrac{ {{k}} }{EF}$ et que $EF$ est une longueur en centimètres.\n\nCalcule la longueur $EF$ arrondie au dixième.\n\n$EF\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..70"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(10*(k/tan(b*\\pi/180))-round(10*(k/tan(b*\\pi/180)))) < 0.4",
+				"mod(round(10*(k/tan(b*\\pi/180))),10) != 0",
+				"abs(10*(k/tan(b*\\pi/180))-round(10*(k/tan(b*\\pi/180)))) > 0.001",
+				"abs((k/tan(b*\\pi/180))-(k*tan(b*\\pi/180))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k/tan(b))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k/tan(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k/tan(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}",
+							"label": "Multiplication au lieu de division",
+							"message": "EF est au dénominateur : on divise, on ne multiplie pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k/tan(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur cherchée est au dénominateur : avec un produit en croix, on divise ${{k}}$ par la tangente de l'angle.",
+					"$$EF=\\dfrac{ {{k}} }{\\tan({{b}}^{\\circ})}$$",
+					"$EF\\approx {{eval:round(10*(k/tan(b*\\pi/180)))/10;d}}~\\unit{cm}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Écris l'égalité comme une égalité de deux quotients, puis fais un produit en croix. Vérifie que la calculatrice est en degrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "54",
+				"k": "5"
+			},
+			"answers": ["8.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 0,
+			"variables": {
+				"b": "54",
+				"k": "5"
+			},
+			"answers": ["2.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "BC est au dénominateur : on divise, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 0,
+			"variables": {
+				"b": "54",
+				"k": "5"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["20.9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 1,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["6.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "ST est au dénominateur : on divise, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 1,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["-28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["17.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 2,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["8.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "EF est au dénominateur : on divise, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 2,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["25.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		}
+	]
+}

@@ -1,0 +1,295 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Résoudre un problème de trigonométrie en plusieurs étapes : cas 1",
+	"description": "Différence de deux hauteurs.",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une antenne $[BH]$ est posée sur le toit d'un immeuble $[SB]$ vertical. Du point $P$ du sol, on vise le bas et le haut de l'antenne. On donne :\n\n- $PS={{k}}~\\unit{m}$\n- $\\widehat{BPS}={{a}}^{\\circ}$ et $\\widehat{HPS}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.4\ndescription: Point P au sol, points S, B, H sur une même verticale.\n---\nP = point(1, 1, etiquette=\"gauche\")\nS = point({{eval:round(100*(1+min(8,5.6/tan((b)*\\pi/180))))/100;d}}, 1, etiquette=\"bas-droite\")\nB = point({{eval:round(100*(1+min(8,5.6/tan((b)*\\pi/180))))/100;d}}, {{eval:round(100*(1+min(8,5.6/tan((b)*\\pi/180))*tan((a)*\\pi/180)))/100;d}}, etiquette=\"droite\")\nH = point({{eval:round(100*(1+min(8,5.6/tan((b)*\\pi/180))))/100;d}}, {{eval:round(100*(1+min(8,5.6/tan((b)*\\pi/180))*tan((b)*\\pi/180)))/100;d}}, etiquette=\"haut\")\nsegment(P, S)\nsegment(S, H)\nsegment(P, B)\nsegment(P, H)\nangle(P, S, H, marque=\"carre\")\n```\n\nCalcule la hauteur de l'antenne, c'est-à-dire $BH$ arrondie au dixième. Garde les valeurs exactes dans la calculatrice jusqu'au dernier calcul.\n\n$BH\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..50"
+				},
+				{
+					"name": "b",
+					"expression": "28..62"
+				},
+				{
+					"name": "k",
+					"expression": "10..50"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))-round(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180))))) < 0.4",
+				"mod(round(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))),10) != 0",
+				"abs(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))-round(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180))))) > 0.001",
+				"abs((k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))-(k*tan((b)*\\pi/180))) > 0.11",
+				"abs((k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))-(k*tan((b-a)*\\pi/180))) > 0.11",
+				"abs((k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))-(k*(tan((b)*\\pi/180)+tan((a)*\\pi/180)))) > 0.11",
+				"abs((k*tan((b)*\\pi/180))-(k*tan((b-a)*\\pi/180))) > 0.11",
+				"abs((k*tan((b)*\\pi/180))-(k*(tan((b)*\\pi/180)+tan((a)*\\pi/180)))) > 0.11",
+				"abs((k*tan((b-a)*\\pi/180))-(k*(tan((b)*\\pi/180)+tan((a)*\\pi/180)))) > 0.11",
+				"a != 45",
+				"b != 45",
+				"b-a >= 6",
+				"b-a <= 20"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180))))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*tan((b)*\\pi/180)))/10;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la hauteur totale HS. Il reste à soustraire la hauteur BS."
+						},
+						{
+							"answer": "{{eval:round(10*(k*tan((b-a)*\\pi/180)))/10;d}}",
+							"label": "Angles soustraits",
+							"message": "On ne peut pas soustraire les angles : calcule les deux hauteurs, puis leur différence."
+						},
+						{
+							"answer": "{{eval:round(10*(k*(tan((b)*\\pi/180)+tan((a)*\\pi/180))))/10;d}}",
+							"label": "Somme au lieu de différence",
+							"message": "B est entre S et H : il faut soustraire les deux hauteurs, pas les ajouter."
+						},
+						{
+							"answer": "{{eval:round(10*(round(10*k*tan((b)*\\pi/180))/10-round(10*k*tan((a)*\\pi/180))/10))/10;d}}",
+							"label": "Arrondi trop tôt",
+							"message": "Tu as arrondi un résultat avant la fin. Garde les valeurs exactes dans la calculatrice."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les triangles $PSB$ et $PSH$ sont rectangles en $S$ et on connaît leur côté adjacent $[PS]$ : on utilise la tangente.",
+					"$$BS={{k}}\\times\\tan({{a}}^{\\circ})\\approx {{eval:round(1000*k*tan((a)*\\pi/180))/1000;d}}$$",
+					"$$HS={{k}}\\times\\tan({{b}}^{\\circ})\\approx {{eval:round(1000*k*tan((b)*\\pi/180))/1000;d}}$$",
+					"$$BH=HS-BS$$",
+					"$BH\\approx {{eval:round(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180))))/10;d}}~\\unit{m}$ au dixième près."
+				]
+			},
+			"hint": "Il y a deux triangles rectangles, qui ont un côté commun au sol. Calcule une hauteur dans chacun."
+		},
+		{
+			"statement": "Une statue $[CT]$ est posée sur une colonne $[SC]$ verticale. Du point $P$ du sol, Hugo vise les pieds et la tête de la statue. On donne :\n\n- $PS={{k}}~\\unit{m}$\n- $\\widehat{CPS}={{a}}^{\\circ}$ et $\\widehat{SPT}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.4\ndescription: Point P au sol, points S, C, T sur une même verticale.\n---\nP = point(9, 1, etiquette=\"droite\")\nS = point({{eval:round(100*(9-min(8,5.6/tan((b)*\\pi/180))))/100;d}}, 1, etiquette=\"bas-gauche\")\nC = point({{eval:round(100*(9-min(8,5.6/tan((b)*\\pi/180))))/100;d}}, {{eval:round(100*(1+min(8,5.6/tan((b)*\\pi/180))*tan((a)*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nT = point({{eval:round(100*(9-min(8,5.6/tan((b)*\\pi/180))))/100;d}}, {{eval:round(100*(1+min(8,5.6/tan((b)*\\pi/180))*tan((b)*\\pi/180)))/100;d}}, etiquette=\"haut\")\nsegment(P, S)\nsegment(S, T)\nsegment(P, C)\nsegment(P, T)\nangle(P, S, T, marque=\"carre\")\n```\n\nCalcule la hauteur de la statue, c'est-à-dire $CT$ arrondie au dixième. Garde les valeurs exactes dans la calculatrice jusqu'au dernier calcul.\n\n$CT\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..50"
+				},
+				{
+					"name": "b",
+					"expression": "28..62"
+				},
+				{
+					"name": "k",
+					"expression": "10..50"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))-round(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180))))) < 0.4",
+				"mod(round(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))),10) != 0",
+				"abs(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))-round(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180))))) > 0.001",
+				"abs((k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))-(k*tan((b)*\\pi/180))) > 0.11",
+				"abs((k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))-(k*tan((b-a)*\\pi/180))) > 0.11",
+				"abs((k*(tan((b)*\\pi/180)-tan((a)*\\pi/180)))-(k*(tan((b)*\\pi/180)+tan((a)*\\pi/180)))) > 0.11",
+				"abs((k*tan((b)*\\pi/180))-(k*tan((b-a)*\\pi/180))) > 0.11",
+				"abs((k*tan((b)*\\pi/180))-(k*(tan((b)*\\pi/180)+tan((a)*\\pi/180)))) > 0.11",
+				"abs((k*tan((b-a)*\\pi/180))-(k*(tan((b)*\\pi/180)+tan((a)*\\pi/180)))) > 0.11",
+				"a != 45",
+				"b != 45",
+				"b-a >= 6",
+				"b-a <= 20"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180))))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*tan((b)*\\pi/180)))/10;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la hauteur totale ST. Il reste à soustraire la hauteur CS."
+						},
+						{
+							"answer": "{{eval:round(10*(k*tan((b-a)*\\pi/180)))/10;d}}",
+							"label": "Angles soustraits",
+							"message": "On ne peut pas soustraire les angles : calcule les deux hauteurs, puis leur différence."
+						},
+						{
+							"answer": "{{eval:round(10*(k*(tan((b)*\\pi/180)+tan((a)*\\pi/180))))/10;d}}",
+							"label": "Somme au lieu de différence",
+							"message": "C est entre S et T : il faut soustraire les deux hauteurs, pas les ajouter."
+						},
+						{
+							"answer": "{{eval:round(10*(round(10*k*tan((b)*\\pi/180))/10-round(10*k*tan((a)*\\pi/180))/10))/10;d}}",
+							"label": "Arrondi trop tôt",
+							"message": "Tu as arrondi un résultat avant la fin. Garde les valeurs exactes dans la calculatrice."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les triangles $PSC$ et $PST$ sont rectangles en $S$ et on connaît leur côté adjacent $[PS]$ : on utilise la tangente.",
+					"$$CS={{k}}\\times\\tan({{a}}^{\\circ})\\approx {{eval:round(1000*k*tan((a)*\\pi/180))/1000;d}}$$",
+					"$$ST={{k}}\\times\\tan({{b}}^{\\circ})\\approx {{eval:round(1000*k*tan((b)*\\pi/180))/1000;d}}$$",
+					"$$CT=ST-CS$$",
+					"$CT\\approx {{eval:round(10*(k*(tan((b)*\\pi/180)-tan((a)*\\pi/180))))/10;d}}~\\unit{m}$ au dixième près."
+				]
+			},
+			"hint": "Il y a deux triangles rectangles, qui ont un côté commun au sol. Calcule une hauteur dans chacun."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "49",
+				"k": "39"
+			},
+			"answers": ["12.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "49",
+				"k": "39"
+			},
+			"answers": ["44.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur totale HS. Il reste à soustraire la hauteur BS."
+			}
+		},
+		{
+			"description": "Angles soustraits",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "49",
+				"k": "39"
+			},
+			"answers": ["6.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas soustraire les angles : calcule les deux hauteurs, puis leur différence."
+			}
+		},
+		{
+			"description": "Somme au lieu de différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "49",
+				"k": "39"
+			},
+			"answers": ["77.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "B est entre S et H : il faut soustraire les deux hauteurs, pas les ajouter."
+			}
+		},
+		{
+			"description": "Arrondi trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "49",
+				"k": "39"
+			},
+			"answers": ["12.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi un résultat avant la fin. Garde les valeurs exactes dans la calculatrice."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "49",
+				"k": "39"
+			},
+			"answers": ["12.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "49",
+				"k": "39"
+			},
+			"answers": ["44.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur totale ST. Il reste à soustraire la hauteur CS."
+			}
+		},
+		{
+			"description": "Angles soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "49",
+				"k": "39"
+			},
+			"answers": ["6.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas soustraire les angles : calcule les deux hauteurs, puis leur différence."
+			}
+		},
+		{
+			"description": "Somme au lieu de différence",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "49",
+				"k": "39"
+			},
+			"answers": ["77.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C est entre S et T : il faut soustraire les deux hauteurs, pas les ajouter."
+			}
+		},
+		{
+			"description": "Arrondi trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "49",
+				"k": "39"
+			},
+			"answers": ["12.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi un résultat avant la fin. Garde les valeurs exactes dans la calculatrice."
+			}
+		}
+	]
+}

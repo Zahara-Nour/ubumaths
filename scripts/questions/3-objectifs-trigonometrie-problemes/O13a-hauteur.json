@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Calculer une hauteur ou une distance avec la trigonométrie : cas 1",
+	"description": "Une hauteur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Depuis un point $P$ du sol, Léna voit le sommet $T$ d'un clocher. Le clocher $[ST]$ est vertical et le sol est horizontal. On donne :\n\n- $PS={{k}}~\\unit{m}$ et $\\widehat{SPT}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle SPT rectangle en S, angle en P marqué.\n---\nS = point({{eval:round(100*(5+3.1*cos((0-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0-(b))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nP = point({{eval:round(100*(5-3.1*cos((0+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((0+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nT = point({{eval:round(100*(5+3.1*cos((0+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nsegment(S, P)\nsegment(P, T)\nsegment(T, S)\nangle(P, S, T, marque=\"carre\")\nangle(T, P, S)\n```\n\nCalcule la hauteur du clocher, c'est-à-dire $ST$ arrondie au dixième.\n\n$ST\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..62"
+				},
+				{
+					"name": "k",
+					"expression": "12..60"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*tan(b*\\pi/180))-round(10*(k*tan(b*\\pi/180)))) < 0.4",
+				"mod(round(10*(k*tan(b*\\pi/180))),10) != 0",
+				"abs(10*(k*tan(b*\\pi/180))-round(10*(k*tan(b*\\pi/180)))) > 0.001",
+				"abs((k*tan(b*\\pi/180))-(k/tan(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k*tan(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k/tan(b*\\pi/180)))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}",
+							"label": "Sinus au lieu de tangente",
+							"message": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+						},
+						{
+							"answer": "{{eval:round(10*(k*tan(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle connu, on a le côté adjacent et on cherche le côté opposé : on utilise la tangente.",
+					"$$\\tan\\widehat{SPT}=\\dfrac{ST}{PS}$$",
+					"$$\\tan({{b}}^{\\circ})=\\dfrac{ST}{ {{k}} }$$",
+					"$$ST={{k}}\\times\\tan({{b}}^{\\circ})$$",
+					"$ST\\approx {{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}~\\unit{m}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Repère ce que tu connais et ce que tu cherches : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		},
+		{
+			"statement": "Un ballon $B$ est attaché au point $P$ du sol par une corde $[PB]$ bien tendue. Il flotte juste au-dessus du point $S$ du sol horizontal. On donne :\n\n- $BP={{k}}~\\unit{m}$ et $\\widehat{BPS}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle SPB rectangle en S, angle en P marqué.\n---\nS = point({{eval:round(100*(5+3.1*cos((180+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nP = point({{eval:round(100*(5-3.1*cos((180-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((180-(b))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nB = point({{eval:round(100*(5+3.1*cos((180-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180-(b))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nsegment(S, P)\nsegment(P, B)\nsegment(B, S)\nangle(P, S, B, marque=\"carre\")\nangle(B, P, S)\n```\n\nCalcule la hauteur du ballon, c'est-à-dire $BS$ arrondie au dixième.\n\n$BS\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "40..72"
+				},
+				{
+					"name": "k",
+					"expression": "10..40"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*sin(b*\\pi/180))-round(10*(k*sin(b*\\pi/180)))) < 0.4",
+				"mod(round(10*(k*sin(b*\\pi/180))),10) != 0",
+				"abs(10*(k*sin(b*\\pi/180))-round(10*(k*sin(b*\\pi/180)))) > 0.001",
+				"abs((k*sin(b*\\pi/180))-(k/sin(b*\\pi/180))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k*cos(b*\\pi/180))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k*sin(b))) > 0.11",
+				"abs((k/sin(b*\\pi/180))-(k*cos(b*\\pi/180))) > 0.11",
+				"abs((k/sin(b*\\pi/180))-(k*sin(b))) > 0.11",
+				"abs((k*cos(b*\\pi/180))-(k*sin(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k/sin(b*\\pi/180)))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k*cos(b*\\pi/180)))/10;d}}",
+							"label": "Cosinus au lieu de sinus",
+							"message": "Tu as utilisé le cosinus. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse : il faut le sinus."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle connu, on a l'hypoténuse et on cherche le côté opposé : on utilise le sinus.",
+					"$$\\sin\\widehat{BPS}=\\dfrac{BS}{BP}$$",
+					"$$\\sin({{b}}^{\\circ})=\\dfrac{BS}{ {{k}} }$$",
+					"$$BS={{k}}\\times\\sin({{b}}^{\\circ})$$",
+					"$BS\\approx {{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}~\\unit{m}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Repère ce que tu connais et ce que tu cherches : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "49"
+			},
+			"answers": ["41.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "49"
+			},
+			"answers": ["58.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+			}
+		},
+		{
+			"description": "Sinus au lieu de tangente",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "49"
+			},
+			"answers": ["31.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "49"
+			},
+			"answers": ["-54.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "55",
+				"k": "28"
+			},
+			"answers": ["22.9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"b": "55",
+				"k": "28"
+			},
+			"answers": ["34.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+			}
+		},
+		{
+			"description": "Cosinus au lieu de sinus",
+			"variationIndex": 1,
+			"variables": {
+				"b": "55",
+				"k": "28"
+			},
+			"answers": ["16.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le cosinus. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse : il faut le sinus."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 1,
+			"variables": {
+				"b": "55",
+				"k": "28"
+			},
+			"answers": ["-28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		}
+	]
+}

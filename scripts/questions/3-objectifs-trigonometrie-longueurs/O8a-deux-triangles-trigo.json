@@ -1,0 +1,297 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Calculer une longueur avec deux triangles rectangles : cas 1",
+	"description": "Trigonométrie dans les deux triangles.",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$ ci-dessous, $H$ est le pied de la hauteur issue de $A$ sur la figure. On donne :\n\n- $AB={{k}}~\\unit{cm}$ et $\\widehat{ABC}={{b}}^{\\circ}$\n- $\\widehat{ACB}={{c}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.8\ndescription: Triangle ABC, H pied de la hauteur issue de A.\n---\nB = point(1, 1, etiquette=\"bas-gauche\")\nC = point(9, 1, etiquette=\"bas-droite\")\nA = point({{eval:round(100*(1+(8/(1/tan((b)*\\pi/180)+1/tan((c)*\\pi/180)))/tan((b)*\\pi/180)))/100;d}}, {{eval:round(100*(1+8/(1/tan((b)*\\pi/180)+1/tan((c)*\\pi/180))))/100;d}}, etiquette=\"haut\")\nH = point({{eval:round(100*(1+(8/(1/tan((b)*\\pi/180)+1/tan((c)*\\pi/180)))/tan((b)*\\pi/180)))/100;d}}, 1, etiquette=\"bas\")\nsegment(B, C)\nsegment(B, A)\nsegment(A, C)\nsegment(A, H)\nangle(C, H, A, marque=\"carre\")\nangle(C, B, A)\nangle(A, C, B)\n```\n\nCalcule la longueur $AC$ arrondie au dixième. Garde les valeurs exactes dans la calculatrice jusqu'au dernier calcul.\n\n$AC\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..60"
+				},
+				{
+					"name": "c",
+					"expression": "25..60"
+				},
+				{
+					"name": "k",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*sin((b)*\\pi/180)/sin((c)*\\pi/180))-round(10*(k*sin((b)*\\pi/180)/sin((c)*\\pi/180)))) < 0.4",
+				"mod(round(10*(k*sin((b)*\\pi/180)/sin((c)*\\pi/180))),10) != 0",
+				"abs(10*(k*sin((b)*\\pi/180)/sin((c)*\\pi/180))-round(10*(k*sin((b)*\\pi/180)/sin((c)*\\pi/180)))) > 0.001",
+				"abs((k*sin((b)*\\pi/180)/sin((c)*\\pi/180))-(k*sin((b)*\\pi/180))) > 0.11",
+				"abs((k*sin((b)*\\pi/180)/sin((c)*\\pi/180))-(k*sin((b)*\\pi/180)*sin((c)*\\pi/180))) > 0.11",
+				"abs((k*sin((b)*\\pi/180)/sin((c)*\\pi/180))-(k*sin((b)*\\pi/180)/cos((c)*\\pi/180))) > 0.11",
+				"abs((k*sin((b)*\\pi/180))-(k*sin((b)*\\pi/180)*sin((c)*\\pi/180))) > 0.11",
+				"abs((k*sin((b)*\\pi/180))-(k*sin((b)*\\pi/180)/cos((c)*\\pi/180))) > 0.11",
+				"abs((k*sin((b)*\\pi/180)*sin((c)*\\pi/180))-(k*sin((b)*\\pi/180)/cos((c)*\\pi/180))) > 0.11",
+				"8/(1/tan((b)*\\pi/180)+1/tan((c)*\\pi/180)) <= 5",
+				"8/(1/tan((b)*\\pi/180)+1/tan((c)*\\pi/180)) >= 2",
+				"b <= 70",
+				"c <= 70",
+				"c >= 22",
+				"abs(b-c) >= 4"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*sin((b)*\\pi/180)/sin((c)*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*sin((b)*\\pi/180)))/10;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la longueur AH. Il reste à calculer AC dans le triangle ACH."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin((b)*\\pi/180)*sin((c)*\\pi/180)))/10;d}}",
+							"label": "Multiplication au lieu de division",
+							"message": "La première étape est juste. Ensuite, AC est l'hypoténuse du triangle ACH : elle est au dénominateur, on divise."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin((b)*\\pi/180)/cos((c)*\\pi/180)))/10;d}}",
+							"label": "Cosinus au lieu de sinus",
+							"message": "Dans le triangle ACH, AH est le côté opposé à l'angle connu : il faut le sinus."
+						},
+						{
+							"answer": "{{eval:round(10*(round(10*k*sin((b)*\\pi/180))/10/sin((c)*\\pi/180)))/10;d}}",
+							"label": "Arrondi trop tôt",
+							"message": "Tu as arrondi la première longueur avant de continuer. Garde sa valeur exacte dans la calculatrice."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté $[AH]$ est commun aux deux triangles rectangles $ABH$ et $ACH$ de la figure.",
+					"$$\\sin\\widehat{ABH}=\\dfrac{AH}{AB}$$",
+					"$$AH={{k}}\\times\\sin({{b}}^{\\circ})\\approx {{eval:round(1000*k*sin((b)*\\pi/180))/1000;d}}$$",
+					"$$\\sin\\widehat{ACH}=\\dfrac{AH}{AC}$$",
+					"$$AC=\\dfrac{AH}{\\sin({{c}}^{\\circ})}$$",
+					"$AC\\approx {{eval:round(10*(k*sin((b)*\\pi/180)/sin((c)*\\pi/180)))/10;d}}~\\unit{cm}$ au dixième près."
+				]
+			},
+			"hint": "Calcule d'abord la longueur commune aux deux triangles. Tu pourras ensuite travailler dans l'autre triangle."
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $B$ et le triangle $ACD$ est rectangle en $C$ sur cette figure. On donne :\n\n- $AB={{k}}~\\unit{cm}$ et $\\widehat{BAC}={{b}}^{\\circ}$\n- $\\widehat{CAD}={{c}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8.8\ndescription: Triangle ABC rectangle en B et triangle ACD rectangle en C, accolés par [AC].\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point({{eval:round(100*(1+7.4*cos((c)*\\pi/180)*cos((b)*\\pi/180)))/100;d}}, {{eval:round(100*(1))/100;d}}, etiquette=\"bas\")\nC = point({{eval:round(100*(1+7.4*cos((c)*\\pi/180)*cos((b)*\\pi/180)))/100;d}}, {{eval:round(100*(1+7.4*cos((c)*\\pi/180)*sin((b)*\\pi/180)))/100;d}}, etiquette=\"droite\")\nD = point({{eval:round(100*(1+7.4*cos((b+c)*\\pi/180)))/100;d}}, {{eval:round(100*(1+7.4*sin((b+c)*\\pi/180)))/100;d}}, etiquette=\"haut\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, C)\nsegment(C, D)\nsegment(A, D)\nangle(A, B, C, marque=\"carre\")\nangle(A, C, D, marque=\"carre\")\nangle(B, A, C)\nangle(C, A, D)\n```\n\nCalcule la longueur $AD$ arrondie au dixième. Garde les valeurs exactes dans la calculatrice jusqu'au dernier calcul.\n\n$AD\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "22..42"
+				},
+				{
+					"name": "c",
+					"expression": "22..42"
+				},
+				{
+					"name": "k",
+					"expression": "4..12"
+				}
+			],
+			"conditions": [
+				"abs(10*(k/cos((b)*\\pi/180)/cos((c)*\\pi/180))-round(10*(k/cos((b)*\\pi/180)/cos((c)*\\pi/180)))) < 0.4",
+				"mod(round(10*(k/cos((b)*\\pi/180)/cos((c)*\\pi/180))),10) != 0",
+				"abs(10*(k/cos((b)*\\pi/180)/cos((c)*\\pi/180))-round(10*(k/cos((b)*\\pi/180)/cos((c)*\\pi/180)))) > 0.001",
+				"abs((k/cos((b)*\\pi/180)/cos((c)*\\pi/180))-(k/cos((b)*\\pi/180))) > 0.11",
+				"abs((k/cos((b)*\\pi/180)/cos((c)*\\pi/180))-(k/cos((b+c)*\\pi/180))) > 0.11",
+				"abs((k/cos((b)*\\pi/180)/cos((c)*\\pi/180))-(k*cos((b)*\\pi/180)*cos((c)*\\pi/180))) > 0.11",
+				"abs((k/cos((b)*\\pi/180))-(k/cos((b+c)*\\pi/180))) > 0.11",
+				"abs((k/cos((b)*\\pi/180))-(k*cos((b)*\\pi/180)*cos((c)*\\pi/180))) > 0.11",
+				"abs((k/cos((b+c)*\\pi/180))-(k*cos((b)*\\pi/180)*cos((c)*\\pi/180))) > 0.11",
+				"b+c >= 50",
+				"b+c <= 76"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k/cos((b)*\\pi/180)/cos((c)*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k/cos((b)*\\pi/180)))/10;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la longueur AC. Il reste à calculer AD dans le triangle ACD."
+						},
+						{
+							"answer": "{{eval:round(10*(k/cos((b+c)*\\pi/180)))/10;d}}",
+							"label": "Angles ajoutés",
+							"message": "Tu as ajouté les deux angles, comme si le triangle ABD était rectangle en B. Passe par AC, le côté commun."
+						},
+						{
+							"answer": "{{eval:round(10*(k*cos((b)*\\pi/180)*cos((c)*\\pi/180)))/10;d}}",
+							"label": "Multiplication au lieu de division",
+							"message": "À chaque étape, la longueur cherchée est l'hypoténuse : elle est au dénominateur, on divise."
+						},
+						{
+							"answer": "{{eval:round(10*(round(10*k/cos((b)*\\pi/180))/10/cos((c)*\\pi/180)))/10;d}}",
+							"label": "Arrondi trop tôt",
+							"message": "Tu as arrondi la première longueur avant de continuer. Garde sa valeur exacte dans la calculatrice."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté $[AC]$ est commun aux deux triangles rectangles $ABC$ et $ACD$ de la figure.",
+					"$$\\cos\\widehat{BAC}=\\dfrac{AB}{AC}$$",
+					"$$AC=\\dfrac{ {{k}} }{\\cos({{b}}^{\\circ})}\\approx {{eval:round(1000*k/cos((b)*\\pi/180))/1000;d}}$$",
+					"$$\\cos\\widehat{CAD}=\\dfrac{AC}{AD}$$",
+					"$$AD=\\dfrac{AC}{\\cos({{c}}^{\\circ})}$$",
+					"$AD\\approx {{eval:round(10*(k/cos((b)*\\pi/180)/cos((c)*\\pi/180)))/10;d}}~\\unit{cm}$ au dixième près."
+				]
+			},
+			"hint": "Calcule d'abord la longueur commune aux deux triangles. Tu pourras ensuite travailler dans l'autre triangle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "29",
+				"c": "25",
+				"k": "11"
+			},
+			"answers": ["12.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"b": "29",
+				"c": "25",
+				"k": "11"
+			},
+			"answers": ["5.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur AH. Il reste à calculer AC dans le triangle ACH."
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 0,
+			"variables": {
+				"b": "29",
+				"c": "25",
+				"k": "11"
+			},
+			"answers": ["2.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première étape est juste. Ensuite, AC est l'hypoténuse du triangle ACH : elle est au dénominateur, on divise."
+			}
+		},
+		{
+			"description": "Cosinus au lieu de sinus",
+			"variationIndex": 0,
+			"variables": {
+				"b": "29",
+				"c": "25",
+				"k": "11"
+			},
+			"answers": ["5.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le triangle ACH, AH est le côté opposé à l'angle connu : il faut le sinus."
+			}
+		},
+		{
+			"description": "Arrondi trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"b": "29",
+				"c": "25",
+				"k": "11"
+			},
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi la première longueur avant de continuer. Garde sa valeur exacte dans la calculatrice."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "26",
+				"c": "33",
+				"k": "11"
+			},
+			"answers": ["14.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"b": "26",
+				"c": "33",
+				"k": "11"
+			},
+			"answers": ["12.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur AC. Il reste à calculer AD dans le triangle ACD."
+			}
+		},
+		{
+			"description": "Angles ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "26",
+				"c": "33",
+				"k": "11"
+			},
+			"answers": ["21.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux angles, comme si le triangle ABD était rectangle en B. Passe par AC, le côté commun."
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 1,
+			"variables": {
+				"b": "26",
+				"c": "33",
+				"k": "11"
+			},
+			"answers": ["8.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque étape, la longueur cherchée est l'hypoténuse : elle est au dénominateur, on divise."
+			}
+		},
+		{
+			"description": "Arrondi trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"b": "26",
+				"c": "33",
+				"k": "11"
+			},
+			"answers": ["14.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi la première longueur avant de continuer. Garde sa valeur exacte dans la calculatrice."
+			}
+		}
+	]
+}

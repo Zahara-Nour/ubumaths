@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Trouver une longueur dans une égalité avec cos, sin ou tan : cas 1",
+	"description": "La longueur est au numérateur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que $\\cos({{b}}^{\\circ})=\\dfrac{AB}{ {{k}} }$ et que $AB$ est une longueur en centimètres.\n\nCalcule la longueur $AB$ arrondie au dixième.\n\n$AB\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..70"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*cos(b*\\pi/180))-round(10*(k*cos(b*\\pi/180)))) < 0.4",
+				"mod(round(10*(k*cos(b*\\pi/180))),10) != 0",
+				"abs(10*(k*cos(b*\\pi/180))-round(10*(k*cos(b*\\pi/180)))) > 0.001",
+				"abs((k*cos(b*\\pi/180))-(k/cos(b*\\pi/180))) > 0.11",
+				"abs((k*cos(b*\\pi/180))-(k*cos(b))) > 0.11",
+				"abs((k/cos(b*\\pi/180))-(k*cos(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*cos(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k/cos(b*\\pi/180)))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "AB est au numérateur : on multiplie, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k*cos(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur cherchée est au numérateur : on multiplie les deux membres par ${{k}}$ pour la trouver.",
+					"$$AB={{k}}\\times\\cos({{b}}^{\\circ})$$",
+					"$AB\\approx {{eval:round(10*(k*cos(b*\\pi/180)))/10;d}}~\\unit{cm}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Écris l'égalité comme une égalité de deux quotients, puis fais un produit en croix. Vérifie que la calculatrice est en degrés."
+		},
+		{
+			"statement": "On sait que $\\sin({{b}}^{\\circ})=\\dfrac{RT}{ {{k}} }$ et que $RT$ est une longueur en centimètres.\n\nCalcule la longueur $RT$ arrondie au dixième.\n\n$RT\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..70"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*sin(b*\\pi/180))-round(10*(k*sin(b*\\pi/180)))) < 0.4",
+				"mod(round(10*(k*sin(b*\\pi/180))),10) != 0",
+				"abs(10*(k*sin(b*\\pi/180))-round(10*(k*sin(b*\\pi/180)))) > 0.001",
+				"abs((k*sin(b*\\pi/180))-(k/sin(b*\\pi/180))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k*sin(b))) > 0.11",
+				"abs((k/sin(b*\\pi/180))-(k*sin(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k/sin(b*\\pi/180)))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "RT est au numérateur : on multiplie, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur cherchée est au numérateur : on multiplie les deux membres par ${{k}}$ pour la trouver.",
+					"$$RT={{k}}\\times\\sin({{b}}^{\\circ})$$",
+					"$RT\\approx {{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}~\\unit{cm}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Écris l'égalité comme une égalité de deux quotients, puis fais un produit en croix. Vérifie que la calculatrice est en degrés."
+		},
+		{
+			"statement": "On sait que $\\tan({{b}}^{\\circ})=\\dfrac{EG}{ {{k}} }$ et que $EG$ est une longueur en centimètres.\n\nCalcule la longueur $EG$ arrondie au dixième.\n\n$EG\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..70"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*tan(b*\\pi/180))-round(10*(k*tan(b*\\pi/180)))) < 0.4",
+				"mod(round(10*(k*tan(b*\\pi/180))),10) != 0",
+				"abs(10*(k*tan(b*\\pi/180))-round(10*(k*tan(b*\\pi/180)))) > 0.001",
+				"abs((k*tan(b*\\pi/180))-(k/tan(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*tan(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k/tan(b*\\pi/180)))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "EG est au numérateur : on multiplie, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k*tan(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur cherchée est au numérateur : on multiplie les deux membres par ${{k}}$ pour la trouver.",
+					"$$EG={{k}}\\times\\tan({{b}}^{\\circ})$$",
+					"$EG\\approx {{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}~\\unit{cm}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Écris l'égalité comme une égalité de deux quotients, puis fais un produit en croix. Vérifie que la calculatrice est en degrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["9.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["14.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "AB est au numérateur : on multiplie, on ne divise pas."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["-10.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["6.9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["20.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "RT est au numérateur : on multiplie, on ne divise pas."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 1,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["-5.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["8.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["17.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "EG est au numérateur : on multiplie, on ne divise pas."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 2,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["5.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		}
+	]
+}

@@ -1,0 +1,312 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul d'angles",
+		"point": "3-061"
+	},
+	"title": "Choisir entre trigonométrie, Pythagore et somme des angles : cas 2",
+	"description": "On cherche un angle.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le triangle $DIJ$ est rectangle en $D$ sur cette figure. On connaît $DI={{m}}~\\unit{cm}$ et $IJ={{n}}~\\unit{cm}$ dans ce triangle. On cherche la mesure de l'angle $\\widehat{DIJ}$ en un seul calcul.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle DIJ rectangle en D, angle en I marqué.\n---\nD = point({{eval:round(100*(5+3.1*cos((20-(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((20-(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nI = point({{eval:round(100*(5-3.1*cos((20+(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((20+(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nJ = point({{eval:round(100*(5+3.1*cos((20+(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((20+(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nsegment(D, I)\nsegment(I, J)\nsegment(J, D)\nangle(I, D, J, marque=\"carre\")\nangle(J, I, D)\n```\n\nPour cela, on utilise :\n\n```choix\nmelanger: non\n- la trigonométrie\n- le théorème de Pythagore\n- la somme des angles du triangle\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..12"
+				},
+				{
+					"name": "n",
+					"expression": "6..16"
+				}
+			],
+			"conditions": ["m+1 <= n", "m/n >= 0.45", "m/n <= 0.88"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pythagore à tort",
+							"message": "Le théorème de Pythagore relie les trois côtés. Ici, on cherche un angle."
+						},
+						{
+							"answer": "2",
+							"label": "Somme des angles à tort",
+							"message": "La somme des angles donne un angle quand on connaît les deux autres. Ici, on ne connaît que l'angle droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés d'un triangle rectangle et on cherche un angle : on utilise la trigonométrie."
+				]
+			},
+			"hint": "Fais la liste de ce que tu connais : deux côtés, un côté et un angle, ou un angle aigu ? Puis regarde ce que tu cherches."
+		},
+		{
+			"statement": "Le triangle $PUV$ est rectangle en $P$ sur cette figure. On connaît $UV={{k}}~\\unit{cm}$ et $\\widehat{PUV}={{b}}^{\\circ}$ dans ce triangle. On cherche la mesure de l'angle $\\widehat{PVU}$ en un seul calcul.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle PUV rectangle en P, angle en U marqué.\n---\nP = point({{eval:round(100*(5+3.1*cos((200-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((200-(b))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nU = point({{eval:round(100*(5-3.1*cos((200+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((200+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nV = point({{eval:round(100*(5+3.1*cos((200+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((200+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nsegment(P, U)\nsegment(U, V)\nsegment(V, P)\nangle(U, P, V, marque=\"carre\")\nangle(V, U, P)\n```\n\nPour cela, on utilise :\n\n```choix\nmelanger: non\n- la trigonométrie\n- le théorème de Pythagore\n- la somme des angles du triangle\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..65"
+				},
+				{
+					"name": "k",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Trigonométrie à tort",
+							"message": "La trigonométrie relie un angle et deux côtés. Ici, un angle aigu est connu et on cherche l'autre : il y a plus simple."
+						},
+						{
+							"answer": "1",
+							"label": "Pythagore à tort",
+							"message": "Le théorème de Pythagore relie les trois côtés. Ici, on cherche un angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît l'angle droit et un angle aigu : la somme des angles d'un triangle vaut 180°, ce qui donne tout de suite le troisième."
+				]
+			},
+			"hint": "Fais la liste de ce que tu connais : deux côtés, un côté et un angle, ou un angle aigu ? Puis regarde ce que tu cherches."
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$ sur cette figure. On connaît $AB={{n}}~\\unit{cm}$ et $AC={{m}}~\\unit{cm}$ dans ce triangle. On cherche la mesure de l'angle $\\widehat{ABC}$ en un seul calcul.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle ABC rectangle en A, angle en B marqué.\n---\nA = point({{eval:round(100*(5+3.1*cos((180+(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180+(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nB = point({{eval:round(100*(5-3.1*cos((180-(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((180-(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nC = point({{eval:round(100*(5+3.1*cos((180-(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180-(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\nPour cela, on utilise :\n\n```choix\nmelanger: non\n- la trigonométrie\n- le théorème de Pythagore\n- la somme des angles du triangle\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..12"
+				},
+				{
+					"name": "n",
+					"expression": "6..16"
+				}
+			],
+			"conditions": ["m+1 <= n", "m/n >= 0.45", "m/n <= 0.88"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pythagore à tort",
+							"message": "Le théorème de Pythagore relie les trois côtés. Ici, on cherche un angle."
+						},
+						{
+							"answer": "2",
+							"label": "Somme des angles à tort",
+							"message": "La somme des angles donne un angle quand on connaît les deux autres. Ici, on ne connaît que l'angle droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés d'un triangle rectangle et on cherche un angle : on utilise la trigonométrie."
+				]
+			},
+			"hint": "Fais la liste de ce que tu connais : deux côtés, un côté et un angle, ou un angle aigu ? Puis regarde ce que tu cherches."
+		},
+		{
+			"statement": "Le triangle $RST$ est rectangle en $R$ sur cette figure. On connaît $\\widehat{RST}={{b}}^{\\circ}$ dans ce triangle. On cherche la mesure de l'angle $\\widehat{RTS}$ en un seul calcul.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle RST rectangle en R, angle en S marqué.\n---\nR = point({{eval:round(100*(5+3.1*cos((-35-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-35-(b))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nS = point({{eval:round(100*(5-3.1*cos((-35+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((-35+(b))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nT = point({{eval:round(100*(5+3.1*cos((-35+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-35+(b))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nsegment(R, S)\nsegment(S, T)\nsegment(T, R)\nangle(S, R, T, marque=\"carre\")\nangle(T, S, R)\n```\n\nPour cela, on utilise :\n\n```choix\nmelanger: non\n- la trigonométrie\n- le théorème de Pythagore\n- la somme des angles du triangle\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..65"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Trigonométrie à tort",
+							"message": "La trigonométrie relie un angle et deux côtés. Ici, un angle aigu est connu et on cherche l'autre : il y a plus simple."
+						},
+						{
+							"answer": "1",
+							"label": "Pythagore à tort",
+							"message": "Le théorème de Pythagore relie les trois côtés. Ici, on cherche un angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît l'angle droit et un angle aigu : la somme des angles d'un triangle vaut 180°, ce qui donne tout de suite le troisième."
+				]
+			},
+			"hint": "Fais la liste de ce que tu connais : deux côtés, un côté et un angle, ou un angle aigu ? Puis regarde ce que tu cherches."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"n": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pythagore à tort",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"n": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le théorème de Pythagore relie les trois côtés. Ici, on cherche un angle."
+			}
+		},
+		{
+			"description": "Somme des angles à tort",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"n": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme des angles donne un angle quand on connaît les deux autres. Ici, on ne connaît que l'angle droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "40",
+				"k": "13"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trigonométrie à tort",
+			"variationIndex": 1,
+			"variables": {
+				"b": "40",
+				"k": "13"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La trigonométrie relie un angle et deux côtés. Ici, un angle aigu est connu et on cherche l'autre : il y a plus simple."
+			}
+		},
+		{
+			"description": "Pythagore à tort",
+			"variationIndex": 1,
+			"variables": {
+				"b": "40",
+				"k": "13"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le théorème de Pythagore relie les trois côtés. Ici, on cherche un angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"n": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pythagore à tort",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"n": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le théorème de Pythagore relie les trois côtés. Ici, on cherche un angle."
+			}
+		},
+		{
+			"description": "Somme des angles à tort",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"n": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme des angles donne un angle quand on connaît les deux autres. Ici, on ne connaît que l'angle droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"b": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trigonométrie à tort",
+			"variationIndex": 3,
+			"variables": {
+				"b": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La trigonométrie relie un angle et deux côtés. Ici, un angle aigu est connu et on cherche l'autre : il y a plus simple."
+			}
+		},
+		{
+			"description": "Pythagore à tort",
+			"variationIndex": 3,
+			"variables": {
+				"b": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le théorème de Pythagore relie les trois côtés. Ici, on cherche un angle."
+			}
+		}
+	]
+}
