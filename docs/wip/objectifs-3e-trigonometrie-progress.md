@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 16 objectifs validée ; étape 2 (les deux paquets) en cours, groupes 1 et 2 validés.
-- **Prochaine action** : paquets du groupe 3 à faire valider, puis groupe 4.
-- **En attente de David** : la validation des paquets du groupe 3.
+- **État** : étape 1 finie, liste de 16 objectifs validée ; étape 2 (les deux paquets) en cours, groupes 1 à 3 validés.
+- **Prochaine action** : paquets du groupe 4 à faire valider, puis étape 3 (écrire les modèles).
+- **En attente de David** : la validation des paquets du groupe 4.
 - **Pièges** : `57c73be1`, `dbd5debf` et `1e018c93` servent aussi aux séries de préparation de 1re spé : ne pas les découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie`.
 
@@ -111,7 +111,7 @@ dixième »), l'unité est déjà écrite après la case.
 `4484919e` et `57c73be1` mélangent longueurs et angles ; ils servent aux séries : pas découpés. `a81d1cdc` (Pythagore ou
 trigonométrie) va à l'objectif 12.
 
-**Calculer un angle : proposé le 2027-01-01, à valider.** 7 modèles à créer. Angles arrondis au degré.
+**Calculer un angle : validé par David le 2027-01-01.** 7 modèles à créer. Angles arrondis au degré.
 
 9. Trouver un angle dont on connaît le cosinus, le sinus ou la tangente
    - M'entraîner : `158b4daf` (quelle touche), `4484919e`, O9a, O9b.
@@ -128,3 +128,26 @@ trigonométrie) va à l'objectif 12.
     - Me tester, à créer, mêmes trois choix : O12a, on cherche une longueur ; O12b, on cherche un angle.
 
 Pas pris : `9e4abbae` (carte de cours), `2e48a11b` (vrai ou faux de cours) : ils restent dans leur série.
+
+**Résoudre un problème avec la trigonométrie : proposé le 2027-01-01, à valider.** 10 modèles à créer, dans des situations
+différentes de celles des modèles publiés. Figure toujours donnée.
+
+13. Calculer une hauteur ou une distance qu'on ne peut pas mesurer
+    - M'entraîner : `1338d0cc` (échelle, toboggan), `2fd12448`, O13a, O13b, O13c.
+    - Me tester, à créer : O13a, une hauteur (clocher, immeuble) ; O13b, une distance au sol (bateau vu d'un phare ; piège :
+      multiplier) ; O13c, une longueur en pente (câble, tyrolienne).
+14. Calculer l'angle d'une pente, d'une rampe ou d'une échelle
+    - M'entraîner : `4e11c2b2` (route, rampe d'accès), O14a, O14b.
+    - Me tester, à créer : O14a, la longueur en pente est connue (sinus ou cosinus) ; O14b, la hauteur et la distance au sol sont
+      connues (tangente).
+15. Vérifier qu'une règle de sécurité ou une norme est respectée
+    - M'entraîner : `4e11c2b2`, O15a, O15b.
+    - Me tester, à créer, réponse oui / non, les deux possibles : O15a, on compare un angle à la règle ; O15b, on compare une longueur.
+16. Résoudre un problème de trigonométrie en plusieurs étapes
+    - M'entraîner : `2fd12448`, O16a, O16b, O16c.
+    - Me tester, à créer, une seule réponse, la dernière : O16a, différence de deux hauteurs (antenne sur un toit) ; O16b, une
+      longueur puis une durée ou un prix ; O16c, un angle dans un triangle, puis une longueur dans un autre.
+
+`2fd12448` mélange longueurs et angles et sert aux séries : pas découpé.
+
+Total des quatre groupes : 35 modèles à créer.
