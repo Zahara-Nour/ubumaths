@@ -41,13 +41,13 @@ modele('O1b-reconnaitre-developper', 'Cocher les fonctions affines : cas 2', 'Il
        [coches(Q1, [S % '{{a}}(x-{{b}})', S % '(x+{{c}})^2-x^2', S % 'x(x-{{b}})', S % '(x+{{m}})(x+{{n}})'], (0, 1), {2: RESTE, 3: RESTE}, V1B,
                ['${{a}}(x-{{b}})={{a}}x-{{eval:a*b}}$ donc la fonction est affine.',
                 '$(x+{{c}})^2=x^2+{{eval:2*c}}x+{{eval:c*c}}$ donc, en enlevant $x^2$, il reste ${{eval:2*c}}x+{{eval:c*c}}$ et la fonction est affine.',
-                '$x(x-{{b}})=x^2-{{b}}x$ donc il reste un terme en $x^2$, la fonction n\'est pas affine.',
-                '$(x+{{m}})(x+{{n}})=x^2+{{eval:m+n}}x+{{eval:m*n}}$ donc il reste un terme en $x^2$, la fonction n\'est pas affine.'], H1B, ['m != n']),
+                '$x(x-{{b}})=x^2-{{b}}x$ garde un terme en $x^2$ donc la fonction n\'est pas affine.',
+                '$(x+{{m}})(x+{{n}})=x^2+{{eval:m+n}}x+{{eval:m*n}}$ garde un terme en $x^2$ donc la fonction n\'est pas affine.'], H1B, ['m != n']),
         coches(Q1, [S % '{{c}}-{{a}}(x+{{b}})', S % 'x(x+{{a}})-x^2', S % '(x-{{m}})^2', S % 'x({{a}}-x)'], (0, 1), {2: RESTE, 3: RESTE}, V1B,
                ['${{c}}-{{a}}(x+{{b}})={{c}}-{{a}}x-{{eval:a*b}}=-{{a}}x{{eval:c-a*b;+}}$ donc la fonction est affine.',
                 '$x(x+{{a}})-x^2=x^2+{{a}}x-x^2={{a}}x$ donc la fonction est affine.',
-                '$(x-{{m}})^2=x^2-{{eval:2*m}}x+{{eval:m*m}}$ donc il reste un terme en $x^2$, la fonction n\'est pas affine.',
-                '$x({{a}}-x)={{a}}x-x^2$ donc il reste un terme en $x^2$, la fonction n\'est pas affine.'], H1B, ['c != a*b'])],
+                '$(x-{{m}})^2=x^2-{{eval:2*m}}x+{{eval:m*m}}$ garde un terme en $x^2$ donc la fonction n\'est pas affine.',
+                '$x({{a}}-x)={{a}}x-x^2$ garde un terme en $x^2$ donc la fonction n\'est pas affine.'], H1B, ['c != a*b'])],
        [J1B, J1B], delay=90)
 
 # --- O2 : coefficient directeur et ordonnée à l'origine -----------------------------------------------------------
