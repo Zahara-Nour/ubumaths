@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2027-01-01._
 
-- **État** : chapitre relevé en prod, liste de 18 objectifs proposée, **pas encore validée**.
-- **Prochaine action** : après la validation de la liste, proposer les paquets groupe par groupe (étape 2).
-- **En attente de David** : la validation de la liste ci-dessous.
+- **État** : chapitre relevé en prod, liste de 18 objectifs validée par David (2027-01-01) ; paquets du groupe 1 proposés.
+- **Prochaine action** : groupe 1 validé → le noter, puis proposer les paquets du groupe 2 (la droite).
+- **En attente de David** : la validation des paquets du groupe 1.
 - **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
   (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires`.
@@ -27,7 +27,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - 18 séries : `scripts/series/chapitres/3-fonctions-lineaires.json`.
 - Autres sessions en cours sur des chapitres voisins : `3e-fonctions-affines`, `3e-equations`.
 
-## Étape 1 : la liste (proposée le 2027-01-01, à valider)
+## Étape 1 : la liste (validée par David le 2027-01-01, telle quelle)
 
 **Calculer avec une fonction linéaire**
 
@@ -61,3 +61,26 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 
 Les 10 points sont couverts. Laissés de côté : retrouver la quantité de départ avant une évolution et enchaîner deux
 évolutions (programme de Seconde) ; la méthode de fausse position (prolongement, série « Pour aller plus loin »).
+
+## Étape 2 : les paquets
+
+E = « M'entraîner », T = « Me tester ».
+
+### Calculer avec une fonction linéaire — proposé le 2027-01-01, à valider
+
+| Objectif | Modèle                                                                            | Paquets | État    |
+| -------- | --------------------------------------------------------------------------------- | ------- | ------- |
+| 1        | O1a : cas 1, choisir toutes les fonctions linéaires (3x ; 3x + 2 ; 3x² ; 3/x)     | E, T    | à créer |
+| 1        | O1b : cas 2, même énoncé, formules déguisées (x/4 ; −x ; 5x − 2x ; 4 − x ; x + 3) | E, T    | à créer |
+| 2        | `81dda1bd` Calculer une image par une fonction linéaire (3e)                      | E, T    | existe  |
+| 2        | O2a : coefficient en fraction, nombre positif ou négatif                          | E, T    | à créer |
+| 3        | `f1d532d5` Méthode : antécédent par une fonction linéaire (3e)                    | E       | existe  |
+| 3        | O3a : cas 1, coefficient entier, positif ou négatif, antécédent entier            | E, T    | à créer |
+| 3        | O3b : cas 2, coefficient en fraction ou décimal                                   | E, T    | à créer |
+| 4        | `65774413` Méthode : trouver le coefficient d'une fonction linéaire (3e)          | E       | existe  |
+| 4        | O4a : cas 1, f(3) = −12 donné, coefficient entier                                 | E, T    | à créer |
+| 4        | O4b : cas 2, f(6) = 4 donné, coefficient non entier                               | E, T    | à créer |
+| 4        | O4c : les images sont données dans un tableau de valeurs                          | E       | à créer |
+
+Écartés : `0612be84` mélange formules, tracés et fonction constante ; `45247528` mélange quatre objectifs. Ils restent dans
+la série Bilan. Cas 1 et cas 2 ont le même énoncé.
