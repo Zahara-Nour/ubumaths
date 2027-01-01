@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 28 modèles neufs publiés par David le 2027-01-01 ; fichier des 19 objectifs mergé (PR 4985), simulation à 0 refus.
-- **Prochaine action** : objectifs écrits → vérifier en base (nombre, groupes, ordre, section), puis accord de David pour
-  retirer les 5 séries en double (aucune ne sert ailleurs : ni évaluation, ni devoir, ni autre chapitre), puis étape 6.
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/3-racine-carree.json --publier`.
+- **État** : 28 modèles en brouillon en prod, rangés et tagués (PR 4973 et 4980, migration appliquée le 2027-01-01).
+- **Prochaine action** : lire les verdicts de David, corriger les JSON (ne plus relancer g1 à g4), publication des quatre
+  dossiers par David, puis étape 4 (fichier des objectifs, PR).
+- **En attente de David** : relire les 28 (adresses en fin de journal) ; assembler un programme dans O19a et O19b (non joués).
 - **Pièges** : la courbe (`7407f328`) et la résolution graphique (`8cb2cdfd`) servent aussi dans une série de 2de : ne pas
   les découper sur place. L'extraction de racines carrées est un prolongement du programme : pas d'objectif.
-- **Worktree** : aucun (retiré après la PR 4985) ; la suite se fait depuis le dépôt principal.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-racine-carree`, branche `feat/objectifs-3e-racine-carree-fichier`.
 
 Démarche : skill `/objectifs-chapitre`.
 
