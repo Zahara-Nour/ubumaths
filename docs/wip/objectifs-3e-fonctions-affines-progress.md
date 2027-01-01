@@ -9,8 +9,8 @@ status: en cours, liste validée, paquets en préparation
 ## Reprendre ici
 
 - **État** : chapitre lu en prod, liste de 15 objectifs validée par David (validation 1). Aucun modèle écrit.
-- **Prochaine action** : après la réponse de David, paquets du groupe « La droite d'une fonction affine ».
-- **En attente de David** : les paquets de « L'expression d'une fonction affine », reprise de `f12528c8` (2de) comprise.
+- **Prochaine action** : après la réponse de David, paquets du groupe « Lire une droite ».
+- **En attente de David** : les paquets de « La droite d'une fonction affine », reprise de `cb6ffb18` et `6696fe6a` (1re générale) comprise.
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines`.
 
@@ -67,7 +67,7 @@ Couverture : 3-044 par 1 et 6 ; 3-066 par 3 ; 3-045 par 9 ; 3-067 par 10.
 
 ## Paquets (validation 2)
 
-### L'expression d'une fonction affine — proposé le 2027-01-01, pas encore validé
+### L'expression d'une fonction affine — validé par David (2027-01-01), reprise de `f12528c8` comprise
 
 E = « M'entraîner », T = « Me tester ». (2de) = modèle de Seconde, repris tel quel, sans y toucher.
 
@@ -94,3 +94,24 @@ E = « M'entraîner », T = « Me tester ». (2de) = modèle de Seconde, repris 
 Écartés : `d2f5d635` (ses trois variations portent sur trois objectifs différents ; il reste dans la série Méthodes) ;
 `8725107f` (une seule de ses cinq variations donne f(0)) ; `d91b23fc`, `610298b0`, `8dc55a44`, `637a8592`, `d49de3f3` (2de,
 notation mx + p ou ensemble de solutions). `0d43f797`, `9414e0a3`, `15ddcc75` mélangent les cas, donc pas dans T.
+
+### La droite d'une fonction affine — proposé le 2027-01-01, pas encore validé
+
+(1re) = modèle de 1re générale, repris tel quel, sans y toucher.
+
+| Objectif | Modèle                                                                                 | Paquets | État    |
+| -------- | -------------------------------------------------------------------------------------- | ------- | ------- |
+| 6        | `1c5bce2c` Reconnaître une fonction affine (oui ou non, sur la courbe)                 | E       | existe  |
+| 6        | O6a : cocher les tracés qui représentent une fonction affine (horizontale, brisée…)    | E, T    | à créer |
+| 7        | `7c66b3fa` Un point est-il sur la courbe ? Formule du premier degré (ch. 5)            | E       | existe  |
+| 7        | `7c07749c` Déterminer si un point appartient à la courbe d'une fonction affine         | E       | existe  |
+| 7        | O7a : cocher les points de la droite, cas 1 (entiers ; piège : coordonnées inversées)  | E, T    | à créer |
+| 7        | O7b : cocher les points de la droite, cas 2 (coefficient en fraction)                  | E, T    | à créer |
+| 8        | `3b107d4d` Méthode : quels points pour tracer la droite d'une fonction affine ?        | E       | existe  |
+| 8        | `b213f446` Représenter graphiquement une fonction affine                               | E       | existe  |
+| 8        | `cb6ffb18` Tracer la droite d'une fonction affine : cas 1 (1re ; f(x) = b + ax)        | E, T    | existe  |
+| 8        | `6696fe6a` Tracer la droite d'une fonction affine : cas 2 (1re ; coefficient fraction) | E, T    | existe  |
+| 8        | O8a : tracer la droite, cas 3 (fonction constante : droite horizontale)                | E, T    | à créer |
+
+`1c5bce2c`, `7c07749c` : oui ou non, une chance sur deux, donc pas dans T. Le bloc `courbe` ne trace une verticale qu'en
+pointillés (asymptote) : pas de droite verticale dans O6a. `216555e7` (1re) écarté : doublon de `b213f446`.
