@@ -9,8 +9,8 @@ status: en cours, liste validée, paquets en préparation
 ## Reprendre ici
 
 - **État** : chapitre lu en prod, liste de 15 objectifs validée par David (validation 1). Aucun modèle écrit.
-- **Prochaine action** : proposer les paquets du premier groupe (validation 2).
-- **En attente de David** : rien.
+- **Prochaine action** : après la réponse de David, paquets du groupe « La droite d'une fonction affine ».
+- **En attente de David** : les paquets de « L'expression d'une fonction affine », reprise de `f12528c8` (2de) comprise.
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines`.
 
@@ -64,3 +64,33 @@ Couverture : 3-044 par 1 et 6 ; 3-066 par 3 ; 3-045 par 9 ; 3-067 par 10.
   renvoyé `7c07749c` à ce chapitre-ci.
 - Laissés de côté : lire une image ou un antécédent sur la droite (objectifs 9 et 10 du ch. 5) ; sens de variation et signe
   (2de).
+
+## Paquets (validation 2)
+
+### L'expression d'une fonction affine — proposé le 2027-01-01, pas encore validé
+
+E = « M'entraîner », T = « Me tester ». (2de) = modèle de Seconde, repris tel quel, sans y toucher.
+
+| Objectif | Modèle                                                                                | Paquets | État    |
+| -------- | ------------------------------------------------------------------------------------- | ------- | ------- |
+| 1        | `0d43f797` Reconnaître une fonction affine (oui ou non, sur l'expression)             | E       | existe  |
+| 1        | O1a : cocher les fonctions affines, cas 1 (écritures directes : b − ax, x/3, x², a/x) | E, T    | à créer |
+| 1        | O1b : cocher les fonctions affines, cas 2 (il faut développer pour le savoir)         | E, T    | à créer |
+| 2        | `2d29792b` Vocabulaire des fonctions affines                                          | E       | existe  |
+| 2        | `9414e0a3` Lire les coefficients d'une fonction affine sur son expression             | E       | existe  |
+| 2        | O2a : donner a et b, cas 1 (ordre b − ax, −x, x/4)                                    | E, T    | à créer |
+| 2        | O2b : donner a et b, cas 2 (a ou b nul : f(x) = 5x, f(x) = 5)                         | E, T    | à créer |
+| 2        | O2c : donner a et b, cas 3 (il faut d'abord développer ou réduire)                    | E, T    | à créer |
+| 3        | `15ddcc75` Déterminer une image par une fonction affine                               | E       | existe  |
+| 3        | O3a : calculer une image, cas 1 (nombres négatifs)                                    | E, T    | à créer |
+| 3        | O3b : calculer une image, cas 2 (coefficient en fraction)                             | E, T    | à créer |
+| 4        | `c94c0a9d` Méthode : image ou antécédent, quel calcul ?                               | E       | existe  |
+| 4        | `f12528c8` Calculer l'antécédent d'un nombre : fonction affine (2de)                  | E, T    | existe  |
+| 4        | O4a : calculer un antécédent, coefficient en fraction                                 | E, T    | à créer |
+| 5        | O5a : f(0) et une autre image données : trouver b, puis a (deux cases)                | E       | à créer |
+| 5        | O5b : f(0) et une autre image données : donner f(x), cas 1 (a entier)                 | E, T    | à créer |
+| 5        | O5c : f(0) et une autre image données : donner f(x), cas 2 (a en fraction)            | E, T    | à créer |
+
+Écartés : `d2f5d635` (ses trois variations portent sur trois objectifs différents ; il reste dans la série Méthodes) ;
+`8725107f` (une seule de ses cinq variations donne f(0)) ; `d91b23fc`, `610298b0`, `8dc55a44`, `637a8592`, `d49de3f3` (2de,
+notation mx + p ou ensemble de solutions). `0d43f797`, `9414e0a3`, `15ddcc75` mélangent les cas, donc pas dans T.
