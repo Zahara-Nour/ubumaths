@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 16 objectifs validée ; étape 2 (les deux paquets) en cours, groupe 1 validé.
-- **Prochaine action** : paquets du groupe 2 à faire valider, puis groupes 3 et 4.
-- **En attente de David** : la validation des paquets du groupe 2.
+- **État** : étape 1 finie, liste de 16 objectifs validée ; étape 2 (les deux paquets) en cours, groupes 1 et 2 validés.
+- **Prochaine action** : paquets du groupe 3 à faire valider, puis groupe 4.
+- **En attente de David** : la validation des paquets du groupe 3.
 - **Pièges** : `57c73be1`, `dbd5debf` et `1e018c93` servent aussi aux séries de préparation de 1re spé : ne pas les découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie`.
 
@@ -89,7 +89,7 @@ triangle posé ou penché, angle droit à gauche ou à droite.
 Pas pris : `1044ba78` (carte de cours), `9a57f548` (vrai ou faux de cours) : ils restent dans leur série.
 `dbd5debf` mélange l'écriture et le calcul, et sert à la 1re spé : pas découpé.
 
-**Calculer une longueur : proposé le 2027-01-01, à valider.** 9 modèles à créer. Même énoncé partout (« Calcule …, arrondie au
+**Calculer une longueur : validé par David le 2027-01-01.** 9 modèles à créer. Même énoncé partout (« Calcule …, arrondie au
 dixième »), l'unité est déjà écrite après la case.
 
 5. Trouver une longueur dans une égalité comme cos(35°) = AB/8
@@ -110,3 +110,21 @@ dixième »), l'unité est déjà écrite après la case.
 
 `4484919e` et `57c73be1` mélangent longueurs et angles ; ils servent aux séries : pas découpés. `a81d1cdc` (Pythagore ou
 trigonométrie) va à l'objectif 12.
+
+**Calculer un angle : proposé le 2027-01-01, à valider.** 7 modèles à créer. Angles arrondis au degré.
+
+9. Trouver un angle dont on connaît le cosinus, le sinus ou la tangente
+   - M'entraîner : `158b4daf` (quelle touche), `4484919e`, O9a, O9b.
+   - Me tester, à créer, cosinus, sinus ou tangente au hasard : O9a, la valeur est un nombre décimal ; O9b, c'est un quotient.
+10. Calculer un angle quand on connaît deux côtés
+    - M'entraîner : `a79ffbc3` (étapes à ranger), `57c73be1`, O10a, O10b.
+    - Me tester, à créer, figure donnée : O10a, l'hypoténuse est l'un des deux côtés ; O10b, les deux côtés de l'angle droit
+      (piège : quotient retourné, qui donne l'autre angle).
+11. Calculer les deux angles aigus d'un triangle rectangle
+    - M'entraîner : `ed662be1` (deux triangles accolés), O11a.
+    - Me tester, à créer : O11a, deux côtés connus, deux réponses.
+12. Choisir entre la trigonométrie, le théorème de Pythagore et la somme des angles
+    - M'entraîner : `a81d1cdc` (propose aussi Thalès), O12a, O12b.
+    - Me tester, à créer, mêmes trois choix : O12a, on cherche une longueur ; O12b, on cherche un angle.
+
+Pas pris : `9e4abbae` (carte de cours), `2e48a11b` (vrai ou faux de cours) : ils restent dans leur série.
