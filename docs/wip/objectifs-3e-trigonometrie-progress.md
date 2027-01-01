@@ -8,9 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies (16 objectifs, paquets des 4 groupes validés) ; étape 3 en cours, 35 modèles à écrire.
-- **Prochaine action** : écrire les modèles, groupe par groupe (`docs/wip/questions/objectifs-3e-trigonometrie/`).
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 finies ; étape 3 : 35 modèles écrits, specs vertes, photographiés en base locale et relus à l'écran ;
+  PR des modèles ouverte.
+- **Prochaine action** : PR mergée, David crée les 35 brouillons en prod (`create-questions.ts`), puis ids dans les JSON,
+  migration de rangement, relecture dans `/dev/modeles`, publication.
+- **En attente de David** : rien avant le merge ; ensuite la création des brouillons.
 - **Pièges** : `57c73be1`, `dbd5debf` et `1e018c93` servent aussi aux séries de préparation de 1re spé : ne pas les découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie`.
 

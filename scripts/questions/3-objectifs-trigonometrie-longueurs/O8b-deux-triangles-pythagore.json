@@ -31,6 +31,7 @@
 			],
 			"conditions": [
 				"abs(10*(sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m))-round(10*(sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m)))) < 0.4",
+				"mod(round(10*(sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m))),10) != 0",
 				"abs((sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m))-(k*sin((b)*\\pi/180))) > 0.11",
 				"abs((sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m))-(k*sin((b)*\\pi/180)+m)) > 0.11",
 				"abs((k*sin((b)*\\pi/180))-(k*sin((b)*\\pi/180)+m)) > 0.11",
@@ -92,6 +93,7 @@
 			],
 			"conditions": [
 				"abs(10*(sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))-round(10*(sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180)))))) < 0.4",
+				"mod(round(10*(sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))),10) != 0",
 				"abs((sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))-(k*tan((b)*\\pi/180))) > 0.11",
 				"abs((sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))-(sqrt(m*m+(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))) > 0.11",
 				"abs((sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))-(m-k*tan((b)*\\pi/180))) > 0.11",
@@ -150,11 +152,11 @@
 			"description": "juste",
 			"variationIndex": 0,
 			"variables": {
-				"b": "35",
-				"k": "14",
-				"m": "4"
+				"b": "44",
+				"k": "11",
+				"m": "8"
 			},
-			"answers": ["9"],
+			"answers": ["11.1"],
 			"expected": {
 				"status": "correct"
 			}
@@ -163,11 +165,11 @@
 			"description": "Calcul arrêté trop tôt",
 			"variationIndex": 0,
 			"variables": {
-				"b": "35",
-				"k": "14",
-				"m": "4"
+				"b": "44",
+				"k": "11",
+				"m": "8"
 			},
-			"answers": ["8"],
+			"answers": ["7.6"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est la longueur AH. Il reste à calculer AC dans le triangle ACH."
@@ -177,11 +179,11 @@
 			"description": "Somme au lieu de Pythagore",
 			"variationIndex": 0,
 			"variables": {
-				"b": "35",
-				"k": "14",
-				"m": "4"
+				"b": "44",
+				"k": "11",
+				"m": "8"
 			},
-			"answers": ["12"],
+			"answers": ["15.6"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Dans un triangle rectangle, on n'ajoute pas les longueurs : ce sont leurs carrés qui s'ajoutent."
@@ -191,11 +193,11 @@
 			"description": "Arrondi trop tôt",
 			"variationIndex": 0,
 			"variables": {
-				"b": "35",
-				"k": "14",
-				"m": "4"
+				"b": "44",
+				"k": "11",
+				"m": "8"
 			},
-			"answers": ["8.9"],
+			"answers": ["11"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as arrondi la première longueur avant de continuer. Garde sa valeur exacte dans la calculatrice."

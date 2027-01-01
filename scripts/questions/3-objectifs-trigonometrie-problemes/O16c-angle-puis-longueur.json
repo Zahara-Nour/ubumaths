@@ -44,6 +44,7 @@
 				"n/k >= 0.35",
 				"n/k <= 0.75",
 				"abs(10*(k*sin(acos(m/n)))-round(10*(k*sin(acos(m/n))))) < 0.4",
+				"mod(round(10*(k*sin(acos(m/n)))),10) != 0",
 				"abs((k*sin(acos(m/n)))-(k*cos(acos(m/n)))) > 0.11",
 				"abs((k*sin(acos(m/n)))-(k/sin(acos(m/n)))) > 0.11",
 				"abs((k*cos(acos(m/n)))-(k/sin(acos(m/n)))) > 0.11"
@@ -114,6 +115,7 @@
 				"n/k >= 0.35",
 				"n/k <= 0.75",
 				"abs(10*(k*cos(asin(m/n)))-round(10*(k*cos(asin(m/n))))) < 0.4",
+				"mod(round(10*(k*cos(asin(m/n)))),10) != 0",
 				"abs((k*cos(asin(m/n)))-(k*sin(asin(m/n)))) > 0.11",
 				"abs((k*cos(asin(m/n)))-(k/cos(asin(m/n)))) > 0.11",
 				"abs((k*sin(asin(m/n)))-(k/cos(asin(m/n)))) > 0.11"

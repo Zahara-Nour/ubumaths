@@ -144,7 +144,8 @@ def conditions(x, erreurs, d=1, ecart=None):
     """Arrondi sans ambiguïté, et réponses fausses deux à deux différentes."""
     k = '10*' if d else ''
     tout = [x, *(e[0] for e in erreurs)]
-    return [f'abs({k}({x})-round({k}({x}))) < 0.4'] + [f'abs(({u})-({v})) > {ecart or (0.11 if d else 1.1)}' for i, u in enumerate(tout) for v in tout[i + 1:]]
+    entier = [f'mod(round(10*({x})),10) != 0'] if d else []  # « au dixième » : jamais 15 pour 15,0
+    return [f'abs({k}({x})-round({k}({x}))) < 0.4', *entier] + [f'abs(({u})-({v})) > {ecart or (0.11 if d else 1.1)}' for i, u in enumerate(tout) for v in tout[i + 1:]]
 
 
 def reponse(x, erreurs, d=1, libres=()):
