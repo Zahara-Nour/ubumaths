@@ -8,14 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies ; étape 3 : 35 modèles mergés (#4982), créés en brouillon en prod, rangés et tagués (#4989,
-  migration `20270101121314` appliquée le 2027-01-01, 35 rangés et 35 points contrôlés en base).
-- **Prochaine action** : relecture par David (adresses en bas de ce journal), corrections, publication lot par lot
-  (`publier-lot.ts --publier`, David), puis étape 4 : `scripts/objectifs/chapitres/3-trigonometrie.json`.
-  Ne plus relancer `g1.py` à `g4.py` : ils effaceraient les ids. Corriger les JSON directement.
-- **En attente de David** : la relecture des 35 modèles, puis leur publication.
+- **État** : étapes 1 à 3 finies, 35 modèles publiés en prod le 2027-01-01 (accord de David dans la session, sans verdict noté dans la
+  page) ; étape 4 : `scripts/objectifs/chapitres/3-trigonometrie.json` écrit (16 objectifs, 50 modèles, simulation verte).
+- **Prochaine action** : PR du fichier mergée, David lance `creer-objectifs-chapitre.ts --publier`, contrôle en base ; puis étape 5,
+  retrait de 5 séries (3 Applications, 2 Problèmes) avec son accord ; étape 6, archivage.
+- **En attente de David** : l'écriture des objectifs, puis l'accord pour le retrait des séries.
 - **Pièges** : `57c73be1`, `dbd5debf` et `1e018c93` servent aussi aux séries de préparation de 1re spé : ne pas les découper.
-- **Worktree** : aucun (retiré au merge) ; en rouvrir un depuis `origin/main` pour la suite.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit : Thalès, `docs/archive/wip/objectifs-3e-thales-progress.md`.
 

@@ -63,25 +63,6 @@
 			]
 		},
 		{
-			"id": "6e5d1c5c-c5df-4e10-870d-e090d68e5298",
-			"title": "3e · Cosinus, sinus et tangente · Applications",
-			"series_type": "applications",
-			"notion": "Trigonométrie du triangle rectangle",
-			"notion_node_id": "8809d4ee-ab67-4036-b312-868a4e848110",
-			"group_name": "Cosinus, sinus et tangente",
-			"part_name": "Trigonométrie",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Écrire cos, sin ou tan d'un angle",
-					"templateId": "dbd5debf-38d2-48f3-ae13-05701f5b09fc",
-					"quantity": 6,
-					"delay": 0,
-					"variations": [0, 1, 2, 3, 4, 5, 6]
-				}
-			]
-		},
-		{
 			"id": "81e2680c-50f2-4b23-9466-c1d3bbd6066b",
 			"title": "3e · Longueur d'un côté · Méthodes",
 			"series_type": "methods",
@@ -106,57 +87,6 @@
 				{
 					"modele": "Quel calcul donne la longueur ? (trigonométrie)",
 					"templateId": "1e018c93-0969-475d-a7b4-f2d4b0e8b5a2",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "7e39a78d-1977-4385-8136-781448f1db1e",
-			"title": "3e · Longueur d'un côté · Applications",
-			"series_type": "applications",
-			"notion": "calcul de longueurs",
-			"notion_node_id": "cb12c9a6-fd51-42ef-92ac-12c5e41d8e94",
-			"group_name": "Longueur d'un côté",
-			"part_name": "Trigonométrie",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Calculer une longueur ou un angle (trigonométrie)",
-					"templateId": "57c73be1-c98c-45a0-8828-94987041ab60",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [4, 5, 6]
-				},
-				{
-					"modele": "Résoudre une équation trigonométrique",
-					"templateId": "4484919e-9328-4b84-9a3b-5b6ecede23ae",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1]
-				}
-			]
-		},
-		{
-			"id": "7b46a4f7-0d6d-4342-9d4b-3d7127b304d0",
-			"title": "3e · Longueur d'un côté · Problèmes",
-			"series_type": "problems",
-			"notion": "calcul de longueurs",
-			"notion_node_id": "cb12c9a6-fd51-42ef-92ac-12c5e41d8e94",
-			"group_name": "Longueur d'un côté",
-			"part_name": "Trigonométrie",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problèmes concrets de trigonométrie",
-					"templateId": "2fd12448-b61c-4345-86f1-3df7a8222464",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 2, 3]
-				},
-				{
-					"modele": "Problème : l'échelle et le toboggan",
-					"templateId": "1338d0cc-c70f-4543-9879-d6a86c1612a5",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -206,63 +136,6 @@
 					"modele": "Méthode : les étapes pour calculer un angle par la trigonométrie",
 					"templateId": "a79ffbc3-60d7-49eb-a17c-c6924d13bc0a",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "11cf0eb8-14a3-462d-afc2-52806c9bd27d",
-			"title": "3e · Mesure d'un angle · Applications",
-			"series_type": "applications",
-			"notion": "calcul d'angles",
-			"notion_node_id": "27425ad9-ea54-4b6d-89aa-fb79616e8dda",
-			"group_name": "Mesure d'un angle",
-			"part_name": "Trigonométrie",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Calculer une longueur ou un angle (trigonométrie)",
-					"templateId": "57c73be1-c98c-45a0-8828-94987041ab60",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [7, 8]
-				},
-				{
-					"modele": "Résoudre une équation trigonométrique",
-					"templateId": "4484919e-9328-4b84-9a3b-5b6ecede23ae",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [2]
-				}
-			]
-		},
-		{
-			"id": "a4949ac2-f0d6-4c23-9aa9-32aae5322872",
-			"title": "3e · Mesure d'un angle · Problèmes",
-			"series_type": "problems",
-			"notion": "calcul d'angles",
-			"notion_node_id": "27425ad9-ea54-4b6d-89aa-fb79616e8dda",
-			"group_name": "Mesure d'un angle",
-			"part_name": "Trigonométrie",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Deux triangles rectangles accolés : tous les angles",
-					"templateId": "ed662be1-4a51-4453-93d8-377df181d52d",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Problèmes concrets de trigonométrie",
-					"templateId": "2fd12448-b61c-4345-86f1-3df7a8222464",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [4, 5]
-				},
-				{
-					"modele": "Problème : pente d'une route et rampe d'accès",
-					"templateId": "4e11c2b2-944c-48f6-b4f8-0686bfba5db8",
-					"quantity": 2,
 					"delay": 0
 				}
 			]
