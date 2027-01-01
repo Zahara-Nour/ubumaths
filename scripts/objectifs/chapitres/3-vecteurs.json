@@ -1,0 +1,639 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire un glissement : translations et vecteurs",
+		"id": "8a50c265-45bf-4a78-830b-c321b00a7e70"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "012bdcb4-ac26-42a4-a25d-c990b5c99a85",
+			"titre": "3e · Translation · Applications"
+		},
+		{
+			"id": "a33f90bc-7d9a-41cf-9ab3-fa5345f36658",
+			"titre": "3e · Translation · Problèmes"
+		},
+		{
+			"id": "bf0f9ef8-a359-4b5d-9ace-6eb5913272d1",
+			"titre": "3e · Vecteurs égaux, opposés, nul · Applications"
+		},
+		{
+			"id": "5a2502e8-8f3d-4458-b696-b8844d509112",
+			"titre": "3e · Somme de deux vecteurs · Applications"
+		},
+		{
+			"id": "8870c581-895c-4001-b562-1fc265145c8e",
+			"titre": "3e · Somme de deux vecteurs · Problèmes"
+		},
+		{
+			"id": "6d865638-e17f-4434-a1ae-e3ced69294fa",
+			"titre": "3e · Relation de Chasles · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Construire l'image d'un point par une translation",
+			"group_name": "Utiliser une translation",
+			"entrainer": [
+				{
+					"templateId": "a24bb462-c1e6-4c65-aed2-c781300ed8bb",
+					"modele": "Méthode : translation, quelle démarche ?"
+				},
+				{
+					"templateId": "4554a33a-3f46-489a-9e6e-666124a63631",
+					"modele": "Construire l'image d'un point par une translation : cas 1"
+				},
+				{
+					"templateId": "ce0747b6-cc9d-4b6b-9340-26d78bb35994",
+					"modele": "Construire l'image d'un point par une translation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4554a33a-3f46-489a-9e6e-666124a63631",
+					"modele": "Construire l'image d'un point par une translation : cas 1"
+				},
+				{
+					"templateId": "ce0747b6-cc9d-4b6b-9340-26d78bb35994",
+					"modele": "Construire l'image d'un point par une translation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Construire l'image d'une figure par une translation",
+			"group_name": "Utiliser une translation",
+			"entrainer": [
+				{
+					"templateId": "0150ef82-b5bf-4a87-8fa9-8144e4f3e284",
+					"modele": "Effet d'une translation"
+				},
+				{
+					"templateId": "1b9d1ccb-9778-499f-93f7-b18b8ebf339f",
+					"modele": "Construire l'image d'une figure par une translation : cas 1"
+				},
+				{
+					"templateId": "954a3239-5820-4197-8d66-2c2bc8e303f9",
+					"modele": "Construire l'image d'une figure par une translation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1b9d1ccb-9778-499f-93f7-b18b8ebf339f",
+					"modele": "Construire l'image d'une figure par une translation : cas 1"
+				},
+				{
+					"templateId": "954a3239-5820-4197-8d66-2c2bc8e303f9",
+					"modele": "Construire l'image d'une figure par une translation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées de l'image d'un point par une translation",
+			"group_name": "Utiliser une translation",
+			"entrainer": [
+				{
+					"templateId": "c30aba98-455d-47ba-9d7a-dcd875cb29a7",
+					"modele": "Image d'un point par une translation dans un repère"
+				},
+				{
+					"templateId": "130e2814-4578-48ab-9435-1a2ea81b49ff",
+					"modele": "Calculer les coordonnées de l'image d'un point par une translation"
+				},
+				{
+					"templateId": "ac665f1e-7fcc-43ce-874f-deab4af6782b",
+					"modele": "Problème : un courant qui déplace les bateaux"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c30aba98-455d-47ba-9d7a-dcd875cb29a7",
+					"modele": "Image d'un point par une translation dans un repère"
+				},
+				{
+					"templateId": "130e2814-4578-48ab-9435-1a2ea81b49ff",
+					"modele": "Calculer les coordonnées de l'image d'un point par une translation"
+				}
+			]
+		},
+		{
+			"content": "Trouver une longueur, un angle ou une aire grâce à une translation",
+			"group_name": "Utiliser une translation",
+			"entrainer": [
+				{
+					"templateId": "e7ef2835-a2c6-4666-b288-a56c2570e7a5",
+					"modele": "Ce que conserve une translation"
+				},
+				{
+					"templateId": "8b30506f-59b5-4113-9863-879b8f18d678",
+					"modele": "Angle image par une translation"
+				},
+				{
+					"templateId": "c06a09ce-30ed-489d-80ba-2ef973e6486f",
+					"modele": "Rayon, périmètre et aire de l'image par une translation"
+				},
+				{
+					"templateId": "ae786cec-6328-45c4-9be7-2d8c808b4e06",
+					"modele": "Trouver une longueur grâce à une translation"
+				},
+				{
+					"templateId": "4f8a65d6-5fbe-4c07-b6fe-141e54ae11ba",
+					"modele": "Trouver un angle grâce à une translation"
+				},
+				{
+					"templateId": "2365b0ad-9332-4c98-9084-a1233e66472d",
+					"modele": "Trouver un périmètre ou une aire grâce à une translation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ae786cec-6328-45c4-9be7-2d8c808b4e06",
+					"modele": "Trouver une longueur grâce à une translation"
+				},
+				{
+					"templateId": "4f8a65d6-5fbe-4c07-b6fe-141e54ae11ba",
+					"modele": "Trouver un angle grâce à une translation"
+				},
+				{
+					"templateId": "2365b0ad-9332-4c98-9084-a1233e66472d",
+					"modele": "Trouver un périmètre ou une aire grâce à une translation"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître un parallélogramme à partir d'une translation",
+			"group_name": "Utiliser une translation",
+			"entrainer": [
+				{
+					"templateId": "c8306505-e030-4d65-8a56-3271669f28b5",
+					"modele": "Translation et parallélogramme"
+				},
+				{
+					"templateId": "aafc6f8c-6d24-4251-b2e9-0da20931b666",
+					"modele": "Reconnaître un parallélogramme à partir d'une translation : cas 1"
+				},
+				{
+					"templateId": "d0ff40c3-bc1a-4ce8-8f05-6f781e6d06c3",
+					"modele": "Reconnaître un parallélogramme à partir d'une translation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "aafc6f8c-6d24-4251-b2e9-0da20931b666",
+					"modele": "Reconnaître un parallélogramme à partir d'une translation : cas 1"
+				},
+				{
+					"templateId": "d0ff40c3-bc1a-4ce8-8f05-6f781e6d06c3",
+					"modele": "Reconnaître un parallélogramme à partir d'une translation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître des vecteurs égaux sur une figure",
+			"group_name": "Reconnaître et utiliser des vecteurs égaux",
+			"entrainer": [
+				{
+					"templateId": "ff3bd841-6d22-40f6-a4e3-4ddc7e017905",
+					"modele": "Vecteurs égaux, opposés, nul"
+				},
+				{
+					"templateId": "c6109b7d-6611-4856-9b76-1900b46a3575",
+					"modele": "Reconnaître des vecteurs égaux sur une figure : cas 1"
+				},
+				{
+					"templateId": "8042b194-215d-409f-9368-837d50ffbb4a",
+					"modele": "Reconnaître des vecteurs égaux sur une figure : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c6109b7d-6611-4856-9b76-1900b46a3575",
+					"modele": "Reconnaître des vecteurs égaux sur une figure : cas 1"
+				},
+				{
+					"templateId": "8042b194-215d-409f-9368-837d50ffbb4a",
+					"modele": "Reconnaître des vecteurs égaux sur une figure : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître des vecteurs opposés sur une figure",
+			"group_name": "Reconnaître et utiliser des vecteurs égaux",
+			"entrainer": [
+				{
+					"templateId": "ff3bd841-6d22-40f6-a4e3-4ddc7e017905",
+					"modele": "Vecteurs égaux, opposés, nul"
+				},
+				{
+					"templateId": "96522223-32bf-4a14-a3a3-3e6787e67c0f",
+					"modele": "Reconnaître des vecteurs opposés sur une figure : cas 1"
+				},
+				{
+					"templateId": "ba74f27d-a421-42a5-b8e1-422487514938",
+					"modele": "Reconnaître des vecteurs opposés sur une figure : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "96522223-32bf-4a14-a3a3-3e6787e67c0f",
+					"modele": "Reconnaître des vecteurs opposés sur une figure : cas 1"
+				},
+				{
+					"templateId": "ba74f27d-a421-42a5-b8e1-422487514938",
+					"modele": "Reconnaître des vecteurs opposés sur une figure : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Placer un point défini par une égalité de vecteurs",
+			"group_name": "Reconnaître et utiliser des vecteurs égaux",
+			"entrainer": [
+				{
+					"templateId": "fd7b5085-dee4-4169-b672-cab56779f27d",
+					"modele": "Placer un point défini par une égalité de vecteurs"
+				},
+				{
+					"templateId": "21a47698-f798-4443-ab12-3648255fd401",
+					"modele": "Placer un point défini par une égalité de vecteurs : cas 1"
+				},
+				{
+					"templateId": "900581a8-d0c4-4201-872f-77f536c9cde6",
+					"modele": "Placer un point défini par une égalité de vecteurs : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "21a47698-f798-4443-ab12-3648255fd401",
+					"modele": "Placer un point défini par une égalité de vecteurs : cas 1"
+				},
+				{
+					"templateId": "900581a8-d0c4-4201-872f-77f536c9cde6",
+					"modele": "Placer un point défini par une égalité de vecteurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Passer d'une égalité de vecteurs à un parallélogramme, et inversement",
+			"group_name": "Reconnaître et utiliser des vecteurs égaux",
+			"entrainer": [
+				{
+					"templateId": "35f4b5cb-42a2-4b99-bc94-782509b72ca1",
+					"modele": "Méthode : démontrer avec des vecteurs égaux"
+				},
+				{
+					"templateId": "ff3bd841-6d22-40f6-a4e3-4ddc7e017905",
+					"modele": "Vecteurs égaux, opposés, nul"
+				},
+				{
+					"templateId": "aad3c4ba-bd40-4edd-9139-5d0191841579",
+					"modele": "Passer d'une égalité de vecteurs à un parallélogramme"
+				},
+				{
+					"templateId": "f30bd2b5-3ca8-4b81-9b3b-bd79f19c28bf",
+					"modele": "Passer d'un parallélogramme à une égalité de vecteurs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "aad3c4ba-bd40-4edd-9139-5d0191841579",
+					"modele": "Passer d'une égalité de vecteurs à un parallélogramme"
+				},
+				{
+					"templateId": "f30bd2b5-3ca8-4b81-9b3b-bd79f19c28bf",
+					"modele": "Passer d'un parallélogramme à une égalité de vecteurs"
+				}
+			]
+		},
+		{
+			"content": "Traduire « I est le milieu de [AB] » par une égalité de vecteurs",
+			"group_name": "Reconnaître et utiliser des vecteurs égaux",
+			"entrainer": [
+				{
+					"templateId": "35f4b5cb-42a2-4b99-bc94-782509b72ca1",
+					"modele": "Méthode : démontrer avec des vecteurs égaux"
+				},
+				{
+					"templateId": "f180bd7a-3899-4567-84de-46b52128732a",
+					"modele": "Traduire un milieu par une égalité de vecteurs de 3e"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f180bd7a-3899-4567-84de-46b52128732a",
+					"modele": "Traduire un milieu par une égalité de vecteurs de 3e"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'image d'un point par deux translations à la suite",
+			"group_name": "Ajouter des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "787cc937-5bc7-435f-9a63-7d4d0f102ea1",
+					"modele": "Somme de deux vecteurs"
+				},
+				{
+					"templateId": "9373d0ae-152a-457d-a00a-91f50b52c8d1",
+					"modele": "Image d'un point par deux translations à la suite"
+				},
+				{
+					"templateId": "34d7b5ef-455f-41e5-983f-69cc0009ed16",
+					"modele": "Trouver l'image d'un point par deux translations à la suite : cas 1"
+				},
+				{
+					"templateId": "d6791e1b-19cd-4e67-834d-b97dbe4cde2d",
+					"modele": "Trouver l'image d'un point par deux translations à la suite : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "34d7b5ef-455f-41e5-983f-69cc0009ed16",
+					"modele": "Trouver l'image d'un point par deux translations à la suite : cas 1"
+				},
+				{
+					"templateId": "d6791e1b-19cd-4e67-834d-b97dbe4cde2d",
+					"modele": "Trouver l'image d'un point par deux translations à la suite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Construire la somme de deux vecteurs",
+			"group_name": "Ajouter des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "b6f715bb-9dea-4b4f-ae79-94488e3251cc",
+					"modele": "Méthode : construire la somme de deux vecteurs"
+				},
+				{
+					"templateId": "787cc937-5bc7-435f-9a63-7d4d0f102ea1",
+					"modele": "Somme de deux vecteurs"
+				},
+				{
+					"templateId": "1708d658-1dfa-4a71-aad3-b59bbadcf61e",
+					"modele": "Tracer la somme de deux vecteurs : cas 1"
+				},
+				{
+					"templateId": "9225c8bc-6042-4222-a6e6-c48ef6b6d2fb",
+					"modele": "Tracer la somme de deux vecteurs : cas 2"
+				},
+				{
+					"templateId": "bba95fec-7c5e-4235-bd82-c3978f1a2ccd",
+					"modele": "Tracer la somme de deux vecteurs : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1708d658-1dfa-4a71-aad3-b59bbadcf61e",
+					"modele": "Tracer la somme de deux vecteurs : cas 1"
+				},
+				{
+					"templateId": "9225c8bc-6042-4222-a6e6-c48ef6b6d2fb",
+					"modele": "Tracer la somme de deux vecteurs : cas 2"
+				},
+				{
+					"templateId": "bba95fec-7c5e-4235-bd82-c3978f1a2ccd",
+					"modele": "Tracer la somme de deux vecteurs : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver sur une figure un vecteur égal à une somme",
+			"group_name": "Ajouter des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "787cc937-5bc7-435f-9a63-7d4d0f102ea1",
+					"modele": "Somme de deux vecteurs"
+				},
+				{
+					"templateId": "0d51162c-2ab7-4be6-bf8f-80f8de000b46",
+					"modele": "Trouver sur une figure un vecteur égal à une somme : cas 1"
+				},
+				{
+					"templateId": "66c33f44-6ace-4d3c-a44c-eddc32fb5fe3",
+					"modele": "Trouver sur une figure un vecteur égal à une somme : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0d51162c-2ab7-4be6-bf8f-80f8de000b46",
+					"modele": "Trouver sur une figure un vecteur égal à une somme : cas 1"
+				},
+				{
+					"templateId": "66c33f44-6ace-4d3c-a44c-eddc32fb5fe3",
+					"modele": "Trouver sur une figure un vecteur égal à une somme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Simplifier une somme de vecteurs avec la relation de Chasles",
+			"group_name": "Ajouter des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "89f3b8dd-9c38-4625-8b17-642b251be170",
+					"modele": "Méthode : relation de Chasles, quelle écriture ?"
+				},
+				{
+					"templateId": "d157dfb2-3666-484d-93f9-9fe46a0e2fcf",
+					"modele": "Relation de Chasles"
+				},
+				{
+					"templateId": "f824c16e-372e-4a7e-aa3d-2c310e7244a1",
+					"modele": "Simplifier une somme avec la relation de Chasles : cas 1"
+				},
+				{
+					"templateId": "3c3a7f1d-b046-452a-84da-05ec09b2dea4",
+					"modele": "Simplifier une somme de vecteurs : retour au départ"
+				},
+				{
+					"templateId": "ec142a81-9f35-4731-ad0d-84065c2ce9e9",
+					"modele": "Simplifier une somme de vecteurs, si c'est possible"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f824c16e-372e-4a7e-aa3d-2c310e7244a1",
+					"modele": "Simplifier une somme avec la relation de Chasles : cas 1"
+				},
+				{
+					"templateId": "3c3a7f1d-b046-452a-84da-05ec09b2dea4",
+					"modele": "Simplifier une somme de vecteurs : retour au départ"
+				},
+				{
+					"templateId": "ec142a81-9f35-4731-ad0d-84065c2ce9e9",
+					"modele": "Simplifier une somme de vecteurs, si c'est possible"
+				}
+			]
+		},
+		{
+			"content": "Compléter une égalité avec la relation de Chasles",
+			"group_name": "Ajouter des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "89f3b8dd-9c38-4625-8b17-642b251be170",
+					"modele": "Méthode : relation de Chasles, quelle écriture ?"
+				},
+				{
+					"templateId": "1191f8d2-cba4-4dc0-accd-1d797842fac6",
+					"modele": "Compléter une relation de Chasles"
+				},
+				{
+					"templateId": "f996139d-3c33-4807-815a-30180a8e7a01",
+					"modele": "Compléter une égalité avec la relation de Chasles"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1191f8d2-cba4-4dc0-accd-1d797842fac6",
+					"modele": "Compléter une relation de Chasles"
+				},
+				{
+					"templateId": "f996139d-3c33-4807-815a-30180a8e7a01",
+					"modele": "Compléter une égalité avec la relation de Chasles"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'image d'un motif dans une frise ou un pavage",
+			"group_name": "Résoudre un problème avec des translations ou des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "c8306505-e030-4d65-8a56-3271669f28b5",
+					"modele": "Translation et parallélogramme"
+				},
+				{
+					"templateId": "0b5e8250-a628-4565-97d0-deff65683c16",
+					"modele": "Problème : translations dans un pavage"
+				},
+				{
+					"templateId": "eae607a8-9e14-4b9c-8aa2-c48c44832f92",
+					"modele": "Trouver l'image d'un motif dans une frise"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0b5e8250-a628-4565-97d0-deff65683c16",
+					"modele": "Problème : translations dans un pavage"
+				},
+				{
+					"templateId": "eae607a8-9e14-4b9c-8aa2-c48c44832f92",
+					"modele": "Trouver l'image d'un motif dans une frise"
+				}
+			]
+		},
+		{
+			"content": "Trouver la translation qui transforme un motif en un autre",
+			"group_name": "Résoudre un problème avec des translations ou des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "5cc5aa3b-18a0-4ecb-8af1-31c0cd85b129",
+					"modele": "Méthode : reconnaître une translation"
+				},
+				{
+					"templateId": "4f990a14-86cc-45a4-be97-a066ef5be12e",
+					"modele": "Trouver la translation qui transforme un motif en un autre : cas 1"
+				},
+				{
+					"templateId": "8b1c86a9-241e-4e14-ba7c-c0eb1918eec5",
+					"modele": "Trouver la translation qui transforme un motif en un autre : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4f990a14-86cc-45a4-be97-a066ef5be12e",
+					"modele": "Trouver la translation qui transforme un motif en un autre : cas 1"
+				},
+				{
+					"templateId": "8b1c86a9-241e-4e14-ba7c-c0eb1918eec5",
+					"modele": "Trouver la translation qui transforme un motif en un autre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Remplacer plusieurs déplacements par un seul, ou trouver celui qui ramène au départ",
+			"group_name": "Résoudre un problème avec des translations ou des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "cfa9e691-1114-4a4d-a5b9-2b40c9eb35cf",
+					"modele": "Problème : deux déplacements à la suite"
+				},
+				{
+					"templateId": "929e295e-c7a3-4298-b8dc-bd97962c6b14",
+					"modele": "Remplacer plusieurs déplacements par un seul"
+				},
+				{
+					"templateId": "4b7da116-d96a-4c2e-bd71-e5afb7585ea0",
+					"modele": "Trouver le déplacement qui ramène au départ"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "929e295e-c7a3-4298-b8dc-bd97962c6b14",
+					"modele": "Remplacer plusieurs déplacements par un seul"
+				},
+				{
+					"templateId": "4b7da116-d96a-4c2e-bd71-e5afb7585ea0",
+					"modele": "Trouver le déplacement qui ramène au départ"
+				}
+			]
+		},
+		{
+			"content": "Calculer la distance entre le départ et l'arrivée après deux déplacements",
+			"group_name": "Résoudre un problème avec des translations ou des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "cfa9e691-1114-4a4d-a5b9-2b40c9eb35cf",
+					"modele": "Problème : deux déplacements à la suite"
+				},
+				{
+					"templateId": "3aaf8e57-6023-4f06-81ed-332929221a28",
+					"modele": "Calculer la distance entre le départ et l'arrivée : cas 1"
+				},
+				{
+					"templateId": "e96485b5-da2e-457f-ad62-e577a96753f4",
+					"modele": "Calculer la distance entre le départ et l'arrivée : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3aaf8e57-6023-4f06-81ed-332929221a28",
+					"modele": "Calculer la distance entre le départ et l'arrivée : cas 1"
+				},
+				{
+					"templateId": "e96485b5-da2e-457f-ad62-e577a96753f4",
+					"modele": "Calculer la distance entre le départ et l'arrivée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Prouver avec des vecteurs qu'un quadrilatère est un parallélogramme ou qu'un point est un milieu",
+			"group_name": "Résoudre un problème avec des translations ou des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "35f4b5cb-42a2-4b99-bc94-782509b72ca1",
+					"modele": "Méthode : démontrer avec des vecteurs égaux"
+				},
+				{
+					"templateId": "054da9b5-a357-47a9-b1b9-afde04f3231c",
+					"modele": "Prouver avec des vecteurs : un parallélogramme"
+				},
+				{
+					"templateId": "9d96ceae-6d7d-4e9a-82f9-69ab0d5a9811",
+					"modele": "Prouver avec des vecteurs : un milieu"
+				},
+				{
+					"templateId": "a038c8bb-fb3c-4318-8ac4-037c5c640952",
+					"modele": "Prouver avec des vecteurs : étapes à ranger"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "054da9b5-a357-47a9-b1b9-afde04f3231c",
+					"modele": "Prouver avec des vecteurs : un parallélogramme"
+				},
+				{
+					"templateId": "9d96ceae-6d7d-4e9a-82f9-69ab0d5a9811",
+					"modele": "Prouver avec des vecteurs : un milieu"
+				}
+			]
+		}
+	]
+}
