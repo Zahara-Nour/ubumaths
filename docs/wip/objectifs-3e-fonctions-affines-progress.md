@@ -9,8 +9,8 @@ status: en cours, liste validée, paquets en préparation
 ## Reprendre ici
 
 - **État** : chapitre lu en prod, liste de 15 objectifs validée par David (validation 1). Aucun modèle écrit.
-- **Prochaine action** : après la réponse de David, paquets du groupe « Situations concrètes ».
-- **En attente de David** : les paquets de « Lire une droite », reprise de `e13e163a` (1re générale) et coups de pouce à ajouter à trois modèles publiés compris.
+- **Prochaine action** : après la réponse de David, écrire les 26 modèles neufs (étape 3 de la skill), un dossier par groupe.
+- **En attente de David** : les paquets de « Situations concrètes », reprise de `0b8bc905` et `2d014bcb` (2de) comprise.
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines`.
 
@@ -116,7 +116,7 @@ notation mx + p ou ensemble de solutions). `0d43f797`, `9414e0a3`, `15ddcc75` m�
 `1c5bce2c`, `7c07749c` : oui ou non, une chance sur deux, donc pas dans T. Le bloc `courbe` ne trace une verticale qu'en
 pointillés (asymptote) : pas de droite verticale dans O6a. `216555e7` (1re) écarté : doublon de `b213f446`.
 
-### Lire une droite — proposé le 2027-01-01, pas encore validé
+### Lire une droite — validé par David (2027-01-01), reprise de `e13e163a` et trois coups de pouce compris
 
 | Objectif | Modèle                                                                                    | Paquets | État    |
 | -------- | ----------------------------------------------------------------------------------------- | ------- | ------- |
@@ -137,3 +137,23 @@ pointillés (asymptote) : pas de droite verticale dans O6a. `216555e7` (1re) éc
   change ; simulation par la session, écriture par David).
 - Écartés : `78837d2d`, `38d799f3` (2de : coup de pouce et correction en m et p) ; `e7476d57` (signes de m et p, 2de) ;
   `27ac630c` (brouillon « Relier une droite à sa fonction affine », en attente de l'essai de David).
+
+### Situations concrètes — proposé le 2027-01-01, pas encore validé
+
+| Objectif | Modèle                                                                                      | Paquets | État    |
+| -------- | ------------------------------------------------------------------------------------------- | ------- | ------- |
+| 13       | `0b8bc905` Exprimer une grandeur en fonction d'une autre : cas 1 (2de)                      | E, T    | existe  |
+| 13       | O13a : traduire par une fonction affine, le prix par unité étant annoncé avant le prix fixe | E, T    | à créer |
+| 14       | `1250978f` Problème : un tarif affine, image et antécédent                                  | E       | existe  |
+| 14       | `2d014bcb` Modéliser une situation par une fonction affine (2de ; trois questions)          | E       | existe  |
+| 14       | `8df7498a` Problème : lire a et b sur une droite en contexte                                | E, T    | existe  |
+| 14       | O14a : problème sans formule donnée, cas 1 (il faut une image)                              | E, T    | à créer |
+| 14       | O14b : problème sans formule donnée, cas 2 (il faut un antécédent)                          | E, T    | à créer |
+| 15       | `d65fe544` Problème : comparer deux tarifs (prix, puis tarif le moins cher)                 | E, T    | existe  |
+| 15       | O15a : pour combien d'unités les deux tarifs coûtent-ils le même prix ?                     | E, T    | à créer |
+| 15       | O15b : deux droites tracées : à partir de combien d'unités le tarif B est-il moins cher ?   | E, T    | à créer |
+
+Écartés : `cb545bd7` (4e : deux de ses variations ne sont pas affines) ; `db8158bd` (2de : mélange les objectifs 14 et 15) ;
+`e004ffae`, `bc10c7a1` (2de : inéquation ; équation de droite par deux points).
+
+Bilan des quatre groupes : 26 modèles neufs (11, 4, 6, 5) et 3 modèles publiés à compléter d'un coup de pouce.
