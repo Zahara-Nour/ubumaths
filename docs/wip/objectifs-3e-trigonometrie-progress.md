@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 16 objectifs validée ; étape 2 (les deux paquets) en cours, groupes 1 à 3 validés.
-- **Prochaine action** : paquets du groupe 4 à faire valider, puis étape 3 (écrire les modèles).
-- **En attente de David** : la validation des paquets du groupe 4.
+- **État** : étapes 1 et 2 finies (16 objectifs, paquets des 4 groupes validés) ; étape 3 en cours, 35 modèles à écrire.
+- **Prochaine action** : écrire les modèles, groupe par groupe (`docs/wip/questions/objectifs-3e-trigonometrie/`).
+- **En attente de David** : rien.
 - **Pièges** : `57c73be1`, `dbd5debf` et `1e018c93` servent aussi aux séries de préparation de 1re spé : ne pas les découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie`.
 
@@ -129,7 +129,7 @@ trigonométrie) va à l'objectif 12.
 
 Pas pris : `9e4abbae` (carte de cours), `2e48a11b` (vrai ou faux de cours) : ils restent dans leur série.
 
-**Résoudre un problème avec la trigonométrie : proposé le 2027-01-01, à valider.** 10 modèles à créer, dans des situations
+**Résoudre un problème avec la trigonométrie : validé par David le 2027-01-01.** 10 modèles à créer, dans des situations
 différentes de celles des modèles publiés. Figure toujours donnée.
 
 13. Calculer une hauteur ou une distance qu'on ne peut pas mesurer
