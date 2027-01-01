@@ -58,68 +58,6 @@
 			]
 		},
 		{
-			"id": "012bdcb4-ac26-42a4-a25d-c990b5c99a85",
-			"title": "3e · Translation · Applications",
-			"series_type": "applications",
-			"notion": "Translations",
-			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
-			"group_name": "Translations",
-			"part_name": "Translation",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Translation et parallélogramme",
-					"templateId": "c8306505-e030-4d65-8a56-3271669f28b5",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Effet d'une translation",
-					"templateId": "0150ef82-b5bf-4a87-8fa9-8144e4f3e284",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 3]
-				},
-				{
-					"modele": "Ce que conserve une translation",
-					"templateId": "e7ef2835-a2c6-4666-b288-a56c2570e7a5",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [1, 2, 3]
-				},
-				{
-					"modele": "Image d'un point par une translation dans un repère",
-					"templateId": "c30aba98-455d-47ba-9d7a-dcd875cb29a7",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "a33f90bc-7d9a-41cf-9ab3-fa5345f36658",
-			"title": "3e · Translation · Problèmes",
-			"series_type": "problems",
-			"notion": "Translations",
-			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
-			"group_name": "Translations",
-			"part_name": "Translation",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problème : translations dans un pavage",
-					"templateId": "0b5e8250-a628-4565-97d0-deff65683c16",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : un courant qui déplace les bateaux",
-					"templateId": "ac665f1e-7fcc-43ce-874f-deab4af6782b",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "2d55799d-673c-4eb2-a0fe-7edd59f4a3a9",
 			"title": "3e · Translation · Bilan",
 			"series_type": "review",
@@ -232,31 +170,6 @@
 			]
 		},
 		{
-			"id": "bf0f9ef8-a359-4b5d-9ace-6eb5913272d1",
-			"title": "3e · Vecteurs égaux, opposés, nul · Applications",
-			"series_type": "applications",
-			"notion": "égalité de vecteurs",
-			"notion_node_id": "5cc5fd1c-d2c0-4cb9-9c5d-7caaebb65142",
-			"group_name": "Vecteurs égaux, opposés, nul",
-			"part_name": "Vecteurs",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Vecteurs égaux, opposés, nul",
-					"templateId": "ff3bd841-6d22-40f6-a4e3-4ddc7e017905",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 2]
-				},
-				{
-					"modele": "Placer un point défini par une égalité de vecteurs",
-					"templateId": "fd7b5085-dee4-4169-b672-cab56779f27d",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "d8dae85b-1c41-490a-8552-d9ac9d51e202",
 			"title": "3e · Somme de deux vecteurs · Cours",
 			"series_type": "course",
@@ -293,48 +206,6 @@
 				{
 					"modele": "Méthode : construire la somme de deux vecteurs",
 					"templateId": "b6f715bb-9dea-4b4f-ae79-94488e3251cc",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "5a2502e8-8f3d-4458-b696-b8844d509112",
-			"title": "3e · Somme de deux vecteurs · Applications",
-			"series_type": "applications",
-			"notion": "somme et relation de Chasles",
-			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
-			"group_name": "Somme de deux vecteurs",
-			"part_name": "Vecteurs",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Somme de deux vecteurs",
-					"templateId": "787cc937-5bc7-435f-9a63-7d4d0f102ea1",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Image d'un point par deux translations à la suite",
-					"templateId": "9373d0ae-152a-457d-a00a-91f50b52c8d1",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "8870c581-895c-4001-b562-1fc265145c8e",
-			"title": "3e · Somme de deux vecteurs · Problèmes",
-			"series_type": "problems",
-			"notion": "somme et relation de Chasles",
-			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
-			"group_name": "Somme de deux vecteurs",
-			"part_name": "Vecteurs",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problème : deux déplacements à la suite",
-					"templateId": "cfa9e691-1114-4a4d-a5b9-2b40c9eb35cf",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -378,30 +249,6 @@
 					"modele": "Méthode : relation de Chasles, quelle écriture ?",
 					"templateId": "89f3b8dd-9c38-4625-8b17-642b251be170",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "6d865638-e17f-4434-a1ae-e3ced69294fa",
-			"title": "3e · Relation de Chasles · Applications",
-			"series_type": "applications",
-			"notion": "somme et relation de Chasles",
-			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
-			"group_name": "Relation de Chasles",
-			"part_name": "Vecteurs",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Relation de Chasles",
-					"templateId": "d157dfb2-3666-484d-93f9-9fe46a0e2fcf",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Compléter une relation de Chasles",
-					"templateId": "1191f8d2-cba4-4dc0-accd-1d797842fac6",
-					"quantity": 3,
 					"delay": 0
 				}
 			]

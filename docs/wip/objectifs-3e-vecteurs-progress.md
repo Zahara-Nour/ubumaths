@@ -8,15 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées. Étape 3 : les 35 modèles sont en prod, en brouillon, rangés et tagués (#4986, #4992, migration
-  appliquée le 2027-01-01, relue en base).
-- **Prochaine action** : après la relecture, simuler puis faire publier les quatre dossiers (`publier-lot.ts`, David lance) ; étape 4,
-  le fichier des objectifs (nouveau worktree).
-- **En attente de David** : la relecture des 35 brouillons (validation 3), `https://www.chiph.re/dev/modeles?point=<code>&statut=draft`
-  avec `3-024` (13 modèles), `3-025` (8), `3-026` (11), `3-027` (3).
+- **État** : étapes 1 à 3 finies, 35 modèles validés et publiés par David le 2027-01-01. Étape 4 : fichier des 20 objectifs écrit,
+  simulation verte (`scripts/objectifs/chapitres/3-vecteurs.json`), pas encore en base.
+- **Prochaine action** : PR du fichier mergée → David lance `creer-objectifs-chapitre.ts --publier` ; vérifier en base ; étape 5.
+- **En attente de David** : l'écriture des objectifs, puis l'accord pour retirer 6 séries (4 Applications, 2 Problèmes ; les
+  13 modèles qu'elles tirent sont tous dans les objectifs).
 - **Pièges** : les modèles de 4e sur la translation (`e7ef2835`, `0150ef82`…) n'ont pas le niveau 3e ; `1191f8d2`, `d157dfb2`,
   `787cc937`, `ff3bd841`, `fd7b5085`, `c30aba98` servent aussi au chapitre de 2de : ne pas les modifier.
-- **Worktree** : aucun (retiré au merge de la #4992) ; en rouvrir un pour l'étape 4.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-vecteurs`, branche `feat/objectifs-3e-vecteurs-fichier`.
 
 Démarche : skill `/objectifs-chapitre`.
 
