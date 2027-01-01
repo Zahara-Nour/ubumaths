@@ -10,12 +10,12 @@ status: en cours
 
 _Mis à jour le 2027-01-01._
 
-- **État** : liste et paquets validés ; 29 modèles en prod, en brouillon (2027-01-01), `id` dans les JSON ; migration de rangement `20270101121125` écrite, test vert, audit sans bloquant.
-- **Prochaine action** : merge, `pnpm db:migrate`, puis relecture de David dans `/dev/modeles` et publication (`publier-lot.ts --publier`, lancée par lui).
-- **En attente de David** : la relecture des 29 brouillons, une fois la migration appliquée.
+- **État** : 29 modèles en prod, en brouillon, rangés (#4987 mergée, migration `20270101121125` appliquée et relue en base le 2027-01-01).
+- **Prochaine action** : après la relecture, corrections éventuelles (fichier JSON + `create-questions.ts --mettre-a-jour`), simulation de `publier-lot.ts`, publication par David, puis étape 4 (fichier des objectifs).
+- **En attente de David** : la relecture des 29 brouillons dans `/dev/modeles` (adresses données le 2027-01-01).
 - **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
   (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires-rangement`.
+- **Worktree** : aucun (retiré au merge) ; en rouvrir un pour la suite, `../ubumaths-wt-objectifs-3e-fonctions-lineaires`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
