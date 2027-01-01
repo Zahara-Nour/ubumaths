@@ -11,7 +11,7 @@ SERIES=[
     dict(id='fbad8882-49b5-4aa3-ad84-aa88ea3fefa8',titre='3e · Pourcentages · Applications'),
     dict(id='50cfce1e-a2e1-4d41-a72e-877d0bc40752',titre='3e · Pourcentages · Problèmes'),
 ]
-J=open('docs/wip/objectifs-3e-fonctions-lineaires-progress.md').read()
+J=open('docs/archive/wip/objectifs-3e-fonctions-lineaires-progress.md').read()
 ex={}
 for l in open('docs/wip/questions/objectifs-3e-fonctions-lineaires/modeles-repris.txt').read().split('\n'):
     if l.strip():

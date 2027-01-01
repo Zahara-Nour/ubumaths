@@ -1,23 +1,18 @@
 ---
 title: Objectifs de « Modéliser la proportionnalité : les fonctions linéaires » (3e)
 date: 2027-01-01
-status: en cours
+status: terminé
 ---
 
 # Objectifs de `3e-fonctions-lineaires`
 
-## Reprendre ici
+## Bilan (2027-01-01)
 
-_Mis à jour le 2027-01-01._
+Chapitre fait : 18 objectifs en quatre groupes, 52 modèles de questions dont 29 neufs (#4981, #4987, #4995), 7 séries en double
+retirées, 11 gardées. Objectifs relus en base, conformes au fichier `scripts/objectifs/chapitres/3-fonctions-lineaires.json`.
+Modèle de chapitre en brouillon, lié à aucune classe. Messages d'erreur des modèles neufs : contrôlés par les specs seulement.
 
-- **État** : 29 modèles publiés (2027-01-01) ; fichier des 18 objectifs prêt, simulation sans refus ; retrait de 7 séries accordé par David (2027-01-01).
-- **Prochaine action** : PR mergée, David écrit les objectifs (`creer-objectifs-chapitre.ts --publier`) puis retire les séries (`retirer-series-remplacees.ts --publier`) ; vérifier en base, puis clore (étape 6).
-- **En attente de David** : ces deux commandes, après le merge.
-- **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
-  (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires-objectifs`.
-
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2027-01-01)
 

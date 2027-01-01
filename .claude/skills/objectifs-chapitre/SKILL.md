@@ -181,6 +181,9 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Droite à tracer : `essai-du-lot.ts` ne sait pas la jouer ; `docs/wip/questions/objectifs-3e-fonctions-affines/essai-tracer.ts`.
 - Preuve « rouge sans la migration » de rangement : retirer **tout** le SQL actif (garder les commentaires, donc le rollback) ;
   couper le premier bloc `do` seul laisse les tests verts.
+- Solutions d'une inéquation en vert sur l'axe (`sur [… ; …]`) : faire dépasser l'intervalle de la fenêtre, sinon un point plein au bord
+  laisse croire que les solutions s'y arrêtent. Nombre calculé par `eval` dans un énoncé à décimaux : `;d`, sinon il sort en fraction.
+- Briques Python du lot : un nom de fichier propre au lot (pas `commun.py`), sinon l'import d'un autre lot prend le mauvais module.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une

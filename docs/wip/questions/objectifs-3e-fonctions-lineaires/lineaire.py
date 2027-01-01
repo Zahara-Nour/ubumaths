@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g4.py (objectifs des fonctions linéaires, 3e).
 
-Paquets validés : docs/wip/objectifs-3e-fonctions-lineaires-progress.md, étape 2. Reprend les briques de la notion de fonction.
+Paquets validés : docs/archive/wip/objectifs-3e-fonctions-lineaires-progress.md, étape 2. Reprend les briques de la notion de fonction.
 """
 import json
 import os
