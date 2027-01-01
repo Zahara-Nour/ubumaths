@@ -43,6 +43,7 @@ vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 const { load: loadCours } = await import('../+page.server');
 const { load: loadFiche } = await import('../fiche/[id]/+page.server');
 const { GET } = await import('../document/[id]/+server');
+const { GET: GET_SERIE } = await import('../serie/[id]/+server');
 
 const JETON = 'AbCdEfGhJkMnPqRs';
 const ID = '11111111-1111-4111-8111-111111111111';
@@ -50,6 +51,7 @@ const ID = '11111111-1111-4111-8111-111111111111';
 type CoursEvent = Parameters<typeof loadCours>[0];
 type FicheEvent = Parameters<typeof loadFiche>[0];
 type DocEvent = Parameters<typeof GET>[0];
+type SerieEvent = Parameters<typeof GET_SERIE>[0];
 
 function evenement<T>(params: Record<string, string>, url = 'http://localhost/x') {
 	const headers: Record<string, string> = {};
@@ -283,5 +285,91 @@ describe('/cours/[token]/document/[id]', () => {
 		resolveDocument.mockResolvedValue({ ...FICHIER, storage_path: null });
 		const { ev } = evenement<DocEvent>({ token: JETON, id: ID });
 		expect(await statutDe(GET(ev))).toBe(404);
+	});
+});
+
+describe('/cours/[token]/serie/[id]', () => {
+	const MODELE = '55555555-5555-4555-8555-555555555555';
+	function coursAvecSerie(items: unknown) {
+		return {
+			class_name: '4e B',
+			class_grade: null,
+			chapters: [
+				{
+					id: 'ch-1',
+					title: 'Fractions',
+					description: null,
+					color: null,
+					icon: null,
+					display_order: 0,
+					sections: [],
+					documents: [],
+					worksheets: [],
+					checklist_items: [],
+					series: [
+						{
+							id: ID,
+							series_id: 's-1',
+							title: 'Tables',
+							description: null,
+							items,
+							form: 'flash',
+							section_id: null,
+							section_order: 0,
+							display_order: 0
+						}
+					]
+				}
+			]
+		};
+	}
+
+	it('jeton ou identifiant mal formé → 404 sans appel à la base', async () => {
+		for (const params of [
+			{ token: 'court', id: ID },
+			{ token: JETON, id: 'pas-un-uuid' }
+		]) {
+			const { ev } = evenement<SerieEvent>(params);
+			expect(await statutDe(GET_SERIE(ev))).toBe(404);
+		}
+		expect(resolveCourse).not.toHaveBeenCalled();
+	});
+
+	it('jeton retiré, expiré ou inconnu (la base rend null) → 404', async () => {
+		resolveCourse.mockResolvedValue(null);
+		const { ev } = evenement<SerieEvent>({ token: JETON, id: ID });
+		expect(await statutDe(GET_SERIE(ev))).toBe(404);
+	});
+
+	it('série absente du cours (dépubliée, chapitre masqué, autre classe) → 404', async () => {
+		resolveCourse.mockResolvedValue(
+			coursAvecSerie([{ templateId: MODELE, quantity: 2, delay: 20 }])
+		);
+		const { ev } = evenement<SerieEvent>({
+			token: JETON,
+			id: '99999999-9999-4999-8999-999999999999'
+		});
+		expect(await statutDe(GET_SERIE(ev))).toBe(404);
+	});
+
+	it('composition illisible → 404', async () => {
+		resolveCourse.mockResolvedValue(coursAvecSerie(null));
+		const { ev } = evenement<SerieEvent>({ token: JETON, id: ID });
+		expect(await statutDe(GET_SERIE(ev))).toBe(404);
+	});
+
+	it('nominal : 303 vers l’entraînement, dans la forme de la série, noindex, no-store', async () => {
+		resolveCourse.mockResolvedValue(
+			coursAvecSerie([{ templateId: MODELE, quantity: 2, delay: 20 }])
+		);
+		const { ev } = evenement<SerieEvent>({ token: JETON, id: ID });
+		const r = (await GET_SERIE(ev)) as Response;
+
+		expect(resolveCourse).toHaveBeenCalledWith({ marque: 'requete' }, JETON);
+		expect(r.status).toBe(303);
+		expect(r.headers.get('Location')).toMatch(/^\/automaths\/test\?modeles=.*&mode=flash$/);
+		expect(r.headers.get('Location')).toContain(MODELE);
+		expect(r.headers.get('X-Robots-Tag')).toMatch(/noindex/);
+		expect(r.headers.get('Cache-Control')).toBe('no-store');
 	});
 });

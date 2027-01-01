@@ -19,6 +19,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import {
 	buildPublicCourseView,
+	findCourseSeriesLaunchHref,
 	resolveCourseShareToken,
 	resolveCourseWorksheetByShareToken,
 	resolveCourseDocumentByShareToken,
@@ -328,7 +329,7 @@ describe('resolveCourseDocumentByShareToken', () => {
 });
 
 describe('buildPublicCourseView', () => {
-	const vue = buildPublicCourseView(cours());
+	const vue = buildPublicCourseView(cours(), JETON);
 	const plan = vue.chapters[0].plan;
 
 	it('range les sections dans leur ordre et met « Non classé » à la fin, sans titre', () => {
@@ -344,11 +345,11 @@ describe('buildPublicCourseView', () => {
 		]);
 	});
 
-	it('construit le lien de la série dans sa forme, sans note', () => {
+	it('donne à la série une adresse courte, propre au cours : la composition ne va pas dans la page', () => {
 		const serie = plan[0].items[1];
 		expect(serie.kind).toBe('series');
 		if (serie.kind !== 'series') return;
-		expect(serie.series.launchHref).toMatch(/^\/automaths\/test\?modeles=.*&mode=flash$/);
+		expect(serie.series.launchHref).toBe(`/cours/${JETON}/serie/cs-1`);
 		expect(serie.series.questionCount).toBe(2);
 	});
 
@@ -365,8 +366,37 @@ describe('buildPublicCourseView', () => {
 		const c = cours();
 		c.chapters[0].series[0].items = 'abîmée';
 		vi.spyOn(console, 'error').mockImplementation(() => {});
-		const item = buildPublicCourseView(c).chapters[0].plan[0].items[1];
+		const item = buildPublicCourseView(c, JETON).chapters[0].plan[0].items[1];
 		expect(item.kind === 'series' && item.series.launchHref).toBeNull();
+	});
+});
+
+describe('findCourseSeriesLaunchHref', () => {
+	it('construit le lien d’entraînement de la série, dans sa forme, sans note', () => {
+		expect(findCourseSeriesLaunchHref(cours(), 'cs-1')).toMatch(
+			/^\/automaths\/test\?modeles=.*&mode=flash$/
+		);
+	});
+
+	it('suit la composition du moment', () => {
+		const avant = findCourseSeriesLaunchHref(cours(), 'cs-1');
+		const c = cours();
+		c.chapters[0].series[0].items = [{ ...ITEMS[0], quantity: 5 }];
+		expect(findCourseSeriesLaunchHref(c, 'cs-1')).not.toBe(avant);
+	});
+
+	it('une série absente du cours (dépubliée, autre classe, chapitre masqué) → null', () => {
+		expect(findCourseSeriesLaunchHref(cours(), 'cs-inconnue')).toBeNull();
+	});
+
+	it('désignée par la ligne du chapitre, pas par la série : series_id ne suffit pas', () => {
+		expect(findCourseSeriesLaunchHref(cours(), 'serie-1')).toBeNull();
+	});
+
+	it('une composition illisible → null', () => {
+		const c = cours();
+		c.chapters[0].series[0].items = null;
+		expect(findCourseSeriesLaunchHref(c, 'cs-1')).toBeNull();
 	});
 });
 
@@ -450,7 +480,7 @@ describe('buildPublicCourseView — égalités et ordre des chapitres', () => {
 				x.section_order = 0;
 			}
 		}
-		const plan = buildPublicCourseView(c).chapters[0].plan;
+		const plan = buildPublicCourseView(c, JETON).chapters[0].plan;
 		expect(plan).toHaveLength(1);
 		expect(plan[0].items.map((i) => i.kind)).toEqual([
 			'document',
@@ -465,7 +495,10 @@ describe('buildPublicCourseView — égalités et ordre des chapitres', () => {
 		const c = cours();
 		const second = { ...c.chapters[0], id: 'chap-0', title: 'Avant', display_order: -1 };
 		c.chapters.push(second);
-		expect(buildPublicCourseView(c).chapters.map((x) => x.title)).toEqual(['Avant', 'Fractions']);
+		expect(buildPublicCourseView(c, JETON).chapters.map((x) => x.title)).toEqual([
+			'Avant',
+			'Fractions'
+		]);
 	});
 });
 
@@ -507,7 +540,7 @@ describe('buildPublicCourseView — bloc « Je vérifie que j’ai compris » (C
 	}
 
 	it('les séries typées quittent leur section ; une section qui n’avait qu’elles disparaît', () => {
-		const ch = buildPublicCourseView(coursAvecBloc(), notions).chapters[0];
+		const ch = buildPublicCourseView(coursAvecBloc(), JETON, notions).chapters[0];
 		expect(ch.plan.map((s) => s.title)).toEqual(['Le cours', 'Exercices', null]);
 		const ids = ch.plan.flatMap((s) =>
 			s.items.flatMap((i) => (i.kind === 'series' ? [i.series.title] : []))
@@ -516,7 +549,7 @@ describe('buildPublicCourseView — bloc « Je vérifie que j’ai compris » (C
 	});
 
 	it('le bloc est rangé comme chez l’élève : groupe de la notion, types dans l’ordre, bilan à la fin', () => {
-		const bloc = buildPublicCourseView(coursAvecBloc(), notions).chapters[0].checkBlock;
+		const bloc = buildPublicCourseView(coursAvecBloc(), JETON, notions).chapters[0].checkBlock;
 		// Une seule partie (« Fractions ») : pas de titre ; le bilan sans partie est celui du chapitre
 		expect(bloc.map((p) => p.title)).toEqual([null, null]);
 		expect(
@@ -526,7 +559,10 @@ describe('buildPublicCourseView — bloc « Je vérifie que j’ai compris » (C
 			['Bilan du chapitre', ['review']]
 		]);
 		const cartes = bloc[0].groups.flatMap((g) => g.series);
-		expect(cartes.every((s) => s.launchHref?.endsWith('&mode=typing'))).toBe(true);
+		expect(cartes.map((s) => s.launchHref)).toEqual([
+			`/cours/${JETON}/serie/cs-cours`,
+			`/cours/${JETON}/serie/cs-app`
+		]);
 	});
 
 	it('nom de groupe et partie écrits par le prof l’emportent sur la notion', () => {
@@ -534,25 +570,25 @@ describe('buildPublicCourseView — bloc « Je vérifie que j’ai compris » (C
 		const app = c.chapters[0].series.find((s) => s.id === 'cs-app')!;
 		app.group_name = 'Additionner';
 		app.part_name = 'Calcul';
-		const bloc = buildPublicCourseView(c, notions).chapters[0].checkBlock;
+		const bloc = buildPublicCourseView(c, JETON, notions).chapters[0].checkBlock;
 		expect(bloc.map((p) => p.title)).toEqual(['Calcul', 'Fractions', null]);
 		expect(bloc[0].groups.map((g) => g.title)).toEqual(['Additionner']);
 	});
 
 	it('notions illisibles : les séries restent dans le bloc, sous « Plusieurs notions »', () => {
-		const bloc = buildPublicCourseView(coursAvecBloc()).chapters[0].checkBlock;
+		const bloc = buildPublicCourseView(coursAvecBloc(), JETON).chapters[0].checkBlock;
 		expect(bloc[0].groups.map((g) => g.title)).toEqual(['Plusieurs notions', 'Bilan du chapitre']);
 	});
 
 	it('L1 : sans série typée, aucun bloc', () => {
-		expect(buildPublicCourseView(cours(), notions).chapters[0].checkBlock).toEqual([]);
+		expect(buildPublicCourseView(cours(), JETON, notions).chapters[0].checkBlock).toEqual([]);
 	});
 
 	it('L2 : composition illisible → carte du bloc sans lien', () => {
 		const c = coursAvecBloc();
 		c.chapters[0].series.find((s) => s.id === 'cs-app')!.items = 'abîmée';
 		vi.spyOn(console, 'error').mockImplementation(() => {});
-		const cartes = buildPublicCourseView(c, notions).chapters[0].checkBlock.flatMap((p) =>
+		const cartes = buildPublicCourseView(c, JETON, notions).chapters[0].checkBlock.flatMap((p) =>
 			p.groups.flatMap((g) => g.series)
 		);
 		expect(cartes.find((s) => s.id === 'cs-app')?.launchHref).toBeNull();
