@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2027-01-01._
 
-- **État** : chapitre relevé en prod, liste de 18 objectifs validée par David (2027-01-01) ; paquets du groupe 1 validés, groupe 2 proposé.
-- **Prochaine action** : groupe 2 validé → le noter, puis proposer les paquets du groupe 3 (proportionnalité).
-- **En attente de David** : la validation des paquets du groupe 2.
+- **État** : chapitre relevé en prod, liste de 18 objectifs validée par David (2027-01-01) ; paquets des groupes 1 et 2 validés, groupe 3 proposé.
+- **Prochaine action** : groupe 3 validé → le noter, puis proposer les paquets du groupe 4 (pourcentages).
+- **En attente de David** : la validation des paquets du groupe 3.
 - **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
   (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires`.
@@ -85,7 +85,7 @@ E = « M'entraîner », T = « Me tester ».
 Écartés : `0612be84` mélange formules, tracés et fonction constante ; `45247528` mélange quatre objectifs. Ils restent dans
 la série Bilan. Cas 1 et cas 2 ont le même énoncé.
 
-### La droite d'une fonction linéaire — proposé le 2027-01-01, à valider
+### La droite d'une fonction linéaire — validé par David (2027-01-01)
 
 | Objectif | Modèle                                                                                                         | Paquets | État    |
 | -------- | -------------------------------------------------------------------------------------------------------------- | ------- | ------- |
@@ -105,3 +105,19 @@ la série Bilan. Cas 1 et cas 2 ont le même énoncé.
 
 `77500c81` tire au sort droite qui monte ou qui descend : pas dans T, où les deux doivent être réussies. Il sert aussi au
 chapitre `3e-equations` (série « Graphiquement · Applications »), pris par une autre session : ne pas y toucher.
+
+### Proportionnalité — proposé le 2027-01-01, à valider
+
+| Objectif | Modèle                                                                                                                           | Paquets | État    |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- |
+| 10       | `06df72fd` Reconnaître des situations de proportionnalité (5e, 6e)                                                               | E       | existe  |
+| 10       | O10a : cas 1, choisir toutes les situations qui se traduisent par une fonction linéaire (abonnement, aire d'un carré… en pièges) | E, T    | à créer |
+| 10       | O10b : cas 2, un tableau de relevés : fonction linéaire ou non, et pourquoi                                                      | E, T    | à créer |
+| 11       | O11a : cas 1, valeur pour une unité donnée (prix au kilogramme, vitesse, périmètre d'un carré)                                   | E, T    | à créer |
+| 11       | O11b : cas 2, valeur pour plusieurs unités (3 kg coûtent 7,50 €)                                                                 | E, T    | à créer |
+| 12       | `5f535e68` Problème : une grandeur proportionnelle, image et antécédent (3e, formule donnée)                                     | E       | existe  |
+| 12       | O12a : formule non donnée ; l'élève calcule une valeur, puis la quantité de départ qui donne une autre valeur                    | E, T    | à créer |
+| 13       | `19889310` Proportionnalité, graphique et Thalès (3e)                                                                            | E       | existe  |
+| 13       | O13a : compléter l'égalité de Thalès sur le graphique                                                                            | E, T    | à créer |
+
+`19889310` mêle le choix de l'égalité et un calcul d'ordonnée : E seulement. `45247528` (prix et distance) reste écarté.
