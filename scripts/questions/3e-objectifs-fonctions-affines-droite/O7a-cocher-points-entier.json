@@ -1,0 +1,147 @@
+{
+	"id": "1d1f6d88-4542-4e1a-b1f4-ce9de1547cf3",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Cocher les points de la droite d'une fonction affine : cas 1",
+	"description": "Coefficient directeur entier.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{a}}x{{b;+}}$.\n\nCoche les points qui sont sur la droite qui représente $f$.\n\n```choix\nplusieurs: oui\n- $({{n}}\\,;{{eval:a*n+b}})$\n- $({{m}}\\,;{{eval:a*m+b}})$\n- $({{eval:a*n+b}}\\,;{{n}})$\n- $({{p}}\\,;{{eval:-a*p+b}})$\n- $(0\\,;{{a}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "m",
+					"expression": "1..4"
+				},
+				{
+					"name": "p",
+					"expression": "-5..-1"
+				}
+			],
+			"conditions": [
+				"a != b",
+				"p != n",
+				"a*n+b != 0",
+				"a*n+b != n",
+				"a*(a*n+b)+b != n",
+				"a*n+b != p",
+				"a*n+b != m"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé les deux coordonnées : c'est l'image de l'abscisse qui donne l'ordonnée."
+						},
+						{
+							"answer": "3",
+							"label": "Signe du produit",
+							"message": "Recalcule l'image de l'abscisse : elle n'est pas égale à l'ordonnée. Attention au signe du produit."
+						},
+						{
+							"answer": "4",
+							"label": "Nombres échangés",
+							"message": "L'image de $0$ est l'ordonnée à l'origine, pas le coefficient directeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule l'image de chaque abscisse.",
+					"$f({{n}})={{a}}\\times({{n}}){{b;+}}={{eval:a*n+b}}$ et $f({{m}})={{a}}\\times{{m}}{{b;+}}={{eval:a*m+b}}$ donc ces deux points sont sur la droite.",
+					"$f({{eval:a*n+b}})={{eval:a*(a*n+b)+b}}$, $f({{p}})={{eval:a*p+b}}$ et $f(0)={{b}}$ donc les trois autres points n'y sont pas."
+				]
+			},
+			"hint": "Un point est sur la droite si l'image de son abscisse est égale à son ordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "-1",
+				"m": "2",
+				"p": "-3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "-1",
+				"m": "2",
+				"p": "-3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : c'est l'image de l'abscisse qui donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "-1",
+				"m": "2",
+				"p": "-3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse : elle n'est pas égale à l'ordonnée. Attention au signe du produit."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "-1",
+				"m": "2",
+				"p": "-3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'image de $0$ est l'ordonnée à l'origine, pas le coefficient directeur."
+			}
+		}
+	]
+}

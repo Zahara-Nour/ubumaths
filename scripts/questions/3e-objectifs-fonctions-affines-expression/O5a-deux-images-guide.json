@@ -1,0 +1,308 @@
+{
+	"id": "d2ffbb4a-48e3-478b-840a-0d6407c0521d",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-066"
+	},
+	"title": "Trouver une fonction affine avec f(0) et une autre image, étape par étape",
+	"description": "Ordonnée à l'origine, puis coefficient directeur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$f$ est une fonction affine telle que $f(0)={{b}}$ et $f({{n}})={{y}}$.\n\nSon ordonnée à l'origine est $b=?$.\n\nSon coefficient directeur est $a=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*n+b"
+				}
+			],
+			"conditions": [
+				"y != 0",
+				"(a) - (b) != 0",
+				"(a) - (a*n) != 0",
+				"(a) - (y) != 0",
+				"(b) - (a*n) != 0",
+				"(b) - (y) != 0",
+				"(a*n) - (y) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Autre image",
+							"message": "L'ordonnée à l'origine est l'image de $0$, pas celle de ${{n}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Zéro",
+							"message": "L'ordonnée à l'origine n'est pas $0$, c'est l'image de $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n}}",
+							"label": "Division oubliée",
+							"message": "Tu as trouvé la différence des images : il reste à la diviser par ${{n}}$."
+						},
+						{
+							"answer": "{{y}}",
+							"label": "Image recopiée",
+							"message": "Ce nombre est une image : calcule de combien l'image change quand $x$ augmente de $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée à l'origine est l'image de $0$ donc $b={{b}}$.",
+					"Quand $x$ augmente de ${{n}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:a*n}}$.",
+					"Le coefficient directeur est $a=\\dfrac{ {{eval:a*n}} }{ {{n}} }={{a}}$."
+				]
+			},
+			"hint": "L'image de $0$ donne directement l'un des deux nombres. Ensuite, de $0$ à ${{n}}$, de combien l'image change-t-elle ?"
+		},
+		{
+			"statement": "$f$ est une fonction affine telle que $f({{n}})={{y}}$ et $f(0)={{b}}$.\n\nSon ordonnée à l'origine est $b=?$.\n\nSon coefficient directeur est $a=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*n+b"
+				}
+			],
+			"conditions": [
+				"y != 0",
+				"(a) - (b) != 0",
+				"(a) - (a*n) != 0",
+				"(a) - (y) != 0",
+				"(b) - (a*n) != 0",
+				"(b) - (y) != 0",
+				"(a*n) - (y) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Autre image",
+							"message": "L'ordonnée à l'origine est l'image de $0$, pas celle de ${{n}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Zéro",
+							"message": "L'ordonnée à l'origine n'est pas $0$, c'est l'image de $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n}}",
+							"label": "Division oubliée",
+							"message": "Tu as trouvé la différence des images : il reste à la diviser par ${{n}}$."
+						},
+						{
+							"answer": "{{y}}",
+							"label": "Image recopiée",
+							"message": "Ce nombre est une image : calcule de combien l'image change quand $x$ augmente de $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée à l'origine est l'image de $0$ donc $b={{b}}$.",
+					"Quand $x$ augmente de ${{n}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:a*n}}$.",
+					"Le coefficient directeur est $a=\\dfrac{ {{eval:a*n}} }{ {{n}} }={{a}}$."
+				]
+			},
+			"hint": "L'image de $0$ donne directement l'un des deux nombres. Ensuite, de $0$ à ${{n}}$, de combien l'image change-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "2",
+				"y": "10"
+			},
+			"answers": ["4", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre image",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "2",
+				"y": "10"
+			},
+			"answers": ["10", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée à l'origine est l'image de $0$, pas celle de $2$."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "2",
+				"y": "10"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée à l'origine n'est pas $0$, c'est l'image de $0$."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "2",
+				"y": "10"
+			},
+			"answers": ["4", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la différence des images : il reste à la diviser par $2$."
+			}
+		},
+		{
+			"description": "Image recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "2",
+				"y": "10"
+			},
+			"answers": ["4", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est une image : calcule de combien l'image change quand $x$ augmente de $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"n": "3",
+				"y": "-1"
+			},
+			"answers": ["5", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre image",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"n": "3",
+				"y": "-1"
+			},
+			"answers": ["-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée à l'origine est l'image de $0$, pas celle de $3$."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"n": "3",
+				"y": "-1"
+			},
+			"answers": ["0", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée à l'origine n'est pas $0$, c'est l'image de $0$."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"n": "3",
+				"y": "-1"
+			},
+			"answers": ["5", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la différence des images : il reste à la diviser par $3$."
+			}
+		},
+		{
+			"description": "Image recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"n": "3",
+				"y": "-1"
+			},
+			"answers": ["5", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est une image : calcule de combien l'image change quand $x$ augmente de $1$."
+			}
+		}
+	]
+}

@@ -1,0 +1,295 @@
+{
+	"id": "78b0cbc1-85a7-4dc6-8686-f8b849ddee4a",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-044"
+	},
+	"title": "Donner le coefficient directeur et l'ordonnée à l'origine : cas 2",
+	"description": "L'un des deux nombres est nul.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{k}}x$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Zéro mal placé",
+							"message": "C'est l'ordonnée à l'origine qui est nulle : ici, $x$ est multiplié par un nombre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Nombres échangés",
+							"message": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+						},
+						{
+							"answer": "1",
+							"label": "Nombre absent",
+							"message": "Aucun nombre n'est ajouté : l'ordonnée à l'origine n'est pas ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucun nombre n'est ajouté au produit ${{k}}x$ donc l'ordonnée à l'origine est nulle.",
+					"Le coefficient directeur est $a={{k}}$ et l'ordonnée à l'origine est $b=0$ donc la fonction est linéaire."
+				]
+			},
+			"hint": "Écris la formule en entier, sous la forme $ax+b$ : quel nombre manque, et combien vaut-il ?"
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{b}}$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Nombre seul",
+							"message": "Ce nombre ne multiplie pas $x$ : c'est l'ordonnée à l'origine."
+						},
+						{
+							"answer": "1",
+							"label": "x absent",
+							"message": "Il n'y a pas de $x$ dans la formule : il est multiplié par $0$, pas par $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Zéro mal placé",
+							"message": "C'est le coefficient directeur qui est nul : ici, le nombre écrit est l'ordonnée à l'origine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit la formule en entier : $f(x)=0\\times x{{b;+}}$.",
+					"Le coefficient directeur est $a=0$ et l'ordonnée à l'origine est $b={{b}}$ donc la fonction est constante."
+				]
+			},
+			"hint": "Écris la formule en entier, sous la forme $ax+b$ : quel nombre manque, et combien vaut-il ?"
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)=\\dfrac{x}{ {{c}} }$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{ {{c}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Division oubliée",
+							"message": "Ici, $x$ est divisé par ce nombre, pas multiplié."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Nombre absent",
+							"message": "Aucun nombre n'est ajouté : l'ordonnée à l'origine n'est pas ce nombre."
+						},
+						{
+							"answer": "1",
+							"label": "Nombre absent",
+							"message": "Aucun nombre n'est ajouté : l'ordonnée à l'origine n'est pas ce nombre."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par ${{c}}$ revient à multiplier par $\\dfrac{1}{ {{c}} }$ et aucun nombre n'est ajouté.",
+					"Le coefficient directeur est $a=\\dfrac{1}{ {{c}} }$ et l'ordonnée à l'origine est $b=0$ donc la fonction est linéaire."
+				]
+			},
+			"hint": "Écris la formule en entier, sous la forme $ax+b$ : quel nombre manque, et combien vaut-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["-3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro mal placé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée à l'origine qui est nulle : ici, $x$ est multiplié par un nombre."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre multiplie $x$ : c'est le coefficient directeur. L'ordonnée à l'origine est le nombre sans $x$."
+			}
+		},
+		{
+			"description": "Nombre absent",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun nombre n'est ajouté : l'ordonnée à l'origine n'est pas ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7"
+			},
+			"answers": ["0", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre seul",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre ne multiplie pas $x$ : c'est l'ordonnée à l'origine."
+			}
+		},
+		{
+			"description": "x absent",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7"
+			},
+			"answers": ["1", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de $x$ dans la formule : il est multiplié par $0$, pas par $1$."
+			}
+		},
+		{
+			"description": "Zéro mal placé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient directeur qui est nul : ici, le nombre écrit est l'ordonnée à l'origine."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["\\frac{1}{ 5 }", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, $x$ est divisé par ce nombre, pas multiplié."
+			}
+		},
+		{
+			"description": "Nombre absent",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["\\frac{1}{ 5 }", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun nombre n'est ajouté : l'ordonnée à l'origine n'est pas ce nombre."
+			}
+		},
+		{
+			"description": "Nombre absent",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["\\frac{1}{ 5 }", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun nombre n'est ajouté : l'ordonnée à l'origine n'est pas ce nombre."
+			}
+		}
+	]
+}
