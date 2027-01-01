@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2027-01-01._
 
-- **État** : 29 modèles en prod, rangés, validés par David (2027-01-01) ; simulation de publication verte. Fichier des objectifs généré (18 objectifs, 52 modèles) : `scripts/objectifs/chapitres/3-fonctions-lineaires.json`.
-- **Prochaine action** : modèles publiés, resimuler `creer-objectifs-chapitre.ts` (0 refus attendu), demander le retrait des séries en double (5 Applications, 2 Problèmes), PR, puis David écrit les objectifs.
-- **En attente de David** : publier les 29 modèles (`publier-lot.ts --publier`, quatre dossiers).
+- **État** : 29 modèles publiés (2027-01-01) ; fichier des 18 objectifs prêt, simulation sans refus ; retrait de 7 séries accordé par David (2027-01-01).
+- **Prochaine action** : PR mergée, David écrit les objectifs (`creer-objectifs-chapitre.ts --publier`) puis retire les séries (`retirer-series-remplacees.ts --publier`) ; vérifier en base, puis clore (étape 6).
+- **En attente de David** : ces deux commandes, après le merge.
 - **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
   (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires-objectifs`.
@@ -148,3 +148,15 @@ chapitre `3e-equations` (série « Graphiquement · Applications »), pris par u
 
 Écartés : `ccb51039` et `76f5f143` mélangent trois objectifs (ils restent dans Problèmes et Bilan) ; `60fbf773`, `da7b4bef`
 et `d470d26a` (2de) disent « taux d'évolution » ou « variation absolue », mots de Seconde, avec des réponses négatives.
+
+## Étape 5 : séries retirées (accord de David le 2027-01-01)
+
+- `ee1577a7` 3e · Définition et image · Applications
+- `4bfe19cf` 3e · Coefficient et proportionnalité · Applications
+- `94a85b0c` 3e · Coefficient et proportionnalité · Problèmes
+- `711672a9` 3e · Représentation graphique · Applications
+- `a856a397` 3e · Proportionnalité et Thalès · Applications
+- `fbad8882` 3e · Pourcentages · Applications
+- `50cfce1e` 3e · Pourcentages · Problèmes
+
+Restent 11 séries : 2 Préparation, 3 Cours, 3 Méthodes, 2 Bilans, « Pour aller plus loin ».

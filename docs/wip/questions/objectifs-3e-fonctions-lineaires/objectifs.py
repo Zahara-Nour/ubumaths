@@ -1,8 +1,16 @@
 # Étape 4 : écrit le fichier des objectifs depuis les paquets du journal. À lancer depuis la racine du worktree :
 #   python3 docs/wip/questions/objectifs-3e-fonctions-lineaires/objectifs.py scripts/objectifs/chapitres/3-fonctions-lineaires.json
 import re,json,glob,sys
-# Séries retirées (étape 5) : à remplir après l'accord de David
-SERIES=[]
+# Séries retirées (étape 5) : accord de David le 2027-01-01
+SERIES=[
+    dict(id='ee1577a7-f91d-4a91-9ddd-23af6b2108e7',titre='3e · Définition et image · Applications'),
+    dict(id='4bfe19cf-6e52-4913-aee8-12e341a4bcb4',titre='3e · Coefficient et proportionnalité · Applications'),
+    dict(id='94a85b0c-234c-4162-a4c8-8dd558cc91df',titre='3e · Coefficient et proportionnalité · Problèmes'),
+    dict(id='711672a9-090e-4a29-8568-d21057ea5788',titre='3e · Représentation graphique · Applications'),
+    dict(id='a856a397-b403-4ee5-aae1-2b21b3b3fe7a',titre='3e · Proportionnalité et Thalès · Applications'),
+    dict(id='fbad8882-49b5-4aa3-ad84-aa88ea3fefa8',titre='3e · Pourcentages · Applications'),
+    dict(id='50cfce1e-a2e1-4d41-a72e-877d0bc40752',titre='3e · Pourcentages · Problèmes'),
+]
 J=open('docs/wip/objectifs-3e-fonctions-lineaires-progress.md').read()
 ex={}
 for l in open('docs/wip/questions/objectifs-3e-fonctions-lineaires/modeles-repris.txt').read().split('\n'):

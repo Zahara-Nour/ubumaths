@@ -4,7 +4,36 @@
 		"id": "71427326-b72f-4693-9f11-c5a1740d8049"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "ee1577a7-f91d-4a91-9ddd-23af6b2108e7",
+			"titre": "3e · Définition et image · Applications"
+		},
+		{
+			"id": "4bfe19cf-6e52-4913-aee8-12e341a4bcb4",
+			"titre": "3e · Coefficient et proportionnalité · Applications"
+		},
+		{
+			"id": "94a85b0c-234c-4162-a4c8-8dd558cc91df",
+			"titre": "3e · Coefficient et proportionnalité · Problèmes"
+		},
+		{
+			"id": "711672a9-090e-4a29-8568-d21057ea5788",
+			"titre": "3e · Représentation graphique · Applications"
+		},
+		{
+			"id": "a856a397-b403-4ee5-aae1-2b21b3b3fe7a",
+			"titre": "3e · Proportionnalité et Thalès · Applications"
+		},
+		{
+			"id": "fbad8882-49b5-4aa3-ad84-aa88ea3fefa8",
+			"titre": "3e · Pourcentages · Applications"
+		},
+		{
+			"id": "50cfce1e-a2e1-4d41-a72e-877d0bc40752",
+			"titre": "3e · Pourcentages · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Reconnaître une fonction linéaire à sa formule",
