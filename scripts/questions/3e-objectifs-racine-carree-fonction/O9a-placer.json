@@ -1,0 +1,161 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > définition et courbe",
+		"point": "3-046"
+	},
+	"title": "Placer des points de la courbe de la fonction carré",
+	"description": "Quatre abscisses données, images à calculer.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points $A$, $B$, $C$ et $D$ de la courbe de la fonction carré ont pour abscisses ${{r}}$, ${{s}}$, ${{t}}$ et ${{u}}$, dans cet ordre.\n\nPlace ces quatre points.\n\n```courbe\nx: -4 ; 4\ny: -4 ; 10\ngrille: 1 ; 1\nplacer: A=({{r}} ; {{eval:(r)^2}}) ; B=({{s}} ; {{eval:(s)^2}}) ; C=({{t}} ; {{eval:(t)^2}}) ; D=({{u}} ; {{eval:(u)^2}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-3..-2"
+				},
+				{
+					"name": "s",
+					"expression": "-1"
+				},
+				{
+					"name": "t",
+					"expression": "1"
+				},
+				{
+					"name": "u",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'ordonnée de chaque point est le carré de son abscisse : $A({{r}}\\,;{{eval:(r)^2}})$, $B({{s}}\\,;{{eval:(s)^2}})$, $C({{t}}\\,;{{eval:(t)^2}})$ et $D({{u}}\\,;{{eval:(u)^2}})$ par le calcul.",
+					"```courbe\nx: -4 ; 4\ny: -4 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu\npoints: A({{r}} ; {{eval:(r)^2}}), B({{s}} ; {{eval:(s)^2}}), C({{t}} ; {{eval:(t)^2}}), D({{u}} ; {{eval:(u)^2}})\ntaille: moyenne\ndescription: Courbe de la fonction carré et les quatre points A, B, C et D.\n```"
+				]
+			},
+			"hint": "Calcule d'abord le carré de chaque abscisse : c'est l'ordonnée du point."
+		},
+		{
+			"statement": "Les points $A$, $B$, $C$ et $D$ de la courbe de la fonction carré ont pour abscisses ${{r}}$, ${{s}}$, ${{t}}$ et ${{u}}$, dans cet ordre.\n\nPlace ces quatre points.\n\n```courbe\nx: -4 ; 4\ny: -4 ; 10\ngrille: 1 ; 1\nplacer: A=({{r}} ; {{eval:(r)^2}}) ; B=({{s}} ; {{eval:(s)^2}}) ; C=({{t}} ; {{eval:(t)^2}}) ; D=({{u}} ; {{eval:(u)^2}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..3"
+				},
+				{
+					"name": "s",
+					"expression": "-2"
+				},
+				{
+					"name": "t",
+					"expression": "0"
+				},
+				{
+					"name": "u",
+					"expression": "-1|1"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'ordonnée de chaque point est le carré de son abscisse : $A({{r}}\\,;{{eval:(r)^2}})$, $B({{s}}\\,;{{eval:(s)^2}})$, $C({{t}}\\,;{{eval:(t)^2}})$ et $D({{u}}\\,;{{eval:(u)^2}})$ par le calcul.",
+					"```courbe\nx: -4 ; 4\ny: -4 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu\npoints: A({{r}} ; {{eval:(r)^2}}), B({{s}} ; {{eval:(s)^2}}), C({{t}} ; {{eval:(t)^2}}), D({{u}} ; {{eval:(u)^2}})\ntaille: moyenne\ndescription: Courbe de la fonction carré et les quatre points A, B, C et D.\n```"
+				]
+			},
+			"hint": "Calcule d'abord le carré de chaque abscisse : c'est l'ordonnée du point."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"s": "-1",
+				"t": "1",
+				"u": "2"
+			},
+			"answers": ["-3;9", "-1;1", "1;1", "2;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "carré négatif",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"s": "-1",
+				"t": "1",
+				"u": "2"
+			},
+			"answers": ["-3;9", "-1;-1", "1;1", "2;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"s": "-1",
+				"t": "1",
+				"u": "2"
+			},
+			"answers": ["-3;9", "1;-1", "1;1", "2;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"s": "-2",
+				"t": "0",
+				"u": "1"
+			},
+			"answers": ["3;9", "-2;4", "0;0", "1;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "carré négatif",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"s": "-2",
+				"t": "0",
+				"u": "1"
+			},
+			"answers": ["3;9", "-2;-4", "0;0", "1;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"s": "-2",
+				"t": "0",
+				"u": "1"
+			},
+			"answers": ["3;9", "4;-2", "0;0", "1;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
