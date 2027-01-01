@@ -127,7 +127,7 @@ série « Cours »).
 Écartés : `7407f328` (mêle 6, 7 et 8, et sert en 2de ; reste dans le Bilan) ; `71e6890c` (2de, avec la fonction cube) ;
 `37f39db3` (2de, antécédents de x² + c) ; `30483b6a` (vrai ou faux, reste dans la série « Cours »).
 
-**Problèmes avec la racine carrée : proposé le 2027-01-01, à valider.** 10 modèles à créer.
+**Problèmes avec la racine carrée : validé par David le 2027-01-01.** 10 modèles à créer.
 
 11. Choisir le calcul
     - M'entraîner : `ec7a6b9d`, et les deux modèles neufs.
@@ -150,3 +150,25 @@ série « Cours »).
       calcul puis la racine carrée (carré de même aire qu'un rectangle, ou d'aire triple).
 
 Sans `3` dans ses niveaux : `ca10d441` (4e).
+
+**Boucle « répéter jusqu'à ce que » : proposé le 2027-01-01, à valider.** 6 modèles à créer.
+
+16. Résultat d'un programme
+    - M'entraîner : `4ce8eb3c`, `0e696da4` (balayage), et les deux modèles neufs.
+    - Me tester, à créer, même question (« Que dit le programme à la fin ? ») : O16a, une variable, ajoutée ou multipliée à
+      chaque tour (erreurs : un tour de moins, un tour de trop, le seuil) ; O16b, deux variables qui changent dans la
+      boucle (erreurs : donner l'autre variable, un tour de moins).
+17. Nombre de tours
+    - M'entraîner et Me tester, à créer : O17a, la boucle ajoute ou retire toujours le même nombre (erreurs : un tour de
+      moins, un tour de trop, la valeur de la variable).
+18. Condition d'arrêt
+    - M'entraîner : `ee0bb30c` (balayage), et le modèle neuf.
+    - Me tester, à créer : O18a, une situation (épargne, population), choisir la condition (erreurs : condition contraire,
+      égalité jamais atteinte, mauvaise variable).
+19. Écrire un programme (blocs)
+    - M'entraîner : `ee87b7b1`, et les deux modèles neufs.
+    - Me tester, à créer : O19a, afficher la valeur atteinte ; O19b, compter les tours avec une variable de plus.
+
+`4ce8eb3c` mêle les n° 16 et 17 : pour s'entraîner seulement.
+
+**Total : 28 modèles à créer** (5, 7, 10 et 6).
