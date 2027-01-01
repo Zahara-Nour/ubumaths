@@ -8,11 +8,13 @@ status: en cours, modèles écrits, brouillons à créer en prod
 
 ## Reprendre ici
 
-- **État** : 25 modèles neufs rangés (#4979) et validés par David (« je valide », 2027-01-01) ; fichier des 15 objectifs généré
-  (`scripts/objectifs/chapitres/3-fonctions-affines.json`), simulé : seuls refus, les 25 brouillons pas encore publiés.
-- **Prochaine action** : après publication, resimuler, accord sur le retrait des séries, PR, puis écriture par David.
-- **En attente de David** : publier (`bash docs/wip/questions/objectifs-3e-fonctions-affines/publier.sh --publier`, depuis ce worktree).
-  Retrait proposé : 3 Applications et 2 Problèmes (`f1b57bb8`, `4a8d0a7b`, `5c873085`, `f9eab6c0`, `44601a7c`).
+- **État** : 25 modèles neufs validés et publiés (2027-01-01) ; fichier des 15 objectifs (50 modèles) généré, commité sur la branche,
+  simulation « prêt à écrire » ; sonde des écritures : 61 essayées, 0 refusée. Aucune PR ouverte.
+- **Prochaine action** : après l'accord, remplir `SERIES` dans `objectifs.py` (dossier `docs/wip/questions/objectifs-3e-fonctions-affines/`),
+  régénérer, ôter ces séries de `scripts/series/chapitres/3-fonctions-affines.json`, simuler `creer-series-chapitre.ts`, PR, merge ;
+  puis David lance `creer-objectifs-chapitre.ts --publier`, ensuite `retirer-series-remplacees.ts --publier`.
+- **En attente de David** : accord pour retirer du modèle de chapitre 5 séries (servent nulle part ailleurs) : 3 Applications
+  (`f1b57bb8`, `5c873085`, `f9eab6c0`) et 2 Problèmes (`4a8d0a7b`, `44601a7c`). Restent 8 séries.
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines-objectifs`.
 
