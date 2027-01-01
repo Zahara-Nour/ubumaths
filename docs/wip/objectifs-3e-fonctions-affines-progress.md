@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Lire une droite : les fonctions affines » (3e)
 date: 2027-01-01
-status: en cours, liste validée, paquets en préparation
+status: en cours, paquets validés, modèles à écrire
 ---
 
 # Objectifs de `3e-fonctions-affines`
 
 ## Reprendre ici
 
-- **État** : chapitre lu en prod, liste de 15 objectifs validée par David (validation 1). Aucun modèle écrit.
-- **Prochaine action** : après la réponse de David, écrire les 26 modèles neufs (étape 3 de la skill), un dossier par groupe.
-- **En attente de David** : les paquets de « Situations concrètes », reprise de `0b8bc905` et `2d014bcb` (2de) comprise.
+- **État** : chapitre lu en prod, liste (15 objectifs) et paquets des quatre groupes validés (validations 1 et 2). Aucun modèle écrit.
+- **Prochaine action** : écrire les 26 modèles neufs (étape 3 de la skill), un dossier par groupe.
+- **En attente de David** : rien.
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines`.
 
@@ -138,7 +138,7 @@ pointillés (asymptote) : pas de droite verticale dans O6a. `216555e7` (1re) éc
 - Écartés : `78837d2d`, `38d799f3` (2de : coup de pouce et correction en m et p) ; `e7476d57` (signes de m et p, 2de) ;
   `27ac630c` (brouillon « Relier une droite à sa fonction affine », en attente de l'essai de David).
 
-### Situations concrètes — proposé le 2027-01-01, pas encore validé
+### Situations concrètes — validé par David (2027-01-01), reprise de `0b8bc905` et `2d014bcb` comprise
 
 | Objectif | Modèle                                                                                      | Paquets | État    |
 | -------- | ------------------------------------------------------------------------------------------- | ------- | ------- |
