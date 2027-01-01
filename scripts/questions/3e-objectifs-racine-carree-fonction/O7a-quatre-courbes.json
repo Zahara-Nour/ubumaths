@@ -1,0 +1,278 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > définition et courbe",
+		"point": "3-046"
+	},
+	"title": "Reconnaître la courbe de la fonction carré (3e)",
+	"description": "Quatre courbes dans un repère.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici quatre courbes dans un même repère.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 9\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_{{eval:mod(p+0,4)+1}}\ng(x) = -x^2   rouge   nom=C_{{eval:mod(p+1,4)+1}}\nh(x) = x^2+{{c}}   vert   nom=C_{{eval:mod(p+2,4)+1}}\nk(x) = {{m}}*x   orange   nom=C_{{eval:mod(p+3,4)+1}}\ntaille: moyenne\ndescription: Quatre tracés nommés C1 à C4 : trois paraboles et une droite.\n```\n\nQuelle est la courbe de la fonction carré ?\n\n```choix\nmelanger: non\n- $C_1$\n- $C_2$\n- $C_3$\n- $C_4$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3"
+				},
+				{
+					"name": "m",
+					"expression": "1|2"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:mod(p+0,4)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(p+1,4)}}",
+							"label": "Opposé du carré",
+							"message": "Cette courbe passe sous l'axe des abscisses : un carré n'est jamais négatif."
+						},
+						{
+							"answer": "{{eval:mod(p+2,4)}}",
+							"label": "Courbe décalée",
+							"message": "Cette courbe ne passe pas par l'origine, alors que le carré de zéro est zéro."
+						},
+						{
+							"answer": "{{eval:mod(p+3,4)}}",
+							"label": "Droite",
+							"message": "C'est une droite : elle ne représente pas la fonction carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe de la fonction carré passe par $(0\\,;0)$, $(1\\,;1)$ et $(-1\\,;1)$, et aussi par $(2\\,;4)$ et $(-2\\,;4)$ dans le repère.",
+					"C'est la courbe $C_{{eval:p+1}}$"
+				]
+			},
+			"hint": "Cherche la courbe qui passe par les points de coordonnées $(0\\,;0)$, $(1\\,;1)$, $(-1\\,;1)$ et $(2\\,;4)$ du repère."
+		},
+		{
+			"statement": "Voici quatre courbes dans un même repère.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 9\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_{{eval:mod(p+0,4)+1}}\ng(x) = -x^2   rouge   nom=C_{{eval:mod(p+1,4)+1}}\nh(x) = (x-({{d}}))^2   vert   nom=C_{{eval:mod(p+2,4)+1}}\nk(x) = {{m}}*x   orange   nom=C_{{eval:mod(p+3,4)+1}}\ntaille: moyenne\ndescription: Quatre tracés nommés C1 à C4 : trois paraboles et une droite.\n```\n\nQuelle est la courbe de la fonction carré ?\n\n```choix\nmelanger: non\n- $C_1$\n- $C_2$\n- $C_3$\n- $C_4$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2|-2"
+				},
+				{
+					"name": "m",
+					"expression": "-1|-2"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:mod(p+0,4)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(p+1,4)}}",
+							"label": "Opposé du carré",
+							"message": "Cette courbe passe sous l'axe des abscisses : un carré n'est jamais négatif."
+						},
+						{
+							"answer": "{{eval:mod(p+2,4)}}",
+							"label": "Courbe décalée",
+							"message": "Cette courbe ne passe pas par l'origine, alors que le carré de zéro est zéro."
+						},
+						{
+							"answer": "{{eval:mod(p+3,4)}}",
+							"label": "Droite",
+							"message": "C'est une droite : elle ne représente pas la fonction carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe de la fonction carré passe par $(0\\,;0)$, $(1\\,;1)$ et $(-1\\,;1)$, et aussi par $(2\\,;4)$ et $(-2\\,;4)$ dans le repère.",
+					"C'est la courbe $C_{{eval:p+1}}$"
+				]
+			},
+			"hint": "Cherche la courbe qui passe par les points de coordonnées $(0\\,;0)$, $(1\\,;1)$, $(-1\\,;1)$ et $(2\\,;4)$ du repère."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "2",
+				"p": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé du carré",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "2",
+				"p": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette courbe passe sous l'axe des abscisses : un carré n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Courbe décalée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "2",
+				"p": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette courbe ne passe pas par l'origine, alors que le carré de zéro est zéro."
+			}
+		},
+		{
+			"description": "Droite",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "2",
+				"p": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une droite : elle ne représente pas la fonction carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "1",
+				"p": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé du carré",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "1",
+				"p": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette courbe passe sous l'axe des abscisses : un carré n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Courbe décalée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "1",
+				"p": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette courbe ne passe pas par l'origine, alors que le carré de zéro est zéro."
+			}
+		},
+		{
+			"description": "Droite",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "1",
+				"p": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une droite : elle ne représente pas la fonction carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "2",
+				"m": "-1",
+				"p": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé du carré",
+			"variationIndex": 1,
+			"variables": {
+				"d": "2",
+				"m": "-1",
+				"p": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette courbe passe sous l'axe des abscisses : un carré n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Courbe décalée",
+			"variationIndex": 1,
+			"variables": {
+				"d": "2",
+				"m": "-1",
+				"p": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette courbe ne passe pas par l'origine, alors que le carré de zéro est zéro."
+			}
+		},
+		{
+			"description": "Droite",
+			"variationIndex": 1,
+			"variables": {
+				"d": "2",
+				"m": "-1",
+				"p": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une droite : elle ne représente pas la fonction carré."
+			}
+		}
+	]
+}

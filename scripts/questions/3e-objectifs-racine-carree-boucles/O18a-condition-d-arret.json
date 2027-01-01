@@ -1,0 +1,224 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle non bornée",
+		"point": "3-049"
+	},
+	"title": "Choisir la condition d'arrêt d'une boucle dans une situation",
+	"description": "Épargne ou population, quatre conditions.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Léo a ${{d}}$ euros et ajoute ${{p}}$ euros chaque mois. Ce programme doit dire au bout de combien de mois il aura plus de ${{s}}$ euros.\n\n```scratch\nmettre [somme v] à ({{d}})\nmettre [mois v] à (0)\nrépéter jusqu'à ce que <>\najouter ({{p}}) à [somme v]\najouter (1) à [mois v]\nfin\ndire (mois)\n```\n\nQuelle condition écrire après « répéter jusqu'à ce que » ?\n\n```choix\n- **somme** $>{{s}}$\n- **somme** $<{{s}}$\n- **somme** $={{s}}$\n- **mois** $>{{s}}$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "p",
+					"expression": "15|25|30|35"
+				},
+				{
+					"name": "s",
+					"expression": "200|300|400"
+				}
+			],
+			"conditions": ["mod(s-d,p) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Condition contraire",
+							"message": "Cette condition est vraie dès le départ : la boucle ne ferait aucun tour."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité jamais atteinte",
+							"message": "La variable saute ce nombre sans jamais le prendre : la boucle ne s'arrêterait pas."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise variable",
+							"message": "Cette variable compte le temps : ce n'est pas elle qu'on compare à ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle doit s'arrêter dès que la variable **somme** est plus grande que ${{s}}$"
+				]
+			},
+			"hint": "La boucle s'arrête quand la condition devient vraie : que doit-on avoir obtenu à ce moment ?"
+		},
+		{
+			"statement": "Un village de ${{d}}$ habitants en perd ${{p}}$ chaque année. Ce programme doit dire au bout de combien d'années il aura moins de ${{s}}$ habitants.\n\n```scratch\nmettre [habitants v] à ({{d}})\nmettre [années v] à (0)\nrépéter jusqu'à ce que <>\nmettre [habitants v] à ((habitants) - ({{p}}))\najouter (1) à [années v]\nfin\ndire (années)\n```\n\nQuelle condition écrire après « répéter jusqu'à ce que » ?\n\n```choix\n- **habitants** $<{{s}}$\n- **habitants** $>{{s}}$\n- **habitants** $={{s}}$\n- **années** $<{{s}}$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "800|850|900"
+				},
+				{
+					"name": "p",
+					"expression": "15|25|30|35"
+				},
+				{
+					"name": "s",
+					"expression": "500|600|700"
+				}
+			],
+			"conditions": ["mod(d-s,p) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Condition contraire",
+							"message": "Cette condition est vraie dès le départ : la boucle ne ferait aucun tour."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité jamais atteinte",
+							"message": "La variable saute ce nombre sans jamais le prendre : la boucle ne s'arrêterait pas."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise variable",
+							"message": "Cette variable compte le temps : ce n'est pas elle qu'on compare à ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle doit s'arrêter dès que la variable **habitants** est plus petite que ${{s}}$"
+				]
+			},
+			"hint": "La boucle s'arrête quand la condition devient vraie : que doit-on avoir obtenu à ce moment ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "50",
+				"p": "35",
+				"s": "200"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition contraire",
+			"variationIndex": 0,
+			"variables": {
+				"d": "50",
+				"p": "35",
+				"s": "200"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette condition est vraie dès le départ : la boucle ne ferait aucun tour."
+			}
+		},
+		{
+			"description": "Égalité jamais atteinte",
+			"variationIndex": 0,
+			"variables": {
+				"d": "50",
+				"p": "35",
+				"s": "200"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable saute ce nombre sans jamais le prendre : la boucle ne s'arrêterait pas."
+			}
+		},
+		{
+			"description": "Mauvaise variable",
+			"variationIndex": 0,
+			"variables": {
+				"d": "50",
+				"p": "35",
+				"s": "200"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette variable compte le temps : ce n'est pas elle qu'on compare à ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "800",
+				"p": "35",
+				"s": "600"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition contraire",
+			"variationIndex": 1,
+			"variables": {
+				"d": "800",
+				"p": "35",
+				"s": "600"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette condition est vraie dès le départ : la boucle ne ferait aucun tour."
+			}
+		},
+		{
+			"description": "Égalité jamais atteinte",
+			"variationIndex": 1,
+			"variables": {
+				"d": "800",
+				"p": "35",
+				"s": "600"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable saute ce nombre sans jamais le prendre : la boucle ne s'arrêterait pas."
+			}
+		},
+		{
+			"description": "Mauvaise variable",
+			"variationIndex": 1,
+			"variables": {
+				"d": "800",
+				"p": "35",
+				"s": "600"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette variable compte le temps : ce n'est pas elle qu'on compare à ce nombre."
+			}
+		}
+	]
+}

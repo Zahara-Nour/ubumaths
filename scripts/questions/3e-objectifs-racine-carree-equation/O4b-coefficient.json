@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "3-008"
+	},
+	"title": "Choisir la première étape pour résoudre une équation avec x² : cas 2",
+	"description": "Un nombre multiplie x².",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quelle est la première étape pour résoudre cette équation ?\n\n$${{k}}x^2={{eval:k*m}}$$\n\n```choix\nmelanger: non\n- Ajouter un même nombre aux deux membres\n- Soustraire un même nombre aux deux membres\n- Diviser les deux membres par un même nombre\n- Chercher les nombres qui ont ce carré\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Addition",
+							"message": "Le nombre devant $x^2$ multiplie : on ne l'enlève pas par une addition ou une soustraction."
+						},
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "Le nombre devant $x^2$ multiplie : on ne l'enlève pas par une addition ou une soustraction."
+						},
+						{
+							"answer": "3",
+							"label": "Racine trop tôt",
+							"message": "Avant de chercher $x$, il faut que $x^2$ soit seul dans un membre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2$ est multiplié par ${{k}}$ : on divise les deux membres par ${{k}}$",
+					"On obtient $x^2={{m}}$"
+				]
+			},
+			"hint": "Regarde si $x^2$ est déjà seul. Sinon, quelle opération faut-il défaire ?"
+		},
+		{
+			"statement": "Quelle est la première étape pour résoudre cette équation ?\n\n$${{eval:k*m}}={{k}}x^2$$\n\n```choix\nmelanger: non\n- Ajouter un même nombre aux deux membres\n- Soustraire un même nombre aux deux membres\n- Diviser les deux membres par un même nombre\n- Chercher les nombres qui ont ce carré\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Addition",
+							"message": "Le nombre devant $x^2$ multiplie : on ne l'enlève pas par une addition ou une soustraction."
+						},
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "Le nombre devant $x^2$ multiplie : on ne l'enlève pas par une addition ou une soustraction."
+						},
+						{
+							"answer": "3",
+							"label": "Racine trop tôt",
+							"message": "Avant de chercher $x$, il faut que $x^2$ soit seul dans un membre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2$ est multiplié par ${{k}}$ : on divise les deux membres par ${{k}}$",
+					"On obtient $x^2={{m}}$"
+				]
+			},
+			"hint": "Regarde si $x^2$ est déjà seul. Sinon, quelle opération faut-il défaire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant $x^2$ multiplie : on ne l'enlève pas par une addition ou une soustraction."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant $x^2$ multiplie : on ne l'enlève pas par une addition ou une soustraction."
+			}
+		},
+		{
+			"description": "Racine trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avant de chercher $x$, il faut que $x^2$ soit seul dans un membre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant $x^2$ multiplie : on ne l'enlève pas par une addition ou une soustraction."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant $x^2$ multiplie : on ne l'enlève pas par une addition ou une soustraction."
+			}
+		},
+		{
+			"description": "Racine trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avant de chercher $x$, il faut que $x^2$ soit seul dans un membre."
+			}
+		}
+	]
+}

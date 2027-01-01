@@ -1,0 +1,188 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "3-008"
+	},
+	"title": "Choisir la première étape pour résoudre une équation avec x² : cas 3",
+	"description": "x² est déjà seul.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quelle est la première étape pour résoudre cette équation ?\n\n$$x^2={{eval:n^2}}$$\n\n```choix\nmelanger: non\n- Ajouter un même nombre aux deux membres\n- Soustraire un même nombre aux deux membres\n- Diviser les deux membres par un même nombre\n- Chercher les nombres qui ont ce carré\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Addition",
+							"message": "$x^2$ est déjà seul : il n'y a rien à défaire."
+						},
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "$x^2$ est déjà seul : il n'y a rien à défaire."
+						},
+						{
+							"answer": "2",
+							"label": "Division",
+							"message": "Le petit $2$ est un exposant : $x^2$ n'est pas le double de $x$"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$x^2$ est déjà seul.", "Les nombres qui ont ce carré sont $-{{n}}$ et ${{n}}$"]
+			},
+			"hint": "Regarde si $x^2$ est déjà seul. Sinon, quelle opération faut-il défaire ?"
+		},
+		{
+			"statement": "Quelle est la première étape pour résoudre cette équation ?\n\n$${{a}}=x^2$$\n\n```choix\nmelanger: non\n- Ajouter un même nombre aux deux membres\n- Soustraire un même nombre aux deux membres\n- Diviser les deux membres par un même nombre\n- Chercher les nombres qui ont ce carré\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|10|11|13"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Addition",
+							"message": "$x^2$ est déjà seul : il n'y a rien à défaire."
+						},
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "$x^2$ est déjà seul : il n'y a rien à défaire."
+						},
+						{
+							"answer": "2",
+							"label": "Division",
+							"message": "Le petit $2$ est un exposant : $x^2$ n'est pas le double de $x$"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2$ est déjà seul.",
+					"Les nombres qui ont ce carré sont $-\\sqrt{ {{a}} }$ et $\\sqrt{ {{a}} }$"
+				]
+			},
+			"hint": "Regarde si $x^2$ est déjà seul. Sinon, quelle opération faut-il défaire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ est déjà seul : il n'y a rien à défaire."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ est déjà seul : il n'y a rien à défaire."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le petit $2$ est un exposant : $x^2$ n'est pas le double de $x$"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ est déjà seul : il n'y a rien à défaire."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ est déjà seul : il n'y a rien à défaire."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le petit $2$ est un exposant : $x^2$ n'est pas le double de $x$"
+			}
+		}
+	]
+}

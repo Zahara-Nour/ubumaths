@@ -1,0 +1,261 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Calculer une longueur dans une situation avec un triangle rectangle : cas 1",
+	"description": "L'hypoténuse, arrondie au dixième.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un randonneur marche ${{a}}$ km vers le nord, puis ${{b}}$ km vers l'est.\n\nÀ vol d'oiseau, il est à $?$ kilomètres de son point de départ (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..12"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [
+				"mod(round(10*(sqrt(a^2+b^2))),10) != 0",
+				"floor(sqrt(a^2+b^2)) != sqrt(a^2+b^2)",
+				"a > b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(a^2+b^2)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Longueurs ajoutées",
+							"message": "Ce sont les carrés des longueurs qui s'ajoutent, pas les longueurs."
+						},
+						{
+							"answer": "{{eval:a^2+b^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(a^2-b^2)))/10;d}}",
+							"label": "Soustraction",
+							"message": "On cherche l'hypoténuse : son carré est la somme des deux autres carrés."
+						},
+						{
+							"answer": "{{eval:(2*floor(10*(sqrt(a^2+b^2)))+1-round(10*(sqrt(a^2+b^2))))/10;d}}",
+							"label": "Mauvais arrondi",
+							"message": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le trajet à vol d'oiseau est l'hypoténuse d'un triangle rectangle de côtés ${{a}}$ et ${{b}}$",
+					"Son carré est ${{a}}^2+{{b}}^2={{eval:a^2+b^2}}$",
+					"$\\sqrt{ {{eval:a^2+b^2}} }\\approx{{eval:round(10*(sqrt(a^2+b^2)))/10;d}}$"
+				]
+			},
+			"hint": "Fais un dessin et repère l'hypoténuse. Écris ensuite l'égalité de Pythagore."
+		},
+		{
+			"statement": "Un écran rectangulaire mesure ${{a}}$ cm de large et ${{b}}$ cm de haut.\n\nSa diagonale mesure $?$ centimètres (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "40..90"
+				},
+				{
+					"name": "b",
+					"expression": "20..39"
+				}
+			],
+			"conditions": [
+				"mod(round(10*(sqrt(a^2+b^2))),10) != 0",
+				"floor(sqrt(a^2+b^2)) != sqrt(a^2+b^2)",
+				"a > b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(a^2+b^2)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Longueurs ajoutées",
+							"message": "Ce sont les carrés des longueurs qui s'ajoutent, pas les longueurs."
+						},
+						{
+							"answer": "{{eval:a^2+b^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(a^2-b^2)))/10;d}}",
+							"label": "Soustraction",
+							"message": "On cherche l'hypoténuse : son carré est la somme des deux autres carrés."
+						},
+						{
+							"answer": "{{eval:(2*floor(10*(sqrt(a^2+b^2)))+1-round(10*(sqrt(a^2+b^2))))/10;d}}",
+							"label": "Mauvais arrondi",
+							"message": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"La diagonale est l'hypoténuse d'un triangle rectangle de côtés ${{a}}$ et ${{b}}$",
+					"Son carré est ${{a}}^2+{{b}}^2={{eval:a^2+b^2}}$",
+					"$\\sqrt{ {{eval:a^2+b^2}} }\\approx{{eval:round(10*(sqrt(a^2+b^2)))/10;d}}$"
+				]
+			},
+			"hint": "Fais un dessin et repère l'hypoténuse. Écris ensuite l'égalité de Pythagore."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["8.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les carrés des longueurs qui s'ajoutent, pas les longueurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["5.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche l'hypoténuse : son carré est la somme des deux autres carrés."
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"b": "30"
+			},
+			"answers": ["67.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"b": "30"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les carrés des longueurs qui s'ajoutent, pas les longueurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"b": "30"
+			},
+			"answers": ["4500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"b": "30"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche l'hypoténuse : son carré est la somme des deux autres carrés."
+			}
+		},
+		{
+			"description": "Mauvais arrondi",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"b": "30"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir au dixième, regarde le chiffre des centièmes."
+			}
+		}
+	]
+}

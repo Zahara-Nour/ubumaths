@@ -1,0 +1,150 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle non bornée",
+		"point": "3-049"
+	},
+	"title": "Écrire un programme avec une boucle « répéter jusqu'à » : cas 2",
+	"description": "Compter les tours avec une variable de plus.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Le nombre choisi est la quantité d'eau, en litres, dans une cuve. Chaque jour, on en retire ${{r}}$ litres.\n\nÉcris un programme qui affiche au bout de combien de jours il reste strictement moins de ${{s}}$ litres.\n\n```calcul\nniveau: 3e\nattendu: mettre x à nombre ; mettre compteur à 0 ; répéter jusqu’à x < {{s}} [ mettre x à x − {{r}} ; ajouter 1 à compteur ] ; afficher compteur\nessais: {{eval:s-1}} ; {{s}} ; {{eval:s+2*r}} ; 75 ; 100\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..9"
+				},
+				{
+					"name": "s",
+					"expression": "10|20|30"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**x** vaut d'abord le nombre choisi, et **compteur** vaut $0$",
+					"On répète : retirer ${{r}}$ à **x** et ajouter $1$ à **compteur**, jusqu'à ce que **x** soit plus petit que ${{s}}$",
+					"Après la boucle, on affiche **compteur**"
+				]
+			},
+			"hint": "Il faut deux variables : une pour la quantité, qui part du nombre choisi, et une pour compter les tours."
+		},
+		{
+			"statement": "Le nombre choisi est la taille d'une plante, en centimètres. Elle grandit de ${{r}}$ cm par semaine.\n\nÉcris un programme qui affiche au bout de combien de semaines elle mesure strictement plus de ${{s}}$ cm.\n\n```calcul\nniveau: 3e\nattendu: mettre x à nombre ; mettre compteur à 0 ; répéter jusqu’à x > {{s}} [ ajouter {{r}} à x ; ajouter 1 à compteur ] ; afficher compteur\nessais: 0 ; 12 ; 25 ; {{eval:s-r}} ; {{eval:s+3}}\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..8"
+				},
+				{
+					"name": "s",
+					"expression": "40|50|60|80"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**x** vaut d'abord le nombre choisi, et **compteur** vaut $0$",
+					"On répète : ajouter ${{r}}$ à **x** et ajouter $1$ à **compteur**, jusqu'à ce que **x** soit plus grand que ${{s}}$",
+					"Après la boucle, on affiche **compteur**"
+				]
+			},
+			"hint": "Il faut deux variables : une pour la quantité, qui part du nombre choisi, et une pour compter les tours."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "référence",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"s": "20"
+			},
+			"answers": [
+				"mettre x à nombre ; mettre compteur à 0 ; répéter jusqu’à x < 20 [ mettre x à x − 7 ; ajouter 1 à compteur ] ; afficher compteur"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "inférieur ou égal",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"s": "20"
+			},
+			"answers": [
+				"mettre x à nombre ; mettre compteur à 0 ; répéter jusqu’à x ≤ 20 [ mettre x à x − 7 ; ajouter 1 à compteur ] ; afficher compteur"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "affiche la quantité",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"s": "20"
+			},
+			"answers": [
+				"mettre x à nombre ; mettre compteur à 0 ; répéter jusqu’à x < 20 [ mettre x à x − 7 ; ajouter 1 à compteur ] ; afficher x"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "référence",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"s": "50"
+			},
+			"answers": [
+				"mettre x à nombre ; mettre compteur à 0 ; répéter jusqu’à x > 50 [ ajouter 6 à x ; ajouter 1 à compteur ] ; afficher compteur"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "supérieur ou égal",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"s": "50"
+			},
+			"answers": [
+				"mettre x à nombre ; mettre compteur à 0 ; répéter jusqu’à x ≥ 50 [ ajouter 6 à x ; ajouter 1 à compteur ] ; afficher compteur"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "affiche la taille",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"s": "50"
+			},
+			"answers": [
+				"mettre x à nombre ; mettre compteur à 0 ; répéter jusqu’à x > 50 [ ajouter 6 à x ; ajouter 1 à compteur ] ; afficher x"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
