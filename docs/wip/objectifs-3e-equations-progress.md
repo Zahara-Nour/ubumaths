@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Trouver toutes les solutions : équations et inéquations » (3e)
 date: 2027-01-01
-status: étape 2, paquets à proposer
+status: étape 3, modèles à écrire
 ---
 
 # Objectifs du chapitre « Trouver toutes les solutions : équations et inéquations » (3e)
@@ -10,9 +10,10 @@ status: étape 2, paquets à proposer
 
 _Mis à jour le 2027-01-01._
 
-- **État** : relevé en prod fait ; liste de 17 objectifs validée par David le 2027-01-01.
-- **Prochaine action** : après la validation du dernier groupe, écrire les 23 modèles neufs (étape 3) ; groupes 1 à 4 validés.
-- **En attente de David** : valider les paquets du groupe « Conditions composées dans un programme », le dernier.
+- **État** : relevé en prod fait ; liste de 17 objectifs et paquets des 5 groupes validés par David le 2027-01-01.
+- **Prochaine action** : étape 3, écrire les 23 modèles neufs (`docs/wip/questions/objectifs-3e-equations/`), les essayer en
+  local, les voir à l'écran, puis PR.
+- **En attente de David** : rien.
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
@@ -142,7 +143,7 @@ Dans aucun paquet : `c178b28c` (2de, redit les tarifs et le rectangle).
 Dans aucun paquet : `0f81ff21`, `4e2c0359`, `cf796fab` (2de, réponse en intervalle, pas vu en 3e) ; `bd4416d6`, `74f01b71`, `ab668c94` (2de,
 ax + b ⩽ c, au-delà du programme de 3e) ; `77500c81`, `f63c8200` (f(x) ⩽ k, chapitre des fonctions linéaires).
 
-**Conditions composées dans un programme : proposé le 2027-01-01, à valider.** 6 modèles à créer (23 en tout pour le
+**Conditions composées dans un programme : validé par David le 2027-01-01.** 6 modèles à créer (23 en tout pour le
 chapitre).
 
 15. Condition avec « et » ou « ou »
