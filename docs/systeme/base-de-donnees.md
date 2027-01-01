@@ -1299,6 +1299,9 @@ Annonces et échanges de cartes VIP et de gidouilles. `marketplace_listings` →
   vendeur ne peut que refuser une proposition ; l'acceptation passe par `accept_proposal_atomic`, qui
   refuse un `p_user_id` différent de l'appelant (sauf le client service, pour l'acceptation
   automatique).
+- **On n'offre que ses cartes** : à la création d'une annonce ou d'une proposition, le trigger
+  `guard_marketplace_offered_cards_trg` refuse une carte absente de la collection de l'élève ou déjà
+  utilisée (test `marche-cartes-possedees`). La route le vérifie aussi, avec un message clair.
 - Le professeur lit les annonces, propositions et échanges de tous les élèves ; il n'entre pas sur le
   canal temps réel d'un échange (`trade:<id>`, participants seuls).
 
