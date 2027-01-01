@@ -8,8 +8,8 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (20 objectifs) ; étape 2 : groupes 1 et 2 validés (10 et 5 modèles à créer), groupe 3 proposé.
-- **Prochaine action** : réponse de David sur le groupe 3, puis proposer le groupe 4.
+- **État** : étape 1 validée (20 objectifs) ; étape 2 : groupes 1 à 3 validés (10, 5 et 10 modèles à créer), groupe 4 proposé.
+- **Prochaine action** : réponse de David sur le groupe 4, puis l'étape 3 : écrire les modèles, un dossier par groupe.
 - **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : les modèles de 4e sur la translation (`e7ef2835`, `0150ef82`…) n'ont pas le niveau 3e ; `1191f8d2`, `d157dfb2`,
   `787cc937`, `ff3bd841`, `fd7b5085`, `c30aba98` servent aussi au chapitre de 2de : ne pas les modifier.
@@ -127,7 +127,7 @@ messages relus dans les JSON) : repris tels quels plutôt que recopiés.
 
 Le vecteur nul est dans `ff3bd841` (AB = 0) ; il revient au groupe 3.
 
-**Ajouter des vecteurs : proposé le 2027-01-01, à valider.** 10 modèles à créer.
+**Ajouter des vecteurs : validé par David le 2027-01-01.** 10 modèles à créer.
 
 11. Trouver l'image d'un point par deux translations à la suite
     - M'entraîner : `787cc937`, `9373d0ae` (coordonnées), O11a, O11b.
@@ -151,3 +151,29 @@ Le vecteur nul est dans `ff3bd841` (AB = 0) ; il revient au groupe 3.
 
 `f824c16e` : un de ses messages d'erreur dit « remplace « enlever un vecteur » par « ajouter son opposé » » ; il ne sort que si l'élève répond « on ne peut pas
 simplifier ».
+
+**Résoudre un problème avec des translations ou des vecteurs : proposé le 2027-01-01, à valider.** 10 modèles à créer.
+
+16. Trouver l'image d'un motif dans une frise ou un pavage
+    - M'entraîner : `c8306505`, `0b5e8250`, O16a.
+    - Me tester : `0b5e8250` (pavage) ; à créer : O16a, une frise où certains motifs sont retournés.
+17. Trouver la translation qui transforme un motif en un autre
+    - M'entraîner : `5cc5aa3b` (4e, reconnaître une translation), O17a, O17b.
+    - Me tester, à créer : O17a, pavage, « coche tous les vecteurs qui conviennent » (piège : le sens) ; O17b, quadrillage, écrire le nombre de carreaux
+      (piège : compter l'espace entre les motifs).
+18. Remplacer plusieurs déplacements par un seul, ou trouver celui qui ramène au départ
+    - M'entraîner : `cfa9e691`, O18a, O18b.
+    - Me tester, à créer, nombres à écrire : O18a, trois déplacements à remplacer par un seul ; O18b, le déplacement qui ramène au départ (piège : le
+      déplacement total au lieu de son opposé).
+19. Calculer la distance entre le départ et l'arrivée après deux déplacements
+    - M'entraîner : `cfa9e691`, O19a, O19b.
+    - Me tester, à créer, même question : O19a, directions perpendiculaires (Pythagore, résultat exact) ; O19b, même direction, même sens ou sens
+      contraires. Piège commun : ajouter les longueurs.
+20. Prouver avec des vecteurs qu'un quadrilatère est un parallélogramme ou qu'un point est un milieu
+    - M'entraîner : `35f4b5cb`, O20a à O20c.
+    - Me tester, à créer, même question (« Que peut-on prouver ? ») et mêmes sortes de choix, « rien » compris : O20a, un parallélogramme, avec deux égalités
+      à enchaîner ; O20b, un milieu. O20c, une preuve dont l'élève range les étapes : à créer, « M'entraîner » seulement.
+
+`cfa9e691` mélange les n° 18 et 19 ; il sert à deux séries : pas découpé, « M'entraîner » seulement.
+
+Total des quatre groupes : 35 modèles à créer.
