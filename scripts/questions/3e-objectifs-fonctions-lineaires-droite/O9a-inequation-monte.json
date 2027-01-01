@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```\n\nRésous graphiquement l'inéquation $f(x)<{{k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1.\n```\n\nRésous graphiquement l'inéquation $f(x)<{{k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
 			"variables": [
 				{
 					"name": "m",
@@ -55,7 +55,7 @@
 			"correction": {
 				"steps": [
 					"Le point $A$ de $\\mathcal{D}$ d'ordonnée ${{k}}$ a pour abscisse ${{z}}$.",
-					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\nt(x) = 0 sur [-7 ; {{z}}[   vert\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1. Horizontale en pointillé, qui coupe D au point A ; solutions en vert sur l'axe des abscisses.\n```",
+					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\nt(x) = 0 sur [-9 ; {{z}}[   vert\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1. Horizontale en pointillé, qui coupe D au point A ; solutions en vert sur l'axe des abscisses.\n```",
 					"On cherche les points de $\\mathcal{D}$ situés sous la ligne en pointillé, sans $A$. La droite monte : ils sont à gauche de $A$.",
 					"Les solutions sont les nombres $x$ tels que $x<{{z}}$."
 				]
@@ -63,7 +63,7 @@
 			"hint": "Place d'abord le point de la droite dont l'ordonnée est ${{k}}$. De quel côté de ce point faut-il aller ?"
 		},
 		{
-			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```\n\nRésous graphiquement l'inéquation $f(x)\\leqslant {{k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1.\n```\n\nRésous graphiquement l'inéquation $f(x)\\leqslant {{k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
 			"variables": [
 				{
 					"name": "m",
@@ -104,7 +104,7 @@
 			"correction": {
 				"steps": [
 					"Le point $A$ de $\\mathcal{D}$ d'ordonnée ${{k}}$ a pour abscisse ${{z}}$.",
-					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\nt(x) = 0 sur [-7 ; {{z}}]   vert\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1. Horizontale en pointillé, qui coupe D au point A ; solutions en vert sur l'axe des abscisses.\n```",
+					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\nt(x) = 0 sur [-9 ; {{z}}]   vert\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1. Horizontale en pointillé, qui coupe D au point A ; solutions en vert sur l'axe des abscisses.\n```",
 					"On cherche les points de $\\mathcal{D}$ situés sous la ligne en pointillé, avec $A$. La droite monte : ils sont à gauche de $A$.",
 					"Les solutions sont les nombres $x$ tels que $x\\leqslant {{z}}$."
 				]
@@ -112,7 +112,7 @@
 			"hint": "Place d'abord le point de la droite dont l'ordonnée est ${{k}}$. De quel côté de ce point faut-il aller ?"
 		},
 		{
-			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```\n\nRésous graphiquement l'inéquation $f(x)>{{k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1.\n```\n\nRésous graphiquement l'inéquation $f(x)>{{k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
 			"variables": [
 				{
 					"name": "m",
@@ -153,7 +153,7 @@
 			"correction": {
 				"steps": [
 					"Le point $A$ de $\\mathcal{D}$ d'ordonnée ${{k}}$ a pour abscisse ${{z}}$.",
-					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\nt(x) = 0 sur ]{{z}} ; 7]   vert\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1. Horizontale en pointillé, qui coupe D au point A ; solutions en vert sur l'axe des abscisses.\n```",
+					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\nt(x) = 0 sur ]{{z}} ; 9]   vert\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1. Horizontale en pointillé, qui coupe D au point A ; solutions en vert sur l'axe des abscisses.\n```",
 					"On cherche les points de $\\mathcal{D}$ situés au-dessus de la ligne en pointillé, sans $A$. La droite monte : ils sont à droite de $A$.",
 					"Les solutions sont les nombres $x$ tels que $x>{{z}}$."
 				]
@@ -161,7 +161,7 @@
 			"hint": "Place d'abord le point de la droite dont l'ordonnée est ${{k}}$. De quel côté de ce point faut-il aller ?"
 		},
 		{
-			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```\n\nRésous graphiquement l'inéquation $f(x)\\geqslant {{k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1.\n```\n\nRésous graphiquement l'inéquation $f(x)\\geqslant {{k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
 			"variables": [
 				{
 					"name": "m",
@@ -202,7 +202,7 @@
 			"correction": {
 				"steps": [
 					"Le point $A$ de $\\mathcal{D}$ d'ordonnée ${{k}}$ a pour abscisse ${{z}}$.",
-					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\nt(x) = 0 sur [{{z}} ; 7]   vert\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1. Horizontale en pointillé, qui coupe D au point A ; solutions en vert sur l'axe des abscisses.\n```",
+					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\nt(x) = 0 sur [{{z}} ; 9]   vert\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1. Horizontale en pointillé, qui coupe D au point A ; solutions en vert sur l'axe des abscisses.\n```",
 					"On cherche les points de $\\mathcal{D}$ situés au-dessus de la ligne en pointillé, avec $A$. La droite monte : ils sont à droite de $A$.",
 					"Les solutions sont les nombres $x$ tels que $x\\geqslant {{z}}$."
 				]

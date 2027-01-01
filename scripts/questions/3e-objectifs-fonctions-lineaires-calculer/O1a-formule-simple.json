@@ -52,7 +52,7 @@
 				"steps": [
 					"Une fonction linéaire s'écrit $f(x)=ax$ : on multiplie $x$ par un nombre fixe, sans rien ajouter.",
 					"$x \\mapsto {{a}}x$ et $x \\mapsto -{{b}}x$ sont linéaires, de coefficients ${{a}}$ et $-{{b}}$.",
-					"Les autres ne le sont pas : l'une ajoute ${{b}}$, l'autre utilise $x^2$, la dernière divise par $x$."
+					"Les autres ne le sont pas : l'une ajoute un nombre, l'autre utilise $x^2$ et la dernière divise par $x$."
 				]
 			},
 			"hint": "Une fonction linéaire multiplie toujours $x$ par le même nombre, et n'ajoute rien."
@@ -95,7 +95,7 @@
 				"steps": [
 					"Une fonction linéaire s'écrit $f(x)=ax$ : on multiplie $x$ par un nombre fixe, sans rien ajouter.",
 					"$x \\mapsto {{eval:k/10;d}}x$, $x \\mapsto -{{a}}x$ et $x \\mapsto {{b}}x$ sont linéaires.",
-					"Les deux autres ne le sont pas : l'une soustrait ${{b}}$, l'autre utilise $x^2$."
+					"Les deux autres ne le sont pas : l'une soustrait un nombre et l'autre utilise $x^2$."
 				]
 			},
 			"hint": "Une fonction linéaire multiplie toujours $x$ par le même nombre, et n'ajoute rien."

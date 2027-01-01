@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\n$x=?$",
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\n$x=?$",
 			"variables": [
 				{
 					"name": "p",
@@ -74,14 +74,14 @@
 			"correction": {
 				"steps": [
 					"On trace la droite horizontale qui passe par ${{k}}$ sur l'axe des ordonnées. Elle coupe $\\mathcal{D}$ au point $A$.",
-					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1. Horizontale en pointillé, qui coupe D au point A.\n```",
+					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1. Horizontale en pointillé, qui coupe D au point A.\n```",
 					"L'abscisse de $A$ est ${{z}}$, donc $x={{z}}$."
 				]
 			},
 			"hint": "Repère ${{k}}$ sur l'axe des ordonnées, va jusqu'à la droite, puis lis l'abscisse du point."
 		},
 		{
-			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = (-{{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\n$x=?$",
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = (-{{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\n$x=?$",
 			"variables": [
 				{
 					"name": "p",
@@ -141,7 +141,7 @@
 			"correction": {
 				"steps": [
 					"On trace la droite horizontale qui passe par ${{k}}$ sur l'axe des ordonnées. Elle coupe $\\mathcal{D}$ au point $A$.",
-					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = (-{{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1. Horizontale en pointillé, qui coupe D au point A.\n```",
+					"```courbe\nx: -7 ; 7\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = (-{{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ng(x) = {{k}}   rouge   pointillé\npoints: A({{z}} ; {{k}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1. Horizontale en pointillé, qui coupe D au point A.\n```",
 					"L'abscisse de $A$ est ${{z}}$, donc $x={{z}}$."
 				]
 			},

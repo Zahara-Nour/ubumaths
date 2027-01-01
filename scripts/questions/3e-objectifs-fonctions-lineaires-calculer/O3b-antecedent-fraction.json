@@ -144,7 +144,7 @@
 			"hint": "L'antécédent est le nombre $x$ tel que $f(x)={{k}}$ : il reste une équation à résoudre."
 		},
 		{
-			"statement": "La fonction $f$ est définie par $f(x)={{eval:c/2;d}}x$.\n\nL'antécédent de ${{k}}$ par $f$ est $?$.",
+			"statement": "La fonction $f$ est définie par $f(x)={{eval:c/2;d}}x$.\n\nL'antécédent de ${{eval:k;d}}$ par $f$ est $?$.",
 			"variables": [
 				{
 					"name": "c",

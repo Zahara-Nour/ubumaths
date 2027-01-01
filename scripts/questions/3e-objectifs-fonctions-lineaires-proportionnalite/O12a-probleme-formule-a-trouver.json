@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Pour ${{m}}$ crêpes, une recette demande ${{eval:a*m}}$ g de farine. La masse de farine est proportionnelle au nombre de crêpes.\n\nPour ${{n}}$ crêpes, il faut $?$ grammes de farine.\n\nAvec ${{eval:a*r}}$ g de farine, on fait $?$ crêpes.",
+			"statement": "Pour ${{m}}$ crêpes, une recette demande ${{eval:a*m}}$ grammes de farine. La masse de farine est proportionnelle au nombre de crêpes.\n\nPour ${{n}}$ crêpes, il faut $?$ grammes de farine.\n\nAvec ${{eval:a*r}}$ grammes de farine, on fait $?$ crêpes.",
 			"variables": [
 				{
 					"name": "m",

@@ -25,10 +25,10 @@ AB = [var('a', '2..9'), var('b', '2..9')]
 modele('O1a-formule-simple', 'Reconnaître des fonctions linéaires à leur formule : cas 1', 'Coefficient visible.', '3-041', [
     cocher(COCHE, [m('{{a}}x'), m('-{{b}}x'), m('{{a}}x+{{b}}'), m('{{a}}x^2'), m(frac('{{b}}', 'x'))], [0, 1], {2: AJOUT, 3: CARRE, 4: INV}, AB,
            [REGLE, '$x \\mapsto {{a}}x$ et $x \\mapsto -{{b}}x$ sont linéaires, de coefficients ${{a}}$ et $-{{b}}$.',
-            'Les autres ne le sont pas : l\'une ajoute ${{b}}$, l\'autre utilise $x^2$, la dernière divise par $x$.'], H1, differents('a', 'b')),
+            'Les autres ne le sont pas : l\'une ajoute un nombre, l\'autre utilise $x^2$ et la dernière divise par $x$.'], H1, differents('a', 'b')),
     cocher(COCHE, [m('{{eval:k/10;d}}x'), m('-{{a}}x'), m('{{b}}x'), m('{{a}}x-{{b}}'), m('{{b}}x^2')], [0, 1, 2], {3: AJOUT, 4: CARRE}, [*AB, var('k', '2..9')],
            [REGLE, '$x \\mapsto {{eval:k/10;d}}x$, $x \\mapsto -{{a}}x$ et $x \\mapsto {{b}}x$ sont linéaires.',
-            'Les deux autres ne le sont pas : l\'une soustrait ${{b}}$, l\'autre utilise $x^2$.'], H1, differents('a', 'b')),
+            'Les deux autres ne le sont pas : l\'une soustrait un nombre et l\'autre utilise $x^2$.'], H1, differents('a', 'b')),
 ], [{'a': 3, 'b': 5}, {'a': 4, 'b': 7, 'k': 6}], delay=45)
 
 H1B = 'Cherche si la formule peut s\'écrire « un nombre fois $x$ », sans rien d\'autre.'
@@ -87,7 +87,7 @@ def antecedent(signe):
 
 modele('O3b-antecedent-fraction', 'Calculer un antécédent par une fonction linéaire : cas 2', 'Coefficient en fraction ou décimal.', '3-064', [
     antecedent(1), antecedent(-1),
-    variation(DEF % '{{eval:c/2;d}}x' + CHERCHE, [var('c', '1|3|5|7'), var('n', '2..9;±'), var('k', 'eval:c*n/2')], [nombre('{{n}}', [
+    variation(DEF % '{{eval:c/2;d}}x' + CHERCHE.replace('{{k}}', '{{eval:k;d}}'), [var('c', '1|3|5|7'), var('n', '2..9;±'), var('k', 'eval:c*n/2')], [nombre('{{n}}', [
         err('{{eval:k*c/2}}', *IMAGE), err('{{eval:k-c/2}}', 'Soustraction', 'Tu as soustrait le coefficient : il multiplie $x$, donc il faut diviser.'),
         err('{{eval:n/10}}', 'Virgule', 'Vérifie la place de la virgule dans ta division.')])],
         ['On cherche $x$ tel que ${{eval:c/2;d}}x={{eval:k;d}}$.', '$x=' + frac('{{eval:k;d}}', '{{eval:c/2;d}}') + '={{n}}$.'], H3.replace('{{k}}', '{{eval:k;d}}'),

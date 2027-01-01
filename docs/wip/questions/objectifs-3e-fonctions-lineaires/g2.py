@@ -10,7 +10,7 @@ modele = groupe(sys.argv[1], LIN)
 FEN = ('-5 ; 5', '-5 ; 5')
 COULEURS = ['bleu', 'rouge', 'vert', 'orange']
 DROITE = 'La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n'
-CINQ = 'Droite D passant par l\'origine, dans un repère gradué de 1 en 1.'
+CINQ = 'Droite D passant par l\'origine, dans un repère au quadrillage de 1 en 1.'
 
 
 def traces(formules, description):
@@ -138,7 +138,7 @@ def inequation(signe, i):
     j = i if monte else INV_[i]
     gauche, ouvert = j < 2, j in (0, 2)
     f = 'f(x) = (%s)*x   bleu   nom=\\mathcal{D}' % c
-    inter = ('[-7 ; {{z}}' + ('[' if ouvert else ']')) if gauche else ((']' if ouvert else '[') + '{{z}} ; 7]')
+    inter = ('[-9 ; {{z}}' + ('[' if ouvert else ']')) if gauche else ((']' if ouvert else '[') + '{{z}} ; 9]')
     sens = 'Tu as inversé le sens : ici, quand $x$ augmente, l\'image augmente.' if monte else 'La droite descend : quand $x$ augmente, l\'image diminue, et le sens change.'
     return variation(DROITE + courbe(*SEPT, f, CINQ) + '\n\nRésous graphiquement l\'inéquation $f(x)' + SIG[i] + '{{k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.',
                      [var('m', '2|3'), var('z', '1|-1|2|-2'), var('k', 'eval:%sm*z' % ('' if monte else '-'))], [case('x' + SIG[j] + '{{z}}', [

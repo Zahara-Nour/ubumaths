@@ -110,7 +110,7 @@ def probleme(texte, q1, q2, unite_, variables, conditions=()):
 
 
 modele('O12a-probleme-formule-a-trouver', 'Résoudre un problème avec une fonction linéaire', 'Formule à trouver.', '3-043', [
-    probleme('Pour ${{m}}$ crêpes, une recette demande ${{eval:a*m}}$ g de farine. La masse de farine est proportionnelle au nombre de crêpes.', 'Pour ${{n}}$ crêpes, il faut $?$ grammes de farine.', 'Avec ${{eval:a*r}}$ g de farine, on fait $?$ crêpes.', 'une seule crêpe', [var('a', '20|25|30|40')]),
+    probleme('Pour ${{m}}$ crêpes, une recette demande ${{eval:a*m}}$ grammes de farine. La masse de farine est proportionnelle au nombre de crêpes.', 'Pour ${{n}}$ crêpes, il faut $?$ grammes de farine.', 'Avec ${{eval:a*r}}$ grammes de farine, on fait $?$ crêpes.', 'une seule crêpe', [var('a', '20|25|30|40')]),
     probleme('En ${{m}}$ minutes, une imprimante sort ${{eval:a*m}}$ pages, toujours au même rythme.', 'En ${{n}}$ minutes, elle sort $?$ pages.', 'Pour sortir ${{eval:a*r}}$ pages, il lui faut $?$ minutes.', 'une seule minute', [var('a', '12..25')]),
     probleme('Une voiture roule à vitesse constante. Avec ${{m}}$ litres d\'essence, elle parcourt ${{eval:a*m}}$ km.', 'Avec ${{n}}$ litres, elle parcourt $?$ kilomètres.', 'Pour parcourir ${{eval:a*r}}$ km, il lui faut $?$ litres.', 'un seul litre', [var('a', '12..19')]),
 ], [{'m': 4, 'n': 7, 'r': 12, 'a': 25}, {'m': 3, 'n': 8, 'r': 11, 'a': 15}, {'m': 5, 'n': 8, 'r': 14, 'a': 16}], delay=75)
@@ -130,7 +130,7 @@ def thales(egalite, cases):
                      ['Les droites $(AH)$ et $(BK)$ sont parallèles, car elles sont perpendiculaires au même axe. Les triangles $OAH$ et $OBK$ ont donc leurs côtés proportionnels.', TRIPLE], 'Repère les deux triangles $OAH$ et $OBK$ : chaque quotient compare un côté du petit et le côté correspondant du grand.', ['q*r/p < 11'])
 
 
-modele('O13a-egalite-de-thales', 'Écrire une égalité de Thalès sur un graphique de proportionnalité', 'Trois longueurs à écrire.', '3-037', [
+modele('O13a-egalite-de-thales', 'Écrire une égalité de Thalès sur un graphique de proportionnalité', 'Longueurs à écrire.', '3-037', [
     thales('\\dfrac{OA}{?} = \\dfrac{?}{OK} = \\dfrac{AH}{?}', [('OB', [('AB', MORCEAU), ('OK', COTE)]), ('OH', [('HK', MORCEAU), ('OA', COTE)]), ('BK', [('OK', COTE), ('OB', COTE)])]),
     thales('\\dfrac{?}{OB} = \\dfrac{OH}{?} = \\dfrac{?}{BK}', [('OA', [('AB', MORCEAU), ('OH', COTE)]), ('OK', [('HK', MORCEAU), ('OB', COTE)]), ('AH', [('OH', COTE), ('OA', COTE)])]),
     thales('\\dfrac{OH}{?} = \\dfrac{AH}{?}', [('OK', [('HK', MORCEAU), ('OB', COTE)]), ('BK', [('OK', COTE), ('OB', COTE)])]),

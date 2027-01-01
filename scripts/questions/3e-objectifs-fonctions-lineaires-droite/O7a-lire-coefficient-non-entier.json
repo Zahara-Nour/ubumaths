@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ({{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```\n\nLe coefficient de $f$ est $?$.",
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ({{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1.\n```\n\nLe coefficient de $f$ est $?$.",
 			"variables": [
 				{
 					"name": "p",
@@ -52,14 +52,14 @@
 			"correction": {
 				"steps": [
 					"La droite passe par le point $A({{q}}\\,;{{p}})$.",
-					"```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ({{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\npoints: A({{q}} ; {{p}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```",
+					"```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ({{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\npoints: A({{q}} ; {{p}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1.\n```",
 					"On a $f({{q}})={{p}}$, donc le coefficient est $\\dfrac{ {{p}} }{ {{q}} }$."
 				]
 			},
 			"hint": "Cherche un point de la droite, autre que l'origine, placé sur un croisement du quadrillage. Divise son ordonnée par son abscisse."
 		},
 		{
-			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = (-{{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```\n\nLe coefficient de $f$ est $?$.",
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = (-{{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1.\n```\n\nLe coefficient de $f$ est $?$.",
 			"variables": [
 				{
 					"name": "p",
@@ -97,7 +97,7 @@
 			"correction": {
 				"steps": [
 					"La droite passe par le point $A({{q}}\\,;-{{p}})$.",
-					"```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = (-{{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\npoints: A({{q}} ; -{{p}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère gradué de 1 en 1.\n```",
+					"```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = (-{{p}})/({{q}})*x   bleu   nom=\\mathcal{D}\npoints: A({{q}} ; -{{p}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, dans un repère au quadrillage de 1 en 1.\n```",
 					"On a $f({{q}})=-{{p}}$, donc le coefficient est $-\\dfrac{ {{p}} }{ {{q}} }$."
 				]
 			},
