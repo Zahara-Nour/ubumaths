@@ -187,6 +187,9 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   plus récente → horodatage neuf (fichier et fixture), pour rester dans l'ordre.
 - Horodatage déjà pris par une autre session, à la seconde près : `pr:merger` refuse. `pnpm migration:horodatage`, renommer le SQL, la
   fixture et le nom écrit dedans, rejouer le test.
+- `pr:merger` peut finir sans merger (coupure réseau, « Rien n'est mergé ») : lire l'état `MERGED` avant d'écrire la suite au journal
+  sur `main`, sinon conflit avec la PR.
+- Programme en blocs à assembler : `essai-du-lot.ts` ne sait pas le jouer ; le demander à David à la relecture.
 - `pr:merger` retire le worktree : en rouvrir un pour que David crée les brouillons, les `id` s'écrivent dans les JSON.
 - Titre déjà pris à la même difficulté, même pour une autre année (modèle voisin de Tle spé) : `create-questions.ts` refuse tout
   le lot ; choisir un autre titre dès l'écriture.

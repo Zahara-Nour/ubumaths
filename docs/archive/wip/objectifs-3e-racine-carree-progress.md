@@ -1,20 +1,21 @@
 ---
 title: Objectifs de « Résoudre x² = a : racine carrée et fonction carré » (3e)
 date: 2027-01-01
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Résoudre x² = a : racine carrée et fonction carré » (3e)
 
 ## Reprendre ici
 
-- **État** : 28 modèles neufs publiés par David le 2027-01-01 ; fichier des 19 objectifs mergé (PR 4985), simulation à 0 refus.
-- **Prochaine action** : objectifs écrits → vérifier en base (nombre, groupes, ordre, section), puis accord de David pour
-  retirer les 5 séries en double (aucune ne sert ailleurs : ni évaluation, ni devoir, ni autre chapitre), puis étape 6.
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/3-racine-carree.json --publier`.
-- **Pièges** : la courbe (`7407f328`) et la résolution graphique (`8cb2cdfd`) servent aussi dans une série de 2de : ne pas
-  les découper sur place. L'extraction de racines carrées est un prolongement du programme : pas d'objectif.
-- **Worktree** : aucun (retiré après la PR 4985) ; la suite se fait depuis le dépôt principal.
+**Chantier fini le 2027-01-01.** 28 modèles publiés (#4973, #4980), 19 objectifs en base (#4985), 5 séries en double retirées du
+modèle de chapitre, 8 séries restent ; le tout relu en base. Aucun worktree.
+
+- Aucune classe liée au modèle de chapitre, encore en brouillon.
+- `7407f328` (« La courbe de la fonction carré ») ne sert plus dans ce chapitre que dans le Bilan, et en 2de : ne pas le découper.
+- Plus aucune série sur les boucles : elles ne sont travaillées que par les objectifs 16 à 19.
+- Non vus par la session : la page d'aperçu du chapitre avec ses objectifs ; O19a et O19b joués (programme à assembler).
+- Générateurs et outils du lot : `docs/wip/questions/objectifs-3e-racine-carree/` (ne plus relancer g1 à g4 : ils effacent les `id`).
 
 Démarche : skill `/objectifs-chapitre`.
 
@@ -23,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`.
 - Un seul modèle de chapitre sur ce sujet en 3e : `4cdc72a5-0938-48ea-93f0-d570232dfb8b`, en brouillon, aucune classe liée,
   aucun document. Section « Les exercices » présente.
 - 5 points du programme, tous attendus : 3-008, 3-053, 3-009, 3-046, 3-049. Aucun n'est dans un autre chapitre.
-- 13 séries : [`3-racine-carree.json`](../../scripts/series/chapitres/3-racine-carree.json).
+- 13 séries : [`3-racine-carree.json`](../../../scripts/series/chapitres/3-racine-carree.json).
 
 ## Étape 1 : la liste (validée par David le 2027-01-01, telle quelle)
 

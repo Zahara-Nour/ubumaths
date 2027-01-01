@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 59 faits
+status: 111 chapitres, 60 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -89,7 +89,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `3e-vecteurs`                       | 3      | Décrire un glissement : translations et vecteurs                                                   | objectifs-3e-vecteurs (2027-01-01)            | `3-vecteurs` · `8a50c265`                             |
 | `3e-fonctions-affines`              | 3      | Lire une droite : les fonctions affines                                                            | fait (#4988, 2027-01-01)                      | `3-fonctions-affines` · `112d8ebb`                    |
 | `3e-trigonometrie`                  | 3      | Relier angles et longueurs : la trigonométrie                                                      | objectifs-3e-trigonometrie (2027-01-01)       | `3-trigonometrie` · `79ca9a2d`                        |
-| `3e-racine-carree`                  | 3      | Résoudre x² = a : racine carrée et fonction carré                                                  | objectifs-3e-racine-carree (2027-01-01)       | `3-racine-carree` · `4cdc72a5`                        |
+| `3e-racine-carree`                  | 3      | Résoudre x² = a : racine carrée et fonction carré                                                  | fait (#4985, 2027-01-01)                      | `3-racine-carree` · `4cdc72a5`                        |
 | `3e-probabilites`                   | 3      | Simuler pour prévoir : les probabilités                                                            |                                               | `3-probabilites` · `6ea00eac`                         |
 | `3e-espace`                         | 3      | Couper un solide : la sphère et les sections                                                       |                                               | `3-espace` · `6bb6a024`                               |
 | `4e-relatifs`                       | 4      | Prévoir le signe : multiplier et diviser les relatifs                                              |                                               | `4-relatifs` · `d309350c`                             |
