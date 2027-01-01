@@ -1,0 +1,322 @@
+{
+	"migration": "supabase/migrations/20270101125759_questions_objectifs_3e_vecteurs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "4554a33a-3f46-489a-9e6e-666124a63631",
+			"title": "Construire l'image d'un point par une translation : cas 1",
+			"fichier": "3e-objectifs-vecteurs-translation/O1a-image-point-quadrillage.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "ce0747b6-cc9d-4b6b-9340-26d78bb35994",
+			"title": "Construire l'image d'un point par une translation : cas 2",
+			"fichier": "3e-objectifs-vecteurs-translation/O1b-image-point-compas.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "1b9d1ccb-9778-499f-93f7-b18b8ebf339f",
+			"title": "Construire l'image d'une figure par une translation : cas 1",
+			"fichier": "3e-objectifs-vecteurs-translation/O2a-image-figure-fleche-a-cote.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "954a3239-5820-4197-8d66-2c2bc8e303f9",
+			"title": "Construire l'image d'une figure par une translation : cas 2",
+			"fichier": "3e-objectifs-vecteurs-translation/O2b-image-figure-sommet.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "130e2814-4578-48ab-9435-1a2ea81b49ff",
+			"title": "Calculer les coordonnées de l'image d'un point par une translation",
+			"fichier": "3e-objectifs-vecteurs-translation/O3a-coordonnees-sans-figure.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "ae786cec-6328-45c4-9be7-2d8c808b4e06",
+			"title": "Trouver une longueur grâce à une translation",
+			"fichier": "3e-objectifs-vecteurs-translation/O4a-longueur.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "4f8a65d6-5fbe-4c07-b6fe-141e54ae11ba",
+			"title": "Trouver un angle grâce à une translation",
+			"fichier": "3e-objectifs-vecteurs-translation/O4b-angle.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "2365b0ad-9332-4c98-9084-a1233e66472d",
+			"title": "Trouver un périmètre ou une aire grâce à une translation",
+			"fichier": "3e-objectifs-vecteurs-translation/O4c-perimetre-aire.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "aafc6f8c-6d24-4251-b2e9-0da20931b666",
+			"title": "Reconnaître un parallélogramme à partir d'une translation : cas 1",
+			"fichier": "3e-objectifs-vecteurs-translation/O5a-sans-figure.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "d0ff40c3-bc1a-4ce8-8f05-6f781e6d06c3",
+			"title": "Reconnaître un parallélogramme à partir d'une translation : cas 2",
+			"fichier": "3e-objectifs-vecteurs-translation/O5b-sur-une-figure.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "f180bd7a-3899-4567-84de-46b52128732a",
+			"title": "Traduire un milieu par une égalité de vecteurs de 3e",
+			"fichier": "3e-objectifs-vecteurs-egalite/O10a-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "96522223-32bf-4a14-a3a3-3e6787e67c0f",
+			"title": "Reconnaître des vecteurs opposés sur une figure : cas 1",
+			"fichier": "3e-objectifs-vecteurs-egalite/O7a-opposes-fleches.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "ba74f27d-a421-42a5-b8e1-422487514938",
+			"title": "Reconnaître des vecteurs opposés sur une figure : cas 2",
+			"fichier": "3e-objectifs-vecteurs-egalite/O7b-opposes-reseau.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "aad3c4ba-bd40-4edd-9139-5d0191841579",
+			"title": "Passer d'une égalité de vecteurs à un parallélogramme",
+			"fichier": "3e-objectifs-vecteurs-egalite/O9a-egalite-vers-parallelogramme.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "f30bd2b5-3ca8-4b81-9b3b-bd79f19c28bf",
+			"title": "Passer d'un parallélogramme à une égalité de vecteurs",
+			"fichier": "3e-objectifs-vecteurs-egalite/O9b-parallelogramme-vers-egalites.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "34d7b5ef-455f-41e5-983f-69cc0009ed16",
+			"title": "Trouver l'image d'un point par deux translations à la suite : cas 1",
+			"fichier": "3e-objectifs-vecteurs-somme/O11a-deux-translations-quadrillage.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "d6791e1b-19cd-4e67-834d-b97dbe4cde2d",
+			"title": "Trouver l'image d'un point par deux translations à la suite : cas 2",
+			"fichier": "3e-objectifs-vecteurs-somme/O11b-deux-translations-reseau.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "1708d658-1dfa-4a71-aad3-b59bbadcf61e",
+			"title": "Tracer la somme de deux vecteurs : cas 1",
+			"fichier": "3e-objectifs-vecteurs-somme/O12a-somme-bout-a-bout.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "9225c8bc-6042-4222-a6e6-c48ef6b6d2fb",
+			"title": "Tracer la somme de deux vecteurs : cas 2",
+			"fichier": "3e-objectifs-vecteurs-somme/O12b-somme-deux-endroits.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "bba95fec-7c5e-4235-bd82-c3978f1a2ccd",
+			"title": "Tracer la somme de deux vecteurs : cas 3",
+			"fichier": "3e-objectifs-vecteurs-somme/O12c-somme-meme-origine.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "0d51162c-2ab7-4be6-bf8f-80f8de000b46",
+			"title": "Trouver sur une figure un vecteur égal à une somme : cas 1",
+			"fichier": "3e-objectifs-vecteurs-somme/O13a-somme-figure-bout-a-bout.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "66c33f44-6ace-4d3c-a44c-eddc32fb5fe3",
+			"title": "Trouver sur une figure un vecteur égal à une somme : cas 2",
+			"fichier": "3e-objectifs-vecteurs-somme/O13b-somme-figure-vecteur-a-remplacer.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "3c3a7f1d-b046-452a-84da-05ec09b2dea4",
+			"title": "Simplifier une somme de vecteurs : retour au départ",
+			"fichier": "3e-objectifs-vecteurs-somme/O14a-chasles-vecteur-nul.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-027"]
+		},
+		{
+			"id": "ec142a81-9f35-4731-ad0d-84065c2ce9e9",
+			"title": "Simplifier une somme de vecteurs, si c'est possible",
+			"fichier": "3e-objectifs-vecteurs-somme/O14b-chasles-impossible.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-027"]
+		},
+		{
+			"id": "f996139d-3c33-4807-815a-30180a8e7a01",
+			"title": "Compléter une égalité avec la relation de Chasles",
+			"fichier": "3e-objectifs-vecteurs-somme/O15a-decomposer.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-027"]
+		},
+		{
+			"id": "eae607a8-9e14-4b9c-8aa2-c48c44832f92",
+			"title": "Trouver l'image d'un motif dans une frise",
+			"fichier": "3e-objectifs-vecteurs-problemes/O16a-frise.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": "frises et pavages",
+			"points": ["3-024"]
+		},
+		{
+			"id": "4f990a14-86cc-45a4-be97-a066ef5be12e",
+			"title": "Trouver la translation qui transforme un motif en un autre : cas 1",
+			"fichier": "3e-objectifs-vecteurs-problemes/O17a-vecteur-dans-un-pavage.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": "frises et pavages",
+			"points": ["3-024"]
+		},
+		{
+			"id": "8b1c86a9-241e-4e14-ba7c-c0eb1918eec5",
+			"title": "Trouver la translation qui transforme un motif en un autre : cas 2",
+			"fichier": "3e-objectifs-vecteurs-problemes/O17b-compter-les-carreaux.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "929e295e-c7a3-4298-b8dc-bd97962c6b14",
+			"title": "Remplacer plusieurs déplacements par un seul",
+			"fichier": "3e-objectifs-vecteurs-problemes/O18a-un-seul-deplacement.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "4b7da116-d96a-4c2e-bd71-e5afb7585ea0",
+			"title": "Trouver le déplacement qui ramène au départ",
+			"fichier": "3e-objectifs-vecteurs-problemes/O18b-revenir-au-depart.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "3aaf8e57-6023-4f06-81ed-332929221a28",
+			"title": "Calculer la distance entre le départ et l'arrivée : cas 1",
+			"fichier": "3e-objectifs-vecteurs-problemes/O19a-distance-perpendiculaires.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "e96485b5-da2e-457f-ad62-e577a96753f4",
+			"title": "Calculer la distance entre le départ et l'arrivée : cas 2",
+			"fichier": "3e-objectifs-vecteurs-problemes/O19b-distance-alignes.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "054da9b5-a357-47a9-b1b9-afde04f3231c",
+			"title": "Prouver avec des vecteurs : un parallélogramme",
+			"fichier": "3e-objectifs-vecteurs-problemes/O20a-prouver-parallelogramme.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "9d96ceae-6d7d-4e9a-82f9-69ab0d5a9811",
+			"title": "Prouver avec des vecteurs : un milieu",
+			"fichier": "3e-objectifs-vecteurs-problemes/O20b-prouver-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "a038c8bb-fb3c-4318-8ac4-037c5c640952",
+			"title": "Prouver avec des vecteurs : étapes à ranger",
+			"fichier": "3e-objectifs-vecteurs-problemes/O20c-ranger-une-preuve.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
