@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Trouver toutes les solutions : équations et inéquations » (3e)
 date: 2027-01-01
-status: étape 3, modèles en PR
+status: étape 3, brouillons à créer
 ---
 
 # Objectifs du chapitre « Trouver toutes les solutions : équations et inéquations » (3e)
@@ -11,14 +11,14 @@ status: étape 3, modèles en PR
 _Mis à jour le 2027-01-01._
 
 - **État** : relevé en prod fait ; liste de 17 objectifs et paquets des 5 groupes validés par David le 2027-01-01.
-- **Écrit** : les 23 modèles neufs (`docs/wip/questions/objectifs-3e-equations/g1.py` à `g5.py`), specs vertes, en PR.
-- **Prochaine action** : PR mergée → rouvrir un worktree, simuler, puis David crée les brouillons (`create-questions.ts
---dir <chemin absolu> --publier`, cinq dossiers) ; commiter les `id` ; migration de rangement ; relecture `/dev/modeles`.
-- **En attente de David** : rien.
+- **Écrit** : les 23 modèles neufs, mergés (#4984) ; simulation en prod verte.
+- **Prochaine action** : brouillons créés → vérifier en base, commiter les `id`, migration de rangement, puis relecture dans
+  `/dev/modeles`.
+- **En attente de David** : lancer la création des brouillons (cinq dossiers, `create-questions.ts --dir <chemin absolu> --publier`).
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-equations`, branche `feat/objectifs-3e-equations`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-equations`, branche `feat/objectifs-3e-equations-brouillons`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
