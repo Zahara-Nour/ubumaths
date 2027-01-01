@@ -4,7 +4,28 @@
 		"id": "112d8ebb-68c8-4ca2-b96a-d6f2903632fd"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "f1b57bb8-221b-4a75-8e28-171bef2cd911",
+			"titre": "3e · Expression d'une fonction affine · Applications"
+		},
+		{
+			"id": "4a8d0a7b-d816-49c1-9a05-e76a7a535f62",
+			"titre": "3e · Expression d'une fonction affine · Problèmes"
+		},
+		{
+			"id": "5c873085-3f1a-45ad-a446-5eccdee6e9f5",
+			"titre": "3e · Droite d'une fonction affine · Applications"
+		},
+		{
+			"id": "f9eab6c0-77f4-4b06-9877-ba2afbc6aeba",
+			"titre": "3e · Coefficients lus sur la droite · Applications"
+		},
+		{
+			"id": "44601a7c-411d-4fa9-a92b-f311a9d8d98d",
+			"titre": "3e · Coefficients lus sur la droite · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Reconnaître une fonction affine à partir de son expression",

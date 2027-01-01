@@ -8,13 +8,11 @@ status: en cours, modèles écrits, brouillons à créer en prod
 
 ## Reprendre ici
 
-- **État** : 25 modèles neufs validés et publiés (2027-01-01) ; fichier des 15 objectifs (50 modèles) généré, commité sur la branche,
-  simulation « prêt à écrire » ; sonde des écritures : 61 essayées, 0 refusée. Aucune PR ouverte.
-- **Prochaine action** : après l'accord, remplir `SERIES` dans `objectifs.py` (dossier `docs/wip/questions/objectifs-3e-fonctions-affines/`),
-  régénérer, ôter ces séries de `scripts/series/chapitres/3-fonctions-affines.json`, simuler `creer-series-chapitre.ts`, PR, merge ;
-  puis David lance `creer-objectifs-chapitre.ts --publier`, ensuite `retirer-series-remplacees.ts --publier`.
-- **En attente de David** : accord pour retirer du modèle de chapitre 5 séries (servent nulle part ailleurs) : 3 Applications
-  (`f1b57bb8`, `5c873085`, `f9eab6c0`) et 2 Problèmes (`4a8d0a7b`, `44601a7c`). Restent 8 séries.
+- **État** : 25 modèles neufs publiés ; fichier des 15 objectifs et retrait de 5 séries (accord de David, « oui », 2027-01-01 :
+  3 Applications, 2 Problèmes) dans la PR de la branche `feat/objectifs-3e-fonctions-affines-objectifs`.
+- **Prochaine action** : PR mergée → écritures par David, vérifier en base (15 objectifs, 4 groupes, 8 séries), puis étape 6 (finir).
+- **En attente de David** : après le merge, depuis le dépôt principal à jour, `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts
+--fichier scripts/objectifs/chapitres/3-fonctions-affines.json --publier`, puis `retirer-series-remplacees.ts` (mêmes arguments).
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines-objectifs`.
 

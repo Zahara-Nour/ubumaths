@@ -1,8 +1,14 @@
 # Étape 4 : écrit le fichier des objectifs depuis les paquets du journal. À lancer depuis la racine du worktree :
 #   python3 docs/wip/questions/objectifs-3e-fonctions-affines/objectifs.py scripts/objectifs/chapitres/3-fonctions-affines.json
 import re,json,glob,sys
-# Séries retirées (étape 5) : vide tant que David n'a pas donné son accord
-SERIES=[]
+# Séries retirées (étape 5) : accord de David le 2027-01-01
+SERIES=[
+    dict(id='f1b57bb8-221b-4a75-8e28-171bef2cd911',titre="3e · Expression d'une fonction affine · Applications"),
+    dict(id='4a8d0a7b-d816-49c1-9a05-e76a7a535f62',titre="3e · Expression d'une fonction affine · Problèmes"),
+    dict(id='5c873085-3f1a-45ad-a446-5eccdee6e9f5',titre="3e · Droite d'une fonction affine · Applications"),
+    dict(id='f9eab6c0-77f4-4b06-9877-ba2afbc6aeba',titre='3e · Coefficients lus sur la droite · Applications'),
+    dict(id='44601a7c-411d-4fa9-a92b-f311a9d8d98d',titre='3e · Coefficients lus sur la droite · Problèmes'),
+]
 J=open('docs/wip/objectifs-3e-fonctions-affines-progress.md').read()
 ex={}
 for l in open('docs/wip/questions/objectifs-3e-fonctions-affines/modeles-repris.txt').read().split('\n'):
