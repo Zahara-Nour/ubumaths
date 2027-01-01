@@ -70,3 +70,33 @@ Démarche : skill `/objectifs-chapitre`.
 - Les 4 points sont couverts ; le vecteur nul passe par les n° 14, 15 et 18.
 - Le n° 4 reprend une propriété de 4e (4-032). Le n° 19 utilise le théorème de Pythagore.
 - Hors liste : coordonnées d'un vecteur, produit par un nombre, norme (programme de 2de) ; fractales (prolongement).
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
+
+**Utiliser une translation : proposé le 2027-01-01, à valider.** 10 modèles à créer.
+
+1. Construire l'image d'un point par une translation
+   - M'entraîner : `a24bb462` (quelle démarche), O1a, O1b.
+   - Me tester, à créer, même énoncé, l'élève construit : O1a, sur quadrillage ; O1b, sur papier uni, au compas (`verifier: point M' =
+translation(M, vecteur=(A, B))`).
+2. Construire l'image d'une figure par une translation
+   - M'entraîner : `0150ef82` (4e, choisir l'image), O2a, O2b.
+   - Me tester, à créer, l'élève trace sur quadrillage : O2a, la flèche est dessinée à côté de la figure ; O2b, la translation transforme un
+     sommet de la figure en un point donné (image qui peut chevaucher la figure).
+3. Calculer les coordonnées de l'image d'un point
+   - M'entraîner : `c30aba98`, `ac665f1e` (bateaux, tapis roulant), O3a.
+   - Me tester : `c30aba98` (points lus dans un repère) ; à créer : O3a, coordonnées données sans figure, négatives comprises.
+4. Trouver une longueur, un angle ou une aire grâce à une translation
+   - M'entraîner : `e7ef2835`, `8b30506f`, `c06a09ce` (4e), O4a à O4c.
+   - Me tester, à créer, figure et image, données en trop : O4a, une longueur (piège : la longueur du glissement) ; O4b, un angle
+     (piège : un autre angle du triangle) ; O4c, un périmètre ou une aire.
+5. Reconnaître un parallélogramme à partir d'une translation
+   - M'entraîner : `c8306505`, O5a, O5b.
+   - Me tester, à créer : O5a, sans figure, « quel quadrilatère est un parallélogramme ? » (piège : ABCD pour ABDC) ; O5b, sur une figure,
+     « coche tous les parallélogrammes ».
+
+`0150ef82`, `e7ef2835`, `8b30506f` et `c06a09ce` sont des modèles de 4e, sans le niveau 3e ; les deux premiers sont déjà dans des séries de
+ce chapitre. Aucun modèle publié n'est modifié. `0b5e8250` (pavage) va au n° 16. Pas pris : `5cc5aa3b`, `115afed6` (méthode, 4e), `a32c8fee`
+(tortue, 4e), cartes et vrai ou faux de cours.
