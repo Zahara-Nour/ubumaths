@@ -8,13 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies ; étape 3 : 35 modèles écrits, specs vertes, photographiés en base locale et relus à l'écran ;
-  PR des modèles ouverte.
-- **Prochaine action** : PR mergée, David crée les 35 brouillons en prod (`create-questions.ts`), puis ids dans les JSON,
-  migration de rangement, relecture dans `/dev/modeles`, publication.
-- **En attente de David** : rien avant le merge ; ensuite la création des brouillons.
+- **État** : étapes 1 et 2 finies ; étape 3 : 35 modèles mergés (#4982), créés en brouillon en prod, rangés et tagués (#4989,
+  migration `20270101121314` appliquée le 2027-01-01, 35 rangés et 35 points contrôlés en base).
+- **Prochaine action** : relecture par David (adresses en bas de ce journal), corrections, publication lot par lot
+  (`publier-lot.ts --publier`, David), puis étape 4 : `scripts/objectifs/chapitres/3-trigonometrie.json`.
+  Ne plus relancer `g1.py` à `g4.py` : ils effaceraient les ids. Corriger les JSON directement.
+- **En attente de David** : la relecture des 35 modèles, puis leur publication.
 - **Pièges** : `57c73be1`, `dbd5debf` et `1e018c93` servent aussi aux séries de préparation de 1re spé : ne pas les découper.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie`.
+- **Worktree** : aucun (retiré au merge) ; en rouvrir un depuis `origin/main` pour la suite.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit : Thalès, `docs/archive/wip/objectifs-3e-thales-progress.md`.
 
@@ -153,3 +154,9 @@ différentes de celles des modèles publiés. Figure toujours donnée.
 `2fd12448` mélange longueurs et angles et sert aux séries : pas découpé.
 
 Total des quatre groupes : 35 modèles à créer.
+
+## Relecture (ouverte le 2027-01-01)
+
+- rapports et choix (notion), 8 modèles : `https://www.chiph.re/dev/modeles?noeud=3~8809d4ee-ab67-4036-b312-868a4e848110&statut=draft`
+- calcul de longueurs, 17 modèles : `https://www.chiph.re/dev/modeles?noeud=3~cb12c9a6-fd51-42ef-92ac-12c5e41d8e94&statut=draft`
+- calcul d'angles, 10 modèles : `https://www.chiph.re/dev/modeles?noeud=3~27425ad9-ea54-4b6d-89aa-fb79616e8dda&statut=draft`

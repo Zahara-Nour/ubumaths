@@ -1,0 +1,95 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "3-025"
+	},
+	"title": "Prouver avec des vecteurs : étapes à ranger",
+	"description": "Un parallélogramme, puis un milieu.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut prouver que le quadrilatère $ABCD$ est un parallélogramme. Remets les étapes de la preuve dans l'ordre.\n\n```ranger\nsigne: aucun\n- On sait : $\\overrightarrow{AB}=\\overrightarrow{EF}$ et $\\overrightarrow{EF}=\\overrightarrow{DC}$\n- Donc $\\overrightarrow{AB}=\\overrightarrow{DC}$\n- Donc la translation qui transforme $A$ en $B$ transforme $D$ en $C$\n- Donc $ABCD$ est un parallélogramme\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de ce qu'on sait, on en déduit une égalité de vecteurs, puis une translation, et enfin la conclusion."
+				]
+			},
+			"hint": "Commence par l'étape qui dit ce qu'on sait ; termine par ce qu'on veut prouver."
+		},
+		{
+			"statement": "On veut prouver que le point $I$ est le milieu du segment $[AB]$. Remets les étapes de la preuve dans l'ordre.\n\n```ranger\nsigne: aucun\n- On sait : $\\overrightarrow{AI}=\\overrightarrow{CD}$ et $\\overrightarrow{CD}=\\overrightarrow{IB}$\n- Donc $\\overrightarrow{AI}=\\overrightarrow{IB}$\n- Donc la translation qui transforme $A$ en $I$ transforme $I$ en $B$\n- Donc $I$ est le milieu du segment $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de ce qu'on sait, on en déduit une égalité de vecteurs, puis une translation, et enfin la conclusion."
+				]
+			},
+			"hint": "Commence par l'étape qui dit ce qu'on sait ; termine par ce qu'on veut prouver."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion avant la fin",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion avant la fin",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

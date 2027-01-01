@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "3-025"
+	},
+	"title": "Passer d'un parallélogramme à une égalité de vecteurs",
+	"description": "Sans figure : toutes les égalités vraies.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le quadrilatère ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$ est un parallélogramme (ce n'est pas un losange). Coche **toutes** les égalités vraies.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens contraire",
+							"message": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+						},
+						{
+							"answer": "3",
+							"label": "Diagonales",
+							"message": "Ce sont les diagonales : ces deux vecteurs n'ont pas la même direction."
+						},
+						{
+							"answer": "4",
+							"label": "Sens contraire",
+							"message": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un parallélogramme, les côtés opposés donnent des vecteurs égaux, si on les parcourt dans le même sens.",
+					"Les égalités vraies sont $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$ et $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$."
+				]
+			},
+			"hint": "Fais un dessin à main levée, en plaçant les sommets dans l'ordre, puis dessine les flèches."
+		},
+		{
+			"statement": "Le quadrilatère ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$ est un parallélogramme (ce n'est pas un losange). Coche **toutes** les égalités vraies.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }$\n- $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens contraire",
+							"message": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+						},
+						{
+							"answer": "3",
+							"label": "Sens contraire",
+							"message": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "Ces deux vecteurs n'ont pas la même direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un parallélogramme, les côtés opposés donnent des vecteurs égaux, si on les parcourt dans le même sens.",
+					"Les égalités vraies sont $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }$ et $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }$."
+				]
+			},
+			"hint": "Fais un dessin à main levée, en plaçant les sommets dans l'ordre, puis dessine les flèches."
+		},
+		{
+			"statement": "Le quadrilatère ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ est un parallélogramme (ce n'est pas un losange). Coche **toutes** les égalités vraies.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens contraire",
+							"message": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+						},
+						{
+							"answer": "3",
+							"label": "Sens contraire",
+							"message": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "Ces deux vecteurs n'ont pas la même direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un parallélogramme, les côtés opposés donnent des vecteurs égaux, si on les parcourt dans le même sens.",
+					"Les égalités vraies sont $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }$ et $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$."
+				]
+			},
+			"hint": "Fais un dessin à main levée, en plaçant les sommets dans l'ordre, puis dessine les flèches."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+			}
+		},
+		{
+			"description": "Diagonales",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les diagonales : ces deux vecteurs n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont opposés : regarde l'ordre des lettres."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs n'ont pas la même direction."
+			}
+		}
+	]
+}

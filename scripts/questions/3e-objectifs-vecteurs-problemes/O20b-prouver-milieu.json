@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "3-025"
+	},
+	"title": "Prouver avec des vecteurs : un milieu",
+	"description": "Une ou deux égalités ; aussi des longueurs, qui ne prouvent rien.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que :\n\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}} }$\n\nQue peut-on prouver ?\n\n```choix\n- ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}]$\n- on ne peut prouver aucune de ces trois phrases\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais point",
+							"message": "Regarde les lettres : le milieu est l'extrémité du premier vecteur et l'origine du second."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais point",
+							"message": "Regarde les lettres : le milieu est l'extrémité du premier vecteur et l'origine du second."
+						},
+						{
+							"answer": "3",
+							"label": "On peut prouver",
+							"message": "On fait deux fois le même déplacement : que peux-tu en déduire ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On fait deux fois le même déplacement, de ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ à ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$, puis de ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ à ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$.",
+					"Donc ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$."
+				]
+			},
+			"hint": "Fais un dessin : trace les deux vecteurs égaux, bout à bout."
+		},
+		{
+			"statement": "On sait que :\n\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}} }=\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }$\n- $\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }$\n\nQue peut-on prouver ?\n\n```choix\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}]$\n- on ne peut prouver aucune de ces trois phrases\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais point",
+							"message": "Regarde les lettres : le milieu est l'extrémité du premier vecteur et l'origine du second."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais point",
+							"message": "Regarde les lettres : le milieu est l'extrémité du premier vecteur et l'origine du second."
+						},
+						{
+							"answer": "3",
+							"label": "On peut prouver",
+							"message": "Deux vecteurs égaux à un même troisième sont égaux entre eux : que peux-tu en déduire ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}} }=\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }$ et $\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }$, donc $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }$",
+					"Donc ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$."
+				]
+			},
+			"hint": "Les deux égalités ont un vecteur en commun. Quelle égalité obtiens-tu en les enchaînant ?"
+		},
+		{
+			"statement": "On sait que :\n\n- les longueurs ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ et ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ sont égales\n\nQue peut-on prouver ?\n\n```choix\n- on ne peut prouver aucune de ces trois phrases\n- ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}]$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Longueurs seulement",
+							"message": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+						},
+						{
+							"answer": "2",
+							"label": "Longueurs seulement",
+							"message": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+						},
+						{
+							"answer": "3",
+							"label": "Longueurs seulement",
+							"message": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est à la même distance de ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ et de ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$, mais il peut être en dehors du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$.",
+					"On ne peut donc rien prouver de plus."
+				]
+			},
+			"hint": "Est-ce une égalité de vecteurs ou de longueurs ? Essaie de dessiner plusieurs figures."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les lettres : le milieu est l'extrémité du premier vecteur et l'origine du second."
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les lettres : le milieu est l'extrémité du premier vecteur et l'origine du second."
+			}
+		},
+		{
+			"description": "On peut prouver",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On fait deux fois le même déplacement : que peux-tu en déduire ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les lettres : le milieu est l'extrémité du premier vecteur et l'origine du second."
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les lettres : le milieu est l'extrémité du premier vecteur et l'origine du second."
+			}
+		},
+		{
+			"description": "On peut prouver",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs égaux à un même troisième sont égaux entre eux : que peux-tu en déduire ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs seulement",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+			}
+		},
+		{
+			"description": "Longueurs seulement",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+			}
+		},
+		{
+			"description": "Longueurs seulement",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+			}
+		}
+	]
+}

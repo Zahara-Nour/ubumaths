@@ -1,0 +1,268 @@
+{
+	"migration": "supabase/migrations/20270101121125_questions_3e_objectifs_fonctions_lineaires_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "44367e5d-7a43-4161-ad63-52bba683d130",
+			"title": "Reconnaître des fonctions linéaires à leur formule : cas 1",
+			"fichier": "3e-objectifs-fonctions-lineaires-calculer/O1a-formule-simple.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-041"]
+		},
+		{
+			"id": "a0c14e41-f208-4a9d-8c06-dae46487c7b2",
+			"title": "Reconnaître des fonctions linéaires à leur formule : cas 2",
+			"fichier": "3e-objectifs-fonctions-lineaires-calculer/O1b-formule-deguisee.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-041"]
+		},
+		{
+			"id": "37d25845-02e5-4f58-8e77-42713586ece3",
+			"title": "Calculer une image par une fonction linéaire : coefficient en fraction",
+			"fichier": "3e-objectifs-fonctions-lineaires-calculer/O2a-image-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-064"]
+		},
+		{
+			"id": "9a850994-e88d-4515-a9cb-ffcf077f143c",
+			"title": "Calculer un antécédent par une fonction linéaire : cas 1",
+			"fichier": "3e-objectifs-fonctions-lineaires-calculer/O3a-antecedent-entier.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-064"]
+		},
+		{
+			"id": "245daf10-d7cc-499d-91e3-9b984f0d793f",
+			"title": "Calculer un antécédent par une fonction linéaire : cas 2",
+			"fichier": "3e-objectifs-fonctions-lineaires-calculer/O3b-antecedent-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-064"]
+		},
+		{
+			"id": "698500b4-db41-4183-bcea-8bcd01b1623a",
+			"title": "Trouver la formule d'une fonction linéaire : cas 1",
+			"fichier": "3e-objectifs-fonctions-lineaires-calculer/O4a-formule-coefficient-entier.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "32f476e2-d5af-40c2-b97e-6ddbf855d01b",
+			"title": "Trouver la formule d'une fonction linéaire : cas 2",
+			"fichier": "3e-objectifs-fonctions-lineaires-calculer/O4b-formule-coefficient-non-entier.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "443ff0cc-f344-40d0-855d-b21b80951ad8",
+			"title": "Trouver la formule d'une fonction linéaire : tableau de valeurs",
+			"fichier": "3e-objectifs-fonctions-lineaires-calculer/O4c-formule-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "38d92050-fd67-4691-9c2b-8627c4561402",
+			"title": "Reconnaître la droite d'une fonction linéaire parmi plusieurs tracés",
+			"fichier": "3e-objectifs-fonctions-lineaires-droite/O5a-traces.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-041"]
+		},
+		{
+			"id": "9951fc4e-737a-4ed0-b848-52beac65b80c",
+			"title": "Choisir la droite qui représente une fonction linéaire",
+			"fichier": "3e-objectifs-fonctions-lineaires-droite/O5b-droite-d-une-formule.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-041"]
+		},
+		{
+			"id": "81f55869-fa51-41b5-af84-af6b4a6bcf6b",
+			"title": "Tracer la droite d'une fonction linéaire : coefficient en fraction",
+			"fichier": "3e-objectifs-fonctions-lineaires-droite/O6a-tracer-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-041"]
+		},
+		{
+			"id": "c0cf71db-91b1-468e-b039-7b15708d12df",
+			"title": "Lire le coefficient d'une fonction linéaire sur sa droite : coefficient non entier",
+			"fichier": "3e-objectifs-fonctions-lineaires-droite/O7a-lire-coefficient-non-entier.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "cdd03425-2e0c-4aa9-a4db-9457068240ce",
+			"title": "Résoudre f(x) = k sur un graphique : coefficient en fraction",
+			"fichier": "3e-objectifs-fonctions-lineaires-droite/O8a-equation-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-042"]
+		},
+		{
+			"id": "5a35f6cd-54b6-4a4b-adcf-215b432ab295",
+			"title": "Résoudre une inéquation avec la droite d'une fonction linéaire : cas 1",
+			"fichier": "3e-objectifs-fonctions-lineaires-droite/O9a-inequation-monte.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-065"]
+		},
+		{
+			"id": "e23cf517-3a63-4599-98c0-941a2fd683ca",
+			"title": "Résoudre une inéquation avec la droite d'une fonction linéaire : cas 2",
+			"fichier": "3e-objectifs-fonctions-lineaires-droite/O9b-inequation-descend.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-065"]
+		},
+		{
+			"id": "1369cbcb-0229-498a-8855-993ed6df372c",
+			"title": "Dire si une situation se traduit par une fonction linéaire : cas 1",
+			"fichier": "3e-objectifs-fonctions-lineaires-proportionnalite/O10a-situations.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "0e53cc41-18e7-4df9-880b-cd810f9b9416",
+			"title": "Dire si une situation se traduit par une fonction linéaire : cas 2",
+			"fichier": "3e-objectifs-fonctions-lineaires-proportionnalite/O10b-releves.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "d6e280fe-02c5-434d-82f6-c438a425e469",
+			"title": "Écrire la fonction linéaire d'une situation : cas 1",
+			"fichier": "3e-objectifs-fonctions-lineaires-proportionnalite/O11a-valeur-d-une-unite.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "0c22a0f5-9b44-4889-a446-3a122f8a95f1",
+			"title": "Écrire la fonction linéaire d'une situation : cas 2",
+			"fichier": "3e-objectifs-fonctions-lineaires-proportionnalite/O11b-valeur-de-plusieurs-unites.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "f5db4220-7839-4c67-b9dc-d581a993c2f1",
+			"title": "Résoudre un problème avec une fonction linéaire",
+			"fichier": "3e-objectifs-fonctions-lineaires-proportionnalite/O12a-probleme-formule-a-trouver.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "4f98a141-01a3-4f0e-bab0-a27e9b0c449e",
+			"title": "Écrire une égalité de Thalès sur un graphique de proportionnalité",
+			"fichier": "3e-objectifs-fonctions-lineaires-proportionnalite/O13a-egalite-de-thales.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["3-037"]
+		},
+		{
+			"id": "33cc3b62-46ab-4a29-a5a0-47b601e2a28e",
+			"title": "Trouver un coefficient multiplicateur : petits pourcentages",
+			"fichier": "3e-objectifs-fonctions-lineaires-pourcentages/O15a-pourcentage-a-un-chiffre.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-036"]
+		},
+		{
+			"id": "6a0132ca-7b3d-4360-ab82-56c8782d9996",
+			"title": "Retrouver le pourcentage d'une évolution : cas 1",
+			"fichier": "3e-objectifs-fonctions-lineaires-pourcentages/O16a-coefficient-plus-grand-que-1.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-036"]
+		},
+		{
+			"id": "10d71630-b4ea-44fb-a996-efe0d11ad0da",
+			"title": "Retrouver le pourcentage d'une évolution : cas 2",
+			"fichier": "3e-objectifs-fonctions-lineaires-pourcentages/O16b-coefficient-plus-petit-que-1.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-063"]
+		},
+		{
+			"id": "20bbfa70-7680-417d-8d2a-1f080bc3b547",
+			"title": "Calculer de quel pourcentage une quantité a changé : cas 1",
+			"fichier": "3e-objectifs-fonctions-lineaires-pourcentages/O17a-de-quel-pourcentage-hausse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-036"]
+		},
+		{
+			"id": "37a2eba4-c30a-466a-b8ec-62618bcd2a5a",
+			"title": "Calculer de quel pourcentage une quantité a changé : cas 2",
+			"fichier": "3e-objectifs-fonctions-lineaires-pourcentages/O17b-de-quel-pourcentage-baisse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-063"]
+		},
+		{
+			"id": "25bcd374-6623-403a-aa99-8fb25e808574",
+			"title": "Écrire la fonction linéaire d'une évolution en pourcentage : cas 1",
+			"fichier": "3e-objectifs-fonctions-lineaires-pourcentages/O18a-fonction-d-une-hausse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-036"]
+		},
+		{
+			"id": "301cb840-3324-46af-8da5-fcaa74c9884e",
+			"title": "Écrire la fonction linéaire d'une évolution en pourcentage : cas 2",
+			"fichier": "3e-objectifs-fonctions-lineaires-pourcentages/O18b-fonction-d-une-baisse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-063"]
+		},
+		{
+			"id": "2ed1e882-7853-4db4-84b7-c0429abd14c2",
+			"title": "Trouver l'évolution traduite par une fonction linéaire",
+			"fichier": "3e-objectifs-fonctions-lineaires-pourcentages/O18c-evolution-d-une-fonction.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-036"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

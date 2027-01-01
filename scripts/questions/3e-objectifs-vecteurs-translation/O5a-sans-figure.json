@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Reconnaître un parallélogramme à partir d'une translation : cas 1",
+	"description": "Sans figure : l'ordre des lettres.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$, ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}$ et ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ ne sont pas alignés. Le point ${{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$ est l'image du point ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ par la translation qui transforme ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ en ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}$.\n\nLequel de ces quadrilatères est sûrement un parallélogramme ?\n\n```choix\n- ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$\n- ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$\n- ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais ordre des sommets",
+							"message": "Regarde l'ordre des lettres : ce quadrilatère serait croisé."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais ordre des sommets",
+							"message": "Dans ce quadrilatère, les deux segments qui glissent l'un sur l'autre ne sont pas des côtés opposés."
+						},
+						{
+							"answer": "3",
+							"label": "On peut savoir",
+							"message": "On peut savoir : un point et son image glissent comme les deux autres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}]$ et $[{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}]$ sont parallèles et de même longueur, dans le même sens de ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ à ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}$ et de ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ à ${{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$.",
+					"On fait le tour dans l'ordre : ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ est un parallélogramme."
+				]
+			},
+			"hint": "Fais un dessin à main levée, puis fais le tour du quadrilatère sans croiser ses côtés."
+		},
+		{
+			"statement": "Les points ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$, ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}$ et ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ ne sont pas alignés. Le point ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ est l'image du point ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}$ par la translation qui transforme ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ en ${{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$.\n\nLequel de ces quadrilatères est sûrement un parallélogramme ?\n\n```choix\n- ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$\n- ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$\n- ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais ordre des sommets",
+							"message": "Regarde l'ordre des lettres : ce quadrilatère serait croisé."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais ordre des sommets",
+							"message": "Dans ce quadrilatère, les deux segments qui glissent l'un sur l'autre ne sont pas des côtés opposés."
+						},
+						{
+							"answer": "3",
+							"label": "On peut savoir",
+							"message": "On peut savoir : un point et son image glissent comme les deux autres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}]$ et $[{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}]$ sont parallèles et de même longueur, dans le même sens de ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ à ${{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$ et de ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}$ à ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$.",
+					"On fait le tour dans l'ordre : ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$ est un parallélogramme."
+				]
+			},
+			"hint": "Fais un dessin à main levée, puis fais le tour du quadrilatère sans croiser ses côtés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ordre des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'ordre des lettres : ce quadrilatère serait croisé."
+			}
+		},
+		{
+			"description": "Mauvais ordre des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ce quadrilatère, les deux segments qui glissent l'un sur l'autre ne sont pas des côtés opposés."
+			}
+		},
+		{
+			"description": "On peut savoir",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On peut savoir : un point et son image glissent comme les deux autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ordre des sommets",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'ordre des lettres : ce quadrilatère serait croisé."
+			}
+		},
+		{
+			"description": "Mauvais ordre des sommets",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ce quadrilatère, les deux segments qui glissent l'un sur l'autre ne sont pas des côtés opposés."
+			}
+		},
+		{
+			"description": "On peut savoir",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On peut savoir : un point et son image glissent comme les deux autres."
+			}
+		}
+	]
+}

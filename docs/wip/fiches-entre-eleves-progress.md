@@ -10,11 +10,13 @@ _Mis à jour le 2027-01-01, PR 1 fusionnée (#4971)._
 
 - **État** : PR 1 (#4971, additive) fusionnée le 2027-01-01, sa migration `20261231220828` appliquée en
   production ; le code, lui, attend le `deploy:prod`.
+- **À côté** : #4983 et #4990 fusionnées, migrations `20270101115752` et `20270101122213` appliquées le
+  2027-01-01 (cartes offertes, école et auteur vérifiés par la base) ; rien à déployer pour elles.
 - **Prochaine action** : PR 2 (retrait des quatre anciennes règles de lecture entre élèves), seulement
   après le `deploy:prod` qui livre la PR 1. Expliquer à David avant tout `DROP`, coller le grep des
   usages, ne pas merger sans son go. `profils-bornes.test.ts` est à adapter.
-- **En attente de David** : la mise en production de la PR 1 ; son accord pour une petite PR à part sur
-  les propositions du Marché (proposée en session, additive, rien à l'écran).
+- **En attente de David** : la mise en production de la PR 1 ; sa réponse à la
+  dernière question posée en session (suite de l'audit, détail hors du dépôt).
 - **Pièges** : § PR 1 ci-dessous. Dépôt **public** : ni recette, ni détail d'accès ici, ils se disent à
   David hors du dépôt.
 - **Worktree / branche** : `ubumaths-wt-fiches-entre-eleves` · `feat/fiches-entre-eleves`, retirés à la

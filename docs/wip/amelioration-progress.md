@@ -889,3 +889,33 @@ Choisie par David le 2026-12-31 dans la liste du relevé #4362.
   appeler `get_class_course_by_share_token`). Hypothèses restantes : HTML lourd d'un gros cours
   (tous les chapitres rendus en HTML, puis leurs données sérialisées pour le navigateur), navigateur intégré à une appli (ENT, messagerie)
   qui démarre à froid, téléphones lents.
+- **Mesure d'une vraie page (2026-12-31, accord de David, une seule visite, `/api/**` bloqué)** :
+  le cours le plus gros (3 chapitres, 58 séries) pèse **209 Ko de HTML (24 Ko compressés)**, contre
+  41 Ko pour `/auth/login`. Labo mobile lent : HTML fini à 959 ms (262 ms pour la connexion), la
+  feuille de style ne part qu'à 874 ms, **FCP 1 464 ms** (788 ms pour la connexion).
+- Coupable principal : **le lien de lancement de chaque série** (`launchHref`, composition dans
+  l'URL, JSON encodé **deux fois** : `%2522`), jusqu'à 3 432 caractères. Il est écrit deux fois :
+  dans le `href` et dans les données envoyées au navigateur (`launchHref`). Liens remplacés par une
+  adresse courte : 214 → 112 Ko, **33 → 18 Ko compressés**.
+- Une vingtaine de modules JS se chargent après le premier affichage, sans le retarder.
+
+### Piste 6 — décision et phase 0 (2026-12-31)
+
+**Tranché par David le 2026-12-31** (« je valide », après mes recommandations) : chaque série de
+« Mon cours » reçoit une adresse propre au cours, `/cours/<jeton>/serie/<id de la série>` ; au clic,
+le serveur relit le cours et renvoie vers `/automaths/test?modeles=…` avec la composition du moment.
+**Écarté** : les liens courts `/l/<code>` (création réservée au prof ; il aurait fallu des droits
+pleins côté serveur ou une fonction ouverte aux visiteurs sans compte ; codes éternels et figés).
+
+Comportements proposés (en attente de validation) :
+
+- **Nominal** : le lien de la série mène à la même page d'entraînement qu'aujourd'hui, même
+  composition, même mode. La page du cours ne contient plus la longue adresse.
+- **Série modifiée par le prof** : le lien ouvre la composition du jour.
+- **Limites** : série illisible → pas de bouton, comme aujourd'hui ; une même série présente deux
+  fois dans le cours → la même adresse.
+- **Erreurs** (toutes : même 404 « lien invalide » que la page du cours, sans dire pourquoi) : jeton
+  mal formé, retiré ou expiré ; série dépubliée, d'un chapitre masqué, d'une autre classe ou
+  inexistante ; identifiant qui n'est pas un UUID.
+- **Inchangé** : les liens des séries chez l'élève connecté et chez le prof ; pas d'indexation
+  (`noindex`) ; le renvoi n'est pas mis en cache.
