@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 58 faits
+status: 111 chapitres, 59 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -87,7 +87,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `3e-fonctions-lineaires`            | 3      | Modéliser la proportionnalité : les fonctions linéaires                                            | objectifs-3e-fonctions-lineaires (2027-01-01) | `3-fonctions-lineaires` · `71427326`                  |
 | `3e-equations`                      | 3      | Trouver toutes les solutions : équations et inéquations                                            | objectifs-3e-equations (2027-01-01)           | `3-equations` · `d5d46267`                            |
 | `3e-vecteurs`                       | 3      | Décrire un glissement : translations et vecteurs                                                   | objectifs-3e-vecteurs (2027-01-01)            | `3-vecteurs` · `8a50c265`                             |
-| `3e-fonctions-affines`              | 3      | Lire une droite : les fonctions affines                                                            | objectifs-3e-fonctions-affines (2027-01-01)   | `3-fonctions-affines` · `112d8ebb`                    |
+| `3e-fonctions-affines`              | 3      | Lire une droite : les fonctions affines                                                            | fait (#4988, 2027-01-01)                      | `3-fonctions-affines` · `112d8ebb`                    |
 | `3e-trigonometrie`                  | 3      | Relier angles et longueurs : la trigonométrie                                                      | objectifs-3e-trigonometrie (2027-01-01)       | `3-trigonometrie` · `79ca9a2d`                        |
 | `3e-racine-carree`                  | 3      | Résoudre x² = a : racine carrée et fonction carré                                                  | objectifs-3e-racine-carree (2027-01-01)       | `3-racine-carree` · `4cdc72a5`                        |
 | `3e-probabilites`                   | 3      | Simuler pour prévoir : les probabilités                                                            |                                               | `3-probabilites` · `6ea00eac`                         |

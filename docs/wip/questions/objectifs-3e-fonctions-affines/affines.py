@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g4.py (objectifs des fonctions affines, 3e).
 
-Paquets validés : docs/wip/objectifs-3e-fonctions-affines-progress.md. Briques de calcul des specs : lot de la notion de
+Paquets validés : docs/archive/wip/objectifs-3e-fonctions-affines-progress.md. Briques de calcul des specs : lot de la notion de
 fonction (base3.py), espaces insécables : lot des puissances.
 """
 import json

@@ -9,7 +9,7 @@ SERIES=[
     dict(id='f9eab6c0-77f4-4b06-9877-ba2afbc6aeba',titre='3e · Coefficients lus sur la droite · Applications'),
     dict(id='44601a7c-411d-4fa9-a92b-f311a9d8d98d',titre='3e · Coefficients lus sur la droite · Problèmes'),
 ]
-J=open('docs/wip/objectifs-3e-fonctions-affines-progress.md').read()
+J=open('docs/archive/wip/objectifs-3e-fonctions-affines-progress.md').read()
 ex={}
 for l in open('docs/wip/questions/objectifs-3e-fonctions-affines/modeles-repris.txt').read().split('\n'):
     if l.strip():

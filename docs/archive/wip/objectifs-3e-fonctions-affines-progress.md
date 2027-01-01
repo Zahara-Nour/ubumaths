@@ -1,22 +1,20 @@
 ---
 title: Objectifs du chapitre « Lire une droite : les fonctions affines » (3e)
 date: 2027-01-01
-status: en cours, modèles écrits, brouillons à créer en prod
+status: terminé
 ---
 
 # Objectifs de `3e-fonctions-affines`
 
 ## Reprendre ici
 
-- **État** : 25 modèles neufs publiés ; fichier des 15 objectifs et retrait de 5 séries (accord de David, « oui », 2027-01-01 :
-  3 Applications, 2 Problèmes) dans la PR de la branche `feat/objectifs-3e-fonctions-affines-objectifs`.
-- **Prochaine action** : PR mergée → écritures par David, vérifier en base (15 objectifs, 4 groupes, 8 séries), puis étape 6 (finir).
-- **En attente de David** : après le merge, depuis le dépôt principal à jour, `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts
---fichier scripts/objectifs/chapitres/3-fonctions-affines.json --publier`, puis `retirer-series-remplacees.ts` (mêmes arguments).
+- **État** : terminé le 2027-01-01. 15 objectifs (4 groupes, 50 modèles dont 25 neufs) en base, 5 séries retirées, 8 gardées (#4979, #4988).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines-objectifs`.
+- **Worktree** : retiré.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Le chapitre
 

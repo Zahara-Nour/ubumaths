@@ -177,6 +177,10 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Virgule seule en début de ligne après une formule (énumération) : passer en liste à puces. « On a … : formule. » : la formule va
   sur sa propre étape.
 - Conditions sur les tirages : viser au moins 10 % de tirages valides.
+- Fonction affine : « + 0 » et « 1x » disparaissent à l'affichage, la phrase qui les cite devient fausse ; écrire ce cas à part.
+- Droite à tracer : `essai-du-lot.ts` ne sait pas la jouer ; `docs/wip/questions/objectifs-3e-fonctions-affines/essai-tracer.ts`.
+- Preuve « rouge sans la migration » de rangement : retirer **tout** le SQL actif (garder les commentaires, donc le rollback) ;
+  couper le premier bloc `do` seul laisse les tests verts.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une
