@@ -8,11 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies ; étape 3 : 35 modèles écrits et mergés (#4982), simulation de création verte en prod.
-- **Prochaine action** : une fois les brouillons créés, commiter les ids écrits dans les JSON, puis migration de rangement,
-  relecture dans `/dev/modeles`, publication par David. Ne plus relancer `g1.py` à `g4.py` : ils effaceraient les ids.
-- **En attente de David** : créer les 35 brouillons (`create-questions.ts --publier` sur les quatre dossiers
-  `scripts/questions/3-objectifs-trigonometrie-*`, depuis le worktree).
+- **État** : étapes 1 et 2 finies ; étape 3 : 35 modèles mergés (#4982) et créés en brouillon en prod le 2027-01-01, ids dans
+  les JSON ; migration de rangement `20270101121314` écrite, test d'intégration vert.
+- **Prochaine action** : PR de rangement mergée, puis `pnpm db:migrate` depuis le dépôt principal (lister avant : deux autres
+  sessions ont des migrations du même jour) ; ensuite relecture dans `/dev/modeles`, publication par David, étape 4.
+  Ne plus relancer `g1.py` à `g4.py` : ils effaceraient les ids.
+- **En attente de David** : rien avant `db:migrate` ; ensuite la relecture et la publication.
 - **Pièges** : `57c73be1`, `dbd5debf` et `1e018c93` servent aussi aux séries de préparation de 1re spé : ne pas les découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-trigonometrie`, branche `feat/objectifs-3e-trigonometrie-brouillons`.
 
