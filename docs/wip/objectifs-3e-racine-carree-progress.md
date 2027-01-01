@@ -8,13 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste (19 objectifs) et paquets validés le 2027-01-01 ; les 28 modèles sont écrits, vérifiés en local, en PR.
-- **Prochaine action** : PR mergée → rouvrir un worktree, simuler, puis David crée les brouillons (`create-questions.ts
---dir <chemin absolu> --publier`, quatre dossiers) ; commiter les `id` ; migration de rangement ; relecture `/dev/modeles`.
-- **En attente de David** : rien.
+- **État** : 28 modèles sur main (PR 4973), créés en brouillon en prod par David le 2027-01-01, `id` dans les JSON ;
+  migration de rangement `20270101114909` (28 rangés et tagués), test vert, rouge quand elle est vidée.
+- **Prochaine action** : PR de rangement mergée → `db:migrate` (lister avant ce qui attend), vérifier en prod, adresses de
+  relecture `/dev/modeles` à David, publication lot par lot ; puis étape 4 du skill (fichier des objectifs).
+- **En attente de David** : rien avant la relecture. Lui demander d'assembler un programme dans O19a et O19b (non joués).
 - **Pièges** : la courbe (`7407f328`) et la résolution graphique (`8cb2cdfd`) servent aussi dans une série de 2de : ne pas
   les découper sur place. L'extraction de racines carrées est un prolongement du programme : pas d'objectif.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-racine-carree`, branche `feat/objectifs-3e-racine-carree`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-racine-carree`, branche `feat/objectifs-3e-racine-carree-ids`.
 
 Démarche : skill `/objectifs-chapitre`.
 
