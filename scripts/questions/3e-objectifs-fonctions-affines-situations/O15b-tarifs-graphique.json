@@ -63,7 +63,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Les deux droites se coupent au point $({{n}}\\,;{{eval:10*n}})$ : pour ${{n}}$ entrées, on paie ${{eval:10*n}}$ euros avec chaque tarif.",
+					"Les deux droites se coupent au point $({{n}}\\,;{{eval:10*n}})$ donc, pour ${{n}}$ entrées, on paie ${{eval:10*n}}$ euros avec chaque tarif.",
 					"Pour ${{k}}$ entrées, c'est la droite {{if:d>0|B|A}} qui est en dessous : le tarif {{if:d>0|B|A}} est le moins cher."
 				]
 			},
@@ -119,7 +119,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Les deux droites se coupent au point $({{n}}\\,;{{eval:5*n}})$ : pour ${{n}}$ entrées, on paie ${{eval:5*n}}$ euros avec chaque tarif.",
+					"Les deux droites se coupent au point $({{n}}\\,;{{eval:5*n}})$ donc, pour ${{n}}$ entrées, on paie ${{eval:5*n}}$ euros avec chaque tarif.",
 					"Pour ${{k}}$ entrées, c'est la droite {{if:d>0|B|A}} qui est en dessous : le tarif {{if:d>0|B|A}} est le moins cher."
 				]
 			},

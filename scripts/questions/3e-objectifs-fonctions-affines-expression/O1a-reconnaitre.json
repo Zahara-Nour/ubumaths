@@ -53,8 +53,8 @@
 			],
 			"correction": {
 				"steps": [
-					"${{b}}-{{a}}x$ s'écrit $ax+b$ avec $a=-{{a}}$ et $b={{b}}$ : la fonction est affine.",
-					"$\\dfrac{x}{ {{c}} }+{{d}}$ s'écrit $ax+b$ avec $a=\\dfrac{1}{ {{c}} }$ et $b={{d}}$ : la fonction est affine.",
+					"${{b}}-{{a}}x$ s'écrit $ax+b$ avec $a=-{{a}}$ et $b={{b}}$ donc la fonction est affine.",
+					"$\\dfrac{x}{ {{c}} }+{{d}}$ s'écrit $ax+b$ avec $a=\\dfrac{1}{ {{c}} }$ et $b={{d}}$ donc la fonction est affine.",
 					"Les deux autres ne sont pas affines : dans l'une, $x$ est au carré ; dans l'autre, on divise par $x$."
 				]
 			},
@@ -100,8 +100,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$-{{a}}x$ s'écrit $ax+b$ avec $a=-{{a}}$ et $b=0$ : la fonction est affine (et même linéaire).",
-					"La fonction qui donne toujours ${{b}}$ s'écrit $ax+b$ avec $a=0$ et $b={{b}}$ : elle est affine (et même constante).",
+					"$-{{a}}x$ s'écrit $ax+b$ avec $a=-{{a}}$ et $b=0$ donc la fonction est affine (et même linéaire).",
+					"La fonction qui donne toujours ${{b}}$ s'écrit $ax+b$ avec $a=0$ et $b={{b}}$ donc elle est affine (et même constante).",
 					"Les deux autres ne sont pas affines : dans l'une, $x$ est au carré ; dans l'autre, on divise par $x$."
 				]
 			},
@@ -127,7 +127,7 @@
 					"expression": "1..9"
 				}
 			],
-			"conditions": [],
+			"conditions": ["gcd(a,c) == 1", "gcd(d,c) == 1"],
 			"blanks": [
 				{
 					"expectedAnswer": "0;1",
@@ -147,8 +147,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$\\dfrac{ {{a}}x-{{d}} }{ {{c}} }$ s'écrit $ax+b$ avec $a=\\dfrac{ {{a}} }{ {{c}} }$ et $b=-\\dfrac{ {{d}} }{ {{c}} }$ : la fonction est affine.",
-					"${{b}}+x$ s'écrit $ax+b$ avec $a=1$ et $b={{b}}$ : la fonction est affine.",
+					"$\\dfrac{ {{a}}x-{{d}} }{ {{c}} }$ s'écrit $ax+b$ avec $a=\\dfrac{ {{a}} }{ {{c}} }$ et $b=-\\dfrac{ {{d}} }{ {{c}} }$ donc la fonction est affine.",
+					"${{b}}+x$ s'écrit $ax+b$ avec $a=1$ et $b={{b}}$ donc la fonction est affine.",
 					"Les deux autres ne sont pas affines : dans l'une, $x$ est au carré ; dans l'autre, on divise par $x$."
 				]
 			},
@@ -251,7 +251,7 @@
 				"a": "3",
 				"b": "5",
 				"c": "4",
-				"d": "2"
+				"d": "1"
 			},
 			"answers": ["0;1"],
 			"expected": {
@@ -265,7 +265,7 @@
 				"a": "3",
 				"b": "5",
 				"c": "4",
-				"d": "2"
+				"d": "1"
 			},
 			"answers": ["0;1;2"],
 			"expected": {
@@ -280,7 +280,7 @@
 				"a": "3",
 				"b": "5",
 				"c": "4",
-				"d": "2"
+				"d": "1"
 			},
 			"answers": ["0;1;3"],
 			"expected": {

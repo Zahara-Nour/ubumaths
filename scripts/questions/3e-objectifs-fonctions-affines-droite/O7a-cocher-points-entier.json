@@ -71,8 +71,8 @@
 			"correction": {
 				"steps": [
 					"On calcule l'image de chaque abscisse.",
-					"$f({{n}})={{a}}\\times({{n}}){{b;+}}={{eval:a*n+b}}$ et $f({{m}})={{a}}\\times{{m}}{{b;+}}={{eval:a*m+b}}$ : ces deux points sont sur la droite.",
-					"$f({{eval:a*n+b}})={{eval:a*(a*n+b)+b}}$, $f({{p}})={{eval:a*p+b}}$ et $f(0)={{b}}$ : les trois autres points n'y sont pas."
+					"$f({{n}})={{a}}\\times({{n}}){{b;+}}={{eval:a*n+b}}$ et $f({{m}})={{a}}\\times{{m}}{{b;+}}={{eval:a*m+b}}$ donc ces deux points sont sur la droite.",
+					"$f({{eval:a*n+b}})={{eval:a*(a*n+b)+b}}$, $f({{p}})={{eval:a*p+b}}$ et $f(0)={{b}}$ donc les trois autres points n'y sont pas."
 				]
 			},
 			"hint": "Un point est sur la droite si l'image de son abscisse est égale à son ordonnée."

@@ -19,19 +19,19 @@ V1 = [var('a', '2..9'), var('b', '2..9'), var('c', '2..9'), var('d', '1..9')]
 J1 = {'a': 3, 'b': 5, 'c': 4, 'd': 2}
 modele('O1a-reconnaitre', 'Cocher les fonctions affines : cas 1', 'Écritures directes, dans le désordre.', '3-044',
        [coches(Q1, [S % '{{b}}-{{a}}x', S % '\\dfrac{x}{ {{c}} }+{{d}}', S % '{{a}}x^2+{{d}}', S % '\\dfrac{ {{b}} }{x}+{{c}}'], (0, 1), {2: CARRE, 3: DIVISE}, V1,
-               ['${{b}}-{{a}}x$ s\'écrit $ax+b$ avec $a=-{{a}}$ et $b={{b}}$ : la fonction est affine.',
-                '$\\dfrac{x}{ {{c}} }+{{d}}$ s\'écrit $ax+b$ avec $a=\\dfrac{1}{ {{c}} }$ et $b={{d}}$ : la fonction est affine.',
+               ['${{b}}-{{a}}x$ s\'écrit $ax+b$ avec $a=-{{a}}$ et $b={{b}}$ donc la fonction est affine.',
+                '$\\dfrac{x}{ {{c}} }+{{d}}$ s\'écrit $ax+b$ avec $a=\\dfrac{1}{ {{c}} }$ et $b={{d}}$ donc la fonction est affine.',
                 'Les deux autres ne sont pas affines : dans l\'une, $x$ est au carré ; dans l\'autre, on divise par $x$.'], H1),
         coches(Q1, [S % '-{{a}}x', S % '{{b}}', S % '{{c}}-x^2', S % '\\dfrac{ {{d}} }{x}'], (0, 1), {2: CARRE, 3: DIVISE}, V1,
-               ['$-{{a}}x$ s\'écrit $ax+b$ avec $a=-{{a}}$ et $b=0$ : la fonction est affine (et même linéaire).',
-                'La fonction qui donne toujours ${{b}}$ s\'écrit $ax+b$ avec $a=0$ et $b={{b}}$ : elle est affine (et même constante).',
+               ['$-{{a}}x$ s\'écrit $ax+b$ avec $a=-{{a}}$ et $b=0$ donc la fonction est affine (et même linéaire).',
+                'La fonction qui donne toujours ${{b}}$ s\'écrit $ax+b$ avec $a=0$ et $b={{b}}$ donc elle est affine (et même constante).',
                 'Les deux autres ne sont pas affines : dans l\'une, $x$ est au carré ; dans l\'autre, on divise par $x$.'],
                'Dans $ax+b$, les nombres $a$ et $b$ peuvent être égaux à $0$.'),
         coches(Q1, [S % '\\dfrac{ {{a}}x-{{d}} }{ {{c}} }', S % '{{b}}+x', S % '\\dfrac{x^2}{ {{c}} }-{{d}}', S % '{{b}}-\\dfrac{ {{a}} }{x}'], (0, 1), {2: CARRE, 3: DIVISE}, V1,
-               ['$\\dfrac{ {{a}}x-{{d}} }{ {{c}} }$ s\'écrit $ax+b$ avec $a=\\dfrac{ {{a}} }{ {{c}} }$ et $b=-\\dfrac{ {{d}} }{ {{c}} }$ : la fonction est affine.',
-                '${{b}}+x$ s\'écrit $ax+b$ avec $a=1$ et $b={{b}}$ : la fonction est affine.',
-                'Les deux autres ne sont pas affines : dans l\'une, $x$ est au carré ; dans l\'autre, on divise par $x$.'], H1)],
-       [J1, J1, J1], delay=60)
+               ['$\\dfrac{ {{a}}x-{{d}} }{ {{c}} }$ s\'écrit $ax+b$ avec $a=\\dfrac{ {{a}} }{ {{c}} }$ et $b=-\\dfrac{ {{d}} }{ {{c}} }$ donc la fonction est affine.',
+                '${{b}}+x$ s\'écrit $ax+b$ avec $a=1$ et $b={{b}}$ donc la fonction est affine.',
+                'Les deux autres ne sont pas affines : dans l\'une, $x$ est au carré ; dans l\'autre, on divise par $x$.'], H1, ['gcd(a,c) == 1', 'gcd(d,c) == 1'])],
+       [J1, J1, {**J1, 'd': 1}], delay=60)
 
 H1B = 'Développe et réduis chaque expression : reste-t-il un terme en $x^2$ ?'
 RESTE = ('Terme en x² restant', 'Développe cette expression : le terme en $x^2$ ne disparaît pas.')
@@ -39,15 +39,15 @@ V1B = [var('a', '2..6'), var('b', '1..6'), var('c', '1..6'), var('m', '1..5'), v
 J1B = {'a': 3, 'b': 2, 'c': 4, 'm': 1, 'n': 5}
 modele('O1b-reconnaitre-developper', 'Cocher les fonctions affines : cas 2', 'Il faut développer pour le savoir.', '3-044',
        [coches(Q1, [S % '{{a}}(x-{{b}})', S % '(x+{{c}})^2-x^2', S % 'x(x-{{b}})', S % '(x+{{m}})(x+{{n}})'], (0, 1), {2: RESTE, 3: RESTE}, V1B,
-               ['${{a}}(x-{{b}})={{a}}x-{{eval:a*b}}$ : la fonction est affine.',
-                '$(x+{{c}})^2-x^2=x^2+{{eval:2*c}}x+{{eval:c*c}}-x^2={{eval:2*c}}x+{{eval:c*c}}$ : la fonction est affine.',
-                '$x(x-{{b}})=x^2-{{b}}x$ : il reste un terme en $x^2$, la fonction n\'est pas affine.',
-                '$(x+{{m}})(x+{{n}})=x^2+{{eval:m+n}}x+{{eval:m*n}}$ : il reste un terme en $x^2$, la fonction n\'est pas affine.'], H1B),
+               ['${{a}}(x-{{b}})={{a}}x-{{eval:a*b}}$ donc la fonction est affine.',
+                '$(x+{{c}})^2=x^2+{{eval:2*c}}x+{{eval:c*c}}$ donc, en enlevant $x^2$, il reste ${{eval:2*c}}x+{{eval:c*c}}$ et la fonction est affine.',
+                '$x(x-{{b}})=x^2-{{b}}x$ donc il reste un terme en $x^2$, la fonction n\'est pas affine.',
+                '$(x+{{m}})(x+{{n}})=x^2+{{eval:m+n}}x+{{eval:m*n}}$ donc il reste un terme en $x^2$, la fonction n\'est pas affine.'], H1B, ['m != n']),
         coches(Q1, [S % '{{c}}-{{a}}(x+{{b}})', S % 'x(x+{{a}})-x^2', S % '(x-{{m}})^2', S % 'x({{a}}-x)'], (0, 1), {2: RESTE, 3: RESTE}, V1B,
-               ['${{c}}-{{a}}(x+{{b}})={{c}}-{{a}}x-{{eval:a*b}}=-{{a}}x{{eval:c-a*b;+}}$ : la fonction est affine.',
-                '$x(x+{{a}})-x^2=x^2+{{a}}x-x^2={{a}}x$ : la fonction est affine.',
-                '$(x-{{m}})^2=x^2-{{eval:2*m}}x+{{eval:m*m}}$ : il reste un terme en $x^2$, la fonction n\'est pas affine.',
-                '$x({{a}}-x)={{a}}x-x^2$ : il reste un terme en $x^2$, la fonction n\'est pas affine.'], H1B, ['c != a*b'])],
+               ['${{c}}-{{a}}(x+{{b}})={{c}}-{{a}}x-{{eval:a*b}}=-{{a}}x{{eval:c-a*b;+}}$ donc la fonction est affine.',
+                '$x(x+{{a}})-x^2=x^2+{{a}}x-x^2={{a}}x$ donc la fonction est affine.',
+                '$(x-{{m}})^2=x^2-{{eval:2*m}}x+{{eval:m*m}}$ donc il reste un terme en $x^2$, la fonction n\'est pas affine.',
+                '$x({{a}}-x)={{a}}x-x^2$ donc il reste un terme en $x^2$, la fonction n\'est pas affine.'], H1B, ['c != a*b'])],
        [J1B, J1B], delay=90)
 
 # --- O2 : coefficient directeur et ordonnée à l'origine -----------------------------------------------------------
@@ -79,11 +79,11 @@ CONSTANTE = 'Nombre seul', 'Ce nombre ne multiplie pas $x$ : c\'est l\'ordonnée
 H2B = 'Écris la formule en entier, sous la forme $ax+b$ : quel nombre manque, et combien vaut-il ?'
 modele('O2b-coefficients-nuls', 'Donner le coefficient directeur et l\'ordonnée à l\'origine : cas 2', 'L\'un des deux nombres est nul.', '3-044',
        [coefs('{{k}}x', '{{k}}', [('0', ('Zéro mal placé', 'C\'est l\'ordonnée à l\'origine qui est nulle : ici, $x$ est multiplié par un nombre.'))], '0', [('{{k}}', ECHB), ('1', ABSENT)], [var('k', '2..9;±')],
-              ['On écrit la formule en entier : $f(x)={{k}}x+0$.', 'Le coefficient directeur est $a={{k}}$ et l\'ordonnée à l\'origine est $b=0$ : la fonction est linéaire.'], H2B),
+              ['Aucun nombre n\'est ajouté au produit ${{k}}x$ donc l\'ordonnée à l\'origine est nulle.', 'Le coefficient directeur est $a={{k}}$ et l\'ordonnée à l\'origine est $b=0$ donc la fonction est linéaire.'], H2B),
         coefs('{{b}}', '0', [('{{b}}', CONSTANTE), ('1', ('x absent', 'Il n\'y a pas de $x$ dans la formule : il est multiplié par $0$, pas par $1$.'))], '{{b}}', [('0', ('Zéro mal placé', 'C\'est le coefficient directeur qui est nul : ici, le nombre écrit est l\'ordonnée à l\'origine.'))], [var('b', '2..9;±')],
-              ['On écrit la formule en entier : $f(x)=0\\times x{{b;+}}$.', 'Le coefficient directeur est $a=0$ et l\'ordonnée à l\'origine est $b={{b}}$ : la fonction est constante.'], H2B),
+              ['On écrit la formule en entier : $f(x)=0\\times x{{b;+}}$.', 'Le coefficient directeur est $a=0$ et l\'ordonnée à l\'origine est $b={{b}}$ donc la fonction est constante.'], H2B),
         coefs('\\dfrac{x}{ {{c}} }', '\\frac{1}{ {{c}} }', [('{{c}}', ('Division oubliée', 'Ici, $x$ est divisé par ce nombre, pas multiplié.'))], '0', [('{{c}}', ABSENT), ('1', ABSENT)], [var('c', '2|4|5')],
-              ['On écrit la formule en entier : $f(x)=\\dfrac{1}{ {{c}} }x+0$.', 'Le coefficient directeur est $a=\\dfrac{1}{ {{c}} }$ et l\'ordonnée à l\'origine est $b=0$ : la fonction est linéaire.'], H2B, decimal=True)],
+              ['Diviser par ${{c}}$ revient à multiplier par $\\dfrac{1}{ {{c}} }$ et aucun nombre n\'est ajouté.', 'Le coefficient directeur est $a=\\dfrac{1}{ {{c}} }$ et l\'ordonnée à l\'origine est $b=0$ donc la fonction est linéaire.'], H2B, decimal=True)],
        [{'k': -3}, {'b': 7}, {'c': 5}], noeud=COEF, delay=45)
 
 H2C = 'Développe et réduis d\'abord, pour obtenir une écriture de la forme $ax+b$.'
@@ -141,7 +141,7 @@ modele('O4a-antecedent-fraction', 'Calculer un antécédent par une fonction aff
 A5, B5 = '$f$ est une fonction affine telle que $f(0)={{b}}$ et $f({{n}})={{y}}$.', '$f$ est une fonction affine telle que $f({{n}})={{y}}$ et $f(0)={{b}}$.'
 H5 = 'L\'image de $0$ donne directement l\'un des deux nombres. Ensuite, de $0$ à ${{n}}$, de combien l\'image change-t-elle ?'
 V5 = [var('a', '2..5;±'), var('b', '1..9;±'), var('n', '2..5'), var('y', 'eval:a*n+b')]
-E5 = ['$f(0)={{b}}$ : l\'ordonnée à l\'origine est $b={{b}}$.', 'Quand $x$ augmente de ${{n}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:a*n}}$.', 'Le coefficient directeur est $a=\\dfrac{ {{eval:a*n}} }{ {{n}} }={{a}}$.']
+E5 = ['L\'ordonnée à l\'origine est l\'image de $0$ donc $b={{b}}$.', 'Quand $x$ augmente de ${{n}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:a*n}}$.', 'Le coefficient directeur est $a=\\dfrac{ {{eval:a*n}} }{ {{n}} }={{a}}$.']
 C5 = ['y != 0'] + differents('a', 'b', 'a*n', 'y')
 modele('O5a-deux-images-guide', 'Trouver une fonction affine avec f(0) et une autre image, étape par étape', 'Ordonnée à l\'origine, puis coefficient directeur.', '3-066',
        [variation(enonce + '\n\nSon ordonnée à l\'origine est $b=?$.\n\nSon coefficient directeur est $a=?$.', V5,
@@ -168,7 +168,7 @@ def fraction5(enonce, signe):
     return variation(enonce.replace('{{n}}', '{{q}}') + '\n\n$f(x)=?$', [{**v, 'expression': v['expression'].replace('%s', s)} for v in V5C],
                      [expression(g, [err(s + '\\frac{ {{q}} }{ {{k}} }x{{b;+}}', 'Fraction renversée', 'Divise la différence des images par la différence des nombres de départ, pas l\'inverse.'),
                                      err('{{eval:%sk}}x{{b;+}}' % s, 'Division oubliée', 'Tu as trouvé la différence des images : il reste à la diviser par ${{q}}$.')])],
-                     ['$f(0)={{b}}$ : l\'ordonnée à l\'origine est $b={{b}}$.', 'Quand $x$ augmente de ${{q}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:%sk}}$.' % s,
+                     ['L\'ordonnée à l\'origine est l\'image de $0$ donc $b={{b}}$.', 'Quand $x$ augmente de ${{q}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:%sk}}$.' % s,
                       'Le coefficient directeur est $a=%s\\dfrac{ {{k}} }{ {{q}} }$.' % s, 'Donc $f(x)=%s\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}$.' % s], H5.replace('{{n}}', '{{q}}'), ['k > 1', 'gcd(k,q) == 1', 'y != 0'])
 
 

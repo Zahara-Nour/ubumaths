@@ -33,7 +33,7 @@
 					"expression": "eval:r*n+p"
 				}
 			],
-			"conditions": [],
+			"conditions": ["r != n"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{n}}",

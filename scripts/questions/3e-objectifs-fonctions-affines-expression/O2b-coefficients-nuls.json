@@ -51,8 +51,8 @@
 			],
 			"correction": {
 				"steps": [
-					"On écrit la formule en entier : $f(x)={{k}}x+0$.",
-					"Le coefficient directeur est $a={{k}}$ et l'ordonnée à l'origine est $b=0$ : la fonction est linéaire."
+					"Aucun nombre n'est ajouté au produit ${{k}}x$ donc l'ordonnée à l'origine est nulle.",
+					"Le coefficient directeur est $a={{k}}$ et l'ordonnée à l'origine est $b=0$ donc la fonction est linéaire."
 				]
 			},
 			"hint": "Écris la formule en entier, sous la forme $ax+b$ : quel nombre manque, et combien vaut-il ?"
@@ -96,7 +96,7 @@
 			"correction": {
 				"steps": [
 					"On écrit la formule en entier : $f(x)=0\\times x{{b;+}}$.",
-					"Le coefficient directeur est $a=0$ et l'ordonnée à l'origine est $b={{b}}$ : la fonction est constante."
+					"Le coefficient directeur est $a=0$ et l'ordonnée à l'origine est $b={{b}}$ donc la fonction est constante."
 				]
 			},
 			"hint": "Écris la formule en entier, sous la forme $ax+b$ : quel nombre manque, et combien vaut-il ?"
@@ -141,8 +141,8 @@
 			],
 			"correction": {
 				"steps": [
-					"On écrit la formule en entier : $f(x)=\\dfrac{1}{ {{c}} }x+0$.",
-					"Le coefficient directeur est $a=\\dfrac{1}{ {{c}} }$ et l'ordonnée à l'origine est $b=0$ : la fonction est linéaire."
+					"Diviser par ${{c}}$ revient à multiplier par $\\dfrac{1}{ {{c}} }$ et aucun nombre n'est ajouté.",
+					"Le coefficient directeur est $a=\\dfrac{1}{ {{c}} }$ et l'ordonnée à l'origine est $b=0$ donc la fonction est linéaire."
 				]
 			},
 			"hint": "Écris la formule en entier, sous la forme $ax+b$ : quel nombre manque, et combien vaut-il ?"

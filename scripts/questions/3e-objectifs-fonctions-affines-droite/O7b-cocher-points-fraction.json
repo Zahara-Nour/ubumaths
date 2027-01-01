@@ -66,7 +66,7 @@
 			"correction": {
 				"steps": [
 					"On calcule l'image de chaque abscisse.",
-					"$f({{q}})={{eval:k}}{{b;+}}={{eval:k+b}}$ et $f({{eval:-q*t}})={{eval:-(k*t)}}{{b;+}}={{eval:-(k*t)+b}}$ : ces deux points sont sur la droite.",
+					"$f({{q}})={{eval:k}}{{b;+}}={{eval:k+b}}$ et $f({{eval:-q*t}})={{eval:-(k*t)}}{{b;+}}={{eval:-(k*t)+b}}$ donc ces deux points sont sur la droite.",
 					"Les trois autres points n'y sont pas : l'image de leur abscisse n'est pas égale à leur ordonnée."
 				]
 			},
@@ -125,7 +125,7 @@
 			"correction": {
 				"steps": [
 					"On calcule l'image de chaque abscisse.",
-					"$f({{q}})={{eval:-k}}{{b;+}}={{eval:-k+b}}$ et $f({{eval:-q*t}})={{eval:-(-k*t)}}{{b;+}}={{eval:-(-k*t)+b}}$ : ces deux points sont sur la droite.",
+					"$f({{q}})={{eval:-k}}{{b;+}}={{eval:-k+b}}$ et $f({{eval:-q*t}})={{eval:-(-k*t)}}{{b;+}}={{eval:-(-k*t)+b}}$ donc ces deux points sont sur la droite.",
 					"Les trois autres points n'y sont pas : l'image de leur abscisse n'est pas égale à leur ordonnée."
 				]
 			},

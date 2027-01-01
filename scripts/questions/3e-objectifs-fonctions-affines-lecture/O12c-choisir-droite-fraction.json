@@ -58,8 +58,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f(0)={{b}}$ : la droite passe par le point $(0\\,;{{b}})$, sur l'axe des ordonnées.",
-					"$f({{q}})={{eval:k}}{{b;+}}={{eval:k+b}}$ : elle passe aussi par le point $({{q}}\\,;{{eval:k+b}})$.",
+					"$f(0)={{b}}$ donc la droite passe par le point $(0\\,;{{b}})$, sur l'axe des ordonnées.",
+					"$f({{q}})={{eval:k}}{{b;+}}={{eval:k+b}}$ donc elle passe aussi par le point $({{q}}\\,;{{eval:k+b}})$.",
 					"C'est la droite $d_{{eval:p+1}}$."
 				]
 			},
@@ -110,8 +110,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f(0)={{b}}$ : la droite passe par le point $(0\\,;{{b}})$, sur l'axe des ordonnées.",
-					"$f({{q}})={{eval:-k}}{{b;+}}={{eval:-k+b}}$ : elle passe aussi par le point $({{q}}\\,;{{eval:-k+b}})$.",
+					"$f(0)={{b}}$ donc la droite passe par le point $(0\\,;{{b}})$, sur l'axe des ordonnées.",
+					"$f({{q}})={{eval:-k}}{{b;+}}={{eval:-k+b}}$ donc elle passe aussi par le point $({{q}}\\,;{{eval:-k+b}})$.",
 					"C'est la droite $d_{{eval:p+1}}$."
 				]
 			},

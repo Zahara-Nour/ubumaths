@@ -53,9 +53,9 @@
 			],
 			"correction": {
 				"steps": [
-					"La droite coupe l'axe des ordonnées en $A(0\\,;{{b}})$ : l'ordonnée à l'origine est ${{b}}$.",
+					"La droite coupe l'axe des ordonnées en $A(0\\,;{{b}})$ donc l'ordonnée à l'origine est ${{b}}$.",
 					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{b}}), B(1 ; {{eval:(a)+b}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
-					"Quand on avance de $1$, on {{if:a>0|monte|descend}} de ${{eval:abs(a)}}$ : le coefficient directeur est ${{a}}$.",
+					"Quand on avance de $1$, on {{if:a>0|monte|descend}} de ${{eval:abs(a)}}$ donc le coefficient directeur est ${{a}}$.",
 					"Donc $f(x)={{a}}x{{b;+}}$."
 				]
 			},
@@ -92,9 +92,9 @@
 			],
 			"correction": {
 				"steps": [
-					"La droite coupe l'axe des ordonnées en $A(0\\,;{{b}})$ : l'ordonnée à l'origine est ${{b}}$.",
+					"La droite coupe l'axe des ordonnées en $A(0\\,;{{b}})$ donc l'ordonnée à l'origine est ${{b}}$.",
 					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = (1)*x+({{b}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{b}}), B(1 ; {{eval:(1)+b}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
-					"Quand on avance de $1$, on {{if:1>0|monte|descend}} de ${{eval:abs(1)}}$ : le coefficient directeur est $1$.",
+					"Quand on avance de $1$, on {{if:1>0|monte|descend}} de ${{eval:abs(1)}}$ donc le coefficient directeur est $1$.",
 					"Donc $f(x)=x{{b;+}}$."
 				]
 			},
@@ -131,9 +131,9 @@
 			],
 			"correction": {
 				"steps": [
-					"La droite coupe l'axe des ordonnées en $A(0\\,;{{b}})$ : l'ordonnée à l'origine est ${{b}}$.",
+					"La droite coupe l'axe des ordonnées en $A(0\\,;{{b}})$ donc l'ordonnée à l'origine est ${{b}}$.",
 					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = (-1)*x+({{b}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{b}}), B(1 ; {{eval:(-1)+b}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
-					"Quand on avance de $1$, on {{if:-1>0|monte|descend}} de ${{eval:abs(-1)}}$ : le coefficient directeur est $-1$.",
+					"Quand on avance de $1$, on {{if:-1>0|monte|descend}} de ${{eval:abs(-1)}}$ donc le coefficient directeur est $-1$.",
 					"Donc $f(x)=-x{{b;+}}$."
 				]
 			},

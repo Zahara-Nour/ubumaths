@@ -47,7 +47,7 @@
 				"steps": [
 					"On part de $A(0\\,;{{eval:10*u}})$ et on avance d'un carreau, soit $1$ en abscisse.",
 					"```courbe\nx: -6 ; 6\ny: -60 ; 60\ngrille: 1 ; 10\nf(x) = ({{eval:10*j;d}})*x+({{eval:10*u}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{eval:10*u}}), B(1 ; {{eval:10*u+10*j}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
-					"On arrive en $B(1\\,;{{eval:10*u+10*j}})$ : on {{if:j>0|monte|descend}} de ${{eval:abs(10*j)}}$.",
+					"On arrive en $B(1\\,;{{eval:10*u+10*j}})$ et on {{if:j>0|monte|descend}} de ${{eval:abs(10*j)}}$ sur l'axe des ordonnées.",
 					"Donc $a={{eval:10*j}}$."
 				]
 			},
@@ -88,7 +88,7 @@
 				"steps": [
 					"On part de $A(0\\,;{{eval:1*u}})$ et on avance d'un carreau, soit $2$ en abscisse.",
 					"```courbe\nx: -12 ; 12\ny: -6 ; 6\ngrille: 2 ; 1\nf(x) = ({{eval:j/2;d}})*x+({{eval:1*u}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{eval:1*u}}), B(2 ; {{eval:1*u+1*j}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
-					"On arrive en $B(2\\,;{{eval:1*u+1*j}})$ : on {{if:j>0|monte|descend}} de ${{eval:abs(1*j)}}$.",
+					"On arrive en $B(2\\,;{{eval:1*u+1*j}})$ et on {{if:j>0|monte|descend}} de ${{eval:abs(1*j)}}$ sur l'axe des ordonnées.",
 					"Donc $a=\\dfrac{ {{eval:1*j}} }{ 2 }={{eval:j/2}}$."
 				]
 			},
@@ -133,7 +133,7 @@
 				"steps": [
 					"On part de $A(0\\,;{{eval:10*u}})$ et on avance d'un carreau, soit $5$ en abscisse.",
 					"```courbe\nx: -30 ; 30\ny: -60 ; 60\ngrille: 5 ; 10\nf(x) = ({{eval:2*j;d}})*x+({{eval:10*u}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{eval:10*u}}), B(5 ; {{eval:10*u+10*j}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
-					"On arrive en $B(5\\,;{{eval:10*u+10*j}})$ : on {{if:j>0|monte|descend}} de ${{eval:abs(10*j)}}$.",
+					"On arrive en $B(5\\,;{{eval:10*u+10*j}})$ et on {{if:j>0|monte|descend}} de ${{eval:abs(10*j)}}$ sur l'axe des ordonnées.",
 					"Donc $a=\\dfrac{ {{eval:10*j}} }{ 5 }={{eval:2*j}}$."
 				]
 			},

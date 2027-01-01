@@ -40,8 +40,8 @@ modele('O7a-cocher-points-entier', 'Cocher les points de la droite d\'une foncti
        [coches(Q7 % '{{a}}x{{b;+}}', [P % ('{{n}}', '{{eval:a*n+b}}'), P % ('{{m}}', '{{eval:a*m+b}}'), P % ('{{eval:a*n+b}}', '{{n}}'), P % ('{{p}}', '{{eval:-a*p+b}}'), P % ('0', '{{a}}')], (0, 1),
                {2: INV, 3: ('Signe du produit', VERIF + ' Attention au signe du produit.'), 4: ('Nombres échangés', 'L\'image de $0$ est l\'ordonnée à l\'origine, pas le coefficient directeur.')},
                [var('a', '2..4;±'), var('b', '1..6;±'), var('n', '-4..-1'), var('m', '1..4'), var('p', '-5..-1')],
-               ['On calcule l\'image de chaque abscisse.', '$f({{n}})={{a}}\\times({{n}}){{b;+}}={{eval:a*n+b}}$ et $f({{m}})={{a}}\\times{{m}}{{b;+}}={{eval:a*m+b}}$ : ces deux points sont sur la droite.',
-                '$f({{eval:a*n+b}})={{eval:a*(a*n+b)+b}}$, $f({{p}})={{eval:a*p+b}}$ et $f(0)={{b}}$ : les trois autres points n\'y sont pas.'], H7,
+               ['On calcule l\'image de chaque abscisse.', '$f({{n}})={{a}}\\times({{n}}){{b;+}}={{eval:a*n+b}}$ et $f({{m}})={{a}}\\times{{m}}{{b;+}}={{eval:a*m+b}}$ donc ces deux points sont sur la droite.',
+                '$f({{eval:a*n+b}})={{eval:a*(a*n+b)+b}}$, $f({{p}})={{eval:a*p+b}}$ et $f(0)={{b}}$ donc les trois autres points n\'y sont pas.'], H7,
                ['a != b', 'p != n', 'a*n+b != 0', 'a*n+b != n', 'a*(a*n+b)+b != n', 'a*n+b != p', 'a*n+b != m'])],
        [{'a': 2, 'b': 3, 'n': -1, 'm': 2, 'p': -3}], delay=75)
 
@@ -52,7 +52,7 @@ def points_fraction(signe):
     return coches(Q7 % f, [P % ('{{q}}', '{{eval:%sk+b}}' % s), P % ('{{eval:-q*t}}', '{{eval:-(%sk*t)+b}}' % s), P % ('{{k}}', '{{eval:%sq+b}}' % s), P % ('1', '{{eval:%sk+b}}' % s), P % ('{{eval:%sk+b}}' % s, '{{q}}')], (0, 1),
                   {2: ('Fraction renversée', VERIF + ' Attention à ne pas renverser la fraction.'), 3: ('Dénominateur oublié', VERIF + ' N\'oublie pas de diviser par le dénominateur.'), 4: INV},
                   [var('q', '2..5'), var('k', '2..5'), var('b', '1..6;±'), var('t', '1..2')],
-                  ['On calcule l\'image de chaque abscisse.', '$f({{q}})={{eval:%sk}}{{b;+}}={{eval:%sk+b}}$ et $f({{eval:-q*t}})={{eval:-(%sk*t)}}{{b;+}}={{eval:-(%sk*t)+b}}$ : ces deux points sont sur la droite.' % (s, s, s, s),
+                  ['On calcule l\'image de chaque abscisse.', '$f({{q}})={{eval:%sk}}{{b;+}}={{eval:%sk+b}}$ et $f({{eval:-q*t}})={{eval:-(%sk*t)}}{{b;+}}={{eval:-(%sk*t)+b}}$ donc ces deux points sont sur la droite.' % (s, s, s, s),
                    'Les trois autres points n\'y sont pas : l\'image de leur abscisse n\'est pas égale à leur ordonnée.'], H7,
                   ['gcd(k,q) == 1', f'{s}k+b != q', f'{s}k+b != 1', f'{s}k*({s}k+b)+b*q != q*q', f'{s}k+b != k', f'{s}k+b != -q*t'])
 
@@ -67,7 +67,7 @@ REPERE = 'x: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\n'
 def horizontale(valeurs):
     return variation('La fonction $f$ est définie par $f(x)={{b}}$ pour tout nombre $x$.\n\nTrace la droite qui la représente : place deux de ses points.\n\n```courbe\n' + REPERE
                      + 'tracer: y = {{b}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```', [var('b', valeurs)], [],
-                     ['Tous les nombres ont la même image, ${{b}}$ : par exemple $f(0)={{b}}$ et $f(2)={{b}}$.', 'On place $A(0\\,;{{b}})$ et $B(2\\,;{{b}})$ : la droite est horizontale.',
+                     ['Tous les nombres ont la même image. Par exemple, $f(0)={{b}}$ et $f(2)={{b}}$.', 'On place $A(0\\,;{{b}})$ et $B(2\\,;{{b}})$ donc la droite est horizontale.',
                       droite('0', '{{b}}', points='A(0 ; {{b}}), B(2 ; {{b}})', description='Droite horizontale représentant f et deux de ses points, A et B.')],
                      'Calcule l\'image de deux nombres, par exemple $0$ et $2$.')
 

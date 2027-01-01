@@ -64,7 +64,7 @@
 				"steps": [
 					"Pour $x$ entrées, on paie ${{a}}x$ euros avec le tarif A et ${{c}}x+{{b}}$ euros avec le tarif B.",
 					"${{a}}x={{c}}x+{{b}}$ donne ${{w}}x={{b}}$.",
-					"$x=\\dfrac{ {{b}} }{ {{w}} }={{n}}$ : pour ${{n}}$ entrées, on paie ${{eval:a*n}}$ euros avec chaque tarif."
+					"$x=\\dfrac{ {{b}} }{ {{w}} }={{n}}$ donc, pour ${{n}}$ entrées, on paie ${{eval:a*n}}$ euros avec chaque tarif."
 				]
 			},
 			"hint": "Note $x$ le nombre d'entrées et écris les deux prix en fonction de $x$. À quelle condition sont-ils égaux ?"
@@ -124,7 +124,7 @@
 				"steps": [
 					"Pour $x$ entrées, on paie ${{a}}x+{{p}}$ euros avec le tarif A et ${{c}}x+{{b}}$ euros avec le tarif B.",
 					"${{a}}x+{{p}}={{c}}x+{{b}}$ donne ${{w}}x={{b}}-{{p}}={{eval:w*n}}$.",
-					"$x=\\dfrac{ {{eval:w*n}} }{ {{w}} }={{n}}$ : pour ${{n}}$ entrées, on paie ${{eval:a*n+p}}$ euros avec chaque tarif."
+					"$x=\\dfrac{ {{eval:w*n}} }{ {{w}} }={{n}}$ donc, pour ${{n}}$ entrées, on paie ${{eval:a*n+p}}$ euros avec chaque tarif."
 				]
 			},
 			"hint": "Note $x$ le nombre d'entrées et écris les deux prix en fonction de $x$. À quelle condition sont-ils égaux ?"

@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f(0)={{b}}$ : l'ordonnée à l'origine est $b={{b}}$.",
+					"L'ordonnée à l'origine est l'image de $0$ donc $b={{b}}$.",
 					"Quand $x$ augmente de ${{q}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:k}}$.",
 					"Le coefficient directeur est $a=\\dfrac{ {{k}} }{ {{q}} }$.",
 					"Donc $f(x)=\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}$."
@@ -112,7 +112,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f(0)={{b}}$ : l'ordonnée à l'origine est $b={{b}}$.",
+					"L'ordonnée à l'origine est l'image de $0$ donc $b={{b}}$.",
 					"Quand $x$ augmente de ${{q}}$, $f(x)$ passe de ${{b}}$ à ${{y}}$ : la différence est ${{y}}-{{eval:b;()}}={{eval:-k}}$.",
 					"Le coefficient directeur est $a=-\\dfrac{ {{k}} }{ {{q}} }$.",
 					"Donc $f(x)=-\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}$."

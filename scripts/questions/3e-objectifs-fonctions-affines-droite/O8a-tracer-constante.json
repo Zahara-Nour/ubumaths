@@ -24,8 +24,8 @@
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"Tous les nombres ont la même image, ${{b}}$ : par exemple $f(0)={{b}}$ et $f(2)={{b}}$.",
-					"On place $A(0\\,;{{b}})$ et $B(2\\,;{{b}})$ : la droite est horizontale.",
+					"Tous les nombres ont la même image. Par exemple, $f(0)={{b}}$ et $f(2)={{b}}$.",
+					"On place $A(0\\,;{{b}})$ et $B(2\\,;{{b}})$ donc la droite est horizontale.",
 					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = 0*x+({{b}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{b}}), B(2 ; {{b}})\ntaille: moyenne\ndescription: Droite horizontale représentant f et deux de ses points, A et B.\n```"
 				]
 			},
@@ -42,8 +42,8 @@
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"Tous les nombres ont la même image, ${{b}}$ : par exemple $f(0)={{b}}$ et $f(2)={{b}}$.",
-					"On place $A(0\\,;{{b}})$ et $B(2\\,;{{b}})$ : la droite est horizontale.",
+					"Tous les nombres ont la même image. Par exemple, $f(0)={{b}}$ et $f(2)={{b}}$.",
+					"On place $A(0\\,;{{b}})$ et $B(2\\,;{{b}})$ donc la droite est horizontale.",
 					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = 0*x+({{b}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{b}}), B(2 ; {{b}})\ntaille: moyenne\ndescription: Droite horizontale représentant f et deux de ses points, A et B.\n```"
 				]
 			},

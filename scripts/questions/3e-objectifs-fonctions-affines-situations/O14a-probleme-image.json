@@ -29,7 +29,7 @@
 					"expression": "4..15"
 				}
 			],
-			"conditions": [],
+			"conditions": ["r != n"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:r*n+p}}",
