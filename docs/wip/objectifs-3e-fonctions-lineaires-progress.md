@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2027-01-01._
 
-- **État** : chapitre relevé en prod, liste de 18 objectifs validée par David (2027-01-01) ; paquets des groupes 1, 2 et 3 validés, groupe 4 (le dernier) proposé.
-- **Prochaine action** : groupe 4 validé → le noter, puis écrire les modèles à créer (étape 3), un dossier par groupe.
-- **En attente de David** : la validation des paquets du groupe 4.
+- **État** : chapitre relevé en prod, liste de 18 objectifs validée par David (2027-01-01) ; paquets des quatre groupes validés (2027-01-01) ; 29 modèles à écrire.
+- **Prochaine action** : écrire les 29 modèles (étape 3), un dossier par groupe : `scripts/questions/3-objectifs-fonctions-lineaires-<groupe>/`.
+- **En attente de David** : rien pour l'instant (la relecture viendra après les brouillons).
 - **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
   (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires`.
@@ -122,7 +122,7 @@ chapitre `3e-equations` (série « Graphiquement · Applications »), pris par u
 
 `19889310` mêle le choix de l'égalité et un calcul d'ordonnée : E seulement. `45247528` (prix et distance) reste écarté.
 
-### Augmentations et diminutions en pourcentage — proposé le 2027-01-01, à valider
+### Augmentations et diminutions en pourcentage — validé par David (2027-01-01), reprise des modèles de 2de et de 4e comprise
 
 | Objectif | Modèle                                                                                | Paquets | État    |
 | -------- | ------------------------------------------------------------------------------------- | ------- | ------- |
