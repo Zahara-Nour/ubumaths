@@ -12,13 +12,14 @@ _Mis à jour le 2027-01-01._
 
 - **État** : relevé en prod fait ; liste de 17 objectifs et paquets des 5 groupes validés par David le 2027-01-01.
 - **Écrit** : les 23 modèles neufs, mergés (#4984), en brouillon en prod depuis le 2027-01-01 (`id` dans les JSON).
-- **Prochaine action** : migration de rangement `20270101125739` mergée et appliquée → relecture dans `/dev/modeles`, puis
-  simulation de `publier-lot.ts` sur les cinq dossiers.
-- **En attente de David** : relire les 23 modèles, une fois la migration appliquée.
+- **Rangés** : migration `20270101125739` mergée (#4991) et appliquée en prod, vérifiée en base.
+- **Prochaine action** : verdicts de David lus en base (`question_template_reviews`), corrections, puis simulation de
+  `publier-lot.ts` sur les cinq dossiers ; ensuite étape 4 (fichier des objectifs).
+- **En attente de David** : relire les 23 modèles (adresses en bas de ce journal).
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-equations`, branche `feat/objectifs-3e-equations-brouillons`.
+- **Worktree** : aucun (retiré au merge de #4991) ; en rouvrir un `../ubumaths-wt-objectifs-3e-equations`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
@@ -165,3 +166,10 @@ chapitre).
   23 (la droite graduée par `droite.ts`). Pas joués : O17a et O17b (blocs à assembler), jugés par leurs specs seulement.
 - Inéquations à borne fractionnaire : dénominateurs 3, 6, 7, 9 seulement, le juge refuse « x < 1,5 » pour 3/2.
 - Hors du lot : au verso d'une flash-card, le bas d'une fraction est rogné (inscrit au registre des écarts).
+
+Adresses de relecture (brouillons de 3e) :
+
+- équations du premier degré et problèmes, 8 modèles : `https://www.chiph.re/dev/modeles?noeud=3~f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7&statut=draft`
+- produit nul, 2 modèles : `https://www.chiph.re/dev/modeles?noeud=3~17987933-6e37-44f1-9b8b-05941722f52b&statut=draft`
+- inéquations, 7 modèles : `https://www.chiph.re/dev/modeles?noeud=3~eab18112-d59d-4eec-9454-c9aec7404615&statut=draft`
+- conditions composées, 6 modèles : `https://www.chiph.re/dev/modeles?noeud=3~195147df-81b9-4bc6-8470-6ebc4ad72174&statut=draft`
