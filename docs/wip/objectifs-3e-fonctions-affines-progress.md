@@ -8,12 +8,13 @@ status: en cours, modèles écrits, brouillons à créer en prod
 
 ## Reprendre ici
 
-- **État** : liste et paquets validés ; 25 modèles neufs créés en brouillon en prod (2027-01-01), `id` dans les JSON ; migrations de
-  rangement (`20270101114850`) et des 3 coups de pouce (`20270101114854`) écrites et testées, dans la PR de la branche.
-- **Prochaine action** : PR mergée → `db:migrate`, puis relecture dans `/dev/modeles`, publication (`publier-lot.ts`), étape 4.
-- **En attente de David** : rien avant la relecture.
+- **État** : 25 modèles neufs rangés en prod, encore en brouillon ; 3 coups de pouce en place (#4979, migrations appliquées le
+  2027-01-01). Simulation de publication verte sur les quatre dossiers.
+- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger, puis publication et étape 4 (fichier d'objectifs).
+- **En attente de David** : relire `https://www.chiph.re/dev/modeles?noeud=3~01303d39-dbe9-4183-b3bf-ed703598aec1&statut=draft`
+  (26 brouillons ; « Relier une droite à sa fonction affine », du 2026-11-14, n'est pas du lot), puis publier.
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines-objectifs`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
