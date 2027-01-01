@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "3-025"
+	},
+	"title": "Prouver avec des vecteurs : un parallélogramme",
+	"description": "Deux égalités à enchaîner ; aussi des longueurs, qui ne prouvent rien.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que :\n\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$, ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ et ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ ne sont pas alignés\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }$\n- $\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}} }$\n\nQue peut-on prouver ?\n\n```choix\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}$ est un parallélogramme\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est un parallélogramme\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}$ est un parallélogramme\n- on ne peut prouver aucune de ces trois phrases\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais ordre des sommets",
+							"message": "Regarde l'ordre des lettres : ce quadrilatère serait croisé."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais ordre des sommets",
+							"message": "Dans ce quadrilatère, les deux vecteurs égaux ne sont pas sur des côtés opposés."
+						},
+						{
+							"answer": "3",
+							"label": "On peut prouver",
+							"message": "Deux vecteurs égaux à un même troisième sont égaux entre eux : que peux-tu en déduire ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }$ et $\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}} }$, donc $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}} }$",
+					"Donc ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}$ est un parallélogramme."
+				]
+			},
+			"hint": "Les deux égalités ont un vecteur en commun. Quelle égalité obtiens-tu en les enchaînant ?"
+		},
+		{
+			"statement": "On sait que :\n\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$, ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ et ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ ne sont pas alignés\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }$\n- $\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}} }$\n\nQue peut-on prouver ?\n\n```choix\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est un parallélogramme\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}$ est un parallélogramme\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}$ est un parallélogramme\n- on ne peut prouver aucune de ces trois phrases\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais ordre des sommets",
+							"message": "Regarde l'ordre des lettres : ce quadrilatère serait croisé."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais ordre des sommets",
+							"message": "Dans ce quadrilatère, les deux vecteurs égaux ne sont pas sur des côtés opposés."
+						},
+						{
+							"answer": "3",
+							"label": "On peut prouver",
+							"message": "Deux vecteurs égaux à un même troisième sont égaux entre eux : que peux-tu en déduire ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }$ et $\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}} }$, donc $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}} }$",
+					"Donc ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est un parallélogramme."
+				]
+			},
+			"hint": "Les deux égalités ont un vecteur en commun. Quelle égalité obtiens-tu en les enchaînant ?"
+		},
+		{
+			"statement": "On sait que :\n\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$, ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ et ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ ne sont pas alignés\n- les longueurs ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ et ${{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}}$ sont égales\n- les longueurs ${{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}}$ et ${{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ sont égales\n\nQue peut-on prouver ?\n\n```choix\n- on ne peut prouver aucune de ces trois phrases\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}$ est un parallélogramme\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est un parallélogramme\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}$ est un parallélogramme\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Longueurs seulement",
+							"message": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+						},
+						{
+							"answer": "2",
+							"label": "Longueurs seulement",
+							"message": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+						},
+						{
+							"answer": "3",
+							"label": "Longueurs seulement",
+							"message": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut seulement dire que les longueurs ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ et ${{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|J|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ sont égales.",
+					"Les deux segments peuvent avoir des directions différentes : on ne peut rien prouver de plus."
+				]
+			},
+			"hint": "Est-ce une égalité de vecteurs ou de longueurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ordre des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'ordre des lettres : ce quadrilatère serait croisé."
+			}
+		},
+		{
+			"description": "Mauvais ordre des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ce quadrilatère, les deux vecteurs égaux ne sont pas sur des côtés opposés."
+			}
+		},
+		{
+			"description": "On peut prouver",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs égaux à un même troisième sont égaux entre eux : que peux-tu en déduire ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ordre des sommets",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'ordre des lettres : ce quadrilatère serait croisé."
+			}
+		},
+		{
+			"description": "Mauvais ordre des sommets",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ce quadrilatère, les deux vecteurs égaux ne sont pas sur des côtés opposés."
+			}
+		},
+		{
+			"description": "On peut prouver",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs égaux à un même troisième sont égaux entre eux : que peux-tu en déduire ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs seulement",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+			}
+		},
+		{
+			"description": "Longueurs seulement",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+			}
+		},
+		{
+			"description": "Longueurs seulement",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont des longueurs, pas des vecteurs : elles ne disent rien de la direction."
+			}
+		}
+	]
+}

@@ -1,0 +1,339 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Remplacer plusieurs déplacements par un seul",
+	"description": "Trois déplacements, certains en sens contraires.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un drone fait trois étapes :\n\n- {{eval:abs(a)}} km vers {{if:a>0|l'est|l'ouest}}, puis {{eval:abs(b)}} km vers {{if:b>0|le nord|le sud}}\n- {{eval:abs(c)}} km vers {{if:c>0|l'est|l'ouest}}, puis {{eval:abs(d)}} km vers {{if:d>0|le nord|le sud}}\n- {{eval:abs(g)}} km vers {{if:g>0|l'est|l'ouest}}, puis {{eval:abs(h)}} km vers {{if:h>0|le nord|le sud}}\n\nUn seul déplacement mène au même endroit : $?$ km vers l'est, puis $?$ km vers le nord.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "d",
+					"expression": "5..9"
+				},
+				{
+					"name": "g",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "h",
+					"expression": "2..6;±"
+				}
+			],
+			"conditions": [
+				"a+c+g >= 2",
+				"b+d+h >= 2",
+				"a+c+g != abs(a)+abs(c)+abs(g)",
+				"b+d+h != abs(b)+abs(d)+abs(h)",
+				"a+c >= 1",
+				"b+d >= 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+c+g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(a)+abs(c)+abs(g)}}",
+							"label": "Sens oubliés",
+							"message": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+						},
+						{
+							"answer": "{{eval:a+c}}",
+							"label": "Une étape oubliée",
+							"message": "Tu as oublié la troisième étape."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b+d+h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(b)+abs(d)+abs(h)}}",
+							"label": "Sens oubliés",
+							"message": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+						},
+						{
+							"answer": "{{eval:b+d}}",
+							"label": "Une étape oubliée",
+							"message": "Tu as oublié la troisième étape."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte en plus ce qui va vers l'est, en moins ce qui va vers l'ouest : ${{a}}{{c;+}}{{g;+}}={{eval:a+c+g}}$",
+					"On fait de même avec le nord et le sud : ${{b}}{{d;+}}{{h;+}}={{eval:b+d+h}}$"
+				]
+			},
+			"hint": "Occupe-toi d'abord de ce qui va vers l'est ou vers l'ouest, puis du reste."
+		},
+		{
+			"statement": "Sur un quadrillage, un robot fait trois étapes :\n\n- {{eval:abs(a)}} carreaux vers {{if:a>0|la droite|la gauche}}, puis {{eval:abs(b)}} carreaux vers {{if:b>0|le haut|le bas}}\n- {{eval:abs(c)}} carreaux vers {{if:c>0|la droite|la gauche}}, puis {{eval:abs(d)}} carreaux vers {{if:d>0|le haut|le bas}}\n- {{eval:abs(g)}} carreaux vers {{if:g>0|la droite|la gauche}}, puis {{eval:abs(h)}} carreaux vers {{if:h>0|le haut|le bas}}\n\nUn seul déplacement mène au même endroit : $?$ carreaux vers la droite, puis $?$ carreaux vers le haut.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "d",
+					"expression": "5..9"
+				},
+				{
+					"name": "g",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "h",
+					"expression": "2..6;±"
+				}
+			],
+			"conditions": [
+				"a+c+g >= 2",
+				"b+d+h >= 2",
+				"a+c+g != abs(a)+abs(c)+abs(g)",
+				"b+d+h != abs(b)+abs(d)+abs(h)",
+				"a+c >= 1",
+				"b+d >= 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+c+g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(a)+abs(c)+abs(g)}}",
+							"label": "Sens oubliés",
+							"message": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+						},
+						{
+							"answer": "{{eval:a+c}}",
+							"label": "Une étape oubliée",
+							"message": "Tu as oublié la troisième étape."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b+d+h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(b)+abs(d)+abs(h)}}",
+							"label": "Sens oubliés",
+							"message": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+						},
+						{
+							"answer": "{{eval:b+d}}",
+							"label": "Une étape oubliée",
+							"message": "Tu as oublié la troisième étape."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte en plus ce qui va vers la droite, en moins ce qui va vers la gauche : ${{a}}{{c;+}}{{g;+}}={{eval:a+c+g}}$",
+					"On fait de même avec le haut et le bas : ${{b}}{{d;+}}{{h;+}}={{eval:b+d+h}}$"
+				]
+			},
+			"hint": "Occupe-toi d'abord de ce qui va vers la droite ou vers la gauche, puis du reste."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "-2",
+				"d": "6",
+				"g": "4",
+				"h": "-5"
+			},
+			"answers": ["9", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "-2",
+				"d": "6",
+				"g": "4",
+				"h": "-5"
+			},
+			"answers": ["13", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+			}
+		},
+		{
+			"description": "Une étape oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "-2",
+				"d": "6",
+				"g": "4",
+				"h": "-5"
+			},
+			"answers": ["5", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la troisième étape."
+			}
+		},
+		{
+			"description": "Sens oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "-2",
+				"d": "6",
+				"g": "4",
+				"h": "-5"
+			},
+			"answers": ["9", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+			}
+		},
+		{
+			"description": "Une étape oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "-2",
+				"d": "6",
+				"g": "4",
+				"h": "-5"
+			},
+			"answers": ["9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la troisième étape."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "-2",
+				"d": "6",
+				"g": "4",
+				"h": "-5"
+			},
+			"answers": ["9", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "-2",
+				"d": "6",
+				"g": "4",
+				"h": "-5"
+			},
+			"answers": ["13", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+			}
+		},
+		{
+			"description": "Une étape oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "-2",
+				"d": "6",
+				"g": "4",
+				"h": "-5"
+			},
+			"answers": ["5", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la troisième étape."
+			}
+		},
+		{
+			"description": "Sens oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "-2",
+				"d": "6",
+				"g": "4",
+				"h": "-5"
+			},
+			"answers": ["9", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+			}
+		},
+		{
+			"description": "Une étape oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "-2",
+				"d": "6",
+				"g": "4",
+				"h": "-5"
+			},
+			"answers": ["9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la troisième étape."
+			}
+		}
+	]
+}

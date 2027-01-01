@@ -1,0 +1,325 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Trouver une longueur grâce à une translation",
+	"description": "Un côté de l'image, ou la distance entre un point et son image.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le triangle $A'B'C'$ est l'image du triangle $ABC$ par une translation (la figure n'est pas à l'échelle).\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 9\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et son image A'B'C', plus à droite.\n---\nA = point(1.5, 2, etiquette=\"bas-gauche\")\nB = point(6.5, 1.5, etiquette=\"bas-droite\")\nC = point(3, 5.5, etiquette=\"haut-gauche\")\nA' = point(8.5, 4, etiquette=\"bas-gauche\")\nB' = point(13.5, 3.5, etiquette=\"bas-droite\")\nC' = point(10, 7.5, etiquette=\"haut-gauche\")\npolygone(A, B, C)\npolygone(A', B', C')\n```\n\nOn sait que :\n\n- $AB={{x}}~\\unit{cm}$\n- $BC={{y}}~\\unit{cm}$\n- $AA'={{t}}~\\unit{cm}$\n\n$B'C'=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "3..9"
+				},
+				{
+					"name": "y",
+					"expression": "3..9"
+				},
+				{
+					"name": "t",
+					"expression": "4..12"
+				}
+			],
+			"conditions": ["(x) - (y) != 0", "(x) - (t) != 0", "(y) - (t) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Longueur du glissement",
+							"message": "C'est la longueur du glissement : elle ne change pas les côtés du triangle."
+						},
+						{
+							"answer": "{{x}}",
+							"label": "Autre côté",
+							"message": "C'est un autre côté : regarde les lettres. Quel segment a pour image celui que tu cherches ?"
+						},
+						{
+							"answer": "{{eval:y+t}}",
+							"label": "Glissement ajouté",
+							"message": "Le triangle glisse sans s'agrandir : n'ajoute pas la longueur du glissement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation conserve les longueurs.",
+					"$[B'C']$ est l'image de $[BC]$, donc $B'C'=BC={{y}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Quel côté du triangle $ABC$ a pour image le segment $[B'C']$ ?"
+		},
+		{
+			"statement": "Le triangle $A'B'C'$ est l'image du triangle $ABC$ par une translation (la figure n'est pas à l'échelle).\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 9\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et son image A'B'C', plus à droite.\n---\nA = point(1.5, 2, etiquette=\"bas-gauche\")\nB = point(6.5, 1.5, etiquette=\"bas-droite\")\nC = point(3, 5.5, etiquette=\"haut-gauche\")\nA' = point(8.5, 4, etiquette=\"bas-gauche\")\nB' = point(13.5, 3.5, etiquette=\"bas-droite\")\nC' = point(10, 7.5, etiquette=\"haut-gauche\")\npolygone(A, B, C)\npolygone(A', B', C')\n```\n\nOn sait que :\n\n- $AB={{x}}~\\unit{cm}$\n- $BC={{y}}~\\unit{cm}$\n- $AA'={{t}}~\\unit{cm}$\n\n$A'B'=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "3..9"
+				},
+				{
+					"name": "y",
+					"expression": "3..9"
+				},
+				{
+					"name": "t",
+					"expression": "4..12"
+				}
+			],
+			"conditions": ["(x) - (y) != 0", "(x) - (t) != 0", "(y) - (t) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Longueur du glissement",
+							"message": "C'est la longueur du glissement : elle ne change pas les côtés du triangle."
+						},
+						{
+							"answer": "{{y}}",
+							"label": "Autre côté",
+							"message": "C'est un autre côté : regarde les lettres. Quel segment a pour image celui que tu cherches ?"
+						},
+						{
+							"answer": "{{eval:x+t}}",
+							"label": "Glissement ajouté",
+							"message": "Le triangle glisse sans s'agrandir : n'ajoute pas la longueur du glissement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation conserve les longueurs.",
+					"$[A'B']$ est l'image de $[AB]$, donc $A'B'=AB={{x}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Quel côté du triangle $ABC$ a pour image le segment $[A'B']$ ?"
+		},
+		{
+			"statement": "Le triangle $A'B'C'$ est l'image du triangle $ABC$ par une translation (la figure n'est pas à l'échelle).\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 9\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et son image A'B'C', plus à droite.\n---\nA = point(1.5, 2, etiquette=\"bas-gauche\")\nB = point(6.5, 1.5, etiquette=\"bas-droite\")\nC = point(3, 5.5, etiquette=\"haut-gauche\")\nA' = point(8.5, 4, etiquette=\"bas-gauche\")\nB' = point(13.5, 3.5, etiquette=\"bas-droite\")\nC' = point(10, 7.5, etiquette=\"haut-gauche\")\npolygone(A, B, C)\npolygone(A', B', C')\n```\n\nOn sait que :\n\n- $AB={{x}}~\\unit{cm}$\n- $BC={{y}}~\\unit{cm}$\n- $AA'={{t}}~\\unit{cm}$\n\n$CC'=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "3..9"
+				},
+				{
+					"name": "y",
+					"expression": "3..9"
+				},
+				{
+					"name": "t",
+					"expression": "4..12"
+				}
+			],
+			"conditions": ["(x) - (y) != 0", "(x) - (t) != 0", "(y) - (t) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Côté du triangle",
+							"message": "C'est un côté du triangle. Ici, on cherche la distance entre un point et son image."
+						},
+						{
+							"answer": "{{x}}",
+							"label": "Côté du triangle",
+							"message": "C'est un côté du triangle. Ici, on cherche la distance entre un point et son image."
+						},
+						{
+							"answer": "{{eval:y+t}}",
+							"label": "Longueurs ajoutées",
+							"message": "N'ajoute rien : tous les points glissent de la même longueur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par une translation, tous les points glissent de la même longueur.",
+					"Donc $CC'=AA'={{t}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Le point $C$ glisse-t-il plus loin que le point $A$, moins loin, ou de la même longueur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueur du glissement",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du glissement : elle ne change pas les côtés du triangle."
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un autre côté : regarde les lettres. Quel segment a pour image celui que tu cherches ?"
+			}
+		},
+		{
+			"description": "Glissement ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle glisse sans s'agrandir : n'ajoute pas la longueur du glissement."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueur du glissement",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du glissement : elle ne change pas les côtés du triangle."
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un autre côté : regarde les lettres. Quel segment a pour image celui que tu cherches ?"
+			}
+		},
+		{
+			"description": "Glissement ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle glisse sans s'agrandir : n'ajoute pas la longueur du glissement."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté du triangle",
+			"variationIndex": 2,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un côté du triangle. Ici, on cherche la distance entre un point et son image."
+			}
+		},
+		{
+			"description": "Côté du triangle",
+			"variationIndex": 2,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un côté du triangle. Ici, on cherche la distance entre un point et son image."
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 2,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"t": "9"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'ajoute rien : tous les points glissent de la même longueur."
+			}
+		}
+	]
+}

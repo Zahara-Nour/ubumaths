@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Tracer la somme de deux vecteurs : cas 3",
+	"description": "Vecteurs de même origine.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trace le vecteur $\\vec{u}+\\vec{v}$ à partir du point $A$ : place l'extrémité de la flèche.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+a}} ; {{eval:ya+b}}), C({{eval:xa+c}} ; {{eval:ya+d}})\nvecteurs: u = AB, v = AC\ntracer: vecteur u + v depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les flèches u (de A à B) et v (de A à C).\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "c",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"abs(a*d-b*c) >= 4",
+				"c*d != 0",
+				"abs(xa+a) <= 5",
+				"abs(ya+b) <= 5",
+				"abs(xa+c) <= 5",
+				"abs(ya+d) <= 5",
+				"abs(xa+a+c) <= 5",
+				"abs(ya+b+d) <= 5"
+			],
+			"correction": {
+				"steps": [
+					"Les deux flèches partent de $A$ : leur somme est la diagonale du parallélogramme qui part de $A$.",
+					"L'extrémité de la flèche est au point de coordonnées $({{eval:xa+a+c}}\\,;\\,{{eval:ya+b+d}})$."
+				]
+			},
+			"hint": "Les deux flèches ont la même origine : complète le parallélogramme. Quelle diagonale part de $A$ ?"
+		},
+		{
+			"statement": "Trace le vecteur $\\overrightarrow{AB}+\\overrightarrow{AC}$ à partir du point $A$ : place l'extrémité de la flèche.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+a}} ; {{eval:ya+b}}), C({{eval:xa+c}} ; {{eval:ya+d}})\nvecteurs: AB, AC\ntracer: vecteur AB + AC depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les flèches de A à B et de A à C.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "c",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"abs(a*d-b*c) >= 4",
+				"c*d != 0",
+				"abs(xa+a) <= 5",
+				"abs(ya+b) <= 5",
+				"abs(xa+c) <= 5",
+				"abs(ya+d) <= 5",
+				"abs(xa+a+c) <= 5",
+				"abs(ya+b+d) <= 5"
+			],
+			"correction": {
+				"steps": [
+					"Les deux flèches partent de $A$ : leur somme est la diagonale du parallélogramme qui part de $A$.",
+					"L'extrémité de la flèche est au point de coordonnées $({{eval:xa+a+c}}\\,;\\,{{eval:ya+b+d}})$."
+				]
+			},
+			"hint": "Les deux flèches ont la même origine : complète le parallélogramme. Quelle diagonale part de $A$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"answers": ["-2;-1/2;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"answers": ["-2;-1/0;-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : première flèche seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"answers": ["-2;-1/1;0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de la diagonale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"answers": ["-2;-1/0;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"answers": ["-2;-1/2;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"answers": ["-2;-1/0;-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : première flèche seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"answers": ["-2;-1/1;0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de la diagonale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"answers": ["-2;-1/0;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

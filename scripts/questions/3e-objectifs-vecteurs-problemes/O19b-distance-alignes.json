@@ -1,0 +1,316 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Calculer la distance entre le départ et l'arrivée : cas 2",
+	"description": "Même direction, même sens ou sens contraires.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un cycliste roule {{a}} km vers l'est, puis {{b}} km vers l'ouest.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{km}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..15"
+				},
+				{
+					"name": "b",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(a-b) >= 2",
+				"(abs(a-b)) - (a) != 0",
+				"(abs(a-b)) - (b) != 0",
+				"(a) - (b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(a-b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Longueurs ajoutées",
+							"message": "C'est la longueur du trajet : le second déplacement revient en arrière."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Premier déplacement seul",
+							"message": "Tu as oublié le second déplacement."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Second déplacement seul",
+							"message": "Tu as oublié le premier déplacement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux déplacements ont la même direction et des sens contraires : on soustrait les longueurs.",
+					"{{eval:max(a,b)}} − {{eval:min(a,b)}} = {{eval:abs(a-b)}}, donc la distance est ${{eval:abs(a-b)}}~\\unit{km}$"
+				]
+			},
+			"hint": "Fais un dessin sur une ligne droite, avec les deux flèches bout à bout."
+		},
+		{
+			"statement": "Un bateau avance de {{a}} km vers le nord, fait une pause, puis avance de {{b}} km vers le nord.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{km}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..15"
+				},
+				{
+					"name": "b",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(a-b) >= 2",
+				"(abs(a-b)) - (a) != 0",
+				"(abs(a-b)) - (b) != 0",
+				"(a) - (b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(a-b)}}",
+							"label": "Longueurs soustraites",
+							"message": "Les deux déplacements vont dans le même sens : ils ne se compensent pas."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Premier déplacement seul",
+							"message": "Tu as oublié le second déplacement."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Second déplacement seul",
+							"message": "Tu as oublié le premier déplacement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux déplacements ont la même direction et le même sens : on ajoute les longueurs.",
+					"{{a}} + {{b}} = {{eval:a+b}}, donc la distance est ${{eval:a+b}}~\\unit{km}$"
+				]
+			},
+			"hint": "Fais un dessin sur une ligne droite, avec les deux flèches bout à bout."
+		},
+		{
+			"statement": "Dans une tour, un ascenseur monte de {{a}} m, puis descend de {{b}} m.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..15"
+				},
+				{
+					"name": "b",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(a-b) >= 2",
+				"(abs(a-b)) - (a) != 0",
+				"(abs(a-b)) - (b) != 0",
+				"(a) - (b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(a-b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Longueurs ajoutées",
+							"message": "C'est la longueur du trajet : le second déplacement revient en arrière."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Premier déplacement seul",
+							"message": "Tu as oublié le second déplacement."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Second déplacement seul",
+							"message": "Tu as oublié le premier déplacement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux déplacements ont la même direction et des sens contraires : on soustrait les longueurs.",
+					"{{eval:max(a,b)}} − {{eval:min(a,b)}} = {{eval:abs(a-b)}}, donc la distance est ${{eval:abs(a-b)}}~\\unit{m}$"
+				]
+			},
+			"hint": "Fais un dessin sur une ligne droite, avec les deux flèches bout à bout."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du trajet : le second déplacement revient en arrière."
+			}
+		},
+		{
+			"description": "Premier déplacement seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le second déplacement."
+			}
+		},
+		{
+			"description": "Second déplacement seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le premier déplacement."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux déplacements vont dans le même sens : ils ne se compensent pas."
+			}
+		},
+		{
+			"description": "Premier déplacement seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le second déplacement."
+			}
+		},
+		{
+			"description": "Second déplacement seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le premier déplacement."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du trajet : le second déplacement revient en arrière."
+			}
+		},
+		{
+			"description": "Premier déplacement seul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le second déplacement."
+			}
+		},
+		{
+			"description": "Second déplacement seul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le premier déplacement."
+			}
+		}
+	]
+}

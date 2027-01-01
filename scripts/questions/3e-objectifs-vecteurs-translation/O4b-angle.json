@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Trouver un angle grâce à une translation",
+	"description": "Un angle de l'image, donné ou à calculer avec la somme des angles.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le triangle $A'B'C'$ est l'image du triangle $ABC$ par une translation (la figure n'est pas à l'échelle).\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 9\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et son image A'B'C', plus à droite.\n---\nA = point(1.5, 2, etiquette=\"bas-gauche\")\nB = point(6.5, 1.5, etiquette=\"bas-droite\")\nC = point(3, 5.5, etiquette=\"haut-gauche\")\nA' = point(8.5, 4, etiquette=\"bas-gauche\")\nB' = point(13.5, 3.5, etiquette=\"bas-droite\")\nC' = point(10, 7.5, etiquette=\"haut-gauche\")\npolygone(A, B, C)\npolygone(A', B', C')\n```\n\nOn sait que :\n\n- $\\widehat{BAC}={{p}}^\\circ$\n- $\\widehat{ABC}={{q}}^\\circ$\n\n$\\widehat{A'B'C'}=?^\\circ$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "50..80"
+				},
+				{
+					"name": "q",
+					"expression": "30..48"
+				}
+			],
+			"conditions": ["(p) - (q) != 0", "(p) - (180-p-q) != 0", "(q) - (180-p-q) != 0", "p+q != 90"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Autre angle",
+							"message": "C'est l'angle en $A$ : regarde la lettre du milieu de l'angle cherché."
+						},
+						{
+							"answer": "{{eval:180-q}}",
+							"label": "Supplémentaire",
+							"message": "Ne calcule pas le supplémentaire : la translation conserve l'angle."
+						},
+						{
+							"answer": "{{eval:180-p-q}}",
+							"label": "Troisième angle",
+							"message": "C'est le troisième angle du triangle : regarde la lettre du milieu de l'angle cherché."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation conserve les angles.",
+					"$\\widehat{A'B'C'}$ est l'image de $\\widehat{ABC}$, donc $\\widehat{A'B'C'}={{q}}^\\circ$"
+				]
+			},
+			"hint": "Quel angle du triangle $ABC$ a pour image l'angle cherché ?"
+		},
+		{
+			"statement": "Le triangle $A'B'C'$ est l'image du triangle $ABC$ par une translation (la figure n'est pas à l'échelle).\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 9\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et son image A'B'C', plus à droite.\n---\nA = point(1.5, 2, etiquette=\"bas-gauche\")\nB = point(6.5, 1.5, etiquette=\"bas-droite\")\nC = point(3, 5.5, etiquette=\"haut-gauche\")\nA' = point(8.5, 4, etiquette=\"bas-gauche\")\nB' = point(13.5, 3.5, etiquette=\"bas-droite\")\nC' = point(10, 7.5, etiquette=\"haut-gauche\")\npolygone(A, B, C)\npolygone(A', B', C')\n```\n\nOn sait que :\n\n- $\\widehat{BAC}={{p}}^\\circ$\n- $\\widehat{ABC}={{q}}^\\circ$\n\n$\\widehat{A'C'B'}=?^\\circ$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "50..80"
+				},
+				{
+					"name": "q",
+					"expression": "30..48"
+				}
+			],
+			"conditions": ["(p) - (q) != 0", "(p) - (180-p-q) != 0", "(q) - (180-p-q) != 0", "p+q != 90"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:180-p-q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Angle en A",
+							"message": "C'est l'angle en $A$ : on cherche celui dont le sommet est l'image de $C$."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Angle en B",
+							"message": "C'est l'angle en $B$ : on cherche celui dont le sommet est l'image de $C$."
+						},
+						{
+							"answer": "{{eval:p+q}}",
+							"label": "Somme des deux angles",
+							"message": "Tu as ajouté les deux angles connus : il reste à enlever cette somme de 180 degrés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme des angles du triangle $ABC$ est $180^\\circ$ : $\\widehat{ACB}=180-{{p}}-{{q}}={{eval:180-p-q}}^\\circ$",
+					"Une translation conserve les angles. Donc $\\widehat{A'C'B'}={{eval:180-p-q}}^\\circ$"
+				]
+			},
+			"hint": "Calcule d'abord l'angle en $C$ du triangle $ABC$ : la somme des trois angles est 180 degrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "62",
+				"q": "41"
+			},
+			"answers": ["41"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre angle",
+			"variationIndex": 0,
+			"variables": {
+				"p": "62",
+				"q": "41"
+			},
+			"answers": ["62"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'angle en $A$ : regarde la lettre du milieu de l'angle cherché."
+			}
+		},
+		{
+			"description": "Supplémentaire",
+			"variationIndex": 0,
+			"variables": {
+				"p": "62",
+				"q": "41"
+			},
+			"answers": ["139"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ne calcule pas le supplémentaire : la translation conserve l'angle."
+			}
+		},
+		{
+			"description": "Troisième angle",
+			"variationIndex": 0,
+			"variables": {
+				"p": "62",
+				"q": "41"
+			},
+			"answers": ["77"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le troisième angle du triangle : regarde la lettre du milieu de l'angle cherché."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "62",
+				"q": "41"
+			},
+			"answers": ["77"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle en A",
+			"variationIndex": 1,
+			"variables": {
+				"p": "62",
+				"q": "41"
+			},
+			"answers": ["62"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'angle en $A$ : on cherche celui dont le sommet est l'image de $C$."
+			}
+		},
+		{
+			"description": "Angle en B",
+			"variationIndex": 1,
+			"variables": {
+				"p": "62",
+				"q": "41"
+			},
+			"answers": ["41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'angle en $B$ : on cherche celui dont le sommet est l'image de $C$."
+			}
+		},
+		{
+			"description": "Somme des deux angles",
+			"variationIndex": 1,
+			"variables": {
+				"p": "62",
+				"q": "41"
+			},
+			"answers": ["103"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux angles connus : il reste à enlever cette somme de 180 degrés."
+			}
+		}
+	]
+}

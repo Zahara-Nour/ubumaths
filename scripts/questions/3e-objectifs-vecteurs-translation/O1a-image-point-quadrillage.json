@@ -1,0 +1,243 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Construire l'image d'un point par une translation : cas 1",
+	"description": "Sur un quadrillage, avec ou sans la flèche.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Place le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\ngrille: 1\noutils: point\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point({{xa}}, {{ya}}, etiquette=\"haut-droite\")\nB = point({{eval:xa+a}}, {{eval:ya+b}}, etiquette=\"haut-droite\")\nM = point({{xm}}, {{ym}}, etiquette=\"haut-droite\")\nvecteur(A, B)\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "1..11"
+				},
+				{
+					"name": "ya",
+					"expression": "1..8"
+				},
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "xm",
+					"expression": "1..11"
+				},
+				{
+					"name": "ym",
+					"expression": "1..8"
+				}
+			],
+			"conditions": [
+				"xa+a >= 1",
+				"xa+a <= 11",
+				"ya+b >= 1",
+				"ya+b <= 8",
+				"xm+a >= 1",
+				"xm+a <= 11",
+				"ym+b >= 1",
+				"ym+b <= 8",
+				"abs(a*(ym-ya)-b*(xm-xa)) >= 5",
+				"abs(a) != abs(b)"
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreaux vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"On fait le même déplacement à partir de $M$ pour arriver en $M'$. On obtient ainsi un parallélogramme $ABM'M$ : ses côtés $[AB]$ et $[MM']$ sont parallèles et de même longueur."
+				]
+			},
+			"hint": "Compte les carreaux pour aller de $A$ à $B$, vers la droite ou la gauche, puis vers le haut ou le bas."
+		},
+		{
+			"statement": "Place le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\ngrille: 1\noutils: point\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point({{xa}}, {{ya}}, etiquette=\"haut-droite\")\nB = point({{eval:xa+a}}, {{eval:ya+b}}, etiquette=\"haut-droite\")\nM = point({{xm}}, {{ym}}, etiquette=\"haut-droite\")\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "1..11"
+				},
+				{
+					"name": "ya",
+					"expression": "1..8"
+				},
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "xm",
+					"expression": "1..11"
+				},
+				{
+					"name": "ym",
+					"expression": "1..8"
+				}
+			],
+			"conditions": [
+				"xa+a >= 1",
+				"xa+a <= 11",
+				"ya+b >= 1",
+				"ya+b <= 8",
+				"xm+a >= 1",
+				"xm+a <= 11",
+				"ym+b >= 1",
+				"ym+b <= 8",
+				"abs(a*(ym-ya)-b*(xm-xa)) >= 5",
+				"abs(a) != abs(b)"
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreaux vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"On fait le même déplacement à partir de $M$ pour arriver en $M'$. On obtient ainsi un parallélogramme $ABM'M$ : ses côtés $[AB]$ et $[MM']$ sont parallèles et de même longueur."
+				]
+			},
+			"hint": "Compte les carreaux pour aller de $A$ à $B$, vers la droite ou la gauche, puis vers le haut ou le bas."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "6",
+				"a": "3",
+				"b": "1",
+				"xm": "5",
+				"ym": "2"
+			},
+			"answers": ["point(8;3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "6",
+				"a": "3",
+				"b": "1",
+				"xm": "5",
+				"ym": "2"
+			},
+			"answers": ["point(2;1)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carreaux échangés",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "6",
+				"a": "3",
+				"b": "1",
+				"xm": "5",
+				"ym": "2"
+			},
+			"answers": ["point(6;5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : symétrique par rapport à B",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "6",
+				"a": "3",
+				"b": "1",
+				"xm": "5",
+				"ym": "2"
+			},
+			"answers": ["point(5;12)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "2",
+				"ya": "6",
+				"a": "3",
+				"b": "1",
+				"xm": "5",
+				"ym": "2"
+			},
+			"answers": ["point(8;3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "2",
+				"ya": "6",
+				"a": "3",
+				"b": "1",
+				"xm": "5",
+				"ym": "2"
+			},
+			"answers": ["point(2;1)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carreaux échangés",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "2",
+				"ya": "6",
+				"a": "3",
+				"b": "1",
+				"xm": "5",
+				"ym": "2"
+			},
+			"answers": ["point(6;5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : symétrique par rapport à B",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "2",
+				"ya": "6",
+				"a": "3",
+				"b": "1",
+				"xm": "5",
+				"ym": "2"
+			},
+			"answers": ["point(5;12)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

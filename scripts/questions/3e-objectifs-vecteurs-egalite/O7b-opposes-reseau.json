@@ -1,0 +1,301 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "3-025"
+	},
+	"title": "Reconnaître des vecteurs opposés sur une figure : cas 2",
+	"description": "Dans un réseau de parallélogrammes, vecteurs nommés par leurs points.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs qui sont opposés au vecteur $\\overrightarrow{AB}$.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{BA}$\n- $\\overrightarrow{FE}$\n- $\\overrightarrow{EF}$\n- $\\overrightarrow{IG}$\n- $\\overrightarrow{DA}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur égal",
+							"message": "Ce vecteur est égal : il va dans le même sens. L'opposé va dans le sens contraire."
+						},
+						{
+							"answer": "3",
+							"label": "Deux fois trop long",
+							"message": "Le sens est bien contraire, mais ce vecteur est deux fois plus long."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "Ce vecteur n'a pas la même direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les vecteurs qui font le déplacement contraire de $\\overrightarrow{AB}$ : même direction, même longueur, sens contraire.",
+					"Ce sont $\\overrightarrow{BA}$ et $\\overrightarrow{FE}$."
+				]
+			},
+			"hint": "Fais glisser la flèche, puis retourne-la. Regarde l'ordre des lettres : la première est l'origine."
+		},
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs qui sont opposés au vecteur $\\overrightarrow{AE}$.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{FB}$\n- $\\overrightarrow{IE}$\n- $\\overrightarrow{DH}$\n- $\\overrightarrow{IA}$\n- $\\overrightarrow{DB}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur égal",
+							"message": "Ce vecteur est égal : il va dans le même sens. L'opposé va dans le sens contraire."
+						},
+						{
+							"answer": "3",
+							"label": "Deux fois trop long",
+							"message": "Le sens est bien contraire, mais ce vecteur est deux fois plus long."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "Ce vecteur n'a pas la même direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les vecteurs qui font le déplacement contraire de $\\overrightarrow{AE}$ : même direction, même longueur, sens contraire.",
+					"Ce sont $\\overrightarrow{FB}$ et $\\overrightarrow{IE}$."
+				]
+			},
+			"hint": "Fais glisser la flèche, puis retourne-la. Regarde l'ordre des lettres : la première est l'origine."
+		},
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs qui sont opposés au vecteur $\\overrightarrow{HE}$.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{AD}$\n- $\\overrightarrow{CF}$\n- $\\overrightarrow{FC}$\n- $\\overrightarrow{AG}$\n- $\\overrightarrow{GH}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur égal",
+							"message": "Ce vecteur est égal : il va dans le même sens. L'opposé va dans le sens contraire."
+						},
+						{
+							"answer": "3",
+							"label": "Deux fois trop long",
+							"message": "Le sens est bien contraire, mais ce vecteur est deux fois plus long."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "Ce vecteur n'a pas la même direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les vecteurs qui font le déplacement contraire de $\\overrightarrow{HE}$ : même direction, même longueur, sens contraire.",
+					"Ce sont $\\overrightarrow{AD}$ et $\\overrightarrow{CF}$."
+				]
+			},
+			"hint": "Fais glisser la flèche, puis retourne-la. Regarde l'ordre des lettres : la première est l'origine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur égal",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est égal : il va dans le même sens. L'opposé va dans le sens contraire."
+			}
+		},
+		{
+			"description": "Deux fois trop long",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sens est bien contraire, mais ce vecteur est deux fois plus long."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'a pas la même direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"n": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur égal",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"n": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est égal : il va dans le même sens. L'opposé va dans le sens contraire."
+			}
+		},
+		{
+			"description": "Deux fois trop long",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"n": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sens est bien contraire, mais ce vecteur est deux fois plus long."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1",
+				"n": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'a pas la même direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-1",
+				"n": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur égal",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-1",
+				"n": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est égal : il va dans le même sens. L'opposé va dans le sens contraire."
+			}
+		},
+		{
+			"description": "Deux fois trop long",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-1",
+				"n": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sens est bien contraire, mais ce vecteur est deux fois plus long."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-1",
+				"n": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'a pas la même direction."
+			}
+		}
+	]
+}

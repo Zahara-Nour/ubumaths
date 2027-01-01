@@ -1,0 +1,361 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-027"
+	},
+	"title": "Simplifier une somme de vecteurs, si c'est possible",
+	"description": "La relation de Chasles s'applique, ou non.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Simplifie.",
+	"variations": [
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$$\n\n```choix\n- la relation de Chasles ne permet pas de simplifier\n- $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$\n- $\\vec{0}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lettre commune supprimée",
+							"message": "Les deux vecteurs ont la même origine : ils ne sont pas bout à bout."
+						},
+						{
+							"answer": "2",
+							"label": "Lettre commune supprimée",
+							"message": "Les deux vecteurs ont la même origine : ils ne sont pas bout à bout."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur nul",
+							"message": "Ces deux vecteurs ne sont pas opposés : ils ne se compensent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne peut pas mettre ces vecteurs bout à bout : même en changeant l'ordre, l'extrémité de l'un n'est jamais l'origine de l'autre."
+				]
+			},
+			"hint": "Pour utiliser la relation de Chasles, l'extrémité d'un vecteur doit être l'origine de l'autre. Tu peux changer l'ordre."
+		},
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$$\n\n```choix\n- la relation de Chasles ne permet pas de simplifier\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$\n- $\\vec{0}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lettres échangées",
+							"message": "Regarde le sens du second vecteur : il arrive à l'extrémité du premier, il n'en part pas."
+						},
+						{
+							"answer": "2",
+							"label": "Lettre commune supprimée",
+							"message": "Les deux vecteurs ont la même extrémité : ils ne sont pas bout à bout."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur nul",
+							"message": "Ces deux vecteurs ne sont pas opposés : ils ne se compensent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne peut pas mettre ces vecteurs bout à bout : même en changeant l'ordre, l'extrémité de l'un n'est jamais l'origine de l'autre."
+				]
+			},
+			"hint": "Pour utiliser la relation de Chasles, l'extrémité d'un vecteur doit être l'origine de l'autre. Tu peux changer l'ordre."
+		},
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$$\n\n```choix\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$\n- $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- la relation de Chasles ne permet pas de simplifier\n- $\\vec{0}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Change l'ordre des vecteurs, puis regarde où le trajet commence et où il finit."
+						},
+						{
+							"answer": "2",
+							"label": "Ordre non changé",
+							"message": "Change l'ordre des vecteurs : le second peut passer devant le premier."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur nul",
+							"message": "Ces deux vecteurs ne sont pas opposés : ils ne se compensent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On change l'ordre : $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$",
+					"On va de ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}$ à ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}$, puis de ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}$ à ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}$ : la somme est $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$."
+				]
+			},
+			"hint": "Pour utiliser la relation de Chasles, l'extrémité d'un vecteur doit être l'origine de l'autre. Tu peux changer l'ordre."
+		},
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$$\n\n```choix\n- la relation de Chasles ne permet pas de simplifier\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|D|}}{{if:j==1|Q|}}{{if:j==2|H|}} }$\n- $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Premier et dernier points",
+							"message": "Il manque le trajet entre les deux vecteurs : le second ne part pas de l'extrémité du premier."
+						},
+						{
+							"answer": "2",
+							"label": "Lettres du milieu",
+							"message": "Ces deux vecteurs n'ont aucune lettre commune : ils ne sont pas bout à bout."
+						},
+						{
+							"answer": "3",
+							"label": "Lettres au hasard",
+							"message": "Ces deux vecteurs n'ont aucune lettre commune : ils ne sont pas bout à bout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne peut pas mettre ces vecteurs bout à bout : même en changeant l'ordre, l'extrémité de l'un n'est jamais l'origine de l'autre."
+				]
+			},
+			"hint": "Pour utiliser la relation de Chasles, l'extrémité d'un vecteur doit être l'origine de l'autre. Tu peux changer l'ordre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lettre commune supprimée",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs ont la même origine : ils ne sont pas bout à bout."
+			}
+		},
+		{
+			"description": "Lettre commune supprimée",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs ont la même origine : ils ne sont pas bout à bout."
+			}
+		},
+		{
+			"description": "Vecteur nul",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas opposés : ils ne se compensent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lettres échangées",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens du second vecteur : il arrive à l'extrémité du premier, il n'en part pas."
+			}
+		},
+		{
+			"description": "Lettre commune supprimée",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs ont la même extrémité : ils ne sont pas bout à bout."
+			}
+		},
+		{
+			"description": "Vecteur nul",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas opposés : ils ne se compensent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Change l'ordre des vecteurs, puis regarde où le trajet commence et où il finit."
+			}
+		},
+		{
+			"description": "Ordre non changé",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Change l'ordre des vecteurs : le second peut passer devant le premier."
+			}
+		},
+		{
+			"description": "Vecteur nul",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas opposés : ils ne se compensent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier et dernier points",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le trajet entre les deux vecteurs : le second ne part pas de l'extrémité du premier."
+			}
+		},
+		{
+			"description": "Lettres du milieu",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs n'ont aucune lettre commune : ils ne sont pas bout à bout."
+			}
+		},
+		{
+			"description": "Lettres au hasard",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs n'ont aucune lettre commune : ils ne sont pas bout à bout."
+			}
+		}
+	]
+}

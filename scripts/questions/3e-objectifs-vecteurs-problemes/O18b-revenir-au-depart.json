@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Trouver le déplacement qui ramène au départ",
+	"description": "L'opposé du déplacement total.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un bateau fait deux étapes :\n\n- {{eval:abs(a)}} km vers {{if:a>0|l'est|l'ouest}}, puis {{eval:abs(b)}} km vers {{if:b>0|le nord|le sud}}\n- {{eval:abs(c)}} km vers {{if:c>0|l'est|l'ouest}}, puis {{eval:abs(d)}} km vers {{if:d>0|le nord|le sud}}\n\nQuel déplacement le ramène à son point de départ ?\n\n```choix\n- {{eval:a+c}} km vers l'ouest, puis {{eval:b+d}} km vers le sud\n- {{eval:a+c}} km vers l'est, puis {{eval:b+d}} km vers le nord\n- {{eval:a+c}} km vers l'ouest, puis {{eval:b+d}} km vers le nord\n- {{eval:abs(a)+abs(c)}} km vers l'ouest, puis {{eval:abs(b)+abs(d)}} km vers le sud\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "d",
+					"expression": "5..9"
+				}
+			],
+			"conditions": ["a+c >= 2", "b+d >= 2", "abs(a)+abs(c)+abs(b)+abs(d) > a+c+b+d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Déplacement total",
+							"message": "C'est le déplacement du départ à l'arrivée : pour revenir, il faut faire l'opposé."
+						},
+						{
+							"answer": "2",
+							"label": "Un seul sens changé",
+							"message": "Pour revenir, il faut changer les deux sens."
+						},
+						{
+							"answer": "3",
+							"label": "Sens oubliés",
+							"message": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux étapes reviennent à un seul déplacement : {{eval:a+c}} km vers l'est, puis {{eval:b+d}} km vers le nord.",
+					"Pour revenir, on fait le déplacement opposé : {{eval:a+c}} km vers l'ouest, puis {{eval:b+d}} km vers le sud."
+				]
+			},
+			"hint": "Remplace d'abord les deux étapes par un seul déplacement. Quel est le déplacement opposé ?"
+		},
+		{
+			"statement": "Sur un quadrillage, un robot fait deux étapes :\n\n- {{eval:abs(a)}} carreaux vers {{if:a>0|la droite|la gauche}}, puis {{eval:abs(b)}} carreaux vers {{if:b>0|le haut|le bas}}\n- {{eval:abs(c)}} carreaux vers {{if:c>0|la droite|la gauche}}, puis {{eval:abs(d)}} carreaux vers {{if:d>0|le haut|le bas}}\n\nQuel déplacement le ramène à son point de départ ?\n\n```choix\n- {{eval:a+c}} carreaux vers la gauche, puis {{eval:b+d}} carreaux vers le bas\n- {{eval:a+c}} carreaux vers la droite, puis {{eval:b+d}} carreaux vers le haut\n- {{eval:a+c}} carreaux vers la gauche, puis {{eval:b+d}} carreaux vers le haut\n- {{eval:abs(a)+abs(c)}} carreaux vers la gauche, puis {{eval:abs(b)+abs(d)}} carreaux vers le bas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "d",
+					"expression": "5..9"
+				}
+			],
+			"conditions": ["a+c >= 2", "b+d >= 2", "abs(a)+abs(c)+abs(b)+abs(d) > a+c+b+d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Déplacement total",
+							"message": "C'est le déplacement du départ à l'arrivée : pour revenir, il faut faire l'opposé."
+						},
+						{
+							"answer": "2",
+							"label": "Un seul sens changé",
+							"message": "Pour revenir, il faut changer les deux sens."
+						},
+						{
+							"answer": "3",
+							"label": "Sens oubliés",
+							"message": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux étapes reviennent à un seul déplacement : {{eval:a+c}} carreaux vers la droite, puis {{eval:b+d}} carreaux vers le haut.",
+					"Pour revenir, on fait le déplacement opposé : {{eval:a+c}} carreaux vers la gauche, puis {{eval:b+d}} carreaux vers le bas."
+				]
+			},
+			"hint": "Remplace d'abord les deux étapes par un seul déplacement. Quel est le déplacement opposé ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "-2",
+				"c": "-3",
+				"d": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Déplacement total",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "-2",
+				"c": "-3",
+				"d": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le déplacement du départ à l'arrivée : pour revenir, il faut faire l'opposé."
+			}
+		},
+		{
+			"description": "Un seul sens changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "-2",
+				"c": "-3",
+				"d": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour revenir, il faut changer les deux sens."
+			}
+		},
+		{
+			"description": "Sens oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "-2",
+				"c": "-3",
+				"d": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "-2",
+				"c": "-3",
+				"d": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Déplacement total",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "-2",
+				"c": "-3",
+				"d": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le déplacement du départ à l'arrivée : pour revenir, il faut faire l'opposé."
+			}
+		},
+		{
+			"description": "Un seul sens changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "-2",
+				"c": "-3",
+				"d": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour revenir, il faut changer les deux sens."
+			}
+		},
+		{
+			"description": "Sens oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "-2",
+				"c": "-3",
+				"d": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout ajouté : des déplacements en sens contraires se compensent."
+			}
+		}
+	]
+}
