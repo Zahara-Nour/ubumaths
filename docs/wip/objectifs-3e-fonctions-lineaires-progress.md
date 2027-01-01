@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2027-01-01._
 
-- **État** : liste et paquets validés par David ; 29 modèles écrits, vus et joués à l'écran en base locale, mergés (#4981, 2027-01-01). Simulation de création en prod verte (29 à créer).
-- **Prochaine action** : une fois les brouillons créés, commiter les `id` écrits dans les JSON, puis migration de rangement (`migration-rangement.ts`), `security-auditor`, merge, `db:migrate`.
-- **En attente de David** : créer les brouillons en prod (`create-questions.ts --publier` sur les quatre dossiers `scripts/questions/3e-objectifs-fonctions-lineaires-*`), chemins absolus du worktree.
+- **État** : liste et paquets validés ; 29 modèles en prod, en brouillon (2027-01-01), `id` dans les JSON ; migration de rangement `20270101121125` écrite, test vert, audit sans bloquant.
+- **Prochaine action** : merge, `pnpm db:migrate`, puis relecture de David dans `/dev/modeles` et publication (`publier-lot.ts --publier`, lancée par lui).
+- **En attente de David** : la relecture des 29 brouillons, une fois la migration appliquée.
 - **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
   (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires-rangement`.
