@@ -11,8 +11,8 @@ status: étape 2, paquets à proposer
 _Mis à jour le 2027-01-01._
 
 - **État** : relevé en prod fait ; liste de 17 objectifs validée par David le 2027-01-01.
-- **Prochaine action** : paquets des groupes suivants (étape 2), une validation par groupe ; groupes 1 à 3 validés.
-- **En attente de David** : valider les paquets du groupe « Inéquations ».
+- **Prochaine action** : après la validation du dernier groupe, écrire les 23 modèles neufs (étape 3) ; groupes 1 à 4 validés.
+- **En attente de David** : valider les paquets du groupe « Conditions composées dans un programme », le dernier.
 - **Pièges** : `2ab49a6f` mêle neuf variations très différentes, `9f9bddbd` six ; aucun modèle publié ne se découpe sur
   place. `f63c8200` et `77500c81` (séries « Graphiquement ») viennent du chapitre des fonctions linéaires, pris par une
   autre session : ne pas les modifier.
@@ -121,7 +121,7 @@ Un objectif prend un modèle entier, jamais une partie de ses variations : `2ab4
 
 Dans aucun paquet : `c178b28c` (2de, redit les tarifs et le rectangle).
 
-**Inéquations : proposé le 2027-01-01, à valider.** 7 modèles à créer, 1 modèle de 2de repris.
+**Inéquations : validé par David le 2027-01-01**, modèle de 2de compris. 7 modèles à créer, 1 modèle de 2de repris.
 
 10. Dire si un nombre est solution
     - M'entraîner et Me tester, rien à créer : `22a1c796` (2de), cocher les solutions de ax + b < c parmi cinq nombres, dont la
@@ -141,3 +141,17 @@ Dans aucun paquet : `c178b28c` (2de, redit les tarifs et le rectangle).
 
 Dans aucun paquet : `0f81ff21`, `4e2c0359`, `cf796fab` (2de, réponse en intervalle, pas vu en 3e) ; `bd4416d6`, `74f01b71`, `ab668c94` (2de,
 ax + b ⩽ c, au-delà du programme de 3e) ; `77500c81`, `f63c8200` (f(x) ⩽ k, chapitre des fonctions linéaires).
+
+**Conditions composées dans un programme : proposé le 2027-01-01, à valider.** 6 modèles à créer (23 en tout pour le
+chapitre).
+
+15. Condition avec « et » ou « ou »
+    - M'entraîner : `6c9c9649` (4e, condition simple), `9f9bddbd` (six cas mélangés).
+    - Me tester, à créer : cocher, parmi cinq nombres, ceux qui rendent la condition vraie ; un modèle « et », un modèle « ou ».
+16. Résultat d'un programme
+    - M'entraîner : `9f9bddbd`, `8b6f9e98` (4e, condition simple).
+    - Me tester, à créer, en Scratch, réponse en nombre : un programme avec « et », un avec « ou ».
+17. Écrire un programme
+    - M'entraîner : `c3db6174` (4e, condition simple), `a63f24b7`.
+    - Me tester, à créer, en blocs : condition « et » (multiple de 4 et plus petit que 30) ; condition « ou » (plus petit
+      que 5 ou plus grand que 20).
