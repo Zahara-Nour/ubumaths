@@ -10,13 +10,12 @@ status: en cours
 
 _Mis à jour le 2027-01-01._
 
-- **État** : liste et paquets validés par David (2027-01-01) ; 29 modèles écrits, vérifiés (specs, sondes, simulation de prod), vus et joués à l'écran en base locale (88 variations). Aucun brouillon en prod.
-- **Prochaine action** : PR des fichiers mergée, puis worktree rouvert et David crée les brouillons (`create-questions.ts --publier`), un dossier par groupe :
-  `scripts/questions/3e-objectifs-fonctions-lineaires-{calculer,droite,proportionnalite,pourcentages}/`. Ensuite : `id` commités, migration de rangement.
-- **En attente de David** : rien pour l'instant (la relecture viendra après les brouillons).
+- **État** : liste et paquets validés par David ; 29 modèles écrits, vus et joués à l'écran en base locale, mergés (#4981, 2027-01-01). Simulation de création en prod verte (29 à créer).
+- **Prochaine action** : une fois les brouillons créés, commiter les `id` écrits dans les JSON, puis migration de rangement (`migration-rangement.ts`), `security-auditor`, merge, `db:migrate`.
+- **En attente de David** : créer les brouillons en prod (`create-questions.ts --publier` sur les quatre dossiers `scripts/questions/3e-objectifs-fonctions-lineaires-*`), chemins absolus du worktree.
 - **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
   (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
