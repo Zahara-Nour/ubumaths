@@ -8,8 +8,8 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (20 objectifs) ; étape 2 : groupe 1 validé (10 modèles à créer), groupe 2 proposé.
-- **Prochaine action** : réponse de David sur le groupe 2, puis proposer les groupes 3 et 4.
+- **État** : étape 1 validée (20 objectifs) ; étape 2 : groupes 1 et 2 validés (10 et 5 modèles à créer), groupe 3 proposé.
+- **Prochaine action** : réponse de David sur le groupe 3, puis proposer le groupe 4.
 - **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : les modèles de 4e sur la translation (`e7ef2835`, `0150ef82`…) n'ont pas le niveau 3e ; `1191f8d2`, `d157dfb2`,
   `787cc937`, `ff3bd841`, `fd7b5085`, `c30aba98` servent aussi au chapitre de 2de : ne pas les modifier.
@@ -101,7 +101,7 @@ translation(M, vecteur=(A, B))`).
 ce chapitre. Aucun modèle publié n'est modifié. `0b5e8250` (pavage) va au n° 16. Pas pris : `5cc5aa3b`, `115afed6` (méthode, 4e), `a32c8fee`
 (tortue, 4e), cartes et vrai ou faux de cours.
 
-**Reconnaître et utiliser des vecteurs égaux : proposé le 2027-01-01, à valider.** 5 modèles à créer.
+**Reconnaître et utiliser des vecteurs égaux : validé par David le 2027-01-01, modèles de 2de compris.** 5 modèles à créer.
 
 Quatre modèles de 2de, écrits pour les objectifs de ce niveau, posent exactement ces questions avec des mots de 3e (coups de pouce, corrections et
 messages relus dans les JSON) : repris tels quels plutôt que recopiés.
@@ -126,3 +126,28 @@ messages relus dans les JSON) : repris tels quels plutôt que recopiés.
       égales, AI + IB = AB). `ea7e2613` et `58e50dc0` (2de) emploient 2 AI et 1/2 AB : pas pris.
 
 Le vecteur nul est dans `ff3bd841` (AB = 0) ; il revient au groupe 3.
+
+**Ajouter des vecteurs : proposé le 2027-01-01, à valider.** 10 modèles à créer.
+
+11. Trouver l'image d'un point par deux translations à la suite
+    - M'entraîner : `787cc937`, `9373d0ae` (coordonnées), O11a, O11b.
+    - Me tester, à créer : O11a, flèches u et v sur un quadrillage, l'élève place le point ; O11b, réseau de parallélogrammes, vecteurs nommés par
+      leurs points, choisir le point d'arrivée.
+12. Construire la somme de deux vecteurs
+    - M'entraîner : `b6f715bb` (méthode), `787cc937`, O12a à O12c.
+    - Me tester, à créer, même énoncé (« Trace le vecteur u + v à partir du point A »), l'élève trace : O12a, v part de l'extrémité de u ; O12b, vecteurs
+      dessinés à deux endroits ; O12c, même origine (parallélogramme). `1326c777` et `56348109` (2de) disent « représentant » : pas pris.
+13. Trouver sur une figure un vecteur égal à une somme
+    - M'entraîner : `787cc937`, O13a, O13b.
+    - Me tester, à créer, réseau de parallélogrammes, « coche tous les vecteurs égaux à… » : O13a, deux vecteurs bout à bout ; O13b, deux vecteurs de même
+      origine ou séparés, un vecteur à remplacer par un vecteur égal.
+14. Simplifier une somme avec la relation de Chasles
+    - M'entraîner : `89f3b8dd` (méthode), `d157dfb2`, `f824c16e` (2de), O14a, O14b.
+    - Me tester : `f824c16e` (vecteurs à remettre dans l'ordre, sans différence) ; à créer, mêmes énoncé et présentation : O14a, somme égale au vecteur nul ;
+      O14b, somme que Chasles ne simplifie pas (AB + AC, piège : BC). `858f22c4` et `65a221d8` (2de) ont des différences : pas pris.
+15. Compléter une égalité avec la relation de Chasles
+    - M'entraîner : `89f3b8dd`, `1191f8d2`, O15a.
+    - Me tester : `1191f8d2` (la lettre qui manque) ; à créer : O15a, « coche toutes les sommes égales à AC » (pièges : AM + CM, MA + MC).
+
+`f824c16e` : un de ses messages d'erreur dit « remplace « enlever un vecteur » par « ajouter son opposé » » ; il ne sort que si l'élève répond « on ne peut pas
+simplifier ».
