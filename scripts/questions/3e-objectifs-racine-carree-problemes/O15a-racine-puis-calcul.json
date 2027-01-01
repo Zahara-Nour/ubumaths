@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Résoudre un problème en plusieurs étapes avec une racine carrée : cas 1",
+	"description": "La racine carrée, puis un autre calcul.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un enclos carré a une aire de ${{eval:n^2}}~\\unit{m^2}$. On l'entoure d'une clôture.\n\nIl faut $?$ mètres de clôture.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Côté au lieu du périmètre",
+							"message": "Tu as trouvé la longueur d'un côté : la clôture fait tout le tour."
+						},
+						{
+							"answer": "{{eval:4*n^2}}",
+							"label": "Aire multipliée par 4",
+							"message": "Le périmètre se calcule avec le côté, pas avec l'aire."
+						},
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Aire recopiée",
+							"message": "C'est l'aire : on cherche la longueur du tour."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté mesure $\\sqrt{ {{eval:n^2}} }={{n}}$ mètres.",
+					"Le tour mesure $4\\times{{n}}={{eval:4*n}}$ mètres."
+				]
+			},
+			"hint": "Trouve d'abord la longueur d'un côté. De quoi as-tu besoin ensuite ?"
+		},
+		{
+			"statement": "Une mosaïque carrée est faite de ${{eval:n^2}}$ petits carreaux carrés de ${{c}}$ centimètres de côté, sans espace entre eux.\n\nLe côté de la mosaïque mesure $?$ centimètres.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..15"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Nombre de carreaux",
+							"message": "Tu as trouvé le nombre de carreaux sur un côté : il reste à calculer la longueur."
+						},
+						{
+							"answer": "{{eval:n^2*c}}",
+							"label": "Racine oubliée",
+							"message": "Cherche d'abord combien de carreaux il y a sur un seul côté."
+						},
+						{
+							"answer": "{{eval:n^2*c^2}}",
+							"label": "Aire",
+							"message": "C'est l'aire de la mosaïque : on cherche la longueur de son côté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur un côté, il y a $\\sqrt{ {{eval:n^2}} }={{n}}$ carreaux.",
+					"Le côté mesure ${{n}}\\times{{c}}={{eval:n*c}}$ centimètres."
+				]
+			},
+			"hint": "Combien y a-t-il de carreaux sur un seul côté de la mosaïque ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté au lieu du périmètre",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la longueur d'un côté : la clôture fait tout le tour."
+			}
+		},
+		{
+			"description": "Aire multipliée par 4",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["324"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre se calcule avec le côté, pas avec l'aire."
+			}
+		},
+		{
+			"description": "Aire recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire : on cherche la longueur du tour."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"c": "3"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre de carreaux",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"c": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le nombre de carreaux sur un côté : il reste à calculer la longueur."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"c": "3"
+			},
+			"answers": ["432"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche d'abord combien de carreaux il y a sur un seul côté."
+			}
+		},
+		{
+			"description": "Aire",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"c": "3"
+			},
+			"answers": ["1296"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire de la mosaïque : on cherche la longueur de son côté."
+			}
+		}
+	]
+}

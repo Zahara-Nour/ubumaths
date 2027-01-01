@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Choisir le calcul qui donne une longueur : cas 1",
+	"description": "À partir de l'aire d'un carré ou d'un disque.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une nappe carrée a une aire de ${{a}}~\\unit{m^2}$.\n\nQuel calcul donne la longueur de son côté, en mètres ?\n\n```choix\n- $\\sqrt{ {{a}} }$\n- ${{a}}\\div4$\n- ${{a}}\\div2$\n- ${{a}}^2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Aire divisée par 4",
+							"message": "Diviser par quatre donne le côté à partir du périmètre, pas de l'aire."
+						},
+						{
+							"answer": "2",
+							"label": "Aire divisée par 2",
+							"message": "Le carré d'un nombre n'est pas son double."
+						},
+						{
+							"answer": "3",
+							"label": "Aire au carré",
+							"message": "L'aire est déjà le carré du côté : il faut revenir en arrière."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un carré de côté $c$ est $c^2$, donc $c^2={{a}}$",
+					"Le côté est le nombre positif qui a ce carré : $c=\\sqrt{ {{a}} }$"
+				]
+			},
+			"hint": "Écris la formule de l'aire avec la longueur cherchée, puis isole cette longueur."
+		},
+		{
+			"statement": "Une piscine ronde a une surface de ${{a}}~\\unit{m^2}$.\n\nQuel calcul donne son rayon, en mètres ?\n\n```choix\n- $\\sqrt{ {{a}}\\div\\pi }$\n- $\\sqrt{ {{a}} }\\div\\pi$\n- ${{a}}\\div\\pi$\n- ${{a}}\\div(2\\pi)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Racine avant la division",
+							"message": "La racine carrée se prend après avoir divisé par $\\pi$"
+						},
+						{
+							"answer": "2",
+							"label": "Racine oubliée",
+							"message": "Ce calcul donne le carré du rayon : il manque la racine carrée."
+						},
+						{
+							"answer": "3",
+							"label": "Formule du périmètre",
+							"message": "Cette formule est celle du périmètre, pas de l'aire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un disque de rayon $r$ est $\\pi r^2$, donc $r^2={{a}}\\div\\pi$",
+					"Le rayon est la racine carrée de ce nombre : $r=\\sqrt{ {{a}}\\div\\pi }$"
+				]
+			},
+			"hint": "Écris la formule de l'aire avec la longueur cherchée, puis isole cette longueur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire divisée par 4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par quatre donne le côté à partir du périmètre, pas de l'aire."
+			}
+		},
+		{
+			"description": "Aire divisée par 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre n'est pas son double."
+			}
+		},
+		{
+			"description": "Aire au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire est déjà le carré du côté : il faut revenir en arrière."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine avant la division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée se prend après avoir divisé par $\\pi$"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce calcul donne le carré du rayon : il manque la racine carrée."
+			}
+		},
+		{
+			"description": "Formule du périmètre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette formule est celle du périmètre, pas de l'aire."
+			}
+		}
+	]
+}

@@ -1,0 +1,203 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > x² = k, x² < k",
+		"point": "3-053"
+	},
+	"title": "Résoudre graphiquement une équation x² = a : cas 2 (3e)",
+	"description": "Aucune solution, ou une seule.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe de la fonction carré.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction carré.\n```\n\nRésous graphiquement cette équation.\n\n$$x^2={{eval:-r^2}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{r}} ; {{r}} \\}",
+							"label": "Signe ignoré",
+							"message": "L'ordonnée cherchée est négative : regarde si la courbe passe sous l'axe horizontal."
+						},
+						{
+							"answer": "\\{ -{{r}} \\}",
+							"label": "Racine négative",
+							"message": "Le carré de ce nombre est positif : aucun point de la courbe n'a une ordonnée négative."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est au-dessus de l'axe des abscisses : aucun point n'a pour ordonnée ${{eval:-r^2}}$",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Cherche les points de la courbe qui ont cette ordonnée, puis lis leurs abscisses. Il peut y en avoir deux, un seul ou aucun."
+		},
+		{
+			"statement": "Voici la courbe de la fonction carré et la droite d'équation $y={{eval:-r^2}}$ en pointillé.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{eval:-r^2}}   rouge   pointillé\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite horizontale en pointillé.\n```\n\nRésous graphiquement cette équation.\n\n$$x^2={{eval:-r^2}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{r}} ; {{r}} \\}",
+							"label": "Signe ignoré",
+							"message": "L'ordonnée cherchée est négative : regarde si la courbe passe sous l'axe horizontal."
+						},
+						{
+							"answer": "\\{ -{{r}} \\}",
+							"label": "Racine négative",
+							"message": "Le carré de ce nombre est positif : aucun point de la courbe n'a une ordonnée négative."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est au-dessus de l'axe des abscisses : aucun point n'a pour ordonnée ${{eval:-r^2}}$",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Cherche les points de la courbe qui ont cette ordonnée, puis lis leurs abscisses. Il peut y en avoir deux, un seul ou aucun."
+		},
+		{
+			"statement": "Voici la courbe de la fonction carré.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction carré.\n```\n\nRésous graphiquement cette équation.\n\n$$x^2=0$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "La courbe touche l'axe horizontal : en quel point ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un seul point de la courbe a pour ordonnée $0$ : l'origine du repère.",
+					"$S=\\{ 0 \\}$"
+				]
+			},
+			"hint": "Cherche les points de la courbe qui ont cette ordonnée, puis lis leurs abscisses. Il peut y en avoir deux, un seul ou aucun."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe ignoré",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["\\{ -2 ; 2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée cherchée est négative : regarde si la courbe passe sous l'axe horizontal."
+			}
+		},
+		{
+			"description": "Racine négative",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["\\{ -2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de ce nombre est positif : aucun point de la courbe n'a une ordonnée négative."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "1"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe ignoré",
+			"variationIndex": 1,
+			"variables": {
+				"r": "1"
+			},
+			"answers": ["\\{ -1 ; 1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée cherchée est négative : regarde si la courbe passe sous l'axe horizontal."
+			}
+		},
+		{
+			"description": "Racine négative",
+			"variationIndex": 1,
+			"variables": {
+				"r": "1"
+			},
+			"answers": ["\\{ -1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de ce nombre est positif : aucun point de la courbe n'a une ordonnée négative."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe touche l'axe horizontal : en quel point ?"
+			}
+		}
+	]
+}

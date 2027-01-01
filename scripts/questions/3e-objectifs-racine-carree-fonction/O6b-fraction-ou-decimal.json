@@ -1,0 +1,196 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > définition et courbe",
+		"point": "3-046"
+	},
+	"title": "Calculer une image par la fonction carré : cas 2 (3e)",
+	"description": "Fraction ou nombre décimal.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'image de $\\dfrac{ {{p}} }{ {{q}} }$ par la fonction carré est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(p^2/q^2) - (p^2/q) != 0",
+				"(p^2/q^2) - (2*p/q) != 0",
+				"(p^2/q^2) - (p/q^2) != 0",
+				"(p^2/q) - (2*p/q) != 0",
+				"(p^2/q) - (p/q^2) != 0",
+				"(2*p/q) - (p/q^2) != 0",
+				"gcd(p,q) == 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p^2/q^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p^2/q}}",
+							"label": "Numérateur seul au carré",
+							"message": "Le dénominateur est aussi multiplié par lui-même."
+						},
+						{
+							"answer": "{{eval:2*p/q}}",
+							"label": "Double",
+							"message": "Tu as calculé le double : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+						},
+						{
+							"answer": "{{eval:p/q^2}}",
+							"label": "Dénominateur seul au carré",
+							"message": "Le numérateur est aussi multiplié par lui-même."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie la fraction par elle-même.",
+					"$\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2=\\dfrac{ {{p}}\\times{{p}} }{ {{q}}\\times{{q}} }=\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} }$"
+				]
+			},
+			"hint": "L'image d'un nombre par la fonction carré est ce nombre multiplié par lui-même."
+		},
+		{
+			"statement": "L'image de ${{eval:n/10;d}}$ par la fonction carré est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [
+				"(n^2/100) - (n^2/10) != 0",
+				"(n^2/100) - (n/5) != 0",
+				"(n^2/10) - (n/5) != 0",
+				"n != 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n^2/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2/10;d}}",
+							"label": "Virgule mal placée",
+							"message": "Dix dixièmes font une unité, mais un dixième de dixième est un centième : recompte les chiffres après la virgule."
+						},
+						{
+							"answer": "{{eval:n/5;d}}",
+							"label": "Double",
+							"message": "Tu as calculé le double : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie ${{eval:n/10;d}}$ par lui-même.",
+					"${{eval:n/10;d}}\\times{{eval:n/10;d}}={{eval:n^2/100;d}}$"
+				]
+			},
+			"hint": "L'image d'un nombre par la fonction carré est ce nombre multiplié par lui-même."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{9}{16}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateur seul au carré",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{9}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est aussi multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le double : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Dénominateur seul au carré",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{3}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est aussi multiplié par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0.09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dix dixièmes font une unité, mais un dixième de dixième est un centième : recompte les chiffres après la virgule."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le double : le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		}
+	]
+}
