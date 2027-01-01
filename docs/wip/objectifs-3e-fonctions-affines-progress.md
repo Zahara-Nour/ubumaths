@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Lire une droite : les fonctions affines » (3e)
 date: 2027-01-01
-status: en cours, liste proposée à David
+status: en cours, liste validée, paquets en préparation
 ---
 
 # Objectifs de `3e-fonctions-affines`
 
 ## Reprendre ici
 
-- **État** : chapitre lu en prod, liste de 15 objectifs proposée (validation 1). Aucun modèle écrit.
-- **Prochaine action** : après la réponse de David, proposer les paquets du premier groupe (validation 2).
-- **En attente de David** : la liste des objectifs, dont les n° 5 et 7 (voir « Liste proposée »).
+- **État** : chapitre lu en prod, liste de 15 objectifs validée par David (validation 1). Aucun modèle écrit.
+- **Prochaine action** : proposer les paquets du premier groupe (validation 2).
+- **En attente de David** : rien.
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines`.
 
@@ -27,7 +27,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - Ailleurs dans l'année : notion de fonction (ch. 5 : lire image et antécédents sur une courbe), fonctions linéaires (ch. 7),
   équations et inéquations (ch. 8).
 
-## Liste proposée à David (2027-01-01), pas encore validée
+## Liste validée par David (2027-01-01 : « oui », n° 5 et n° 7 compris)
 
 **L'expression d'une fonction affine**
 
