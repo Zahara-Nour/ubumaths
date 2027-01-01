@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées. Étape 3 : les 35 modèles sont écrits, vus à l'écran et joués ; pas encore créés en prod.
-- **Prochaine action** : PR des modèles mergée → rouvrir un worktree, David crée les brouillons (`create-questions.ts`, un dossier à la
-  fois), commiter les `id`, migration de rangement, puis relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant le merge.
+- **État** : étapes 1 et 2 validées. Étape 3 : les 35 modèles sont écrits, essayés et mergés (#4986) ; pas encore créés en prod.
+- **Prochaine action** : David crée les brouillons depuis ce worktree, puis commiter les `id`, migration de rangement, relecture dans
+  `/dev/modeles`.
+- **En attente de David** : lancer `create-questions.ts --publier` sur les quatre dossiers `3e-objectifs-vecteurs-*`.
 - **Pièges** : les modèles de 4e sur la translation (`e7ef2835`, `0150ef82`…) n'ont pas le niveau 3e ; `1191f8d2`, `d157dfb2`,
   `787cc937`, `ff3bd841`, `fd7b5085`, `c30aba98` servent aussi au chapitre de 2de : ne pas les modifier.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-vecteurs`, branche `feat/objectifs-3e-vecteurs`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-vecteurs`, branche `feat/objectifs-3e-vecteurs-ids`.
 
 Démarche : skill `/objectifs-chapitre`.
 
