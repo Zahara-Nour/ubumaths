@@ -1,0 +1,291 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Écrire la fonction linéaire d'une situation : cas 1",
+	"description": "Valeur donnée pour une unité.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le fromage coûte ${{eval:c/2;d}}$ euros le kilogramme. On note $f(x)$ le prix, en euros, de $x$ kg de fromage.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "21|23|25|27|29|31"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/2;d}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "x+{{eval:c/2;d}}",
+							"label": "Addition",
+							"message": "Chaque unité de plus compte autant : on multiplie, on n'ajoute pas."
+						},
+						{
+							"answer": "{{eval:c/2;d}}",
+							"label": "x oublié",
+							"message": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+						},
+						{
+							"answer": "\\frac{ {{eval:c/2;d}} }{x}",
+							"label": "Division",
+							"message": "Plus $x$ est grand, plus le résultat est grand : on multiplie par $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ kg, on paie $x$ fois le prix d'un kilogramme.",
+					"Donc $f(x)={{eval:c/2;d}}x$."
+				]
+			},
+			"hint": "Calcule la valeur pour $2$, puis pour $3$ : par quel nombre multiplies-tu à chaque fois ?"
+		},
+		{
+			"statement": "Un train roule à la vitesse constante de ${{v}}$ kilomètres par heure. On note $f(x)$ la distance, en kilomètres, qu'il parcourt en $x$ heures.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "80|90|110|120|140|160"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "x+{{v}}",
+							"label": "Addition",
+							"message": "Chaque unité de plus compte autant : on multiplie, on n'ajoute pas."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "x oublié",
+							"message": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+						},
+						{
+							"answer": "\\frac{ {{v}} }{x}",
+							"label": "Division",
+							"message": "Plus $x$ est grand, plus le résultat est grand : on multiplie par $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x$ heures, il parcourt $x$ fois la distance parcourue en une heure.",
+					"Donc $f(x)={{v}}x$."
+				]
+			},
+			"hint": "Calcule la valeur pour $2$, puis pour $3$ : par quel nombre multiplies-tu à chaque fois ?"
+		},
+		{
+			"statement": "Un polygone a ${{n}}$ côtés de même longueur. On note $f(x)$ son périmètre quand chaque côté mesure $x$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "x+{{n}}",
+							"label": "Addition",
+							"message": "Chaque unité de plus compte autant : on multiplie, on n'ajoute pas."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "x oublié",
+							"message": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+						},
+						{
+							"answer": "\\frac{ {{n}} }{x}",
+							"label": "Division",
+							"message": "Plus $x$ est grand, plus le résultat est grand : on multiplie par $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre est la somme de ${{n}}$ longueurs égales à $x$.",
+					"Donc $f(x)={{n}}x$."
+				]
+			},
+			"hint": "Calcule la valeur pour $2$, puis pour $3$ : par quel nombre multiplies-tu à chaque fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "25"
+			},
+			"answers": ["12.5x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"c": "25"
+			},
+			"answers": ["x+12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque unité de plus compte autant : on multiplie, on n'ajoute pas."
+			}
+		},
+		{
+			"description": "x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "25"
+			},
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"c": "25"
+			},
+			"answers": ["\\frac{ 12.5 }{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus $x$ est grand, plus le résultat est grand : on multiplie par $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "90"
+			},
+			"answers": ["90x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"v": "90"
+			},
+			"answers": ["x+90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque unité de plus compte autant : on multiplie, on n'ajoute pas."
+			}
+		},
+		{
+			"description": "x oublié",
+			"variationIndex": 1,
+			"variables": {
+				"v": "90"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 1,
+			"variables": {
+				"v": "90"
+			},
+			"answers": ["\\frac{ 90 }{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus $x$ est grand, plus le résultat est grand : on multiplie par $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque unité de plus compte autant : on multiplie, on n'ajoute pas."
+			}
+		},
+		{
+			"description": "x oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $x$ : ce nombre est la valeur pour une seule unité."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["\\frac{ 5 }{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus $x$ est grand, plus le résultat est grand : on multiplie par $x$."
+			}
+		}
+	]
+}

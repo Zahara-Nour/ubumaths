@@ -1,0 +1,433 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Résoudre un problème avec une fonction linéaire",
+	"description": "Formule à trouver.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour ${{m}}$ crêpes, une recette demande ${{eval:a*m}}$ grammes de farine. La masse de farine est proportionnelle au nombre de crêpes.\n\nPour ${{n}}$ crêpes, il faut $?$ grammes de farine.\n\nAvec ${{eval:a*r}}$ grammes de farine, on fait $?$ crêpes.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "6..9"
+				},
+				{
+					"name": "r",
+					"expression": "10..15"
+				},
+				{
+					"name": "a",
+					"expression": "20|25|30|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*m+n-m}}",
+							"label": "Raisonnement par addition",
+							"message": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+						},
+						{
+							"answer": "{{eval:a*m*n}}",
+							"label": "Valeur totale",
+							"message": "Tu as multiplié la valeur du départ : cherche d'abord celle d'une seule unité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*a*r}}",
+							"label": "Image calculée",
+							"message": "Ce nombre est déjà le résultat : il faut le diviser, pas le multiplier."
+						},
+						{
+							"answer": "{{eval:a*r-a*m+m}}",
+							"label": "Raisonnement par addition",
+							"message": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une seule crêpe, on trouve ${{eval:a*m}}\\div{{m}}={{a}}$ : la fonction est $f(x)={{a}}x$.",
+					"$f({{n}})={{a}}\\times{{n}}={{eval:a*n}}$.",
+					"On résout ${{a}}x={{eval:a*r}}$ : $x={{eval:a*r}}\\div{{a}}={{r}}$."
+				]
+			},
+			"hint": "Cherche la fonction linéaire de la situation : quelle est la valeur pour une seule unité ?"
+		},
+		{
+			"statement": "En ${{m}}$ minutes, une imprimante sort ${{eval:a*m}}$ pages, toujours au même rythme.\n\nEn ${{n}}$ minutes, elle sort $?$ pages.\n\nPour sortir ${{eval:a*r}}$ pages, il lui faut $?$ minutes.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "6..9"
+				},
+				{
+					"name": "r",
+					"expression": "10..15"
+				},
+				{
+					"name": "a",
+					"expression": "12..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*m+n-m}}",
+							"label": "Raisonnement par addition",
+							"message": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+						},
+						{
+							"answer": "{{eval:a*m*n}}",
+							"label": "Valeur totale",
+							"message": "Tu as multiplié la valeur du départ : cherche d'abord celle d'une seule unité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*a*r}}",
+							"label": "Image calculée",
+							"message": "Ce nombre est déjà le résultat : il faut le diviser, pas le multiplier."
+						},
+						{
+							"answer": "{{eval:a*r-a*m+m}}",
+							"label": "Raisonnement par addition",
+							"message": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une seule minute, on trouve ${{eval:a*m}}\\div{{m}}={{a}}$ : la fonction est $f(x)={{a}}x$.",
+					"$f({{n}})={{a}}\\times{{n}}={{eval:a*n}}$.",
+					"On résout ${{a}}x={{eval:a*r}}$ : $x={{eval:a*r}}\\div{{a}}={{r}}$."
+				]
+			},
+			"hint": "Cherche la fonction linéaire de la situation : quelle est la valeur pour une seule unité ?"
+		},
+		{
+			"statement": "Une voiture roule à vitesse constante. Avec ${{m}}$ litres d'essence, elle parcourt ${{eval:a*m}}$ kilomètres.\n\nAvec ${{n}}$ litres, elle parcourt $?$ kilomètres.\n\nPour parcourir ${{eval:a*r}}$ kilomètres, il lui faut $?$ litres.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "6..9"
+				},
+				{
+					"name": "r",
+					"expression": "10..15"
+				},
+				{
+					"name": "a",
+					"expression": "12..19"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*m+n-m}}",
+							"label": "Raisonnement par addition",
+							"message": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+						},
+						{
+							"answer": "{{eval:a*m*n}}",
+							"label": "Valeur totale",
+							"message": "Tu as multiplié la valeur du départ : cherche d'abord celle d'une seule unité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*a*r}}",
+							"label": "Image calculée",
+							"message": "Ce nombre est déjà le résultat : il faut le diviser, pas le multiplier."
+						},
+						{
+							"answer": "{{eval:a*r-a*m+m}}",
+							"label": "Raisonnement par addition",
+							"message": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour un seul litre, on trouve ${{eval:a*m}}\\div{{m}}={{a}}$ : la fonction est $f(x)={{a}}x$.",
+					"$f({{n}})={{a}}\\times{{n}}={{eval:a*n}}$.",
+					"On résout ${{a}}x={{eval:a*r}}$ : $x={{eval:a*r}}\\div{{a}}={{r}}$."
+				]
+			},
+			"hint": "Cherche la fonction linéaire de la situation : quelle est la valeur pour une seule unité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "7",
+				"r": "12",
+				"a": "25"
+			},
+			"answers": ["175", "12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "7",
+				"r": "12",
+				"a": "25"
+			},
+			"answers": ["103", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+			}
+		},
+		{
+			"description": "Valeur totale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "7",
+				"r": "12",
+				"a": "25"
+			},
+			"answers": ["700", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la valeur du départ : cherche d'abord celle d'une seule unité."
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "7",
+				"r": "12",
+				"a": "25"
+			},
+			"answers": ["175", "7500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est déjà le résultat : il faut le diviser, pas le multiplier."
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "7",
+				"r": "12",
+				"a": "25"
+			},
+			"answers": ["175", "204"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "8",
+				"r": "11",
+				"a": "15"
+			},
+			"answers": ["120", "11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "8",
+				"r": "11",
+				"a": "15"
+			},
+			"answers": ["50", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+			}
+		},
+		{
+			"description": "Valeur totale",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "8",
+				"r": "11",
+				"a": "15"
+			},
+			"answers": ["360", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la valeur du départ : cherche d'abord celle d'une seule unité."
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "8",
+				"r": "11",
+				"a": "15"
+			},
+			"answers": ["120", "2475"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est déjà le résultat : il faut le diviser, pas le multiplier."
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "8",
+				"r": "11",
+				"a": "15"
+			},
+			"answers": ["120", "123"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"n": "8",
+				"r": "14",
+				"a": "16"
+			},
+			"answers": ["128", "14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"n": "8",
+				"r": "14",
+				"a": "16"
+			},
+			"answers": ["83", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+			}
+		},
+		{
+			"description": "Valeur totale",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"n": "8",
+				"r": "14",
+				"a": "16"
+			},
+			"answers": ["640", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la valeur du départ : cherche d'abord celle d'une seule unité."
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"n": "8",
+				"r": "14",
+				"a": "16"
+			},
+			"answers": ["128", "3584"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est déjà le résultat : il faut le diviser, pas le multiplier."
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"n": "8",
+				"r": "14",
+				"a": "16"
+			},
+			"answers": ["128", "149"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté ou retiré un écart : les deux grandeurs sont proportionnelles, on multiplie."
+			}
+		}
+	]
+}

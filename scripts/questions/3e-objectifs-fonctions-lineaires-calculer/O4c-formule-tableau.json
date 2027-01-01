@@ -1,0 +1,339 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Trouver la formule d'une fonction linéaire : tableau de valeurs",
+	"description": "Images données dans un tableau.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est linéaire. Voici un tableau de valeurs de $f$.\n\n| $x$ | ${{n}}$ | ${{r}}$ |\n|---|---|---|\n| $f(x)$ | ${{eval:a*n}}$ | ${{eval:a*r}}$ |\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "6..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{x}{ {{a}} }",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise l'image par le nombre de départ."
+						},
+						{
+							"answer": "x{{eval:a*n-n;+}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un nombre : une fonction linéaire multiplie, elle n'ajoute pas."
+						},
+						{
+							"answer": "{{eval:a*n}}x",
+							"label": "Image prise comme coefficient",
+							"message": "Ce nombre est une image : pour trouver le coefficient, divise-la par le nombre de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans chaque colonne, on passe de $x$ à $f(x)$ en multipliant par le même nombre $a$.",
+					"$a=\\dfrac{ {{eval:a*n}} }{ {{n}} }={{a}}$, donc $f(x)={{a}}x$."
+				]
+			},
+			"hint": "Une fonction linéaire s'écrit $f(x)=ax$. Cherche le nombre $a$ par lequel on a multiplié pour passer de $x$ à $f(x)$."
+		},
+		{
+			"statement": "La fonction $f$ est linéaire. Voici un tableau de valeurs de $f$.\n\n| $x$ | ${{n}}$ | ${{r}}$ |\n|---|---|---|\n| $f(x)$ | ${{eval:a*n}}$ | ${{eval:a*r}}$ |\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "6..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{x}{ {{a}} }",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise l'image par le nombre de départ."
+						},
+						{
+							"answer": "x{{eval:a*n-n;+}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un nombre : une fonction linéaire multiplie, elle n'ajoute pas."
+						},
+						{
+							"answer": "{{eval:a*n}}x",
+							"label": "Image prise comme coefficient",
+							"message": "Ce nombre est une image : pour trouver le coefficient, divise-la par le nombre de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans chaque colonne, on passe de $x$ à $f(x)$ en multipliant par le même nombre $a$.",
+					"$a=\\dfrac{ {{eval:a*n}} }{ {{n}} }={{a}}$, donc $f(x)={{a}}x$."
+				]
+			},
+			"hint": "Une fonction linéaire s'écrit $f(x)=ax$. Cherche le nombre $a$ par lequel on a multiplié pour passer de $x$ à $f(x)$."
+		},
+		{
+			"statement": "La fonction $f$ est linéaire. Voici un tableau de valeurs de $f$.\n\n| $x$ | ${{n}}$ | ${{r}}$ |\n|---|---|---|\n| $f(x)$ | ${{eval:c*n/2}}$ | ${{eval:c*r/2}}$ |\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "n",
+					"expression": "2|4"
+				},
+				{
+					"name": "r",
+					"expression": "6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/2;d}}x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{x}{ {{eval:c/2;d}} }",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise l'image par le nombre de départ."
+						},
+						{
+							"answer": "x{{eval:c*n/2-n;+}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un nombre : une fonction linéaire multiplie, elle n'ajoute pas."
+						},
+						{
+							"answer": "{{eval:c*n/2}}x",
+							"label": "Image prise comme coefficient",
+							"message": "Ce nombre est une image : pour trouver le coefficient, divise-la par le nombre de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans chaque colonne, on passe de $x$ à $f(x)$ en multipliant par le même nombre $a$.",
+					"$a=\\dfrac{ {{eval:c*n/2}} }{ {{n}} }={{eval:c/2;d}}$, donc $f(x)={{eval:c/2;d}}x$."
+				]
+			},
+			"hint": "Une fonction linéaire s'écrit $f(x)=ax$. Cherche le nombre $a$ par lequel on a multiplié pour passer de $x$ à $f(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"n": "3",
+				"r": "7"
+			},
+			"answers": ["4x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"n": "3",
+				"r": "7"
+			},
+			"answers": ["\\frac{x}{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise l'image par le nombre de départ."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"n": "3",
+				"r": "7"
+			},
+			"answers": ["x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un nombre : une fonction linéaire multiplie, elle n'ajoute pas."
+			}
+		},
+		{
+			"description": "Image prise comme coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"n": "3",
+				"r": "7"
+			},
+			"answers": ["12x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est une image : pour trouver le coefficient, divise-la par le nombre de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"n": "2",
+				"r": "6"
+			},
+			"answers": ["-5x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"n": "2",
+				"r": "6"
+			},
+			"answers": ["\\frac{x}{ -5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise l'image par le nombre de départ."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"n": "2",
+				"r": "6"
+			},
+			"answers": ["x-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un nombre : une fonction linéaire multiplie, elle n'ajoute pas."
+			}
+		},
+		{
+			"description": "Image prise comme coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"n": "2",
+				"r": "6"
+			},
+			"answers": ["-10x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est une image : pour trouver le coefficient, divise-la par le nombre de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"n": "4",
+				"r": "6"
+			},
+			"answers": ["2.5x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"n": "4",
+				"r": "6"
+			},
+			"answers": ["\\frac{x}{ 2.5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise l'image par le nombre de départ."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"n": "4",
+				"r": "6"
+			},
+			"answers": ["x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un nombre : une fonction linéaire multiplie, elle n'ajoute pas."
+			}
+		},
+		{
+			"description": "Image prise comme coefficient",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"n": "4",
+				"r": "6"
+			},
+			"answers": ["10x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est une image : pour trouver le coefficient, divise-la par le nombre de départ."
+			}
+		}
+	]
+}

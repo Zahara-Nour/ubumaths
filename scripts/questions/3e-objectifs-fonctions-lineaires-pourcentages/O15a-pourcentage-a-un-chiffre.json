@@ -1,0 +1,367 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "3-036"
+	},
+	"title": "Trouver un coefficient multiplicateur : petits pourcentages",
+	"description": "Hausse ou baisse de moins de 10 %.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un loyer a augmenté de ${{t}}~\\%$. Il a été multiplié par $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1+t/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1+t/10;d}}",
+							"label": "Dixièmes au lieu de centièmes",
+							"message": "Attention à la virgule : pour un pourcentage, on compte en centièmes, pas en dixièmes."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Évolution seule",
+							"message": "Ce nombre donne seulement ce qui change : il faut partir de la quantité entière."
+						},
+						{
+							"answer": "{{eval:1-t/100;d}}",
+							"label": "Sens de l'évolution",
+							"message": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}~\\%$, c'est ${{eval:t/100;d}}$.",
+					"On calcule $1+{{eval:t/100;d}}={{eval:1+t/100;d}}$ : c'est le coefficient multiplicateur."
+				]
+			},
+			"hint": "Pars de $100$ : combien vaut-il après l'évolution ? Par quel nombre l'a-t-on multiplié ?"
+		},
+		{
+			"statement": "Un prix a baissé de ${{t}}~\\%$. Il a été multiplié par $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-t/10;d}}",
+							"label": "Dixièmes au lieu de centièmes",
+							"message": "Attention à la virgule : pour un pourcentage, on compte en centièmes, pas en dixièmes."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Évolution seule",
+							"message": "Ce nombre donne seulement ce qui change : il faut partir de la quantité entière."
+						},
+						{
+							"answer": "{{eval:1+t/100;d}}",
+							"label": "Sens de l'évolution",
+							"message": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}~\\%$, c'est ${{eval:t/100;d}}$.",
+					"On calcule $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$ : c'est le coefficient multiplicateur."
+				]
+			},
+			"hint": "Pars de $100$ : combien vaut-il après l'évolution ? Par quel nombre l'a-t-on multiplié ?"
+		},
+		{
+			"statement": "Un salaire a augmenté de ${{t}}~\\%$. Il a été multiplié par $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1+t/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1+t/10;d}}",
+							"label": "Dixièmes au lieu de centièmes",
+							"message": "Attention à la virgule : pour un pourcentage, on compte en centièmes, pas en dixièmes."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Évolution seule",
+							"message": "Ce nombre donne seulement ce qui change : il faut partir de la quantité entière."
+						},
+						{
+							"answer": "{{eval:1-t/100;d}}",
+							"label": "Sens de l'évolution",
+							"message": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}~\\%$, c'est ${{eval:t/100;d}}$.",
+					"On calcule $1+{{eval:t/100;d}}={{eval:1+t/100;d}}$ : c'est le coefficient multiplicateur."
+				]
+			},
+			"hint": "Pars de $100$ : combien vaut-il après l'évolution ? Par quel nombre l'a-t-on multiplié ?"
+		},
+		{
+			"statement": "Le nombre d'élèves d'un collège a diminué de ${{t}}~\\%$. Il a été multiplié par $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-t/10;d}}",
+							"label": "Dixièmes au lieu de centièmes",
+							"message": "Attention à la virgule : pour un pourcentage, on compte en centièmes, pas en dixièmes."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Évolution seule",
+							"message": "Ce nombre donne seulement ce qui change : il faut partir de la quantité entière."
+						},
+						{
+							"answer": "{{eval:1+t/100;d}}",
+							"label": "Sens de l'évolution",
+							"message": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}~\\%$, c'est ${{eval:t/100;d}}$.",
+					"On calcule $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$ : c'est le coefficient multiplicateur."
+				]
+			},
+			"hint": "Pars de $100$ : combien vaut-il après l'évolution ? Par quel nombre l'a-t-on multiplié ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["1.04"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dixièmes au lieu de centièmes",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["1.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à la virgule : pour un pourcentage, on compte en centièmes, pas en dixièmes."
+			}
+		},
+		{
+			"description": "Évolution seule",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["0.04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre donne seulement ce qui change : il faut partir de la quantité entière."
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["0.96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["0.97"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dixièmes au lieu de centièmes",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["0.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à la virgule : pour un pourcentage, on compte en centièmes, pas en dixièmes."
+			}
+		},
+		{
+			"description": "Évolution seule",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["0.03"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre donne seulement ce qui change : il faut partir de la quantité entière."
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["1.03"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["1.02"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dixièmes au lieu de centièmes",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["1.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à la virgule : pour un pourcentage, on compte en centièmes, pas en dixièmes."
+			}
+		},
+		{
+			"description": "Évolution seule",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["0.02"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre donne seulement ce qui change : il faut partir de la quantité entière."
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["0.98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"t": "6"
+			},
+			"answers": ["0.94"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dixièmes au lieu de centièmes",
+			"variationIndex": 3,
+			"variables": {
+				"t": "6"
+			},
+			"answers": ["0.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à la virgule : pour un pourcentage, on compte en centièmes, pas en dixièmes."
+			}
+		},
+		{
+			"description": "Évolution seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "6"
+			},
+			"answers": ["0.06"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre donne seulement ce qui change : il faut partir de la quantité entière."
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 3,
+			"variables": {
+				"t": "6"
+			},
+			"answers": ["1.06"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de l'évolution : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		}
+	]
+}

@@ -1,0 +1,391 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Dire si une situation se traduit par une fonction linéaire : cas 2",
+	"description": "Relevés dans un tableau.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un magasin affiche ces prix.\n\n| Masse (kg) | Prix (euros) |\n|---|---|\n| $2$ | ${{eval:2*a}}$ |\n| $3$ | ${{eval:3*a}}$ |\n| $7$ | ${{eval:7*a}}$ |\n\nCes relevés peuvent-ils venir d'une fonction linéaire ?\n\n```choix\nmelanger: non\n- Oui, car le prix divisé par la masse donne toujours le même nombre\n- Oui, car le prix augmente régulièrement\n- Non, car le prix divisé par la masse ne donne pas toujours le même nombre\n- Non, car on n'ajoute pas toujours le même nombre\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Raisonnement par addition",
+							"message": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+						},
+						{
+							"answer": "2",
+							"label": "Quotients",
+							"message": "Calcule les trois quotients : ils sont tous égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Raisonnement par addition",
+							"message": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule les quotients.",
+					"${{eval:2*a}}\\div2={{a}}$",
+					"${{eval:3*a}}\\div3={{a}}$",
+					"${{eval:7*a}}\\div7={{a}}$",
+					"Les trois quotients sont égaux à ${{a}}$ : c'est une fonction linéaire, de coefficient ${{a}}$."
+				]
+			},
+			"hint": "Divise chaque nombre de droite par celui de gauche. Que remarques-tu ?"
+		},
+		{
+			"statement": "On relève la distance parcourue par un cycliste.\n\n| Durée (h) | Distance (km) |\n|---|---|\n| $2$ | ${{eval:2*a}}$ |\n| $5$ | ${{eval:5*a}}$ |\n| $6$ | ${{eval:6*a}}$ |\n\nCes relevés peuvent-ils venir d'une fonction linéaire ?\n\n```choix\nmelanger: non\n- Oui, car la distance divisée par la durée donne toujours le même nombre\n- Oui, car la distance augmente régulièrement\n- Non, car la distance divisée par la durée ne donne pas toujours le même nombre\n- Non, car on n'ajoute pas toujours le même nombre\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "14..19"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Raisonnement par addition",
+							"message": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+						},
+						{
+							"answer": "2",
+							"label": "Quotients",
+							"message": "Calcule les trois quotients : ils sont tous égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Raisonnement par addition",
+							"message": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule les quotients.",
+					"${{eval:2*a}}\\div2={{a}}$",
+					"${{eval:5*a}}\\div5={{a}}$",
+					"${{eval:6*a}}\\div6={{a}}$",
+					"Les trois quotients sont égaux à ${{a}}$ : c'est une fonction linéaire, de coefficient ${{a}}$."
+				]
+			},
+			"hint": "Divise chaque nombre de droite par celui de gauche. Que remarques-tu ?"
+		},
+		{
+			"statement": "Un magasin affiche ces prix.\n\n| Masse (kg) | Prix (euros) |\n|---|---|\n| $1$ | ${{eval:a+b}}$ |\n| $2$ | ${{eval:2*a+b}}$ |\n| $4$ | ${{eval:4*a+b}}$ |\n\nCes relevés peuvent-ils venir d'une fonction linéaire ?\n\n```choix\nmelanger: non\n- Oui, car le prix divisé par la masse donne toujours le même nombre\n- Oui, car le prix augmente régulièrement\n- Non, car le prix divisé par la masse ne donne pas toujours le même nombre\n- Non, car on n'ajoute pas toujours le même nombre\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Quotients",
+							"message": "Calcule les trois quotients : ils ne sont pas tous égaux."
+						},
+						{
+							"answer": "1",
+							"label": "Raisonnement par addition",
+							"message": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+						},
+						{
+							"answer": "3",
+							"label": "Raisonnement par addition",
+							"message": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule les quotients.",
+					"${{eval:a+b}}\\div1={{eval:a+b}}$",
+					"${{eval:2*a+b}}\\div2={{eval:a+b/2;d}}$",
+					"${{eval:4*a+b}}\\div4={{eval:a+b/4;d}}$",
+					"Les quotients ne sont pas tous égaux : ce n'est pas une fonction linéaire."
+				]
+			},
+			"hint": "Divise chaque nombre de droite par celui de gauche. Que remarques-tu ?"
+		},
+		{
+			"statement": "On relève la distance parcourue par un cycliste.\n\n| Durée (h) | Distance (km) |\n|---|---|\n| $1$ | ${{eval:a+2*b}}$ |\n| $2$ | ${{eval:2*a+2*b}}$ |\n| $4$ | ${{eval:4*a+2*b}}$ |\n\nCes relevés peuvent-ils venir d'une fonction linéaire ?\n\n```choix\nmelanger: non\n- Oui, car la distance divisée par la durée donne toujours le même nombre\n- Oui, car la distance augmente régulièrement\n- Non, car la distance divisée par la durée ne donne pas toujours le même nombre\n- Non, car on n'ajoute pas toujours le même nombre\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "12..18"
+				},
+				{
+					"name": "b",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Quotients",
+							"message": "Calcule les trois quotients : ils ne sont pas tous égaux."
+						},
+						{
+							"answer": "1",
+							"label": "Raisonnement par addition",
+							"message": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+						},
+						{
+							"answer": "3",
+							"label": "Raisonnement par addition",
+							"message": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule les quotients.",
+					"${{eval:a+2*b}}\\div1={{eval:a+2*b}}$",
+					"${{eval:2*a+2*b}}\\div2={{eval:a+b}}$",
+					"${{eval:4*a+2*b}}\\div4={{eval:a+b/2;d}}$",
+					"Les quotients ne sont pas tous égaux : ce n'est pas une fonction linéaire."
+				]
+			},
+			"hint": "Divise chaque nombre de droite par celui de gauche. Que remarques-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+			}
+		},
+		{
+			"description": "Quotients",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois quotients : ils sont tous égaux."
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+			}
+		},
+		{
+			"description": "Quotients",
+			"variationIndex": 1,
+			"variables": {
+				"a": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois quotients : ils sont tous égaux."
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotients",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois quotients : ils ne sont pas tous égaux."
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "15",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotients",
+			"variationIndex": 3,
+			"variables": {
+				"a": "15",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois quotients : ils ne sont pas tous égaux."
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 3,
+			"variables": {
+				"a": "15",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+			}
+		},
+		{
+			"description": "Raisonnement par addition",
+			"variationIndex": 3,
+			"variables": {
+				"a": "15",
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas ce qu'on ajoute qui compte : compare les quotients."
+			}
+		}
+	]
+}

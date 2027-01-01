@@ -1,0 +1,295 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "3-036"
+	},
+	"title": "Retrouver le pourcentage d'une évolution : cas 1",
+	"description": "Coefficient plus grand que 1.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une quantité est multipliée par ${{eval:1+t/100;d}}$. C'est :\n\n```choix\nmelanger: non\n- une augmentation\n- une diminution\n```\n\nElle est de $?~\\%$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "11..19|21..29|31..39|45|55|75"
+				}
+			],
+			"conditions": ["100+t != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de l'évolution",
+							"message": "Compare ce nombre à un : plus grand, la quantité augmente ; plus petit, elle diminue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100+t}}",
+							"label": "Coefficient recopié",
+							"message": "C'est ce que devient une quantité de 100 : il reste à trouver ce qui a changé."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Pas en pourcentage",
+							"message": "Écris ce nombre en pourcentage : compte les centièmes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:1+t/100;d}}$ est plus grand que $1$ : c'est une augmentation.",
+					"${{eval:1+t/100;d}}-1={{eval:t/100;d}}$, soit ${{t}}~\\%$."
+				]
+			},
+			"hint": "Compare ce nombre à $1$. Si la quantité valait $100$ au départ, combien vaudrait-elle maintenant ?"
+		},
+		{
+			"statement": "Une quantité est multipliée par ${{eval:1+t/100;d}}$. C'est :\n\n```choix\nmelanger: non\n- une augmentation\n- une diminution\n```\n\nElle est de $?~\\%$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "10|20|30|40|50|60"
+				}
+			],
+			"conditions": ["100+t != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de l'évolution",
+							"message": "Compare ce nombre à un : plus grand, la quantité augmente ; plus petit, elle diminue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100+t}}",
+							"label": "Coefficient recopié",
+							"message": "C'est ce que devient une quantité de 100 : il reste à trouver ce qui a changé."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Pas en pourcentage",
+							"message": "Écris ce nombre en pourcentage : compte les centièmes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:1+t/100;d}}$ est plus grand que $1$ : c'est une augmentation.",
+					"${{eval:1+t/100;d}}-1={{eval:t/100;d}}$, soit ${{t}}~\\%$."
+				]
+			},
+			"hint": "Compare ce nombre à $1$. Si la quantité valait $100$ au départ, combien vaudrait-elle maintenant ?"
+		},
+		{
+			"statement": "Une quantité est multipliée par ${{eval:1+t/100;d}}$. C'est :\n\n```choix\nmelanger: non\n- une augmentation\n- une diminution\n```\n\nElle est de $?~\\%$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["100+t != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de l'évolution",
+							"message": "Compare ce nombre à un : plus grand, la quantité augmente ; plus petit, elle diminue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100+t}}",
+							"label": "Coefficient recopié",
+							"message": "C'est ce que devient une quantité de 100 : il reste à trouver ce qui a changé."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Pas en pourcentage",
+							"message": "Écris ce nombre en pourcentage : compte les centièmes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:1+t/100;d}}$ est plus grand que $1$ : c'est une augmentation.",
+					"${{eval:1+t/100;d}}-1={{eval:t/100;d}}$, soit ${{t}}~\\%$."
+				]
+			},
+			"hint": "Compare ce nombre à $1$. Si la quantité valait $100$ au départ, combien vaudrait-elle maintenant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "35"
+			},
+			"answers": ["0", "35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 0,
+			"variables": {
+				"t": "35"
+			},
+			"answers": ["1", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare ce nombre à un : plus grand, la quantité augmente ; plus petit, elle diminue."
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 0,
+			"variables": {
+				"t": "35"
+			},
+			"answers": ["0", "135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient une quantité de 100 : il reste à trouver ce qui a changé."
+			}
+		},
+		{
+			"description": "Pas en pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"t": "35"
+			},
+			"answers": ["0", "0.35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage : compte les centièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["0", "20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["1", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare ce nombre à un : plus grand, la quantité augmente ; plus petit, elle diminue."
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["0", "120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient une quantité de 100 : il reste à trouver ce qui a changé."
+			}
+		},
+		{
+			"description": "Pas en pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["0", "0.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage : compte les centièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare ce nombre à un : plus grand, la quantité augmente ; plus petit, elle diminue."
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0", "105"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient une quantité de 100 : il reste à trouver ce qui a changé."
+			}
+		},
+		{
+			"description": "Pas en pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0", "0.05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage : compte les centièmes."
+			}
+		}
+	]
+}

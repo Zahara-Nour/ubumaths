@@ -1,0 +1,483 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "3-037"
+	},
+	"title": "Écrire une égalité de Thalès sur un graphique de proportionnalité",
+	"description": "Longueurs à écrire.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $\\mathcal{D}$ représente une situation de proportionnalité. $A$ et $B$ sont deux de ses points. $H$ et $K$ sont sur l'axe des abscisses, à la verticale de $A$ et de $B$.\n\n```courbe\nx: -1 ; {{eval:r+1}}\ny: -1 ; {{eval:ceil(q*r/p)+1}}\ngrille: 1 ; 1\nf(x) = ({{q}})/({{p}})*x   bleu   nom=\\mathcal{D}\npoints: O(0 ; 0), A({{p}} ; {{q}}), B({{r}} ; {{q}}*{{r}}/{{p}}), H({{p}} ; 0), K({{r}} ; 0)\nasymptotes: x={{p}} ; x={{r}}\ntaille: moyenne\ndescription: Droite D passant par l'origine O, points A et B de D, H et K sur l'axe des abscisses ; verticales en pointillé.\n```\n\nComplète l'égalité donnée par le théorème de Thalès.\n\n$$\\dfrac{OA}{?} = \\dfrac{?}{OK} = \\dfrac{AH}{?}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "r",
+					"expression": "6..8"
+				}
+			],
+			"conditions": ["q*r/p < 11"],
+			"blanks": [
+				{
+					"expectedAnswer": "OB",
+					"expectedErrors": [
+						{
+							"answer": "AB",
+							"label": "Morceau pris pour un côté",
+							"message": "Ce segment n'est pas un côté d'un des deux triangles. Pars toujours de l'origine."
+						},
+						{
+							"answer": "OK",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "OH",
+					"expectedErrors": [
+						{
+							"answer": "HK",
+							"label": "Morceau pris pour un côté",
+							"message": "Ce segment n'est pas un côté d'un des deux triangles. Pars toujours de l'origine."
+						},
+						{
+							"answer": "OA",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "BK",
+					"expectedErrors": [
+						{
+							"answer": "OK",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						},
+						{
+							"answer": "OB",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites $(AH)$ et $(BK)$ sont parallèles, car elles sont perpendiculaires au même axe. Les triangles $OAH$ et $OBK$ ont donc leurs côtés proportionnels.",
+					"$$\\dfrac{OA}{OB} = \\dfrac{OH}{OK} = \\dfrac{AH}{BK}$$"
+				]
+			},
+			"hint": "Repère les deux triangles $OAH$ et $OBK$ : chaque quotient compare un côté du petit et le côté correspondant du grand."
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ représente une situation de proportionnalité. $A$ et $B$ sont deux de ses points. $H$ et $K$ sont sur l'axe des abscisses, à la verticale de $A$ et de $B$.\n\n```courbe\nx: -1 ; {{eval:r+1}}\ny: -1 ; {{eval:ceil(q*r/p)+1}}\ngrille: 1 ; 1\nf(x) = ({{q}})/({{p}})*x   bleu   nom=\\mathcal{D}\npoints: O(0 ; 0), A({{p}} ; {{q}}), B({{r}} ; {{q}}*{{r}}/{{p}}), H({{p}} ; 0), K({{r}} ; 0)\nasymptotes: x={{p}} ; x={{r}}\ntaille: moyenne\ndescription: Droite D passant par l'origine O, points A et B de D, H et K sur l'axe des abscisses ; verticales en pointillé.\n```\n\nComplète l'égalité donnée par le théorème de Thalès.\n\n$$\\dfrac{?}{OB} = \\dfrac{OH}{?} = \\dfrac{?}{BK}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "r",
+					"expression": "6..8"
+				}
+			],
+			"conditions": ["q*r/p < 11"],
+			"blanks": [
+				{
+					"expectedAnswer": "OA",
+					"expectedErrors": [
+						{
+							"answer": "AB",
+							"label": "Morceau pris pour un côté",
+							"message": "Ce segment n'est pas un côté d'un des deux triangles. Pars toujours de l'origine."
+						},
+						{
+							"answer": "OH",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "OK",
+					"expectedErrors": [
+						{
+							"answer": "HK",
+							"label": "Morceau pris pour un côté",
+							"message": "Ce segment n'est pas un côté d'un des deux triangles. Pars toujours de l'origine."
+						},
+						{
+							"answer": "OB",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "AH",
+					"expectedErrors": [
+						{
+							"answer": "OH",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						},
+						{
+							"answer": "OA",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites $(AH)$ et $(BK)$ sont parallèles, car elles sont perpendiculaires au même axe. Les triangles $OAH$ et $OBK$ ont donc leurs côtés proportionnels.",
+					"$$\\dfrac{OA}{OB} = \\dfrac{OH}{OK} = \\dfrac{AH}{BK}$$"
+				]
+			},
+			"hint": "Repère les deux triangles $OAH$ et $OBK$ : chaque quotient compare un côté du petit et le côté correspondant du grand."
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ représente une situation de proportionnalité. $A$ et $B$ sont deux de ses points. $H$ et $K$ sont sur l'axe des abscisses, à la verticale de $A$ et de $B$.\n\n```courbe\nx: -1 ; {{eval:r+1}}\ny: -1 ; {{eval:ceil(q*r/p)+1}}\ngrille: 1 ; 1\nf(x) = ({{q}})/({{p}})*x   bleu   nom=\\mathcal{D}\npoints: O(0 ; 0), A({{p}} ; {{q}}), B({{r}} ; {{q}}*{{r}}/{{p}}), H({{p}} ; 0), K({{r}} ; 0)\nasymptotes: x={{p}} ; x={{r}}\ntaille: moyenne\ndescription: Droite D passant par l'origine O, points A et B de D, H et K sur l'axe des abscisses ; verticales en pointillé.\n```\n\nComplète l'égalité donnée par le théorème de Thalès.\n\n$$\\dfrac{OH}{?} = \\dfrac{AH}{?}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "r",
+					"expression": "6..8"
+				}
+			],
+			"conditions": ["q*r/p < 11"],
+			"blanks": [
+				{
+					"expectedAnswer": "OK",
+					"expectedErrors": [
+						{
+							"answer": "HK",
+							"label": "Morceau pris pour un côté",
+							"message": "Ce segment n'est pas un côté d'un des deux triangles. Pars toujours de l'origine."
+						},
+						{
+							"answer": "OB",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "BK",
+					"expectedErrors": [
+						{
+							"answer": "OK",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						},
+						{
+							"answer": "OB",
+							"label": "Mauvais côté",
+							"message": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites $(AH)$ et $(BK)$ sont parallèles, car elles sont perpendiculaires au même axe. Les triangles $OAH$ et $OBK$ ont donc leurs côtés proportionnels.",
+					"$$\\dfrac{OA}{OB} = \\dfrac{OH}{OK} = \\dfrac{AH}{BK}$$"
+				]
+			},
+			"hint": "Repère les deux triangles $OAH$ et $OBK$ : chaque quotient compare un côté du petit et le côté correspondant du grand."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "6"
+			},
+			"answers": ["OB", "OH", "BK"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "6"
+			},
+			"answers": ["AB", "OH", "BK"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce segment n'est pas un côté d'un des deux triangles. Pars toujours de l'origine."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "6"
+			},
+			"answers": ["OK", "OH", "BK"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "6"
+			},
+			"answers": ["OB", "HK", "BK"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce segment n'est pas un côté d'un des deux triangles. Pars toujours de l'origine."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "6"
+			},
+			"answers": ["OB", "OA", "BK"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "6"
+			},
+			"answers": ["OB", "OH", "OK"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "6"
+			},
+			"answers": ["OB", "OH", "OB"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "3",
+				"r": "8"
+			},
+			"answers": ["OA", "OK", "AH"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "3",
+				"r": "8"
+			},
+			"answers": ["AB", "OK", "AH"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce segment n'est pas un côté d'un des deux triangles. Pars toujours de l'origine."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "3",
+				"r": "8"
+			},
+			"answers": ["OH", "OK", "AH"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "3",
+				"r": "8"
+			},
+			"answers": ["OA", "HK", "AH"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce segment n'est pas un côté d'un des deux triangles. Pars toujours de l'origine."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "3",
+				"r": "8"
+			},
+			"answers": ["OA", "OB", "AH"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "3",
+				"r": "8"
+			},
+			"answers": ["OA", "OK", "OH"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "3",
+				"r": "8"
+			},
+			"answers": ["OA", "OK", "OA"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"r": "6"
+			},
+			"answers": ["OK", "BK"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Morceau pris pour un côté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"r": "6"
+			},
+			"answers": ["HK", "BK"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce segment n'est pas un côté d'un des deux triangles. Pars toujours de l'origine."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"r": "6"
+			},
+			"answers": ["OB", "BK"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"r": "6"
+			},
+			"answers": ["OK", "OK"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"r": "6"
+			},
+			"answers": ["OK", "OB"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux côtés ne se correspondent pas : compare deux côtés portés par la même droite, ou les deux côtés verticaux."
+			}
+		}
+	]
+}
