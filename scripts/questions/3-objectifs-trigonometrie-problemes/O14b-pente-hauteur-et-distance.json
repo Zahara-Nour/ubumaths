@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul d'angles",
+		"point": "3-061"
+	},
+	"title": "Calculer l'angle d'une pente, d'une rampe ou d'une échelle : cas 2",
+	"description": "La hauteur et la distance au sol sont connues.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un toit monte du bord $A$ jusqu'au sommet $T$ de la maison. Le point $M$ est juste au-dessous de $T$ à la même hauteur que $A$ sur la figure. On donne :\n\n- $MT={{eval:m;d}}~\\unit{m}$ et $AM={{eval:n;d}}~\\unit{m}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle MAT rectangle en M, angle en A marqué.\n---\nM = point({{eval:round(100*(5+3.1*cos((0-(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0-(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nA = point({{eval:round(100*(5-3.1*cos((0+(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((0+(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nT = point({{eval:round(100*(5+3.1*cos((0+(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0+(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nsegment(M, A)\nsegment(A, T)\nsegment(T, M)\nangle(A, M, T, marque=\"carre\")\nangle(T, A, M)\n```\n\nCalcule la mesure de l'angle entre le toit et l'horizontale, c'est-à-dire $\\widehat{MAT}$ arrondie au degré.\n\n$\\widehat{MAT}\\approx ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "mm",
+					"expression": "15..50"
+				},
+				{
+					"name": "nn",
+					"expression": "30..70"
+				},
+				{
+					"name": "m",
+					"expression": "eval:mm/10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:nn/10"
+				}
+			],
+			"conditions": [
+				"mm < nn",
+				"atan(m/n)*180/\\pi >= 22",
+				"atan(m/n)*180/\\pi <= 44",
+				"abs((atan(m/n)*180/\\pi)-round((atan(m/n)*180/\\pi))) < 0.4",
+				"abs((atan(m/n)*180/\\pi)-(90-atan(m/n)*180/\\pi)) > 1.1",
+				"abs((atan(m/n)*180/\\pi)-(asin(m/n)*180/\\pi)) > 1.1",
+				"abs((90-atan(m/n)*180/\\pi)-(asin(m/n)*180/\\pi)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(atan(m/n)*180/\\pi);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(90-atan(m/n)*180/\\pi);d}}",
+							"label": "L'autre angle aigu",
+							"message": "C'est l'autre angle aigu du triangle. Vérifie quel côté touche l'angle demandé et lequel est en face."
+						},
+						{
+							"answer": "{{eval:round(asin(m/n)*180/\\pi);d}}",
+							"label": "Sinus au lieu de tangente",
+							"message": "Tu as utilisé le sinus, mais aucun des deux côtés connus n'est l'hypoténuse : il faut la tangente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle cherché, on connaît le côté opposé et le côté adjacent : on utilise la tangente.",
+					"$$\\tan\\widehat{MAT}=\\dfrac{MT}{AM}=\\dfrac{ {{eval:m;d}} }{ {{eval:n;d}} }$$",
+					"Avec la touche $\\tan^{-1}$ de la calculatrice en degrés, on trouve $\\widehat{MAT}\\approx {{eval:round(atan(m/n)*180/\\pi);d}}^{\\circ}$ au degré près."
+				]
+			},
+			"hint": "Repère les deux côtés connus : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		},
+		{
+			"statement": "Un tremplin de skate $[DH]$ part du sol en $D$ et monte jusqu'au point $H$ juste au-dessus du point $S$ du sol. On donne :\n\n- $HS={{eval:m;d}}~\\unit{m}$ et $DS={{eval:n;d}}~\\unit{m}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle SDH rectangle en S, angle en D marqué.\n---\nS = point({{eval:round(100*(5+3.1*cos((180+(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180+(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nD = point({{eval:round(100*(5-3.1*cos((180-(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((180-(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nH = point({{eval:round(100*(5+3.1*cos((180-(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180-(atan(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nsegment(S, D)\nsegment(D, H)\nsegment(H, S)\nangle(D, S, H, marque=\"carre\")\nangle(H, D, S)\n```\n\nCalcule la mesure de l'angle entre le tremplin et le sol, c'est-à-dire $\\widehat{HDS}$ arrondie au degré.\n\n$\\widehat{HDS}\\approx ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "mm",
+					"expression": "8..25"
+				},
+				{
+					"name": "nn",
+					"expression": "20..50"
+				},
+				{
+					"name": "m",
+					"expression": "eval:mm/10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:nn/10"
+				}
+			],
+			"conditions": [
+				"mm < nn",
+				"atan(m/n)*180/\\pi >= 15",
+				"atan(m/n)*180/\\pi <= 43",
+				"abs((atan(m/n)*180/\\pi)-round((atan(m/n)*180/\\pi))) < 0.4",
+				"abs((atan(m/n)*180/\\pi)-(90-atan(m/n)*180/\\pi)) > 1.1",
+				"abs((atan(m/n)*180/\\pi)-(asin(m/n)*180/\\pi)) > 1.1",
+				"abs((90-atan(m/n)*180/\\pi)-(asin(m/n)*180/\\pi)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(atan(m/n)*180/\\pi);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(90-atan(m/n)*180/\\pi);d}}",
+							"label": "L'autre angle aigu",
+							"message": "C'est l'autre angle aigu du triangle. Vérifie quel côté touche l'angle demandé et lequel est en face."
+						},
+						{
+							"answer": "{{eval:round(asin(m/n)*180/\\pi);d}}",
+							"label": "Sinus au lieu de tangente",
+							"message": "Tu as utilisé le sinus, mais aucun des deux côtés connus n'est l'hypoténuse : il faut la tangente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle cherché, on connaît le côté opposé et le côté adjacent : on utilise la tangente.",
+					"$$\\tan\\widehat{HDS}=\\dfrac{HS}{DS}=\\dfrac{ {{eval:m;d}} }{ {{eval:n;d}} }$$",
+					"Avec la touche $\\tan^{-1}$ de la calculatrice en degrés, on trouve $\\widehat{HDS}\\approx {{eval:round(atan(m/n)*180/\\pi);d}}^{\\circ}$ au degré près."
+				]
+			},
+			"hint": "Repère les deux côtés connus : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"mm": "30",
+				"nn": "67",
+				"m": "3",
+				"n": "6.7"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "L'autre angle aigu",
+			"variationIndex": 0,
+			"variables": {
+				"mm": "30",
+				"nn": "67",
+				"m": "3",
+				"n": "6.7"
+			},
+			"answers": ["66"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre angle aigu du triangle. Vérifie quel côté touche l'angle demandé et lequel est en face."
+			}
+		},
+		{
+			"description": "Sinus au lieu de tangente",
+			"variationIndex": 0,
+			"variables": {
+				"mm": "30",
+				"nn": "67",
+				"m": "3",
+				"n": "6.7"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus, mais aucun des deux côtés connus n'est l'hypoténuse : il faut la tangente."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"mm": "19",
+				"nn": "49",
+				"m": "1.9",
+				"n": "4.9"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "L'autre angle aigu",
+			"variationIndex": 1,
+			"variables": {
+				"mm": "19",
+				"nn": "49",
+				"m": "1.9",
+				"n": "4.9"
+			},
+			"answers": ["69"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre angle aigu du triangle. Vérifie quel côté touche l'angle demandé et lequel est en face."
+			}
+		},
+		{
+			"description": "Sinus au lieu de tangente",
+			"variationIndex": 1,
+			"variables": {
+				"mm": "19",
+				"nn": "49",
+				"m": "1.9",
+				"n": "4.9"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus, mais aucun des deux côtés connus n'est l'hypoténuse : il faut la tangente."
+			}
+		}
+	]
+}

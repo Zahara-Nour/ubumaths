@@ -1,0 +1,334 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Calculer un côté de l'angle droit : cas 2",
+	"description": "Le côté adjacent est connu, on cherche le côté opposé.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le triangle $DIJ$ est rectangle en $D$ sur cette figure. On donne :\n\n- $DI={{k}}~\\unit{cm}$ et $\\widehat{DIJ}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle DIJ rectangle en D, angle en I marqué.\n---\nD = point({{eval:round(100*(5+3.1*cos((0-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0-(b))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nI = point({{eval:round(100*(5-3.1*cos((0+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((0+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nJ = point({{eval:round(100*(5+3.1*cos((0+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nsegment(D, I)\nsegment(I, J)\nsegment(J, D)\nangle(I, D, J, marque=\"carre\")\nangle(J, I, D)\n```\n\nCalcule la longueur $DJ$ arrondie au dixième.\n\n$DJ\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..70"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*tan(b*\\pi/180))-round(10*(k*tan(b*\\pi/180)))) < 0.4",
+				"abs((k*tan(b*\\pi/180))-(k/tan(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k*tan(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k/tan(b*\\pi/180)))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}",
+							"label": "Sinus au lieu de tangente",
+							"message": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+						},
+						{
+							"answer": "{{eval:round(10*(k*tan(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle connu, on a le côté adjacent et on cherche le côté opposé : on utilise la tangente.",
+					"$$\\tan\\widehat{DIJ}=\\dfrac{DJ}{DI}$$",
+					"$$\\tan({{b}}^{\\circ})=\\dfrac{DJ}{ {{k}} }$$",
+					"$$DJ={{k}}\\times\\tan({{b}}^{\\circ})$$",
+					"$DJ\\approx {{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}~\\unit{cm}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Repère ce que tu connais et ce que tu cherches : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$ sur cette figure. On donne :\n\n- $AB={{k}}~\\unit{cm}$ et $\\widehat{ABC}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle ABC rectangle en A, angle en B marqué.\n---\nA = point({{eval:round(100*(5+3.1*cos((160-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((160-(b))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nB = point({{eval:round(100*(5-3.1*cos((160+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((160+(b))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nC = point({{eval:round(100*(5+3.1*cos((160+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((160+(b))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\nCalcule la longueur $AC$ arrondie au dixième.\n\n$AC\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..70"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*tan(b*\\pi/180))-round(10*(k*tan(b*\\pi/180)))) < 0.4",
+				"abs((k*tan(b*\\pi/180))-(k/tan(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k*tan(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k/tan(b*\\pi/180)))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}",
+							"label": "Sinus au lieu de tangente",
+							"message": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+						},
+						{
+							"answer": "{{eval:round(10*(k*tan(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle connu, on a le côté adjacent et on cherche le côté opposé : on utilise la tangente.",
+					"$$\\tan\\widehat{ABC}=\\dfrac{AC}{AB}$$",
+					"$$\\tan({{b}}^{\\circ})=\\dfrac{AC}{ {{k}} }$$",
+					"$$AC={{k}}\\times\\tan({{b}}^{\\circ})$$",
+					"$AC\\approx {{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}~\\unit{cm}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Repère ce que tu connais et ce que tu cherches : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		},
+		{
+			"statement": "Le triangle $RST$ est rectangle en $R$ sur cette figure. On donne :\n\n- $RS={{k}}~\\unit{m}$ et $\\widehat{RST}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle RST rectangle en R, angle en S marqué.\n---\nR = point({{eval:round(100*(5+3.1*cos((-40-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-40-(b))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nS = point({{eval:round(100*(5-3.1*cos((-40+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((-40+(b))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nT = point({{eval:round(100*(5+3.1*cos((-40+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-40+(b))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nsegment(R, S)\nsegment(S, T)\nsegment(T, R)\nangle(S, R, T, marque=\"carre\")\nangle(T, S, R)\n```\n\nCalcule la longueur $RT$ arrondie au dixième.\n\n$RT\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..70"
+				},
+				{
+					"name": "k",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*tan(b*\\pi/180))-round(10*(k*tan(b*\\pi/180)))) < 0.4",
+				"abs((k*tan(b*\\pi/180))-(k/tan(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k*tan(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k/tan(b*\\pi/180)))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}",
+							"label": "Sinus au lieu de tangente",
+							"message": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+						},
+						{
+							"answer": "{{eval:round(10*(k*tan(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle connu, on a le côté adjacent et on cherche le côté opposé : on utilise la tangente.",
+					"$$\\tan\\widehat{RST}=\\dfrac{RT}{RS}$$",
+					"$$\\tan({{b}}^{\\circ})=\\dfrac{RT}{ {{k}} }$$",
+					"$$RT={{k}}\\times\\tan({{b}}^{\\circ})$$",
+					"$RT\\approx {{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}~\\unit{m}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Repère ce que tu connais et ce que tu cherches : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["8.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["17.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+			}
+		},
+		{
+			"description": "Sinus au lieu de tangente",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["6.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["5.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["8.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["17.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+			}
+		},
+		{
+			"description": "Sinus au lieu de tangente",
+			"variationIndex": 1,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["6.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 1,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["5.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["8.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["17.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+			}
+		},
+		{
+			"description": "Sinus au lieu de tangente",
+			"variationIndex": 2,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["6.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 2,
+			"variables": {
+				"b": "35",
+				"k": "12"
+			},
+			"answers": ["5.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		}
+	]
+}

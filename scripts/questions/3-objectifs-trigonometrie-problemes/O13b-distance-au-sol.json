@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Calculer une hauteur ou une distance avec la trigonométrie : cas 2",
+	"description": "Une distance au sol.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Depuis son bateau $B$ en mer, un marin voit le haut $H$ d'un phare. Le phare $[FH]$ est vertical et la mer est horizontale. On donne :\n\n- $FH={{k}}~\\unit{m}$ et $\\widehat{FBH}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle FBH rectangle en F, angle en B marqué.\n---\nF = point({{eval:round(100*(5+3.1*cos((0-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0-(b))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nB = point({{eval:round(100*(5-3.1*cos((0+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((0+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nH = point({{eval:round(100*(5+3.1*cos((0+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nsegment(F, B)\nsegment(B, H)\nsegment(H, F)\nangle(B, F, H, marque=\"carre\")\nangle(H, B, F)\n```\n\nCalcule la distance du bateau au phare, c'est-à-dire $BF$ arrondie au dixième.\n\n$BF\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "14..35"
+				},
+				{
+					"name": "k",
+					"expression": "20..65"
+				}
+			],
+			"conditions": [
+				"abs(10*(k/tan(b*\\pi/180))-round(10*(k/tan(b*\\pi/180)))) < 0.4",
+				"abs((k/tan(b*\\pi/180))-(k*tan(b*\\pi/180))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k/sin(b*\\pi/180))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k/tan(b))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k/sin(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k/tan(b))) > 0.11",
+				"abs((k/sin(b*\\pi/180))-(k/tan(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k/tan(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}",
+							"label": "Multiplication au lieu de division",
+							"message": "La longueur cherchée est au dénominateur : on divise, on ne multiplie pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k/sin(b*\\pi/180)))/10;d}}",
+							"label": "Sinus au lieu de tangente",
+							"message": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+						},
+						{
+							"answer": "{{eval:round(10*(k/tan(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle connu, on a le côté opposé et on cherche le côté adjacent : on utilise la tangente.",
+					"$$\\tan\\widehat{FBH}=\\dfrac{FH}{BF}$$",
+					"$$\\tan({{b}}^{\\circ})=\\dfrac{ {{k}} }{BF}$$",
+					"$$BF=\\dfrac{ {{k}} }{\\tan({{b}}^{\\circ})}$$",
+					"$BF\\approx {{eval:round(10*(k/tan(b*\\pi/180)))/10;d}}~\\unit{m}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Repère ce que tu connais et ce que tu cherches : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		},
+		{
+			"statement": "Un drone $D$ vole juste au-dessus du point $S$ du sol horizontal. Il filme un rocher $R$ posé au sol. On donne :\n\n- $DS={{k}}~\\unit{m}$ et $\\widehat{RDS}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle SDR rectangle en S, angle en D marqué.\n---\nS = point({{eval:round(100*(5+3.1*cos((-90-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-90-(b))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nD = point({{eval:round(100*(5-3.1*cos((-90+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((-90+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nR = point({{eval:round(100*(5+3.1*cos((-90+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-90+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nsegment(S, D)\nsegment(D, R)\nsegment(R, S)\nangle(D, S, R, marque=\"carre\")\nangle(R, D, S)\n```\n\nCalcule la distance du rocher au point $S$ du sol, c'est-à-dire $RS$ arrondie au dixième.\n\n$RS\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..65"
+				},
+				{
+					"name": "k",
+					"expression": "20..90"
+				}
+			],
+			"conditions": [
+				"abs(10*(k*tan(b*\\pi/180))-round(10*(k*tan(b*\\pi/180)))) < 0.4",
+				"abs((k*tan(b*\\pi/180))-(k/tan(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k*tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k/tan(b*\\pi/180))-(k*tan(b))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k*tan(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k/tan(b*\\pi/180)))/10;d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}",
+							"label": "Sinus au lieu de tangente",
+							"message": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+						},
+						{
+							"answer": "{{eval:round(10*(k*tan(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle connu, on a le côté adjacent et on cherche le côté opposé : on utilise la tangente.",
+					"$$\\tan\\widehat{RDS}=\\dfrac{RS}{DS}$$",
+					"$$\\tan({{b}}^{\\circ})=\\dfrac{RS}{ {{k}} }$$",
+					"$$RS={{k}}\\times\\tan({{b}}^{\\circ})$$",
+					"$RS\\approx {{eval:round(10*(k*tan(b*\\pi/180)))/10;d}}~\\unit{m}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Repère ce que tu connais et ce que tu cherches : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "21",
+				"k": "57"
+			},
+			"answers": ["148.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 0,
+			"variables": {
+				"b": "21",
+				"k": "57"
+			},
+			"answers": ["21.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur cherchée est au dénominateur : on divise, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "Sinus au lieu de tangente",
+			"variationIndex": 0,
+			"variables": {
+				"b": "21",
+				"k": "57"
+			},
+			"answers": ["159.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 0,
+			"variables": {
+				"b": "21",
+				"k": "57"
+			},
+			"answers": ["-37.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "40",
+				"k": "89"
+			},
+			"answers": ["74.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"b": "40",
+				"k": "89"
+			},
+			"answers": ["106.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur cherchée est au numérateur : on multiplie, on ne divise pas."
+			}
+		},
+		{
+			"description": "Sinus au lieu de tangente",
+			"variationIndex": 1,
+			"variables": {
+				"b": "40",
+				"k": "89"
+			},
+			"answers": ["57.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté opposé et le côté adjacent : il faut la tangente."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 1,
+			"variables": {
+				"b": "40",
+				"k": "89"
+			},
+			"answers": ["-99.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		}
+	]
+}

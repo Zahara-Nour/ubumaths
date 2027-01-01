@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle",
+		"point": "3-023"
+	},
+	"title": "Reconnaître l'hypoténuse, le côté adjacent et le côté opposé : cas 2",
+	"description": "Triangle coupé par sa hauteur.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$ et $H$ est le pied de la hauteur issue de $A$ sur la figure. On se place dans le triangle $ABH$ et on regarde l'angle $\\widehat{ABH}$ de ce triangle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle ABC rectangle en A, H pied de la hauteur issue de A, angle en B marqué.\n---\nA = point({{eval:round(100*(5+3.1*cos((40+(40))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((40+(40))*\\pi/180)))/100;d}}, etiquette=\"haut\")\nB = point({{eval:round(100*(5-3.1*cos((40-(40))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((40-(40))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nC = point({{eval:round(100*(5+3.1*cos((40-(40))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((40-(40))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nH = point({{eval:round(100*(5+3.1*(2*cos((40)*\\pi/180)*cos((40)*\\pi/180)-1)*cos((40-(40))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*(2*cos((40)*\\pi/180)*cos((40)*\\pi/180)-1)*sin((40-(40))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nsegment(A, H)\nangle(B, H, A, marque=\"carre\")\nangle(C, B, A)\n```\n\nAssocie chaque nom au bon côté.\n\n```associer\ngeste: étiquettes\n- hypoténuse -> $[AB]$\n- côté adjacent -> $[BH]$\n- côté opposé -> $[AH]$\n- -> $[BC]$\n- -> $[AC]$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'angle droit est en $H$ et l'hypoténuse est en face : c'est $[AB]$ dans ce triangle.",
+					"Le côté adjacent touche l'angle $\\widehat{ABH}$ sans être l'hypoténuse : c'est $[BH]$ ici. Le côté opposé est en face de l'angle : c'est $[AH]$ ici.",
+					"$[BC]$ et $[AC]$ sont des côtés du grand triangle $ABC$ et pas du triangle $ABH$ étudié."
+				]
+			},
+			"hint": "Ne regarde que le triangle $ABH$ : où est son angle droit ? Son hypoténuse est en face."
+		},
+		{
+			"statement": "Le triangle $RST$ est rectangle en $R$ et $H$ est le pied de la hauteur issue de $R$ sur la figure. On se place dans le triangle $RSH$ et on regarde l'angle $\\widehat{HSR}$ de ce triangle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle RST rectangle en R, H pied de la hauteur issue de R, angle en S marqué.\n---\nR = point({{eval:round(100*(5+3.1*cos((130-(50))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((130-(50))*\\pi/180)))/100;d}}, etiquette=\"haut\")\nS = point({{eval:round(100*(5-3.1*cos((130+(50))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((130+(50))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nT = point({{eval:round(100*(5+3.1*cos((130+(50))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((130+(50))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nsegment(R, S)\nsegment(S, T)\nsegment(T, R)\nangle(S, R, T, marque=\"carre\")\nH = point({{eval:round(100*(5+3.1*(2*cos((50)*\\pi/180)*cos((50)*\\pi/180)-1)*cos((130+(50))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*(2*cos((50)*\\pi/180)*cos((50)*\\pi/180)-1)*sin((130+(50))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nsegment(R, H)\nangle(S, H, R, marque=\"carre\")\nangle(T, S, R)\n```\n\nAssocie chaque nom au bon côté.\n\n```associer\ngeste: étiquettes\n- hypoténuse -> $[RS]$\n- côté adjacent -> $[HS]$\n- côté opposé -> $[HR]$\n- -> $[ST]$\n- -> $[RT]$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'angle droit est en $H$ et l'hypoténuse est en face : c'est $[RS]$ dans ce triangle.",
+					"Le côté adjacent touche l'angle $\\widehat{HSR}$ sans être l'hypoténuse : c'est $[HS]$ ici. Le côté opposé est en face de l'angle : c'est $[HR]$ ici.",
+					"$[ST]$ et $[RT]$ sont des côtés du grand triangle $RST$ et pas du triangle $RSH$ étudié."
+				]
+			},
+			"hint": "Ne regarde que le triangle $RSH$ : où est son angle droit ? Son hypoténuse est en face."
+		},
+		{
+			"statement": "Le triangle $EFG$ est rectangle en $E$ et $H$ est le pied de la hauteur issue de $E$ sur la figure. On se place dans le triangle $EFH$ et on regarde l'angle $\\widehat{EFH}$ de ce triangle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle EFG rectangle en E, H pied de la hauteur issue de E, angle en F marqué.\n---\nE = point({{eval:round(100*(5+3.1*cos((220-(38))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((220-(38))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nF = point({{eval:round(100*(5-3.1*cos((220+(38))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((220+(38))*\\pi/180)))/100;d}}, etiquette=\"haut\")\nG = point({{eval:round(100*(5+3.1*cos((220+(38))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((220+(38))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nsegment(E, F)\nsegment(F, G)\nsegment(G, E)\nangle(F, E, G, marque=\"carre\")\nH = point({{eval:round(100*(5+3.1*(2*cos((38)*\\pi/180)*cos((38)*\\pi/180)-1)*cos((220+(38))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*(2*cos((38)*\\pi/180)*cos((38)*\\pi/180)-1)*sin((220+(38))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nsegment(E, H)\nangle(F, H, E, marque=\"carre\")\nangle(G, F, E)\n```\n\nAssocie chaque nom au bon côté.\n\n```associer\ngeste: étiquettes\n- hypoténuse -> $[EF]$\n- côté adjacent -> $[FH]$\n- côté opposé -> $[EH]$\n- -> $[FG]$\n- -> $[EG]$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'angle droit est en $H$ et l'hypoténuse est en face : c'est $[EF]$ dans ce triangle.",
+					"Le côté adjacent touche l'angle $\\widehat{EFH}$ sans être l'hypoténuse : c'est $[FH]$ ici. Le côté opposé est en face de l'angle : c'est $[EH]$ ici.",
+					"$[FG]$ et $[EG]$ sont des côtés du grand triangle $EFG$ et pas du triangle $EFH$ étudié."
+				]
+			},
+			"hint": "Ne regarde que le triangle $EFH$ : où est son angle droit ? Son hypoténuse est en face."
+		},
+		{
+			"statement": "Le triangle $KLM$ est rectangle en $K$ et $H$ est le pied de la hauteur issue de $K$ sur la figure. On se place dans le triangle $KLH$ et on regarde l'angle $\\widehat{HLK}$ de ce triangle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle KLM rectangle en K, H pied de la hauteur issue de K, angle en L marqué.\n---\nK = point({{eval:round(100*(5+3.1*cos((-42-(42))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-42-(42))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nL = point({{eval:round(100*(5-3.1*cos((-42+(42))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((-42+(42))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nM = point({{eval:round(100*(5+3.1*cos((-42+(42))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-42+(42))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nsegment(K, L)\nsegment(L, M)\nsegment(M, K)\nangle(L, K, M, marque=\"carre\")\nH = point({{eval:round(100*(5+3.1*(2*cos((42)*\\pi/180)*cos((42)*\\pi/180)-1)*cos((-42+(42))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*(2*cos((42)*\\pi/180)*cos((42)*\\pi/180)-1)*sin((-42+(42))*\\pi/180)))/100;d}}, etiquette=\"haut\")\nsegment(K, H)\nangle(L, H, K, marque=\"carre\")\nangle(M, L, K)\n```\n\nAssocie chaque nom au bon côté.\n\n```associer\ngeste: étiquettes\n- hypoténuse -> $[KL]$\n- côté adjacent -> $[HL]$\n- côté opposé -> $[HK]$\n- -> $[LM]$\n- -> $[KM]$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'angle droit est en $H$ et l'hypoténuse est en face : c'est $[KL]$ dans ce triangle.",
+					"Le côté adjacent touche l'angle $\\widehat{HLK}$ sans être l'hypoténuse : c'est $[HL]$ ici. Le côté opposé est en face de l'angle : c'est $[HK]$ ici.",
+					"$[LM]$ et $[KM]$ sont des côtés du grand triangle $KLM$ et pas du triangle $KLH$ étudié."
+				]
+			},
+			"hint": "Ne regarde que le triangle $KLH$ : où est son angle droit ? Son hypoténuse est en face."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : adjacent et opposé échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hypoténuse prise pour le côté adjacent",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "4", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côté du grand triangle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : adjacent et opposé échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hypoténuse prise pour le côté adjacent",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "4", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côté du grand triangle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : adjacent et opposé échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hypoténuse prise pour le côté adjacent",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côté du grand triangle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : adjacent et opposé échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hypoténuse prise pour le côté adjacent",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "4", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côté du grand triangle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,411 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle",
+		"point": "3-023"
+	},
+	"title": "Écrire cos, sin ou tan avec les côtés du triangle : cas 3",
+	"description": "Triangle coupé par sa hauteur.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$ et $H$ est le pied de la hauteur issue de $A$ sur la figure.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle ABC rectangle en A, H pied de la hauteur issue de A, angle en B marqué.\n---\nA = point({{eval:round(100*(5+3.1*cos((40+(40))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((40+(40))*\\pi/180)))/100;d}}, etiquette=\"haut\")\nB = point({{eval:round(100*(5-3.1*cos((40-(40))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((40-(40))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nC = point({{eval:round(100*(5+3.1*cos((40-(40))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((40-(40))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nH = point({{eval:round(100*(5+3.1*(2*cos((40)*\\pi/180)*cos((40)*\\pi/180)-1)*cos((40-(40))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*(2*cos((40)*\\pi/180)*cos((40)*\\pi/180)-1)*sin((40-(40))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nsegment(A, H)\nangle(B, H, A, marque=\"carre\")\nangle(C, B, A)\n```\n\nDans le triangle $ABH$ seulement, écris $\\cos\\widehat{ABH}$ comme un quotient de deux longueurs.\n\n$\\cos\\widehat{ABH}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{BH}{AB}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{AB}{BH}",
+							"label": "Quotient renversé",
+							"message": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+						},
+						{
+							"answer": "\\frac{AH}{AB}",
+							"label": "Mauvais côté de l'angle droit",
+							"message": "AH est le côté opposé : le cosinus utilise l'autre côté de l'angle droit."
+						},
+						{
+							"answer": "\\frac{AH}{BH}",
+							"label": "Tangente à la place",
+							"message": "C'est la tangente : le cosinus utilise l'hypoténuse."
+						},
+						{
+							"answer": "\\frac{AB}{BC}",
+							"label": "Côtés du grand triangle",
+							"message": "Ce quotient se lit dans le triangle ABC. Ici, il faut deux côtés du triangle ABH."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $ABH$ l'angle droit est en $H$ et l'hypoténuse est $[AB]$ cette fois.",
+					"Le cosinus est le quotient du côté adjacent par l'hypoténuse.",
+					"$$\\cos\\widehat{ABH}=\\dfrac{BH}{AB}$$"
+				]
+			},
+			"hint": "Repère l'hypoténuse, puis le côté qui touche l'angle. Le cosinus divise par l'hypoténuse."
+		},
+		{
+			"statement": "Le triangle $RST$ est rectangle en $R$ et $H$ est le pied de la hauteur issue de $R$ sur la figure.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle RST rectangle en R, H pied de la hauteur issue de R, angle en S marqué.\n---\nR = point({{eval:round(100*(5+3.1*cos((130-(50))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((130-(50))*\\pi/180)))/100;d}}, etiquette=\"haut\")\nS = point({{eval:round(100*(5-3.1*cos((130+(50))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((130+(50))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nT = point({{eval:round(100*(5+3.1*cos((130+(50))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((130+(50))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nsegment(R, S)\nsegment(S, T)\nsegment(T, R)\nangle(S, R, T, marque=\"carre\")\nH = point({{eval:round(100*(5+3.1*(2*cos((50)*\\pi/180)*cos((50)*\\pi/180)-1)*cos((130+(50))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*(2*cos((50)*\\pi/180)*cos((50)*\\pi/180)-1)*sin((130+(50))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nsegment(R, H)\nangle(S, H, R, marque=\"carre\")\nangle(T, S, R)\n```\n\nDans le triangle $RSH$ seulement, écris $\\sin\\widehat{HSR}$ comme un quotient de deux longueurs.\n\n$\\sin\\widehat{HSR}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{HR}{RS}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{RS}{HR}",
+							"label": "Quotient renversé",
+							"message": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+						},
+						{
+							"answer": "\\frac{HS}{RS}",
+							"label": "Mauvais côté de l'angle droit",
+							"message": "HS est le côté adjacent : le sinus utilise l'autre côté de l'angle droit."
+						},
+						{
+							"answer": "\\frac{HR}{HS}",
+							"label": "Tangente à la place",
+							"message": "C'est la tangente : le sinus utilise l'hypoténuse."
+						},
+						{
+							"answer": "\\frac{RT}{ST}",
+							"label": "Côtés du grand triangle",
+							"message": "Ce quotient se lit dans le triangle RST. Ici, il faut deux côtés du triangle RSH."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $RSH$ l'angle droit est en $H$ et l'hypoténuse est $[RS]$ cette fois.",
+					"Le sinus est le quotient du côté opposé par l'hypoténuse.",
+					"$$\\sin\\widehat{HSR}=\\dfrac{HR}{RS}$$"
+				]
+			},
+			"hint": "Repère l'hypoténuse, puis le côté en face de l'angle. Le sinus divise par l'hypoténuse."
+		},
+		{
+			"statement": "Le triangle $EFG$ est rectangle en $E$ et $H$ est le pied de la hauteur issue de $E$ sur la figure.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle EFG rectangle en E, H pied de la hauteur issue de E, angle en F marqué.\n---\nE = point({{eval:round(100*(5+3.1*cos((220-(38))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((220-(38))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nF = point({{eval:round(100*(5-3.1*cos((220+(38))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((220+(38))*\\pi/180)))/100;d}}, etiquette=\"haut\")\nG = point({{eval:round(100*(5+3.1*cos((220+(38))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((220+(38))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nsegment(E, F)\nsegment(F, G)\nsegment(G, E)\nangle(F, E, G, marque=\"carre\")\nH = point({{eval:round(100*(5+3.1*(2*cos((38)*\\pi/180)*cos((38)*\\pi/180)-1)*cos((220+(38))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*(2*cos((38)*\\pi/180)*cos((38)*\\pi/180)-1)*sin((220+(38))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nsegment(E, H)\nangle(F, H, E, marque=\"carre\")\nangle(G, F, E)\n```\n\nDans le triangle $EFH$ seulement, écris $\\tan\\widehat{EFH}$ comme un quotient de deux longueurs.\n\n$\\tan\\widehat{EFH}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{EH}{FH}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{FH}{EH}",
+							"label": "Quotient renversé",
+							"message": "Ton quotient est renversé : le côté adjacent va au dénominateur."
+						},
+						{
+							"answer": "\\frac{EH}{EF}",
+							"label": "Sinus au lieu de tangente",
+							"message": "C'est le sinus : la tangente n'utilise pas l'hypoténuse."
+						},
+						{
+							"answer": "\\frac{FH}{EF}",
+							"label": "Cosinus au lieu de tangente",
+							"message": "C'est le cosinus : la tangente n'utilise pas l'hypoténuse."
+						},
+						{
+							"answer": "\\frac{EG}{EF}",
+							"label": "Côtés du grand triangle",
+							"message": "Ce quotient se lit dans le triangle EFG. Ici, il faut deux côtés du triangle EFH."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $EFH$ l'angle droit est en $H$ et l'hypoténuse est $[EF]$ cette fois.",
+					"La tangente est le quotient du côté opposé par le côté adjacent.",
+					"$$\\tan\\widehat{EFH}=\\dfrac{EH}{FH}$$"
+				]
+			},
+			"hint": "La tangente n'utilise pas l'hypoténuse : repère le côté en face de l'angle et celui qui le touche."
+		},
+		{
+			"statement": "Le triangle $KLM$ est rectangle en $K$ et $H$ est le pied de la hauteur issue de $K$ sur la figure.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle KLM rectangle en K, H pied de la hauteur issue de K, angle en L marqué.\n---\nK = point({{eval:round(100*(5+3.1*cos((-42-(42))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-42-(42))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nL = point({{eval:round(100*(5-3.1*cos((-42+(42))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((-42+(42))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nM = point({{eval:round(100*(5+3.1*cos((-42+(42))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((-42+(42))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nsegment(K, L)\nsegment(L, M)\nsegment(M, K)\nangle(L, K, M, marque=\"carre\")\nH = point({{eval:round(100*(5+3.1*(2*cos((42)*\\pi/180)*cos((42)*\\pi/180)-1)*cos((-42+(42))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*(2*cos((42)*\\pi/180)*cos((42)*\\pi/180)-1)*sin((-42+(42))*\\pi/180)))/100;d}}, etiquette=\"haut\")\nsegment(K, H)\nangle(L, H, K, marque=\"carre\")\nangle(M, L, K)\n```\n\nDans le triangle $KLH$ seulement, écris $\\sin\\widehat{HLK}$ comme un quotient de deux longueurs.\n\n$\\sin\\widehat{HLK}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{HK}{KL}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{KL}{HK}",
+							"label": "Quotient renversé",
+							"message": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+						},
+						{
+							"answer": "\\frac{HL}{KL}",
+							"label": "Mauvais côté de l'angle droit",
+							"message": "HL est le côté adjacent : le sinus utilise l'autre côté de l'angle droit."
+						},
+						{
+							"answer": "\\frac{HK}{HL}",
+							"label": "Tangente à la place",
+							"message": "C'est la tangente : le sinus utilise l'hypoténuse."
+						},
+						{
+							"answer": "\\frac{KM}{LM}",
+							"label": "Côtés du grand triangle",
+							"message": "Ce quotient se lit dans le triangle KLM. Ici, il faut deux côtés du triangle KLH."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $KLH$ l'angle droit est en $H$ et l'hypoténuse est $[KL]$ cette fois.",
+					"Le sinus est le quotient du côté opposé par l'hypoténuse.",
+					"$$\\sin\\widehat{HLK}=\\dfrac{HK}{KL}$$"
+				]
+			},
+			"hint": "Repère l'hypoténuse, puis le côté en face de l'angle. Le sinus divise par l'hypoténuse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{BH}{AB}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{AB}{BH}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+			}
+		},
+		{
+			"description": "Mauvais côté de l'angle droit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{AH}{AB}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "AH est le côté opposé : le cosinus utilise l'autre côté de l'angle droit."
+			}
+		},
+		{
+			"description": "Tangente à la place",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{AH}{BH}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la tangente : le cosinus utilise l'hypoténuse."
+			}
+		},
+		{
+			"description": "Côtés du grand triangle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{AB}{BC}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce quotient se lit dans le triangle ABC. Ici, il faut deux côtés du triangle ABH."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{HR}{RS}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{RS}{HR}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+			}
+		},
+		{
+			"description": "Mauvais côté de l'angle droit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{HS}{RS}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "HS est le côté adjacent : le sinus utilise l'autre côté de l'angle droit."
+			}
+		},
+		{
+			"description": "Tangente à la place",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{HR}{HS}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la tangente : le sinus utilise l'hypoténuse."
+			}
+		},
+		{
+			"description": "Côtés du grand triangle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{RT}{ST}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce quotient se lit dans le triangle RST. Ici, il faut deux côtés du triangle RSH."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{EH}{FH}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{FH}{EH}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est renversé : le côté adjacent va au dénominateur."
+			}
+		},
+		{
+			"description": "Sinus au lieu de tangente",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{EH}{EF}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le sinus : la tangente n'utilise pas l'hypoténuse."
+			}
+		},
+		{
+			"description": "Cosinus au lieu de tangente",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{FH}{EF}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus : la tangente n'utilise pas l'hypoténuse."
+			}
+		},
+		{
+			"description": "Côtés du grand triangle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{EG}{EF}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce quotient se lit dans le triangle EFG. Ici, il faut deux côtés du triangle EFH."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{HK}{KL}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{KL}{HK}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+			}
+		},
+		{
+			"description": "Mauvais côté de l'angle droit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{HL}{KL}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "HL est le côté adjacent : le sinus utilise l'autre côté de l'angle droit."
+			}
+		},
+		{
+			"description": "Tangente à la place",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{HK}{HL}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la tangente : le sinus utilise l'hypoténuse."
+			}
+		},
+		{
+			"description": "Côtés du grand triangle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{KM}{LM}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce quotient se lit dans le triangle KLM. Ici, il faut deux côtés du triangle KLH."
+			}
+		},
+		{
+			"description": "juste, lettres dans l'autre ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{HB}{BA}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste, lettres dans l'autre ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{RH}{SR}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste, lettres dans l'autre ordre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{HE}{HF}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste, lettres dans l'autre ordre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{KH}{LK}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

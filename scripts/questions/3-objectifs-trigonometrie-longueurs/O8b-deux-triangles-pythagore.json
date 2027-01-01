@@ -1,0 +1,274 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Calculer une longueur avec deux triangles rectangles : cas 2",
+	"description": "Trigonométrie, puis Pythagore.",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$ ci-dessous, $H$ est le pied de la hauteur issue de $A$ sur la figure. On donne :\n\n- $AB={{k}}~\\unit{cm}$ et $\\widehat{ABC}={{b}}^{\\circ}$\n- $CH={{m}}~\\unit{cm}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.8\ndescription: Triangle ABC, H pied de la hauteur issue de A.\n---\nB = point(1, 1, etiquette=\"bas-gauche\")\nC = point(9, 1, etiquette=\"bas-droite\")\nA = point({{eval:round(100*(1+(8/(1/tan((b)*\\pi/180)+1/tan((atan(k*sin((b)*\\pi/180)/m)*180/\\pi)*\\pi/180)))/tan((b)*\\pi/180)))/100;d}}, {{eval:round(100*(1+8/(1/tan((b)*\\pi/180)+1/tan((atan(k*sin((b)*\\pi/180)/m)*180/\\pi)*\\pi/180))))/100;d}}, etiquette=\"haut\")\nH = point({{eval:round(100*(1+(8/(1/tan((b)*\\pi/180)+1/tan((atan(k*sin((b)*\\pi/180)/m)*180/\\pi)*\\pi/180)))/tan((b)*\\pi/180)))/100;d}}, 1, etiquette=\"bas\")\nsegment(B, C)\nsegment(B, A)\nsegment(A, C)\nsegment(A, H)\nangle(C, H, A, marque=\"carre\")\nangle(C, B, A)\n```\n\nCalcule la longueur $AC$ arrondie au dixième. Garde les valeurs exactes dans la calculatrice jusqu'au dernier calcul.\n\n$AC\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..65"
+				},
+				{
+					"name": "k",
+					"expression": "5..14"
+				},
+				{
+					"name": "m",
+					"expression": "4..12"
+				}
+			],
+			"conditions": [
+				"abs(10*(sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m))-round(10*(sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m)))) < 0.4",
+				"abs((sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m))-(k*sin((b)*\\pi/180))) > 0.11",
+				"abs((sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m))-(k*sin((b)*\\pi/180)+m)) > 0.11",
+				"abs((k*sin((b)*\\pi/180))-(k*sin((b)*\\pi/180)+m)) > 0.11",
+				"8/(1/tan((b)*\\pi/180)+1/tan((atan(k*sin((b)*\\pi/180)/m)*180/\\pi)*\\pi/180)) <= 5",
+				"8/(1/tan((b)*\\pi/180)+1/tan((atan(k*sin((b)*\\pi/180)/m)*180/\\pi)*\\pi/180)) >= 2",
+				"b <= 70",
+				"atan(k*sin((b)*\\pi/180)/m)*180/\\pi <= 70",
+				"atan(k*sin((b)*\\pi/180)/m)*180/\\pi >= 22"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*sin((b)*\\pi/180)))/10;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la longueur AH. Il reste à calculer AC dans le triangle ACH."
+						},
+						{
+							"answer": "{{eval:round(10*(k*sin((b)*\\pi/180)+m))/10;d}}",
+							"label": "Somme au lieu de Pythagore",
+							"message": "Dans un triangle rectangle, on n'ajoute pas les longueurs : ce sont leurs carrés qui s'ajoutent."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(round(10*k*sin((b)*\\pi/180))/10*round(10*k*sin((b)*\\pi/180))/10+m*m)))/10;d}}",
+							"label": "Arrondi trop tôt",
+							"message": "Tu as arrondi la première longueur avant de continuer. Garde sa valeur exacte dans la calculatrice."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté $[AH]$ est commun aux deux triangles rectangles $ABH$ et $ACH$ de la figure.",
+					"$$\\sin\\widehat{ABH}=\\dfrac{AH}{AB}$$",
+					"$$AH={{k}}\\times\\sin({{b}}^{\\circ})\\approx {{eval:round(1000*k*sin((b)*\\pi/180))/1000;d}}$$",
+					"Le triangle $ACH$ est rectangle en $H$ et on y connaît maintenant deux côtés. Avec le théorème de Pythagore :",
+					"$$AC^2=AH^2+{{m}}^2$$",
+					"$AC\\approx {{eval:round(10*(sqrt((k*sin((b)*\\pi/180))*(k*sin((b)*\\pi/180))+m*m)))/10;d}}~\\unit{cm}$ au dixième près."
+				]
+			},
+			"hint": "Calcule d'abord la longueur commune aux deux triangles. Tu pourras ensuite travailler dans l'autre triangle."
+		},
+		{
+			"statement": "Dans le triangle $RST$ ci-dessous, $H$ est le pied de la hauteur issue de $R$ sur la figure. On donne :\n\n- $HS={{k}}~\\unit{cm}$ et $\\widehat{RST}={{b}}^{\\circ}$\n- $RT={{m}}~\\unit{cm}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.8\ndescription: Triangle RST, H pied de la hauteur issue de R.\n---\nS = point(1, 1, etiquette=\"bas-gauche\")\nT = point(9, 1, etiquette=\"bas-droite\")\nR = point({{eval:round(100*(1+(8/(1/tan((b)*\\pi/180)+1/tan((asin(k*tan((b)*\\pi/180)/m)*180/\\pi)*\\pi/180)))/tan((b)*\\pi/180)))/100;d}}, {{eval:round(100*(1+8/(1/tan((b)*\\pi/180)+1/tan((asin(k*tan((b)*\\pi/180)/m)*180/\\pi)*\\pi/180))))/100;d}}, etiquette=\"haut\")\nH = point({{eval:round(100*(1+(8/(1/tan((b)*\\pi/180)+1/tan((asin(k*tan((b)*\\pi/180)/m)*180/\\pi)*\\pi/180)))/tan((b)*\\pi/180)))/100;d}}, 1, etiquette=\"bas\")\nsegment(S, T)\nsegment(S, R)\nsegment(R, T)\nsegment(R, H)\nangle(T, H, R, marque=\"carre\")\nangle(T, S, R)\n```\n\nCalcule la longueur $HT$ arrondie au dixième. Garde les valeurs exactes dans la calculatrice jusqu'au dernier calcul.\n\n$HT\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "25..60"
+				},
+				{
+					"name": "k",
+					"expression": "4..10"
+				},
+				{
+					"name": "m",
+					"expression": "6..16"
+				}
+			],
+			"conditions": [
+				"abs(10*(sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))-round(10*(sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180)))))) < 0.4",
+				"abs((sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))-(k*tan((b)*\\pi/180))) > 0.11",
+				"abs((sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))-(sqrt(m*m+(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))) > 0.11",
+				"abs((sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))-(m-k*tan((b)*\\pi/180))) > 0.11",
+				"abs((k*tan((b)*\\pi/180))-(sqrt(m*m+(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))) > 0.11",
+				"abs((k*tan((b)*\\pi/180))-(m-k*tan((b)*\\pi/180))) > 0.11",
+				"abs((sqrt(m*m+(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180))))-(m-k*tan((b)*\\pi/180))) > 0.11",
+				"m-k*tan((b)*\\pi/180) >= 1",
+				"8/(1/tan((b)*\\pi/180)+1/tan((asin(k*tan((b)*\\pi/180)/m)*180/\\pi)*\\pi/180)) <= 5",
+				"8/(1/tan((b)*\\pi/180)+1/tan((asin(k*tan((b)*\\pi/180)/m)*180/\\pi)*\\pi/180)) >= 2",
+				"b <= 70",
+				"asin(k*tan((b)*\\pi/180)/m)*180/\\pi <= 70",
+				"asin(k*tan((b)*\\pi/180)/m)*180/\\pi >= 22"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180)))))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*tan((b)*\\pi/180)))/10;d}}",
+							"label": "Calcul arrêté trop tôt",
+							"message": "C'est la longueur HR. Il reste à calculer HT dans le triangle RHT."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(m*m+(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180)))))/10;d}}",
+							"label": "Somme des carrés",
+							"message": "RT est l'hypoténuse du triangle RHT : pour trouver un autre côté, on soustrait les carrés."
+						},
+						{
+							"answer": "{{eval:round(10*(m-k*tan((b)*\\pi/180)))/10;d}}",
+							"label": "Différence au lieu de Pythagore",
+							"message": "Dans un triangle rectangle, on ne soustrait pas les longueurs : ce sont leurs carrés qu'on soustrait."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(m*m-round(10*k*tan((b)*\\pi/180))/10*round(10*k*tan((b)*\\pi/180))/10)))/10;d}}",
+							"label": "Arrondi trop tôt",
+							"message": "Tu as arrondi la première longueur avant de continuer. Garde sa valeur exacte dans la calculatrice."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté $[HR]$ est commun aux deux triangles rectangles $RSH$ et $RTH$ de la figure.",
+					"$$\\tan\\widehat{RSH}=\\dfrac{HR}{HS}$$",
+					"$$HR={{k}}\\times\\tan({{b}}^{\\circ})\\approx {{eval:round(1000*k*tan((b)*\\pi/180))/1000;d}}$$",
+					"Le triangle $RTH$ est rectangle en $H$ et son hypoténuse est $[RT]$ ici. Avec le théorème de Pythagore :",
+					"$$HT^2={{m}}^2-HR^2$$",
+					"$HT\\approx {{eval:round(10*(sqrt(m*m-(k*tan((b)*\\pi/180))*(k*tan((b)*\\pi/180)))))/10;d}}~\\unit{cm}$ au dixième près."
+				]
+			},
+			"hint": "Calcule d'abord la longueur commune aux deux triangles. Tu pourras ensuite travailler dans l'autre triangle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "14",
+				"m": "4"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "14",
+				"m": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur AH. Il reste à calculer AC dans le triangle ACH."
+			}
+		},
+		{
+			"description": "Somme au lieu de Pythagore",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "14",
+				"m": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un triangle rectangle, on n'ajoute pas les longueurs : ce sont leurs carrés qui s'ajoutent."
+			}
+		},
+		{
+			"description": "Arrondi trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"k": "14",
+				"m": "4"
+			},
+			"answers": ["8.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi la première longueur avant de continuer. Garde sa valeur exacte dans la calculatrice."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "55",
+				"k": "6",
+				"m": "14"
+			},
+			"answers": ["11.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul arrêté trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"b": "55",
+				"k": "6",
+				"m": "14"
+			},
+			"answers": ["8.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur HR. Il reste à calculer HT dans le triangle RHT."
+			}
+		},
+		{
+			"description": "Somme des carrés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "55",
+				"k": "6",
+				"m": "14"
+			},
+			"answers": ["16.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "RT est l'hypoténuse du triangle RHT : pour trouver un autre côté, on soustrait les carrés."
+			}
+		},
+		{
+			"description": "Différence au lieu de Pythagore",
+			"variationIndex": 1,
+			"variables": {
+				"b": "55",
+				"k": "6",
+				"m": "14"
+			},
+			"answers": ["5.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un triangle rectangle, on ne soustrait pas les longueurs : ce sont leurs carrés qu'on soustrait."
+			}
+		},
+		{
+			"description": "Arrondi trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"b": "55",
+				"k": "6",
+				"m": "14"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi la première longueur avant de continuer. Garde sa valeur exacte dans la calculatrice."
+			}
+		}
+	]
+}

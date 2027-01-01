@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Calculer une hauteur ou une distance avec la trigonométrie : cas 3",
+	"description": "Une longueur en pente.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une tyrolienne part d'une plateforme $D$ et arrive au point $A$ du sol. La plateforme est juste au-dessus du point $S$ du sol horizontal. On donne :\n\n- $DS={{k}}~\\unit{m}$ et $\\widehat{DAS}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle SAD rectangle en S, angle en A marqué.\n---\nS = point({{eval:round(100*(5+3.1*cos((0-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0-(b))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nA = point({{eval:round(100*(5-3.1*cos((0+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((0+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nD = point({{eval:round(100*(5+3.1*cos((0+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0+(b))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nsegment(S, A)\nsegment(A, D)\nsegment(D, S)\nangle(A, S, D, marque=\"carre\")\nangle(D, A, S)\n```\n\nCalcule la longueur de la tyrolienne, c'est-à-dire $AD$ arrondie au dixième.\n\n$AD\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "14..40"
+				},
+				{
+					"name": "k",
+					"expression": "8..30"
+				}
+			],
+			"conditions": [
+				"abs(10*(k/sin(b*\\pi/180))-round(10*(k/sin(b*\\pi/180)))) < 0.4",
+				"abs((k/sin(b*\\pi/180))-(k*sin(b*\\pi/180))) > 0.11",
+				"abs((k/sin(b*\\pi/180))-(k/cos(b*\\pi/180))) > 0.11",
+				"abs((k/sin(b*\\pi/180))-(k/sin(b))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k/cos(b*\\pi/180))) > 0.11",
+				"abs((k*sin(b*\\pi/180))-(k/sin(b))) > 0.11",
+				"abs((k/cos(b*\\pi/180))-(k/sin(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k/sin(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*sin(b*\\pi/180)))/10;d}}",
+							"label": "Multiplication au lieu de division",
+							"message": "La longueur cherchée est au dénominateur : on divise, on ne multiplie pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k/cos(b*\\pi/180)))/10;d}}",
+							"label": "Cosinus au lieu de sinus",
+							"message": "Tu as utilisé le cosinus. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse : il faut le sinus."
+						},
+						{
+							"answer": "{{eval:round(10*(k/sin(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle connu, on a le côté opposé et on cherche l'hypoténuse : on utilise le sinus.",
+					"$$\\sin\\widehat{DAS}=\\dfrac{DS}{AD}$$",
+					"$$\\sin({{b}}^{\\circ})=\\dfrac{ {{k}} }{AD}$$",
+					"$$AD=\\dfrac{ {{k}} }{\\sin({{b}}^{\\circ})}$$",
+					"$AD\\approx {{eval:round(10*(k/sin(b*\\pi/180)))/10;d}}~\\unit{m}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Repère ce que tu connais et ce que tu cherches : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		},
+		{
+			"statement": "Un câble tendu relie le haut $H$ d'un mât vertical $[HM]$ à un anneau $C$ fixé au sol horizontal. On donne :\n\n- $CM={{k}}~\\unit{m}$ et $\\widehat{HCM}={{b}}^{\\circ}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle MCH rectangle en M, angle en C marqué.\n---\nM = point({{eval:round(100*(5+3.1*cos((180+(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180+(b))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nC = point({{eval:round(100*(5-3.1*cos((180-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((180-(b))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nH = point({{eval:round(100*(5+3.1*cos((180-(b))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180-(b))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nsegment(M, C)\nsegment(C, H)\nsegment(H, M)\nangle(C, M, H, marque=\"carre\")\nangle(H, C, M)\n```\n\nCalcule la longueur du câble, c'est-à-dire $CH$ arrondie au dixième.\n\n$CH\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "40..70"
+				},
+				{
+					"name": "k",
+					"expression": "5..25"
+				}
+			],
+			"conditions": [
+				"abs(10*(k/cos(b*\\pi/180))-round(10*(k/cos(b*\\pi/180)))) < 0.4",
+				"abs((k/cos(b*\\pi/180))-(k*cos(b*\\pi/180))) > 0.11",
+				"abs((k/cos(b*\\pi/180))-(k/sin(b*\\pi/180))) > 0.11",
+				"abs((k/cos(b*\\pi/180))-(k/cos(b))) > 0.11",
+				"abs((k*cos(b*\\pi/180))-(k/sin(b*\\pi/180))) > 0.11",
+				"abs((k*cos(b*\\pi/180))-(k/cos(b))) > 0.11",
+				"abs((k/sin(b*\\pi/180))-(k/cos(b))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k/cos(b*\\pi/180)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*cos(b*\\pi/180)))/10;d}}",
+							"label": "Multiplication au lieu de division",
+							"message": "La longueur cherchée est au dénominateur : on divise, on ne multiplie pas."
+						},
+						{
+							"answer": "{{eval:round(10*(k/sin(b*\\pi/180)))/10;d}}",
+							"label": "Sinus au lieu de cosinus",
+							"message": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté adjacent et l'hypoténuse : il faut le cosinus."
+						},
+						{
+							"answer": "{{eval:round(10*(k/cos(b)))/10;d}}",
+							"label": "Calculatrice en radians",
+							"message": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle connu, on a le côté adjacent et on cherche l'hypoténuse : on utilise le cosinus.",
+					"$$\\cos\\widehat{HCM}=\\dfrac{CM}{CH}$$",
+					"$$\\cos({{b}}^{\\circ})=\\dfrac{ {{k}} }{CH}$$",
+					"$$CH=\\dfrac{ {{k}} }{\\cos({{b}}^{\\circ})}$$",
+					"$CH\\approx {{eval:round(10*(k/cos(b*\\pi/180)))/10;d}}~\\unit{m}$ en réglant la calculatrice en degrés."
+				]
+			},
+			"hint": "Repère ce que tu connais et ce que tu cherches : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "31",
+				"k": "12"
+			},
+			"answers": ["23.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 0,
+			"variables": {
+				"b": "31",
+				"k": "12"
+			},
+			"answers": ["6.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur cherchée est au dénominateur : on divise, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "Cosinus au lieu de sinus",
+			"variationIndex": 0,
+			"variables": {
+				"b": "31",
+				"k": "12"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le cosinus. Ici, les deux côtés en jeu sont le côté opposé et l'hypoténuse : il faut le sinus."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 0,
+			"variables": {
+				"b": "31",
+				"k": "12"
+			},
+			"answers": ["-29.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "47",
+				"k": "23"
+			},
+			"answers": ["33.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 1,
+			"variables": {
+				"b": "47",
+				"k": "23"
+			},
+			"answers": ["15.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur cherchée est au dénominateur : on divise, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"b": "47",
+				"k": "23"
+			},
+			"answers": ["31.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus. Ici, les deux côtés en jeu sont le côté adjacent et l'hypoténuse : il faut le cosinus."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 1,
+			"variables": {
+				"b": "47",
+				"k": "23"
+			},
+			"answers": ["-23.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est réglée en radians : règle-la en degrés, puis refais le calcul."
+			}
+		}
+	]
+}

@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul d'angles",
+		"point": "3-061"
+	},
+	"title": "Trouver un angle dont on connaît le cosinus, le sinus ou la tangente : cas 1",
+	"description": "La valeur est un nombre décimal.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un triangle rectangle, on sait que $\\cos\\widehat{ABC}={{eval:n/100;d}}$ exactement.\n\nCalcule la mesure de l'angle $\\widehat{ABC}$ arrondie au degré.\n\n$\\widehat{ABC}\\approx ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..98"
+				}
+			],
+			"conditions": [
+				"acos(n/100)*180/\\pi >= 12",
+				"acos(n/100)*180/\\pi <= 78",
+				"abs((acos(n/100)*180/\\pi)-round((acos(n/100)*180/\\pi))) < 0.4",
+				"abs((acos(n/100)*180/\\pi)-(cos((n/100)*\\pi/180))) > 1.1",
+				"abs((acos(n/100)*180/\\pi)-(asin(n/100)*180/\\pi)) > 1.1",
+				"abs((cos((n/100)*\\pi/180))-(asin(n/100)*180/\\pi)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(acos(n/100)*180/\\pi);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(cos((n/100)*\\pi/180));d}}",
+							"label": "Touche directe au lieu de la touche inverse",
+							"message": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+						},
+						{
+							"answer": "{{eval:round(asin(n/100)*180/\\pi);d}}",
+							"label": "Mauvaise touche inverse",
+							"message": "Tu as pris la touche inverse du sinus. Ici, c'est le cosinus qui est connu."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît le cosinus et on cherche l'angle : on utilise la touche $\\cos^{-1}$ de la calculatrice, en degrés.",
+					"$$\\widehat{ABC}\\approx {{eval:round(acos(n/100)*180/\\pi);d}}^{\\circ}$$"
+				]
+			},
+			"hint": "On connaît la valeur et on cherche l'angle : il faut la touche inverse de la calculatrice, réglée en degrés."
+		},
+		{
+			"statement": "Dans un triangle rectangle, on sait que $\\sin\\widehat{RST}={{eval:n/100;d}}$ exactement.\n\nCalcule la mesure de l'angle $\\widehat{RST}$ arrondie au degré.\n\n$\\widehat{RST}\\approx ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..98"
+				}
+			],
+			"conditions": [
+				"asin(n/100)*180/\\pi >= 12",
+				"asin(n/100)*180/\\pi <= 78",
+				"abs((asin(n/100)*180/\\pi)-round((asin(n/100)*180/\\pi))) < 0.4",
+				"abs((asin(n/100)*180/\\pi)-(sin((n/100)*\\pi/180))) > 1.1",
+				"abs((asin(n/100)*180/\\pi)-(acos(n/100)*180/\\pi)) > 1.1",
+				"abs((sin((n/100)*\\pi/180))-(acos(n/100)*180/\\pi)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(asin(n/100)*180/\\pi);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(sin((n/100)*\\pi/180));d}}",
+							"label": "Touche directe au lieu de la touche inverse",
+							"message": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+						},
+						{
+							"answer": "{{eval:round(acos(n/100)*180/\\pi);d}}",
+							"label": "Mauvaise touche inverse",
+							"message": "Tu as pris la touche inverse du cosinus. Ici, c'est le sinus qui est connu."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît le sinus et on cherche l'angle : on utilise la touche $\\sin^{-1}$ de la calculatrice, en degrés.",
+					"$$\\widehat{RST}\\approx {{eval:round(asin(n/100)*180/\\pi);d}}^{\\circ}$$"
+				]
+			},
+			"hint": "On connaît la valeur et on cherche l'angle : il faut la touche inverse de la calculatrice, réglée en degrés."
+		},
+		{
+			"statement": "Dans un triangle rectangle, on sait que $\\tan\\widehat{EFG}={{eval:n/100;d}}$ exactement.\n\nCalcule la mesure de l'angle $\\widehat{EFG}$ arrondie au degré.\n\n$\\widehat{EFG}\\approx ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "25..350"
+				}
+			],
+			"conditions": [
+				"atan(n/100)*180/\\pi >= 12",
+				"atan(n/100)*180/\\pi <= 78",
+				"abs((atan(n/100)*180/\\pi)-round((atan(n/100)*180/\\pi))) < 0.4",
+				"abs((atan(n/100)*180/\\pi)-(tan((n/100)*\\pi/180))) > 1.1",
+				"abs((atan(n/100)*180/\\pi)-(atan(1/(n/100))*180/\\pi)) > 1.1",
+				"abs((tan((n/100)*\\pi/180))-(atan(1/(n/100))*180/\\pi)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(atan(n/100)*180/\\pi);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(tan((n/100)*\\pi/180));d}}",
+							"label": "Touche directe au lieu de la touche inverse",
+							"message": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+						},
+						{
+							"answer": "{{eval:round(atan(1/(n/100))*180/\\pi);d}}",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé la valeur avant de chercher l'angle. Utilise la valeur donnée telle quelle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît la tangente et on cherche l'angle : on utilise la touche $\\tan^{-1}$ de la calculatrice, en degrés.",
+					"$$\\widehat{EFG}\\approx {{eval:round(atan(n/100)*180/\\pi);d}}^{\\circ}$$"
+				]
+			},
+			"hint": "On connaît la valeur et on cherche l'angle : il faut la touche inverse de la calculatrice, réglée en degrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Touche directe au lieu de la touche inverse",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+			}
+		},
+		{
+			"description": "Mauvaise touche inverse",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la touche inverse du sinus. Ici, c'est le cosinus qui est connu."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Touche directe au lieu de la touche inverse",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+			}
+		},
+		{
+			"description": "Mauvaise touche inverse",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la touche inverse du cosinus. Ici, c'est le sinus qui est connu."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "328"
+			},
+			"answers": ["73"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Touche directe au lieu de la touche inverse",
+			"variationIndex": 2,
+			"variables": {
+				"n": "328"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 2,
+			"variables": {
+				"n": "328"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la valeur avant de chercher l'angle. Utilise la valeur donnée telle quelle."
+			}
+		}
+	]
+}

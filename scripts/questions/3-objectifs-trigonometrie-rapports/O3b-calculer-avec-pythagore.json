@@ -1,0 +1,595 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle",
+		"point": "3-023"
+	},
+	"title": "Calculer le cosinus, le sinus ou la tangente d'un angle : cas 2",
+	"description": "Deux longueurs données, la troisième avec Pythagore.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le triangle $KLM$ est rectangle en $K$ sur cette figure. On donne :\n\n- $KL={{ab}}~\\unit{cm}$ et $KM={{ac}}~\\unit{cm}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle KLM rectangle en K, angle en L marqué.\n---\nK = point({{eval:round(100*(5+3.1*cos((20+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((20+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nL = point({{eval:round(100*(5-3.1*cos((20-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((20-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"gauche\")\nM = point({{eval:round(100*(5+3.1*cos((20-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((20-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"droite\")\nsegment(K, L)\nsegment(L, M)\nsegment(M, K)\nangle(L, K, M, marque=\"carre\")\nangle(M, L, K)\n```\n\nCalcule $\\cos\\widehat{KLM}$ sans arrondir. Donne une fraction ou un nombre décimal exact.\n\n$\\cos\\widehat{KLM}=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "r",
+					"expression": "0..1"
+				},
+				{
+					"name": "pu",
+					"expression": "eval:(2*u+1)*w"
+				},
+				{
+					"name": "gu",
+					"expression": "eval:2*u*(u+1)*w"
+				},
+				{
+					"name": "ab",
+					"expression": "eval:pu+r*(gu-pu)"
+				},
+				{
+					"name": "ac",
+					"expression": "eval:gu-r*(gu-pu)"
+				},
+				{
+					"name": "bc",
+					"expression": "eval:(2*u*(u+1)+1)*w"
+				}
+			],
+			"conditions": ["bc <= 60"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:(ab)/gcd(ab,bc);d}} }{ {{eval:(bc)/gcd(ab,bc);d}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:(bc)/gcd(bc,ab);d}} }{ {{eval:(ab)/gcd(bc,ab);d}} }",
+							"label": "Quotient renversé",
+							"message": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{eval:(ac)/gcd(ac,bc);d}} }{ {{eval:(bc)/gcd(ac,bc);d}} }",
+							"label": "Sinus à la place",
+							"message": "C'est le sinus de cet angle : vérifie quels côtés utilise le cosinus."
+						},
+						{
+							"answer": "\\frac{ {{eval:(ac)/gcd(ac,ab);d}} }{ {{eval:(ab)/gcd(ac,ab);d}} }",
+							"label": "Tangente à la place",
+							"message": "C'est la tangente de cet angle : vérifie quels côtés utilise le cosinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il manque l'hypoténuse. Avec le théorème de Pythagore : $LM^2={{ab}}^2+{{ac}}^2={{eval:bc*bc;d}}$ donc $LM={{bc}}~\\unit{cm}$ exactement.",
+					"Le cosinus est le quotient du côté adjacent par l'hypoténuse.",
+					"$$\\cos\\widehat{KLM}=\\dfrac{KL}{LM}=\\dfrac{ {{ab}} }{ {{bc}} }{{if:gcd(ab,bc)>1|=\\dfrac{ {{eval:(ab)/gcd(ab,bc);d}} }{ {{eval:(bc)/gcd(ab,bc);d}} }|}}$$"
+				]
+			},
+			"hint": "Une des deux longueurs utiles n'est pas donnée : calcule-la d'abord avec le théorème de Pythagore."
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$ sur cette figure. On donne :\n\n- $AB={{ab}}~\\unit{cm}$ et $AC={{ac}}~\\unit{cm}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle ABC rectangle en A, angle en B marqué.\n---\nA = point({{eval:round(100*(5+3.1*cos((180-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nB = point({{eval:round(100*(5-3.1*cos((180+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((180+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nC = point({{eval:round(100*(5+3.1*cos((180+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\nCalcule $\\sin\\widehat{ABC}$ sans arrondir. Donne une fraction ou un nombre décimal exact.\n\n$\\sin\\widehat{ABC}=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "r",
+					"expression": "0..1"
+				},
+				{
+					"name": "pu",
+					"expression": "eval:(2*u+1)*w"
+				},
+				{
+					"name": "gu",
+					"expression": "eval:2*u*(u+1)*w"
+				},
+				{
+					"name": "ab",
+					"expression": "eval:pu+r*(gu-pu)"
+				},
+				{
+					"name": "ac",
+					"expression": "eval:gu-r*(gu-pu)"
+				},
+				{
+					"name": "bc",
+					"expression": "eval:(2*u*(u+1)+1)*w"
+				}
+			],
+			"conditions": ["bc <= 60"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:(ac)/gcd(ac,bc);d}} }{ {{eval:(bc)/gcd(ac,bc);d}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:(bc)/gcd(bc,ac);d}} }{ {{eval:(ac)/gcd(bc,ac);d}} }",
+							"label": "Quotient renversé",
+							"message": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{eval:(ab)/gcd(ab,bc);d}} }{ {{eval:(bc)/gcd(ab,bc);d}} }",
+							"label": "Cosinus à la place",
+							"message": "C'est le cosinus de cet angle : vérifie quels côtés utilise le sinus."
+						},
+						{
+							"answer": "\\frac{ {{eval:(ac)/gcd(ac,ab);d}} }{ {{eval:(ab)/gcd(ac,ab);d}} }",
+							"label": "Tangente à la place",
+							"message": "C'est la tangente de cet angle : vérifie quels côtés utilise le sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il manque l'hypoténuse. Avec le théorème de Pythagore : $BC^2={{ab}}^2+{{ac}}^2={{eval:bc*bc;d}}$ donc $BC={{bc}}~\\unit{cm}$ exactement.",
+					"Le sinus est le quotient du côté opposé par l'hypoténuse.",
+					"$$\\sin\\widehat{ABC}=\\dfrac{AC}{BC}=\\dfrac{ {{ac}} }{ {{bc}} }{{if:gcd(ac,bc)>1|=\\dfrac{ {{eval:(ac)/gcd(ac,bc);d}} }{ {{eval:(bc)/gcd(ac,bc);d}} }|}}$$"
+				]
+			},
+			"hint": "Une des deux longueurs utiles n'est pas donnée : calcule-la d'abord avec le théorème de Pythagore."
+		},
+		{
+			"statement": "Le triangle $RST$ est rectangle en $R$ sur cette figure. On donne :\n\n- $RS={{ab}}~\\unit{cm}$ et $ST={{bc}}~\\unit{cm}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle RST rectangle en R, angle en S marqué.\n---\nR = point({{eval:round(100*(5+3.1*cos((0+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nS = point({{eval:round(100*(5-3.1*cos((0-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((0-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nT = point({{eval:round(100*(5+3.1*cos((0-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nsegment(R, S)\nsegment(S, T)\nsegment(T, R)\nangle(S, R, T, marque=\"carre\")\nangle(T, S, R)\n```\n\nCalcule $\\sin\\widehat{RST}$ sans arrondir. Donne une fraction ou un nombre décimal exact.\n\n$\\sin\\widehat{RST}=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "r",
+					"expression": "0..1"
+				},
+				{
+					"name": "pu",
+					"expression": "eval:(2*u+1)*w"
+				},
+				{
+					"name": "gu",
+					"expression": "eval:2*u*(u+1)*w"
+				},
+				{
+					"name": "ab",
+					"expression": "eval:pu+r*(gu-pu)"
+				},
+				{
+					"name": "ac",
+					"expression": "eval:gu-r*(gu-pu)"
+				},
+				{
+					"name": "bc",
+					"expression": "eval:(2*u*(u+1)+1)*w"
+				}
+			],
+			"conditions": ["bc <= 60"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:(ac)/gcd(ac,bc);d}} }{ {{eval:(bc)/gcd(ac,bc);d}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:(bc)/gcd(bc,ac);d}} }{ {{eval:(ac)/gcd(bc,ac);d}} }",
+							"label": "Quotient renversé",
+							"message": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{eval:(ab)/gcd(ab,bc);d}} }{ {{eval:(bc)/gcd(ab,bc);d}} }",
+							"label": "Cosinus à la place",
+							"message": "C'est le cosinus de cet angle : vérifie quels côtés utilise le sinus."
+						},
+						{
+							"answer": "\\frac{ {{eval:(ac)/gcd(ac,ab);d}} }{ {{eval:(ab)/gcd(ac,ab);d}} }",
+							"label": "Tangente à la place",
+							"message": "C'est la tangente de cet angle : vérifie quels côtés utilise le sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il manque un côté de l'angle droit. Avec le théorème de Pythagore : $RT^2={{bc}}^2-{{ab}}^2={{eval:ac*ac;d}}$ donc $RT={{ac}}~\\unit{cm}$ exactement.",
+					"Le sinus est le quotient du côté opposé par l'hypoténuse.",
+					"$$\\sin\\widehat{RST}=\\dfrac{RT}{ST}=\\dfrac{ {{ac}} }{ {{bc}} }{{if:gcd(ac,bc)>1|=\\dfrac{ {{eval:(ac)/gcd(ac,bc);d}} }{ {{eval:(bc)/gcd(ac,bc);d}} }|}}$$"
+				]
+			},
+			"hint": "Une des deux longueurs utiles n'est pas donnée : calcule-la d'abord avec le théorème de Pythagore."
+		},
+		{
+			"statement": "Le triangle $DIJ$ est rectangle en $D$ sur cette figure. On donne :\n\n- $DI={{ab}}~\\unit{cm}$ et $IJ={{bc}}~\\unit{cm}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle DIJ rectangle en D, angle en I marqué.\n---\nD = point({{eval:round(100*(5+3.1*cos((250-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((250-(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nI = point({{eval:round(100*(5-3.1*cos((250+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((250+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"haut\")\nJ = point({{eval:round(100*(5+3.1*cos((250+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((250+(max(24,min(66,atan(ac/ab)*180/\\pi))))*\\pi/180)))/100;d}}, etiquette=\"bas\")\nsegment(D, I)\nsegment(I, J)\nsegment(J, D)\nangle(I, D, J, marque=\"carre\")\nangle(J, I, D)\n```\n\nCalcule $\\tan\\widehat{DIJ}$ sans arrondir. Donne une fraction ou un nombre décimal exact.\n\n$\\tan\\widehat{DIJ}=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "r",
+					"expression": "0..1"
+				},
+				{
+					"name": "pu",
+					"expression": "eval:(2*u+1)*w"
+				},
+				{
+					"name": "gu",
+					"expression": "eval:2*u*(u+1)*w"
+				},
+				{
+					"name": "ab",
+					"expression": "eval:pu+r*(gu-pu)"
+				},
+				{
+					"name": "ac",
+					"expression": "eval:gu-r*(gu-pu)"
+				},
+				{
+					"name": "bc",
+					"expression": "eval:(2*u*(u+1)+1)*w"
+				}
+			],
+			"conditions": ["bc <= 60"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:(ac)/gcd(ac,ab);d}} }{ {{eval:(ab)/gcd(ac,ab);d}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:(ab)/gcd(ab,ac);d}} }{ {{eval:(ac)/gcd(ab,ac);d}} }",
+							"label": "Quotient renversé",
+							"message": "Ton quotient est renversé : le côté adjacent va au dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{eval:(ab)/gcd(ab,bc);d}} }{ {{eval:(bc)/gcd(ab,bc);d}} }",
+							"label": "Cosinus à la place",
+							"message": "C'est le cosinus de cet angle : vérifie quels côtés utilise la tangente."
+						},
+						{
+							"answer": "\\frac{ {{eval:(ac)/gcd(ac,bc);d}} }{ {{eval:(bc)/gcd(ac,bc);d}} }",
+							"label": "Sinus à la place",
+							"message": "C'est le sinus de cet angle : vérifie quels côtés utilise la tangente."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il manque un côté de l'angle droit. Avec le théorème de Pythagore : $DJ^2={{bc}}^2-{{ab}}^2={{eval:ac*ac;d}}$ donc $DJ={{ac}}~\\unit{cm}$ exactement.",
+					"La tangente est le quotient du côté opposé par le côté adjacent.",
+					"$$\\tan\\widehat{DIJ}=\\dfrac{DJ}{DI}=\\dfrac{ {{ac}} }{ {{ab}} }{{if:gcd(ac,ab)>1|=\\dfrac{ {{eval:(ac)/gcd(ac,ab);d}} }{ {{eval:(ab)/gcd(ac,ab);d}} }|}}$$"
+				]
+			},
+			"hint": "Une des deux longueurs utiles n'est pas donnée : calcule-la d'abord avec le théorème de Pythagore."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"w": "2",
+				"r": "1",
+				"pu": "6",
+				"gu": "8",
+				"ab": "8",
+				"ac": "6",
+				"bc": "10"
+			},
+			"answers": ["\\frac{ 4 }{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"w": "2",
+				"r": "1",
+				"pu": "6",
+				"gu": "8",
+				"ab": "8",
+				"ac": "6",
+				"bc": "10"
+			},
+			"answers": ["\\frac{ 5 }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+			}
+		},
+		{
+			"description": "Sinus à la place",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"w": "2",
+				"r": "1",
+				"pu": "6",
+				"gu": "8",
+				"ab": "8",
+				"ac": "6",
+				"bc": "10"
+			},
+			"answers": ["\\frac{ 3 }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le sinus de cet angle : vérifie quels côtés utilise le cosinus."
+			}
+		},
+		{
+			"description": "Tangente à la place",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"w": "2",
+				"r": "1",
+				"pu": "6",
+				"gu": "8",
+				"ab": "8",
+				"ac": "6",
+				"bc": "10"
+			},
+			"answers": ["\\frac{ 3 }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la tangente de cet angle : vérifie quels côtés utilise le cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "1",
+				"r": "0",
+				"pu": "5",
+				"gu": "12",
+				"ab": "5",
+				"ac": "12",
+				"bc": "13"
+			},
+			"answers": ["\\frac{ 12 }{ 13 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "1",
+				"r": "0",
+				"pu": "5",
+				"gu": "12",
+				"ab": "5",
+				"ac": "12",
+				"bc": "13"
+			},
+			"answers": ["\\frac{ 13 }{ 12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+			}
+		},
+		{
+			"description": "Cosinus à la place",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "1",
+				"r": "0",
+				"pu": "5",
+				"gu": "12",
+				"ab": "5",
+				"ac": "12",
+				"bc": "13"
+			},
+			"answers": ["\\frac{ 5 }{ 13 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus de cet angle : vérifie quels côtés utilise le sinus."
+			}
+		},
+		{
+			"description": "Tangente à la place",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "1",
+				"r": "0",
+				"pu": "5",
+				"gu": "12",
+				"ab": "5",
+				"ac": "12",
+				"bc": "13"
+			},
+			"answers": ["\\frac{ 12 }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la tangente de cet angle : vérifie quels côtés utilise le sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"w": "3",
+				"r": "0",
+				"pu": "9",
+				"gu": "12",
+				"ab": "9",
+				"ac": "12",
+				"bc": "15"
+			},
+			"answers": ["\\frac{ 4 }{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"w": "3",
+				"r": "0",
+				"pu": "9",
+				"gu": "12",
+				"ab": "9",
+				"ac": "12",
+				"bc": "15"
+			},
+			"answers": ["\\frac{ 5 }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est renversé : l'hypoténuse va au dénominateur."
+			}
+		},
+		{
+			"description": "Cosinus à la place",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"w": "3",
+				"r": "0",
+				"pu": "9",
+				"gu": "12",
+				"ab": "9",
+				"ac": "12",
+				"bc": "15"
+			},
+			"answers": ["\\frac{ 3 }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus de cet angle : vérifie quels côtés utilise le sinus."
+			}
+		},
+		{
+			"description": "Tangente à la place",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"w": "3",
+				"r": "0",
+				"pu": "9",
+				"gu": "12",
+				"ab": "9",
+				"ac": "12",
+				"bc": "15"
+			},
+			"answers": ["\\frac{ 4 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la tangente de cet angle : vérifie quels côtés utilise le sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"u": "3",
+				"w": "1",
+				"r": "1",
+				"pu": "7",
+				"gu": "24",
+				"ab": "24",
+				"ac": "7",
+				"bc": "25"
+			},
+			"answers": ["\\frac{ 7 }{ 24 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 3,
+			"variables": {
+				"u": "3",
+				"w": "1",
+				"r": "1",
+				"pu": "7",
+				"gu": "24",
+				"ab": "24",
+				"ac": "7",
+				"bc": "25"
+			},
+			"answers": ["\\frac{ 24 }{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est renversé : le côté adjacent va au dénominateur."
+			}
+		},
+		{
+			"description": "Cosinus à la place",
+			"variationIndex": 3,
+			"variables": {
+				"u": "3",
+				"w": "1",
+				"r": "1",
+				"pu": "7",
+				"gu": "24",
+				"ab": "24",
+				"ac": "7",
+				"bc": "25"
+			},
+			"answers": ["\\frac{ 24 }{ 25 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus de cet angle : vérifie quels côtés utilise la tangente."
+			}
+		},
+		{
+			"description": "Sinus à la place",
+			"variationIndex": 3,
+			"variables": {
+				"u": "3",
+				"w": "1",
+				"r": "1",
+				"pu": "7",
+				"gu": "24",
+				"ab": "24",
+				"ac": "7",
+				"bc": "25"
+			},
+			"answers": ["\\frac{ 7 }{ 25 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le sinus de cet angle : vérifie quels côtés utilise la tangente."
+			}
+		}
+	]
+}

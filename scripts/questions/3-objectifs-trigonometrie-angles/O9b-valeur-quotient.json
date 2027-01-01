@@ -1,0 +1,273 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul d'angles",
+		"point": "3-061"
+	},
+	"title": "Trouver un angle dont on connaît le cosinus, le sinus ou la tangente : cas 2",
+	"description": "La valeur est un quotient.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un triangle rectangle, on sait que $\\cos\\widehat{KLM}=\\dfrac{ {{p}} }{ {{r}} }$ exactement.\n\nCalcule la mesure de l'angle $\\widehat{KLM}$ arrondie au degré.\n\n$\\widehat{KLM}\\approx ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..11"
+				},
+				{
+					"name": "r",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"acos(p/r)*180/\\pi >= 12",
+				"acos(p/r)*180/\\pi <= 78",
+				"abs((acos(p/r)*180/\\pi)-round((acos(p/r)*180/\\pi))) < 0.4",
+				"abs((acos(p/r)*180/\\pi)-(cos((p/r)*\\pi/180))) > 1.1",
+				"abs((acos(p/r)*180/\\pi)-(asin(p/r)*180/\\pi)) > 1.1",
+				"abs((cos((p/r)*\\pi/180))-(asin(p/r)*180/\\pi)) > 1.1",
+				"p < r",
+				"gcd(p,r) == 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(acos(p/r)*180/\\pi);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(cos((p/r)*\\pi/180));d}}",
+							"label": "Touche directe au lieu de la touche inverse",
+							"message": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+						},
+						{
+							"answer": "{{eval:round(asin(p/r)*180/\\pi);d}}",
+							"label": "Mauvaise touche inverse",
+							"message": "Tu as pris la touche inverse du sinus. Ici, c'est le cosinus qui est connu."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît le cosinus et on cherche l'angle : on utilise la touche $\\cos^{-1}$ de la calculatrice, en degrés.",
+					"$$\\widehat{KLM}\\approx {{eval:round(acos(p/r)*180/\\pi);d}}^{\\circ}$$"
+				]
+			},
+			"hint": "On connaît la valeur et on cherche l'angle : il faut la touche inverse de la calculatrice, réglée en degrés."
+		},
+		{
+			"statement": "Dans un triangle rectangle, on sait que $\\sin\\widehat{DIJ}=\\dfrac{ {{p}} }{ {{r}} }$ exactement.\n\nCalcule la mesure de l'angle $\\widehat{DIJ}$ arrondie au degré.\n\n$\\widehat{DIJ}\\approx ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..11"
+				},
+				{
+					"name": "r",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"asin(p/r)*180/\\pi >= 12",
+				"asin(p/r)*180/\\pi <= 78",
+				"abs((asin(p/r)*180/\\pi)-round((asin(p/r)*180/\\pi))) < 0.4",
+				"abs((asin(p/r)*180/\\pi)-(sin((p/r)*\\pi/180))) > 1.1",
+				"abs((asin(p/r)*180/\\pi)-(acos(p/r)*180/\\pi)) > 1.1",
+				"abs((sin((p/r)*\\pi/180))-(acos(p/r)*180/\\pi)) > 1.1",
+				"p < r",
+				"gcd(p,r) == 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(asin(p/r)*180/\\pi);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(sin((p/r)*\\pi/180));d}}",
+							"label": "Touche directe au lieu de la touche inverse",
+							"message": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+						},
+						{
+							"answer": "{{eval:round(acos(p/r)*180/\\pi);d}}",
+							"label": "Mauvaise touche inverse",
+							"message": "Tu as pris la touche inverse du cosinus. Ici, c'est le sinus qui est connu."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît le sinus et on cherche l'angle : on utilise la touche $\\sin^{-1}$ de la calculatrice, en degrés.",
+					"$$\\widehat{DIJ}\\approx {{eval:round(asin(p/r)*180/\\pi);d}}^{\\circ}$$"
+				]
+			},
+			"hint": "On connaît la valeur et on cherche l'angle : il faut la touche inverse de la calculatrice, réglée en degrés."
+		},
+		{
+			"statement": "Dans un triangle rectangle, on sait que $\\tan\\widehat{PUV}=\\dfrac{ {{p}} }{ {{r}} }$ exactement.\n\nCalcule la mesure de l'angle $\\widehat{PUV}$ arrondie au degré.\n\n$\\widehat{PUV}\\approx ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..11"
+				},
+				{
+					"name": "r",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [
+				"atan(p/r)*180/\\pi >= 12",
+				"atan(p/r)*180/\\pi <= 78",
+				"abs((atan(p/r)*180/\\pi)-round((atan(p/r)*180/\\pi))) < 0.4",
+				"abs((atan(p/r)*180/\\pi)-(tan((p/r)*\\pi/180))) > 1.1",
+				"abs((atan(p/r)*180/\\pi)-(atan(1/(p/r))*180/\\pi)) > 1.1",
+				"abs((tan((p/r)*\\pi/180))-(atan(1/(p/r))*180/\\pi)) > 1.1",
+				"gcd(p,r) == 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(atan(p/r)*180/\\pi);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(tan((p/r)*\\pi/180));d}}",
+							"label": "Touche directe au lieu de la touche inverse",
+							"message": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+						},
+						{
+							"answer": "{{eval:round(atan(1/(p/r))*180/\\pi);d}}",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé la valeur avant de chercher l'angle. Utilise la valeur donnée telle quelle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît la tangente et on cherche l'angle : on utilise la touche $\\tan^{-1}$ de la calculatrice, en degrés.",
+					"$$\\widehat{PUV}\\approx {{eval:round(atan(p/r)*180/\\pi);d}}^{\\circ}$$"
+				]
+			},
+			"hint": "On connaît la valeur et on cherche l'angle : il faut la touche inverse de la calculatrice, réglée en degrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"r": "12"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Touche directe au lieu de la touche inverse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"r": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+			}
+		},
+		{
+			"description": "Mauvaise touche inverse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"r": "12"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la touche inverse du sinus. Ici, c'est le cosinus qui est connu."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"r": "12"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Touche directe au lieu de la touche inverse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"r": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+			}
+		},
+		{
+			"description": "Mauvaise touche inverse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"r": "12"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la touche inverse du cosinus. Ici, c'est le sinus qui est connu."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"r": "12"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Touche directe au lieu de la touche inverse",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"r": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche qui part d'un angle. Ici, on part de la valeur et on cherche l'angle : prends la touche inverse."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"r": "12"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la valeur avant de chercher l'angle. Utilise la valeur donnée telle quelle."
+			}
+		}
+	]
+}

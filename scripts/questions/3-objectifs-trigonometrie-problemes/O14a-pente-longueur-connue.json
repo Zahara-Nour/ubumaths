@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul d'angles",
+		"point": "3-061"
+	},
+	"title": "Calculer l'angle d'une pente, d'une rampe ou d'une échelle : cas 1",
+	"description": "La longueur en pente est connue.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une échelle $[PH]$ est posée contre un mur vertical. Son pied $P$ est sur le sol horizontal et $S$ est le bas du mur. On donne :\n\n- $PS={{eval:m;d}}~\\unit{m}$ et $HP={{eval:n;d}}~\\unit{m}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle SPH rectangle en S, angle en P marqué.\n---\nS = point({{eval:round(100*(5+3.1*cos((0-(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0-(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nP = point({{eval:round(100*(5-3.1*cos((0+(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((0+(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nH = point({{eval:round(100*(5+3.1*cos((0+(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((0+(acos(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"haut-droite\")\nsegment(S, P)\nsegment(P, H)\nsegment(H, S)\nangle(P, S, H, marque=\"carre\")\nangle(H, P, S)\n```\n\nCalcule la mesure de l'angle entre l'échelle et le sol, c'est-à-dire $\\widehat{HPS}$ arrondie au degré.\n\n$\\widehat{HPS}\\approx ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "mm",
+					"expression": "10..30"
+				},
+				{
+					"name": "nn",
+					"expression": "30..70"
+				},
+				{
+					"name": "m",
+					"expression": "eval:mm/10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:nn/10"
+				}
+			],
+			"conditions": [
+				"mm < nn",
+				"acos(m/n)*180/\\pi >= 50",
+				"acos(m/n)*180/\\pi <= 78",
+				"abs((acos(m/n)*180/\\pi)-round((acos(m/n)*180/\\pi))) < 0.4",
+				"abs((acos(m/n)*180/\\pi)-(90-acos(m/n)*180/\\pi)) > 1.1",
+				"abs((acos(m/n)*180/\\pi)-(atan(m/n)*180/\\pi)) > 1.1",
+				"abs((90-acos(m/n)*180/\\pi)-(atan(m/n)*180/\\pi)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(acos(m/n)*180/\\pi);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(90-acos(m/n)*180/\\pi);d}}",
+							"label": "L'autre angle aigu",
+							"message": "C'est l'autre angle aigu du triangle. Vérifie quel côté touche l'angle demandé et lequel est en face."
+						},
+						{
+							"answer": "{{eval:round(atan(m/n)*180/\\pi);d}}",
+							"label": "Tangente à la place",
+							"message": "Tu as utilisé la tangente, mais l'hypoténuse est connue : il faut le cosinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle cherché, on connaît le côté adjacent et l'hypoténuse : on utilise le cosinus.",
+					"$$\\cos\\widehat{HPS}=\\dfrac{PS}{HP}=\\dfrac{ {{eval:m;d}} }{ {{eval:n;d}} }$$",
+					"Avec la touche $\\cos^{-1}$ de la calculatrice en degrés, on trouve $\\widehat{HPS}\\approx {{eval:round(acos(m/n)*180/\\pi);d}}^{\\circ}$ au degré près."
+				]
+			},
+			"hint": "Repère les deux côtés connus : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		},
+		{
+			"statement": "Un escalator $[BH]$ monte du point $B$ jusqu'au point $H$ de l'étage. Le point $S$ est juste au-dessous de $H$ au niveau du sol. On donne :\n\n- $HS={{eval:m;d}}~\\unit{m}$ et $BH={{eval:n;d}}~\\unit{m}$\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Triangle SBH rectangle en S, angle en B marqué.\n---\nS = point({{eval:round(100*(5+3.1*cos((180+(asin(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180+(asin(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-gauche\")\nB = point({{eval:round(100*(5-3.1*cos((180-(asin(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6-3.1*sin((180-(asin(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"bas-droite\")\nH = point({{eval:round(100*(5+3.1*cos((180-(asin(m/n)*180/\\pi))*\\pi/180)))/100;d}}, {{eval:round(100*(3.6+3.1*sin((180-(asin(m/n)*180/\\pi))*\\pi/180)))/100;d}}, etiquette=\"haut-gauche\")\nsegment(S, B)\nsegment(B, H)\nsegment(H, S)\nangle(B, S, H, marque=\"carre\")\nangle(H, B, S)\n```\n\nCalcule la mesure de l'angle entre l'escalator et le sol, c'est-à-dire $\\widehat{HBS}$ arrondie au degré.\n\n$\\widehat{HBS}\\approx ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "mm",
+					"expression": "30..80"
+				},
+				{
+					"name": "nn",
+					"expression": "80..180"
+				},
+				{
+					"name": "m",
+					"expression": "eval:mm/10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:nn/10"
+				}
+			],
+			"conditions": [
+				"mm < nn",
+				"asin(m/n)*180/\\pi >= 20",
+				"asin(m/n)*180/\\pi <= 40",
+				"abs((asin(m/n)*180/\\pi)-round((asin(m/n)*180/\\pi))) < 0.4",
+				"abs((asin(m/n)*180/\\pi)-(90-asin(m/n)*180/\\pi)) > 1.1",
+				"abs((asin(m/n)*180/\\pi)-(atan(m/n)*180/\\pi)) > 1.1",
+				"abs((90-asin(m/n)*180/\\pi)-(atan(m/n)*180/\\pi)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(asin(m/n)*180/\\pi);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(90-asin(m/n)*180/\\pi);d}}",
+							"label": "L'autre angle aigu",
+							"message": "C'est l'autre angle aigu du triangle. Vérifie quel côté touche l'angle demandé et lequel est en face."
+						},
+						{
+							"answer": "{{eval:round(atan(m/n)*180/\\pi);d}}",
+							"label": "Tangente à la place",
+							"message": "Tu as utilisé la tangente, mais l'hypoténuse est connue : il faut le sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par rapport à l'angle cherché, on connaît le côté opposé et l'hypoténuse : on utilise le sinus.",
+					"$$\\sin\\widehat{HBS}=\\dfrac{HS}{BH}=\\dfrac{ {{eval:m;d}} }{ {{eval:n;d}} }$$",
+					"Avec la touche $\\sin^{-1}$ de la calculatrice en degrés, on trouve $\\widehat{HBS}\\approx {{eval:round(asin(m/n)*180/\\pi);d}}^{\\circ}$ au degré près."
+				]
+			},
+			"hint": "Repère les deux côtés connus : hypoténuse, côté adjacent ou côté opposé ? Puis choisis entre cosinus, sinus et tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"mm": "25",
+				"nn": "70",
+				"m": "2.5",
+				"n": "7"
+			},
+			"answers": ["69"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "L'autre angle aigu",
+			"variationIndex": 0,
+			"variables": {
+				"mm": "25",
+				"nn": "70",
+				"m": "2.5",
+				"n": "7"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre angle aigu du triangle. Vérifie quel côté touche l'angle demandé et lequel est en face."
+			}
+		},
+		{
+			"description": "Tangente à la place",
+			"variationIndex": 0,
+			"variables": {
+				"mm": "25",
+				"nn": "70",
+				"m": "2.5",
+				"n": "7"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la tangente, mais l'hypoténuse est connue : il faut le cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"mm": "60",
+				"nn": "160",
+				"m": "6",
+				"n": "16"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "L'autre angle aigu",
+			"variationIndex": 1,
+			"variables": {
+				"mm": "60",
+				"nn": "160",
+				"m": "6",
+				"n": "16"
+			},
+			"answers": ["68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre angle aigu du triangle. Vérifie quel côté touche l'angle demandé et lequel est en face."
+			}
+		},
+		{
+			"description": "Tangente à la place",
+			"variationIndex": 1,
+			"variables": {
+				"mm": "60",
+				"nn": "160",
+				"m": "6",
+				"n": "16"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la tangente, mais l'hypoténuse est connue : il faut le sinus."
+			}
+		}
+	]
+}
