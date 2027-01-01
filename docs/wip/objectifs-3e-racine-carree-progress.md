@@ -78,7 +78,7 @@ Laissés de côté :
 
 Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
 
-**Équation x² = a : proposé le 2027-01-01, à valider.** 5 modèles à créer, 5 repris de 2de.
+**Équation x² = a : validé par David le 2027-01-01.** 5 modèles à créer, 5 repris de 2de.
 
 1. Nombre de solutions
    - M'entraîner : `f60a19d4`, et le modèle neuf.
@@ -103,3 +103,26 @@ corrections lus, du niveau de 3e).
 
 Écartés : `6b58ade5` ((x − c)² = k, 2de) ; `ac9579d6` (2de, mêle tout) ; `1e08c2d2` et `88362fd6` (cours, restent dans la
 série « Cours »).
+
+**Fonction carré : proposé le 2027-01-01, à valider.** 7 modèles à créer.
+
+6. Image d'un nombre
+   - M'entraîner : les deux modèles neufs.
+   - Me tester, à créer : O6a, un entier négatif (f(−7) ; erreurs : −49, −14) ; O6b, une fraction ou un décimal (f(3/4),
+     f(0,3) ; erreurs : 9/4, 0,9).
+7. Reconnaître la courbe
+   - M'entraîner et Me tester, à créer : O7a, quatre courbes numérotées dans un repère, choisir celle de la fonction carré
+     (les autres : −x², x² + c, une droite).
+8. Point sur la courbe
+   - M'entraîner et Me tester, à créer : O8a, cocher, parmi cinq points, ceux qui sont sur la courbe ((−3 ; 9) et
+     (0,5 ; 0,25), mais ni (4 ; 8), ni (9 ; 3), ni (−2 ; −4)).
+9. Placer des points
+   - M'entraîner : `b66aef33`, `4aaa75c0`, et le modèle neuf.
+   - Me tester, à créer : O9a, calculer les images puis placer quatre points de la courbe, abscisses négatives comprises.
+10. Résoudre graphiquement
+    - M'entraîner : `ed48ea34`, `8cb2cdfd`, et les trois modèles de « Me tester ».
+    - Me tester : O10a, à créer, x² = 4 (erreurs : solution négative oubliée, lire l'image de 4) ; O10b, à créer, a négatif
+      ou nul ; `c86cc8ab`, existant, valeurs approchées lues sur la courbe.
+
+Écartés : `7407f328` (mêle 6, 7 et 8, et sert en 2de ; reste dans le Bilan) ; `71e6890c` (2de, avec la fonction cube) ;
+`37f39db3` (2de, antécédents de x² + c) ; `30483b6a` (vrai ou faux, reste dans la série « Cours »).
