@@ -9,8 +9,8 @@ status: en cours, liste validée, paquets en préparation
 ## Reprendre ici
 
 - **État** : chapitre lu en prod, liste de 15 objectifs validée par David (validation 1). Aucun modèle écrit.
-- **Prochaine action** : après la réponse de David, paquets du groupe « Lire une droite ».
-- **En attente de David** : les paquets de « La droite d'une fonction affine », reprise de `cb6ffb18` et `6696fe6a` (1re générale) comprise.
+- **Prochaine action** : après la réponse de David, paquets du groupe « Situations concrètes ».
+- **En attente de David** : les paquets de « Lire une droite », reprise de `e13e163a` (1re générale) et coups de pouce à ajouter à trois modèles publiés compris.
 - **Pièges** : notation de 3e `f(x) = ax + b` ; les modèles de 2de écrivent `mx + p`, à ne pas reprendre sans le dire.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-affines`, branche `feat/objectifs-3e-fonctions-affines`.
 
@@ -95,7 +95,7 @@ E = « M'entraîner », T = « Me tester ». (2de) = modèle de Seconde, repris 
 `8725107f` (une seule de ses cinq variations donne f(0)) ; `d91b23fc`, `610298b0`, `8dc55a44`, `637a8592`, `d49de3f3` (2de,
 notation mx + p ou ensemble de solutions). `0d43f797`, `9414e0a3`, `15ddcc75` mélangent les cas, donc pas dans T.
 
-### La droite d'une fonction affine — proposé le 2027-01-01, pas encore validé
+### La droite d'une fonction affine — validé par David (2027-01-01), reprise de `cb6ffb18` et `6696fe6a` comprise
 
 (1re) = modèle de 1re générale, repris tel quel, sans y toucher.
 
@@ -115,3 +115,25 @@ notation mx + p ou ensemble de solutions). `0d43f797`, `9414e0a3`, `15ddcc75` m�
 
 `1c5bce2c`, `7c07749c` : oui ou non, une chance sur deux, donc pas dans T. Le bloc `courbe` ne trace une verticale qu'en
 pointillés (asymptote) : pas de droite verticale dans O6a. `216555e7` (1re) écarté : doublon de `b213f446`.
+
+### Lire une droite — proposé le 2027-01-01, pas encore validé
+
+| Objectif | Modèle                                                                                    | Paquets | État    |
+| -------- | ----------------------------------------------------------------------------------------- | ------- | ------- |
+| 9, 10    | `bd86ee42` Méthode : lire a et b sur la droite d'une fonction affine                      | E       | existe  |
+| 9        | `c64028b0` Lire l'ordonnée à l'origine                                                    | E, T    | existe  |
+| 9        | O9a : lire l'ordonnée à l'origine, graduations autres que 1                               | E, T    | à créer |
+| 10       | `0d0e88f5` Lire un coefficient directeur entier                                           | E, T    | existe  |
+| 10       | `b9771108` Lire un coefficient directeur fractionnaire                                    | E, T    | existe  |
+| 10       | O10a : lire le coefficient directeur, graduations autres que 1                            | E, T    | à créer |
+| 11       | `51a8db37` Lire l'expression d'une fonction affine sur sa droite                          | E       | existe  |
+| 11       | O11a : trouver l'expression, cas 1 (a entier)                                             | E, T    | à créer |
+| 11       | `e13e163a` Trouver l'expression d'une fonction affine à partir de sa droite (1re)         | E, T    | existe  |
+| 12       | O12a : calculer f(0) et f(1), puis choisir la droite                                      | E       | à créer |
+| 12       | O12b : choisir la droite parmi quatre, cas 1 (a entier ; pièges : signe, a et b échangés) | E, T    | à créer |
+| 12       | O12c : choisir la droite parmi quatre, cas 2 (a en fraction ; piège : fraction renversée) | E, T    | à créer |
+
+- `c64028b0`, `0d0e88f5`, `b9771108` n'ont aucun coup de pouce : en ajouter un à chacun (modèles publiés ; rien d'autre ne
+  change ; simulation par la session, écriture par David).
+- Écartés : `78837d2d`, `38d799f3` (2de : coup de pouce et correction en m et p) ; `e7476d57` (signes de m et p, 2de) ;
+  `27ac630c` (brouillon « Relier une droite à sa fonction affine », en attente de l'essai de David).
