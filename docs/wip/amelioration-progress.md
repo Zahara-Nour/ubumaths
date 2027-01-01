@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, premier relevé sur nos mesures._
+_Mis à jour le 2026-12-31, piste 6 (`/cours/[token]` lent sur mobile) en PR._
 
 - **État** : PR 1, 2 et 3 en prod ; workflow `web-vitals.yml` réactivé le 2026-12-20, premier relevé #4362 (3 409 mesures, 28 j) : LCP p75 3,1 s, FCP 2,3 s, INP 104 ms, CLS 0,026, TTFB 274 ms ; #2094 (Speed Insights) fermée par le relevé
 - **`NAV`** (temps des changements de page) : #4366 mergée le 2026-12-20, migration appliquée en prod ; en prod depuis la 0.175.0 ; relevé #4947 (2026-12-31) : `NAV` p75 922 ms, vert ; chantier clos (journal `docs/archive/wip/web-vitals-nav-progress.md`)
-- **Prochaine action** : choisir avec David les pages à traiter dans #4362 : `/cours/[token]` (262 mesures, FCP 3,1 s), `/automaths/test` (134, LCP 4,1 s), `/grand-prix/[id]` (LCP 6,0 s), `/dashboard` (LCP 4,8 s), fiche du prof `worksheets/[id]` (INP 852 ms), INP de `/auth/login` et `/auth/register` (~400-500 ms)
+- **Piste 6** (choisie par David le 2026-12-31) : `/cours/[token]` FCP mobile 3,9 s ; cause mesurée : liens de série de 3 400 car. écrits deux fois (page de 209 Ko) ; adresse courte `/cours/<jeton>/serie/<id>` validée, phase 0 validée, branche `perf/cours-liens-series`
+- **Prochaine action** : merger la PR de la piste 6 ; après `deploy:prod` (David), relevé de `/cours/[token]` sur mobile ; puis pages suivantes de #4362 : `/automaths/test` (LCP 4,1 s), `/grand-prix/[id]` (6,0 s), `/dashboard` (4,8 s), `worksheets/[id]` (INP 852 ms), INP de `/auth/login` et `/auth/register`
 - **En attente de David** : ouvrir le site dans Safari et Firefox pour voir si des lignes arrivent (la table n'enregistre pas le navigateur)
 - **Lié** : écart L213 (Web Vitals par `POST /api/errors/log`, ~5 appels à la base par envoi), lot `erreurs-charge`, autre session
 - **Tranché** : ne rien payer à Vercel ; table anonyme chez nous, lecture admin seul, 90 jours, Q1 à Q4 validées ; une ligne par visite et par indicateur, envoyée au premier passage en arrière-plan (David, 2026-11-21) ; le reste inchangé, cf. sections ci-dessous
 - **Pièges en cours** : pour lire la table en PR 3 : l'accueil est `/(public)`, pas `/` ; lire sans ordre d'arrivée ; TTFB et CLS suivent la définition de Google (pas celle du journal des erreurs) ; pas de CLS sous Safari ; le CLS est rattaché à la page affichée à l'envoi ; pages d'admin et `/dev` absentes ; page de moins de 10 mesures = « peu fiable » ; le serveur ne peut insérer que `route`, `metric`, `value`, `device_type` ; le projet Vercel s'appelle `chiphre` (`.vercel/project.json` garde l'ancien nom)
-- **Worktree / branche** : aucun (le reste se fait depuis `main`)
+- **Worktree / branche** : `ubumaths-wt-amelioration-liens-series` · `perf/cours-liens-series` ; jeton d'essai local `LocalEssaiSerie2` (classe `4444…`, base locale) à retirer au merge
 
 ## Temps des changements de page (`NAV`) : phase 0 (2026-12-20, validée)
 
@@ -919,3 +920,13 @@ Comportements proposés (en attente de validation) :
   inexistante ; identifiant qui n'est pas un UUID.
 - **Inchangé** : les liens des séries chez l'élève connecté et chez le prof ; pas d'indexation
   (`noindex`) ; le renvoi n'est pas mis en cache.
+
+**Phase 0 validée par David le 2026-12-31** (« oui »). Un écart au codage, à lui signaler : une
+série présente deux fois dans le cours a **deux** adresses, une par emplacement (la ligne
+`chapter_series`), car la forme (mode) est propre à chaque emplacement ; une adresse par série
+aurait pu ouvrir le mauvais mode.
+
+Codé sur `perf/cours-liens-series` : `courseSeriesHref`, `findCourseSeriesLaunchHref`, route
+`serie/[id]/+server.ts`. Vu à l'écran en local (cours de 113 séries) : liens courts dans la page,
+aucun `/automaths/test` dedans, clic → 303 → entraînement « Question 1 / 6 » ; id inconnu ou mal
+formé → 404.
