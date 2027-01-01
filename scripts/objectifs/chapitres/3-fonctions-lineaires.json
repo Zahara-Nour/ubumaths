@@ -1,0 +1,510 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Modéliser la proportionnalité : les fonctions linéaires",
+		"id": "71427326-b72f-4693-9f11-c5a1740d8049"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [],
+	"objectifs": [
+		{
+			"content": "Reconnaître une fonction linéaire à sa formule",
+			"group_name": "Calculer avec une fonction linéaire",
+			"entrainer": [
+				{
+					"templateId": "44367e5d-7a43-4161-ad63-52bba683d130",
+					"modele": "Reconnaître des fonctions linéaires à leur formule : cas 1"
+				},
+				{
+					"templateId": "a0c14e41-f208-4a9d-8c06-dae46487c7b2",
+					"modele": "Reconnaître des fonctions linéaires à leur formule : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "44367e5d-7a43-4161-ad63-52bba683d130",
+					"modele": "Reconnaître des fonctions linéaires à leur formule : cas 1"
+				},
+				{
+					"templateId": "a0c14e41-f208-4a9d-8c06-dae46487c7b2",
+					"modele": "Reconnaître des fonctions linéaires à leur formule : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'image d'un nombre par une fonction linéaire",
+			"group_name": "Calculer avec une fonction linéaire",
+			"entrainer": [
+				{
+					"templateId": "81dda1bd-cd4f-4055-9427-072d8f7f513c",
+					"modele": "Calculer une image par une fonction linéaire"
+				},
+				{
+					"templateId": "37d25845-02e5-4f58-8e77-42713586ece3",
+					"modele": "Calculer une image par une fonction linéaire : coefficient en fraction"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "81dda1bd-cd4f-4055-9427-072d8f7f513c",
+					"modele": "Calculer une image par une fonction linéaire"
+				},
+				{
+					"templateId": "37d25845-02e5-4f58-8e77-42713586ece3",
+					"modele": "Calculer une image par une fonction linéaire : coefficient en fraction"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'antécédent d'un nombre par une fonction linéaire",
+			"group_name": "Calculer avec une fonction linéaire",
+			"entrainer": [
+				{
+					"templateId": "f1d532d5-d40f-4a59-8b74-57097035db53",
+					"modele": "Méthode : antécédent par une fonction linéaire"
+				},
+				{
+					"templateId": "9a850994-e88d-4515-a9cb-ffcf077f143c",
+					"modele": "Calculer un antécédent par une fonction linéaire : cas 1"
+				},
+				{
+					"templateId": "245daf10-d7cc-499d-91e3-9b984f0d793f",
+					"modele": "Calculer un antécédent par une fonction linéaire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9a850994-e88d-4515-a9cb-ffcf077f143c",
+					"modele": "Calculer un antécédent par une fonction linéaire : cas 1"
+				},
+				{
+					"templateId": "245daf10-d7cc-499d-91e3-9b984f0d793f",
+					"modele": "Calculer un antécédent par une fonction linéaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la formule d'une fonction linéaire quand on connaît l'image d'un nombre",
+			"group_name": "Calculer avec une fonction linéaire",
+			"entrainer": [
+				{
+					"templateId": "65774413-4d91-4b33-8d36-6cecf7e985a3",
+					"modele": "Méthode : trouver le coefficient d'une fonction linéaire"
+				},
+				{
+					"templateId": "698500b4-db41-4183-bcea-8bcd01b1623a",
+					"modele": "Trouver la formule d'une fonction linéaire : cas 1"
+				},
+				{
+					"templateId": "32f476e2-d5af-40c2-b97e-6ddbf855d01b",
+					"modele": "Trouver la formule d'une fonction linéaire : cas 2"
+				},
+				{
+					"templateId": "443ff0cc-f344-40d0-855d-b21b80951ad8",
+					"modele": "Trouver la formule d'une fonction linéaire : tableau de valeurs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "698500b4-db41-4183-bcea-8bcd01b1623a",
+					"modele": "Trouver la formule d'une fonction linéaire : cas 1"
+				},
+				{
+					"templateId": "32f476e2-d5af-40c2-b97e-6ddbf855d01b",
+					"modele": "Trouver la formule d'une fonction linéaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la droite d'une fonction linéaire",
+			"group_name": "La droite d'une fonction linéaire",
+			"entrainer": [
+				{
+					"templateId": "38d92050-fd67-4691-9c2b-8627c4561402",
+					"modele": "Reconnaître la droite d'une fonction linéaire parmi plusieurs tracés"
+				},
+				{
+					"templateId": "9951fc4e-737a-4ed0-b848-52beac65b80c",
+					"modele": "Choisir la droite qui représente une fonction linéaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "38d92050-fd67-4691-9c2b-8627c4561402",
+					"modele": "Reconnaître la droite d'une fonction linéaire parmi plusieurs tracés"
+				},
+				{
+					"templateId": "9951fc4e-737a-4ed0-b848-52beac65b80c",
+					"modele": "Choisir la droite qui représente une fonction linéaire"
+				}
+			]
+		},
+		{
+			"content": "Tracer la droite d'une fonction linéaire",
+			"group_name": "La droite d'une fonction linéaire",
+			"entrainer": [
+				{
+					"templateId": "98c4172a-db95-45ae-84fd-fa7568119fab",
+					"modele": "Méthode : quels points pour tracer la droite d'une fonction linéaire ?"
+				},
+				{
+					"templateId": "aa186981-fe41-4e3d-84a9-b578c71ec350",
+					"modele": "Tracer la droite d'une fonction linéaire"
+				},
+				{
+					"templateId": "81f55869-fa51-41b5-af84-af6b4a6bcf6b",
+					"modele": "Tracer la droite d'une fonction linéaire : coefficient en fraction"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "aa186981-fe41-4e3d-84a9-b578c71ec350",
+					"modele": "Tracer la droite d'une fonction linéaire"
+				},
+				{
+					"templateId": "81f55869-fa51-41b5-af84-af6b4a6bcf6b",
+					"modele": "Tracer la droite d'une fonction linéaire : coefficient en fraction"
+				}
+			]
+		},
+		{
+			"content": "Lire le coefficient d'une fonction linéaire sur sa droite",
+			"group_name": "La droite d'une fonction linéaire",
+			"entrainer": [
+				{
+					"templateId": "10d707b8-186c-4d0f-80f3-d42504c48444",
+					"modele": "Lire le coefficient d'une fonction linéaire sur sa droite"
+				},
+				{
+					"templateId": "c0cf71db-91b1-468e-b039-7b15708d12df",
+					"modele": "Lire le coefficient d'une fonction linéaire sur sa droite : coefficient non entier"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "10d707b8-186c-4d0f-80f3-d42504c48444",
+					"modele": "Lire le coefficient d'une fonction linéaire sur sa droite"
+				},
+				{
+					"templateId": "c0cf71db-91b1-468e-b039-7b15708d12df",
+					"modele": "Lire le coefficient d'une fonction linéaire sur sa droite : coefficient non entier"
+				}
+			]
+		},
+		{
+			"content": "Résoudre graphiquement une équation comme f(x) = 6",
+			"group_name": "La droite d'une fonction linéaire",
+			"entrainer": [
+				{
+					"templateId": "f63c8200-9b91-40b6-9ec9-d365c3d4dd73",
+					"modele": "Méthode : résoudre graphiquement avec une fonction linéaire"
+				},
+				{
+					"templateId": "eb04ebf7-8476-4c01-8e6b-25fc488a1acb",
+					"modele": "Résoudre f(x) = k sur un graphique"
+				},
+				{
+					"templateId": "cdd03425-2e0c-4aa9-a4db-9457068240ce",
+					"modele": "Résoudre f(x) = k sur un graphique : coefficient en fraction"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "eb04ebf7-8476-4c01-8e6b-25fc488a1acb",
+					"modele": "Résoudre f(x) = k sur un graphique"
+				},
+				{
+					"templateId": "cdd03425-2e0c-4aa9-a4db-9457068240ce",
+					"modele": "Résoudre f(x) = k sur un graphique : coefficient en fraction"
+				}
+			]
+		},
+		{
+			"content": "Résoudre graphiquement une inéquation comme f(x) ⩽ 6",
+			"group_name": "La droite d'une fonction linéaire",
+			"entrainer": [
+				{
+					"templateId": "f63c8200-9b91-40b6-9ec9-d365c3d4dd73",
+					"modele": "Méthode : résoudre graphiquement avec une fonction linéaire"
+				},
+				{
+					"templateId": "77500c81-ffb6-4404-a096-89476d219565",
+					"modele": "Résoudre f(x) ⩽ k sur un graphique"
+				},
+				{
+					"templateId": "5a35f6cd-54b6-4a4b-adcf-215b432ab295",
+					"modele": "Résoudre une inéquation avec la droite d'une fonction linéaire : cas 1"
+				},
+				{
+					"templateId": "e23cf517-3a63-4599-98c0-941a2fd683ca",
+					"modele": "Résoudre une inéquation avec la droite d'une fonction linéaire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5a35f6cd-54b6-4a4b-adcf-215b432ab295",
+					"modele": "Résoudre une inéquation avec la droite d'une fonction linéaire : cas 1"
+				},
+				{
+					"templateId": "e23cf517-3a63-4599-98c0-941a2fd683ca",
+					"modele": "Résoudre une inéquation avec la droite d'une fonction linéaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une situation se traduit par une fonction linéaire",
+			"group_name": "Proportionnalité",
+			"entrainer": [
+				{
+					"templateId": "06df72fd-21ad-4c0e-9f3b-13dcfa03a015",
+					"modele": "Reconnaître des situations de proportionnalité"
+				},
+				{
+					"templateId": "1369cbcb-0229-498a-8855-993ed6df372c",
+					"modele": "Dire si une situation se traduit par une fonction linéaire : cas 1"
+				},
+				{
+					"templateId": "0e53cc41-18e7-4df9-880b-cd810f9b9416",
+					"modele": "Dire si une situation se traduit par une fonction linéaire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1369cbcb-0229-498a-8855-993ed6df372c",
+					"modele": "Dire si une situation se traduit par une fonction linéaire : cas 1"
+				},
+				{
+					"templateId": "0e53cc41-18e7-4df9-880b-cd810f9b9416",
+					"modele": "Dire si une situation se traduit par une fonction linéaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire la fonction linéaire qui traduit une situation de proportionnalité",
+			"group_name": "Proportionnalité",
+			"entrainer": [
+				{
+					"templateId": "d6e280fe-02c5-434d-82f6-c438a425e469",
+					"modele": "Écrire la fonction linéaire d'une situation : cas 1"
+				},
+				{
+					"templateId": "0c22a0f5-9b44-4889-a446-3a122f8a95f1",
+					"modele": "Écrire la fonction linéaire d'une situation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d6e280fe-02c5-434d-82f6-c438a425e469",
+					"modele": "Écrire la fonction linéaire d'une situation : cas 1"
+				},
+				{
+					"templateId": "0c22a0f5-9b44-4889-a446-3a122f8a95f1",
+					"modele": "Écrire la fonction linéaire d'une situation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret avec une fonction linéaire",
+			"group_name": "Proportionnalité",
+			"entrainer": [
+				{
+					"templateId": "5f535e68-105c-4eae-bfa9-cc766217e8f4",
+					"modele": "Problème : une grandeur proportionnelle, image et antécédent"
+				},
+				{
+					"templateId": "f5db4220-7839-4c67-b9dc-d581a993c2f1",
+					"modele": "Résoudre un problème avec une fonction linéaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f5db4220-7839-4c67-b9dc-d581a993c2f1",
+					"modele": "Résoudre un problème avec une fonction linéaire"
+				}
+			]
+		},
+		{
+			"content": "Écrire une égalité de Thalès sur le graphique d'une situation de proportionnalité",
+			"group_name": "Proportionnalité",
+			"entrainer": [
+				{
+					"templateId": "19889310-745e-4dba-b236-38b3f813e71d",
+					"modele": "Proportionnalité, graphique et Thalès"
+				},
+				{
+					"templateId": "4f98a141-01a3-4f0e-bab0-a27e9b0c449e",
+					"modele": "Écrire une égalité de Thalès sur un graphique de proportionnalité"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4f98a141-01a3-4f0e-bab0-a27e9b0c449e",
+					"modele": "Écrire une égalité de Thalès sur un graphique de proportionnalité"
+				}
+			]
+		},
+		{
+			"content": "Calculer une quantité après une augmentation ou une diminution en pourcentage",
+			"group_name": "Augmentations et diminutions en pourcentage",
+			"entrainer": [
+				{
+					"templateId": "ea1ada2e-a1b9-4112-97b3-5ab4bb10cfdf",
+					"modele": "Méthode : évolution en pourcentage, quel calcul ? (3e)"
+				},
+				{
+					"templateId": "290dcf6f-02ee-4c2b-a38f-fa4e860e601c",
+					"modele": "Augmentation"
+				},
+				{
+					"templateId": "24f7a007-bb6a-42a4-b1b0-de257308b375",
+					"modele": "Diminution"
+				},
+				{
+					"templateId": "28c649de-2571-4796-adbd-611079b1f684",
+					"modele": "Calculer une valeur après une évolution : cas 1"
+				},
+				{
+					"templateId": "a5e85466-5e8a-4c29-bdcb-b82c04e22271",
+					"modele": "Calculer une valeur après une évolution : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "28c649de-2571-4796-adbd-611079b1f684",
+					"modele": "Calculer une valeur après une évolution : cas 1"
+				},
+				{
+					"templateId": "a5e85466-5e8a-4c29-bdcb-b82c04e22271",
+					"modele": "Calculer une valeur après une évolution : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le coefficient multiplicateur d'une augmentation ou d'une diminution",
+			"group_name": "Augmentations et diminutions en pourcentage",
+			"entrainer": [
+				{
+					"templateId": "08eb0cb4-96d4-46b9-85fc-5f47e9e7139a",
+					"modele": "Méthode : du taux au coefficient et du coefficient au taux"
+				},
+				{
+					"templateId": "e12e58cb-1630-4bfe-bb43-5726c325a918",
+					"modele": "Trouver le coefficient multiplicateur"
+				},
+				{
+					"templateId": "d98aa53a-2a3f-4c2f-b702-9abbc5065e6a",
+					"modele": "Trouver le coefficient multiplicateur"
+				},
+				{
+					"templateId": "33cc3b62-46ab-4a29-a5a0-47b601e2a28e",
+					"modele": "Trouver un coefficient multiplicateur : petits pourcentages"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e12e58cb-1630-4bfe-bb43-5726c325a918",
+					"modele": "Trouver le coefficient multiplicateur"
+				},
+				{
+					"templateId": "d98aa53a-2a3f-4c2f-b702-9abbc5065e6a",
+					"modele": "Trouver le coefficient multiplicateur"
+				},
+				{
+					"templateId": "33cc3b62-46ab-4a29-a5a0-47b601e2a28e",
+					"modele": "Trouver un coefficient multiplicateur : petits pourcentages"
+				}
+			]
+		},
+		{
+			"content": "Retrouver le pourcentage d'évolution à partir du coefficient multiplicateur",
+			"group_name": "Augmentations et diminutions en pourcentage",
+			"entrainer": [
+				{
+					"templateId": "08eb0cb4-96d4-46b9-85fc-5f47e9e7139a",
+					"modele": "Méthode : du taux au coefficient et du coefficient au taux"
+				},
+				{
+					"templateId": "2562438e-4ad7-4c95-b9a4-0b3534ceaed0",
+					"modele": "Trouver le pourcentage d'augmentation"
+				},
+				{
+					"templateId": "e05bb79b-f304-4bab-a856-ee73b5a20e6a",
+					"modele": "Trouver le pourcentage de diminution"
+				},
+				{
+					"templateId": "6a0132ca-7b3d-4360-ab82-56c8782d9996",
+					"modele": "Retrouver le pourcentage d'une évolution : cas 1"
+				},
+				{
+					"templateId": "10d71630-b4ea-44fb-a996-efe0d11ad0da",
+					"modele": "Retrouver le pourcentage d'une évolution : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6a0132ca-7b3d-4360-ab82-56c8782d9996",
+					"modele": "Retrouver le pourcentage d'une évolution : cas 1"
+				},
+				{
+					"templateId": "10d71630-b4ea-44fb-a996-efe0d11ad0da",
+					"modele": "Retrouver le pourcentage d'une évolution : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer de quel pourcentage une quantité a augmenté ou diminué",
+			"group_name": "Augmentations et diminutions en pourcentage",
+			"entrainer": [
+				{
+					"templateId": "348422f6-3aa2-4192-bed6-2d6b59f64e90",
+					"modele": "Méthode : calculer une évolution avec le coefficient"
+				},
+				{
+					"templateId": "20bbfa70-7680-417d-8d2a-1f080bc3b547",
+					"modele": "Calculer de quel pourcentage une quantité a changé : cas 1"
+				},
+				{
+					"templateId": "37a2eba4-c30a-466a-b8ec-62618bcd2a5a",
+					"modele": "Calculer de quel pourcentage une quantité a changé : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "20bbfa70-7680-417d-8d2a-1f080bc3b547",
+					"modele": "Calculer de quel pourcentage une quantité a changé : cas 1"
+				},
+				{
+					"templateId": "37a2eba4-c30a-466a-b8ec-62618bcd2a5a",
+					"modele": "Calculer de quel pourcentage une quantité a changé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire la fonction linéaire qui traduit une augmentation ou une diminution en pourcentage",
+			"group_name": "Augmentations et diminutions en pourcentage",
+			"entrainer": [
+				{
+					"templateId": "25bcd374-6623-403a-aa99-8fb25e808574",
+					"modele": "Écrire la fonction linéaire d'une évolution en pourcentage : cas 1"
+				},
+				{
+					"templateId": "301cb840-3324-46af-8da5-fcaa74c9884e",
+					"modele": "Écrire la fonction linéaire d'une évolution en pourcentage : cas 2"
+				},
+				{
+					"templateId": "2ed1e882-7853-4db4-84b7-c0429abd14c2",
+					"modele": "Trouver l'évolution traduite par une fonction linéaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "25bcd374-6623-403a-aa99-8fb25e808574",
+					"modele": "Écrire la fonction linéaire d'une évolution en pourcentage : cas 1"
+				},
+				{
+					"templateId": "301cb840-3324-46af-8da5-fcaa74c9884e",
+					"modele": "Écrire la fonction linéaire d'une évolution en pourcentage : cas 2"
+				}
+			]
+		}
+	]
+}

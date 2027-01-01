@@ -10,12 +10,12 @@ status: en cours
 
 _Mis à jour le 2027-01-01._
 
-- **État** : 29 modèles en prod, en brouillon, rangés (#4987 mergée, migration `20270101121125` appliquée et relue en base le 2027-01-01).
-- **Prochaine action** : après la relecture, corrections éventuelles (fichier JSON + `create-questions.ts --mettre-a-jour`), simulation de `publier-lot.ts`, publication par David, puis étape 4 (fichier des objectifs).
-- **En attente de David** : la relecture des 29 brouillons dans `/dev/modeles` (adresses données le 2027-01-01).
+- **État** : 29 modèles en prod, rangés, validés par David (2027-01-01) ; simulation de publication verte. Fichier des objectifs généré (18 objectifs, 52 modèles) : `scripts/objectifs/chapitres/3-fonctions-lineaires.json`.
+- **Prochaine action** : modèles publiés, resimuler `creer-objectifs-chapitre.ts` (0 refus attendu), demander le retrait des séries en double (5 Applications, 2 Problèmes), PR, puis David écrit les objectifs.
+- **En attente de David** : publier les 29 modèles (`publier-lot.ts --publier`, quatre dossiers).
 - **Pièges** : `45247528` mélange quatre objectifs (coefficient, expression, image, antécédent) ; `ccb51039` et `76f5f143`
   (4e et 3e) mélangent coefficient, calcul et pourcentage cherché. Modèles publiés : ne pas les découper sur place.
-- **Worktree** : aucun (retiré au merge) ; en rouvrir un pour la suite, `../ubumaths-wt-objectifs-3e-fonctions-lineaires`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-fonctions-lineaires`, branche `feat/objectifs-3e-fonctions-lineaires-objectifs`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
