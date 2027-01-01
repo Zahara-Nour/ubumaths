@@ -3,8 +3,8 @@
  * ============================================================================
  *
  *   - une annonce du Marché se publie dans l'école de son auteur, jamais dans une autre ;
- *   - écrire au nom d'un autre est refusé PARTOUT par le même message, avant la garde de lecture
- *     seule : un refus ne dit rien de l'autre élève ;
+ *   - écrire au nom d'un autre est refusé partout par le même message, avant la garde de lecture
+ *     seule ;
  *   - un échange direct ne vise qu'un ami de la même école, avec le même refus sinon ;
  *   - non-régression : en son nom, rien ne change, et un compte en lecture seule reste refusé.
  *
@@ -25,6 +25,9 @@ import type { Database } from '#lib/types/database.ts';
 
 const service = createServiceRoleClient();
 type Eleve = { id: string; client: SupabaseClient<Database> };
+
+/** Le refus unique de `guard_author_is_caller`. */
+const REFUS = '42501 Ecriture interdite pour ce compte.';
 
 let ecole: string;
 let autreEcole: string;
@@ -140,7 +143,7 @@ describe('Écriture directe : en son nom, dans son école', () => {
 					return `${error?.code} ${error?.message}`;
 				};
 				const [a, b] = [await essai(complet.id), await essai(lectureSeule.id)];
-				if (a !== b || !a.startsWith('42501')) ecarts.push(`${table} : ${a} | ${b}`);
+				if (a !== REFUS || b !== REFUS) ecarts.push(`${table} : ${a} | ${b}`);
 			}
 			expect(ecarts).toEqual([]);
 		});
@@ -153,7 +156,7 @@ describe('Écriture directe : en son nom, dans son école', () => {
 				return `${error?.code} ${error?.message}`;
 			};
 			const a = await essai(complet.id);
-			expect(a).toMatch(/^42501/);
+			expect(a).toBe(REFUS);
 			expect(await essai(lectureSeule.id)).toBe(a);
 		});
 	});
