@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 19 objectifs proposée, pas encore validée.
-- **Prochaine action** : après validation de la liste, proposer les paquets du premier groupe (étape 2).
-- **En attente de David** : validation de la liste (étape 1).
+- **État** : relevé en prod fait ; liste de 19 objectifs validée le 2027-01-01.
+- **Prochaine action** : proposer les paquets, groupe par groupe (étape 2) ; le premier est « Équation x² = a ».
+- **En attente de David** : validation des paquets du groupe proposé (étape 2).
 - **Pièges** : la courbe (`7407f328`) et la résolution graphique (`8cb2cdfd`) servent aussi dans une série de 2de : ne pas
   les découper sur place. L'extraction de racines carrées est un prolongement du programme : pas d'objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-racine-carree`, branche `feat/objectifs-3e-racine-carree`.
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`.
 - 5 points du programme, tous attendus : 3-008, 3-053, 3-009, 3-046, 3-049. Aucun n'est dans un autre chapitre.
 - 13 séries : [`3-racine-carree.json`](../../scripts/series/chapitres/3-racine-carree.json).
 
-## Étape 1 : la liste (proposée le 2027-01-01, à valider)
+## Étape 1 : la liste (validée par David le 2027-01-01, telle quelle)
 
 **Équation x² = a**
 
@@ -73,3 +73,33 @@ Laissés de côté :
   existants peuvent servir d'entraînement aux n° 16 et 18 ;
 - définition et encadrement de la racine carrée : points de 4e (4-019, 4-020), déjà dans la Préparation ;
 - règles de calcul sur les racines carrées : 2de (2-261).
+
+## Étape 2 : les deux paquets
+
+Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
+
+**Équation x² = a : proposé le 2027-01-01, à valider.** 5 modèles à créer, 5 repris de 2de.
+
+1. Nombre de solutions
+   - M'entraîner : `f60a19d4`, et le modèle neuf.
+   - Me tester, à créer : O1a, associer quatre équations à « aucune », « une seule », « deux » (x² = 7, x² = 0, x² = −9,
+     x² = 1/4).
+2. x² = a
+   - M'entraîner et Me tester, repris de 2de : `db6c7a1b` (carré parfait ou quotient de carrés), `66a4eee1` (a n'est pas un
+     carré, valeurs exactes), `bc48e3aa` (a négatif ou nul).
+3. Valeurs approchées des solutions
+   - M'entraîner et Me tester, à créer : O3a, x² = 7, les deux solutions arrondies au dixième (erreurs : solution négative
+     oubliée, troncature, moitié).
+4. Première étape
+   - M'entraîner : `f398f591`, `3ba04fe9` (étapes à ranger), et les trois modèles neufs.
+   - Me tester, à créer, même énoncé et mêmes quatre choix (ajouter un nombre, soustraire un nombre, diviser par un nombre,
+     chercher les nombres qui ont ce carré) : O4a, x² − 5 = 11 ou x² + 5 = 21 ; O4b, 3x² = 48 ; O4c, x² = 16.
+5. Se ramener à x² = a
+   - M'entraîner : `3806ee3d`, et les deux modèles repris.
+   - Me tester, repris de 2de : `d91dd44b` (3x² − 12 = 0, deux solutions), `94cf0030` (aucune solution, ou 0 seul).
+
+Sans `3` dans leurs niveaux : `db6c7a1b`, `66a4eee1`, `bc48e3aa`, `d91dd44b`, `94cf0030` (2de ; questions, coups de pouce et
+corrections lus, du niveau de 3e).
+
+Écartés : `6b58ade5` ((x − c)² = k, 2de) ; `ac9579d6` (2de, mêle tout) ; `1e08c2d2` et `88362fd6` (cours, restent dans la
+série « Cours »).
