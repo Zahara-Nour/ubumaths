@@ -1,0 +1,265 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-067"
+	},
+	"title": "Trouver l'expression d'une fonction affine à partir de sa droite : coefficient entier",
+	"description": "Lire les deux nombres, puis écrire f(x).",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f.\n```\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": ["a != b", "a != -b", "abs(a+b) <= 6"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x{{b;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}x{{b;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe du coefficient directeur : la droite monte-t-elle ou descend-elle ?"
+						},
+						{
+							"answer": "{{b}}x{{a;+}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres : celui qui est lu sur l'axe des ordonnées ne multiplie pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe des ordonnées en $A(0\\,;{{b}})$ : l'ordonnée à l'origine est ${{b}}$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{b}}), B(1 ; {{eval:(a)+b}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
+					"Quand on avance de $1$, on {{if:a>0|monte|descend}} de ${{eval:abs(a)}}$ : le coefficient directeur est ${{a}}$.",
+					"Donc $f(x)={{a}}x{{b;+}}$."
+				]
+			},
+			"hint": "Lis d'abord l'ordonnée du point situé sur l'axe des ordonnées. Ensuite, avance de $1$ : de combien montes-tu ou descends-tu ?"
+		},
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = (1)*x+({{b}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f.\n```\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x{{b;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "-x{{b;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe du coefficient directeur : la droite monte-t-elle ou descend-elle ?"
+						},
+						{
+							"answer": "{{b}}x+1",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres : celui qui est lu sur l'axe des ordonnées ne multiplie pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe des ordonnées en $A(0\\,;{{b}})$ : l'ordonnée à l'origine est ${{b}}$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = (1)*x+({{b}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{b}}), B(1 ; {{eval:(1)+b}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
+					"Quand on avance de $1$, on {{if:1>0|monte|descend}} de ${{eval:abs(1)}}$ : le coefficient directeur est $1$.",
+					"Donc $f(x)=x{{b;+}}$."
+				]
+			},
+			"hint": "Lis d'abord l'ordonnée du point situé sur l'axe des ordonnées. Ensuite, avance de $1$ : de combien montes-tu ou descends-tu ?"
+		},
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = (-1)*x+({{b}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f.\n```\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-x{{b;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "x{{b;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe du coefficient directeur : la droite monte-t-elle ou descend-elle ?"
+						},
+						{
+							"answer": "{{b}}x-1",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres : celui qui est lu sur l'axe des ordonnées ne multiplie pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe des ordonnées en $A(0\\,;{{b}})$ : l'ordonnée à l'origine est ${{b}}$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = (-1)*x+({{b}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{b}}), B(1 ; {{eval:(-1)+b}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
+					"Quand on avance de $1$, on {{if:-1>0|monte|descend}} de ${{eval:abs(-1)}}$ : le coefficient directeur est $-1$.",
+					"Donc $f(x)=-x{{b;+}}$."
+				]
+			},
+			"hint": "Lis d'abord l'ordonnée du point situé sur l'axe des ordonnées. Ensuite, avance de $1$ : de combien montes-tu ou descends-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["-2x+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["2x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du coefficient directeur : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["3x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : celui qui est lu sur l'axe des ordonnées ne multiplie pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-3"
+			},
+			"answers": ["x-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-3"
+			},
+			"answers": ["-x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du coefficient directeur : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-3"
+			},
+			"answers": ["-3x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : celui qui est lu sur l'axe des ordonnées ne multiplie pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["-x+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du coefficient directeur : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["2x-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : celui qui est lu sur l'axe des ordonnées ne multiplie pas $x$."
+			}
+		},
+		{
+			"description": "autre ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["3-2x"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

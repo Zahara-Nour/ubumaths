@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Calculer une image par une fonction affine : coefficient en fraction",
+	"description": "Nombre multiple du dénominateur.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)=\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}$.\n\nL'image de ${{n}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "eval:q*m"
+				}
+			],
+			"conditions": [
+				"gcd(k,q) == 1",
+				"((k*m)+b) - ((k*n)+b) != 0",
+				"((k*m)+b) - ((k*m)) != 0",
+				"((k*m)+b) - (-(k*m)+b) != 0",
+				"((k*n)+b) - ((k*m)) != 0",
+				"((k*n)+b) - (-(k*m)+b) != 0",
+				"((k*m)) - (-(k*m)+b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(k*m)+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(k*n)+b}}",
+							"label": "Dénominateur oublié",
+							"message": "Tu as multiplié par le numérateur : il reste à diviser par le dénominateur."
+						},
+						{
+							"answer": "{{eval:(k*m)}}",
+							"label": "Nombre ajouté oublié",
+							"message": "Ton produit est juste ; il reste à compter ${{b}}$."
+						},
+						{
+							"answer": "{{eval:-(k*m)+b}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{n}}$ : le produit se simplifie, car ${{n}}={{q}}\\times{{eval:m;()}}$.",
+					"$f({{n}})=\\dfrac{ {{k}} }{ {{q}} }\\times{{eval:n;()}}{{b;+}}={{eval:k*m}}{{b;+}}={{eval:(k*m)+b}}$."
+				]
+			},
+			"hint": "Calcule d'abord le produit : multiplie ${{n}}$ par le numérateur, puis divise par le dénominateur."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{b}}-\\dfrac{ {{k}} }{ {{q}} }x$.\n\nL'image de ${{n}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "eval:q*m"
+				}
+			],
+			"conditions": [
+				"gcd(k,q) == 1",
+				"((-k*m)+b) - ((-k*n)+b) != 0",
+				"((-k*m)+b) - ((-k*m)) != 0",
+				"((-k*m)+b) - (-(-k*m)+b) != 0",
+				"((-k*n)+b) - ((-k*m)) != 0",
+				"((-k*n)+b) - (-(-k*m)+b) != 0",
+				"((-k*m)) - (-(-k*m)+b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(-k*m)+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(-k*n)+b}}",
+							"label": "Dénominateur oublié",
+							"message": "Tu as multiplié par le numérateur : il reste à diviser par le dénominateur."
+						},
+						{
+							"answer": "{{eval:(-k*m)}}",
+							"label": "Nombre ajouté oublié",
+							"message": "Ton produit est juste ; il reste à compter ${{b}}$."
+						},
+						{
+							"answer": "{{eval:-(-k*m)+b}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{n}}$ : le produit se simplifie, car ${{n}}={{q}}\\times{{eval:m;()}}$.",
+					"$f({{n}})={{b}}-\\dfrac{ {{k}} }{ {{q}} }\\times{{eval:n;()}}={{b}}{{eval:-k*m;+}}={{eval:(-k*m)+b}}$."
+				]
+			},
+			"hint": "Calcule d'abord le produit : multiplie ${{n}}$ par le numérateur, puis divise par le dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"m": "-2",
+				"b": "5",
+				"n": "-6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"m": "-2",
+				"b": "5",
+				"n": "-6"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le numérateur : il reste à diviser par le dénominateur."
+			}
+		},
+		{
+			"description": "Nombre ajouté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"m": "-2",
+				"b": "5",
+				"n": "-6"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à compter $5$."
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"m": "-2",
+				"b": "5",
+				"n": "-6"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"k": "3",
+				"m": "2",
+				"b": "1",
+				"n": "8"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"k": "3",
+				"m": "2",
+				"b": "1",
+				"n": "8"
+			},
+			"answers": ["-23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le numérateur : il reste à diviser par le dénominateur."
+			}
+		},
+		{
+			"description": "Nombre ajouté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"k": "3",
+				"m": "2",
+				"b": "1",
+				"n": "8"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit est juste ; il reste à compter $1$."
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"k": "3",
+				"m": "2",
+				"b": "1",
+				"n": "8"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit."
+			}
+		}
+	]
+}

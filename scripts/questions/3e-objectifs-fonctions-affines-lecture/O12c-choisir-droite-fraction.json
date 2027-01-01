@@ -1,0 +1,241 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-067"
+	},
+	"title": "Retrouver la droite d'une fonction affine parmi quatre : cas 2",
+	"description": "Coefficient directeur en fraction.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)=\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{k}}/{{q}})*x+({{b}})   {{if:p==0|bleu|}}{{if:p==1|rouge|}}{{if:p==2|vert|}}{{if:p==3|orange|}}   nom={{if:p==0|d_1|}}{{if:p==1|d_2|}}{{if:p==2|d_3|}}{{if:p==3|d_4|}}\ng(x) = (-{{k}}/{{q}})*x+({{b}})   {{if:p==0|rouge|}}{{if:p==1|vert|}}{{if:p==2|orange|}}{{if:p==3|bleu|}}   nom={{if:p==0|d_2|}}{{if:p==1|d_3|}}{{if:p==2|d_4|}}{{if:p==3|d_1|}}\nh(x) = ({{k}}/{{q}})*x+({{eval:-b}})   {{if:p==0|vert|}}{{if:p==1|orange|}}{{if:p==2|bleu|}}{{if:p==3|rouge|}}   nom={{if:p==0|d_3|}}{{if:p==1|d_4|}}{{if:p==2|d_1|}}{{if:p==3|d_2|}}\nk(x) = ({{q}}/{{k}})*x+({{b}})   {{if:p==0|orange|}}{{if:p==1|bleu|}}{{if:p==2|rouge|}}{{if:p==3|vert|}}   nom={{if:p==0|d_4|}}{{if:p==1|d_1|}}{{if:p==2|d_2|}}{{if:p==3|d_3|}}\ntaille: moyenne\ndescription: Quatre droites d1, d2, d3 et d4 dans un même repère.\n```\n\nLa droite qui représente $f$ est :\n\n```choix\nmelanger: non\n- $d_1$\n- $d_2$\n- $d_3$\n- $d_4$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				}
+			],
+			"conditions": ["gcd(k,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(p+1,4)}}",
+							"label": "Signe du coefficient directeur",
+							"message": "Le signe du coefficient directeur dit si la droite monte ou descend : regarde de nouveau."
+						},
+						{
+							"answer": "{{eval:mod(p+2,4)}}",
+							"label": "Signe de l'ordonnée à l'origine",
+							"message": "Cette droite a la bonne pente, mais regarde où elle coupe l'axe des ordonnées."
+						},
+						{
+							"answer": "{{eval:mod(p+3,4)}}",
+							"label": "Fraction renversée",
+							"message": "Le dénominateur dit de combien avancer, le numérateur de combien monter ou descendre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{b}}$ : la droite passe par le point $(0\\,;{{b}})$, sur l'axe des ordonnées.",
+					"$f({{q}})={{eval:k}}{{b;+}}={{eval:k+b}}$ : elle passe aussi par le point $({{q}}\\,;{{eval:k+b}})$.",
+					"C'est la droite $d_{{eval:p+1}}$."
+				]
+			},
+			"hint": "Calcule l'image de $0$, puis celle de ${{q}}$, qui est un nombre entier : tu obtiens deux points de la droite."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)=-\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = (-{{k}}/{{q}})*x+({{b}})   {{if:p==0|bleu|}}{{if:p==1|rouge|}}{{if:p==2|vert|}}{{if:p==3|orange|}}   nom={{if:p==0|d_1|}}{{if:p==1|d_2|}}{{if:p==2|d_3|}}{{if:p==3|d_4|}}\ng(x) = ({{k}}/{{q}})*x+({{b}})   {{if:p==0|rouge|}}{{if:p==1|vert|}}{{if:p==2|orange|}}{{if:p==3|bleu|}}   nom={{if:p==0|d_2|}}{{if:p==1|d_3|}}{{if:p==2|d_4|}}{{if:p==3|d_1|}}\nh(x) = (-{{k}}/{{q}})*x+({{eval:-b}})   {{if:p==0|vert|}}{{if:p==1|orange|}}{{if:p==2|bleu|}}{{if:p==3|rouge|}}   nom={{if:p==0|d_3|}}{{if:p==1|d_4|}}{{if:p==2|d_1|}}{{if:p==3|d_2|}}\nk(x) = (-{{q}}/{{k}})*x+({{b}})   {{if:p==0|orange|}}{{if:p==1|bleu|}}{{if:p==2|rouge|}}{{if:p==3|vert|}}   nom={{if:p==0|d_4|}}{{if:p==1|d_1|}}{{if:p==2|d_2|}}{{if:p==3|d_3|}}\ntaille: moyenne\ndescription: Quatre droites d1, d2, d3 et d4 dans un même repère.\n```\n\nLa droite qui représente $f$ est :\n\n```choix\nmelanger: non\n- $d_1$\n- $d_2$\n- $d_3$\n- $d_4$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				}
+			],
+			"conditions": ["gcd(k,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(p+1,4)}}",
+							"label": "Signe du coefficient directeur",
+							"message": "Le signe du coefficient directeur dit si la droite monte ou descend : regarde de nouveau."
+						},
+						{
+							"answer": "{{eval:mod(p+2,4)}}",
+							"label": "Signe de l'ordonnée à l'origine",
+							"message": "Cette droite a la bonne pente, mais regarde où elle coupe l'axe des ordonnées."
+						},
+						{
+							"answer": "{{eval:mod(p+3,4)}}",
+							"label": "Fraction renversée",
+							"message": "Le dénominateur dit de combien avancer, le numérateur de combien monter ou descendre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{b}}$ : la droite passe par le point $(0\\,;{{b}})$, sur l'axe des ordonnées.",
+					"$f({{q}})={{eval:-k}}{{b;+}}={{eval:-k+b}}$ : elle passe aussi par le point $({{q}}\\,;{{eval:-k+b}})$.",
+					"C'est la droite $d_{{eval:p+1}}$."
+				]
+			},
+			"hint": "Calcule l'image de $0$, puis celle de ${{q}}$, qui est un nombre entier : tu obtiens deux points de la droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"q": "3",
+				"b": "1",
+				"p": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du coefficient directeur",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"q": "3",
+				"b": "1",
+				"p": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe du coefficient directeur dit si la droite monte ou descend : regarde de nouveau."
+			}
+		},
+		{
+			"description": "Signe de l'ordonnée à l'origine",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"q": "3",
+				"b": "1",
+				"p": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite a la bonne pente, mais regarde où elle coupe l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"q": "3",
+				"b": "1",
+				"p": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur dit de combien avancer, le numérateur de combien monter ou descendre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"q": "2",
+				"b": "-2",
+				"p": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du coefficient directeur",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"q": "2",
+				"b": "-2",
+				"p": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe du coefficient directeur dit si la droite monte ou descend : regarde de nouveau."
+			}
+		},
+		{
+			"description": "Signe de l'ordonnée à l'origine",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"q": "2",
+				"b": "-2",
+				"p": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite a la bonne pente, mais regarde où elle coupe l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"q": "2",
+				"b": "-2",
+				"p": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur dit de combien avancer, le numérateur de combien monter ou descendre."
+			}
+		}
+	]
+}

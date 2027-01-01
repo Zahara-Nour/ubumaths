@@ -1,0 +1,255 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Cocher les points de la droite d'une fonction affine : cas 2",
+	"description": "Coefficient directeur en fraction.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)=\\dfrac{ {{k}} }{ {{q}} }x{{b;+}}$.\n\nCoche les points qui sont sur la droite qui représente $f$.\n\n```choix\nplusieurs: oui\n- $({{q}}\\,;{{eval:k+b}})$\n- $({{eval:-q*t}}\\,;{{eval:-(k*t)+b}})$\n- $({{k}}\\,;{{eval:q+b}})$\n- $(1\\,;{{eval:k+b}})$\n- $({{eval:k+b}}\\,;{{q}})$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [
+				"gcd(k,q) == 1",
+				"k+b != q",
+				"k+b != 1",
+				"k*(k+b)+b*q != q*q",
+				"k+b != k",
+				"k+b != -q*t"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Fraction renversée",
+							"message": "Recalcule l'image de l'abscisse : elle n'est pas égale à l'ordonnée. Attention à ne pas renverser la fraction."
+						},
+						{
+							"answer": "3",
+							"label": "Dénominateur oublié",
+							"message": "Recalcule l'image de l'abscisse : elle n'est pas égale à l'ordonnée. N'oublie pas de diviser par le dénominateur."
+						},
+						{
+							"answer": "4",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé les deux coordonnées : c'est l'image de l'abscisse qui donne l'ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule l'image de chaque abscisse.",
+					"$f({{q}})={{eval:k}}{{b;+}}={{eval:k+b}}$ et $f({{eval:-q*t}})={{eval:-(k*t)}}{{b;+}}={{eval:-(k*t)+b}}$ : ces deux points sont sur la droite.",
+					"Les trois autres points n'y sont pas : l'image de leur abscisse n'est pas égale à leur ordonnée."
+				]
+			},
+			"hint": "Un point est sur la droite si l'image de son abscisse est égale à son ordonnée."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{b}}-\\dfrac{ {{k}} }{ {{q}} }x$.\n\nCoche les points qui sont sur la droite qui représente $f$.\n\n```choix\nplusieurs: oui\n- $({{q}}\\,;{{eval:-k+b}})$\n- $({{eval:-q*t}}\\,;{{eval:-(-k*t)+b}})$\n- $({{k}}\\,;{{eval:-q+b}})$\n- $(1\\,;{{eval:-k+b}})$\n- $({{eval:-k+b}}\\,;{{q}})$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [
+				"gcd(k,q) == 1",
+				"-k+b != q",
+				"-k+b != 1",
+				"-k*(-k+b)+b*q != q*q",
+				"-k+b != k",
+				"-k+b != -q*t"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Fraction renversée",
+							"message": "Recalcule l'image de l'abscisse : elle n'est pas égale à l'ordonnée. Attention à ne pas renverser la fraction."
+						},
+						{
+							"answer": "3",
+							"label": "Dénominateur oublié",
+							"message": "Recalcule l'image de l'abscisse : elle n'est pas égale à l'ordonnée. N'oublie pas de diviser par le dénominateur."
+						},
+						{
+							"answer": "4",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé les deux coordonnées : c'est l'image de l'abscisse qui donne l'ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule l'image de chaque abscisse.",
+					"$f({{q}})={{eval:-k}}{{b;+}}={{eval:-k+b}}$ et $f({{eval:-q*t}})={{eval:-(-k*t)}}{{b;+}}={{eval:-(-k*t)+b}}$ : ces deux points sont sur la droite.",
+					"Les trois autres points n'y sont pas : l'image de leur abscisse n'est pas égale à leur ordonnée."
+				]
+			},
+			"hint": "Un point est sur la droite si l'image de son abscisse est égale à son ordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse : elle n'est pas égale à l'ordonnée. Attention à ne pas renverser la fraction."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse : elle n'est pas égale à l'ordonnée. N'oublie pas de diviser par le dénominateur."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "2",
+				"b": "4",
+				"t": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : c'est l'image de l'abscisse qui donne l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"k": "3",
+				"b": "-2",
+				"t": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"k": "3",
+				"b": "-2",
+				"t": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse : elle n'est pas égale à l'ordonnée. Attention à ne pas renverser la fraction."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"k": "3",
+				"b": "-2",
+				"t": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse : elle n'est pas égale à l'ordonnée. N'oublie pas de diviser par le dénominateur."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"k": "3",
+				"b": "-2",
+				"t": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : c'est l'image de l'abscisse qui donne l'ordonnée."
+			}
+		}
+	]
+}

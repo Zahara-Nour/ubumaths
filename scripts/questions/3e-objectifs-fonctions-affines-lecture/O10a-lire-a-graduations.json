@@ -1,0 +1,272 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-067"
+	},
+	"title": "Lire le coefficient directeur : graduations différentes de 1",
+	"description": "Compter les carreaux ne suffit pas.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -60 ; 60\ngrille: 1 ; 10\nf(x) = ({{eval:10*j;d}})*x+({{eval:10*u}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f.\n```\n\nLe coefficient directeur de $f$ est $a=?$.",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "u",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{j}}",
+							"label": "Carreaux comptés",
+							"message": "Tu as compté les carreaux : regarde combien vaut un carreau sur chaque axe."
+						},
+						{
+							"answer": "{{eval:-(10*j)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : il est positif si la droite monte, négatif si elle descend."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $A(0\\,;{{eval:10*u}})$ et on avance d'un carreau, soit $1$ en abscisse.",
+					"```courbe\nx: -6 ; 6\ny: -60 ; 60\ngrille: 1 ; 10\nf(x) = ({{eval:10*j;d}})*x+({{eval:10*u}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{eval:10*u}}), B(1 ; {{eval:10*u+10*j}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
+					"On arrive en $B(1\\,;{{eval:10*u+10*j}})$ : on {{if:j>0|monte|descend}} de ${{eval:abs(10*j)}}$.",
+					"Donc $a={{eval:10*j}}$."
+				]
+			},
+			"hint": "Choisis deux points de la droite sur le quadrillage. Lis le déplacement vertical et le déplacement horizontal sur les graduations."
+		},
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -12 ; 12\ny: -6 ; 6\ngrille: 2 ; 1\nf(x) = ({{eval:j/2;d}})*x+({{eval:1*u}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f.\n```\n\nLe coefficient directeur de $f$ est $a=?$.",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "u",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": ["j != 2", "j != -2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:j/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{j}}",
+							"label": "Carreaux comptés",
+							"message": "Tu as compté les carreaux : regarde combien vaut un carreau sur chaque axe."
+						},
+						{
+							"answer": "{{eval:-(j/2)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : il est positif si la droite monte, négatif si elle descend."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $A(0\\,;{{eval:1*u}})$ et on avance d'un carreau, soit $2$ en abscisse.",
+					"```courbe\nx: -12 ; 12\ny: -6 ; 6\ngrille: 2 ; 1\nf(x) = ({{eval:j/2;d}})*x+({{eval:1*u}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{eval:1*u}}), B(2 ; {{eval:1*u+1*j}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
+					"On arrive en $B(2\\,;{{eval:1*u+1*j}})$ : on {{if:j>0|monte|descend}} de ${{eval:abs(1*j)}}$.",
+					"Donc $a=\\dfrac{ {{eval:1*j}} }{ 2 }={{eval:j/2}}$."
+				]
+			},
+			"hint": "Choisis deux points de la droite sur le quadrillage. Lis le déplacement vertical et le déplacement horizontal sur les graduations."
+		},
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -30 ; 30\ny: -60 ; 60\ngrille: 5 ; 10\nf(x) = ({{eval:2*j;d}})*x+({{eval:10*u}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f.\n```\n\nLe coefficient directeur de $f$ est $a=?$.",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "u",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{j}}",
+							"label": "Carreaux comptés",
+							"message": "Tu as compté les carreaux : regarde combien vaut un carreau sur chaque axe."
+						},
+						{
+							"answer": "{{eval:-(2*j)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : il est positif si la droite monte, négatif si elle descend."
+						},
+						{
+							"answer": "{{eval:10*j}}",
+							"label": "Abscisse oubliée",
+							"message": "Tu as lu le déplacement vertical : il reste à le diviser par $5$, le déplacement horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $A(0\\,;{{eval:10*u}})$ et on avance d'un carreau, soit $5$ en abscisse.",
+					"```courbe\nx: -30 ; 30\ny: -60 ; 60\ngrille: 5 ; 10\nf(x) = ({{eval:2*j;d}})*x+({{eval:10*u}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{eval:10*u}}), B(5 ; {{eval:10*u+10*j}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```",
+					"On arrive en $B(5\\,;{{eval:10*u+10*j}})$ : on {{if:j>0|monte|descend}} de ${{eval:abs(10*j)}}$.",
+					"Donc $a=\\dfrac{ {{eval:10*j}} }{ 5 }={{eval:2*j}}$."
+				]
+			},
+			"hint": "Choisis deux points de la droite sur le quadrillage. Lis le déplacement vertical et le déplacement horizontal sur les graduations."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"u": "1"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carreaux comptés",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"u": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les carreaux : regarde combien vaut un carreau sur chaque axe."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"u": "1"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : il est positif si la droite monte, négatif si elle descend."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"u": "-1"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carreaux comptés",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"u": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les carreaux : regarde combien vaut un carreau sur chaque axe."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"u": "-1"
+			},
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : il est positif si la droite monte, négatif si elle descend."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "-1",
+				"u": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carreaux comptés",
+			"variationIndex": 2,
+			"variables": {
+				"j": "-1",
+				"u": "2"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les carreaux : regarde combien vaut un carreau sur chaque axe."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"j": "-1",
+				"u": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : il est positif si la droite monte, négatif si elle descend."
+			}
+		},
+		{
+			"description": "Abscisse oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"j": "-1",
+				"u": "2"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le déplacement vertical : il reste à le diviser par $5$, le déplacement horizontal."
+			}
+		}
+	]
+}

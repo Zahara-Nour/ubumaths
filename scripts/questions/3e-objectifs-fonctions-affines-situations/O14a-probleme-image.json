@@ -1,0 +1,317 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Résoudre un problème avec une fonction affine : calculer un résultat",
+	"description": "Aucune formule donnée.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une salle d'escalade demande ${{p}}~\\unit{€}$ d'inscription, puis ${{r}}~\\unit{€}$ par séance.\n\nPour ${{n}}$ séances, on paie en tout $?$ euros.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20..50"
+				},
+				{
+					"name": "r",
+					"expression": "6..12"
+				},
+				{
+					"name": "n",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*n+p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*n}}",
+							"label": "Inscription oubliée",
+							"message": "Tu as oublié l'inscription : on l'ajoute au prix des séances."
+						},
+						{
+							"answer": "{{eval:(r+p)*n}}",
+							"label": "Inscription répétée",
+							"message": "L'inscription se paie une seule fois, pas à chaque séance."
+						},
+						{
+							"answer": "{{eval:r+p*n}}",
+							"label": "Nombres échangés",
+							"message": "C'est le prix d'une séance qu'on multiplie par le nombre de séances."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ séances, on paie ${{r}}x+{{p}}$ euros.",
+					"Pour $x={{n}}$, on paie ${{r}}\\times{{n}}+{{p}}={{eval:r*n+p}}$ euros."
+				]
+			},
+			"hint": "Note $x$ le nombre de séances et écris la quantité étudiée en fonction de $x$. Que faut-il remplacer par ${{n}}$ ?"
+		},
+		{
+			"statement": "Une bougie mesure ${{p}}$ cm. Allumée, elle raccourcit de ${{r}}$ cm par heure.\n\nAu bout de ${{n}}$ heures, elle mesure $?$ cm.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20..30"
+				},
+				{
+					"name": "r",
+					"expression": "2|3"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				}
+			],
+			"conditions": ["p-r*n > 0", "p-r*n != r*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p-r*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+r*n}}",
+							"label": "Sens de variation",
+							"message": "La quantité diminue : il faut soustraire, pas ajouter."
+						},
+						{
+							"answer": "{{eval:r*n}}",
+							"label": "Longueur brûlée",
+							"message": "C'est la longueur qui a brûlé : on demande celle qui reste."
+						},
+						{
+							"answer": "{{eval:p-r}}",
+							"label": "Une seule heure",
+							"message": "Tu as compté une seule heure : la bougie brûle pendant ${{n}}$ heures."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $x$ heures, la bougie mesure ${{p}}-{{r}}x$ cm.",
+					"Pour $x={{n}}$, elle mesure ${{p}}-{{r}}\\times{{n}}={{eval:p-r*n}}$ cm."
+				]
+			},
+			"hint": "Note $x$ le nombre d'heures et écris la quantité étudiée en fonction de $x$. Que faut-il remplacer par ${{n}}$ ?"
+		},
+		{
+			"statement": "Au pied d'une montagne, il fait ${{p}}$ °C. La température baisse de $6$ °C à chaque kilomètre de montée.\n\nAprès ${{n}}$ kilomètres de montée, il fait $?$ °C.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "5..20"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["p != 6*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p-6*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+6*n}}",
+							"label": "Sens de variation",
+							"message": "La quantité diminue : il faut soustraire, pas ajouter."
+						},
+						{
+							"answer": "{{eval:6*n-p}}",
+							"label": "Ordre de la soustraction",
+							"message": "On part de la température du bas et on enlève la baisse : vérifie le signe."
+						},
+						{
+							"answer": "{{eval:p-6}}",
+							"label": "Un seul kilomètre",
+							"message": "Tu as compté un seul kilomètre : on en monte ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après $x$ kilomètres de montée, il fait ${{p}}-6x$ degrés.",
+					"Pour $x={{n}}$, il fait ${{p}}-6\\times{{n}}={{eval:p-6*n}}$ degrés."
+				]
+			},
+			"hint": "Note $x$ le nombre de kilomètres et écris la quantité étudiée en fonction de $x$. Que faut-il remplacer par ${{n}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30",
+				"r": "8",
+				"n": "10"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inscription oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30",
+				"r": "8",
+				"n": "10"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'inscription : on l'ajoute au prix des séances."
+			}
+		},
+		{
+			"description": "Inscription répétée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30",
+				"r": "8",
+				"n": "10"
+			},
+			"answers": ["380"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inscription se paie une seule fois, pas à chaque séance."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30",
+				"r": "8",
+				"n": "10"
+			},
+			"answers": ["308"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix d'une séance qu'on multiplie par le nombre de séances."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"r": "2",
+				"n": "5"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"r": "2",
+				"n": "5"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité diminue : il faut soustraire, pas ajouter."
+			}
+		},
+		{
+			"description": "Longueur brûlée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"r": "2",
+				"n": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur qui a brûlé : on demande celle qui reste."
+			}
+		},
+		{
+			"description": "Une seule heure",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"r": "2",
+				"n": "5"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule heure : la bougie brûle pendant $5$ heures."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"n": "3"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"n": "3"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité diminue : il faut soustraire, pas ajouter."
+			}
+		},
+		{
+			"description": "Ordre de la soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"n": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On part de la température du bas et on enlève la baisse : vérifie le signe."
+			}
+		},
+		{
+			"description": "Un seul kilomètre",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"n": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un seul kilomètre : on en monte $3$."
+			}
+		}
+	]
+}

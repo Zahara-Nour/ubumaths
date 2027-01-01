@@ -1,0 +1,308 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Comparer deux tarifs sur un graphique",
+	"description": "Point commun des deux droites, puis tarif le moins cher.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un parc propose un tarif A, sans abonnement, et un tarif B, avec abonnement. Le prix à payer est tracé en fonction du nombre d'entrées.\n\n```courbe\nx: 0 ; 10\ny: 0 ; 100\ngrille: 1 ; 10\naxes: x = Entrées ; y = Prix (€)\nf(x) = 10*x sur [0 ; 10]   bleu   nom=A\ng(x) = {{c}}*x+({{eval:(10-c)*n}}) sur [0 ; 10]   rouge   nom=B\ntaille: moyenne\ndescription: Deux droites A et B, qui se coupent : le prix avec chaque tarif en fonction du nombre d'entrées.\n```\n\nLes deux tarifs coûtent le même prix pour $?$ entrées.\n\nPour ${{k}}$ entrées, le moins cher est :\n\n```choix\nmelanger: non\n- le tarif A\n- le tarif B\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "n",
+					"expression": "4|5|6|8"
+				},
+				{
+					"name": "d",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "k",
+					"expression": "eval:n+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*n}}",
+							"label": "Prix lu",
+							"message": "Tu as lu le prix : le nombre d'entrées se lit sur l'axe horizontal."
+						},
+						{
+							"answer": "{{eval:(10-c)*n}}",
+							"label": "Abonnement lu",
+							"message": "C'est le prix de l'abonnement : cherche le point où les deux droites se coupent."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:d>0|1|0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:d>0|0|1}}",
+							"label": "Droite du haut",
+							"message": "Le tarif le moins cher est celui dont la droite est en dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux droites se coupent au point $({{n}}\\,;{{eval:10*n}})$ : pour ${{n}}$ entrées, on paie ${{eval:10*n}}$ euros avec chaque tarif.",
+					"Pour ${{k}}$ entrées, c'est la droite {{if:d>0|B|A}} qui est en dessous : le tarif {{if:d>0|B|A}} est le moins cher."
+				]
+			},
+			"hint": "Cherche le point commun aux deux droites. Ensuite, place-toi au-dessus de ${{k}}$ : quelle droite est la plus basse ?"
+		},
+		{
+			"statement": "Une patinoire propose un tarif A, sans abonnement, et un tarif B, avec abonnement. Le prix à payer est tracé en fonction du nombre d'entrées.\n\n```courbe\nx: 0 ; 10\ny: 0 ; 50\ngrille: 1 ; 5\naxes: x = Entrées ; y = Prix (€)\nf(x) = 5*x sur [0 ; 10]   bleu   nom=A\ng(x) = {{c}}*x+({{eval:(5-c)*n}}) sur [0 ; 10]   rouge   nom=B\ntaille: moyenne\ndescription: Deux droites A et B, qui se coupent : le prix avec chaque tarif en fonction du nombre d'entrées.\n```\n\nLes deux tarifs coûtent le même prix pour $?$ entrées.\n\nPour ${{k}}$ entrées, le moins cher est :\n\n```choix\nmelanger: non\n- le tarif A\n- le tarif B\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "n",
+					"expression": "4..8"
+				},
+				{
+					"name": "d",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "k",
+					"expression": "eval:n+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*n}}",
+							"label": "Prix lu",
+							"message": "Tu as lu le prix : le nombre d'entrées se lit sur l'axe horizontal."
+						},
+						{
+							"answer": "{{eval:(5-c)*n}}",
+							"label": "Abonnement lu",
+							"message": "C'est le prix de l'abonnement : cherche le point où les deux droites se coupent."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:d>0|1|0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:d>0|0|1}}",
+							"label": "Droite du haut",
+							"message": "Le tarif le moins cher est celui dont la droite est en dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux droites se coupent au point $({{n}}\\,;{{eval:5*n}})$ : pour ${{n}}$ entrées, on paie ${{eval:5*n}}$ euros avec chaque tarif.",
+					"Pour ${{k}}$ entrées, c'est la droite {{if:d>0|B|A}} qui est en dessous : le tarif {{if:d>0|B|A}} est le moins cher."
+				]
+			},
+			"hint": "Cherche le point commun aux deux droites. Ensuite, place-toi au-dessus de ${{k}}$ : quelle droite est la plus basse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"n": "6",
+				"d": "2",
+				"k": "8"
+			},
+			"answers": ["6", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Prix lu",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"n": "6",
+				"d": "2",
+				"k": "8"
+			},
+			"answers": ["60", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le prix : le nombre d'entrées se lit sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Abonnement lu",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"n": "6",
+				"d": "2",
+				"k": "8"
+			},
+			"answers": ["30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix de l'abonnement : cherche le point où les deux droites se coupent."
+			}
+		},
+		{
+			"description": "Droite du haut",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"n": "6",
+				"d": "2",
+				"k": "8"
+			},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tarif le moins cher est celui dont la droite est en dessous."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"n": "5",
+				"d": "-1",
+				"k": "4"
+			},
+			"answers": ["5", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Prix lu",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"n": "5",
+				"d": "-1",
+				"k": "4"
+			},
+			"answers": ["50", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le prix : le nombre d'entrées se lit sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Abonnement lu",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"n": "5",
+				"d": "-1",
+				"k": "4"
+			},
+			"answers": ["30", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix de l'abonnement : cherche le point où les deux droites se coupent."
+			}
+		},
+		{
+			"description": "Droite du haut",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"n": "5",
+				"d": "-1",
+				"k": "4"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tarif le moins cher est celui dont la droite est en dessous."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"n": "5",
+				"d": "1",
+				"k": "6"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Prix lu",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"n": "5",
+				"d": "1",
+				"k": "6"
+			},
+			"answers": ["25", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le prix : le nombre d'entrées se lit sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Abonnement lu",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"n": "5",
+				"d": "1",
+				"k": "6"
+			},
+			"answers": ["15", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix de l'abonnement : cherche le point où les deux droites se coupent."
+			}
+		},
+		{
+			"description": "Droite du haut",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"n": "5",
+				"d": "1",
+				"k": "6"
+			},
+			"answers": ["5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tarif le moins cher est celui dont la droite est en dessous."
+			}
+		}
+	]
+}

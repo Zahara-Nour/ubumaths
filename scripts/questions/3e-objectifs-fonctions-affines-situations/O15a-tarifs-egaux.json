@@ -1,0 +1,265 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Comparer deux tarifs : trouver quand ils sont égaux",
+	"description": "Équation avec des x des deux côtés.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une piscine propose deux tarifs.\n\n- Tarif A : ${{a}}~\\unit{€}$ par entrée.\n- Tarif B : un abonnement de ${{b}}~\\unit{€}$, puis ${{c}}~\\unit{€}$ par entrée.\n\nLes deux tarifs coûtent le même prix pour $?$ entrées.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "6..15"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c+w"
+				},
+				{
+					"name": "b",
+					"expression": "eval:w*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Prix B oublié",
+							"message": "Avec le tarif B, on paie aussi chaque entrée : compte-la dans l'équation."
+						},
+						{
+							"answer": "{{eval:b/(a+c)}}",
+							"label": "Prix ajoutés",
+							"message": "Soustrais les deux prix d'une entrée au lieu de les ajouter."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Abonnement recopié",
+							"message": "Ce nombre est un prix : on cherche un nombre d'entrées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ entrées, on paie ${{a}}x$ euros avec le tarif A et ${{c}}x+{{b}}$ euros avec le tarif B.",
+					"${{a}}x={{c}}x+{{b}}$ donne ${{w}}x={{b}}$.",
+					"$x=\\dfrac{ {{b}} }{ {{w}} }={{n}}$ : pour ${{n}}$ entrées, on paie ${{eval:a*n}}$ euros avec chaque tarif."
+				]
+			},
+			"hint": "Note $x$ le nombre d'entrées et écris les deux prix en fonction de $x$. À quelle condition sont-ils égaux ?"
+		},
+		{
+			"statement": "Un musée propose deux tarifs.\n\n- Tarif A : une carte à ${{p}}~\\unit{€}$, puis ${{a}}~\\unit{€}$ par entrée.\n- Tarif B : une carte à ${{b}}~\\unit{€}$, puis ${{c}}~\\unit{€}$ par entrée.\n\nLes deux tarifs coûtent le même prix pour $?$ entrées.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "5..15"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "6..15"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c+w"
+				},
+				{
+					"name": "b",
+					"expression": "eval:p+w*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/w}}",
+							"label": "Carte A oubliée",
+							"message": "Le tarif A a aussi une carte à payer : compte-la dans l'équation."
+						},
+						{
+							"answer": "{{eval:(b+p)/w}}",
+							"label": "Cartes ajoutées",
+							"message": "Soustrais les prix des deux cartes au lieu de les ajouter."
+						},
+						{
+							"answer": "{{eval:b-p}}",
+							"label": "Division oubliée",
+							"message": "Tu as trouvé l'écart entre les deux cartes : divise-le par l'écart entre les prix d'une entrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ entrées, on paie ${{a}}x+{{p}}$ euros avec le tarif A et ${{c}}x+{{b}}$ euros avec le tarif B.",
+					"${{a}}x+{{p}}={{c}}x+{{b}}$ donne ${{w}}x={{b}}-{{p}}={{eval:w*n}}$.",
+					"$x=\\dfrac{ {{eval:w*n}} }{ {{w}} }={{n}}$ : pour ${{n}}$ entrées, on paie ${{eval:a*n+p}}$ euros avec chaque tarif."
+				]
+			},
+			"hint": "Note $x$ le nombre d'entrées et écris les deux prix en fonction de $x$. À quelle condition sont-ils égaux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"w": "2",
+				"n": "10",
+				"a": "5",
+				"b": "20"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Prix B oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"w": "2",
+				"n": "10",
+				"a": "5",
+				"b": "20"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec le tarif B, on paie aussi chaque entrée : compte-la dans l'équation."
+			}
+		},
+		{
+			"description": "Prix ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"w": "2",
+				"n": "10",
+				"a": "5",
+				"b": "20"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les deux prix d'une entrée au lieu de les ajouter."
+			}
+		},
+		{
+			"description": "Abonnement recopié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"w": "2",
+				"n": "10",
+				"a": "5",
+				"b": "20"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est un prix : on cherche un nombre d'entrées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "10",
+				"c": "3",
+				"w": "2",
+				"n": "8",
+				"a": "5",
+				"b": "26"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carte A oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "10",
+				"c": "3",
+				"w": "2",
+				"n": "8",
+				"a": "5",
+				"b": "26"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tarif A a aussi une carte à payer : compte-la dans l'équation."
+			}
+		},
+		{
+			"description": "Cartes ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"p": "10",
+				"c": "3",
+				"w": "2",
+				"n": "8",
+				"a": "5",
+				"b": "26"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les prix des deux cartes au lieu de les ajouter."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "10",
+				"c": "3",
+				"w": "2",
+				"n": "8",
+				"a": "5",
+				"b": "26"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé l'écart entre les deux cartes : divise-le par l'écart entre les prix d'une entrée."
+			}
+		}
+	]
+}
