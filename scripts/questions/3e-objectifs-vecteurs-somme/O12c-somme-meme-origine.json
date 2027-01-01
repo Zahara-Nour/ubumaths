@@ -57,7 +57,7 @@
 					"L'extrémité de la flèche est au point de coordonnées $({{eval:xa+a+c}}\\,;\\,{{eval:ya+b+d}})$."
 				]
 			},
-			"hint": "Les deux flèches ont la même origine : complète le parallélogramme. Quelle diagonale part de $A$ ?"
+			"hint": "Les deux flèches ont la même origine : complète le parallélogramme. Quelle diagonale part de $A$ ?"
 		},
 		{
 			"statement": "Trace le vecteur $\\overrightarrow{AB}+\\overrightarrow{AC}$ à partir du point $A$ : place l'extrémité de la flèche.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+a}} ; {{eval:ya+b}}), C({{eval:xa+c}} ; {{eval:ya+d}})\nvecteurs: AB, AC\ntracer: vecteur AB + AC depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les flèches de A à B et de A à C.\n```",
@@ -103,7 +103,7 @@
 					"L'extrémité de la flèche est au point de coordonnées $({{eval:xa+a+c}}\\,;\\,{{eval:ya+b+d}})$."
 				]
 			},
-			"hint": "Les deux flèches ont la même origine : complète le parallélogramme. Quelle diagonale part de $A$ ?"
+			"hint": "Les deux flèches ont la même origine : complète le parallélogramme. Quelle diagonale part de $A$ ?"
 		}
 	],
 	"testSpecs": [

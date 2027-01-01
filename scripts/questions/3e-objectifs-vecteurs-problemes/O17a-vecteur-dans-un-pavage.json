@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, B, E, D, remplissage=\"bleu\")\npolygone(E, F, I, H, remplissage=\"orange\")\ntexte({{eval:3+4*0.5+n*0.5}}, {{eval:3+m*0.5+3*0.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:3+4*1.5+n*1.5}}, {{eval:3+m*1.5+3*1.5}}, \"2\", ancre=\"centre\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs de la translation qui transforme le motif 1 en motif 2.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{DH}$\n- $\\overrightarrow{BF}$\n- $\\overrightarrow{EA}$\n- $\\overrightarrow{AI}$\n- $\\overrightarrow{BD}$\n```",
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\npolygone(A, B, E, D, remplissage=\"bleu\")\npolygone(E, F, I, H, remplissage=\"orange\")\ntexte({{eval:3+4*0.5+n*0.5}}, {{eval:3+m*0.5+3*0.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:3+4*1.5+n*1.5}}, {{eval:3+m*1.5+3*1.5}}, \"2\", ancre=\"centre\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs de la translation qui transforme le motif 1 en motif 2.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{DH}$\n- $\\overrightarrow{BF}$\n- $\\overrightarrow{EA}$\n- $\\overrightarrow{AI}$\n- $\\overrightarrow{BD}$\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -33,7 +33,7 @@
 						{
 							"answer": "2",
 							"label": "Sens contraire",
-							"message": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
+							"message": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
 						},
 						{
 							"answer": "3",
@@ -43,21 +43,21 @@
 						{
 							"answer": "4",
 							"label": "Autre direction",
-							"message": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
+							"message": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"Le sommet $A$ du motif 1 a pour image le sommet $E$ du motif 2.",
+					"Le sommet $A$ du motif 1 a pour image le sommet $E$ du motif 2.",
 					"Les vecteurs qui conviennent sont $\\overrightarrow{DH}$ et $\\overrightarrow{BF}$."
 				]
 			},
-			"hint": "Choisis un sommet du motif 1 et cherche le sommet qui lui correspond dans le motif 2."
+			"hint": "Choisis un sommet du motif 1 et cherche le sommet qui lui correspond dans le motif 2."
 		},
 		{
-			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, B, E, D, remplissage=\"bleu\")\npolygone(B, C, F, E, remplissage=\"orange\")\ntexte({{eval:3+4*0.5+n*0.5}}, {{eval:3+m*0.5+3*0.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:3+4*1.5+n*0.5}}, {{eval:3+m*1.5+3*0.5}}, \"2\", ancre=\"centre\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs de la translation qui transforme le motif 1 en motif 2.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{DE}$\n- $\\overrightarrow{HI}$\n- $\\overrightarrow{BA}$\n- $\\overrightarrow{AC}$\n- $\\overrightarrow{AD}$\n```",
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\npolygone(A, B, E, D, remplissage=\"bleu\")\npolygone(B, C, F, E, remplissage=\"orange\")\ntexte({{eval:3+4*0.5+n*0.5}}, {{eval:3+m*0.5+3*0.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:3+4*1.5+n*0.5}}, {{eval:3+m*1.5+3*0.5}}, \"2\", ancre=\"centre\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs de la translation qui transforme le motif 1 en motif 2.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{DE}$\n- $\\overrightarrow{HI}$\n- $\\overrightarrow{BA}$\n- $\\overrightarrow{AC}$\n- $\\overrightarrow{AD}$\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -76,7 +76,7 @@
 						{
 							"answer": "2",
 							"label": "Sens contraire",
-							"message": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
+							"message": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
 						},
 						{
 							"answer": "3",
@@ -86,21 +86,21 @@
 						{
 							"answer": "4",
 							"label": "Autre direction",
-							"message": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
+							"message": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"Le sommet $A$ du motif 1 a pour image le sommet $B$ du motif 2.",
+					"Le sommet $A$ du motif 1 a pour image le sommet $B$ du motif 2.",
 					"Les vecteurs qui conviennent sont $\\overrightarrow{DE}$ et $\\overrightarrow{HI}$."
 				]
 			},
-			"hint": "Choisis un sommet du motif 1 et cherche le sommet qui lui correspond dans le motif 2."
+			"hint": "Choisis un sommet du motif 1 et cherche le sommet qui lui correspond dans le motif 2."
 		},
 		{
-			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(D, E, H, G, remplissage=\"bleu\")\npolygone(B, C, F, E, remplissage=\"orange\")\ntexte({{eval:3+4*0.5+n*1.5}}, {{eval:3+m*0.5+3*1.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:3+4*1.5+n*0.5}}, {{eval:3+m*1.5+3*0.5}}, \"2\", ancre=\"centre\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs de la translation qui transforme le motif 1 en motif 2.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{GE}$\n- $\\overrightarrow{HF}$\n- $\\overrightarrow{BD}$\n- $\\overrightarrow{GC}$\n- $\\overrightarrow{DE}$\n```",
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"{{if:m<0|bas-gauche|bas-droite}}\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"{{if:n>0|haut-gauche|haut-droite}}\")\npolygone(D, E, H, G, remplissage=\"bleu\")\npolygone(B, C, F, E, remplissage=\"orange\")\ntexte({{eval:3+4*0.5+n*1.5}}, {{eval:3+m*0.5+3*1.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:3+4*1.5+n*0.5}}, {{eval:3+m*1.5+3*0.5}}, \"2\", ancre=\"centre\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nCoche **tous** les vecteurs de la translation qui transforme le motif 1 en motif 2.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{GE}$\n- $\\overrightarrow{HF}$\n- $\\overrightarrow{BD}$\n- $\\overrightarrow{GC}$\n- $\\overrightarrow{DE}$\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -119,7 +119,7 @@
 						{
 							"answer": "2",
 							"label": "Sens contraire",
-							"message": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
+							"message": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
 						},
 						{
 							"answer": "3",
@@ -129,18 +129,18 @@
 						{
 							"answer": "4",
 							"label": "Autre direction",
-							"message": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
+							"message": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"Le sommet $D$ du motif 1 a pour image le sommet $B$ du motif 2.",
+					"Le sommet $D$ du motif 1 a pour image le sommet $B$ du motif 2.",
 					"Les vecteurs qui conviennent sont $\\overrightarrow{GE}$ et $\\overrightarrow{HF}$."
 				]
 			},
-			"hint": "Choisis un sommet du motif 1 et cherche le sommet qui lui correspond dans le motif 2."
+			"hint": "Choisis un sommet du motif 1 et cherche le sommet qui lui correspond dans le motif 2."
 		}
 	],
 	"testSpecs": [
@@ -166,7 +166,7 @@
 			"answers": ["0;1;2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
+				"expectedErrorMessage": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
 			}
 		},
 		{
@@ -192,7 +192,7 @@
 			"answers": ["0;1;4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
+				"expectedErrorMessage": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
 			}
 		},
 		{
@@ -217,7 +217,7 @@
 			"answers": ["0;1;2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
+				"expectedErrorMessage": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
 			}
 		},
 		{
@@ -243,7 +243,7 @@
 			"answers": ["0;1;4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
+				"expectedErrorMessage": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
 			}
 		},
 		{
@@ -268,7 +268,7 @@
 			"answers": ["0;1;2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
+				"expectedErrorMessage": "Ce vecteur transforme le motif 2 en motif 1 : regarde l'ordre des lettres."
 			}
 		},
 		{
@@ -294,7 +294,7 @@
 			"answers": ["0;1;4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
+				"expectedErrorMessage": "Ce glissement ne mène pas au motif 2 : suis un sommet du motif 1."
 			}
 		}
 	]

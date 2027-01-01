@@ -30,7 +30,7 @@
 				},
 				{
 					"name": "t",
-					"expression": "4..12"
+					"expression": "10..14"
 				}
 			],
 			"conditions": ["x != y"],
@@ -83,6 +83,7 @@
 			"conditions": [
 				"mod(x*y,2) == 0",
 				"x != y",
+				"x != t",
 				"(x*y/2) - (x*y) != 0",
 				"(x*y/2) - (x*t/2) != 0",
 				"(x*y/2) - (x+y) != 0",

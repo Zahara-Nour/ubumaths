@@ -71,8 +71,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Premier déplacement, à partir de $A$ : {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
-					"Second déplacement, à partir du point obtenu : {{eval:abs(c)}} carreau{{if:abs(c)>1|x|}} vers la {{if:c>0|droite|gauche}} et {{eval:abs(d)}} vers le {{if:d>0|haut|bas}}.",
+					"À partir de $A$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"À partir du point obtenu, on avance de {{eval:abs(c)}} carreau{{if:abs(c)>1|x|}} vers la {{if:c>0|droite|gauche}} et {{eval:abs(d)}} vers le {{if:d>0|haut|bas}}.",
 					"L'extrémité de la flèche est au point de coordonnées $({{eval:xa+a+c}}\\,;\\,{{eval:ya+b+d}})$."
 				]
 			},
@@ -128,8 +128,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Premier déplacement, à partir de $A$ : {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
-					"Second déplacement, à partir du point obtenu : {{eval:abs(c)}} carreau{{if:abs(c)>1|x|}} vers la {{if:c>0|droite|gauche}} et {{eval:abs(d)}} vers le {{if:d>0|haut|bas}}.",
+					"À partir de $A$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"À partir du point obtenu, on avance de {{eval:abs(c)}} carreau{{if:abs(c)>1|x|}} vers la {{if:c>0|droite|gauche}} et {{eval:abs(d)}} vers le {{if:d>0|haut|bas}}.",
 					"L'extrémité de la flèche est au point de coordonnées $({{eval:xa+a+c}}\\,;\\,{{eval:ya+b+d}})$."
 				]
 			},

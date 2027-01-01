@@ -16,18 +16,23 @@ def coin(nom, x, y, place='haut-droite'):
     return f'{nom} = point({x}, {y}, etiquette="{place}")'
 
 
+# Étiquettes des deux bouts d'une flèche, du côté opposé à la flèche
+EA = '{{if:b>0|bas|haut}}-{{if:a>0|gauche|droite}}'
+EB = '{{if:b>0|haut|bas}}-{{if:a>0|droite|gauche}}'
+
+
 # --- Objectif 1 : image d'un point --------------------------------------------------------------------------
 IMAGE = "verifier: point M' = translation(M, vecteur=(A, B))"
 LIBRE = [var('xa', '1..11'), var('ya', '1..8'), *AB, var('xm', '1..11'), var('ym', '1..8')]
 DANS = ['xa+a >= 1', 'xa+a <= 11', 'ya+b >= 1', 'ya+b <= 8', 'xm+a >= 1', 'xm+a <= 11', 'ym+b >= 1', 'ym+b <= 8',
         'abs(a*(ym-ya)-b*(xm-xa)) >= 5', 'abs(a) != abs(b)']
-COMPTE = 'De $A$ à $B$, on avance de {{eval:abs(a)}} carreaux vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.'
+COMPTE = 'De $A$ à $B$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.'
 PAR = "On obtient ainsi un parallélogramme $ABM'M$ : ses côtés $[AB]$ et $[MM']$ sont parallèles et de même longueur."
 J1 = {'xa': 2, 'ya': 6, 'a': 3, 'b': 1, 'xm': 5, 'ym': 2}
 
 
 def sur_grille(debut, avec_fleche):
-    corps = '\n'.join([coin('A', '{{xa}}', '{{ya}}'), coin('B', E('xa+a'), E('ya+b')), coin('M', '{{xm}}', '{{ym}}')] + (['vecteur(A, B)'] if avec_fleche else []))
+    corps = '\n'.join([coin('A', '{{xa}}', '{{ya}}', EA), coin('B', E('xa+a'), E('ya+b'), EB), coin('M', '{{xm}}', '{{ym}}')] + (['vecteur(A, B)'] if avec_fleche else []))
     return variation(debut + '\n\n' + construire('0 ; 12 ; 0 ; 9', 'outils: point\n' + IMAGE, corps), LIBRE, [],
                      [COMPTE, "On fait le même déplacement à partir de $M$ pour arriver en $M'$. " + PAR],
                      'Compte les carreaux pour aller de $A$ à $B$, vers la droite ou la gauche, puis vers le haut ou le bas.', DANS)
@@ -40,7 +45,7 @@ modele('O1a-image-point-quadrillage', 'Construire l\'image d\'un point par une t
        en_plus=[s for i in (0, 1) for s in gestes(i, J1, 'point(8;3)', {'Erreur : sens contraire': 'point(2;1)', 'Erreur : carreaux échangés': 'point(6;5)',
                                                                        'Erreur : symétrique par rapport à B': 'point(5;12)'})])
 
-UNI = [((1, 6), (4, 7), (5, 2)), ((2, 2), (6, 1), (4, 5)), ((10, 7), (6, 6), (8, 3)), ((2, 7), (3, 3), (7, 6))]
+UNI = [((1, 6), (4, 7), (5, 2)), ((2, 2), (6, 1), (4, 5)), ((10, 2), (6, 3), (9, 5)), ((2, 7), (3, 3), (7, 6))]
 
 
 def croise(A, B, M):
@@ -52,7 +57,9 @@ def croise(A, B, M):
 
 
 def uni(A, B, M):
-    corps = '\n'.join([coin('A', *A), coin('B', *B), coin('M', *M, 'bas-gauche'), 'vecteur(A, B)'])
+    h, g = B[1] > A[1], B[0] > A[0]
+    ea, eb = f'{"bas" if h else "haut"}-{"gauche" if g else "droite"}', f'{"haut" if h else "bas"}-{"droite" if g else "gauche"}'
+    corps = '\n'.join([coin('A', *A, ea), coin('B', *B, eb), coin('M', *M, ('bas' if M[1] < A[1] else 'haut') + ('-gauche' if g else '-droite')), 'vecteur(A, B)'])
     return variation("Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n" + construire('0 ; 12 ; 0 ; 8', IMAGE, corps, False),
                      [], [], ["$ABM'M$ doit être un parallélogramme : ses côtés opposés ont la même longueur.",
                               'Avec le compas, on reporte la longueur $AB$ à partir de $M$, puis la longueur $AM$ à partir de $B$.',
@@ -94,7 +101,7 @@ HF = 'Commence par un sommet : fais, à partir de lui, le déplacement de $A$ à
 
 
 def apart(points, xa, ya, variables, quoi):
-    return figure_image(points, 'A', 'B', [coin('A', xa, ya, 'bas-gauche' if xa < 7 else 'bas-droite'), coin('B', E(f'{xa}+a'), E(f'{ya}+b')), 'vecteur(A, B)'], variables, [],
+    return figure_image(points, 'A', 'B', [coin('A', xa, ya, EA), coin('B', E(f'{xa}+a'), E(f'{ya}+b'), EB), 'vecteur(A, B)'], variables, [],
                         COMPTE, HF, DEB.format(quoi), '0 ; 14 ; 0 ; 11')
 
 
@@ -220,7 +227,7 @@ R = deux([(1.5, 1.5), (6.5, 1.5), (1.5, 5)], 7, 2.5, "Le triangle ABC, rectangle
 PLUS = 'N\'ajoute pas la longueur du glissement : le triangle ne change pas de taille.'
 modele('O4c-perimetre-aire', 'Trouver un périmètre ou une aire grâce à une translation', 'Données réparties entre la figure et son image.', P,
        [variation(IMG + T + f"\n\nOn sait que :\n\n- $AB={{{{x}}}}{CM}$\n- $BC={{{{y}}}}{CM}$\n- $A'C'={{{{z}}}}{CM}$\n- $AA'={{{{t}}}}{CM}$\n\nLe périmètre du triangle $A'B'C'$ est égal à $?{CM}$",
-                  [var('x', '5..9'), var('y', '5..9'), var('z', '5..9'), var('t', '4..12')],
+                  [var('x', '5..9'), var('y', '5..9'), var('z', '5..9'), var('t', '10..14')],
                   [case(E('x+y+z'), [err(E('x+y+z+t'), 'Glissement ajouté', PLUS), err(E('x+y'), 'Un côté oublié', 'Il manque un côté : un triangle en a trois.'),
                                      err(E('2*(x+y+z)'), 'Deux triangles', 'Tu as compté les deux triangles : on demande le périmètre d\'un seul.')])],
                   [CONS + " Les côtés de $A'B'C'$ ont donc les mêmes longueurs que ceux de $ABC$.", '${{x}}+{{y}}+{{z}}={{eval:x+y+z}}$, donc le périmètre est $' + E('x+y+z') + CM + '$'],
@@ -233,7 +240,7 @@ modele('O4c-perimetre-aire', 'Trouver un périmètre ou une aire grâce à une t
                                      err(E('x+y'), 'Longueurs ajoutées', 'Pour une aire, on multiplie les deux côtés de l\'angle droit, puis on prend la moitié.')], )],
                   ["Une translation conserve les longueurs et les angles : $A'B'={{x}}~\\unit{cm}$ et le triangle $A'B'C'$ est rectangle en $A'$",
                    '${{x}}\\times{{y}}\\div2={{eval:x*y/2}}$, donc l\'aire est ${{eval:x*y/2}}~\\unit{cm^2}$'],
-                  'Quels sont les deux côtés de l\'angle droit ? Une des trois données ne sert pas.', ['mod(x*y,2) == 0', 'x != y'] + distinctes('x*y/2', 'x*y', 'x*t/2', 'x+y'))],
+                  'Quels sont les deux côtés de l\'angle droit ? Une des trois données ne sert pas.', ['mod(x*y,2) == 0', 'x != y', 'x != t'] + distinctes('x*y/2', 'x*y', 'x*t/2', 'x+y'))],
        [{'x': 6, 'y': 8, 'z': 7, 't': 10}, {'x': 8, 'y': 5, 't': 11}], delay=90)
 
 # --- Objectif 5 : parallélogramme ---------------------------------------------------------------------------

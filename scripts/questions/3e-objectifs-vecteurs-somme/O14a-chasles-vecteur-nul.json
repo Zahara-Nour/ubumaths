@@ -35,7 +35,7 @@
 						{
 							"answer": "2",
 							"label": "Premier vecteur seul",
-							"message": "Après le premier déplacement, on revient sur ses pas : où arrive-t-on ?"
+							"message": "Après le premier déplacement, on revient sur ses pas : où arrive-t-on ?"
 						},
 						{
 							"answer": "3",
@@ -51,7 +51,7 @@
 					"On revient au point de départ : la somme est le vecteur nul, $\\vec{0}$"
 				]
 			},
-			"hint": "Suis le trajet : d'où part-il, où arrive-t-il ?"
+			"hint": "Suis le trajet : d'où part-il, où arrive-t-il ?"
 		},
 		{
 			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$$\n\n```choix\n- $\\vec{0}$\n- $0$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$\n```",
@@ -91,7 +91,7 @@
 					"On revient au point de départ : la somme est le vecteur nul, $\\vec{0}$"
 				]
 			},
-			"hint": "Suis le trajet : d'où part-il, où arrive-t-il ?"
+			"hint": "Suis le trajet : d'où part-il, où arrive-t-il ?"
 		},
 		{
 			"statement": "$$\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$$\n\n```choix\n- $\\vec{0}$\n- $0$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- la relation de Chasles ne permet pas de simplifier\n```",
@@ -166,7 +166,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Après le premier déplacement, on revient sur ses pas : où arrive-t-on ?"
+				"expectedErrorMessage": "Après le premier déplacement, on revient sur ses pas : où arrive-t-on ?"
 			}
 		},
 		{

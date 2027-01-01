@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On veut prouver que le quadrilatère $ABCD$ est un parallélogramme. Remets les étapes de la preuve dans l'ordre.\n\n```ranger\nsigne: aucun\n- On sait que $\\overrightarrow{AB}=\\overrightarrow{EF}$ et que $\\overrightarrow{EF}=\\overrightarrow{DC}$\n- On en déduit que $\\overrightarrow{AB}=\\overrightarrow{DC}$\n- Donc la translation qui transforme $A$ en $B$ transforme $D$ en $C$\n- Donc $ABCD$ est un parallélogramme\n```",
+			"statement": "On veut prouver que le quadrilatère $ABCD$ est un parallélogramme. Remets les étapes de la preuve dans l'ordre.\n\n```ranger\nsigne: aucun\n- On sait : $\\overrightarrow{AB}=\\overrightarrow{EF}$ et $\\overrightarrow{EF}=\\overrightarrow{DC}$\n- Donc $\\overrightarrow{AB}=\\overrightarrow{DC}$\n- Donc la translation qui transforme $A$ en $B$ transforme $D$ en $C$\n- Donc $ABCD$ est un parallélogramme\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
@@ -25,7 +25,7 @@
 			"hint": "Commence par l'étape qui dit ce qu'on sait ; termine par ce qu'on veut prouver."
 		},
 		{
-			"statement": "On veut prouver que le point $I$ est le milieu du segment $[AB]$. Remets les étapes de la preuve dans l'ordre.\n\n```ranger\nsigne: aucun\n- On sait que $\\overrightarrow{AI}=\\overrightarrow{CD}$ et que $\\overrightarrow{CD}=\\overrightarrow{IB}$\n- On en déduit que $\\overrightarrow{AI}=\\overrightarrow{IB}$\n- Donc la translation qui transforme $A$ en $I$ transforme $I$ en $B$\n- Donc $I$ est le milieu du segment $[AB]$\n```",
+			"statement": "On veut prouver que le point $I$ est le milieu du segment $[AB]$. Remets les étapes de la preuve dans l'ordre.\n\n```ranger\nsigne: aucun\n- On sait : $\\overrightarrow{AI}=\\overrightarrow{CD}$ et $\\overrightarrow{CD}=\\overrightarrow{IB}$\n- Donc $\\overrightarrow{AI}=\\overrightarrow{IB}$\n- Donc la translation qui transforme $A$ en $I$ transforme $I$ en $B$\n- Donc $I$ est le milieu du segment $[AB]$\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {

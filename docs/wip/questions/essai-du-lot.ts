@@ -85,13 +85,17 @@ async function repondre(page: Page, cases: Case[], juste: boolean): Promise<void
 		if (c.construire === 'courbe') {
 			const repere = cadre.locator('[role="slider"]');
 			const point = c.expectedAnswer.match(/^(-?\d+);(-?\d+)$/);
-			if (point) {
+			// Flèche à tracer, origine imposée : « vecteur a;b depuis xa;ya », on place l'extrémité
+			const fleche = c.expectedAnswer.match(/^vecteur (-?\d+);(-?\d+) depuis (-?\d+);(-?\d+)$/);
+			if (point || fleche) {
 				// Points à placer (repère gradué de 1 en 1) ; faux : le premier reste à l'origine
-				await cadre.locator('[aria-label="Point à déplacer"] button').nth(i).click();
+				const noms = cadre.locator('[aria-label="Point à déplacer"] button');
+				if (await noms.count()) await noms.nth(i).click();
 				await repere.focus();
 				await repere.press('Home');
 				if (!juste && !i) continue;
-				const [x, y] = point.slice(1).map(Number);
+				const n4 = (fleche ?? point)!.slice(1).map(Number);
+				const [x, y] = fleche ? [n4[0] + n4[2], n4[1] + n4[3]] : n4;
 				for (let n = 0; n < Math.abs(x); n++)
 					await repere.press(x > 0 ? 'ArrowRight' : 'ArrowLeft');
 				for (let n = 0; n < Math.abs(y); n++) await repere.press(y > 0 ? 'ArrowUp' : 'ArrowDown');

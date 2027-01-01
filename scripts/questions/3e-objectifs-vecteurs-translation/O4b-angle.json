@@ -54,7 +54,7 @@
 					"$\\widehat{A'B'C'}$ est l'image de $\\widehat{ABC}$, donc $\\widehat{A'B'C'}={{q}}^\\circ$"
 				]
 			},
-			"hint": "Quel angle du triangle $ABC$ a pour image l'angle cherché ?"
+			"hint": "Quel angle du triangle $ABC$ a pour image l'angle cherché ?"
 		},
 		{
 			"statement": "Le triangle $A'B'C'$ est l'image du triangle $ABC$ par une translation (la figure n'est pas à l'échelle).\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 9\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et son image A'B'C', plus à droite.\n---\nA = point(1.5, 2, etiquette=\"bas-gauche\")\nB = point(6.5, 1.5, etiquette=\"bas-droite\")\nC = point(3, 5.5, etiquette=\"haut-gauche\")\nA' = point(8.5, 4, etiquette=\"bas-gauche\")\nB' = point(13.5, 3.5, etiquette=\"bas-droite\")\nC' = point(10, 7.5, etiquette=\"haut-gauche\")\npolygone(A, B, C)\npolygone(A', B', C')\n```\n\nOn sait que :\n\n- $\\widehat{BAC}={{p}}^\\circ$\n- $\\widehat{ABC}={{q}}^\\circ$\n\n$\\widehat{A'C'B'}=?^\\circ$",

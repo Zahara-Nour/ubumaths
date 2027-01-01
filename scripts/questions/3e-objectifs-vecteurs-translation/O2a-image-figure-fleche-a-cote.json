@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Trace l'image du triangle $EFG$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 11\ngrille: 1\nverifier: translation de A vers B\n---\nE = point(1, 1, etiquette=\"bas-gauche\")\nF = point(4, 1, etiquette=\"bas-droite\")\nG = point(2, 4, etiquette=\"haut-gauche\")\npolygone(E, F, G)\nA = point(2, 8, etiquette=\"bas-gauche\")\nB = point({{eval:2+a}}, {{eval:8+b}}, etiquette=\"haut-droite\")\nvecteur(A, B)\n```",
+			"statement": "Trace l'image du triangle $EFG$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 11\ngrille: 1\nverifier: translation de A vers B\n---\nE = point(1, 1, etiquette=\"bas-gauche\")\nF = point(4, 1, etiquette=\"bas-droite\")\nG = point(2, 4, etiquette=\"haut-gauche\")\npolygone(E, F, G)\nA = point(2, 8, etiquette=\"{{if:b>0|bas|haut}}-{{if:a>0|gauche|droite}}\")\nB = point({{eval:2+a}}, {{eval:8+b}}, etiquette=\"{{if:b>0|haut|bas}}-{{if:a>0|droite|gauche}}\")\nvecteur(A, B)\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -28,14 +28,14 @@
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreaux vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
 					"On fait glisser chaque sommet de la figure de la même façon, puis on relie les images dans le même ordre."
 				]
 			},
 			"hint": "Commence par un sommet : fais, à partir de lui, le déplacement de $A$ à $B$. Recommence avec les autres sommets."
 		},
 		{
-			"statement": "Trace l'image du quadrilatère $EFGH$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 11\ngrille: 1\nverifier: translation de A vers B\n---\nE = point(9, 3, etiquette=\"bas-gauche\")\nF = point(13, 3, etiquette=\"bas-droite\")\nG = point(12, 6, etiquette=\"haut-droite\")\nH = point(10, 6, etiquette=\"haut-gauche\")\npolygone(E, F, G, H)\nA = point(12, 10, etiquette=\"bas-droite\")\nB = point({{eval:12+a}}, {{eval:10+b}}, etiquette=\"haut-droite\")\nvecteur(A, B)\n```",
+			"statement": "Trace l'image du quadrilatère $EFGH$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 11\ngrille: 1\nverifier: translation de A vers B\n---\nE = point(9, 3, etiquette=\"bas-gauche\")\nF = point(13, 3, etiquette=\"bas-droite\")\nG = point(12, 6, etiquette=\"haut-droite\")\nH = point(10, 6, etiquette=\"haut-gauche\")\npolygone(E, F, G, H)\nA = point(12, 10, etiquette=\"{{if:b>0|bas|haut}}-{{if:a>0|gauche|droite}}\")\nB = point({{eval:12+a}}, {{eval:10+b}}, etiquette=\"{{if:b>0|haut|bas}}-{{if:a>0|droite|gauche}}\")\nvecteur(A, B)\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -49,14 +49,14 @@
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreaux vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
 					"On fait glisser chaque sommet de la figure de la même façon, puis on relie les images dans le même ordre."
 				]
 			},
 			"hint": "Commence par un sommet : fais, à partir de lui, le déplacement de $A$ à $B$. Recommence avec les autres sommets."
 		},
 		{
-			"statement": "Trace l'image du triangle $EFG$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 11\ngrille: 1\nverifier: translation de A vers B\n---\nE = point(6, 1, etiquette=\"bas-gauche\")\nF = point(9, 2, etiquette=\"bas-droite\")\nG = point(7, 4, etiquette=\"haut-gauche\")\npolygone(E, F, G)\nA = point(1, 2, etiquette=\"bas-gauche\")\nB = point({{eval:1+a}}, {{eval:2+b}}, etiquette=\"haut-droite\")\nvecteur(A, B)\n```",
+			"statement": "Trace l'image du triangle $EFG$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 11\ngrille: 1\nverifier: translation de A vers B\n---\nE = point(6, 1, etiquette=\"bas-gauche\")\nF = point(9, 2, etiquette=\"bas-droite\")\nG = point(7, 4, etiquette=\"haut-gauche\")\npolygone(E, F, G)\nA = point(1, 2, etiquette=\"{{if:b>0|bas|haut}}-{{if:a>0|gauche|droite}}\")\nB = point({{eval:1+a}}, {{eval:2+b}}, etiquette=\"{{if:b>0|haut|bas}}-{{if:a>0|droite|gauche}}\")\nvecteur(A, B)\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -70,7 +70,7 @@
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreaux vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
 					"On fait glisser chaque sommet de la figure de la même façon, puis on relie les images dans le même ordre."
 				]
 			},

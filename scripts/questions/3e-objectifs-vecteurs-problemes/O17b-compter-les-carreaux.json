@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "```figure\nfenetre: 0 ; 14 ; 0 ; 10\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; deux motifs en L, numérotés 1 et 2.\n---\nP0 = point({{eval:1+0}}, {{eval:1+0}}, visible=faux)\nP1 = point({{eval:1+3}}, {{eval:1+0}}, visible=faux)\nP2 = point({{eval:1+3}}, {{eval:1+1}}, visible=faux)\nP3 = point({{eval:1+1}}, {{eval:1+1}}, visible=faux)\nP4 = point({{eval:1+1}}, {{eval:1+2}}, visible=faux)\nP5 = point({{eval:1+0}}, {{eval:1+2}}, visible=faux)\npolygone(P0, P1, P2, P3, P4, P5, remplissage=\"bleu\")\nQ0 = point({{eval:1+(1)*a+0}}, {{eval:1+(1)*b+0}}, visible=faux)\nQ1 = point({{eval:1+(1)*a+3}}, {{eval:1+(1)*b+0}}, visible=faux)\nQ2 = point({{eval:1+(1)*a+3}}, {{eval:1+(1)*b+1}}, visible=faux)\nQ3 = point({{eval:1+(1)*a+1}}, {{eval:1+(1)*b+1}}, visible=faux)\nQ4 = point({{eval:1+(1)*a+1}}, {{eval:1+(1)*b+2}}, visible=faux)\nQ5 = point({{eval:1+(1)*a+0}}, {{eval:1+(1)*b+2}}, visible=faux)\npolygone(Q0, Q1, Q2, Q3, Q4, Q5, remplissage=\"orange\")\ntexte({{eval:1+0.5}}, {{eval:1+0.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:1+(1)*a+0.5}}, {{eval:1+(1)*b+0.5}}, \"2\", ancre=\"centre\")\n```\n\nPour passer du motif 1 au motif 2, on glisse de $?$ carreaux vers la droite, puis de $?$ carreaux vers le haut.",
+			"statement": "```figure\nfenetre: 0 ; 14 ; 0 ; 10\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; deux motifs en L, numérotés 1 et 2.\n---\nP0 = point({{eval:1+0}}, {{eval:1+0}}, visible=faux)\nP1 = point({{eval:1+3}}, {{eval:1+0}}, visible=faux)\nP2 = point({{eval:1+3}}, {{eval:1+1}}, visible=faux)\nP3 = point({{eval:1+1}}, {{eval:1+1}}, visible=faux)\nP4 = point({{eval:1+1}}, {{eval:1+2}}, visible=faux)\nP5 = point({{eval:1+0}}, {{eval:1+2}}, visible=faux)\npolygone(P0, P1, P2, P3, P4, P5, remplissage=\"bleu\")\nQ0 = point({{eval:1+(1)*a+0}}, {{eval:1+(1)*b+0}}, visible=faux)\nQ1 = point({{eval:1+(1)*a+3}}, {{eval:1+(1)*b+0}}, visible=faux)\nQ2 = point({{eval:1+(1)*a+3}}, {{eval:1+(1)*b+1}}, visible=faux)\nQ3 = point({{eval:1+(1)*a+1}}, {{eval:1+(1)*b+1}}, visible=faux)\nQ4 = point({{eval:1+(1)*a+1}}, {{eval:1+(1)*b+2}}, visible=faux)\nQ5 = point({{eval:1+(1)*a+0}}, {{eval:1+(1)*b+2}}, visible=faux)\npolygone(Q0, Q1, Q2, Q3, Q4, Q5, remplissage=\"orange\")\ntexte({{eval:1+0.5}}, {{eval:1+0.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:1+(1)*a+0.5}}, {{eval:1+(1)*b+0.5}}, \"2\", ancre=\"centre\")\n```\n\nPour passer du motif 1 au motif 2, on glisse de $?$ carreaux vers la droite, puis de $?$ carreaux vers le haut.",
 			"variables": [
 				{
 					"name": "a",
@@ -33,12 +33,12 @@
 						{
 							"answer": "{{eval:a-3}}",
 							"label": "Espace entre les motifs",
-							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 						},
 						{
 							"answer": "{{eval:a+3}}",
 							"label": "Motifs compris",
-							"message": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
 						}
 					]
 				},
@@ -48,26 +48,26 @@
 						{
 							"answer": "{{eval:b-2}}",
 							"label": "Espace entre les motifs",
-							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 						},
 						{
 							"answer": "{{eval:b+2}}",
 							"label": "Motifs compris",
-							"message": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On suit un sommet du motif 1 jusqu'au sommet qui lui correspond dans le motif 2.",
+					"On suit un sommet du motif 1 jusqu'au sommet qui lui correspond dans le motif 2.",
 					"On compte {{a}} carreaux vers la droite et {{b}} vers le haut."
 				]
 			},
-			"hint": "Choisis un sommet du motif 1, cherche le même sommet dans le motif 2, puis compte les carreaux de l'un à l'autre."
+			"hint": "Choisis un sommet du motif 1, cherche le même sommet dans le motif 2, puis compte les carreaux de l'un à l'autre."
 		},
 		{
-			"statement": "```figure\nfenetre: 0 ; 14 ; 0 ; 10\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; deux motifs en L, numérotés 1 et 2.\n---\nP0 = point({{eval:10+0}}, {{eval:7+0}}, visible=faux)\nP1 = point({{eval:10+3}}, {{eval:7+0}}, visible=faux)\nP2 = point({{eval:10+3}}, {{eval:7+1}}, visible=faux)\nP3 = point({{eval:10+1}}, {{eval:7+1}}, visible=faux)\nP4 = point({{eval:10+1}}, {{eval:7+2}}, visible=faux)\nP5 = point({{eval:10+0}}, {{eval:7+2}}, visible=faux)\npolygone(P0, P1, P2, P3, P4, P5, remplissage=\"bleu\")\nQ0 = point({{eval:10+(-1)*a+0}}, {{eval:7+(-1)*b+0}}, visible=faux)\nQ1 = point({{eval:10+(-1)*a+3}}, {{eval:7+(-1)*b+0}}, visible=faux)\nQ2 = point({{eval:10+(-1)*a+3}}, {{eval:7+(-1)*b+1}}, visible=faux)\nQ3 = point({{eval:10+(-1)*a+1}}, {{eval:7+(-1)*b+1}}, visible=faux)\nQ4 = point({{eval:10+(-1)*a+1}}, {{eval:7+(-1)*b+2}}, visible=faux)\nQ5 = point({{eval:10+(-1)*a+0}}, {{eval:7+(-1)*b+2}}, visible=faux)\npolygone(Q0, Q1, Q2, Q3, Q4, Q5, remplissage=\"orange\")\ntexte({{eval:10+0.5}}, {{eval:7+0.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:10+(-1)*a+0.5}}, {{eval:7+(-1)*b+0.5}}, \"2\", ancre=\"centre\")\n```\n\nPour passer du motif 1 au motif 2, on glisse de $?$ carreaux vers la gauche, puis de $?$ carreaux vers le bas.",
+			"statement": "```figure\nfenetre: 0 ; 14 ; 0 ; 10\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; deux motifs en L, numérotés 1 et 2.\n---\nP0 = point({{eval:10+0}}, {{eval:7+0}}, visible=faux)\nP1 = point({{eval:10+3}}, {{eval:7+0}}, visible=faux)\nP2 = point({{eval:10+3}}, {{eval:7+1}}, visible=faux)\nP3 = point({{eval:10+1}}, {{eval:7+1}}, visible=faux)\nP4 = point({{eval:10+1}}, {{eval:7+2}}, visible=faux)\nP5 = point({{eval:10+0}}, {{eval:7+2}}, visible=faux)\npolygone(P0, P1, P2, P3, P4, P5, remplissage=\"bleu\")\nQ0 = point({{eval:10+(-1)*a+0}}, {{eval:7+(-1)*b+0}}, visible=faux)\nQ1 = point({{eval:10+(-1)*a+3}}, {{eval:7+(-1)*b+0}}, visible=faux)\nQ2 = point({{eval:10+(-1)*a+3}}, {{eval:7+(-1)*b+1}}, visible=faux)\nQ3 = point({{eval:10+(-1)*a+1}}, {{eval:7+(-1)*b+1}}, visible=faux)\nQ4 = point({{eval:10+(-1)*a+1}}, {{eval:7+(-1)*b+2}}, visible=faux)\nQ5 = point({{eval:10+(-1)*a+0}}, {{eval:7+(-1)*b+2}}, visible=faux)\npolygone(Q0, Q1, Q2, Q3, Q4, Q5, remplissage=\"orange\")\ntexte({{eval:10+0.5}}, {{eval:7+0.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:10+(-1)*a+0.5}}, {{eval:7+(-1)*b+0.5}}, \"2\", ancre=\"centre\")\n```\n\nPour passer du motif 1 au motif 2, on glisse de $?$ carreaux vers la gauche, puis de $?$ carreaux vers le bas.",
 			"variables": [
 				{
 					"name": "a",
@@ -86,12 +86,12 @@
 						{
 							"answer": "{{eval:a-3}}",
 							"label": "Espace entre les motifs",
-							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 						},
 						{
 							"answer": "{{eval:a+3}}",
 							"label": "Motifs compris",
-							"message": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
 						}
 					]
 				},
@@ -101,26 +101,26 @@
 						{
 							"answer": "{{eval:b-2}}",
 							"label": "Espace entre les motifs",
-							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 						},
 						{
 							"answer": "{{eval:b+2}}",
 							"label": "Motifs compris",
-							"message": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On suit un sommet du motif 1 jusqu'au sommet qui lui correspond dans le motif 2.",
+					"On suit un sommet du motif 1 jusqu'au sommet qui lui correspond dans le motif 2.",
 					"On compte {{a}} carreaux vers la gauche et {{b}} vers le bas."
 				]
 			},
-			"hint": "Choisis un sommet du motif 1, cherche le même sommet dans le motif 2, puis compte les carreaux de l'un à l'autre."
+			"hint": "Choisis un sommet du motif 1, cherche le même sommet dans le motif 2, puis compte les carreaux de l'un à l'autre."
 		},
 		{
-			"statement": "```figure\nfenetre: 0 ; 14 ; 0 ; 10\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; deux motifs en L, numérotés 1 et 2.\n---\nP0 = point({{eval:1+0}}, {{eval:7+0}}, visible=faux)\nP1 = point({{eval:1+3}}, {{eval:7+0}}, visible=faux)\nP2 = point({{eval:1+3}}, {{eval:7+1}}, visible=faux)\nP3 = point({{eval:1+1}}, {{eval:7+1}}, visible=faux)\nP4 = point({{eval:1+1}}, {{eval:7+2}}, visible=faux)\nP5 = point({{eval:1+0}}, {{eval:7+2}}, visible=faux)\npolygone(P0, P1, P2, P3, P4, P5, remplissage=\"bleu\")\nQ0 = point({{eval:1+(1)*a+0}}, {{eval:7+(-1)*b+0}}, visible=faux)\nQ1 = point({{eval:1+(1)*a+3}}, {{eval:7+(-1)*b+0}}, visible=faux)\nQ2 = point({{eval:1+(1)*a+3}}, {{eval:7+(-1)*b+1}}, visible=faux)\nQ3 = point({{eval:1+(1)*a+1}}, {{eval:7+(-1)*b+1}}, visible=faux)\nQ4 = point({{eval:1+(1)*a+1}}, {{eval:7+(-1)*b+2}}, visible=faux)\nQ5 = point({{eval:1+(1)*a+0}}, {{eval:7+(-1)*b+2}}, visible=faux)\npolygone(Q0, Q1, Q2, Q3, Q4, Q5, remplissage=\"orange\")\ntexte({{eval:1+0.5}}, {{eval:7+0.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:1+(1)*a+0.5}}, {{eval:7+(-1)*b+0.5}}, \"2\", ancre=\"centre\")\n```\n\nPour passer du motif 1 au motif 2, on glisse de $?$ carreaux vers la droite, puis de $?$ carreaux vers le bas.",
+			"statement": "```figure\nfenetre: 0 ; 14 ; 0 ; 10\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; deux motifs en L, numérotés 1 et 2.\n---\nP0 = point({{eval:1+0}}, {{eval:7+0}}, visible=faux)\nP1 = point({{eval:1+3}}, {{eval:7+0}}, visible=faux)\nP2 = point({{eval:1+3}}, {{eval:7+1}}, visible=faux)\nP3 = point({{eval:1+1}}, {{eval:7+1}}, visible=faux)\nP4 = point({{eval:1+1}}, {{eval:7+2}}, visible=faux)\nP5 = point({{eval:1+0}}, {{eval:7+2}}, visible=faux)\npolygone(P0, P1, P2, P3, P4, P5, remplissage=\"bleu\")\nQ0 = point({{eval:1+(1)*a+0}}, {{eval:7+(-1)*b+0}}, visible=faux)\nQ1 = point({{eval:1+(1)*a+3}}, {{eval:7+(-1)*b+0}}, visible=faux)\nQ2 = point({{eval:1+(1)*a+3}}, {{eval:7+(-1)*b+1}}, visible=faux)\nQ3 = point({{eval:1+(1)*a+1}}, {{eval:7+(-1)*b+1}}, visible=faux)\nQ4 = point({{eval:1+(1)*a+1}}, {{eval:7+(-1)*b+2}}, visible=faux)\nQ5 = point({{eval:1+(1)*a+0}}, {{eval:7+(-1)*b+2}}, visible=faux)\npolygone(Q0, Q1, Q2, Q3, Q4, Q5, remplissage=\"orange\")\ntexte({{eval:1+0.5}}, {{eval:7+0.5}}, \"1\", ancre=\"centre\")\ntexte({{eval:1+(1)*a+0.5}}, {{eval:7+(-1)*b+0.5}}, \"2\", ancre=\"centre\")\n```\n\nPour passer du motif 1 au motif 2, on glisse de $?$ carreaux vers la droite, puis de $?$ carreaux vers le bas.",
 			"variables": [
 				{
 					"name": "a",
@@ -139,12 +139,12 @@
 						{
 							"answer": "{{eval:a-3}}",
 							"label": "Espace entre les motifs",
-							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 						},
 						{
 							"answer": "{{eval:a+3}}",
 							"label": "Motifs compris",
-							"message": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
 						}
 					]
 				},
@@ -154,23 +154,23 @@
 						{
 							"answer": "{{eval:b-2}}",
 							"label": "Espace entre les motifs",
-							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 						},
 						{
 							"answer": "{{eval:b+2}}",
 							"label": "Motifs compris",
-							"message": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
+							"message": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"On suit un sommet du motif 1 jusqu'au sommet qui lui correspond dans le motif 2.",
+					"On suit un sommet du motif 1 jusqu'au sommet qui lui correspond dans le motif 2.",
 					"On compte {{a}} carreaux vers la droite et {{b}} vers le bas."
 				]
 			},
-			"hint": "Choisis un sommet du motif 1, cherche le même sommet dans le motif 2, puis compte les carreaux de l'un à l'autre."
+			"hint": "Choisis un sommet du motif 1, cherche le même sommet dans le motif 2, puis compte les carreaux de l'un à l'autre."
 		}
 	],
 	"testSpecs": [
@@ -196,7 +196,7 @@
 			"answers": ["4", "5"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -209,7 +209,7 @@
 			"answers": ["10", "5"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -222,7 +222,7 @@
 			"answers": ["7", "3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -235,7 +235,7 @@
 			"answers": ["7", "7"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -260,7 +260,7 @@
 			"answers": ["4", "5"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -273,7 +273,7 @@
 			"answers": ["10", "5"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -286,7 +286,7 @@
 			"answers": ["7", "3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -299,7 +299,7 @@
 			"answers": ["7", "7"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -324,7 +324,7 @@
 			"answers": ["4", "5"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -337,7 +337,7 @@
 			"answers": ["10", "5"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté aussi la largeur d'un motif : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -350,7 +350,7 @@
 			"answers": ["7", "3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté l'espace entre les motifs : suis plutôt un sommet du motif 1."
 			}
 		},
 		{
@@ -363,7 +363,7 @@
 			"answers": ["7", "7"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
+				"expectedErrorMessage": "Tu as compté aussi la hauteur d'un motif : suis plutôt un sommet du motif 1."
 			}
 		}
 	]

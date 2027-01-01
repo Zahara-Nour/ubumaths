@@ -167,7 +167,7 @@ def alignes(texte, u, contraire, conditions=()):
                                         'C\'est la longueur du trajet : le second déplacement revient en arrière.' if contraire else 'Les deux déplacements vont dans le même sens : ils ne se compensent pas.'),
                                     err('{{a}}', 'Premier déplacement seul', 'Tu as oublié le second déplacement.'), err('{{b}}', 'Second déplacement seul', 'Tu as oublié le premier déplacement.')])],
                      ['Les deux déplacements ont la même direction et ' + ('des sens contraires : on soustrait les longueurs.' if contraire else 'le même sens : on ajoute les longueurs.'),
-                      f'{{{{eval:max(a,b)}}}} − {{{{eval:min(a,b)}}}} = {E(bon)}, donc la distance est ${E(bon)}~\\unit{{{u}}}$' if contraire else f'{{{{a}}}} + {{{{b}}}} = {E(bon)}, donc la distance est ${E(bon)}~\\unit{{{u}}}$'],
+                      f'${{{{eval:max(a,b)}}}}-{{{{eval:min(a,b)}}}}={E(bon)}$, donc la distance est ${E(bon)}~\\unit{{{u}}}$' if contraire else f'${{{{a}}}}+{{{{b}}}}={E(bon)}$, donc la distance est ${E(bon)}~\\unit{{{u}}}$'],
                      'Fais un dessin sur une ligne droite, avec les deux flèches bout à bout.', ['abs(a-b) >= 2'] + distinctes('abs(a-b)', 'a', 'b') + list(conditions))
 
 
@@ -232,9 +232,9 @@ def preuve(but, lignes, hint):
 
 DEP = 'Commence par l\'étape qui dit ce qu\'on sait ; termine par ce qu\'on veut prouver.'
 modele('O20c-ranger-une-preuve', 'Prouver avec des vecteurs : étapes à ranger', 'Un parallélogramme, puis un milieu.', VE,
-       [preuve('le quadrilatère $ABCD$ est un parallélogramme', [f'On sait que ${AB_}={EF_}$ et que ${EF_}={DC_}$', f'On en déduit que ${AB_}={DC_}$', 'Donc la translation qui transforme $A$ en $B$ transforme $D$ en $C$',
+       [preuve('le quadrilatère $ABCD$ est un parallélogramme', [f'On sait : ${AB_}={EF_}$ et ${EF_}={DC_}$', f'Donc ${AB_}={DC_}$', 'Donc la translation qui transforme $A$ en $B$ transforme $D$ en $C$',
                                                                  'Donc $ABCD$ est un parallélogramme'], DEP),
-        preuve('le point $I$ est le milieu du segment $[AB]$', [f'On sait que ${v("AI")}={v("CD")}$ et que ${v("CD")}={v("IB")}$', f'On en déduit que ${v("AI")}={v("IB")}$',
+        preuve('le point $I$ est le milieu du segment $[AB]$', [f'On sait : ${v("AI")}={v("CD")}$ et ${v("CD")}={v("IB")}$', f'Donc ${v("AI")}={v("IB")}$',
                                                                 'Donc la translation qui transforme $A$ en $I$ transforme $I$ en $B$', 'Donc $I$ est le milieu du segment $[AB]$'], DEP)],
        [{}, {}], noeud=EGAL, delay=90, en_plus=[spec('provisoire', 0, ['0', '1', '2', '3'], 'correct', {})])
 positions(DOSSIER, 'O20c-ranger-une-preuve', 2)

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Place le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\ngrille: 1\noutils: point\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point({{xa}}, {{ya}}, etiquette=\"haut-droite\")\nB = point({{eval:xa+a}}, {{eval:ya+b}}, etiquette=\"haut-droite\")\nM = point({{xm}}, {{ym}}, etiquette=\"haut-droite\")\nvecteur(A, B)\n```",
+			"statement": "Place le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\ngrille: 1\noutils: point\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point({{xa}}, {{ya}}, etiquette=\"{{if:b>0|bas|haut}}-{{if:a>0|gauche|droite}}\")\nB = point({{eval:xa+a}}, {{eval:ya+b}}, etiquette=\"{{if:b>0|haut|bas}}-{{if:a>0|droite|gauche}}\")\nM = point({{xm}}, {{ym}}, etiquette=\"haut-droite\")\nvecteur(A, B)\n```",
 			"variables": [
 				{
 					"name": "xa",
@@ -55,14 +55,14 @@
 			],
 			"correction": {
 				"steps": [
-					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreaux vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
 					"On fait le même déplacement à partir de $M$ pour arriver en $M'$. On obtient ainsi un parallélogramme $ABM'M$ : ses côtés $[AB]$ et $[MM']$ sont parallèles et de même longueur."
 				]
 			},
 			"hint": "Compte les carreaux pour aller de $A$ à $B$, vers la droite ou la gauche, puis vers le haut ou le bas."
 		},
 		{
-			"statement": "Place le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\ngrille: 1\noutils: point\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point({{xa}}, {{ya}}, etiquette=\"haut-droite\")\nB = point({{eval:xa+a}}, {{eval:ya+b}}, etiquette=\"haut-droite\")\nM = point({{xm}}, {{ym}}, etiquette=\"haut-droite\")\n```",
+			"statement": "Place le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\ngrille: 1\noutils: point\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point({{xa}}, {{ya}}, etiquette=\"{{if:b>0|bas|haut}}-{{if:a>0|gauche|droite}}\")\nB = point({{eval:xa+a}}, {{eval:ya+b}}, etiquette=\"{{if:b>0|haut|bas}}-{{if:a>0|droite|gauche}}\")\nM = point({{xm}}, {{ym}}, etiquette=\"haut-droite\")\n```",
 			"variables": [
 				{
 					"name": "xa",
@@ -103,7 +103,7 @@
 			],
 			"correction": {
 				"steps": [
-					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreaux vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
+					"De $A$ à $B$, on avance de {{eval:abs(a)}} carreau{{if:abs(a)>1|x|}} vers la {{if:a>0|droite|gauche}} et de {{eval:abs(b)}} vers le {{if:b>0|haut|bas}}.",
 					"On fait le même déplacement à partir de $M$ pour arriver en $M'$. On obtient ainsi un parallélogramme $ABM'M$ : ses côtés $[AB]$ et $[MM']$ sont parallèles et de même longueur."
 				]
 			},

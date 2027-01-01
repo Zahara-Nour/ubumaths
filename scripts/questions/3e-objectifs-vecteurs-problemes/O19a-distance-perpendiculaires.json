@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une randonneuse marche {{a}} km vers l'est, puis {{b}} km vers le nord.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{km}$",
+			"statement": "Une randonneuse marche {{a}} km vers l'est, puis {{b}} km vers le nord.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{km}$",
 			"variables": [
 				{
 					"name": "p",
@@ -67,10 +67,10 @@
 					"Or ${{c}}^2={{eval:a^2+b^2}}$, donc la distance est ${{c}}~\\unit{km}$"
 				]
 			},
-			"hint": "Fais un dessin : les deux déplacements forment un angle droit. Quel théorème donne la troisième longueur ?"
+			"hint": "Fais un dessin : les deux déplacements forment un angle droit. Quel théorème donne la troisième longueur ?"
 		},
 		{
-			"statement": "Un drone part du sol. Il monte de {{a}} m à la verticale, puis avance de {{b}} m à l'horizontale.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{m}$",
+			"statement": "Un drone part du sol. Il monte de {{a}} m à la verticale, puis avance de {{b}} m à l'horizontale.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{m}$",
 			"variables": [
 				{
 					"name": "p",
@@ -123,7 +123,7 @@
 					"Or ${{c}}^2={{eval:a^2+b^2}}$, donc la distance est ${{c}}~\\unit{m}$"
 				]
 			},
-			"hint": "Fais un dessin : les deux déplacements forment un angle droit. Quel théorème donne la troisième longueur ?"
+			"hint": "Fais un dessin : les deux déplacements forment un angle droit. Quel théorème donne la troisième longueur ?"
 		}
 	],
 	"testSpecs": [

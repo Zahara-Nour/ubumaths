@@ -8,9 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (20 objectifs) ; étape 2 : les quatre groupes validés (35 modèles à créer). Étape 3 : écriture des modèles commencée.
-- **Prochaine action** : écrire les modèles, un dossier par groupe (`scripts/questions/3e-objectifs-vecteurs-<groupe>/`), simulation, essai local.
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 validées. Étape 3 : les 35 modèles sont écrits, vus à l'écran et joués ; pas encore créés en prod.
+- **Prochaine action** : PR des modèles mergée → rouvrir un worktree, David crée les brouillons (`create-questions.ts`, un dossier à la
+  fois), commiter les `id`, migration de rangement, puis relecture dans `/dev/modeles`.
+- **En attente de David** : rien avant le merge.
 - **Pièges** : les modèles de 4e sur la translation (`e7ef2835`, `0150ef82`…) n'ont pas le niveau 3e ; `1191f8d2`, `d157dfb2`,
   `787cc937`, `ff3bd841`, `fd7b5085`, `c30aba98` servent aussi au chapitre de 2de : ne pas les modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-vecteurs`, branche `feat/objectifs-3e-vecteurs`.
@@ -177,3 +178,14 @@ simplifier ».
 `cfa9e691` mélange les n° 18 et 19 ; il sert à deux séries : pas découpé, « M'entraîner » seulement.
 
 Total des quatre groupes : 35 modèles à créer.
+
+## Étape 3 : les modèles (2027-01-01)
+
+- Quatre dossiers `scripts/questions/3e-objectifs-vecteurs-{translation,egalite,somme,problemes}/` (10, 5, 10, 10 modèles), générés par
+  `docs/wip/questions/objectifs-3e-vecteurs/g1.py` à `g4.py`. ⚠️ Une fois les `id` écrits, ne plus relancer ces scripts.
+- Vérifié : simulation contre la prod (0 refus), figures et tirages, chaque variation photographiée à la largeur d'un téléphone.
+- Joué dans le navigateur, une réponse juste et une fausse par modèle (`essai-du-lot.ts`) ; les constructions d'images (O1, O2), quatre
+  tirages de chaque : `objectifs-3e-vecteurs/essai-translation.ts <dossier local> <sortie> <port>`.
+- `tirages.py <dossier>` mesure la part de tirages valides (17 % au moins ici).
+- La sonde des écritures ne prouve rien pour ce lot : toutes les réponses à taper sont des entiers.
+- Pas plus de quatre navigateurs à la fois sur un même serveur de dev : au-delà, les pages ne répondent plus et les photos échouent.

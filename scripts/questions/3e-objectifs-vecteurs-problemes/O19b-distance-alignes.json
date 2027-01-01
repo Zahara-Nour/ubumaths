@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un cycliste roule {{a}} km vers l'est, puis {{b}} km vers l'ouest.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{km}$",
+			"statement": "Un cycliste roule {{a}} km vers l'est, puis {{b}} km vers l'ouest.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{km}$",
 			"variables": [
 				{
 					"name": "a",
@@ -56,13 +56,13 @@
 			"correction": {
 				"steps": [
 					"Les deux déplacements ont la même direction et des sens contraires : on soustrait les longueurs.",
-					"{{eval:max(a,b)}} − {{eval:min(a,b)}} = {{eval:abs(a-b)}}, donc la distance est ${{eval:abs(a-b)}}~\\unit{km}$"
+					"${{eval:max(a,b)}}-{{eval:min(a,b)}}={{eval:abs(a-b)}}$, donc la distance est ${{eval:abs(a-b)}}~\\unit{km}$"
 				]
 			},
 			"hint": "Fais un dessin sur une ligne droite, avec les deux flèches bout à bout."
 		},
 		{
-			"statement": "Un bateau avance de {{a}} km vers le nord, fait une pause, puis avance de {{b}} km vers le nord.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{km}$",
+			"statement": "Un bateau avance de {{a}} km vers le nord, fait une pause, puis avance de {{b}} km vers le nord.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{km}$",
 			"variables": [
 				{
 					"name": "a",
@@ -104,13 +104,13 @@
 			"correction": {
 				"steps": [
 					"Les deux déplacements ont la même direction et le même sens : on ajoute les longueurs.",
-					"{{a}} + {{b}} = {{eval:a+b}}, donc la distance est ${{eval:a+b}}~\\unit{km}$"
+					"${{a}}+{{b}}={{eval:a+b}}$, donc la distance est ${{eval:a+b}}~\\unit{km}$"
 				]
 			},
 			"hint": "Fais un dessin sur une ligne droite, avec les deux flèches bout à bout."
 		},
 		{
-			"statement": "Dans une tour, un ascenseur monte de {{a}} m, puis descend de {{b}} m.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{m}$",
+			"statement": "Dans une tour, un ascenseur monte de {{a}} m, puis descend de {{b}} m.\n\nEn ligne droite, la distance entre le départ et l'arrivée est $?~\\unit{m}$",
 			"variables": [
 				{
 					"name": "a",
@@ -152,7 +152,7 @@
 			"correction": {
 				"steps": [
 					"Les deux déplacements ont la même direction et des sens contraires : on soustrait les longueurs.",
-					"{{eval:max(a,b)}} − {{eval:min(a,b)}} = {{eval:abs(a-b)}}, donc la distance est ${{eval:abs(a-b)}}~\\unit{m}$"
+					"${{eval:max(a,b)}}-{{eval:min(a,b)}}={{eval:abs(a-b)}}$, donc la distance est ${{eval:abs(a-b)}}~\\unit{m}$"
 				]
 			},
 			"hint": "Fais un dessin sur une ligne droite, avec les deux flèches bout à bout."

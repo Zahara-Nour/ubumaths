@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On sait que :\n\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}} }$\n\nQue peut-on prouver ?\n\n```choix\n- ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}]$\n- on ne peut prouver aucune de ces trois phrases\n```",
+			"statement": "On sait que :\n\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}} }$\n\nQue peut-on prouver ?\n\n```choix\n- ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}]$\n- on ne peut prouver aucune de ces trois phrases\n```",
 			"variables": [
 				{
 					"name": "j",
@@ -39,7 +39,7 @@
 						{
 							"answer": "3",
 							"label": "On peut prouver",
-							"message": "On fait deux fois le même déplacement : que peux-tu en déduire ?"
+							"message": "On fait deux fois le même déplacement : que peux-tu en déduire ?"
 						}
 					]
 				}
@@ -53,7 +53,7 @@
 			"hint": "Fais un dessin : trace les deux vecteurs égaux, bout à bout."
 		},
 		{
-			"statement": "On sait que :\n\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}} }=\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }$\n- $\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }$\n\nQue peut-on prouver ?\n\n```choix\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}]$\n- on ne peut prouver aucune de ces trois phrases\n```",
+			"statement": "On sait que :\n\n- $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}} }=\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }$\n- $\\overrightarrow{ {{if:j==0|E|}}{{if:j==1|R|}}{{if:j==2|K|}}{{if:j==0|F|}}{{if:j==1|S|}}{{if:j==2|L|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}} }$\n\nQue peut-on prouver ?\n\n```choix\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}]$\n- on ne peut prouver aucune de ces trois phrases\n```",
 			"variables": [
 				{
 					"name": "j",
@@ -78,7 +78,7 @@
 						{
 							"answer": "3",
 							"label": "On peut prouver",
-							"message": "Deux vecteurs égaux à un même troisième sont égaux entre eux : que peux-tu en déduire ?"
+							"message": "Deux vecteurs égaux à un même troisième sont égaux entre eux : que peux-tu en déduire ?"
 						}
 					]
 				}
@@ -89,10 +89,10 @@
 					"Donc ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$."
 				]
 			},
-			"hint": "Les deux égalités ont un vecteur en commun. Quelle égalité obtiens-tu en les enchaînant ?"
+			"hint": "Les deux égalités ont un vecteur en commun. Quelle égalité obtiens-tu en les enchaînant ?"
 		},
 		{
-			"statement": "On sait que :\n\n- les longueurs ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ et ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ sont égales\n\nQue peut-on prouver ?\n\n```choix\n- on ne peut prouver aucune de ces trois phrases\n- ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}]$\n```",
+			"statement": "On sait que :\n\n- les longueurs ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ et ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ sont égales\n\nQue peut-on prouver ?\n\n```choix\n- on ne peut prouver aucune de ces trois phrases\n- ${{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}$ est le milieu du segment $[{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}]$\n- ${{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|I|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|H|}}]$\n```",
 			"variables": [
 				{
 					"name": "j",
@@ -176,7 +176,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "On fait deux fois le même déplacement : que peux-tu en déduire ?"
+				"expectedErrorMessage": "On fait deux fois le même déplacement : que peux-tu en déduire ?"
 			}
 		},
 		{
@@ -223,7 +223,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Deux vecteurs égaux à un même troisième sont égaux entre eux : que peux-tu en déduire ?"
+				"expectedErrorMessage": "Deux vecteurs égaux à un même troisième sont égaux entre eux : que peux-tu en déduire ?"
 			}
 		},
 		{

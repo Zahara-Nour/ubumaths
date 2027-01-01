@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(1, 6, etiquette=\"haut-droite\")\nB = point(4, 7, etiquette=\"haut-droite\")\nM = point(5, 2, etiquette=\"bas-gauche\")\nvecteur(A, B)\n```",
+			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(1, 6, etiquette=\"bas-gauche\")\nB = point(4, 7, etiquette=\"haut-droite\")\nM = point(5, 2, etiquette=\"bas-gauche\")\nvecteur(A, B)\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
@@ -24,10 +24,10 @@
 					"Les deux arcs se coupent en deux points : $M'$ est celui pour lequel $ABM'M$ n'est pas croisé."
 				]
 			},
-			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
+			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
 		},
 		{
-			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(2, 2, etiquette=\"haut-droite\")\nB = point(6, 1, etiquette=\"haut-droite\")\nM = point(4, 5, etiquette=\"bas-gauche\")\nvecteur(A, B)\n```",
+			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(2, 2, etiquette=\"haut-gauche\")\nB = point(6, 1, etiquette=\"bas-droite\")\nM = point(4, 5, etiquette=\"haut-gauche\")\nvecteur(A, B)\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
@@ -37,10 +37,10 @@
 					"Les deux arcs se coupent en deux points : $M'$ est celui pour lequel $ABM'M$ n'est pas croisé."
 				]
 			},
-			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
+			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
 		},
 		{
-			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(10, 7, etiquette=\"haut-droite\")\nB = point(6, 6, etiquette=\"haut-droite\")\nM = point(8, 3, etiquette=\"bas-gauche\")\nvecteur(A, B)\n```",
+			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(10, 2, etiquette=\"bas-droite\")\nB = point(6, 3, etiquette=\"haut-gauche\")\nM = point(9, 5, etiquette=\"haut-droite\")\nvecteur(A, B)\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
@@ -50,10 +50,10 @@
 					"Les deux arcs se coupent en deux points : $M'$ est celui pour lequel $ABM'M$ n'est pas croisé."
 				]
 			},
-			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
+			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
 		},
 		{
-			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(2, 7, etiquette=\"haut-droite\")\nB = point(3, 3, etiquette=\"haut-droite\")\nM = point(7, 6, etiquette=\"bas-gauche\")\nvecteur(A, B)\n```",
+			"statement": "Construis le point $M'$, image du point $M$ par la translation qui transforme $A$ en $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 8\nverifier: point M' = translation(M, vecteur=(A, B))\n---\nA = point(2, 7, etiquette=\"haut-gauche\")\nB = point(3, 3, etiquette=\"bas-droite\")\nM = point(7, 6, etiquette=\"bas-gauche\")\nvecteur(A, B)\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
@@ -63,7 +63,7 @@
 					"Les deux arcs se coupent en deux points : $M'$ est celui pour lequel $ABM'M$ n'est pas croisé."
 				]
 			},
-			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
+			"hint": "$ABM'M$ est un parallélogramme : ses côtés opposés ont la même longueur. Quelles longueurs peux-tu reporter au compas ?"
 		}
 	],
 	"testSpecs": [
@@ -125,7 +125,7 @@
 			"description": "juste",
 			"variationIndex": 2,
 			"variables": {},
-			"answers": ["report(8;3;10;7;6;6)|report(6;6;10;7;8;3)|point(4;2)"],
+			"answers": ["report(9;5;10;2;6;3)|report(6;3;10;2;9;5)|point(5;6)"],
 			"expected": {
 				"status": "correct"
 			}
@@ -134,7 +134,7 @@
 			"description": "Erreur : quadrilatère croisé",
 			"variationIndex": 2,
 			"variables": {},
-			"answers": ["report(8;3;10;7;6;6)|report(6;6;10;7;8;3)|point(10.462;6.308)"],
+			"answers": ["report(9;5;10;2;6;3)|report(6;3;10;2;9;5)|point(8.385;0.923)"],
 			"expected": {
 				"status": "incorrect"
 			}
@@ -143,7 +143,7 @@
 			"description": "Erreur : sens contraire",
 			"variationIndex": 2,
 			"variables": {},
-			"answers": ["point(12;4)"],
+			"answers": ["point(13;4)"],
 			"expected": {
 				"status": "incorrect"
 			}

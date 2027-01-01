@@ -6,6 +6,7 @@ Mots de 3e : ni « représentant », ni coordonnées d'un vecteur, ni produit pa
 import importlib.util
 import json
 import os
+import re
 import subprocess
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -23,9 +24,10 @@ SOMME = c2.SOMME
 
 
 def insecable(x):
-    """Espace insécable devant « : », sinon il passe seul à la ligne sur téléphone."""
+    """Espace insécable devant « : » et « ? », et entre un nombre et son unité : sinon la coupure est laide sur téléphone."""
     if isinstance(x, str):
-        return x.replace(' :', '\u00a0:')
+        x = re.sub(r' (:|\?(?=\n|$))', '\u00a0\\1', x)
+        return re.sub(r'(\}\}) (k?m)\b|(motif) (\d)', lambda r: f'{r[1]}\u00a0{r[2]}' if r[1] else f'{r[3]}\u00a0{r[4]}', x)
     if isinstance(x, list):
         return [insecable(y) for y in x]
     return {k: insecable(w) for k, w in x.items()} if isinstance(x, dict) else x
@@ -69,8 +71,12 @@ JRES = [{'m': 0, 'n': 1}, {'m': 1, 'n': 2}, {'m': -1, 'n': 1}]
 PAREIL = 'Les quatre petits parallélogrammes sont identiques.\n\n'
 
 
+# Étiquettes hors des traits, quelle que soit la pente
+BAS, HAUT = '{{if:m<0|bas-gauche|bas-droite}}', '{{if:n>0|haut-gauche|haut-droite}}'
+
+
 def reseau(plus=()):
-    corps = [f'{c} = point({{{{eval:3+4*{i}+n*{j}}}}}, {{{{eval:3+m*{i}+3*{j}}}}}, etiquette="{"bas" if j == 0 else "haut"}-droite")' for c, (i, j) in NOEUDS.items()]
+    corps = [f'{c} = point({{{{eval:3+4*{i}+n*{j}}}}}, {{{{eval:3+m*{i}+3*{j}}}}}, etiquette="{BAS if j == 0 else HAUT}")' for c, (i, j) in NOEUDS.items()]
     corps += [*plus, 'polygone(A, C, I, G)', 'segment(D, F)', 'segment(B, H)']
     return figure('0 ; 17 ; 0 ; 13', '\n'.join(corps), 'Quatre parallélogrammes identiques ; A, B, C en bas, D, E, F au milieu, G, H, I en haut.', grille=False)
 

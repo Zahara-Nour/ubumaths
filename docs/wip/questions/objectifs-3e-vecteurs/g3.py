@@ -26,7 +26,7 @@ def pas(x, y):
     return (f'{{{{eval:abs({x})}}}} carreau{{{{if:abs({x})>1|x|}}}} vers la {{{{if:{x}>0|droite|gauche}}}} et {{{{eval:abs({y})}}}} vers le {{{{if:{y}>0|haut|bas}}}}')
 
 
-DEUX = [f'Premier déplacement, à partir de $A$ : {pas("a", "b")}.', f'Second déplacement, à partir du point obtenu : {pas("c", "d")}.']
+DEUX = [f'À partir de $A$, on avance de {pas("a", "b")}.', f'À partir du point obtenu, on avance de {pas("c", "d")}.']
 
 
 # --- Objectif 11 : deux translations à la suite -------------------------------------------------------------

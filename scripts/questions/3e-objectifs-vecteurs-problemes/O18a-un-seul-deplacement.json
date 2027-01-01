@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un drone fait trois étapes :\n\n- {{eval:abs(a)}} km vers {{if:a>0|l'est|l'ouest}}, puis {{eval:abs(b)}} km vers {{if:b>0|le nord|le sud}}\n- {{eval:abs(c)}} km vers {{if:c>0|l'est|l'ouest}}, puis {{eval:abs(d)}} km vers {{if:d>0|le nord|le sud}}\n- {{eval:abs(g)}} km vers {{if:g>0|l'est|l'ouest}}, puis {{eval:abs(h)}} km vers {{if:h>0|le nord|le sud}}\n\nUn seul déplacement mène au même endroit : $?$ km vers l'est, puis $?$ km vers le nord.",
+			"statement": "Un drone fait trois étapes :\n\n- {{eval:abs(a)}} km vers {{if:a>0|l'est|l'ouest}}, puis {{eval:abs(b)}} km vers {{if:b>0|le nord|le sud}}\n- {{eval:abs(c)}} km vers {{if:c>0|l'est|l'ouest}}, puis {{eval:abs(d)}} km vers {{if:d>0|le nord|le sud}}\n- {{eval:abs(g)}} km vers {{if:g>0|l'est|l'ouest}}, puis {{eval:abs(h)}} km vers {{if:h>0|le nord|le sud}}\n\nUn seul déplacement mène au même endroit : $?$ km vers l'est, puis $?$ km vers le nord.",
 			"variables": [
 				{
 					"name": "a",
