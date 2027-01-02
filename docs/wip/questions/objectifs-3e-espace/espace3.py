@@ -76,7 +76,13 @@ C = var('c', 'eval:round(sqrt(abs(R^2-d^2)))')
 
 def decimales(v):
     """Une variable non entière s'affiche en fraction (« 3/2 cm ») : on écrit sa valeur décimale partout dans les textes."""
-    noms = [x['name'] for x in v['variables'] if ('/' in x['expression'] if x['expression'].startswith('eval:') else re.search(r'\d\.\d', x['expression']))]
+    noms = []
+    for x in v['variables']:
+        e = x['expression']
+        calcul = e.startswith('eval:')
+        # Calculée à partir d'une décimale (« eval:2*r »), elle en est une aussi
+        if (calcul and ('/' in e or any(re.search(rf'(?<![A-Za-z]){n}(?![A-Za-z])', e[5:]) for n in noms))) or re.search(r'\d\.\d', e):
+            noms.append(x['name'])
 
     def f(t):
         for n in noms:

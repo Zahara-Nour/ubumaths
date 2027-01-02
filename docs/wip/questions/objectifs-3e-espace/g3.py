@@ -149,9 +149,9 @@ def bocal(texte, d, s):
             ('sqrt(d^2+S^2)', 'Diamètre au lieu du rayon', 'Tu as pris le diamètre du disque. Le côté du triangle rectangle est son rayon.')]
     return variation(f'{texte}\n\nCalcule le rayon de la boule, arrondi au dixième. Tu peux faire un schéma.\n\n{trou("Rayon", environ=True)}', [var('s', s), var('S', 'eval:2*s'), var('d', d)], [reponse(x, faux)],
                      [f'Le rayon du disque est la moitié de son diamètre : il mesure {cm("{{s}}")} exactement.', schema('sqrt(d^2+s^2)', '{{d}}'), f'$$OM^2=OH^2+HM^2={{{{d}}}}^2+{{{{s}}}}^2={E("d^2+s^2")}$$',
-                      racine('OM', 'd^2+s^2', E(arrondi(x)), True), f'Le rayon de la boule est d\'environ {cm(E(arrondi(x)))} au dixième près.'], H12C, ['abs(d-s) > 1', *conditions(x, faux)])
+                      racine('OM', 'd^2+s^2', E(arrondi(x)), True), f'Le rayon de la boule est d\'environ {cm(E(arrondi(x)))} au dixième près.'], H12C, ['abs(d-s) > 1', 'd <= 2*s', *conditions(x, faux)])
 
 
 modele('O12c-rayon-de-la-boule', 'Résoudre un problème avec la section d\'une boule : cas 3', 'Le rayon de la boule, à partir de la section.', '3-020', [
     bocal(f'Un bocal à poissons a la forme d\'une boule de centre $O$ coupée par un plan. L\'ouverture est un disque de diamètre {cm("{{S}}")}. Le plan de l\'ouverture est à {cm("{{d}}")} du point $O$.', '7..15', '4..9'),
-    bocal(f'Une boule décorative de centre $O$ est coupée à plat pour tenir debout. Le disque posé sur la table a pour diamètre {cm("{{S}}")}. La table est à {cm("{{d}}")} du point $O$.', '6..18', '2..7')], level=3, delay=150)
+    bocal(f'Une boule décorative de centre $O$ est coupée à plat pour tenir debout. Le disque posé sur la table a pour diamètre {cm("{{S}}")}. La table est à {cm("{{d}}")} du point $O$.', '6..15', '4..9')], level=3, delay=150)

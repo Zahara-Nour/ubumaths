@@ -31,6 +31,7 @@
 			],
 			"conditions": [
 				"abs(d-s) > 1",
+				"d <= 2*s",
 				"abs(10*(sqrt(d^2+s^2))-round(10*(sqrt(d^2+s^2)))) < 0.4",
 				"mod(round(10*(sqrt(d^2+s^2))),10) != 0",
 				"abs(10*(sqrt(d^2+s^2))-round(10*(sqrt(d^2+s^2)))) > 0.001",
@@ -79,7 +80,7 @@
 			"variables": [
 				{
 					"name": "s",
-					"expression": "2..7"
+					"expression": "4..9"
 				},
 				{
 					"name": "S",
@@ -87,11 +88,12 @@
 				},
 				{
 					"name": "d",
-					"expression": "6..18"
+					"expression": "6..15"
 				}
 			],
 			"conditions": [
 				"abs(d-s) > 1",
+				"d <= 2*s",
 				"abs(10*(sqrt(d^2+s^2))-round(10*(sqrt(d^2+s^2)))) < 0.4",
 				"mod(round(10*(sqrt(d^2+s^2))),10) != 0",
 				"abs(10*(sqrt(d^2+s^2))-round(10*(sqrt(d^2+s^2)))) > 0.001",
@@ -141,11 +143,11 @@
 			"description": "juste",
 			"variationIndex": 0,
 			"variables": {
-				"s": "5",
-				"d": "15",
-				"S": "10"
+				"s": "8",
+				"d": "14",
+				"S": "16"
 			},
-			"answers": ["15.8"],
+			"answers": ["16.1"],
 			"expected": {
 				"status": "correct"
 			}
@@ -154,11 +156,11 @@
 			"description": "Carrés soustraits",
 			"variationIndex": 0,
 			"variables": {
-				"s": "5",
-				"d": "15",
-				"S": "10"
+				"s": "8",
+				"d": "14",
+				"S": "16"
 			},
-			"answers": ["14.1"],
+			"answers": ["11.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Le rayon de la boule est l'hypoténuse du triangle rectangle : on ajoute les carrés des deux autres côtés."
@@ -168,11 +170,11 @@
 			"description": "Longueurs ajoutées",
 			"variationIndex": 0,
 			"variables": {
-				"s": "5",
-				"d": "15",
-				"S": "10"
+				"s": "8",
+				"d": "14",
+				"S": "16"
 			},
-			"answers": ["20"],
+			"answers": ["22"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "On n'ajoute pas les longueurs : ce sont leurs carrés qui s'ajoutent, avec le théorème de Pythagore."
@@ -182,11 +184,11 @@
 			"description": "Diamètre au lieu du rayon",
 			"variationIndex": 0,
 			"variables": {
-				"s": "5",
-				"d": "15",
-				"S": "10"
+				"s": "8",
+				"d": "14",
+				"S": "16"
 			},
-			"answers": ["18"],
+			"answers": ["21.3"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as pris le diamètre du disque. Le côté du triangle rectangle est son rayon."
@@ -196,11 +198,11 @@
 			"description": "juste",
 			"variationIndex": 1,
 			"variables": {
-				"s": "3",
-				"d": "15",
-				"S": "6"
+				"s": "5",
+				"d": "9",
+				"S": "10"
 			},
-			"answers": ["15.3"],
+			"answers": ["10.3"],
 			"expected": {
 				"status": "correct"
 			}
@@ -209,11 +211,11 @@
 			"description": "Carrés soustraits",
 			"variationIndex": 1,
 			"variables": {
-				"s": "3",
-				"d": "15",
-				"S": "6"
+				"s": "5",
+				"d": "9",
+				"S": "10"
 			},
-			"answers": ["14.7"],
+			"answers": ["7.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Le rayon de la boule est l'hypoténuse du triangle rectangle : on ajoute les carrés des deux autres côtés."
@@ -223,11 +225,11 @@
 			"description": "Longueurs ajoutées",
 			"variationIndex": 1,
 			"variables": {
-				"s": "3",
-				"d": "15",
-				"S": "6"
+				"s": "5",
+				"d": "9",
+				"S": "10"
 			},
-			"answers": ["18"],
+			"answers": ["14"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "On n'ajoute pas les longueurs : ce sont leurs carrés qui s'ajoutent, avec le théorème de Pythagore."
@@ -237,11 +239,11 @@
 			"description": "Diamètre au lieu du rayon",
 			"variationIndex": 1,
 			"variables": {
-				"s": "3",
-				"d": "15",
-				"S": "6"
+				"s": "5",
+				"d": "9",
+				"S": "10"
 			},
-			"answers": ["16.2"],
+			"answers": ["13.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as pris le diamètre du disque. Le côté du triangle rectangle est son rayon."

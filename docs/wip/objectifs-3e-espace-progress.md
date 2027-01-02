@@ -8,8 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées le 2027-01-02 (16 objectifs, 37 modèles à créer). Étape 3 en cours.
-- **Prochaine action** : écrire les 37 modèles (`scripts/questions/3e-objectifs-espace-<groupe>/`), les essayer en local, puis PR.
+- **État** : étapes 1 et 2 validées le 2027-01-02. Étape 3 : les 37 modèles sont écrits, vérifiés (specs, sondes, simulation),
+  photographiés et joués en local (une réponse juste, une fausse). PR des fichiers seuls.
+- **Prochaine action** : PR mergée → rouvrir un worktree ; David crée les brouillons (`create-questions.ts --publier`) ; puis ids
+  dans les JSON, migration de rangement, relecture dans `/dev/modeles`.
+- **À dire à la relecture** : deux choix reformulés, « une ellipse aplatie » et « un parallélogramme sans angle droit ».
 - **En attente de David** : rien.
 - **Pièges** : `7bb95104` mélange les sections du pavé, du cylindre et de la boule, et sert aux séries : ne pas le découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace`.
