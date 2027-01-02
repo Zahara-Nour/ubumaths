@@ -1,0 +1,623 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Écrire plus précis que l'unité : les nombres décimaux",
+		"id": "43097a09-d04c-47d1-b52d-becd26386393"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "7a06cece-5aa3-4ff9-b731-8922554fbb5f",
+			"titre": "6e · Chiffres et rangs · Applications"
+		},
+		{
+			"id": "3db84a09-23c1-4b1e-8ce6-be22ceaf59de",
+			"titre": "6e · Lire et écrire les nombres · Applications"
+		},
+		{
+			"id": "6d98711a-faf0-4ada-9973-17299fdfa999",
+			"titre": "6e · Demi-droite graduée · Applications"
+		},
+		{
+			"id": "04ec7103-1b87-4b17-a0d9-830070138a99",
+			"titre": "6e · Comparer et ranger · Applications"
+		},
+		{
+			"id": "80d0f33f-49c8-45e4-a7ca-2aeba99dbcd3",
+			"titre": "6e · Comparer et ranger · Problèmes"
+		},
+		{
+			"id": "a5037d10-016f-4e18-85d2-6de2a6414e38",
+			"titre": "6e · Arrondir et encadrer · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Donner le chiffre d'un rang dans un nombre entier ou décimal",
+			"group_name": "Chiffres et rangs",
+			"entrainer": [
+				{
+					"templateId": "4d825d44-928a-4461-9df0-3b3c3fdc74fc",
+					"modele": "Le chiffre d'un rang"
+				},
+				{
+					"templateId": "9e3a862a-56a6-44fa-bac4-2aa83388bb7f",
+					"modele": "Le labyrinthe du chiffre d’un rang"
+				},
+				{
+					"templateId": "b7d28fdd-58ad-4b27-acc1-891820883536",
+					"modele": "Le nombre mystère"
+				},
+				{
+					"templateId": "97004306-5497-4032-bdc3-c1e7fc3740aa",
+					"modele": "Donner le chiffre d'un rang : cas 1"
+				},
+				{
+					"templateId": "cfd20217-d966-4451-a36e-c4817e348d6c",
+					"modele": "Donner le chiffre d'un rang : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "97004306-5497-4032-bdc3-c1e7fc3740aa",
+					"modele": "Donner le chiffre d'un rang : cas 1"
+				},
+				{
+					"templateId": "cfd20217-d966-4451-a36e-c4817e348d6c",
+					"modele": "Donner le chiffre d'un rang : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver combien il y a de dizaines, de centaines, de dixièmes… dans un nombre",
+			"group_name": "Chiffres et rangs",
+			"entrainer": [
+				{
+					"templateId": "4bcbbaae-a01d-43c2-903c-1b365a438761",
+					"modele": "Le nombre de dizaines, de centièmes…"
+				},
+				{
+					"templateId": "ff506390-b34e-4a8d-8acb-cd41cce976f3",
+					"modele": "Méthode : trouver le nombre de dizaines, de centaines ou de dixièmes"
+				},
+				{
+					"templateId": "070eff89-1bc9-45b0-8810-fa5d29cb0c1e",
+					"modele": "Trouver le nombre de dizaines, de dixièmes… : cas 1"
+				},
+				{
+					"templateId": "d4de12ee-3370-45b7-912a-9abf8c3da2a8",
+					"modele": "Trouver le nombre de dizaines, de dixièmes… : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "070eff89-1bc9-45b0-8810-fa5d29cb0c1e",
+					"modele": "Trouver le nombre de dizaines, de dixièmes… : cas 1"
+				},
+				{
+					"templateId": "d4de12ee-3370-45b7-912a-9abf8c3da2a8",
+					"modele": "Trouver le nombre de dizaines, de dixièmes… : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Passer d'une unité de numération à une autre",
+			"group_name": "Chiffres et rangs",
+			"entrainer": [
+				{
+					"templateId": "2c5bae8f-03e3-44c6-9dbd-6849c7177ceb",
+					"modele": "Liens entre les unités de numération"
+				},
+				{
+					"templateId": "25b269de-5019-4ecf-90bf-7feed86eb444",
+					"modele": "Unités, dixièmes, centièmes, millièmes"
+				},
+				{
+					"templateId": "dbd9107b-4fe7-4ce0-bcbd-ebd601886abe",
+					"modele": "Passer d'une unité de numération à une autre : cas 1"
+				},
+				{
+					"templateId": "9568db45-0c03-49a1-9227-84057b3d8e48",
+					"modele": "Passer d'une unité de numération à une autre : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "dbd9107b-4fe7-4ce0-bcbd-ebd601886abe",
+					"modele": "Passer d'une unité de numération à une autre : cas 1"
+				},
+				{
+					"templateId": "9568db45-0c03-49a1-9227-84057b3d8e48",
+					"modele": "Passer d'une unité de numération à une autre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver par combien multiplier ou diviser un nombre pour changer le rang d'un chiffre",
+			"group_name": "Chiffres et rangs",
+			"entrainer": [
+				{
+					"templateId": "67954fbb-d89f-4893-a2a0-30d393e979c5",
+					"modele": "Par combien multiplier ou diviser pour changer le rang d'un chiffre"
+				},
+				{
+					"templateId": "9399e730-c0c6-4cbe-a2f4-d4d1a67c3a4a",
+					"modele": "Changer le rang d'un chiffre : multiplier ou diviser"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9399e730-c0c6-4cbe-a2f4-d4d1a67c3a4a",
+					"modele": "Changer le rang d'un chiffre : multiplier ou diviser"
+				}
+			]
+		},
+		{
+			"content": "Recomposer un nombre à partir de ses dizaines, unités, dixièmes, centièmes…",
+			"group_name": "Chiffres et rangs",
+			"entrainer": [
+				{
+					"templateId": "e831225e-20fc-4aad-9c51-994dd2032de8",
+					"modele": "Recomposer un nombre décimal"
+				},
+				{
+					"templateId": "111ba9c5-8069-4416-8699-7de77939ae77",
+					"modele": "Lire un nombre décimal sur le matériel"
+				},
+				{
+					"templateId": "a1717051-cb9a-42f8-82d9-c2ba531a0afc",
+					"modele": "Recomposer un nombre décimal : cas 1"
+				},
+				{
+					"templateId": "8bf78f0d-f3b6-48d1-b07c-12bd77ea85a6",
+					"modele": "Recomposer un nombre décimal : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a1717051-cb9a-42f8-82d9-c2ba531a0afc",
+					"modele": "Recomposer un nombre décimal : cas 1"
+				},
+				{
+					"templateId": "8bf78f0d-f3b6-48d1-b07c-12bd77ea85a6",
+					"modele": "Recomposer un nombre décimal : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire en chiffres un nombre décimal donné en lettres",
+			"group_name": "Lire et écrire les nombres",
+			"entrainer": [
+				{
+					"templateId": "8166ccbf-cdc7-4d47-aa6f-8db2cbd80267",
+					"modele": "Lire et écrire un nombre décimal (jusqu'à 999 999,999)"
+				},
+				{
+					"templateId": "036e0ae5-0b82-4b21-a844-c7d1dacacdfd",
+					"modele": "Méthode : écrire en chiffres un nombre décimal donné en lettres"
+				},
+				{
+					"templateId": "82a6df4e-5d24-4e6b-a069-3942c7988606",
+					"modele": "Écrire en chiffres un nombre décimal donné en lettres : cas 1"
+				},
+				{
+					"templateId": "278cb65f-ee3b-45ae-b8fc-07ff8e485a9f",
+					"modele": "Écrire en chiffres un nombre décimal donné en lettres : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "82a6df4e-5d24-4e6b-a069-3942c7988606",
+					"modele": "Écrire en chiffres un nombre décimal donné en lettres : cas 1"
+				},
+				{
+					"templateId": "278cb65f-ee3b-45ae-b8fc-07ff8e485a9f",
+					"modele": "Écrire en chiffres un nombre décimal donné en lettres : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire un grand nombre, jusqu'aux milliards, en chiffres ou en lettres",
+			"group_name": "Lire et écrire les nombres",
+			"entrainer": [
+				{
+					"templateId": "8d7edbde-d1d0-4a9d-bb6e-7e516ef1381d",
+					"modele": "Grands nombres jusqu'aux milliards"
+				},
+				{
+					"templateId": "e76ab26f-60f2-4fd6-b045-1be72afd9154",
+					"modele": "Écrire un grand nombre en lettres et en chiffres"
+				},
+				{
+					"templateId": "df5b75e6-c526-4ea4-b32b-cd1624d288ac",
+					"modele": "Méthode : une classe vide dans l'écriture d'un grand nombre"
+				},
+				{
+					"templateId": "89e7a675-33e9-45a1-bee5-b375b26a06af",
+					"modele": "Grands nombres en chiffres et en lettres : cas 1"
+				},
+				{
+					"templateId": "8ffe715b-03b8-4e10-9962-423f8af1aaa6",
+					"modele": "Grands nombres en chiffres et en lettres : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "89e7a675-33e9-45a1-bee5-b375b26a06af",
+					"modele": "Grands nombres en chiffres et en lettres : cas 1"
+				},
+				{
+					"templateId": "8ffe715b-03b8-4e10-9962-423f8af1aaa6",
+					"modele": "Grands nombres en chiffres et en lettres : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Passer d'une fraction décimale à l'écriture à virgule, et inversement",
+			"group_name": "Lire et écrire les nombres",
+			"entrainer": [
+				{
+					"templateId": "a2ae7206-64c7-4c16-bd37-92f43fe5d60b",
+					"modele": "Fraction décimale et écriture décimale"
+				},
+				{
+					"templateId": "23ff108f-b593-4c41-9aed-7494da5dc0cd",
+					"modele": "Fraction décimale et écriture à virgule : cas 1"
+				},
+				{
+					"templateId": "88522d50-2365-4403-b2f2-12d69a052a20",
+					"modele": "Fraction décimale et écriture à virgule : cas 2"
+				},
+				{
+					"templateId": "b2c9038d-8fa1-41e4-a1ea-bc6e719054ac",
+					"modele": "Fraction décimale et écriture à virgule : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "23ff108f-b593-4c41-9aed-7494da5dc0cd",
+					"modele": "Fraction décimale et écriture à virgule : cas 1"
+				},
+				{
+					"templateId": "88522d50-2365-4403-b2f2-12d69a052a20",
+					"modele": "Fraction décimale et écriture à virgule : cas 2"
+				},
+				{
+					"templateId": "b2c9038d-8fa1-41e4-a1ea-bc6e719054ac",
+					"modele": "Fraction décimale et écriture à virgule : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître un nombre décimal",
+			"group_name": "Lire et écrire les nombres",
+			"entrainer": [
+				{
+					"templateId": "d7781eed-7930-4619-9b00-caade882a637",
+					"modele": "Reconnaître un nombre décimal"
+				},
+				{
+					"templateId": "e7bb7be4-727f-41bb-9f2d-071282a10c6b",
+					"modele": "Méthode : reconnaître qu'une fraction est un nombre décimal"
+				},
+				{
+					"templateId": "6c18c93d-90ef-4c59-b328-19f4494762f3",
+					"modele": "Cocher les nombres décimaux"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6c18c93d-90ef-4c59-b328-19f4494762f3",
+					"modele": "Cocher les nombres décimaux"
+				}
+			]
+		},
+		{
+			"content": "Supprimer les zéros inutiles d'un nombre",
+			"group_name": "Lire et écrire les nombres",
+			"entrainer": [
+				{
+					"templateId": "d9c8ff67-3f11-4a45-94c4-1068627c700e",
+					"modele": "Écrire un nombre sans zéros inutiles"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d9c8ff67-3f11-4a45-94c4-1068627c700e",
+					"modele": "Écrire un nombre sans zéros inutiles"
+				}
+			]
+		},
+		{
+			"content": "Trouver ce que vaut un petit intervalle d'une graduation",
+			"group_name": "Demi-droite graduée",
+			"entrainer": [
+				{
+					"templateId": "b7c38273-c3bd-4c2d-9980-dacf4bd7a2ce",
+					"modele": "Méthode : trouver ce que vaut un petit intervalle d'une graduation"
+				},
+				{
+					"templateId": "250f4130-0d83-462b-9bdf-418938758f85",
+					"modele": "Ce que vaut un petit intervalle : cas 1"
+				},
+				{
+					"templateId": "8d5bb181-9cf2-4578-9d82-fb465c0515c2",
+					"modele": "Ce que vaut un petit intervalle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "250f4130-0d83-462b-9bdf-418938758f85",
+					"modele": "Ce que vaut un petit intervalle : cas 1"
+				},
+				{
+					"templateId": "8d5bb181-9cf2-4578-9d82-fb465c0515c2",
+					"modele": "Ce que vaut un petit intervalle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire l'abscisse d'un point sur une demi-droite graduée",
+			"group_name": "Demi-droite graduée",
+			"entrainer": [
+				{
+					"templateId": "8adac6d1-3537-48b8-9bc4-dcf41eb27590",
+					"modele": "Repérer un nombre décimal"
+				},
+				{
+					"templateId": "b9b8858b-db79-41f1-b888-237acc057631",
+					"modele": "Lire l'abscisse d'un point : cas 1"
+				},
+				{
+					"templateId": "dd511421-b79f-42bb-aac4-15b56f0677ff",
+					"modele": "Lire l'abscisse d'un point : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b9b8858b-db79-41f1-b888-237acc057631",
+					"modele": "Lire l'abscisse d'un point : cas 1"
+				},
+				{
+					"templateId": "dd511421-b79f-42bb-aac4-15b56f0677ff",
+					"modele": "Lire l'abscisse d'un point : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire l'abscisse d'un point sur une demi-droite agrandie plusieurs fois",
+			"group_name": "Demi-droite graduée",
+			"entrainer": [
+				{
+					"templateId": "6dba93c8-b8e6-4888-843b-ac9f821c4a7e",
+					"modele": "Lire une abscisse grâce à des zooms"
+				},
+				{
+					"templateId": "b0921164-ae12-448c-b720-4c8d5678defa",
+					"modele": "Lire une abscisse sur une demi-droite agrandie deux fois"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0921164-ae12-448c-b720-4c8d5678defa",
+					"modele": "Lire une abscisse sur une demi-droite agrandie deux fois"
+				}
+			]
+		},
+		{
+			"content": "Placer un point dont l'abscisse est un nombre décimal",
+			"group_name": "Demi-droite graduée",
+			"entrainer": [
+				{
+					"templateId": "0ce253ea-fd79-4810-81c3-5a0dc2e9d38d",
+					"modele": "Placer un nombre décimal"
+				},
+				{
+					"templateId": "030468ec-ce0f-44ff-82cc-91d24cb36fa8",
+					"modele": "Méthode : placer un nombre au centième sur une droite graduée en dixièmes"
+				},
+				{
+					"templateId": "9044a4b3-0fd0-4ea4-8f09-57fb3a8e6f8f",
+					"modele": "Placer un point sur une demi-droite graduée : cas 1"
+				},
+				{
+					"templateId": "b9ca8274-1639-4243-a953-3b9100e3ebb1",
+					"modele": "Placer un point sur une demi-droite graduée : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9044a4b3-0fd0-4ea4-8f09-57fb3a8e6f8f",
+					"modele": "Placer un point sur une demi-droite graduée : cas 1"
+				},
+				{
+					"templateId": "b9ca8274-1639-4243-a953-3b9100e3ebb1",
+					"modele": "Placer un point sur une demi-droite graduée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux nombres décimaux",
+			"group_name": "Comparer, encadrer, arrondir",
+			"entrainer": [
+				{
+					"templateId": "a1b46489-4566-449e-a4e9-e1e144a0b11d",
+					"modele": "Comparer deux nombres décimaux"
+				},
+				{
+					"templateId": "6d2b7f6c-5a2e-47c6-8e58-27e5063df659",
+					"modele": "Méthode : comparer deux décimaux en étapes"
+				},
+				{
+					"templateId": "ef73bd99-89f8-453d-bd5b-0dc51afff127",
+					"modele": "Méthode : choisir le bon raisonnement pour comparer deux décimaux"
+				},
+				{
+					"templateId": "84c09fe2-aebe-4462-a9a5-123bed5b8460",
+					"modele": "Comparer deux nombres décimaux : cas 1"
+				},
+				{
+					"templateId": "da8e1068-2625-46ce-b150-e65563f2fca6",
+					"modele": "Comparer deux nombres décimaux : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "84c09fe2-aebe-4462-a9a5-123bed5b8460",
+					"modele": "Comparer deux nombres décimaux : cas 1"
+				},
+				{
+					"templateId": "da8e1068-2625-46ce-b150-e65563f2fca6",
+					"modele": "Comparer deux nombres décimaux : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Ranger une liste de nombres décimaux",
+			"group_name": "Comparer, encadrer, arrondir",
+			"entrainer": [
+				{
+					"templateId": "92db5823-66b8-4778-9c40-42f6b5eed9fe",
+					"modele": "Ranger des nombres décimaux"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "92db5823-66b8-4778-9c40-42f6b5eed9fe",
+					"modele": "Ranger des nombres décimaux"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème où il faut comparer des nombres décimaux",
+			"group_name": "Comparer, encadrer, arrondir",
+			"entrainer": [
+				{
+					"templateId": "141acd14-7465-4171-9a84-4574685a6cea",
+					"modele": "Problème : classer des sauts, des temps et des prix"
+				},
+				{
+					"templateId": "ab22dffa-dd61-45a4-9722-a6d35b7f6f1c",
+					"modele": "Comparer pour répondre à un problème : cas 1"
+				},
+				{
+					"templateId": "1bcd20bd-2726-4700-b860-f83bf3f7b3b3",
+					"modele": "Comparer pour répondre à un problème : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ab22dffa-dd61-45a4-9722-a6d35b7f6f1c",
+					"modele": "Comparer pour répondre à un problème : cas 1"
+				},
+				{
+					"templateId": "1bcd20bd-2726-4700-b860-f83bf3f7b3b3",
+					"modele": "Comparer pour répondre à un problème : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Encadrer un nombre décimal à l'unité, au dixième ou au centième",
+			"group_name": "Comparer, encadrer, arrondir",
+			"entrainer": [
+				{
+					"templateId": "030e3554-0a49-4a22-9931-bebd2a8cb227",
+					"modele": "Encadrer un nombre décimal"
+				},
+				{
+					"templateId": "57ea4876-12b1-4916-8d0a-21a378835533",
+					"modele": "Encadrer un nombre décimal au rang demandé : cas 1"
+				},
+				{
+					"templateId": "78d95e80-7882-4852-9731-21016b03641c",
+					"modele": "Encadrer un nombre décimal au rang demandé : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "57ea4876-12b1-4916-8d0a-21a378835533",
+					"modele": "Encadrer un nombre décimal au rang demandé : cas 1"
+				},
+				{
+					"templateId": "78d95e80-7882-4852-9731-21016b03641c",
+					"modele": "Encadrer un nombre décimal au rang demandé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Intercaler un nombre décimal entre deux nombres décimaux",
+			"group_name": "Comparer, encadrer, arrondir",
+			"entrainer": [
+				{
+					"templateId": "2e982062-0fc9-473f-8aa2-affaf55c567d",
+					"modele": "Intercaler un nombre décimal"
+				},
+				{
+					"templateId": "e7df72a6-2e4d-41e5-b96c-4b9b06ee9642",
+					"modele": "Méthode : intercaler un nombre entre deux décimaux"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2e982062-0fc9-473f-8aa2-affaf55c567d",
+					"modele": "Intercaler un nombre décimal"
+				}
+			]
+		},
+		{
+			"content": "Arrondir un nombre décimal à l'unité, au dixième ou au centième",
+			"group_name": "Comparer, encadrer, arrondir",
+			"entrainer": [
+				{
+					"templateId": "e75cb1a3-56f6-4498-b6bf-06e852b3252d",
+					"modele": "Arrondir un nombre décimal"
+				},
+				{
+					"templateId": "2968507d-d351-40e4-834b-de35ef08d5e4",
+					"modele": "Méthode : quel chiffre regarder pour arrondir"
+				},
+				{
+					"templateId": "e9d4fc38-dc3c-4414-9144-237ca9b5a653",
+					"modele": "Arrondir au rang demandé : cas 1"
+				},
+				{
+					"templateId": "e1cc7a02-fca0-49a9-9278-89f5a349f814",
+					"modele": "Arrondir au rang demandé : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e9d4fc38-dc3c-4414-9144-237ca9b5a653",
+					"modele": "Arrondir au rang demandé : cas 1"
+				},
+				{
+					"templateId": "e1cc7a02-fca0-49a9-9278-89f5a349f814",
+					"modele": "Arrondir au rang demandé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver un nombre décimal à partir de son arrondi",
+			"group_name": "Comparer, encadrer, arrondir",
+			"entrainer": [
+				{
+					"templateId": "617debe0-18ce-442f-b178-31a44ad93630",
+					"modele": "Retrouver un nombre à partir de son arrondi : cas 1"
+				},
+				{
+					"templateId": "40cdff75-f2c1-4eb2-885c-73f24b829019",
+					"modele": "Retrouver un nombre à partir de son arrondi : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "617debe0-18ce-442f-b178-31a44ad93630",
+					"modele": "Retrouver un nombre à partir de son arrondi : cas 1"
+				},
+				{
+					"templateId": "40cdff75-f2c1-4eb2-885c-73f24b829019",
+					"modele": "Retrouver un nombre à partir de son arrondi : cas 2"
+				}
+			]
+		}
+	]
+}
