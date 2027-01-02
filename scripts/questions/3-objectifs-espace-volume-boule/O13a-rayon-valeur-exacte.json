@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Calculer le volume d'une boule : cas 1",
+	"description": "Le rayon est donné, valeur exacte.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une boule a pour rayon ${{r}}~\\unit{cm}$ exactement.\n\nCalcule le volume de cette boule. Donne la valeur exacte, avec $\\pi$ dans la réponse.\n\nVolume $= ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3|6|9|12"
+				}
+			],
+			"conditions": [
+				"abs((4*r^3/3)-(r^3)) > 0.04",
+				"abs((4*r^3/3)-(4*r^2/3)) > 0.04",
+				"abs((4*r^3/3)-(4*r^3)) > 0.04",
+				"abs((r^3)-(4*r^2/3)) > 0.04",
+				"abs((r^3)-(4*r^3)) > 0.04",
+				"abs((4*r^2/3)-(4*r^3)) > 0.04"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*r^3/3}}\\pi",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^3}}\\pi",
+							"label": "Quatre tiers oublié",
+							"message": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						},
+						{
+							"answer": "{{eval:4*r^2/3}}\\pi",
+							"label": "Rayon au carré",
+							"message": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+						},
+						{
+							"answer": "{{eval:4*r^3}}\\pi",
+							"label": "Division par trois oubliée",
+							"message": "Tu as oublié de diviser par trois : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon.",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3=\\dfrac{4}{3}\\times\\pi\\times {{eval:r^3;d}}$$",
+					"$$\\dfrac{4\\times {{eval:r^3;d}}}{3}\\times\\pi={{eval:4*r^3/3;d}}\\pi$$"
+				]
+			},
+			"hint": "Un volume se calcule avec le rayon au cube. As-tu le rayon ou le diamètre ?"
+		},
+		{
+			"statement": "Une boule a pour rayon ${{r}}~\\unit{cm}$ exactement.\n\nCalcule le volume de cette boule. Donne la valeur exacte, avec $\\pi$ dans la réponse.\n\nVolume $= ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2|4|5|7|8|10"
+				}
+			],
+			"conditions": [
+				"abs((4*r^3/3)-(r^3)) > 0.04",
+				"abs((4*r^3/3)-(4*r^2/3)) > 0.04",
+				"abs((4*r^3/3)-(4*r^3)) > 0.04",
+				"abs((r^3)-(4*r^2/3)) > 0.04",
+				"abs((r^3)-(4*r^3)) > 0.04",
+				"abs((4*r^2/3)-(4*r^3)) > 0.04"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*r^3/3}}\\pi",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^3}}\\pi",
+							"label": "Quatre tiers oublié",
+							"message": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						},
+						{
+							"answer": "{{eval:4*r^2/3}}\\pi",
+							"label": "Rayon au carré",
+							"message": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+						},
+						{
+							"answer": "{{eval:4*r^3}}\\pi",
+							"label": "Division par trois oubliée",
+							"message": "Tu as oublié de diviser par trois : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon.",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3=\\dfrac{4}{3}\\times\\pi\\times {{eval:r^3;d}}$$",
+					"$$\\dfrac{4\\times {{eval:r^3;d}}}{3}\\times\\pi=\\dfrac{ {{eval:4*r^3;d}} }{3}\\pi$$",
+					"Cette fraction est irréductible : on la garde pour avoir la valeur exacte."
+				]
+			},
+			"hint": "Un volume se calcule avec le rayon au cube. As-tu le rayon ou le diamètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6"
+			},
+			"answers": ["288\\pi"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quatre tiers oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6"
+			},
+			"answers": ["216\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "Rayon au carré",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6"
+			},
+			"answers": ["48\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+			}
+		},
+		{
+			"description": "Division par trois oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6"
+			},
+			"answers": ["864\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par trois : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["\\frac{256}{3}\\pi"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quatre tiers oublié",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["64\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "Rayon au carré",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["\\frac{64}{3}\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+			}
+		},
+		{
+			"description": "Division par trois oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["256\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par trois : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		}
+	]
+}

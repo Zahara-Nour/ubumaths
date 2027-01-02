@@ -1,0 +1,331 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Calculer le volume d'une boule : cas 2",
+	"description": "Le diamètre est donné, résultat arrondi.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une boule a pour diamètre ${{D}}~\\unit{cm}$ exactement.\n\nCalcule le volume de cette boule, arrondi à l'unité.\n\nVolume $\\approx ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "D",
+					"expression": "5..20"
+				},
+				{
+					"name": "r",
+					"expression": "eval:D/2"
+				}
+			],
+			"conditions": [
+				"abs((4*\\pi*r^3/3)-round((4*\\pi*r^3/3))) < 0.4",
+				"abs((4*\\pi*r^3/3)-(4*\\pi*D^3/3)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(\\pi*r^3)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(4*\\pi*r^2/3)) > 1.1",
+				"abs((4*\\pi*D^3/3)-(\\pi*r^3)) > 1.1",
+				"abs((4*\\pi*D^3/3)-(4*\\pi*r^2/3)) > 1.1",
+				"abs((\\pi*r^3)-(4*\\pi*r^2/3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(4*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*D^3/3);d}}",
+							"label": "Diamètre au cube",
+							"message": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+						},
+						{
+							"answer": "{{eval:round(\\pi*r^3);d}}",
+							"label": "Quatre tiers oublié",
+							"message": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^2/3);d}}",
+							"label": "Rayon au carré",
+							"message": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
+					"Le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon.",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(4*\\pi*r^3/3);d}}$$",
+					"Le volume de la boule est d'environ ${{eval:round(4*\\pi*r^3/3);d}}~\\unit{cm^3}$ à l'unité près."
+				]
+			},
+			"hint": "Un volume se calcule avec le rayon au cube. As-tu le rayon ou le diamètre ?"
+		},
+		{
+			"statement": "Une orange ressemble à une boule de diamètre ${{D}}~\\unit{cm}$ environ.\n\nCalcule le volume de cette boule, arrondi à l'unité.\n\nVolume $\\approx ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "D",
+					"expression": "6..10"
+				},
+				{
+					"name": "r",
+					"expression": "eval:D/2"
+				}
+			],
+			"conditions": [
+				"abs((4*\\pi*r^3/3)-round((4*\\pi*r^3/3))) < 0.4",
+				"abs((4*\\pi*r^3/3)-(4*\\pi*D^3/3)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(\\pi*r^3)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(4*\\pi*r^2/3)) > 1.1",
+				"abs((4*\\pi*D^3/3)-(\\pi*r^3)) > 1.1",
+				"abs((4*\\pi*D^3/3)-(4*\\pi*r^2/3)) > 1.1",
+				"abs((\\pi*r^3)-(4*\\pi*r^2/3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(4*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*D^3/3);d}}",
+							"label": "Diamètre au cube",
+							"message": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+						},
+						{
+							"answer": "{{eval:round(\\pi*r^3);d}}",
+							"label": "Quatre tiers oublié",
+							"message": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^2/3);d}}",
+							"label": "Rayon au carré",
+							"message": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
+					"Le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon.",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(4*\\pi*r^3/3);d}}$$",
+					"Le volume de la boule est d'environ ${{eval:round(4*\\pi*r^3/3);d}}~\\unit{cm^3}$ à l'unité près."
+				]
+			},
+			"hint": "Un volume se calcule avec le rayon au cube. As-tu le rayon ou le diamètre ?"
+		},
+		{
+			"statement": "Une perle en verre est une boule de diamètre ${{D}}~\\unit{mm}$ exactement.\n\nCalcule le volume de cette boule, arrondi à l'unité.\n\nVolume $\\approx ?~\\unit{mm^3}$",
+			"variables": [
+				{
+					"name": "D",
+					"expression": "5..18"
+				},
+				{
+					"name": "r",
+					"expression": "eval:D/2"
+				}
+			],
+			"conditions": [
+				"abs((4*\\pi*r^3/3)-round((4*\\pi*r^3/3))) < 0.4",
+				"abs((4*\\pi*r^3/3)-(4*\\pi*D^3/3)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(\\pi*r^3)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(4*\\pi*r^2/3)) > 1.1",
+				"abs((4*\\pi*D^3/3)-(\\pi*r^3)) > 1.1",
+				"abs((4*\\pi*D^3/3)-(4*\\pi*r^2/3)) > 1.1",
+				"abs((\\pi*r^3)-(4*\\pi*r^2/3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(4*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*D^3/3);d}}",
+							"label": "Diamètre au cube",
+							"message": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+						},
+						{
+							"answer": "{{eval:round(\\pi*r^3);d}}",
+							"label": "Quatre tiers oublié",
+							"message": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^2/3);d}}",
+							"label": "Rayon au carré",
+							"message": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
+					"Le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon.",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(4*\\pi*r^3/3);d}}$$",
+					"Le volume de la boule est d'environ ${{eval:round(4*\\pi*r^3/3);d}}~\\unit{mm^3}$ à l'unité près."
+				]
+			},
+			"hint": "Un volume se calcule avec le rayon au cube. As-tu le rayon ou le diamètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"D": "12",
+				"r": "6"
+			},
+			"answers": ["905"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre au cube",
+			"variationIndex": 0,
+			"variables": {
+				"D": "12",
+				"r": "6"
+			},
+			"answers": ["7238"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+			}
+		},
+		{
+			"description": "Quatre tiers oublié",
+			"variationIndex": 0,
+			"variables": {
+				"D": "12",
+				"r": "6"
+			},
+			"answers": ["679"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "Rayon au carré",
+			"variationIndex": 0,
+			"variables": {
+				"D": "12",
+				"r": "6"
+			},
+			"answers": ["151"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"D": "8",
+				"r": "4"
+			},
+			"answers": ["268"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre au cube",
+			"variationIndex": 1,
+			"variables": {
+				"D": "8",
+				"r": "4"
+			},
+			"answers": ["2145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+			}
+		},
+		{
+			"description": "Quatre tiers oublié",
+			"variationIndex": 1,
+			"variables": {
+				"D": "8",
+				"r": "4"
+			},
+			"answers": ["201"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "Rayon au carré",
+			"variationIndex": 1,
+			"variables": {
+				"D": "8",
+				"r": "4"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"D": "8",
+				"r": "4"
+			},
+			"answers": ["268"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre au cube",
+			"variationIndex": 2,
+			"variables": {
+				"D": "8",
+				"r": "4"
+			},
+			"answers": ["2145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+			}
+		},
+		{
+			"description": "Quatre tiers oublié",
+			"variationIndex": 2,
+			"variables": {
+				"D": "8",
+				"r": "4"
+			},
+			"answers": ["201"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "Rayon au carré",
+			"variationIndex": 2,
+			"variables": {
+				"D": "8",
+				"r": "4"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+			}
+		}
+	]
+}
