@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 21 objectifs en 4 groupes validée le 2027-01-02. Étape 2 en cours.
-- **Prochaine action** : dès le groupe « Lire et écrire les nombres » validé, paquets de « Demi-droite graduée ».
-- **En attente de David** : la validation des paquets de « Lire et écrire les nombres ».
+- **Prochaine action** : étape 2, paquets de « Demi-droite graduée ».
+- **En attente de David** : rien.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
@@ -110,7 +110,7 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
 
 Neuf modèles neufs. `25b269de` n'a pas `6` dans ses niveaux.
 
-### Lire et écrire les nombres (proposés le 2027-01-02, pas encore validés)
+### Lire et écrire les nombres (validés par David le 2027-01-02)
 
 6. Écrire en chiffres un nombre décimal donné en lettres
    - M'entraîner : `8166ccbf`, `036e0ae5` (étapes à ranger), et les deux modèles neufs.
