@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : étape 1 validée le 2027-01-02 (19 objectifs). Étape 2 : paquets du groupe 1 proposés, pas encore validés.
-- **Prochaine action** : après la validation du groupe 1, les paquets de « Problèmes avec un reste ».
-- **En attente de David** : valider les paquets du groupe 1 (étape 2, en bas).
+- **État** : étape 1 validée le 2027-01-02 (19 objectifs). Étape 2 : groupe 1 validé (10 modèles à créer), groupe 2 proposé.
+- **Prochaine action** : après la validation du groupe 2, les paquets de « Diviser un nombre décimal ».
+- **En attente de David** : valider les paquets du groupe 2 (étape 2, en bas).
 - **Pièges** : `d6415687` et `dfb52584` (divisions décimales posées) sont des modèles de CM2, déjà dans les séries du
   chapitre ; à signaler avant de les prendre dans un paquet.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-division`, branche `feat/objectifs-6e-division`.
@@ -56,7 +56,7 @@ ordres de grandeur (chapitre « Prévoir avant de calculer ») ; fraction et quo
 
 ## Étape 2 : les paquets
 
-**Division euclidienne : proposé le 2027-01-02, NON validé.** 10 modèles à créer. Un modèle publié partagé ne se
+**Division euclidienne : validé par David le 2027-01-02.** 10 modèles à créer. Un modèle publié partagé ne se
 découpe pas : `3c9284c5` et `c04b78f8` restent entiers.
 
 1. Prévoir combien de chiffres aura le quotient
@@ -71,3 +71,23 @@ découpe pas : `3c9284c5` et `c04b78f8` restent entiers.
      O3c dire par quel nombre on divise dans 93 = (12 × 7) + 9 (par 12, pas par 7).
 4. Retrouver le nombre de départ
    - M'entraîner et Me tester, **à créer** : O4a avec les nombres seuls ; O4b dans une situation.
+
+**Problèmes avec un reste : proposé le 2027-01-02, NON validé.** 11 modèles à créer. `3f4bacc6` mêle les objectifs 5 à 9 :
+il reste dans le Bilan et n'entre dans aucun paquet.
+
+5. Groupes complets et reste
+   - M'entraîner : `c98c7039` (quelle opération), `1f76360a` (quotient, quotient + 1 ou reste), O5a, O5b.
+   - Me tester, **à créer** : O5a combien de groupes de d, et le reste ; O5b partage entre d personnes, et le reste.
+6. Combien de boîtes ou de bus pour que tout tienne
+   - M'entraîner : `1f76360a`, O6a, O6b.
+   - Me tester, **à créer**, même énoncé : O6a il reste quelque chose (quotient + 1) ; O6b la division tombe juste (quotient).
+7. Combien il manque pour un groupe de plus
+   - M'entraîner, **à créer** : O7b en trois questions (groupes, reste, ce qui manque) ; O7a.
+   - Me tester, **à créer** : O7a.
+8. Convertir une durée
+   - M'entraîner : `156e00d4`, `3e21300d`, `ebdc9d34`, `fc244fa1`.
+   - Me tester, **à créer** : O8a minutes en heures et minutes (2 à 9 h) ; O8b heures en jours, jours en semaines.
+9. Un grand nombre de répétitions
+   - M'entraîner : `c48a6695`, `b407006d` (chapitre des motifs), O9a, O9b.
+   - Me tester, **à créer** : O9a le jour dans N jours ; O9b la couleur de la N-ième perle, reste non nul ; O9c même énoncé,
+     reste nul (dernière perle du motif).
