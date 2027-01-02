@@ -9,7 +9,7 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 validée le 2027-01-02 (16 objectifs). Étape 2 en cours : les deux paquets, groupe par groupe.
-- **Prochaine action** : paquets du groupe 2 proposés ; ensuite les groupes 3 et 4.
+- **Prochaine action** : paquets du groupe 3 proposés ; ensuite le groupe 4.
 - **En attente de David** : la validation des paquets (validation 2), un groupe à la fois.
 - **Pièges** : `7bb95104` mélange les sections du pavé, du cylindre et de la boule, et sert aux séries : ne pas le découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace`.
@@ -93,7 +93,7 @@ Pas pris : `d9609e00` (carte de cours), `a8ce09fb` (vrai ou faux de cours) : ils
 `6bcb3535` et `cd756e21` mélangent plusieurs questions et servent aux séries : pas découpés. Le bloc `solide` ne place pas de point
 sur une boule : les points de O2 et de O3a sont décrits par l'énoncé.
 
-**Couper un pavé droit ou un cylindre : proposé le 2027-01-02, à valider.** 11 modèles à créer. Figure donnée, sauf O8b.
+**Couper un pavé droit ou un cylindre : validé par David le 2027-01-02.** 11 modèles à créer. Figure donnée, sauf O8b.
 
 5. Reconnaître la forme de la section d'un pavé droit ou d'un cylindre
    - M'entraîner : `7bb95104`, O5a, O5b, O5c.
@@ -115,3 +115,25 @@ sur une boule : les points de O2 et de O3a sont décrits par l'énoncé.
      arrondie au dixième.
 
 Pas pris : `9018bbe4` (carte de cours), `c727b4b7` (vrai ou faux de cours) : ils restent dans leur série.
+
+**Couper une boule : proposé le 2027-01-02, à valider.** 9 modèles à créer.
+
+9. Reconnaître la section d'une boule par un plan
+   - M'entraîner et me tester, à créer, mêmes quatre choix (un disque de même rayon que la boule, un disque plus petit, un seul point,
+     le plan ne coupe pas la boule) : O9a, le plan passe à une distance du centre plus petite que le rayon, ou par le centre ; O9b, la
+     distance est égale au rayon ou plus grande. Rayon ou diamètre donné au hasard (piège : comparer la distance au diamètre).
+10. Calculer le rayon de la section d'une boule
+    - M'entraîner : `d4ab52f9` (étapes à ranger), `cbf16d31`, `7bb95104`, O10a, O10b.
+    - Me tester, à créer : O10a, figure et rayon donnés, résultat entier (pièges : R − d, carrés ajoutés) ; O10b, sans figure, diamètre
+      de la boule donné, arrondi au dixième.
+11. Calculer la distance entre le centre d'une boule et le plan qui la coupe
+    - M'entraîner : `cbf16d31`, `48e489f0`, O11a, O11b.
+    - Me tester, à créer : O11a, figure et rayons donnés, résultat entier ; O11b, sans figure, diamètre de la section donné, arrondie au
+      dixième.
+12. Résoudre un problème avec la section d'une boule
+    - M'entraîner : `5f965c4c` (bol), `e3cd2a18` (parallèle terrestre), O12a, O12b, O12c.
+    - Me tester, à créer, une seule réponse, la dernière : O12a, hauteur d'eau dans un bol dont on connaît le rayon de la surface
+      (piège : donner la distance au centre) ; O12b, aire d'une tranche coupée dans une boule ; O12c, rayon d'un bocal sphérique dont
+      on connaît l'ouverture (piège : carrés soustraits).
+
+Pas pris : `2db8bbd2` (carte de cours), `1ab02b1e` (vrai ou faux de cours) : ils restent dans leur série.
