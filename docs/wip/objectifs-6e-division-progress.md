@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : étape 1 validée le 2027-01-02 (19 objectifs). Étape 2 : groupe 1 validé (10 modèles à créer), groupe 2 proposé.
-- **Prochaine action** : après la validation du groupe 2, les paquets de « Diviser un nombre décimal ».
-- **En attente de David** : valider les paquets du groupe 2 (étape 2, en bas).
+- **État** : étape 1 validée le 2027-01-02 (19 objectifs). Étape 2 : groupes 1 et 2 validés (21 modèles à créer), groupe 3 proposé.
+- **Prochaine action** : après la validation du groupe 3, les paquets de « Problèmes avec des nombres décimaux ».
+- **En attente de David** : valider les paquets du groupe 3 (étape 2, en bas).
 - **Pièges** : `d6415687` et `dfb52584` (divisions décimales posées) sont des modèles de CM2, déjà dans les séries du
   chapitre ; à signaler avant de les prendre dans un paquet.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-division`, branche `feat/objectifs-6e-division`.
@@ -72,7 +72,7 @@ découpe pas : `3c9284c5` et `c04b78f8` restent entiers.
 4. Retrouver le nombre de départ
    - M'entraîner et Me tester, **à créer** : O4a avec les nombres seuls ; O4b dans une situation.
 
-**Problèmes avec un reste : proposé le 2027-01-02, NON validé.** 11 modèles à créer. `3f4bacc6` mêle les objectifs 5 à 9 :
+**Problèmes avec un reste : validé par David le 2027-01-02.** 11 modèles à créer. `3f4bacc6` mêle les objectifs 5 à 9 :
 il reste dans le Bilan et n'entre dans aucun paquet.
 
 5. Groupes complets et reste
@@ -91,3 +91,21 @@ il reste dans le Bilan et n'entre dans aucun paquet.
    - M'entraîner : `c48a6695`, `b407006d` (chapitre des motifs), O9a, O9b.
    - Me tester, **à créer** : O9a le jour dans N jours ; O9b la couleur de la N-ième perle, reste non nul ; O9c même énoncé,
      reste nul (dernière perle du motif).
+
+**Diviser un nombre décimal : proposé le 2027-01-02, NON validé.** 11 modèles à créer. `26aceb03` mêle les objectifs 11 à
+13 : il reste dans le Bilan et n'entre dans aucun paquet. `dfb52584` et `d6415687` sont des modèles de CM2, pris
+seulement dans « M'entraîner » (à accepter par David).
+
+10. Diviser de tête
+    - M'entraîner : `7f0fbff0` (2,4 ÷ 6), O10a, O10b.
+    - Me tester : `7f0fbff0` ; **à créer** : O10a 12,6 ÷ 3 (partie entière non nulle) ; O10b 0,24 ÷ 6 (centièmes).
+11. Diviser un nombre entier en continuant après la virgule
+    - M'entraîner : `37e0a7f4`, `dfb52584` (CM2), O11a.
+    - Me tester, **à créer** : O11a 27 ÷ 4 ; O11b dividende plus petit que le diviseur, 3 ÷ 8.
+12. Diviser un nombre décimal par un nombre entier inférieur à 10
+    - M'entraîner : `33ea5b73`, `65422e1d`, `d6415687` (CM2), O12a.
+    - Me tester, **à créer** : O12a 17,22 ÷ 7 ; O12b un zéro au quotient, 6,12 ÷ 6 ; O12c des zéros à ajouter, 7,3 ÷ 4.
+13. Valeur arrondie d'un quotient qui ne tombe pas juste
+    - M'entraîner et Me tester, **à créer**, même énoncé : O13a arrondi au-dessus ; O13b arrondi en dessous.
+14. Le nombre qui manque dans une division
+    - M'entraîner et Me tester, **à créer** : O14a … ÷ 4 = 2,5 ; O14b 10 ÷ … = 2,5.
