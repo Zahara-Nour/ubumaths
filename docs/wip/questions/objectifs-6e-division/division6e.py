@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g4.py (objectifs du chapitre de la division, 6e).
 
-Paquets validés : docs/wip/objectifs-6e-division-progress.md, étape 2. Les valeurs des specs sont tirées ici
+Paquets validés : docs/archive/wip/objectifs-6e-division-progress.md, étape 2. Les valeurs des specs sont tirées ici
 (graine fixe) : chaque variation dit aussi sa part de tirages valides, au moins 10 %.
 """
 import importlib.util

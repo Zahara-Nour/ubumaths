@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 65 faits
+status: 111 chapitres, 66 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -125,7 +125,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `6e-nombres-decimaux`               | 6      | Écrire plus précis que l'unité : les nombres décimaux                                              | fait (#5009, 2027-01-02)                              | `6-nombres-decimaux` · `43097a09`                     |
 | `6e-operations-sur-les-decimaux`    | 6      | Prévoir avant de calculer : opérations sur les décimaux                                            | objectifs-6e-operations-sur-les-decimaux (2027-01-02) | `6-operations-sur-les-decimaux` · `e4e551f6`          |
 | `6e-cercle`                         | 6      | Tracer à distance égale : le cercle                                                                | objectifs-6e-cercle (2027-01-02)                      | `6-cercle` · `8f1859d2`                               |
-| `6e-division`                       | 6      | Faire des parts égales : la division                                                               | objectifs-6e-division (2027-01-02)                    | `6-division` · `b4817adc`                             |
+| `6e-division`                       | 6      | Faire des parts égales : la division                                                               | fait (#5010, 2027-01-02)                              | `6-division` · `b4817adc`                             |
 | `6e-fractions`                      | 6      | Mesurer ce qui ne tombe pas juste : les fractions                                                  |                                                       | `6-fractions` · `7ee146b4`                            |
 | `6e-angles`                         | 6      | Mesurer une ouverture : les angles                                                                 |                                                       | `6-angles` · `8a3f30d6`                               |
 | `6e-proportionnalite`               | 6      | Passer d'une quantité à l'autre : la proportionnalité                                              |                                                       | `6-proportionnalite` · `11034122`                     |

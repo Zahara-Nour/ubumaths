@@ -199,6 +199,10 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   fixture et le nom écrit dedans, rejouer le test.
 - `pr:merger` peut finir sans merger (coupure réseau, « Rien n'est mergé ») : lire l'état `MERGED` avant d'écrire la suite au journal
   sur `main`, sinon conflit avec la PR.
+- « : » juste après une formule : même avec une espace insécable, il passe seul à la ligne sur téléphone ; finir par un point
+  et commencer une phrase. Point seul après une case suivie d'une unité : écrire l'unité en lettres.
+- Division posée : `essai-du-lot.ts` sait la jouer. Sur téléphone, sa grille défile à droite dès 4 chiffres ou des décimales :
+  comportement du site, pas un défaut du modèle.
 - Programme en blocs à assembler : `essai-du-lot.ts` ne sait pas le jouer ; le demander à David à la relecture.
 - Image d'un point ou d'une figure à construire : `docs/wip/questions/objectifs-3e-vecteurs/essai-translation.ts` ; `essai-du-lot.ts` joue le point
   seul et la flèche à tracer depuis un point imposé.
