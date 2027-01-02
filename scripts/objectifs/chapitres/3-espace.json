@@ -1,0 +1,559 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Couper un solide : la sphère et les sections",
+		"id": "6bb6a024-982b-4a1d-9e96-0790bbdb29e3"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "5b7d276b-78b0-444c-869d-0b49446f6b1f",
+			"titre": "3e · Sphère et boule · Applications"
+		},
+		{
+			"id": "a8a71209-56f1-49f9-ba08-3ca8d2d7aec5",
+			"titre": "3e · Sections du pavé et du cylindre · Applications"
+		},
+		{
+			"id": "262d0a8e-7c6a-4d04-bfc0-9e5d465067de",
+			"titre": "3e · Section d'une boule · Applications"
+		},
+		{
+			"id": "ece1bf3d-c9a4-46f1-882b-a2a24e60eb67",
+			"titre": "3e · Section d'une boule · Problèmes"
+		},
+		{
+			"id": "7e1b88f9-5e92-4a74-98a6-e7018294e858",
+			"titre": "3e · Volume d'une boule · Applications"
+		},
+		{
+			"id": "4bd117df-d278-44c1-975b-e5164ff7fa8b",
+			"titre": "3e · Volume d'une boule · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Distinguer une sphère d'une boule",
+			"group_name": "Reconnaître une sphère et une boule",
+			"entrainer": [
+				{
+					"templateId": "b4a96839-bf8a-47bd-b9ba-eea45b7aff7d",
+					"modele": "Distinguer une sphère d'une boule : cas 1"
+				},
+				{
+					"templateId": "ad3dd3be-7297-4444-b865-389dbf811f20",
+					"modele": "Distinguer une sphère d'une boule : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b4a96839-bf8a-47bd-b9ba-eea45b7aff7d",
+					"modele": "Distinguer une sphère d'une boule : cas 1"
+				},
+				{
+					"templateId": "ad3dd3be-7297-4444-b865-389dbf811f20",
+					"modele": "Distinguer une sphère d'une boule : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point est sur une sphère, à l'intérieur ou à l'extérieur",
+			"group_name": "Reconnaître une sphère et une boule",
+			"entrainer": [
+				{
+					"templateId": "6bcb3535-6632-4659-9a83-23a740b8e685",
+					"modele": "Boule ou sphère ?"
+				},
+				{
+					"templateId": "d0ddc1d0-bb44-48b2-bea2-057b586caa71",
+					"modele": "Situer un point par rapport à une sphère : cas 1"
+				},
+				{
+					"templateId": "ed194951-55d2-4e32-9af2-e35fe809695a",
+					"modele": "Situer un point par rapport à une sphère : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d0ddc1d0-bb44-48b2-bea2-057b586caa71",
+					"modele": "Situer un point par rapport à une sphère : cas 1"
+				},
+				{
+					"templateId": "ed194951-55d2-4e32-9af2-e35fe809695a",
+					"modele": "Situer un point par rapport à une sphère : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître un rayon, un diamètre et un grand cercle d'une sphère",
+			"group_name": "Reconnaître une sphère et une boule",
+			"entrainer": [
+				{
+					"templateId": "cd756e21-af71-4922-8106-8387658a45e1",
+					"modele": "Grands cercles et diamètre d'une sphère"
+				},
+				{
+					"templateId": "ac55f074-888e-4a1f-8a06-fc60fa1b75f0",
+					"modele": "Reconnaître un rayon, un diamètre et un grand cercle : cas 1"
+				},
+				{
+					"templateId": "2db9b7a3-7f7f-462d-9449-013fac00cc83",
+					"modele": "Reconnaître un rayon, un diamètre et un grand cercle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ac55f074-888e-4a1f-8a06-fc60fa1b75f0",
+					"modele": "Reconnaître un rayon, un diamètre et un grand cercle : cas 1"
+				},
+				{
+					"templateId": "2db9b7a3-7f7f-462d-9449-013fac00cc83",
+					"modele": "Reconnaître un rayon, un diamètre et un grand cercle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la longueur d'un grand cercle",
+			"group_name": "Reconnaître une sphère et une boule",
+			"entrainer": [
+				{
+					"templateId": "3d996f57-461a-42bf-9028-2c60bccd62fb",
+					"modele": "Longueur d'un grand cercle"
+				},
+				{
+					"templateId": "39a7cc6f-f6eb-4f8d-8b47-ee3efa58080d",
+					"modele": "Calculer la longueur d'un grand cercle : cas 1"
+				},
+				{
+					"templateId": "fb111ab0-91e1-4928-b1e3-36e33b95a843",
+					"modele": "Calculer la longueur d'un grand cercle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "39a7cc6f-f6eb-4f8d-8b47-ee3efa58080d",
+					"modele": "Calculer la longueur d'un grand cercle : cas 1"
+				},
+				{
+					"templateId": "fb111ab0-91e1-4928-b1e3-36e33b95a843",
+					"modele": "Calculer la longueur d'un grand cercle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la forme de la section d'un pavé droit ou d'un cylindre",
+			"group_name": "Couper un pavé droit ou un cylindre",
+			"entrainer": [
+				{
+					"templateId": "7bb95104-9256-4bdb-a481-bdd2aae66a67",
+					"modele": "Sections de solides"
+				},
+				{
+					"templateId": "f61d471f-f0cf-42a0-afc4-0407283c2db4",
+					"modele": "Reconnaître la forme d'une section de pavé ou de cylindre : cas 1"
+				},
+				{
+					"templateId": "9e533093-1b7b-4cc9-949e-89b9438bacbf",
+					"modele": "Reconnaître la forme d'une section de pavé ou de cylindre : cas 2"
+				},
+				{
+					"templateId": "e542797c-2f86-46a3-beb7-bac54d3c9fd6",
+					"modele": "Reconnaître la forme d'une section de pavé ou de cylindre : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f61d471f-f0cf-42a0-afc4-0407283c2db4",
+					"modele": "Reconnaître la forme d'une section de pavé ou de cylindre : cas 1"
+				},
+				{
+					"templateId": "9e533093-1b7b-4cc9-949e-89b9438bacbf",
+					"modele": "Reconnaître la forme d'une section de pavé ou de cylindre : cas 2"
+				},
+				{
+					"templateId": "e542797c-2f86-46a3-beb7-bac54d3c9fd6",
+					"modele": "Reconnaître la forme d'une section de pavé ou de cylindre : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Donner les dimensions de la section d'un pavé droit ou d'un cylindre",
+			"group_name": "Couper un pavé droit ou un cylindre",
+			"entrainer": [
+				{
+					"templateId": "7bb95104-9256-4bdb-a481-bdd2aae66a67",
+					"modele": "Sections de solides"
+				},
+				{
+					"templateId": "6bffab1b-6107-4593-b15f-d3011c28276b",
+					"modele": "Méthode : dimensions d'une section de pavé ou de cylindre"
+				},
+				{
+					"templateId": "6ce993d9-ffc4-4de4-bdfb-3e183796d560",
+					"modele": "Donner les dimensions d'une section de pavé ou de cylindre : cas 1"
+				},
+				{
+					"templateId": "8a55942f-8bdb-48bd-b799-07463360e98a",
+					"modele": "Donner les dimensions d'une section de pavé ou de cylindre : cas 2"
+				},
+				{
+					"templateId": "5044fab1-693e-42b4-a9a1-0892c02c23cd",
+					"modele": "Donner les dimensions d'une section de pavé ou de cylindre : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6ce993d9-ffc4-4de4-bdfb-3e183796d560",
+					"modele": "Donner les dimensions d'une section de pavé ou de cylindre : cas 1"
+				},
+				{
+					"templateId": "8a55942f-8bdb-48bd-b799-07463360e98a",
+					"modele": "Donner les dimensions d'une section de pavé ou de cylindre : cas 2"
+				},
+				{
+					"templateId": "5044fab1-693e-42b4-a9a1-0892c02c23cd",
+					"modele": "Donner les dimensions d'une section de pavé ou de cylindre : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'aire d'une section",
+			"group_name": "Couper un pavé droit ou un cylindre",
+			"entrainer": [
+				{
+					"templateId": "56ea5a2b-390d-4203-9fc8-209c266ea8ae",
+					"modele": "Aire de la section d'un pavé"
+				},
+				{
+					"templateId": "e022ca5c-fdf3-468d-b683-26ff67227b94",
+					"modele": "Calculer l'aire d'une section de pavé ou de cylindre : cas 1"
+				},
+				{
+					"templateId": "fa92744d-5d74-44f8-a6a0-2fa752718ed1",
+					"modele": "Calculer l'aire d'une section de pavé ou de cylindre : cas 2"
+				},
+				{
+					"templateId": "ff6de5c9-9cd7-465f-83e1-da66eca9f6d4",
+					"modele": "Calculer l'aire d'une section de pavé ou de cylindre : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e022ca5c-fdf3-468d-b683-26ff67227b94",
+					"modele": "Calculer l'aire d'une section de pavé ou de cylindre : cas 1"
+				},
+				{
+					"templateId": "fa92744d-5d74-44f8-a6a0-2fa752718ed1",
+					"modele": "Calculer l'aire d'une section de pavé ou de cylindre : cas 2"
+				},
+				{
+					"templateId": "ff6de5c9-9cd7-465f-83e1-da66eca9f6d4",
+					"modele": "Calculer l'aire d'une section de pavé ou de cylindre : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la largeur de la section d'un cylindre coupé parallèlement à son axe",
+			"group_name": "Couper un pavé droit ou un cylindre",
+			"entrainer": [
+				{
+					"templateId": "6bffab1b-6107-4593-b15f-d3011c28276b",
+					"modele": "Méthode : dimensions d'une section de pavé ou de cylindre"
+				},
+				{
+					"templateId": "33d2af21-b9ce-4b0c-bd6b-de0328f81e28",
+					"modele": "Largeur de la section d'un cylindre parallèle à son axe"
+				},
+				{
+					"templateId": "f122dc0b-03b3-4849-bfe1-5c7374bd1f7c",
+					"modele": "Calculer la largeur d'une section parallèle à l'axe d'un cylindre : cas 1"
+				},
+				{
+					"templateId": "ebf511d6-1875-4ff4-a983-0ee91bce244f",
+					"modele": "Calculer la largeur d'une section parallèle à l'axe d'un cylindre : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f122dc0b-03b3-4849-bfe1-5c7374bd1f7c",
+					"modele": "Calculer la largeur d'une section parallèle à l'axe d'un cylindre : cas 1"
+				},
+				{
+					"templateId": "ebf511d6-1875-4ff4-a983-0ee91bce244f",
+					"modele": "Calculer la largeur d'une section parallèle à l'axe d'un cylindre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la section d'une boule par un plan",
+			"group_name": "Couper une boule",
+			"entrainer": [
+				{
+					"templateId": "3fea6e43-bf02-4746-844e-a571de3a7553",
+					"modele": "Reconnaître la section d'une boule par un plan : cas 1"
+				},
+				{
+					"templateId": "8774e224-8314-4be6-81ea-587e77447f12",
+					"modele": "Reconnaître la section d'une boule par un plan : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3fea6e43-bf02-4746-844e-a571de3a7553",
+					"modele": "Reconnaître la section d'une boule par un plan : cas 1"
+				},
+				{
+					"templateId": "8774e224-8314-4be6-81ea-587e77447f12",
+					"modele": "Reconnaître la section d'une boule par un plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer le rayon de la section d'une boule",
+			"group_name": "Couper une boule",
+			"entrainer": [
+				{
+					"templateId": "d4ab52f9-7291-4433-93b0-842dfbba45ff",
+					"modele": "Méthode : les étapes pour le rayon d'une section de boule"
+				},
+				{
+					"templateId": "cbf16d31-6d64-4750-8e72-1918ec82fc6c",
+					"modele": "Méthode : le triangle rectangle d'une section de boule"
+				},
+				{
+					"templateId": "7bb95104-9256-4bdb-a481-bdd2aae66a67",
+					"modele": "Sections de solides"
+				},
+				{
+					"templateId": "047dafff-883f-4b1a-b5f6-9f150bc1313f",
+					"modele": "Calculer le rayon de la section d'une boule : cas 1"
+				},
+				{
+					"templateId": "2644cedc-5344-4204-9232-34d1fae34ecb",
+					"modele": "Calculer le rayon de la section d'une boule : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "047dafff-883f-4b1a-b5f6-9f150bc1313f",
+					"modele": "Calculer le rayon de la section d'une boule : cas 1"
+				},
+				{
+					"templateId": "2644cedc-5344-4204-9232-34d1fae34ecb",
+					"modele": "Calculer le rayon de la section d'une boule : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la distance entre le centre d'une boule et le plan qui la coupe",
+			"group_name": "Couper une boule",
+			"entrainer": [
+				{
+					"templateId": "cbf16d31-6d64-4750-8e72-1918ec82fc6c",
+					"modele": "Méthode : le triangle rectangle d'une section de boule"
+				},
+				{
+					"templateId": "48e489f0-3f06-4ea5-8517-fd9b2c79d403",
+					"modele": "Distance du centre au plan d'une section de boule"
+				},
+				{
+					"templateId": "739ceffb-1b92-45e8-b0c6-28dc7008d3ae",
+					"modele": "Calculer la distance du centre d'une boule au plan de coupe : cas 1"
+				},
+				{
+					"templateId": "fd6a8c8c-43f1-4ef4-8337-a96668474bcb",
+					"modele": "Calculer la distance du centre d'une boule au plan de coupe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "739ceffb-1b92-45e8-b0c6-28dc7008d3ae",
+					"modele": "Calculer la distance du centre d'une boule au plan de coupe : cas 1"
+				},
+				{
+					"templateId": "fd6a8c8c-43f1-4ef4-8337-a96668474bcb",
+					"modele": "Calculer la distance du centre d'une boule au plan de coupe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème avec la section d'une boule",
+			"group_name": "Couper une boule",
+			"entrainer": [
+				{
+					"templateId": "5f965c4c-613b-4dfb-9996-55ddd19f68b1",
+					"modele": "Problème : la surface de l'eau dans un bol"
+				},
+				{
+					"templateId": "e3cd2a18-23dd-4f5b-8286-094a9de9268c",
+					"modele": "Problème : le rayon d'un parallèle terrestre"
+				},
+				{
+					"templateId": "f356d796-918a-444e-912c-61481f005eb9",
+					"modele": "Résoudre un problème avec la section d'une boule : cas 1"
+				},
+				{
+					"templateId": "9feab091-9413-488e-8dbb-50eea4041267",
+					"modele": "Résoudre un problème avec la section d'une boule : cas 2"
+				},
+				{
+					"templateId": "2e019a12-6efb-469f-ac12-2a2449c7a770",
+					"modele": "Résoudre un problème avec la section d'une boule : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f356d796-918a-444e-912c-61481f005eb9",
+					"modele": "Résoudre un problème avec la section d'une boule : cas 1"
+				},
+				{
+					"templateId": "9feab091-9413-488e-8dbb-50eea4041267",
+					"modele": "Résoudre un problème avec la section d'une boule : cas 2"
+				},
+				{
+					"templateId": "2e019a12-6efb-469f-ac12-2a2449c7a770",
+					"modele": "Résoudre un problème avec la section d'une boule : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer le volume d'une boule",
+			"group_name": "Calculer le volume d'une boule",
+			"entrainer": [
+				{
+					"templateId": "bc10dc8d-fe4d-4fab-873e-98168d50f1ed",
+					"modele": "Méthode : avant et après la formule du volume d'une boule"
+				},
+				{
+					"templateId": "87f79961-03c8-44af-98b5-438165d2f689",
+					"modele": "Volume d'une boule"
+				},
+				{
+					"templateId": "69554fb8-97ad-4797-8efa-14fa9c39c764",
+					"modele": "Calculer le volume d'une boule : cas 1"
+				},
+				{
+					"templateId": "d739b3bd-f587-4390-b234-e479193061c0",
+					"modele": "Calculer le volume d'une boule : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "69554fb8-97ad-4797-8efa-14fa9c39c764",
+					"modele": "Calculer le volume d'une boule : cas 1"
+				},
+				{
+					"templateId": "d739b3bd-f587-4390-b234-e479193061c0",
+					"modele": "Calculer le volume d'une boule : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer le volume d'une demi-boule ou d'un solide qui en contient une",
+			"group_name": "Calculer le volume d'une boule",
+			"entrainer": [
+				{
+					"templateId": "bc10dc8d-fe4d-4fab-873e-98168d50f1ed",
+					"modele": "Méthode : avant et après la formule du volume d'une boule"
+				},
+				{
+					"templateId": "87f79961-03c8-44af-98b5-438165d2f689",
+					"modele": "Volume d'une boule"
+				},
+				{
+					"templateId": "2e790fa0-0a0e-472a-b20f-4abde9fa30d7",
+					"modele": "Calculer un volume avec une demi-boule : cas 1"
+				},
+				{
+					"templateId": "818f0065-018d-4f6f-8bec-f15d1137e28d",
+					"modele": "Calculer un volume avec une demi-boule : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2e790fa0-0a0e-472a-b20f-4abde9fa30d7",
+					"modele": "Calculer un volume avec une demi-boule : cas 1"
+				},
+				{
+					"templateId": "818f0065-018d-4f6f-8bec-f15d1137e28d",
+					"modele": "Calculer un volume avec une demi-boule : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer un volume de boule en litres",
+			"group_name": "Calculer le volume d'une boule",
+			"entrainer": [
+				{
+					"templateId": "bc10dc8d-fe4d-4fab-873e-98168d50f1ed",
+					"modele": "Méthode : avant et après la formule du volume d'une boule"
+				},
+				{
+					"templateId": "936f5f36-fbf9-440e-be47-c38895b8ea88",
+					"modele": "Volume d'une boule en litres ou en cm³"
+				},
+				{
+					"templateId": "79a2058b-6928-42f0-a0a2-d94e51541e68",
+					"modele": "Calculer un volume de boule en litres : cas 1"
+				},
+				{
+					"templateId": "b41de445-793b-4190-9027-cbad0067b62e",
+					"modele": "Calculer un volume de boule en litres : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "79a2058b-6928-42f0-a0a2-d94e51541e68",
+					"modele": "Calculer un volume de boule en litres : cas 1"
+				},
+				{
+					"templateId": "b41de445-793b-4190-9027-cbad0067b62e",
+					"modele": "Calculer un volume de boule en litres : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème avec le volume d'une boule",
+			"group_name": "Calculer le volume d'une boule",
+			"entrainer": [
+				{
+					"templateId": "85da741b-9366-47db-a680-7363af94424d",
+					"modele": "Problème : combien de boules de glace ?"
+				},
+				{
+					"templateId": "3a22f8b7-639d-423c-b8f7-34857c11eb12",
+					"modele": "Problème : l'eau monte dans le verre"
+				},
+				{
+					"templateId": "87f79961-03c8-44af-98b5-438165d2f689",
+					"modele": "Volume d'une boule"
+				},
+				{
+					"templateId": "724cfb15-fca2-44af-bffa-ee8ab6bcaa80",
+					"modele": "Résoudre un problème avec le volume d'une boule : cas 1"
+				},
+				{
+					"templateId": "343909c7-e9d2-4d3b-9a93-5e0a6a935a8e",
+					"modele": "Résoudre un problème avec le volume d'une boule : cas 2"
+				},
+				{
+					"templateId": "0c3cd658-6fd5-4984-9d66-aeff0cfb5e8a",
+					"modele": "Résoudre un problème avec le volume d'une boule : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "724cfb15-fca2-44af-bffa-ee8ab6bcaa80",
+					"modele": "Résoudre un problème avec le volume d'une boule : cas 1"
+				},
+				{
+					"templateId": "343909c7-e9d2-4d3b-9a93-5e0a6a935a8e",
+					"modele": "Résoudre un problème avec le volume d'une boule : cas 2"
+				},
+				{
+					"templateId": "0c3cd658-6fd5-4984-9d66-aeff0cfb5e8a",
+					"modele": "Résoudre un problème avec le volume d'une boule : cas 3"
+				}
+			]
+		}
+	]
+}

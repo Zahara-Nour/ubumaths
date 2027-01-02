@@ -8,17 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées le 2027-01-02. Étape 3 : les 37 modèles sont en prod, en brouillon, rangés (PR #5008,
-  migration `20270102103141` appliquée et contrôlée le 2027-01-02).
-- **Prochaine action** : après la relecture, corrections éventuelles, simulation de `publier-lot.ts` sur les 4 dossiers, puis étape 4
-  (fichier des objectifs).
-- **En attente de David** : relire les 37 modèles (validation 3), puis les publier :
-  - propriétés (8) : `https://www.chiph.re/dev/modeles?noeud=3~ae67e98f-5588-45e0-a23e-cd6eece43dc8&statut=draft`
-  - sections planes (20) : `https://www.chiph.re/dev/modeles?noeud=3~79a5ec75-b67e-4787-87e1-d76e9facf094&statut=draft`
-  - boule (9) : `https://www.chiph.re/dev/modeles?noeud=3~17e866a3-f184-4d42-99f1-b928fda1129d&statut=draft`
-- **À dire à la relecture** : deux choix reformulés, « une ellipse aplatie » et « un parallélogramme sans angle droit ».
+- **État** : étapes 1 à 3 validées (relecture des 37 modèles par David le 2027-01-02, telle quelle). Étape 4 : fichier
+  `scripts/objectifs/chapitres/3-espace.json` écrit (16 objectifs, 54 modèles, section « Les exercices »).
+- **Prochaine action** : modèles publiés → simulation de `creer-objectifs-chapitre.ts` sans refus (avant, les 37 refus « pas
+  publié » sont normaux), David écrit les objectifs, contrôle en base, puis étape 5.
+- **En attente de David** : publier les 37 modèles (`publier-lot.ts --publier` sur les 4 dossiers, simulation verte) ; puis écrire
+  les objectifs ; puis l'accord pour retirer les 6 séries en double (4 « Applications », 2 « Problèmes »).
 - **Pièges** : `7bb95104` mélange les sections du pavé, du cylindre et de la boule, et sert aux séries : ne pas le découper.
-- **Worktree** : aucun (retiré au merge de #5008) ; en rouvrir un depuis `origin/main` pour la suite.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace-fichier`, retiré au merge.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit : trigonométrie, `docs/archive/wip/objectifs-3e-trigonometrie-progress.md`.
 
