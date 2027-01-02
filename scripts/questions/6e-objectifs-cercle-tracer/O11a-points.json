@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Retrouver la description d'un cercle déjà tracé : cas 1",
+	"description": "Cercle décrit par son centre et un point, ou par un diamètre.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```figure\nfenetre: -4.3 ; 4.3 ; -4 ; 4\ndescription: Un cercle de centre A qui passe par B et par C ; le segment AB est tracé.\n---\nA = point(0, 0, etiquette=\"bas\")\ncercle(A, rayon=3, couleur=\"bleu\", epaisseur=2)\nB = point(2.819, 1.026, etiquette=\"aucune\")\ntexte(3.336, 1.214, \"B\")\nC = point(-1.928, 2.298, etiquette=\"aucune\")\ntexte(-2.282, 2.719, \"C\")\nsegment(A, B)\n```\n\nCoche **toutes** les phrases qui décrivent ce cercle.\n\n```choix\nplusieurs: oui\n- le cercle de centre $A$ qui passe par $B$\n- le cercle de centre $A$ qui passe par $C$\n- le cercle de centre $B$ qui passe par $A$\n- le cercle de diamètre $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Centre mal placé",
+							"message": "Regarde où est le centre du cercle : c'est là qu'on pique le compas."
+						},
+						{
+							"answer": "3",
+							"label": "Diamètre mal choisi",
+							"message": "Un diamètre joint deux points du cercle en passant par son centre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre du cercle est $A$.",
+					"Le cercle passe par $B$ et par $C$. Le segment $[AB]$ est un rayon, pas un diamètre."
+				]
+			},
+			"hint": "Où est le centre de ce cercle ? Par quels points passe-t-il ?"
+		},
+		{
+			"statement": "Le point $I$ est le milieu du segment $[AB]$.\n\n```figure\nfenetre: -4.3 ; 4.3 ; -4 ; 4\ndescription: Un cercle de centre I ; le segment AB passe par I, le point C est sur le cercle.\n---\nI = point(0, 0, etiquette=\"bas\")\ncercle(I, rayon=3, couleur=\"bleu\", epaisseur=2)\nA = point(-2.819, -1.026, etiquette=\"aucune\")\ntexte(-3.336, -1.214, \"A\")\nB = point(2.819, 1.026, etiquette=\"aucune\")\ntexte(3.336, 1.214, \"B\")\nC = point(-1.026, 2.819, etiquette=\"aucune\")\ntexte(-1.214, 3.336, \"C\")\nsegment(A, B)\n```\n\nCoche **toutes** les phrases qui décrivent ce cercle.\n\n```choix\nplusieurs: oui\n- le cercle de diamètre $[AB]$\n- le cercle de centre $I$ qui passe par $C$\n- le cercle de centre $A$ qui passe par $B$\n- le cercle de diamètre $[IB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Centre mal placé",
+							"message": "Regarde où est le centre du cercle : c'est là qu'on pique le compas."
+						},
+						{
+							"answer": "3",
+							"label": "Diamètre mal choisi",
+							"message": "Un diamètre joint deux points du cercle en passant par son centre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le segment $[AB]$ joint deux points du cercle en passant par son centre $I$ : c'est un diamètre.",
+					"Le cercle a pour centre $I$ et il passe par $A$, par $B$ et par $C$."
+				]
+			},
+			"hint": "Où est le centre de ce cercle ? Par quels points passe-t-il ?"
+		},
+		{
+			"statement": "```figure\nfenetre: -4.3 ; 4.3 ; -4 ; 4\ndescription: Un cercle de centre O ; le segment EF passe par O, le segment EG non.\n---\nO = point(0, 0, etiquette=\"bas-droite\")\ncercle(O, rayon=3, couleur=\"bleu\", epaisseur=2)\nE = point(-2.819, 1.026, etiquette=\"aucune\")\ntexte(-3.336, 1.214, \"E\")\nF = point(2.819, -1.026, etiquette=\"aucune\")\ntexte(3.336, -1.214, \"F\")\nG = point(1.5, 2.598, etiquette=\"aucune\")\ntexte(1.775, 3.074, \"G\")\nsegment(E, F)\nsegment(E, G)\n```\n\nCoche **toutes** les phrases qui décrivent ce cercle.\n\n```choix\nplusieurs: oui\n- le cercle de diamètre $[EF]$\n- le cercle de centre $O$ qui passe par $G$\n- le cercle de diamètre $[EG]$\n- le cercle de centre $E$ qui passe par $F$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Diamètre mal choisi",
+							"message": "Un diamètre joint deux points du cercle en passant par son centre."
+						},
+						{
+							"answer": "3",
+							"label": "Centre mal placé",
+							"message": "Regarde où est le centre du cercle : c'est là qu'on pique le compas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le segment $[EF]$ passe par le centre $O$ : c'est un diamètre. Le segment $[EG]$ est une corde qui ne passe pas par $O$.",
+					"Le cercle a pour centre $O$ et il passe par $G$."
+				]
+			},
+			"hint": "Où est le centre de ce cercle ? Par quels points passe-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Centre mal placé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où est le centre du cercle : c'est là qu'on pique le compas."
+			}
+		},
+		{
+			"description": "Diamètre mal choisi",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diamètre joint deux points du cercle en passant par son centre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Centre mal placé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où est le centre du cercle : c'est là qu'on pique le compas."
+			}
+		},
+		{
+			"description": "Diamètre mal choisi",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diamètre joint deux points du cercle en passant par son centre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre mal choisi",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diamètre joint deux points du cercle en passant par son centre."
+			}
+		},
+		{
+			"description": "Centre mal placé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où est le centre du cercle : c'est là qu'on pique le compas."
+			}
+		}
+	]
+}

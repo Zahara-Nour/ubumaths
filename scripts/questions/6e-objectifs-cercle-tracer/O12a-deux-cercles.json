@@ -1,0 +1,135 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Suivre un programme de construction avec plusieurs cercles : cas 1",
+	"description": "Un segment et deux cercles, de rayon ou de diamètre donné, ou passant par un point.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Suis ce programme de construction.\n\n1. Trace le segment $[AB]$ de ${{n}}~\\unit{cm}$.\n2. Trace le cercle de centre $A$ et de rayon ${{r}}~\\unit{cm}$.\n3. Trace le cercle de centre $B$ qui passe par $A$.\n\n```figure-a-completer\nfenetre: -4 ; 18 ; -2 ; 14\noutils: segment, regle, compas\nverifier: segment AB = {{n}} cm\nverifier: cercle c1 = cercle(A, rayon={{r}} cm)\nverifier: cercle c2 = cercle(B, passant=A)\n---\nA = point(4, 6, etiquette=\"bas\")\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..7"
+				},
+				{
+					"name": "r",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On trace $[AB]$ à la règle graduée, le zéro posé sur $A$.",
+					"Premier cercle : compas piqué en $A$, ouvert de ${{r}}~\\unit{cm}$ sur la règle graduée.",
+					"Second cercle : compas piqué en $B$, ouvert jusqu'à $A$."
+				]
+			},
+			"hint": "Pour chaque cercle, repère deux choses : où piquer le compas, et jusqu'où l'ouvrir."
+		},
+		{
+			"statement": "Suis ce programme de construction.\n\n1. Trace le segment $[AB]$ de ${{n}}~\\unit{cm}$.\n2. Trace le cercle de centre $A$ qui passe par $B$.\n3. Trace le cercle de centre $A$ et de diamètre ${{eval:2*r}}~\\unit{cm}$.\n\n```figure-a-completer\nfenetre: -4 ; 18 ; -2 ; 14\noutils: segment, regle, compas\nverifier: segment AB = {{n}} cm\nverifier: cercle c1 = cercle(A, passant=B)\nverifier: cercle c2 = cercle(A, rayon={{r}} cm)\n---\nA = point(4, 6, etiquette=\"bas\")\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..7"
+				},
+				{
+					"name": "r",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On trace $[AB]$ à la règle graduée, le zéro posé sur $A$.",
+					"Premier cercle : compas piqué en $A$, ouvert jusqu'à $B$.",
+					"Second cercle : son rayon est la moitié du diamètre, ${{eval:2*r}}\\div2={{r}}~\\unit{cm}$. Compas piqué en $A$."
+				]
+			},
+			"hint": "Pour chaque cercle, repère deux choses : où piquer le compas, et jusqu'où l'ouvrir."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"r": "4"
+			},
+			"answers": ["regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(4;6;8;6)|cercle(10;6;4;6)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : second cercle de centre A",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"r": "4"
+			},
+			"answers": ["regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(4;6;8;6)|cercle(4;6;10;6)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : second cercle oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"r": "4"
+			},
+			"answers": ["regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(4;6;8;6)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"r": "2"
+			},
+			"answers": ["regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(4;6;10;6)|cercle(4;6;6;6)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diamètre pris pour le rayon",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"r": "2"
+			},
+			"answers": ["regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(4;6;10;6)|cercle(4;6;8;6)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier cercle de centre B",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"r": "2"
+			},
+			"answers": ["regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(10;6;4;6)|cercle(4;6;6;6)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

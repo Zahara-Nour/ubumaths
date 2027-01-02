@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Tracer un cercle dont un segment donné est un diamètre",
+	"description": "Segment en biais ; piège : piquer le compas sur une extrémité.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le segment $[AB]$ est un diamètre d'un cercle. Place le centre $I$ de ce cercle, puis trace le cercle.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 12\noutils: regle, compas, point\nverifier: point I = milieu(A, B)\nverifier: cercle c = cercle(I, passant=A)\n---\nA = point(3.5, 5, etiquette=\"gauche\")\nB = point(A, longueur={{eval:h/5;d}}, angle=15, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "32..44"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le centre d'un cercle de diamètre $[AB]$ est le milieu $I$ de $[AB]$.",
+					"On mesure $AB={{eval:h/5;d}}~\\unit{cm}$, puis on place $I$ à ${{eval:h/10;d}}~\\unit{cm}$ de $A$.",
+					"On pique le compas en $I$, on l'ouvre jusqu'à $A$ et on trace : le cercle passe aussi par $B$."
+				]
+			},
+			"hint": "Où est le centre d'un cercle dont $[AB]$ est un diamètre ?"
+		},
+		{
+			"statement": "Le segment $[AB]$ est un diamètre d'un cercle. Place le centre $I$ de ce cercle, puis trace le cercle.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 12\noutils: regle, compas, point\nverifier: point I = milieu(A, B)\nverifier: cercle c = cercle(I, passant=A)\n---\nA = point(3.5, 7.5, etiquette=\"gauche\")\nB = point(A, longueur={{eval:h/5;d}}, angle=-25, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "32..44"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le centre d'un cercle de diamètre $[AB]$ est le milieu $I$ de $[AB]$.",
+					"On mesure $AB={{eval:h/5;d}}~\\unit{cm}$, puis on place $I$ à ${{eval:h/10;d}}~\\unit{cm}$ de $A$.",
+					"On pique le compas en $I$, on l'ouvre jusqu'à $A$ et on trace : le cercle passe aussi par $B$."
+				]
+			},
+			"hint": "Où est le centre d'un cercle dont $[AB]$ est un diamètre ?"
+		},
+		{
+			"statement": "Le segment $[AB]$ est un diamètre d'un cercle. Place le centre $I$ de ce cercle, puis trace le cercle.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 12\noutils: regle, compas, point\nverifier: point I = milieu(A, B)\nverifier: cercle c = cercle(I, passant=A)\n---\nA = point(5, 3, etiquette=\"gauche\")\nB = point(A, longueur={{eval:h/5;d}}, angle=50, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "32..44"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le centre d'un cercle de diamètre $[AB]$ est le milieu $I$ de $[AB]$.",
+					"On mesure $AB={{eval:h/5;d}}~\\unit{cm}$, puis on place $I$ à ${{eval:h/10;d}}~\\unit{cm}$ de $A$.",
+					"On pique le compas en $I$, on l'ouvre jusqu'à $A$ et on trace : le cercle passe aussi par $B$."
+				]
+			},
+			"hint": "Où est le centre d'un cercle dont $[AB]$ est un diamètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(3.5;5.0;10.647851114539105;6.9152609337586535;1)|point(7.073925557269552;5.957630466879326)|cercle(7.073925557269552;5.957630466879326;3.5;5.0)"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : compas piqué en A",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(3.5;5.0;10.647851114539105;6.9152609337586535;1)|point(7.073925557269552;5.957630466879326)|cercle(3.5;5.0;10.647851114539105;6.9152609337586535)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centre mal placé",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(3.5;5.0;10.647851114539105;6.9152609337586535;1)|point(7.556888470414087;6.087039989430587)|cercle(7.556888470414087;6.087039989430587;3.5;5.0)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cercle oublié",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(3.5;5.0;10.647851114539105;6.9152609337586535;1)|point(7.073925557269552;5.957630466879326)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(3.5;7.5;10.20667762407121;4.3726248631188245;1)|point(6.853338812035605;5.936312431559412)|cercle(6.853338812035605;5.936312431559412;3.5;7.5)"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : compas piqué en A",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(3.5;7.5;10.20667762407121;4.3726248631188245;1)|point(6.853338812035605;5.936312431559412)|cercle(3.5;7.5;10.20667762407121;4.3726248631188245)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centre mal placé",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(3.5;7.5;10.20667762407121;4.3726248631188245;1)|point(7.30649270555393;5.725003300689062)|cercle(7.30649270555393;5.725003300689062;3.5;7.5)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cercle oublié",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(3.5;7.5;10.20667762407121;4.3726248631188245;1)|point(6.853338812035605;5.936312431559412)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(5.0;3.0;9.756628311680391;8.668728879080437;1)|point(7.3783141558401955;5.834364439540218)|cercle(7.3783141558401955;5.834364439540218;5.0;3.0)"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : compas piqué en A",
+			"variationIndex": 2,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(5.0;3.0;9.756628311680391;8.668728879080437;1)|point(7.3783141558401955;5.834364439540218)|cercle(5.0;3.0;9.756628311680391;8.668728879080437)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centre mal placé",
+			"variationIndex": 2,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(5.0;3.0;9.756628311680391;8.668728879080437;1)|point(7.699707960683465;6.217386661099708)|cercle(7.699707960683465;6.217386661099708;5.0;3.0)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cercle oublié",
+			"variationIndex": 2,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(5.0;3.0;9.756628311680391;8.668728879080437;1)|point(7.3783141558401955;5.834364439540218)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

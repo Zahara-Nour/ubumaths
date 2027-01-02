@@ -1,0 +1,283 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Reconnaître un rayon, un diamètre, une corde sur une figure : cas 1",
+	"description": "Tous les rayons ; piège : un segment qui part du centre sans atteindre le cercle.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un cercle de centre $O$.\n\n```figure\nfenetre: -4.2 ; 4.2 ; -4.1 ; 4.1\ndescription: Un cercle de centre O et six segments : OA, OB, CD, EF, GH et OK.\n---\nO = point(0, 0, etiquette=\"aucune\")\ncercle(O, rayon=3, epaisseur=2)\nA = point(1.5, 2.598, etiquette=\"aucune\")\ntexte(1.75, 3.031, \"A\")\nB = point(2.598, -1.5, etiquette=\"aucune\")\ntexte(3.031, -1.75, \"B\")\nC = point(2.819, 1.026, etiquette=\"aucune\")\ntexte(3.289, 1.197, \"C\")\nD = point(-2.819, -1.026, etiquette=\"aucune\")\ntexte(-3.289, -1.197, \"D\")\nE = point(-1.721, 2.457, etiquette=\"aucune\")\ntexte(-2.008, 2.867, \"E\")\nF = point(-2.989, 0.261, etiquette=\"aucune\")\ntexte(-3.487, 0.305, \"F\")\nG = point(1.026, -2.819, etiquette=\"aucune\")\ntexte(1.197, -3.289, \"G\")\nH = point(-0.209, 2.993, etiquette=\"aucune\")\ntexte(-0.244, 3.491, \"H\")\nK = point(-0.65, -1.785, etiquette=\"aucune\")\ntexte(-0.821, -2.255, \"K\")\ntexte(-0.383, 0.321, \"O\")\nsegment(O, A, couleur=\"bleu\")\nsegment(O, B, couleur=\"bleu\")\nsegment(C, D, couleur=\"bleu\")\nsegment(E, F, couleur=\"bleu\")\nsegment(G, H, couleur=\"bleu\")\nsegment(O, K, couleur=\"bleu\")\n```\n\nCoche **tous** les segments qui sont des **rayons** de ce cercle.\n\n```choix\nplusieurs: oui\n- $[OA]$\n- $[OB]$\n- $[CD]$\n- $[EF]$\n- $[GH]$\n- $[OK]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Diamètre",
+							"message": "Un de tes segments traverse tout le cercle : c'est un diamètre, pas un rayon."
+						},
+						{
+							"answer": "3",
+							"label": "Corde",
+							"message": "Un rayon a pour extrémité le centre du cercle."
+						},
+						{
+							"answer": "4",
+							"label": "Corde",
+							"message": "Un rayon a pour extrémité le centre du cercle."
+						},
+						{
+							"answer": "5",
+							"label": "Segment qui n'atteint pas le cercle",
+							"message": "Un de tes segments part du centre mais s'arrête avant le cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un rayon joint le centre $O$ à un point du cercle.",
+					"Ce sont les segments $[OA]$ et $[OB]$. Le point $K$ n'est pas sur le cercle."
+				]
+			},
+			"hint": "Un rayon joint deux points particuliers : lesquels ?"
+		},
+		{
+			"statement": "Voici un cercle de centre $O$.\n\n```figure\nfenetre: -4.2 ; 4.2 ; -4.1 ; 4.1\ndescription: Un cercle de centre O et six segments : OA, OB, CD, EF, GH et OK.\n---\nO = point(0, 0, etiquette=\"aucune\")\ncercle(O, rayon=3, epaisseur=2)\nA = point(-2.954, -0.521, etiquette=\"aucune\")\ntexte(-3.447, -0.608, \"A\")\nB = point(-0.521, 2.954, etiquette=\"aucune\")\ntexte(-0.608, 3.447, \"B\")\nC = point(-2.598, 1.5, etiquette=\"aucune\")\ntexte(-3.031, 1.75, \"C\")\nD = point(2.598, -1.5, etiquette=\"aucune\")\ntexte(3.031, -1.75, \"D\")\nE = point(-0.776, -2.898, etiquette=\"aucune\")\ntexte(-0.906, -3.381, \"E\")\nF = point(1.721, -2.457, etiquette=\"aucune\")\ntexte(2.008, -2.867, \"F\")\nG = point(1.5, 2.598, etiquette=\"aucune\")\ntexte(1.75, 3.031, \"G\")\nH = point(-2.158, -2.084, etiquette=\"aucune\")\ntexte(-2.518, -2.431, \"H\")\nK = point(1.785, 0.65, etiquette=\"aucune\")\ntexte(2.255, 0.821, \"K\")\ntexte(-0.0, -0.5, \"O\")\nsegment(O, A, couleur=\"bleu\")\nsegment(O, B, couleur=\"bleu\")\nsegment(C, D, couleur=\"bleu\")\nsegment(E, F, couleur=\"bleu\")\nsegment(G, H, couleur=\"bleu\")\nsegment(O, K, couleur=\"bleu\")\n```\n\nCoche **tous** les segments qui sont des **rayons** de ce cercle.\n\n```choix\nplusieurs: oui\n- $[OA]$\n- $[OB]$\n- $[CD]$\n- $[EF]$\n- $[GH]$\n- $[OK]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Diamètre",
+							"message": "Un de tes segments traverse tout le cercle : c'est un diamètre, pas un rayon."
+						},
+						{
+							"answer": "3",
+							"label": "Corde",
+							"message": "Un rayon a pour extrémité le centre du cercle."
+						},
+						{
+							"answer": "4",
+							"label": "Corde",
+							"message": "Un rayon a pour extrémité le centre du cercle."
+						},
+						{
+							"answer": "5",
+							"label": "Segment qui n'atteint pas le cercle",
+							"message": "Un de tes segments part du centre mais s'arrête avant le cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un rayon joint le centre $O$ à un point du cercle.",
+					"Ce sont les segments $[OA]$ et $[OB]$. Le point $K$ n'est pas sur le cercle."
+				]
+			},
+			"hint": "Un rayon joint deux points particuliers : lesquels ?"
+		},
+		{
+			"statement": "Voici un cercle de centre $O$.\n\n```figure\nfenetre: -4.2 ; 4.2 ; -4.1 ; 4.1\ndescription: Un cercle de centre O et six segments : OA, OB, CD, EF, GH et OK.\n---\nO = point(0, 0, etiquette=\"aucune\")\ncercle(O, rayon=3, epaisseur=2)\nA = point(2.954, -0.521, etiquette=\"aucune\")\ntexte(3.447, -0.608, \"A\")\nB = point(0.521, 2.954, etiquette=\"aucune\")\ntexte(0.608, 3.447, \"B\")\nC = point(2.598, 1.5, etiquette=\"aucune\")\ntexte(3.031, 1.75, \"C\")\nD = point(-2.598, -1.5, etiquette=\"aucune\")\ntexte(-3.031, -1.75, \"D\")\nE = point(0.776, -2.898, etiquette=\"aucune\")\ntexte(0.906, -3.381, \"E\")\nF = point(-1.721, -2.457, etiquette=\"aucune\")\ntexte(-2.008, -2.867, \"F\")\nG = point(-1.5, 2.598, etiquette=\"aucune\")\ntexte(-1.75, 3.031, \"G\")\nH = point(2.158, -2.084, etiquette=\"aucune\")\ntexte(2.518, -2.431, \"H\")\nK = point(-1.785, 0.65, etiquette=\"aucune\")\ntexte(-2.255, 0.821, \"K\")\ntexte(0.0, -0.5, \"O\")\nsegment(O, A, couleur=\"bleu\")\nsegment(O, B, couleur=\"bleu\")\nsegment(C, D, couleur=\"bleu\")\nsegment(E, F, couleur=\"bleu\")\nsegment(G, H, couleur=\"bleu\")\nsegment(O, K, couleur=\"bleu\")\n```\n\nCoche **tous** les segments qui sont des **rayons** de ce cercle.\n\n```choix\nplusieurs: oui\n- $[OA]$\n- $[OB]$\n- $[CD]$\n- $[EF]$\n- $[GH]$\n- $[OK]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Diamètre",
+							"message": "Un de tes segments traverse tout le cercle : c'est un diamètre, pas un rayon."
+						},
+						{
+							"answer": "3",
+							"label": "Corde",
+							"message": "Un rayon a pour extrémité le centre du cercle."
+						},
+						{
+							"answer": "4",
+							"label": "Corde",
+							"message": "Un rayon a pour extrémité le centre du cercle."
+						},
+						{
+							"answer": "5",
+							"label": "Segment qui n'atteint pas le cercle",
+							"message": "Un de tes segments part du centre mais s'arrête avant le cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un rayon joint le centre $O$ à un point du cercle.",
+					"Ce sont les segments $[OA]$ et $[OB]$. Le point $K$ n'est pas sur le cercle."
+				]
+			},
+			"hint": "Un rayon joint deux points particuliers : lesquels ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes segments traverse tout le cercle : c'est un diamètre, pas un rayon."
+			}
+		},
+		{
+			"description": "Corde",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon a pour extrémité le centre du cercle."
+			}
+		},
+		{
+			"description": "Corde",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon a pour extrémité le centre du cercle."
+			}
+		},
+		{
+			"description": "Segment qui n'atteint pas le cercle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes segments part du centre mais s'arrête avant le cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes segments traverse tout le cercle : c'est un diamètre, pas un rayon."
+			}
+		},
+		{
+			"description": "Corde",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon a pour extrémité le centre du cercle."
+			}
+		},
+		{
+			"description": "Corde",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon a pour extrémité le centre du cercle."
+			}
+		},
+		{
+			"description": "Segment qui n'atteint pas le cercle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes segments part du centre mais s'arrête avant le cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes segments traverse tout le cercle : c'est un diamètre, pas un rayon."
+			}
+		},
+		{
+			"description": "Corde",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon a pour extrémité le centre du cercle."
+			}
+		},
+		{
+			"description": "Corde",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon a pour extrémité le centre du cercle."
+			}
+		},
+		{
+			"description": "Segment qui n'atteint pas le cercle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes segments part du centre mais s'arrête avant le cercle."
+			}
+		}
+	]
+}

@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Calculer le diamètre quand on connaît le rayon, et inversement : cas 1",
+	"description": "Le rayon est donné, sans figure.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un cercle a pour rayon ${{eval:(h)/10;d}}~\\unit{cm}$. Son diamètre mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..69"
+				}
+			],
+			"conditions": ["mod(h,10) >= 6", "mod(h,2) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*h/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h/20;d}}",
+							"label": "Moitié au lieu du double",
+							"message": "Tu as pris la moitié : le diamètre est plus grand que le rayon."
+						},
+						{
+							"answer": "{{eval:h/10;d}}",
+							"label": "Rayon",
+							"message": "C'est le rayon : le diamètre traverse tout le cercle."
+						},
+						{
+							"answer": "{{eval:2*floor(h/10)+2*mod(h,10)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Tu as doublé séparément avant et après la virgule : dix dixièmes font une unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le diamètre est le double du rayon.",
+					"$2\\times{{eval:h/10;d}}={{eval:2*h/10;d}}$, donc le diamètre mesure ${{eval:2*h/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Combien de rayons faut-il mettre bout à bout pour faire un diamètre ?"
+		},
+		{
+			"statement": "Un cercle de centre $O$ passe par le point $A$, et $OA={{eval:(h)/10;d}}~\\unit{cm}$. Le diamètre de ce cercle mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..69"
+				}
+			],
+			"conditions": ["mod(h,10) >= 6", "mod(h,2) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*h/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h/20;d}}",
+							"label": "Moitié au lieu du double",
+							"message": "Tu as pris la moitié : le diamètre est plus grand que le rayon."
+						},
+						{
+							"answer": "{{eval:h/10;d}}",
+							"label": "Rayon",
+							"message": "C'est le rayon : le diamètre traverse tout le cercle."
+						},
+						{
+							"answer": "{{eval:2*floor(h/10)+2*mod(h,10)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Tu as doublé séparément avant et après la virgule : dix dixièmes font une unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le diamètre est le double du rayon.",
+					"$2\\times{{eval:h/10;d}}={{eval:2*h/10;d}}$, donc le diamètre mesure ${{eval:2*h/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Combien de rayons faut-il mettre bout à bout pour faire un diamètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié au lieu du double",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["1.85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié : le diamètre est plus grand que le rayon."
+			}
+		},
+		{
+			"description": "Rayon",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rayon : le diamètre traverse tout le cercle."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["6.14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé séparément avant et après la virgule : dix dixièmes font une unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié au lieu du double",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["1.85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié : le diamètre est plus grand que le rayon."
+			}
+		},
+		{
+			"description": "Rayon",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rayon : le diamètre traverse tout le cercle."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["6.14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé séparément avant et après la virgule : dix dixièmes font une unité."
+			}
+		}
+	]
+}

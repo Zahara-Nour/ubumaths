@@ -1,0 +1,121 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Suivre un programme de construction avec plusieurs cercles : cas 2",
+	"description": "Le cercle de diamètre [AB], puis un second cercle.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le segment $[AB]$ est déjà tracé. Suis ce programme de construction.\n\n1. Place le milieu $I$ du segment $[AB]$.\n2. Trace le cercle de diamètre $[AB]$.\n3. Trace le cercle de centre $B$ qui passe par $I$.\n\n```figure-a-completer\nfenetre: -3 ; 17 ; -1 ; 15\noutils: regle, compas, point\nverifier: point I = milieu(A, B)\nverifier: cercle c1 = cercle(I, passant=A)\nverifier: cercle c2 = cercle(B, passant=I)\n---\nA = point(4, 7, etiquette=\"bas\")\nB = point({{eval:4+n}}, 7, etiquette=\"bas\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..7"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On place $I$ à ${{eval:n/2;d}}~\\unit{cm}$ de $A$ : la moitié de $AB={{n}}~\\unit{cm}$",
+					"Cercle de diamètre $[AB]$ : compas piqué en $I$, ouvert jusqu'à $A$.",
+					"Dernier cercle : compas piqué en $B$, ouvert jusqu'à $I$."
+				]
+			},
+			"hint": "Pour chaque cercle, repère deux choses : où piquer le compas, et jusqu'où l'ouvrir."
+		},
+		{
+			"statement": "Le segment $[AB]$ est déjà tracé. Suis ce programme de construction.\n\n1. Place le milieu $I$ du segment $[AB]$.\n2. Trace le cercle de diamètre $[AB]$.\n3. Trace le cercle de centre $A$ qui passe par $B$.\n\n```figure-a-completer\nfenetre: -3 ; 17 ; -1 ; 15\noutils: regle, compas, point\nverifier: point I = milieu(A, B)\nverifier: cercle c1 = cercle(I, passant=A)\nverifier: cercle c2 = cercle(A, passant=B)\n---\nA = point(4, 7, etiquette=\"bas\")\nB = point({{eval:4+n}}, 7, etiquette=\"bas\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..7"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On place $I$ à ${{eval:n/2;d}}~\\unit{cm}$ de $A$ : la moitié de $AB={{n}}~\\unit{cm}$",
+					"Cercle de diamètre $[AB]$ : compas piqué en $I$, ouvert jusqu'à $A$.",
+					"Dernier cercle : compas piqué en $A$, ouvert jusqu'à $B$."
+				]
+			},
+			"hint": "Pour chaque cercle, repère deux choses : où piquer le compas, et jusqu'où l'ouvrir."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["regle(4;7;11;7;1)|point(7.5;7)|cercle(7.5;7;4;7)|cercle(11;7;7.5;7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dernier cercle passant par A",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["regle(4;7;11;7;1)|point(7.5;7)|cercle(7.5;7;4;7)|cercle(11;7;4;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diamètre pris pour un rayon",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["regle(4;7;11;7;1)|point(7.5;7)|cercle(4;7;11;7)|cercle(11;7;7.5;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["regle(4;7;11;7;1)|point(7.5;7)|cercle(7.5;7;4;7)|cercle(4;7;11;7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dernier cercle passant par I",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["regle(4;7;11;7;1)|point(7.5;7)|cercle(7.5;7;4;7)|cercle(4;7;7.5;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cercle de diamètre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["regle(4;7;11;7;1)|point(7.5;7)|cercle(4;7;11;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
