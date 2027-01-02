@@ -8,17 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste et paquets validés (2027-01-02) ; 47 modèles écrits (`scripts/questions/6e-objectifs-operations-*`), vérifiés en
-  local, pas encore créés en prod.
-- **Prochaine action** : PR des modèles mergée → rouvrir un worktree, David crée les brouillons (`create-questions.ts`, 4 dossiers),
-  commiter les `id`, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant le merge ; ensuite, la création des brouillons.
+- **État** : liste et paquets validés (2027-01-02) ; 47 modèles mergés (#5014), simulation de création sans refus, pas encore en prod.
+- **Prochaine action** : commiter les `id` écrits par la création, puis migration de rangement, puis relecture dans `/dev/modeles`.
+- **En attente de David** : créer les 47 brouillons (`create-questions.ts --publier`, 4 dossiers, chemins absolus du worktree).
 - **Pièges** : chapitres voisins pris par d'autres sessions (`6e-nombres-decimaux`, `6e-division`, `6e-cercle`) : ne
   modifier aucun modèle publié sans regarder s'ils s'en servent.
 - **Pièges (modèles)** : générés par `docs/wip/questions/objectifs-6e-operations/g1.py` à `g4.py` ; ne plus les relancer une fois les `id`
   écrits. O21a et O21b (blocs à assembler) n'ont pas été joués : le demander à David à la relecture.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-operations-sur-les-decimaux`, branche
-  `feat/objectifs-6e-operations-sur-les-decimaux`.
+  `feat/objectifs-6e-operations-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
