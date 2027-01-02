@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 18 objectifs validée par David le 2027-01-02. Aucun modèle écrit.
-- **Prochaine action** : étape 2, après la validation du groupe 2, les paquets du groupe « Utiliser un cercle ou un disque… ».
-- **En attente de David** : la validation des paquets du groupe 2 (le groupe 1 est validé).
+- **Prochaine action** : après la validation du groupe 3, étape 3, écrire les modèles, un dossier par groupe.
+- **En attente de David** : la validation des paquets du groupe 3 (groupes 1 et 2 validés).
 - **Pièges** : modèle de chapitre en brouillon, lié à aucune classe.
 - **Worktree** : `ubumaths-wt-objectifs-6e-cercle`, branche `feat/objectifs-6e-cercle`.
 
@@ -103,7 +103,7 @@ seulement. Aucun objectif d'un autre chapitre ne les emploie.
 
 Pas pris : `4ad75841` (milieu au compas, avec la médiatrice : autre chapitre), cartes et vrai ou faux de cours.
 
-**Décrire et tracer un cercle : proposé le 2027-01-02, non validé.** 13 modèles à créer.
+**Décrire et tracer un cercle : validé par David le 2027-01-02.** 13 modèles à créer.
 
 7. Reconnaître un rayon, un diamètre, une corde sur une figure
    - M'entraîner : `b8939937`, O7a à O7c.
@@ -129,3 +129,32 @@ Pas pris : `4ad75841` (milieu au compas, avec la médiatrice : autre chapitre), 
       segment, puis un second cercle. O12c, choisir la figure qui suit le programme : à créer, « M'entraîner » seulement.
 
 `2e15c33a` (tracer un cercle de rayon donné) est de CM1-CM2 et sert à la Préparation : pas pris, O9a demande une ouverture au millimètre.
+
+**Utiliser un cercle ou un disque pour résoudre un problème de distances : proposé le 2027-01-02, non validé.** 13 modèles à créer.
+
+13. Dire si un point est sur un cercle, à l'intérieur ou à l'extérieur, d'après sa distance au centre
+    - M'entraîner : `48524505`, O13a, O13b.
+    - Me tester, à créer, sans figure : O13a, rayon donné, quatre points, « coche tous les points du disque » (piège : oublier le point qui est sur le
+      cercle) ; O13b, diamètre donné, « où est le point M ? » (piège : comparer au diamètre).
+14. Trouver tous les points situés à une distance donnée d'un point, ou plus près
+    - M'entraîner : `48524505`, O14a, O14b.
+    - Me tester, à créer : O14a, à une distance exacte, l'élève trace le cercle ; O14b, « à 3 cm ou moins », quatre figures numérotées, choisir la bonne
+      (pièges : le cercle seul, l'extérieur, le disque de diamètre 3 cm).
+15. Décrire une zone coloriée avec des distances
+    - M'entraîner : `48524505`, `2f3da9ce`, O15a, O15b.
+    - Me tester, à créer, « coche toutes les phrases vraies pour un point M de la zone » : O15a, un seul cercle, zone intérieure ou extérieure ; O15b, deux
+      cercles, couronne ou partie commune de deux disques.
+16. Trouver les points situés à des distances données de deux points
+    - M'entraîner : `7fe66b05` (méthode), `2f3da9ce`, O16a à O16c.
+    - Me tester, à créer : O16a, l'élève construit un point au compas ; O16b, combien de points conviennent, 0, 1 ou 2 (piège : toujours 2) ; O16c, « au
+      plus », choisir la zone parmi des figures numérotées (piège : la réunion des deux disques).
+17. Trouver une longueur sur une figure formée de cercles
+    - M'entraîner : O17a, O17b. Aucun modèle publié.
+    - Me tester, à créer : O17a, cercles de centres A et B qui se coupent en C, trouver un côté ou le périmètre du triangle ABC ; O17b, centres et points
+      alignés, ajouter ou enlever des rayons (piège : diamètre pris pour rayon).
+18. Résoudre un problème de la vie courante avec des distances à un point
+    - M'entraîner : `2f3da9ce`, O18a, O18b.
+    - Me tester, à créer : O18a, une condition (portée d'une antenne, arroseur, corde), « coche tout ce qui convient » ; O18b, deux conditions à la fois,
+      « moins de… » et « plus de… » (piège : n'en vérifier qu'une).
+
+Total des trois groupes : 39 modèles à créer.
