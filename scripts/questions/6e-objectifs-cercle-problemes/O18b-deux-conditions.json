@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-164"
+	},
+	"title": "Résoudre un problème de la vie courante avec des distances à un point : cas 2",
+	"description": "Deux conditions à la fois ; piège : n'en vérifier qu'une.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche un terrain de camping à **moins de** $5~\\unit{km}$ du lac et à **plus de** $2~\\unit{km}$ de l'autoroute.\n\n- terrain A : lac à ${{eval:(10*5+x)/10;d}}~\\unit{km}$, autoroute à ${{eval:(10*2+y+z)/10;d}}~\\unit{km}$\n- terrain B : lac à ${{eval:(10*5-x)/10;d}}~\\unit{km}$, autoroute à ${{eval:(10*2+y)/10;d}}~\\unit{km}$\n- terrain C : lac à ${{eval:(10*5-z)/10;d}}~\\unit{km}$, autoroute à ${{eval:(10*2-x)/10;d}}~\\unit{km}$\n- terrain D : lac à ${{eval:(10*5-y)/10;d}}~\\unit{km}$, autoroute à ${{eval:(10*2+z)/10;d}}~\\unit{km}$\n\nCoche **tous** les terrains qui conviennent.\n\n```choix\nplusieurs: oui\nmelanger: non\n- terrain A\n- terrain B\n- terrain C\n- terrain D\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "3..14"
+				},
+				{
+					"name": "z",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Première condition oubliée",
+							"message": "Un de tes choix est trop loin : vérifie aussi la première condition."
+						},
+						{
+							"answer": "2",
+							"label": "Seconde condition oubliée",
+							"message": "Un de tes choix est trop proche : vérifie aussi la seconde condition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les terrains qui sont à la fois à moins de $5~\\unit{km}$ du lac et à plus de $2~\\unit{km}$ de l'autoroute.",
+					"On garde donc le terrain B et le terrain D."
+				]
+			},
+			"hint": "Élimine d'abord tout ce qui ne vérifie pas la première condition, puis regarde la seconde."
+		},
+		{
+			"statement": "On veut installer une ruche à **moins de** $9~\\unit{m}$ du point d'eau et à **plus de** $6~\\unit{m}$ de la maison.\n\n- emplacement A : eau à ${{eval:(10*9-x)/10;d}}~\\unit{m}$, maison à ${{eval:(10*6+y)/10;d}}~\\unit{m}$\n- emplacement B : eau à ${{eval:(10*9-y)/10;d}}~\\unit{m}$, maison à ${{eval:(10*6+z)/10;d}}~\\unit{m}$\n- emplacement C : eau à ${{eval:(10*9+x)/10;d}}~\\unit{m}$, maison à ${{eval:(10*6+y+z)/10;d}}~\\unit{m}$\n- emplacement D : eau à ${{eval:(10*9-z)/10;d}}~\\unit{m}$, maison à ${{eval:(10*6-x)/10;d}}~\\unit{m}$\n\nCoche **tous** les emplacements qui conviennent.\n\n```choix\nplusieurs: oui\nmelanger: non\n- emplacement A\n- emplacement B\n- emplacement C\n- emplacement D\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "3..14"
+				},
+				{
+					"name": "z",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Première condition oubliée",
+							"message": "Un de tes choix est trop loin : vérifie aussi la première condition."
+						},
+						{
+							"answer": "3",
+							"label": "Seconde condition oubliée",
+							"message": "Un de tes choix est trop proche : vérifie aussi la seconde condition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les emplacements qui sont à la fois à moins de $9~\\unit{m}$ de l'eau et à plus de $6~\\unit{m}$ de la maison.",
+					"On garde donc l'emplacement A et l'emplacement B."
+				]
+			},
+			"hint": "Élimine d'abord tout ce qui ne vérifie pas la première condition, puis regarde la seconde."
+		},
+		{
+			"statement": "Pour un jeu, un plot doit être à **moins de** $7~\\unit{m}$ du but et à **plus de** $3~\\unit{m}$ du mur.\n\n- plot A : but à ${{eval:(10*7-z)/10;d}}~\\unit{m}$, mur à ${{eval:(10*3-x)/10;d}}~\\unit{m}$\n- plot B : but à ${{eval:(10*7-x)/10;d}}~\\unit{m}$, mur à ${{eval:(10*3+y)/10;d}}~\\unit{m}$\n- plot C : but à ${{eval:(10*7+x)/10;d}}~\\unit{m}$, mur à ${{eval:(10*3+y+z)/10;d}}~\\unit{m}$\n- plot D : but à ${{eval:(10*7-y)/10;d}}~\\unit{m}$, mur à ${{eval:(10*3+z)/10;d}}~\\unit{m}$\n\nCoche **tous** les plots bien placés.\n\n```choix\nplusieurs: oui\nmelanger: non\n- plot A\n- plot B\n- plot C\n- plot D\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "3..14"
+				},
+				{
+					"name": "z",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Seconde condition oubliée",
+							"message": "Un de tes choix est trop proche : vérifie aussi la seconde condition."
+						},
+						{
+							"answer": "2",
+							"label": "Première condition oubliée",
+							"message": "Un de tes choix est trop loin : vérifie aussi la première condition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les plots qui sont à la fois à moins de $7~\\unit{m}$ du but et à plus de $3~\\unit{m}$ du mur.",
+					"On garde donc le plot B et le plot D."
+				]
+			},
+			"hint": "Élimine d'abord tout ce qui ne vérifie pas la première condition, puis regarde la seconde."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "4",
+				"y": "8",
+				"z": "11"
+			},
+			"answers": ["1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x": "4",
+				"y": "8",
+				"z": "11"
+			},
+			"answers": ["1;3;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes choix est trop loin : vérifie aussi la première condition."
+			}
+		},
+		{
+			"description": "Seconde condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x": "4",
+				"y": "8",
+				"z": "11"
+			},
+			"answers": ["1;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes choix est trop proche : vérifie aussi la seconde condition."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "4",
+				"y": "8",
+				"z": "11"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x": "4",
+				"y": "8",
+				"z": "11"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes choix est trop loin : vérifie aussi la première condition."
+			}
+		},
+		{
+			"description": "Seconde condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x": "4",
+				"y": "8",
+				"z": "11"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes choix est trop proche : vérifie aussi la seconde condition."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x": "4",
+				"y": "8",
+				"z": "11"
+			},
+			"answers": ["1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seconde condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"x": "4",
+				"y": "8",
+				"z": "11"
+			},
+			"answers": ["1;3;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes choix est trop proche : vérifie aussi la seconde condition."
+			}
+		},
+		{
+			"description": "Première condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"x": "4",
+				"y": "8",
+				"z": "11"
+			},
+			"answers": ["1;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes choix est trop loin : vérifie aussi la première condition."
+			}
+		}
+	]
+}

@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Calculer le diamètre quand on connaît le rayon, et inversement : cas 2",
+	"description": "Le diamètre est donné, sans figure.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un cercle a pour diamètre ${{eval:(2*h)/10;d}}~\\unit{cm}$. Son rayon mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..69"
+				}
+			],
+			"conditions": ["mod(floor(h/5),2) == 1", "mod(h,5) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*h/10;d}}",
+							"label": "Double au lieu de la moitié",
+							"message": "Tu as doublé : le rayon est plus petit que le diamètre."
+						},
+						{
+							"answer": "{{eval:2*h/10;d}}",
+							"label": "Diamètre",
+							"message": "C'est le diamètre : le rayon va seulement du centre au cercle."
+						},
+						{
+							"answer": "{{eval:(h-5)/10;d}}",
+							"label": "Moitié d'une unité oubliée",
+							"message": "Pour prendre la moitié d'un nombre impair d'unités, n'oublie pas la demi-unité : cinq dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre.",
+					"${{eval:2*h/10;d}}\\div2={{eval:h/10;d}}$, donc le rayon mesure ${{eval:h/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Le diamètre est formé de deux rayons mis bout à bout."
+		},
+		{
+			"statement": "Le segment $[AB]$ est un diamètre d'un cercle de centre $O$, et $AB={{eval:(2*h)/10;d}}~\\unit{cm}$.\n\n$OA=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..69"
+				}
+			],
+			"conditions": ["mod(floor(h/5),2) == 1", "mod(h,5) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*h/10;d}}",
+							"label": "Double au lieu de la moitié",
+							"message": "Tu as doublé : le rayon est plus petit que le diamètre."
+						},
+						{
+							"answer": "{{eval:2*h/10;d}}",
+							"label": "Diamètre",
+							"message": "C'est le diamètre : le rayon va seulement du centre au cercle."
+						},
+						{
+							"answer": "{{eval:(h-5)/10;d}}",
+							"label": "Moitié d'une unité oubliée",
+							"message": "Pour prendre la moitié d'un nombre impair d'unités, n'oublie pas la demi-unité : cinq dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre.",
+					"${{eval:2*h/10;d}}\\div2={{eval:h/10;d}}$, donc le rayon mesure ${{eval:h/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Le diamètre est formé de deux rayons mis bout à bout."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double au lieu de la moitié",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["14.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé : le rayon est plus petit que le diamètre."
+			}
+		},
+		{
+			"description": "Diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le diamètre : le rayon va seulement du centre au cercle."
+			}
+		},
+		{
+			"description": "Moitié d'une unité oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour prendre la moitié d'un nombre impair d'unités, n'oublie pas la demi-unité : cinq dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double au lieu de la moitié",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["14.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé : le rayon est plus petit que le diamètre."
+			}
+		},
+		{
+			"description": "Diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le diamètre : le rayon va seulement du centre au cercle."
+			}
+		},
+		{
+			"description": "Moitié d'une unité oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour prendre la moitié d'un nombre impair d'unités, n'oublie pas la demi-unité : cinq dixièmes."
+			}
+		}
+	]
+}

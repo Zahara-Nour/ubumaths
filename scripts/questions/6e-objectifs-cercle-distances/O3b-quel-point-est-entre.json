@@ -1,0 +1,403 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-160"
+	},
+	"title": "Dire si un point est sur un segment quand on connaît trois longueurs : cas 2",
+	"description": "Trouver lequel des trois points est entre les deux autres, ou aucun.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On connaît les distances entre trois points $A$, $B$ et $C$.\n\n- $AB={{eval:x}}~\\unit{cm}$\n- $BC={{eval:y}}~\\unit{cm}$\n- $AC={{eval:x+y}}~\\unit{cm}$\n\nQuel point est sur le segment qui joint les deux autres ?\n\n```choix\nmelanger: non\n- $A$\n- $B$\n- $C$\n- aucun\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "4..8"
+				},
+				{
+					"name": "y",
+					"expression": "4..8"
+				}
+			],
+			"conditions": ["x != y"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point mal choisi",
+							"message": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+						},
+						{
+							"answer": "2",
+							"label": "Point mal choisi",
+							"message": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+						},
+						{
+							"answer": "3",
+							"label": "Somme non vérifiée",
+							"message": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La plus grande longueur est $AC={{eval:x+y}}~\\unit{cm}$ et la somme des deux autres est ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
+					"La somme est égale à $AC$, donc $B$ est sur le segment $[AC]$"
+				]
+			},
+			"hint": "Repère la plus grande des trois longueurs : elle joint les deux points les plus éloignés."
+		},
+		{
+			"statement": "On connaît les distances entre trois points $A$, $B$ et $C$.\n\n- $AB={{eval:x}}~\\unit{cm}$\n- $BC={{eval:x+y}}~\\unit{cm}$\n- $AC={{eval:y}}~\\unit{cm}$\n\nQuel point est sur le segment qui joint les deux autres ?\n\n```choix\nmelanger: non\n- $A$\n- $B$\n- $C$\n- aucun\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "4..8"
+				},
+				{
+					"name": "y",
+					"expression": "4..8"
+				}
+			],
+			"conditions": ["x != y"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Point mal choisi",
+							"message": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+						},
+						{
+							"answer": "2",
+							"label": "Point mal choisi",
+							"message": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+						},
+						{
+							"answer": "3",
+							"label": "Somme non vérifiée",
+							"message": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La plus grande longueur est $BC={{eval:x+y}}~\\unit{cm}$ et la somme des deux autres est ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
+					"La somme est égale à $BC$, donc $A$ est sur le segment $[BC]$"
+				]
+			},
+			"hint": "Repère la plus grande des trois longueurs : elle joint les deux points les plus éloignés."
+		},
+		{
+			"statement": "On connaît les distances entre trois points $A$, $B$ et $C$.\n\n- $AB={{eval:x+y}}~\\unit{cm}$\n- $BC={{eval:y}}~\\unit{cm}$\n- $AC={{eval:x}}~\\unit{cm}$\n\nQuel point est sur le segment qui joint les deux autres ?\n\n```choix\nmelanger: non\n- $A$\n- $B$\n- $C$\n- aucun\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "4..8"
+				},
+				{
+					"name": "y",
+					"expression": "4..8"
+				}
+			],
+			"conditions": ["x != y"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point mal choisi",
+							"message": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+						},
+						{
+							"answer": "1",
+							"label": "Point mal choisi",
+							"message": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+						},
+						{
+							"answer": "3",
+							"label": "Somme non vérifiée",
+							"message": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La plus grande longueur est $AB={{eval:x+y}}~\\unit{cm}$ et la somme des deux autres est ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
+					"La somme est égale à $AB$, donc $C$ est sur le segment $[AB]$"
+				]
+			},
+			"hint": "Repère la plus grande des trois longueurs : elle joint les deux points les plus éloignés."
+		},
+		{
+			"statement": "On connaît les distances entre trois points $A$, $B$ et $C$.\n\n- $AB={{eval:x}}~\\unit{cm}$\n- $BC={{eval:x+y-z}}~\\unit{cm}$\n- $AC={{eval:y}}~\\unit{cm}$\n\nQuel point est sur le segment qui joint les deux autres ?\n\n```choix\nmelanger: non\n- $A$\n- $B$\n- $C$\n- aucun\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "4..8"
+				},
+				{
+					"name": "y",
+					"expression": "4..8"
+				},
+				{
+					"name": "z",
+					"expression": "1..2"
+				}
+			],
+			"conditions": ["x != y", "x+y-z > max(x,y)"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Somme non vérifiée",
+							"message": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+						},
+						{
+							"answer": "1",
+							"label": "Somme non vérifiée",
+							"message": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+						},
+						{
+							"answer": "2",
+							"label": "Somme non vérifiée",
+							"message": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La plus grande longueur est $BC={{eval:x+y-z}}~\\unit{cm}$ et la somme des deux autres est ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
+					"La somme est plus grande que $BC$ : les trois points ne sont pas alignés, aucun n'est entre les deux autres."
+				]
+			},
+			"hint": "Repère la plus grande des trois longueurs : elle joint les deux points les plus éloignés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point mal choisi",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Point mal choisi",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Somme non vérifiée",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point mal choisi",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Point mal choisi",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Somme non vérifiée",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point mal choisi",
+			"variationIndex": 2,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Point mal choisi",
+			"variationIndex": 2,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la plus grande des trois longueurs : le point du milieu n'est pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Somme non vérifiée",
+			"variationIndex": 2,
+			"variables": {
+				"x": "5",
+				"y": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"z": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme non vérifiée",
+			"variationIndex": 3,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"z": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+			}
+		},
+		{
+			"description": "Somme non vérifiée",
+			"variationIndex": 3,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"z": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+			}
+		},
+		{
+			"description": "Somme non vérifiée",
+			"variationIndex": 3,
+			"variables": {
+				"x": "5",
+				"y": "7",
+				"z": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les deux plus petites longueurs, puis compare avec la plus grande."
+			}
+		}
+	]
+}

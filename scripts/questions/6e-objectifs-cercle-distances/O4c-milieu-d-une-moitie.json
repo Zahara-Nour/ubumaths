@@ -1,0 +1,158 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Calculer une longueur grâce au milieu d'un segment : cas 3",
+	"description": "Le milieu d'une moitié : deux étapes.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $I$ est le milieu du segment $[AB]$, et le point $J$ est le milieu du segment $[IB]$.\n\nOn sait que $AB={{eval:4*u}}~\\unit{cm}$.\n\n$AJ=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u}}",
+							"label": "Longueur de JB",
+							"message": "C'est la longueur du morceau entre $J$ et $B$ : on cherche la distance entre $A$ et $J$."
+						},
+						{
+							"answer": "{{eval:2*u}}",
+							"label": "Une seule étape",
+							"message": "C'est la distance entre $A$ et $I$ : $J$ est plus loin que $I$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est le milieu de $[AB]$, donc $AI=IB={{eval:4*u}}\\div2={{eval:2*u}}~\\unit{cm}$",
+					"$J$ est le milieu de $[IB]$, donc $IJ={{eval:2*u}}\\div2={{u}}~\\unit{cm}$",
+					"$AJ=AI+IJ={{eval:2*u}}+{{u}}={{eval:3*u}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Calcule d'abord $AI$, puis $IJ$. Un dessin à main levée aide."
+		},
+		{
+			"statement": "Le point $I$ est le milieu du segment $[AB]$, et le point $J$ est le milieu du segment $[IB]$.\n\nOn sait que $IJ={{u}}~\\unit{cm}$.\n\n$AB=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u}}",
+							"label": "Une seule étape",
+							"message": "C'est la distance entre $I$ et $B$, la moitié du segment entier : il reste à doubler."
+						},
+						{
+							"answer": "{{eval:3*u}}",
+							"label": "Longueur de AJ",
+							"message": "C'est la distance entre $A$ et $J$ : il manque le morceau entre $J$ et $B$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$J$ est le milieu de $[IB]$, donc $IB=2\\times{{u}}={{eval:2*u}}~\\unit{cm}$",
+					"$I$ est le milieu de $[AB]$, donc $AB=2\\times{{eval:2*u}}={{eval:4*u}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Remonte étape par étape : trouve d'abord $IB$, puis $AB$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueur de JB",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du morceau entre $J$ et $B$ : on cherche la distance entre $A$ et $J$."
+			}
+		},
+		{
+			"description": "Une seule étape",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance entre $A$ et $I$ : $J$ est plus loin que $I$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule étape",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance entre $I$ et $B$, la moitié du segment entier : il reste à doubler."
+			}
+		},
+		{
+			"description": "Longueur de AJ",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance entre $A$ et $J$ : il manque le morceau entre $J$ et $B$."
+			}
+		}
+	]
+}

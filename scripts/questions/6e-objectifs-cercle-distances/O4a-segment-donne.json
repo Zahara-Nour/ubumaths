@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Calculer une longueur grâce au milieu d'un segment : cas 1",
+	"description": "Le segment entier est donné, sans figure.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $I$ est le milieu du segment $[AB]$, et $AB={{eval:(2*h)/10;d}}~\\unit{cm}$.\n\n$AI=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..69"
+				}
+			],
+			"conditions": [
+				"mod(floor(h/5),2) == 1",
+				"mod(h,5) != 0",
+				"(h) - (4*h) != 0",
+				"(h) - (2*h) != 0",
+				"(h) - (h-5) != 0",
+				"(4*h) - (2*h) != 0",
+				"(4*h) - (h-5) != 0",
+				"(2*h) - (h-5) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*h/10;d}}",
+							"label": "Double au lieu de la moitié",
+							"message": "Tu as doublé : chaque moitié est plus petite que le segment entier."
+						},
+						{
+							"answer": "{{eval:2*h/10;d}}",
+							"label": "Segment entier",
+							"message": "C'est la longueur du segment entier : on cherche celle d'une moitié."
+						},
+						{
+							"answer": "{{eval:(h-5)/10;d}}",
+							"label": "Moitié d'une unité oubliée",
+							"message": "Pour prendre la moitié d'un nombre impair d'unités, n'oublie pas la demi-unité : cinq dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le milieu partage le segment en deux longueurs égales.",
+					"$AI={{eval:2*h/10;d}}\\div2={{eval:h/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Fais un dessin à main levée et code les longueurs égales."
+		},
+		{
+			"statement": "Le point $K$ est le milieu du segment $[EF]$, et $EF={{eval:(2*h)/10;d}}~\\unit{cm}$.\n\n$KF=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..69"
+				}
+			],
+			"conditions": [
+				"mod(floor(h/5),2) == 1",
+				"mod(h,5) != 0",
+				"(h) - (4*h) != 0",
+				"(h) - (2*h) != 0",
+				"(h) - (h-5) != 0",
+				"(4*h) - (2*h) != 0",
+				"(4*h) - (h-5) != 0",
+				"(2*h) - (h-5) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*h/10;d}}",
+							"label": "Double au lieu de la moitié",
+							"message": "Tu as doublé : chaque moitié est plus petite que le segment entier."
+						},
+						{
+							"answer": "{{eval:2*h/10;d}}",
+							"label": "Segment entier",
+							"message": "C'est la longueur du segment entier : on cherche celle d'une moitié."
+						},
+						{
+							"answer": "{{eval:(h-5)/10;d}}",
+							"label": "Moitié d'une unité oubliée",
+							"message": "Pour prendre la moitié d'un nombre impair d'unités, n'oublie pas la demi-unité : cinq dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le milieu partage le segment en deux longueurs égales.",
+					"$KF={{eval:2*h/10;d}}\\div2={{eval:h/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Fais un dessin à main levée et code les longueurs égales."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double au lieu de la moitié",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["14.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé : chaque moitié est plus petite que le segment entier."
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du segment entier : on cherche celle d'une moitié."
+			}
+		},
+		{
+			"description": "Moitié d'une unité oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour prendre la moitié d'un nombre impair d'unités, n'oublie pas la demi-unité : cinq dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double au lieu de la moitié",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["14.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé : chaque moitié est plus petite que le segment entier."
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du segment entier : on cherche celle d'une moitié."
+			}
+		},
+		{
+			"description": "Moitié d'une unité oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour prendre la moitié d'un nombre impair d'unités, n'oublie pas la demi-unité : cinq dixièmes."
+			}
+		}
+	]
+}

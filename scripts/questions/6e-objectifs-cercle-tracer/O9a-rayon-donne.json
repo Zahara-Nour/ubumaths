@@ -1,0 +1,141 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Tracer un cercle dont on connaît le centre et le rayon ou le diamètre : cas 1",
+	"description": "Le rayon est donné, au millimètre près.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trace le cercle de centre $O$ et de rayon ${{eval:(x)/10;d}}~\\unit{cm}$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\noutils: regle, compas\nverifier: cercle c = cercle(O, rayon={{eval:x/10;d}} cm)\n---\nO = point(7, 7)\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "26..56"
+				}
+			],
+			"conditions": ["mod(x,10) != 0"],
+			"correction": {
+				"steps": [
+					"On pose le zéro de la règle graduée sur $O$, on pique le compas en $O$ et on l'ouvre jusqu'à ${{eval:(x)/10;d}}~\\unit{cm}$",
+					"On trace le cercle en tournant."
+				]
+			},
+			"hint": "De combien faut-il ouvrir le compas : du rayon ou du diamètre ?"
+		},
+		{
+			"statement": "Trace le cercle de centre $O$ et de rayon ${{x}}~\\unit{mm}$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\noutils: regle, compas\nverifier: cercle c = cercle(O, rayon={{eval:x/10;d}} cm)\n---\nO = point(7, 7)\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "26..56"
+				}
+			],
+			"conditions": ["mod(x,10) != 0"],
+			"correction": {
+				"steps": [
+					"${{x}}~\\unit{mm}={{eval:(x)/10;d}}~\\unit{cm}$",
+					"On pose le zéro de la règle graduée sur $O$, on pique le compas en $O$ et on l'ouvre jusqu'à ${{eval:(x)/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Dix millimètres font un centimètre. De combien faut-il ouvrir le compas ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;10.7;7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un demi-centimètre de trop",
+			"variationIndex": 0,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;11.2;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rayon pris pour le diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;8.85;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compas ouvert sans la règle",
+			"variationIndex": 0,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["cercle(7;7;10.7;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;10.7;7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un demi-centimètre de trop",
+			"variationIndex": 1,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;11.2;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rayon pris pour le diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;8.85;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compas ouvert sans la règle",
+			"variationIndex": 1,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["cercle(7;7;10.7;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

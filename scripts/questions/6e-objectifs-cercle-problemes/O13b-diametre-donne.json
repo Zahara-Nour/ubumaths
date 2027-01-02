@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-163"
+	},
+	"title": "Dire si un point est sur un cercle, à l'intérieur ou à l'extérieur : cas 2",
+	"description": "Diamètre donné ; piège : comparer la distance au diamètre.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un cercle a pour centre $O$ et pour **diamètre** ${{eval:(2*h)/10;d}}~\\unit{cm}$. Le point $M$ est tel que $OM={{eval:(h)/10;d}}~\\unit{cm}$.\n\nOù est le point $M$ ?\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..49"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Comparaison avec le diamètre",
+							"message": "Tu as comparé avec le diamètre : calcule d'abord le rayon."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise comparaison",
+							"message": "Calcule le rayon, puis compare avec lui la distance de $M$ au centre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre : ${{eval:2*h/10;d}}\\div2={{eval:(h)/10;d}}~\\unit{cm}$",
+					"La distance ${{eval:(h)/10;d}}~\\unit{cm}$ est égale au rayon : $M$ est sur le cercle."
+				]
+			},
+			"hint": "Quel est le rayon de ce cercle ?"
+		},
+		{
+			"statement": "Un cercle a pour centre $O$ et pour **diamètre** ${{eval:(2*h)/10;d}}~\\unit{cm}$. Le point $M$ est tel que $OM={{eval:(h+u)/10;d}}~\\unit{cm}$.\n\nOù est le point $M$ ?\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..49"
+				},
+				{
+					"name": "u",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise comparaison",
+							"message": "Calcule le rayon, puis compare avec lui la distance de $M$ au centre."
+						},
+						{
+							"answer": "1",
+							"label": "Comparaison avec le diamètre",
+							"message": "Tu as comparé avec le diamètre : calcule d'abord le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre : ${{eval:2*h/10;d}}\\div2={{eval:(h)/10;d}}~\\unit{cm}$",
+					"La distance ${{eval:(h+u)/10;d}}~\\unit{cm}$ est plus grande que le rayon : $M$ est à l'extérieur du cercle."
+				]
+			},
+			"hint": "Quel est le rayon de ce cercle ?"
+		},
+		{
+			"statement": "Un cercle a pour centre $O$ et pour **diamètre** ${{eval:(2*h)/10;d}}~\\unit{cm}$. Le point $M$ est tel que $OM={{eval:(2*h)/10;d}}~\\unit{cm}$.\n\nOù est le point $M$ ?\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..49"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Comparaison avec le diamètre",
+							"message": "Tu as comparé avec le diamètre : calcule d'abord le rayon."
+						},
+						{
+							"answer": "1",
+							"label": "Comparaison avec le diamètre",
+							"message": "Tu as comparé avec le diamètre : calcule d'abord le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre : ${{eval:2*h/10;d}}\\div2={{eval:(h)/10;d}}~\\unit{cm}$",
+					"La distance ${{eval:(2*h)/10;d}}~\\unit{cm}$ est plus grande que le rayon : $M$ est à l'extérieur du cercle."
+				]
+			},
+			"hint": "Quel est le rayon de ce cercle ?"
+		},
+		{
+			"statement": "Un cercle a pour centre $O$ et pour **diamètre** ${{eval:(2*h)/10;d}}~\\unit{cm}$. Le point $M$ est tel que $OM={{eval:(h-u)/10;d}}~\\unit{cm}$.\n\nOù est le point $M$ ?\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..49"
+				},
+				{
+					"name": "u",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise comparaison",
+							"message": "Calcule le rayon, puis compare avec lui la distance de $M$ au centre."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise comparaison",
+							"message": "Calcule le rayon, puis compare avec lui la distance de $M$ au centre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre : ${{eval:2*h/10;d}}\\div2={{eval:(h)/10;d}}~\\unit{cm}$",
+					"La distance ${{eval:(h-u)/10;d}}~\\unit{cm}$ est plus petite que le rayon : $M$ est à l'intérieur du cercle."
+				]
+			},
+			"hint": "Quel est le rayon de ce cercle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "36"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparaison avec le diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"h": "36"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé avec le diamètre : calcule d'abord le rayon."
+			}
+		},
+		{
+			"description": "Mauvaise comparaison",
+			"variationIndex": 0,
+			"variables": {
+				"h": "36"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le rayon, puis compare avec lui la distance de $M$ au centre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "36",
+				"u": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise comparaison",
+			"variationIndex": 1,
+			"variables": {
+				"h": "36",
+				"u": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le rayon, puis compare avec lui la distance de $M$ au centre."
+			}
+		},
+		{
+			"description": "Comparaison avec le diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"h": "36",
+				"u": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé avec le diamètre : calcule d'abord le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"h": "36"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparaison avec le diamètre",
+			"variationIndex": 2,
+			"variables": {
+				"h": "36"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé avec le diamètre : calcule d'abord le rayon."
+			}
+		},
+		{
+			"description": "Comparaison avec le diamètre",
+			"variationIndex": 2,
+			"variables": {
+				"h": "36"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé avec le diamètre : calcule d'abord le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"h": "36",
+				"u": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise comparaison",
+			"variationIndex": 3,
+			"variables": {
+				"h": "36",
+				"u": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le rayon, puis compare avec lui la distance de $M$ au centre."
+			}
+		},
+		{
+			"description": "Mauvaise comparaison",
+			"variationIndex": 3,
+			"variables": {
+				"h": "36",
+				"u": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le rayon, puis compare avec lui la distance de $M$ au centre."
+			}
+		}
+	]
+}

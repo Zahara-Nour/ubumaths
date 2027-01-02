@@ -1,0 +1,184 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Placer le milieu d'un segment : cas 1",
+	"description": "Sur papier uni, à la règle graduée : longueur avec des millimètres.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Place le milieu $I$ du segment $[AB]$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 9\noutils: regle, point\nverifier: point I = milieu(A, B)\n---\nA = point(2, 4, etiquette=\"gauche\")\nB = point(A, longueur={{eval:h/5;d}}, angle=0, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "32..48"
+				}
+			],
+			"conditions": ["mod(h,5) != 0"],
+			"correction": {
+				"steps": [
+					"On mesure le segment avec la règle graduée : $AB={{eval:h/5;d}}~\\unit{cm}$",
+					"On calcule la moitié : ${{eval:h/5;d}}\\div2={{eval:h/10;d}}~\\unit{cm}$",
+					"On place $I$ sur $[AB]$, à ${{eval:h/10;d}}~\\unit{cm}$ de $A$."
+				]
+			},
+			"hint": "Mesure d'abord le segment avec la règle graduée. À quelle distance de $A$ est le milieu ?"
+		},
+		{
+			"statement": "Place le milieu $I$ du segment $[AB]$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 9\noutils: regle, point\nverifier: point I = milieu(A, B)\n---\nA = point(2, 2, etiquette=\"gauche\")\nB = point(A, longueur={{eval:h/5;d}}, angle=25, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "32..48"
+				}
+			],
+			"conditions": ["mod(h,5) != 0"],
+			"correction": {
+				"steps": [
+					"On mesure le segment avec la règle graduée : $AB={{eval:h/5;d}}~\\unit{cm}$",
+					"On calcule la moitié : ${{eval:h/5;d}}\\div2={{eval:h/10;d}}~\\unit{cm}$",
+					"On place $I$ sur $[AB]$, à ${{eval:h/10;d}}~\\unit{cm}$ de $A$."
+				]
+			},
+			"hint": "Mesure d'abord le segment avec la règle graduée. À quelle distance de $A$ est le milieu ?"
+		},
+		{
+			"statement": "Place le milieu $I$ du segment $[AB]$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 9\noutils: regle, point\nverifier: point I = milieu(A, B)\n---\nA = point(2, 7, etiquette=\"gauche\")\nB = point(A, longueur={{eval:h/5;d}}, angle=-20, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "32..48"
+				}
+			],
+			"conditions": ["mod(h,5) != 0"],
+			"correction": {
+				"steps": [
+					"On mesure le segment avec la règle graduée : $AB={{eval:h/5;d}}~\\unit{cm}$",
+					"On calcule la moitié : ${{eval:h/5;d}}\\div2={{eval:h/10;d}}~\\unit{cm}$",
+					"On place $I$ sur $[AB]$, à ${{eval:h/10;d}}~\\unit{cm}$ de $A$."
+				]
+			},
+			"hint": "Mesure d'abord le segment avec la règle graduée. À quelle distance de $A$ est le milieu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["regle(2;4;9.4;4.0;1)|point(5.7;4.0)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quatre millimètres trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["regle(2;4;9.4;4.0;1)|point(6.1000000000000005;4.0)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point hors du segment",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["regle(2;4;9.4;4.0;1)|point(5.7;5.0)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(2;2;8.70667762407121;5.1273751368811755;1)|point(5.353338812035605;3.5636875684405878)"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quatre millimètres trop loin",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(2;2;8.70667762407121;5.1273751368811755;1)|point(5.715861926850265;3.732734873136868)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point hors du segment",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(2;2;8.70667762407121;5.1273751368811755;1)|point(5.353338812035605;4.563687568440588)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(2;7;8.953725393815724;4.469050939390051;1)|point(5.476862696907862;5.734525469695026)"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quatre millimètres trop loin",
+			"variationIndex": 2,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(2;7;8.953725393815724;4.469050939390051;1)|point(5.852739745222225;5.597717412364759)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point hors du segment",
+			"variationIndex": 2,
+			"variables": {
+				"h": "37"
+			},
+			"answers": [
+				"regle(2;7;8.953725393815724;4.469050939390051;1)|point(5.476862696907862;6.734525469695026)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

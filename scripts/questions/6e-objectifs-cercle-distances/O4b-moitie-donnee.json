@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Calculer une longueur grâce au milieu d'un segment : cas 2",
+	"description": "Une moitié est donnée, sans figure.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $I$ est le milieu du segment $[AB]$, et $AI={{eval:(h)/10;d}}~\\unit{cm}$.\n\n$AB=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..69"
+				}
+			],
+			"conditions": [
+				"mod(h,10) >= 6",
+				"mod(h,2) == 1",
+				"(2*h) - (h/2) != 0",
+				"(2*h) - (h) != 0",
+				"(2*h) - (20*floor(h/10)+2*mod(h,10)/10) != 0",
+				"(h/2) - (h) != 0",
+				"(h/2) - (20*floor(h/10)+2*mod(h,10)/10) != 0",
+				"(h) - (20*floor(h/10)+2*mod(h,10)/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*h/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h/20;d}}",
+							"label": "Moitié au lieu du double",
+							"message": "Tu as pris la moitié : le segment entier est plus long que la longueur donnée."
+						},
+						{
+							"answer": "{{eval:h/10;d}}",
+							"label": "Une seule moitié",
+							"message": "C'est la longueur d'une moitié : on cherche celle du segment entier."
+						},
+						{
+							"answer": "{{eval:2*floor(h/10)+2*mod(h,10)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Tu as calculé séparément avant et après la virgule : dix dixièmes font une unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le milieu partage le segment en deux longueurs égales.",
+					"$AB=2\\times{{eval:h/10;d}}={{eval:2*h/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Fais un dessin à main levée et code les longueurs égales."
+		},
+		{
+			"statement": "Le point $K$ est le milieu du segment $[EF]$, et $KF={{eval:(h)/10;d}}~\\unit{cm}$.\n\n$EF=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..69"
+				}
+			],
+			"conditions": [
+				"mod(h,10) >= 6",
+				"mod(h,2) == 1",
+				"(2*h) - (h/2) != 0",
+				"(2*h) - (h) != 0",
+				"(2*h) - (20*floor(h/10)+2*mod(h,10)/10) != 0",
+				"(h/2) - (h) != 0",
+				"(h/2) - (20*floor(h/10)+2*mod(h,10)/10) != 0",
+				"(h) - (20*floor(h/10)+2*mod(h,10)/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*h/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h/20;d}}",
+							"label": "Moitié au lieu du double",
+							"message": "Tu as pris la moitié : le segment entier est plus long que la longueur donnée."
+						},
+						{
+							"answer": "{{eval:h/10;d}}",
+							"label": "Une seule moitié",
+							"message": "C'est la longueur d'une moitié : on cherche celle du segment entier."
+						},
+						{
+							"answer": "{{eval:2*floor(h/10)+2*mod(h,10)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Tu as calculé séparément avant et après la virgule : dix dixièmes font une unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le milieu partage le segment en deux longueurs égales.",
+					"$EF=2\\times{{eval:h/10;d}}={{eval:2*h/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Fais un dessin à main levée et code les longueurs égales."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié au lieu du double",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["1.85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié : le segment entier est plus long que la longueur donnée."
+			}
+		},
+		{
+			"description": "Une seule moitié",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur d'une moitié : on cherche celle du segment entier."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["6.14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé séparément avant et après la virgule : dix dixièmes font une unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié au lieu du double",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["1.85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié : le segment entier est plus long que la longueur donnée."
+			}
+		},
+		{
+			"description": "Une seule moitié",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur d'une moitié : on cherche celle du segment entier."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["6.14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé séparément avant et après la virgule : dix dixièmes font une unité."
+			}
+		}
+	]
+}

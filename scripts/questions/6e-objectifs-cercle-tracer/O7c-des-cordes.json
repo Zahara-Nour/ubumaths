@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Reconnaître un rayon, un diamètre, une corde sur une figure : cas 3",
+	"description": "Toutes les cordes ; piège : oublier le diamètre.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un cercle de centre $O$.\n\n```figure\nfenetre: -4.2 ; 4.2 ; -4.1 ; 4.1\ndescription: Un cercle de centre O et six segments : OA, OB, CD, EF, GH et OK.\n---\nO = point(0, 0, etiquette=\"aucune\")\ncercle(O, rayon=3, epaisseur=2)\nA = point(1.5, 2.598, etiquette=\"aucune\")\ntexte(1.75, 3.031, \"A\")\nB = point(2.598, -1.5, etiquette=\"aucune\")\ntexte(3.031, -1.75, \"B\")\nC = point(2.819, 1.026, etiquette=\"aucune\")\ntexte(3.289, 1.197, \"C\")\nD = point(-2.819, -1.026, etiquette=\"aucune\")\ntexte(-3.289, -1.197, \"D\")\nE = point(-1.721, 2.457, etiquette=\"aucune\")\ntexte(-2.008, 2.867, \"E\")\nF = point(-2.989, 0.261, etiquette=\"aucune\")\ntexte(-3.487, 0.305, \"F\")\nG = point(1.026, -2.819, etiquette=\"aucune\")\ntexte(1.197, -3.289, \"G\")\nH = point(-0.209, 2.993, etiquette=\"aucune\")\ntexte(-0.244, 3.491, \"H\")\nK = point(-0.65, -1.785, etiquette=\"aucune\")\ntexte(-0.821, -2.255, \"K\")\ntexte(-0.383, 0.321, \"O\")\nsegment(O, A, couleur=\"bleu\")\nsegment(O, B, couleur=\"bleu\")\nsegment(C, D, couleur=\"bleu\")\nsegment(E, F, couleur=\"bleu\")\nsegment(G, H, couleur=\"bleu\")\nsegment(O, K, couleur=\"bleu\")\n```\n\nCoche **tous** les segments qui sont des **cordes** de ce cercle.\n\n```choix\nplusieurs: oui\n- $[OA]$\n- $[OB]$\n- $[CD]$\n- $[EF]$\n- $[GH]$\n- $[OK]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2;3;4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rayon",
+							"message": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+						},
+						{
+							"answer": "1",
+							"label": "Rayon",
+							"message": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+						},
+						{
+							"answer": "5",
+							"label": "Segment intérieur",
+							"message": "Une corde a ses deux extrémités sur le cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une corde joint deux points du cercle.",
+					"Ce sont les segments $[EF]$, $[GH]$ et $[CD]$. Un diamètre est une corde qui passe par le centre."
+				]
+			},
+			"hint": "Une corde a ses deux extrémités sur le cercle. A-t-elle le droit de passer par le centre ?"
+		},
+		{
+			"statement": "Voici un cercle de centre $O$.\n\n```figure\nfenetre: -4.2 ; 4.2 ; -4.1 ; 4.1\ndescription: Un cercle de centre O et six segments : OA, OB, CD, EF, GH et OK.\n---\nO = point(0, 0, etiquette=\"aucune\")\ncercle(O, rayon=3, epaisseur=2)\nA = point(-2.954, -0.521, etiquette=\"aucune\")\ntexte(-3.447, -0.608, \"A\")\nB = point(-0.521, 2.954, etiquette=\"aucune\")\ntexte(-0.608, 3.447, \"B\")\nC = point(-2.598, 1.5, etiquette=\"aucune\")\ntexte(-3.031, 1.75, \"C\")\nD = point(2.598, -1.5, etiquette=\"aucune\")\ntexte(3.031, -1.75, \"D\")\nE = point(-0.776, -2.898, etiquette=\"aucune\")\ntexte(-0.906, -3.381, \"E\")\nF = point(1.721, -2.457, etiquette=\"aucune\")\ntexte(2.008, -2.867, \"F\")\nG = point(1.5, 2.598, etiquette=\"aucune\")\ntexte(1.75, 3.031, \"G\")\nH = point(-2.158, -2.084, etiquette=\"aucune\")\ntexte(-2.518, -2.431, \"H\")\nK = point(1.785, 0.65, etiquette=\"aucune\")\ntexte(2.255, 0.821, \"K\")\ntexte(-0.0, -0.5, \"O\")\nsegment(O, A, couleur=\"bleu\")\nsegment(O, B, couleur=\"bleu\")\nsegment(C, D, couleur=\"bleu\")\nsegment(E, F, couleur=\"bleu\")\nsegment(G, H, couleur=\"bleu\")\nsegment(O, K, couleur=\"bleu\")\n```\n\nCoche **tous** les segments qui sont des **cordes** de ce cercle.\n\n```choix\nplusieurs: oui\n- $[OA]$\n- $[OB]$\n- $[CD]$\n- $[EF]$\n- $[GH]$\n- $[OK]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2;3;4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rayon",
+							"message": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+						},
+						{
+							"answer": "1",
+							"label": "Rayon",
+							"message": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+						},
+						{
+							"answer": "5",
+							"label": "Segment intérieur",
+							"message": "Une corde a ses deux extrémités sur le cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une corde joint deux points du cercle.",
+					"Ce sont les segments $[EF]$, $[GH]$ et $[CD]$. Un diamètre est une corde qui passe par le centre."
+				]
+			},
+			"hint": "Une corde a ses deux extrémités sur le cercle. A-t-elle le droit de passer par le centre ?"
+		},
+		{
+			"statement": "Voici un cercle de centre $O$.\n\n```figure\nfenetre: -4.2 ; 4.2 ; -4.1 ; 4.1\ndescription: Un cercle de centre O et six segments : OA, OB, CD, EF, GH et OK.\n---\nO = point(0, 0, etiquette=\"aucune\")\ncercle(O, rayon=3, epaisseur=2)\nA = point(2.954, -0.521, etiquette=\"aucune\")\ntexte(3.447, -0.608, \"A\")\nB = point(0.521, 2.954, etiquette=\"aucune\")\ntexte(0.608, 3.447, \"B\")\nC = point(2.598, 1.5, etiquette=\"aucune\")\ntexte(3.031, 1.75, \"C\")\nD = point(-2.598, -1.5, etiquette=\"aucune\")\ntexte(-3.031, -1.75, \"D\")\nE = point(0.776, -2.898, etiquette=\"aucune\")\ntexte(0.906, -3.381, \"E\")\nF = point(-1.721, -2.457, etiquette=\"aucune\")\ntexte(-2.008, -2.867, \"F\")\nG = point(-1.5, 2.598, etiquette=\"aucune\")\ntexte(-1.75, 3.031, \"G\")\nH = point(2.158, -2.084, etiquette=\"aucune\")\ntexte(2.518, -2.431, \"H\")\nK = point(-1.785, 0.65, etiquette=\"aucune\")\ntexte(-2.255, 0.821, \"K\")\ntexte(0.0, -0.5, \"O\")\nsegment(O, A, couleur=\"bleu\")\nsegment(O, B, couleur=\"bleu\")\nsegment(C, D, couleur=\"bleu\")\nsegment(E, F, couleur=\"bleu\")\nsegment(G, H, couleur=\"bleu\")\nsegment(O, K, couleur=\"bleu\")\n```\n\nCoche **tous** les segments qui sont des **cordes** de ce cercle.\n\n```choix\nplusieurs: oui\n- $[OA]$\n- $[OB]$\n- $[CD]$\n- $[EF]$\n- $[GH]$\n- $[OK]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2;3;4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rayon",
+							"message": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+						},
+						{
+							"answer": "1",
+							"label": "Rayon",
+							"message": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+						},
+						{
+							"answer": "5",
+							"label": "Segment intérieur",
+							"message": "Une corde a ses deux extrémités sur le cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une corde joint deux points du cercle.",
+					"Ce sont les segments $[EF]$, $[GH]$ et $[CD]$. Un diamètre est une corde qui passe par le centre."
+				]
+			},
+			"hint": "Une corde a ses deux extrémités sur le cercle. A-t-elle le droit de passer par le centre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2;3;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2;3;4;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+			}
+		},
+		{
+			"description": "Rayon",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2;3;4;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+			}
+		},
+		{
+			"description": "Segment intérieur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2;3;4;5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une corde a ses deux extrémités sur le cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2;3;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2;3;4;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+			}
+		},
+		{
+			"description": "Rayon",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2;3;4;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+			}
+		},
+		{
+			"description": "Segment intérieur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2;3;4;5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une corde a ses deux extrémités sur le cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2;3;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2;3;4;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+			}
+		},
+		{
+			"description": "Rayon",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2;3;4;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon part du centre : il n'a qu'une extrémité sur le cercle."
+			}
+		},
+		{
+			"description": "Segment intérieur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2;3;4;5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une corde a ses deux extrémités sur le cercle."
+			}
+		}
+	]
+}
