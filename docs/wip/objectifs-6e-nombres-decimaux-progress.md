@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : les 34 modèles neufs sont relus et publiés (2027-01-02) ; le fichier des 21 objectifs est dans la PR #5009, pas encore mergée,
+- **État** : les 34 modèles neufs sont relus et publiés (2027-01-02) ; le fichier des 21 objectifs est mergé (PR #5009),
   `scripts/objectifs/chapitres/6-nombres-decimaux.json`, simulation verte (68 modèles).
-- **Prochaine action** : merger #5009 (un contrôle relancé, panne réseau de GitHub), David écrit les objectifs, vérifier en base les 21 objectifs, puis demander l'accord pour retirer les 6 séries en double
+- **Prochaine action** : vérifier en base les 21 objectifs, puis demander l'accord pour retirer les 6 séries en double
   (5 Applications, et Comparer et ranger · Problèmes ; rattachées à ce seul chapitre, aucune évaluation ni devoir).
 - **En attente de David** : `creer-objectifs-chapitre.ts --fichier … --publier`, puis l'accord sur les séries.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
