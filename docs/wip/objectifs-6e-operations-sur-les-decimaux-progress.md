@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste des 21 objectifs validée (2027-01-02) ; paquets des groupes 1 et 2 validés, groupe 3 proposés.
-- **Prochaine action** : après validation du groupe 3, proposer les paquets du groupe 4 (Programmes de calcul).
-- **En attente de David** : valider les paquets du groupe 3, « Contrôler et résoudre » (étape 2).
+- **État** : liste des 21 objectifs validée (2027-01-02) ; paquets des groupes 1 à 3 validés, groupe 4 proposés.
+- **Prochaine action** : après validation du groupe 4, étape 3 : écrire les 47 modèles, groupe 1 d'abord.
+- **En attente de David** : valider les paquets du groupe 4, « Programmes de calcul » (étape 2).
 - **Pièges** : chapitres voisins pris par d'autres sessions (`6e-nombres-decimaux`, `6e-division`, `6e-cercle`) : ne
   modifier aucun modèle publié sans regarder s'ils s'en servent.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-operations-sur-les-decimaux`, branche
@@ -136,7 +136,7 @@ additifs du CM2 (`f0f354c8`, `fd017309`, `960e6a84`) n'ont pas la 6e dans leurs 
 14 modèles à créer. `e3d87166` et `44d352a2` mélangent les deux cas : pas dans T. L'aire d'un rectangle sert aussi au chapitre
 `6e-perimetres-et-aires` : `fdd849f5` n'est pas repris, il mêle entiers, conversions et lectures de figures.
 
-### Contrôler et résoudre — proposé le 2027-01-02, à valider
+### Contrôler et résoudre — validé par David (2027-01-02)
 
 | Objectif | Modèle                                                                                          | Paquets | État    |
 | -------- | ----------------------------------------------------------------------------------------------- | ------- | ------- |
@@ -166,3 +166,22 @@ additifs du CM2 (`f0f354c8`, `fd017309`, `960e6a84`) n'ont pas la 6e dans leurs 
 13 modèles à créer. `607ad9c5` n'a que des multiplications : la réponse se devine, d'où O16b. `7deff4e0`, `60ad8893` et
 `32b7a9bc` mélangent les cas : pas dans T. `60ad8893` et `2aae946c` servent aussi en 5e, `521c3ec8` au chapitre
 `6e-division` (session en cours) : ne pas les modifier.
+
+### Programmes de calcul — proposé le 2027-01-02, à valider
+
+| Objectif | Modèle                                                                                           | Paquets | État    |
+| -------- | ------------------------------------------------------------------------------------------------ | ------- | ------- |
+| 19       | `4aa51892` Identifier une instruction dans un programme                                          | E       | existe  |
+| 19       | O19a : cas 1, « Que fait cette instruction ? » : demander, calculer ou afficher                  | E, T    | à créer |
+| 19       | O19b : cas 2, même énoncé, programme avec « répéter » : à chaque tour, ou une seule fois après   | E, T    | à créer |
+| 20       | `f1295102` Exécuter un programme pour un nombre de départ                                        | E       | existe  |
+| 20       | O20a : cas 1, programme en phrases, nombre de départ décimal                                     | E, T    | à créer |
+| 20       | O20b : cas 2, même énoncé, le nombre de départ resert à la fin (« ajouter le nombre de départ ») | E, T    | à créer |
+| 20       | O20c : cas 3, même énoncé, programme en blocs                                                    | E, T    | à créer |
+| 21       | `befab91c` Programme pour un résultat donné                                                      | E       | existe  |
+| 21       | O21a : cas 1, un nombre choisi et son résultat (4 donne 12), tout programme juste accepté        | E, T    | à créer |
+| 21       | O21b : cas 2, même énoncé, deux nombres et leurs résultats (4 donne 12, 10 donne 30)             | E, T    | à créer |
+
+7 modèles à créer, 47 en tout. Les trois existants mélangent les cas : pas dans T. Avec un seul nombre, une addition suffit
+toujours, d'où O21b. O21a et O21b : blocs à assembler, qu'`essai-du-lot.ts` ne sait pas jouer ; David les essaie à la relecture.
+Écartés : `98f54315` et `42881663` (CM2 seulement), `363058b7` et `4cdf6959` (tracé et robot, pas de nombre de départ).
