@@ -56,7 +56,7 @@
 					"Il reste un calcul facile à faire de tête, ${{eval:(10*a+u+10*b+10-u)/10;d}}+{{eval:(10*m+t)/10;d}}={{eval:(10*a+u+10*b+10-u+10*m+t)/10;d}}$."
 				]
 			},
-			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
 		},
 		{
 			"statement": "On veut calculer vite ${{eval:(10*m+t)/10;d}}+{{eval:(10*a+u)/10;d}}+{{eval:(10*b+10-u)/10;d}}$. Coche les deux nombres à additionner en premier.\n\n```choix\nplusieurs: oui\n- ${{eval:(10*a+u)/10;d}}$\n- ${{eval:(10*b+10-u)/10;d}}$\n- ${{eval:(10*m+t)/10;d}}$\n```",
@@ -101,7 +101,7 @@
 					"Il reste un calcul facile à faire de tête, ${{eval:(10*a+u+10*b+10-u)/10;d}}+{{eval:(10*m+t)/10;d}}={{eval:(10*a+u+10*b+10-u+10*m+t)/10;d}}$."
 				]
 			},
-			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
 		},
 		{
 			"statement": "On veut calculer vite ${{eval:(10*b+10-u)/10;d}}+{{eval:(10*m+t)/10;d}}+{{eval:(10*a+u)/10;d}}$. Coche les deux nombres à additionner en premier.\n\n```choix\nplusieurs: oui\n- ${{eval:(10*a+u)/10;d}}$\n- ${{eval:(10*b+10-u)/10;d}}$\n- ${{eval:(10*m+t)/10;d}}$\n```",
@@ -146,7 +146,7 @@
 					"Il reste un calcul facile à faire de tête, ${{eval:(10*a+u+10*b+10-u)/10;d}}+{{eval:(10*m+t)/10;d}}={{eval:(10*a+u+10*b+10-u+10*m+t)/10;d}}$."
 				]
 			},
-			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
 		}
 	],
 	"testSpecs": [

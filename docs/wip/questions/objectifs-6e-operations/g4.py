@@ -25,7 +25,7 @@ DEMANDE = 'demander [Choisis un nombre.] et attendre'
 PROG = scratch(DEMANDE, 'mettre [nombre v] à ((réponse) * ({{a}}))', 'dire (nombre)')
 ROLES = ['demande un nombre à l\'utilisateur', 'fait un calcul et garde le résultat', 'affiche le résultat', 'lance le programme']
 NOMS = ['Entrée', 'Calcul', 'Affichage', 'Lancement']
-LIGNES = ['demander Choisis un nombre. et attendre', 'mettre nombre à réponse $\\times$ ${{a}}$', 'dire nombre']
+LIGNES = ['demander … et attendre', 'mettre nombre à réponse $\\times{{a}}$', 'dire nombre']
 MESSAGES = {0: 'Pour demander un nombre, le programme utilise « demander … et attendre ».', 1: 'Le calcul est fait par l\'instruction « mettre nombre à … ».', 2: 'Le résultat est affiché par l\'instruction « dire nombre ».', 3: 'Le programme est lancé quand on clique sur le drapeau vert.'}
 ETAPE = ['« demander … et attendre » pose la question, puis attend qu\'on tape un nombre.', '« mettre nombre à … » fait le calcul et garde le résultat, sans rien afficher.', '« dire nombre » affiche le résultat dans une bulle.']
 m19('O19a-cas-1', T19 % 1, 'Demander, calculer ou afficher.',
@@ -48,7 +48,7 @@ X = d('x/10')
 
 
 def phrases(*etapes):
-    return '\n'.join('- ' + x for x in ('Choisir un nombre.',) + etapes)
+    return '\n'.join('- ' + x for x in ('Choisir un nombre',) + etapes)
 
 
 R20 = '(a*x+10*b)*k'
@@ -93,16 +93,16 @@ def specs(nom, liste):
 AUTRES = 'D\'autres programmes sont justes, s\'ils utilisent le nombre choisi et affichent ce qui est demandé.'
 UN = 'affiche $%s$ quand on choisit le nombre ${{n}}$.'
 m21('O21a-cas-1', T21 % 1, 'Un seul nombre et son résultat.',
-    [programme(UN % ev('n*a'), 'afficher nombre × {{a}}', '{{n}}', vs(n='3..9', a='3..9'), ['On cherche une opération qui transforme ${{n}}$ en $%s$.' % ev('n*a'), 'Par exemple, ${{n}}\\times{{a}}=%s$. Le programme affiche « nombre $\\times$ ${{a}}$ ».' % ev('n*a'), AUTRES], 'Quelle opération transforme ${{n}}$ en $%s$ ?' % ev('n*a'), ['n != a']),
-     programme(UN % '{{r}}', 'afficher nombre - {{a}}', '{{n}}', vs(n='12..30', a='3..9', r='eval:n-a'), ['On cherche une opération qui transforme ${{n}}$ en ${{r}}$.', 'Par exemple, ${{n}}-{{a}}={{r}}$. Le programme affiche « nombre $-$ ${{a}}$ ».', AUTRES], 'Le résultat est-il plus grand ou plus petit que ${{n}}$ ?')], delay=240)
+    [programme(UN % ev('n*a'), 'afficher nombre × {{a}}', '{{n}}', vs(n='3..9', a='3..9'), ['On cherche une opération qui transforme ${{n}}$ en $%s$.' % ev('n*a'), 'Par exemple, ${{n}}\\times{{a}}=%s$. Le programme affiche « nombre choisi $\\times{{a}}$ ».' % ev('n*a'), AUTRES], 'Quelle opération transforme ${{n}}$ en $%s$ ?' % ev('n*a'), ['n != a']),
+     programme(UN % '{{r}}', 'afficher nombre - {{a}}', '{{n}}', vs(n='12..30', a='3..9', r='eval:n-a'), ['On cherche une opération qui transforme ${{n}}$ en ${{r}}$.', 'Par exemple, ${{n}}-{{a}}={{r}}$. Le programme affiche « nombre choisi $-{{a}}$ ».', AUTRES], 'Le résultat est-il plus grand ou plus petit que ${{n}}$ ?')], delay=240)
 V1, V2 = dict(n=4, a=3), dict(n=15, a=6, r=9)
 specs('O21a-cas-1', [('juste', 0, 'afficher nombre × 3', 'correct', V1), ('juste, par une addition', 0, 'afficher nombre + 8', 'correct', V1), ('résultat recopié', 0, 'afficher 12', 'incorrect', V1), ('ajoute le résultat', 0, 'afficher nombre + 12', 'incorrect', V1), ('rien d\'affiché', 0, 'mettre résultat à nombre × 3', 'incorrect', V1),
                      ('juste', 1, 'afficher nombre - 6', 'correct', V2), ('addition', 1, 'afficher nombre + 6', 'incorrect', V2)])
 DEUX = 'affiche $%s$ quand on choisit ${{n}}$, et $%s$ quand on choisit ${{m}}$.'
 H21 = 'Cherche une opération qui marche pour ${{n}}$, puis essaie-la avec ${{m}}$.'
 m21('O21b-cas-2', T21 % 2, 'Deux nombres et leurs résultats.',
-    [programme(DEUX % (ev('n*a'), ev('m*a')), 'afficher nombre × {{a}}', '{{n}} ; {{m}}', vs(n='3..6', m='7..10', a='3..9'), ['Ajouter $%s$ marche pour ${{n}}$, mais pas pour ${{m}}$.' % ev('n*a-n'), 'Multiplier par ${{a}}$ marche pour les deux : ${{n}}\\times{{a}}=%s$ et ${{m}}\\times{{a}}=%s$.' % (ev('n*a'), ev('m*a')), 'Le programme affiche « nombre $\\times$ ${{a}}$ ».'], H21),
-     programme(DEUX % (ev('n*k'), ev('m+n*k-n')), 'afficher nombre + {{a}}', '{{n}} ; {{m}}', vs(n='3..6', m='7..10', k='2..4', a='eval:n*k-n'), ['Multiplier par ${{k}}$ marche pour ${{n}}$, mais pas pour ${{m}}$.', 'Ajouter ${{a}}$ marche pour les deux : ${{n}}+{{a}}=%s$ et ${{m}}+{{a}}=%s$.' % (ev('n*k'), ev('m+a')), 'Le programme affiche « nombre $+$ ${{a}}$ ».'], H21)], delay=300)
+    [programme(DEUX % (ev('n*a'), ev('m*a')), 'afficher nombre × {{a}}', '{{n}} ; {{m}}', vs(n='3..6', m='7..10', a='3..9'), ['Ajouter $%s$ marche pour ${{n}}$, mais pas pour ${{m}}$.' % ev('n*a-n'), 'Multiplier par ${{a}}$ marche pour les deux : ${{n}}\\times{{a}}=%s$ et ${{m}}\\times{{a}}=%s$.' % (ev('n*a'), ev('m*a')), 'Le programme affiche « nombre choisi $\\times{{a}}$ ».'], H21),
+     programme(DEUX % (ev('n*k'), ev('m+n*k-n')), 'afficher nombre + {{a}}', '{{n}} ; {{m}}', vs(n='3..6', m='7..10', k='2..4', a='eval:n*k-n'), ['Multiplier par ${{k}}$ marche pour ${{n}}$, mais pas pour ${{m}}$.', 'Ajouter ${{a}}$ marche pour les deux : ${{n}}+{{a}}=%s$ et ${{m}}+{{a}}=%s$.' % (ev('n*k'), ev('m+a')), 'Le programme affiche « nombre choisi $+{{a}}$ ».'], H21)], delay=300)
 V1, V2 = dict(n=4, m=10, a=3), dict(n=4, m=10, k=3, a=8)
 specs('O21b-cas-2', [('juste', 0, 'afficher nombre × 3', 'correct', V1), ('ne marche que pour le premier', 0, 'afficher nombre + 8', 'incorrect', V1), ('ne marche que pour le second', 0, 'afficher nombre + 20', 'incorrect', V1), ('résultat recopié', 0, 'afficher 12', 'incorrect', V1),
                      ('juste', 1, 'afficher nombre + 8', 'correct', V2), ('ne marche que pour le premier', 1, 'afficher nombre × 3', 'incorrect', V2)])

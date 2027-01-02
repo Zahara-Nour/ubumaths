@@ -54,7 +54,7 @@
 					"On calcule ${{eval:p/10;d}}+{{eval:q/10;d}}$."
 				]
 			},
-			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
+			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
 		},
 		{
 			"statement": "Un bidon contient ${{eval:p/10;d}}~\\unit{L}$ d'eau. Malik en verse ${{eval:q/10;d}}~\\unit{L}$ dans un seau.\n\nPour trouver la quantité d'eau qui reste dans le bidon, on calcule :\n\n```choix\nmelanger: non\n- ${{eval:p/10;d}}+{{eval:q/10;d}}$\n- ${{eval:p/10;d}}-{{eval:q/10;d}}$\n- ${{eval:p/10;d}}\\times{{eval:q/10;d}}$\n- ${{eval:p/10;d}}\\div{{eval:q/10;d}}$\n```",
@@ -97,7 +97,7 @@
 					"On calcule ${{eval:p/10;d}}-{{eval:q/10;d}}$."
 				]
 			},
-			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
+			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
 		},
 		{
 			"statement": "${{q}}$ cahiers identiques coûtent ${{eval:(10*p*q)/100;d2}}~\\unit{€}$ en tout.\n\nPour trouver le prix d'un cahier, on calcule :\n\n```choix\nmelanger: non\n- ${{eval:(10*p*q)/100;d2}}+{{q}}$\n- ${{eval:(10*p*q)/100;d2}}-{{q}}$\n- ${{eval:(10*p*q)/100;d2}}\\times{{q}}$\n- ${{eval:(10*p*q)/100;d2}}\\div{{q}}$\n```",
@@ -140,7 +140,7 @@
 					"On calcule ${{eval:(10*p*q)/100;d2}}\\div{{q}}$."
 				]
 			},
-			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
+			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
 		}
 	],
 	"testSpecs": [

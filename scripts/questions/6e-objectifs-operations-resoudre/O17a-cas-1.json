@@ -68,7 +68,7 @@
 					"Léa paie ${{eval:(p*q)/100;d2}}$ euros."
 				]
 			},
-			"hint": "Que ferais-tu pour $2$ kilogrammes ?"
+			"hint": "Que ferais-tu pour $2$ kilogrammes ?"
 		},
 		{
 			"statement": "Un tissu coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre. Malik en achète ${{eval:q/10;d}}~\\unit{m}$.\n\nMalik paie $?$ euros.",
@@ -120,7 +120,7 @@
 					"Malik paie ${{eval:(p*q)/100;d2}}$ euros."
 				]
 			},
-			"hint": "Que ferais-tu pour $2$ mètres ?"
+			"hint": "Que ferais-tu pour $2$ mètres ?"
 		},
 		{
 			"statement": "Une huile coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le litre. Inès en achète ${{eval:q/10;d}}~\\unit{L}$.\n\nInès paie $?$ euros.",
@@ -172,7 +172,7 @@
 					"Inès paie ${{eval:(p*q)/100;d2}}$ euros."
 				]
 			},
-			"hint": "Que ferais-tu pour $2$ litres ?"
+			"hint": "Que ferais-tu pour $2$ litres ?"
 		}
 	],
 	"testSpecs": [

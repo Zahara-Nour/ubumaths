@@ -69,7 +69,7 @@
 					"La quantité est plus petite que $1$, donc le prix payé est plus petit que ${{eval:(10*p)/100;d2}}$ euros."
 				]
 			},
-			"hint": "Que ferais-tu pour $2$ kilogrammes ?"
+			"hint": "Que ferais-tu pour $2$ kilogrammes ?"
 		},
 		{
 			"statement": "Un tissu coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre. Malik en achète ${{eval:q/10;d}}~\\unit{m}$.\n\nMalik paie $?$ euros.",
@@ -122,7 +122,7 @@
 					"La quantité est plus petite que $1$, donc le prix payé est plus petit que ${{eval:(10*p)/100;d2}}$ euros."
 				]
 			},
-			"hint": "Que ferais-tu pour $2$ mètres ?"
+			"hint": "Que ferais-tu pour $2$ mètres ?"
 		},
 		{
 			"statement": "Une huile coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le litre. Inès en achète ${{eval:q/10;d}}~\\unit{L}$.\n\nInès paie $?$ euros.",
@@ -175,7 +175,7 @@
 					"La quantité est plus petite que $1$, donc le prix payé est plus petit que ${{eval:(10*p)/100;d2}}$ euros."
 				]
 			},
-			"hint": "Que ferais-tu pour $2$ litres ?"
+			"hint": "Que ferais-tu pour $2$ litres ?"
 		}
 	],
 	"testSpecs": [

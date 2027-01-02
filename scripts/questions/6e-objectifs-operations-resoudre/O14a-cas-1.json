@@ -30,7 +30,7 @@
 				},
 				{
 					"name": "t1",
-					"expression": "3..9"
+					"expression": "3..29!m(10)"
 				},
 				{
 					"name": "m2",
@@ -46,7 +46,7 @@
 				},
 				{
 					"name": "t2",
-					"expression": "3..9"
+					"expression": "3..29!m(10)"
 				},
 				{
 					"name": "m3",
@@ -62,7 +62,7 @@
 				},
 				{
 					"name": "t3",
-					"expression": "3..9"
+					"expression": "3..29!m(10)"
 				}
 			],
 			"conditions": [
@@ -100,7 +100,7 @@
 			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
 		},
 		{
-			"statement": "Un seul de ces trois résultats est impossible. Trouve-le sans poser les opérations.\n\n```choix\n- ${{eval:(100*m1+t1)/10;d}}\\times{{eval:(10*n1+s1)/10;d}}={{eval:10*((100*m1+t1)*(10*n1+s1))/100;d}}$\n- ${{eval:(100*m2+t2)/10;d}}\\times{{eval:(10*n2+s2)/10;d}}={{eval:((100*m2+t2)*(10*n2+s2))/100;d}}$\n- ${{eval:(100*m3+t3)/10;d}}\\times{{eval:(10*n3+s3)/10;d}}={{eval:((100*m3+t3)*(10*n3+s3))/100;d}}$\n```",
+			"statement": "Un seul de ces trois résultats est impossible. Trouve-le sans poser les opérations.\n\n```choix\n- ${{eval:(100*m1+t1)/10;d}}\\times{{eval:(10*n1+s1)/10;d}}={{if:floor(((100*m1+t1)*(10*n1+s1))/10)>=1000|{{eval:floor((floor(((100*m1+t1)*(10*n1+s1))/10))/1000)}}\\,{{eval:floor(mod(floor(((100*m1+t1)*(10*n1+s1))/10),1000)/100)}}{{eval:floor(mod(floor(((100*m1+t1)*(10*n1+s1))/10),100)/10)}}{{eval:mod(floor(((100*m1+t1)*(10*n1+s1))/10),10)}}|{{eval:floor(((100*m1+t1)*(10*n1+s1))/10)}}}}.{{eval:mod((100*m1+t1)*(10*n1+s1),10)}}$\n- ${{eval:(100*m2+t2)/10;d}}\\times{{eval:(10*n2+s2)/10;d}}={{eval:((100*m2+t2)*(10*n2+s2))/100;d}}$\n- ${{eval:(100*m3+t3)/10;d}}\\times{{eval:(10*n3+s3)/10;d}}={{eval:((100*m3+t3)*(10*n3+s3))/100;d}}$\n```",
 			"variables": [
 				{
 					"name": "m1",
@@ -116,7 +116,7 @@
 				},
 				{
 					"name": "t1",
-					"expression": "3..9"
+					"expression": "3..29!m(10)"
 				},
 				{
 					"name": "m2",
@@ -132,7 +132,7 @@
 				},
 				{
 					"name": "t2",
-					"expression": "3..9"
+					"expression": "3..29!m(10)"
 				},
 				{
 					"name": "m3",
@@ -148,7 +148,7 @@
 				},
 				{
 					"name": "t3",
-					"expression": "3..9"
+					"expression": "3..29!m(10)"
 				}
 			],
 			"conditions": [
@@ -179,7 +179,7 @@
 			"correction": {
 				"steps": [
 					"On cherche un ordre de grandeur de chaque produit.",
-					"${{eval:10*m1}}\\times{{n1}}={{eval:10*m1*n1}}$, mais le résultat proposé est ${{eval:10*((100*m1+t1)*(10*n1+s1))/100;d}}$. C'est très loin.",
+					"${{eval:10*m1}}\\times{{n1}}={{eval:10*m1*n1}}$, mais le résultat proposé est ${{if:floor(((100*m1+t1)*(10*n1+s1))/10)>=1000|{{eval:floor((floor(((100*m1+t1)*(10*n1+s1))/10))/1000)}}\\,{{eval:floor(mod(floor(((100*m1+t1)*(10*n1+s1))/10),1000)/100)}}{{eval:floor(mod(floor(((100*m1+t1)*(10*n1+s1))/10),100)/10)}}{{eval:mod(floor(((100*m1+t1)*(10*n1+s1))/10),10)}}|{{eval:floor(((100*m1+t1)*(10*n1+s1))/10)}}}}.{{eval:mod((100*m1+t1)*(10*n1+s1),10)}}$. C'est très loin.",
 					"La virgule est mal placée. En fait, ${{eval:(100*m1+t1)/10;d}}\\times{{eval:(10*n1+s1)/10;d}}={{eval:((100*m1+t1)*(10*n1+s1))/100;d}}$."
 				]
 			},
@@ -194,15 +194,15 @@
 				"m1": "7",
 				"n1": "5",
 				"s1": "2",
-				"t1": "9",
+				"t1": "27",
 				"m2": "2",
 				"n2": "5",
 				"s2": "2",
-				"t2": "9",
+				"t2": "28",
 				"m3": "3",
 				"n3": "8",
 				"s3": "2",
-				"t3": "7"
+				"t3": "24"
 			},
 			"answers": ["0"],
 			"expected": {
@@ -216,15 +216,15 @@
 				"m1": "7",
 				"n1": "5",
 				"s1": "2",
-				"t1": "9",
+				"t1": "27",
 				"m2": "2",
 				"n2": "5",
 				"s2": "2",
-				"t2": "9",
+				"t2": "28",
 				"m3": "3",
 				"n3": "8",
 				"s3": "2",
-				"t3": "7"
+				"t3": "24"
 			},
 			"answers": ["1"],
 			"expected": {
@@ -239,15 +239,15 @@
 				"m1": "7",
 				"n1": "5",
 				"s1": "2",
-				"t1": "9",
+				"t1": "27",
 				"m2": "2",
 				"n2": "5",
 				"s2": "2",
-				"t2": "9",
+				"t2": "28",
 				"m3": "3",
 				"n3": "8",
 				"s3": "2",
-				"t3": "7"
+				"t3": "24"
 			},
 			"answers": ["2"],
 			"expected": {
@@ -262,15 +262,15 @@
 				"m1": "7",
 				"n1": "5",
 				"s1": "2",
-				"t1": "9",
+				"t1": "27",
 				"m2": "2",
 				"n2": "5",
 				"s2": "2",
-				"t2": "9",
+				"t2": "28",
 				"m3": "3",
 				"n3": "8",
 				"s3": "2",
-				"t3": "7"
+				"t3": "24"
 			},
 			"answers": ["0"],
 			"expected": {
@@ -284,15 +284,15 @@
 				"m1": "7",
 				"n1": "5",
 				"s1": "2",
-				"t1": "9",
+				"t1": "27",
 				"m2": "2",
 				"n2": "5",
 				"s2": "2",
-				"t2": "9",
+				"t2": "28",
 				"m3": "3",
 				"n3": "8",
 				"s3": "2",
-				"t3": "7"
+				"t3": "24"
 			},
 			"answers": ["1"],
 			"expected": {
@@ -307,15 +307,15 @@
 				"m1": "7",
 				"n1": "5",
 				"s1": "2",
-				"t1": "9",
+				"t1": "27",
 				"m2": "2",
 				"n2": "5",
 				"s2": "2",
-				"t2": "9",
+				"t2": "28",
 				"m3": "3",
 				"n3": "8",
 				"s3": "2",
-				"t3": "7"
+				"t3": "24"
 			},
 			"answers": ["2"],
 			"expected": {

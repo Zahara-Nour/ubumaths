@@ -69,8 +69,8 @@
 			],
 			"correction": {
 				"steps": [
-					"${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}={{eval:(p*q)/100;d2}}$ euros",
-					"${{eval:t}}-{{eval:(p*q)/100;d2}}={{eval:(100*t-p*q)/100;d2}}$ euros"
+					"On calcule d'abord le prix des cerises. ${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}={{eval:(p*q)/100;d2}}$ euros.",
+					"On soustrait. ${{eval:t}}-{{eval:(p*q)/100;d2}}={{eval:(100*t-p*q)/100;d2}}$ euros."
 				]
 			},
 			"hint": "Calcule d'abord le prix des cerises."
@@ -125,8 +125,8 @@
 			],
 			"correction": {
 				"steps": [
-					"${{n}}\\times{{eval:(b)/100;d}}={{eval:(n*b)/100;d}}$ mètres",
-					"${{eval:t}}-{{eval:(n*b)/100;d}}={{eval:(100*t-n*b)/100;d}}$ mètres"
+					"On calcule d'abord la longueur de ruban coupée. ${{n}}\\times{{eval:(b)/100;d}}={{eval:(n*b)/100;d}}$ mètres.",
+					"On soustrait. ${{eval:t}}-{{eval:(n*b)/100;d}}={{eval:(100*t-n*b)/100;d}}$ mètres."
 				]
 			},
 			"hint": "Calcule d'abord la longueur de ruban coupée."

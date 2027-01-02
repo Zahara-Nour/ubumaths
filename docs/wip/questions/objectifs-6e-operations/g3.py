@@ -57,10 +57,10 @@ def facteurs(i, petit=False):
 def impossible(petits, k, pourquoi):
     """Le premier produit est faux : sa valeur est multipliée par `k` (10 ou 1/10)."""
     f = [facteurs(i + 1, p) for i, p in enumerate(petits)]
-    faux = d('10*(%s)/100' % f[0][1]) if k == 10 else d('(%s)/1000' % f[0][1])
+    faux = mille('floor((%s)/10)' % f[0][1]) + '.' + ev('mod(%s,10)' % f[0][1]) if k == 10 else d('(%s)/1000' % f[0][1])
     variables = {}
     for i in (1, 2, 3):
-        variables.update({'m%d' % i: '2..8', 'n%d' % i: '4..9' if petits[i - 1] else '3..8', 's%d' % i: '1..2', 't%d' % i: '3..9'})
+        variables.update({'m%d' % i: '2..8', 'n%d' % i: '4..9' if petits[i - 1] else '3..8', 's%d' % i: '1..2', 't%d' % i: '3..29!m(10)'})
     return qcm(E14, ['$%s=%s$' % (f[0][0], faux)] + ['$%s=%s$' % (x[0], c(x[1])) for x in f[1:]], 0, {i: ('Résultat possible', CONVIENT % (f[i][2], f[i][3])) for i in (1, 2)}, vs(**variables),
                ['On cherche un ordre de grandeur de chaque produit.', '$%s=%s$' % (f[0][2], f[0][3]) + pourquoi % faux, 'La virgule est mal placée. En fait, $%s=%s$.' % (f[0][0], c(f[0][1]))], H13,
                ['m1 != m2', 'm1 != m3', 'm2 != m3', 'mod(%s,10) != 0' % f[1][1], 'mod(%s,10) != 0' % f[2][1], 'mod(%s,10) != 0' % f[0][1]], melanger=True)
@@ -192,7 +192,7 @@ def reste(texte, conclusion, total, x, y, p, variables, conditions, mots, f=prix
     """`p` : le produit, en centièmes ; `x`, `y` : les facteurs affichés ; `mots` : (ce que donne le produit, facteur non multiplié, message)."""
     t = '100*%s' % total
     return pb(texte + '\n\n' + conclusion % '?', [(c('%s-%s' % (t, p)), [(c(p), 'Dernière étape oubliée', mots[0]), (c('%s-%s' % (t, mots[1])), 'Multiplication oubliée', mots[2]), (c('%s-%s+100' % (t, p)), 'Retenue oubliée', 'Une retenue est oubliée dans la soustraction.')])],
-              variables, ['$%s\\times%s=%s$ %s' % (x, y, f(p), unite), '$%s-%s=%s$ %s' % (ev(total), f(p), f('%s-%s' % (t, p)), unite)], 'Calcule d\'abord %s.' % mots[3], conditions)
+              variables, ['On calcule d\'abord %s. $%s\\times%s=%s$ %s.' % (mots[3], x, y, f(p), unite), 'On soustrait. $%s-%s=%s$ %s.' % (ev(total), f(p), f('%s-%s' % (t, p)), unite)], 'Calcule d\'abord %s.' % mots[3], conditions)
 
 
 probleme('O18b-cas-2', T18 % 2, 'Un produit, puis ce qui reste ou ce qu\'on rend.',

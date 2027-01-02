@@ -4,7 +4,7 @@
 		"point": "6-198"
 	},
 	"title": "Résoudre un problème d'addition et de soustraction : cas 2",
-	"description": "L'énoncé dit « de plus », mais il faut soustraire.",
+	"description": "L'énoncé dit « de plus », mais il faut soustraire.",
 	"grades": ["6"],
 	"level": 1,
 	"delay": 120,
@@ -59,7 +59,7 @@
 						{
 							"answer": "{{eval:(100*a+10*p+100*b+10*q+r)/100;d}}",
 							"label": "Addition",
-							"message": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+							"message": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
 						},
 						{
 							"answer": "{{eval:(100*a+10*p-100*b-10*q+r)/100;d}}",
@@ -81,7 +81,7 @@
 					"Le sac d'Inès pèse ${{eval:(100*a+10*p-100*b-10*q-r)/100;d}}~\\unit{kg}$."
 				]
 			},
-			"hint": "Fais un dessin : lequel des deux est le plus grand ?"
+			"hint": "Fais un dessin : lequel des deux est le plus grand ?"
 		},
 		{
 			"statement": "Un ruban rouge mesure ${{eval:(100*a+10*p)/100;d}}~\\unit{m}$. Il mesure ${{eval:(100*b+10*q+r)/100;d}}~\\unit{m}$ de plus que le ruban bleu.\n\nLe ruban bleu mesure $?~\\unit{m}$.",
@@ -124,7 +124,7 @@
 						{
 							"answer": "{{eval:(100*a+10*p+100*b+10*q+r)/100;d}}",
 							"label": "Addition",
-							"message": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+							"message": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
 						},
 						{
 							"answer": "{{eval:(100*a+10*p-100*b-10*q+r)/100;d}}",
@@ -146,7 +146,7 @@
 					"Le ruban bleu mesure ${{eval:(100*a+10*p-100*b-10*q-r)/100;d}}~\\unit{m}$."
 				]
 			},
-			"hint": "Fais un dessin : lequel des deux est le plus grand ?"
+			"hint": "Fais un dessin : lequel des deux est le plus grand ?"
 		},
 		{
 			"statement": "Un livre coûte ${{eval:(100*a+10*p)/100;d2}}~\\unit{€}$. Il coûte ${{eval:(100*b+10*q+r)/100;d2}}~\\unit{€}$ de plus qu'un cahier.\n\nLe cahier coûte $?$ euros.",
@@ -189,7 +189,7 @@
 						{
 							"answer": "{{eval:(100*a+10*p+100*b+10*q+r)/100;d}}",
 							"label": "Addition",
-							"message": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+							"message": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
 						},
 						{
 							"answer": "{{eval:(100*a+10*p-100*b-10*q+r)/100;d}}",
@@ -211,7 +211,7 @@
 					"Le cahier coûte ${{eval:(100*a+10*p-100*b-10*q-r)/100;d}}$ euros."
 				]
 			},
-			"hint": "Fais un dessin : lequel des deux est le plus grand ?"
+			"hint": "Fais un dessin : lequel des deux est le plus grand ?"
 		}
 	],
 	"testSpecs": [
@@ -243,7 +243,7 @@
 			"answers": ["21.81"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+				"expectedErrorMessage": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
 			}
 		},
 		{
@@ -306,7 +306,7 @@
 			"answers": ["21.81"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+				"expectedErrorMessage": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
 			}
 		},
 		{
@@ -369,7 +369,7 @@
 			"answers": ["21.81"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+				"expectedErrorMessage": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
 			}
 		},
 		{

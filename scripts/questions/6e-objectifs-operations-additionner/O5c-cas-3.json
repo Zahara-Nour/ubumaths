@@ -73,7 +73,7 @@
 					"Monnaie rendue : ${{t}}-{{eval:(10*x+5*y)/100;d2}}={{eval:(100*t-(10*x+5*y))/100;d2}}$ euros."
 				]
 			},
-			"hint": "Combien coûtent les deux objets ensemble ?"
+			"hint": "Combien coûtent les deux objets ensemble ?"
 		},
 		{
 			"statement": "Malik achète un gâteau à ${{eval:(10*x)/100;d2}}~\\unit{€}$ et du pain à ${{eval:(5*y)/100;d2}}~\\unit{€}$. Il paie avec un billet de ${{t}}$ euros.\n\nOn lui rend $?$ euros.",
@@ -130,7 +130,7 @@
 					"Monnaie rendue : ${{t}}-{{eval:(10*x+5*y)/100;d2}}={{eval:(100*t-(10*x+5*y))/100;d2}}$ euros."
 				]
 			},
-			"hint": "Combien coûtent les deux objets ensemble ?"
+			"hint": "Combien coûtent les deux objets ensemble ?"
 		}
 	],
 	"testSpecs": [

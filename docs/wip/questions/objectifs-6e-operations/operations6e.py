@@ -4,6 +4,7 @@ Paquets validés : docs/wip/objectifs-6e-operations-sur-les-decimaux-progress.md
 insécables viennent du lot de la division de 6e.
 """
 import importlib.util
+import json
 import os
 import re
 
@@ -13,7 +14,6 @@ d6 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(d6)
 distinctes, ev, qcm, spec, vs = d6.distinctes, d6.ev, d6.qcm, d6.spec, d6.vs
 cocher = d6.c2.cocher
-groupe = d6.groupe
 
 CALCULS = 'Nombres et calculs > Décimaux : calculs'
 ADDITION, SOUSTRACTION, MULTIPLICATION = (CALCULS + ' > ' + x for x in ('addition', 'soustraction', 'multiplication'))
@@ -57,3 +57,26 @@ def pb(enonce, cases, variables, etapes, hint, conditions=None):
 def mille(x):
     """Entier affiché avec une espace à partir de quatre chiffres : 2652 → 2 652."""
     return '{{if:%s>=1000|%s\\,%s%s%s|%s}}' % (x, ev('floor((%s)/1000)' % x), ev('floor(mod(%s,1000)/100)' % x), ev('floor(mod(%s,100)/10)' % x), ev('mod(%s,10)' % x), ev(x))
+
+
+def _lier(x):
+    """Guillemets liés à leur mot par une espace insécable : sinon « reste seul en bout de ligne sur téléphone."""
+    if isinstance(x, str):
+        x = re.sub(r'(?<=[a-zéèà]) \?(?=\s|$)', '\u00a0?', x)  # « cerises ? » : le « ? » passait seul à la ligne
+        return x.replace('« ', '«\u00a0').replace(' »', '\u00a0»')
+    if isinstance(x, list):
+        return [_lier(y) for y in x]
+    return {k: _lier(v) for k, v in x.items()} if isinstance(x, dict) else x
+
+
+def groupe(chemin, noeud, point):
+    ecrire = d6.groupe(chemin, noeud, point)
+
+    def modele(nom, *args, **kw):
+        ecrire(nom, *args, **kw)
+        f = os.path.join(chemin, nom + '.json')
+        m = json.load(open(f, encoding='utf-8'))
+        with open(f, 'w', encoding='utf-8') as s:
+            json.dump({k: v if k in ('title', 'rangement') else _lier(v) for k, v in m.items()}, s, ensure_ascii=False, indent='\t')
+            s.write('\n')
+    return modele

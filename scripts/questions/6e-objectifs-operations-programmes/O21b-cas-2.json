@@ -34,7 +34,7 @@
 				"steps": [
 					"Ajouter ${{eval:n*a-n}}$ marche pour ${{n}}$, mais pas pour ${{m}}$.",
 					"Multiplier par ${{a}}$ marche pour les deux : ${{n}}\\times{{a}}={{eval:n*a}}$ et ${{m}}\\times{{a}}={{eval:m*a}}$.",
-					"Le programme affiche « nombre $\\times$ ${{a}}$ »."
+					"Le programme affiche « nombre choisi $\\times{{a}}$ »."
 				]
 			},
 			"hint": "Cherche une opération qui marche pour ${{n}}$, puis essaie-la avec ${{m}}$."
@@ -64,7 +64,7 @@
 				"steps": [
 					"Multiplier par ${{k}}$ marche pour ${{n}}$, mais pas pour ${{m}}$.",
 					"Ajouter ${{a}}$ marche pour les deux : ${{n}}+{{a}}={{eval:n*k}}$ et ${{m}}+{{a}}={{eval:m+a}}$.",
-					"Le programme affiche « nombre $+$ ${{a}}$ »."
+					"Le programme affiche « nombre choisi $+{{a}}$ »."
 				]
 			},
 			"hint": "Cherche une opération qui marche pour ${{n}}$, puis essaie-la avec ${{m}}$."

@@ -29,7 +29,7 @@
 			"correction": {
 				"steps": [
 					"On cherche une opération qui transforme ${{n}}$ en ${{eval:n*a}}$.",
-					"Par exemple, ${{n}}\\times{{a}}={{eval:n*a}}$. Le programme affiche « nombre $\\times$ ${{a}}$ ».",
+					"Par exemple, ${{n}}\\times{{a}}={{eval:n*a}}$. Le programme affiche « nombre choisi $\\times{{a}}$ ».",
 					"D'autres programmes sont justes, s'ils utilisent le nombre choisi et affichent ce qui est demandé."
 				]
 			},
@@ -55,7 +55,7 @@
 			"correction": {
 				"steps": [
 					"On cherche une opération qui transforme ${{n}}$ en ${{r}}$.",
-					"Par exemple, ${{n}}-{{a}}={{r}}$. Le programme affiche « nombre $-$ ${{a}}$ ».",
+					"Par exemple, ${{n}}-{{a}}={{r}}$. Le programme affiche « nombre choisi $-{{a}}$ ».",
 					"D'autres programmes sont justes, s'ils utilisent le nombre choisi et affichent ce qui est demandé."
 				]
 			},

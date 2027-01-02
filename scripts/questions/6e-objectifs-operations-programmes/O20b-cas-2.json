@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici un programme de calcul.\n\n- Choisir un nombre.\n- Le multiplier par ${{a}}$\n- Ajouter ${{b}}$ au résultat\n- Ajouter le nombre de départ\n\nOn choisit le nombre ${{eval:x/10;d}}$. Le résultat est $?$.",
+			"statement": "Voici un programme de calcul.\n\n- Choisir un nombre\n- Le multiplier par ${{a}}$\n- Ajouter ${{b}}$ au résultat\n- Ajouter le nombre de départ\n\nOn choisit le nombre ${{eval:x/10;d}}$. Le résultat est $?$.",
 			"variables": [
 				{
 					"name": "x",
@@ -55,10 +55,10 @@
 					"${{eval:(a*x+10*b)/10;d}}+{{eval:x/10;d}}={{eval:(a*x+10*b+x)/10;d}}$"
 				]
 			},
-			"hint": "Quel est le nombre de départ ? Il sert deux fois."
+			"hint": "Quel est le nombre de départ ? Il sert deux fois."
 		},
 		{
-			"statement": "Voici un programme de calcul.\n\n- Choisir un nombre.\n- Le multiplier par ${{a}}$\n- Ajouter ${{b}}$ au résultat\n- Soustraire le nombre de départ\n\nOn choisit le nombre ${{eval:x/10;d}}$. Le résultat est $?$.",
+			"statement": "Voici un programme de calcul.\n\n- Choisir un nombre\n- Le multiplier par ${{a}}$\n- Ajouter ${{b}}$ au résultat\n- Soustraire le nombre de départ\n\nOn choisit le nombre ${{eval:x/10;d}}$. Le résultat est $?$.",
 			"variables": [
 				{
 					"name": "x",
@@ -99,7 +99,7 @@
 					"${{eval:(a*x+10*b)/10;d}}-{{eval:x/10;d}}={{eval:(a*x+10*b-x)/10;d}}$"
 				]
 			},
-			"hint": "Quel est le nombre de départ ? Il sert deux fois."
+			"hint": "Quel est le nombre de départ ? Il sert deux fois."
 		}
 	],
 	"testSpecs": [

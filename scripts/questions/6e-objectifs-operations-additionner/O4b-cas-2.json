@@ -42,12 +42,12 @@
 						{
 							"answer": "0",
 							"label": "Ajouter trop, puis retirer",
-							"message": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
+							"message": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
 						},
 						{
 							"answer": "1",
 							"label": "Ajouter trop, puis ajouter encore",
-							"message": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
+							"message": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
 						}
 					]
 				}
@@ -58,7 +58,7 @@
 					"${{eval:x/10;d}}-{{eval:k-m/10;d}}={{eval:x/10-(k-m/10);d}}$"
 				]
 			},
-			"hint": "Si tu retires ${{k}}$, as-tu retiré trop ou pas assez ?"
+			"hint": "Si tu retires ${{k}}$, as-tu retiré trop ou pas assez ?"
 		}
 	],
 	"testSpecs": [
@@ -100,7 +100,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
+				"expectedErrorMessage": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
 			}
 		},
 		{
@@ -114,7 +114,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
+				"expectedErrorMessage": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
 			}
 		}
 	]

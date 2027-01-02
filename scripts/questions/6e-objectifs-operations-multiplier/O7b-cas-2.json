@@ -55,7 +55,7 @@
 					"${{eval:n/10;d}}\\div{{if:k==3|1\\,000|{{eval:10^k}}}}={{eval:n/10;d}}\\times{{eval:1/10^k;d}}$"
 				]
 			},
-			"hint": "Un dixième, c'est une part quand on partage en $10$. Et un centième ? Un millième ?"
+			"hint": "Un dixième, c'est une part quand on partage en $10$. Et un centième ? Un millième ?"
 		}
 	],
 	"testSpecs": [

@@ -55,7 +55,7 @@
 					"On a donc divisé par ${{if:k==3|1\\,000|{{eval:10^k}}}}$, c'est-à-dire multiplié par ${{eval:1/10^k;d}}$."
 				]
 			},
-			"hint": "De combien de rangs les chiffres ont-ils glissé, et de quel côté ?"
+			"hint": "De combien de rangs les chiffres ont-ils glissé, et de quel côté ?"
 		}
 	],
 	"testSpecs": [

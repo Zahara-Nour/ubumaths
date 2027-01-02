@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [nombre v] à ((réponse) * ({{a}}))\ndire (nombre)\n```\n\nDans ce programme, l'instruction « demander Choisis un nombre. et attendre » :\n\n```choix\n- demande un nombre à l'utilisateur\n- fait un calcul et garde le résultat\n- affiche le résultat\n- lance le programme\n```",
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [nombre v] à ((réponse) * ({{a}}))\ndire (nombre)\n```\n\nDans ce programme, l'instruction « demander … et attendre » :\n\n```choix\n- demande un nombre à l'utilisateur\n- fait un calcul et garde le résultat\n- affiche le résultat\n- lance le programme\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -29,12 +29,12 @@
 						{
 							"answer": "1",
 							"label": "Calcul",
-							"message": "Le calcul est fait par l'instruction « mettre nombre à … »."
+							"message": "Le calcul est fait par l'instruction « mettre nombre à … »."
 						},
 						{
 							"answer": "2",
 							"label": "Affichage",
-							"message": "Le résultat est affiché par l'instruction « dire nombre »."
+							"message": "Le résultat est affiché par l'instruction « dire nombre »."
 						},
 						{
 							"answer": "3",
@@ -46,14 +46,14 @@
 			],
 			"correction": {
 				"steps": [
-					"« demander … et attendre » pose la question, puis attend qu'on tape un nombre.",
+					"« demander … et attendre » pose la question, puis attend qu'on tape un nombre.",
 					"Dans ce programme, cette instruction demande un nombre à l'utilisateur."
 				]
 			},
-			"hint": "Imagine que tu lances le programme : que se passe-t-il à l'écran quand vient cette instruction ?"
+			"hint": "Imagine que tu lances le programme : que se passe-t-il à l'écran quand vient cette instruction ?"
 		},
 		{
-			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [nombre v] à ((réponse) * ({{a}}))\ndire (nombre)\n```\n\nDans ce programme, l'instruction « mettre nombre à réponse $\\times$ ${{a}}$ » :\n\n```choix\n- demande un nombre à l'utilisateur\n- fait un calcul et garde le résultat\n- affiche le résultat\n- lance le programme\n```",
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [nombre v] à ((réponse) * ({{a}}))\ndire (nombre)\n```\n\nDans ce programme, l'instruction « mettre nombre à réponse $\\times{{a}}$ » :\n\n```choix\n- demande un nombre à l'utilisateur\n- fait un calcul et garde le résultat\n- affiche le résultat\n- lance le programme\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -68,12 +68,12 @@
 						{
 							"answer": "0",
 							"label": "Entrée",
-							"message": "Pour demander un nombre, le programme utilise « demander … et attendre »."
+							"message": "Pour demander un nombre, le programme utilise « demander … et attendre »."
 						},
 						{
 							"answer": "2",
 							"label": "Affichage",
-							"message": "Le résultat est affiché par l'instruction « dire nombre »."
+							"message": "Le résultat est affiché par l'instruction « dire nombre »."
 						},
 						{
 							"answer": "3",
@@ -85,14 +85,14 @@
 			],
 			"correction": {
 				"steps": [
-					"« mettre nombre à … » fait le calcul et garde le résultat, sans rien afficher.",
+					"« mettre nombre à … » fait le calcul et garde le résultat, sans rien afficher.",
 					"Dans ce programme, cette instruction fait un calcul et garde le résultat."
 				]
 			},
-			"hint": "Imagine que tu lances le programme : que se passe-t-il à l'écran quand vient cette instruction ?"
+			"hint": "Imagine que tu lances le programme : que se passe-t-il à l'écran quand vient cette instruction ?"
 		},
 		{
-			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [nombre v] à ((réponse) * ({{a}}))\ndire (nombre)\n```\n\nDans ce programme, l'instruction « dire nombre » :\n\n```choix\n- demande un nombre à l'utilisateur\n- fait un calcul et garde le résultat\n- affiche le résultat\n- lance le programme\n```",
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [nombre v] à ((réponse) * ({{a}}))\ndire (nombre)\n```\n\nDans ce programme, l'instruction « dire nombre » :\n\n```choix\n- demande un nombre à l'utilisateur\n- fait un calcul et garde le résultat\n- affiche le résultat\n- lance le programme\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -107,12 +107,12 @@
 						{
 							"answer": "0",
 							"label": "Entrée",
-							"message": "Pour demander un nombre, le programme utilise « demander … et attendre »."
+							"message": "Pour demander un nombre, le programme utilise « demander … et attendre »."
 						},
 						{
 							"answer": "1",
 							"label": "Calcul",
-							"message": "Le calcul est fait par l'instruction « mettre nombre à … »."
+							"message": "Le calcul est fait par l'instruction « mettre nombre à … »."
 						},
 						{
 							"answer": "3",
@@ -124,11 +124,11 @@
 			],
 			"correction": {
 				"steps": [
-					"« dire nombre » affiche le résultat dans une bulle.",
+					"« dire nombre » affiche le résultat dans une bulle.",
 					"Dans ce programme, cette instruction affiche le résultat."
 				]
 			},
-			"hint": "Imagine que tu lances le programme : que se passe-t-il à l'écran quand vient cette instruction ?"
+			"hint": "Imagine que tu lances le programme : que se passe-t-il à l'écran quand vient cette instruction ?"
 		}
 	],
 	"testSpecs": [
@@ -152,7 +152,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le calcul est fait par l'instruction « mettre nombre à … »."
+				"expectedErrorMessage": "Le calcul est fait par l'instruction « mettre nombre à … »."
 			}
 		},
 		{
@@ -164,7 +164,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le résultat est affiché par l'instruction « dire nombre »."
+				"expectedErrorMessage": "Le résultat est affiché par l'instruction « dire nombre »."
 			}
 		},
 		{
@@ -199,7 +199,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Pour demander un nombre, le programme utilise « demander … et attendre »."
+				"expectedErrorMessage": "Pour demander un nombre, le programme utilise « demander … et attendre »."
 			}
 		},
 		{
@@ -211,7 +211,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le résultat est affiché par l'instruction « dire nombre »."
+				"expectedErrorMessage": "Le résultat est affiché par l'instruction « dire nombre »."
 			}
 		},
 		{
@@ -246,7 +246,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Pour demander un nombre, le programme utilise « demander … et attendre »."
+				"expectedErrorMessage": "Pour demander un nombre, le programme utilise « demander … et attendre »."
 			}
 		},
 		{
@@ -258,7 +258,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le calcul est fait par l'instruction « mettre nombre à … »."
+				"expectedErrorMessage": "Le calcul est fait par l'instruction « mettre nombre à … »."
 			}
 		},
 		{

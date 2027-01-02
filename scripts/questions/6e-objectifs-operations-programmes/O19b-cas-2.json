@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\nmettre [nombre v] à ({{b}})\nrépéter ({{n}}) fois\najouter ({{a}}) à [nombre v]\nfin\ndire (nombre)\n```\n\nDans ce programme, l'instruction « mettre nombre à ${{b}}$ » :\n\n```choix\nmelanger: non\n- est exécutée une seule fois, avant les répétitions\n- est exécutée ${{n}}$ fois\n- est exécutée une seule fois, après les répétitions\n- n'est jamais exécutée\n```",
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\nmettre [nombre v] à ({{b}})\nrépéter ({{n}}) fois\najouter ({{a}}) à [nombre v]\nfin\ndire (nombre)\n```\n\nDans ce programme, l'instruction « mettre nombre à ${{b}}$ » :\n\n```choix\nmelanger: non\n- est exécutée une seule fois, avant les répétitions\n- est exécutée ${{n}}$ fois\n- est exécutée une seule fois, après les répétitions\n- n'est jamais exécutée\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -37,12 +37,12 @@
 						{
 							"answer": "1",
 							"label": "À chaque tour",
-							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 						},
 						{
 							"answer": "2",
 							"label": "Une fois, après",
-							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 						},
 						{
 							"answer": "3",
@@ -54,13 +54,13 @@
 			],
 			"correction": {
 				"steps": [
-					"L'instruction est placée au-dessus du bloc « répéter » : elle est exécutée une seule fois, avant les répétitions."
+					"L'instruction est placée au-dessus du bloc « répéter » : elle est exécutée une seule fois, avant les répétitions."
 				]
 			},
-			"hint": "L'instruction est-elle à l'intérieur du bloc « répéter » ?"
+			"hint": "L'instruction est-elle à l'intérieur du bloc « répéter » ?"
 		},
 		{
-			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\nmettre [nombre v] à ({{b}})\nrépéter ({{n}}) fois\najouter ({{a}}) à [nombre v]\nfin\ndire (nombre)\n```\n\nDans ce programme, l'instruction « ajouter ${{a}}$ à nombre » :\n\n```choix\nmelanger: non\n- est exécutée une seule fois, avant les répétitions\n- est exécutée ${{n}}$ fois\n- est exécutée une seule fois, après les répétitions\n- n'est jamais exécutée\n```",
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\nmettre [nombre v] à ({{b}})\nrépéter ({{n}}) fois\najouter ({{a}}) à [nombre v]\nfin\ndire (nombre)\n```\n\nDans ce programme, l'instruction « ajouter ${{a}}$ à nombre » :\n\n```choix\nmelanger: non\n- est exécutée une seule fois, avant les répétitions\n- est exécutée ${{n}}$ fois\n- est exécutée une seule fois, après les répétitions\n- n'est jamais exécutée\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -83,12 +83,12 @@
 						{
 							"answer": "0",
 							"label": "Une fois, avant",
-							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 						},
 						{
 							"answer": "2",
 							"label": "Une fois, après",
-							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 						},
 						{
 							"answer": "3",
@@ -100,13 +100,13 @@
 			],
 			"correction": {
 				"steps": [
-					"L'instruction est placée à l'intérieur du bloc « répéter » : elle est exécutée à chaque tour, donc ${{n}}$ fois."
+					"L'instruction est placée à l'intérieur du bloc « répéter » : elle est exécutée à chaque tour, donc ${{n}}$ fois."
 				]
 			},
-			"hint": "L'instruction est-elle à l'intérieur du bloc « répéter » ?"
+			"hint": "L'instruction est-elle à l'intérieur du bloc « répéter » ?"
 		},
 		{
-			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\nmettre [nombre v] à ({{b}})\nrépéter ({{n}}) fois\najouter ({{a}}) à [nombre v]\nfin\ndire (nombre)\n```\n\nDans ce programme, l'instruction « dire nombre » :\n\n```choix\nmelanger: non\n- est exécutée une seule fois, avant les répétitions\n- est exécutée ${{n}}$ fois\n- est exécutée une seule fois, après les répétitions\n- n'est jamais exécutée\n```",
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\nmettre [nombre v] à ({{b}})\nrépéter ({{n}}) fois\najouter ({{a}}) à [nombre v]\nfin\ndire (nombre)\n```\n\nDans ce programme, l'instruction « dire nombre » :\n\n```choix\nmelanger: non\n- est exécutée une seule fois, avant les répétitions\n- est exécutée ${{n}}$ fois\n- est exécutée une seule fois, après les répétitions\n- n'est jamais exécutée\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -129,12 +129,12 @@
 						{
 							"answer": "0",
 							"label": "Une fois, avant",
-							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 						},
 						{
 							"answer": "1",
 							"label": "À chaque tour",
-							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 						},
 						{
 							"answer": "3",
@@ -146,10 +146,10 @@
 			],
 			"correction": {
 				"steps": [
-					"L'instruction est placée au-dessous du bloc « répéter » : elle est exécutée une seule fois, après les répétitions."
+					"L'instruction est placée au-dessous du bloc « répéter » : elle est exécutée une seule fois, après les répétitions."
 				]
 			},
-			"hint": "L'instruction est-elle à l'intérieur du bloc « répéter » ?"
+			"hint": "L'instruction est-elle à l'intérieur du bloc « répéter » ?"
 		}
 	],
 	"testSpecs": [
@@ -177,7 +177,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 			}
 		},
 		{
@@ -191,7 +191,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 			}
 		},
 		{
@@ -232,7 +232,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 			}
 		},
 		{
@@ -246,7 +246,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 			}
 		},
 		{
@@ -287,7 +287,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 			}
 		},
 		{
@@ -301,7 +301,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
 			}
 		},
 		{

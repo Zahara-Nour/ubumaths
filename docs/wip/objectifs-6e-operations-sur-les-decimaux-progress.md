@@ -8,11 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste des 21 objectifs validée (2027-01-02) ; paquets des 4 groupes validés (2027-01-02), 47 modèles à créer.
-- **Prochaine action** : étape 3 : écrire les 47 modèles, groupe 1 d'abord.
-- **En attente de David** : rien.
+- **État** : liste et paquets validés (2027-01-02) ; 47 modèles écrits (`scripts/questions/6e-objectifs-operations-*`), vérifiés en
+  local, pas encore créés en prod.
+- **Prochaine action** : PR des modèles mergée → rouvrir un worktree, David crée les brouillons (`create-questions.ts`, 4 dossiers),
+  commiter les `id`, migration de rangement, relecture dans `/dev/modeles`.
+- **En attente de David** : rien avant le merge ; ensuite, la création des brouillons.
 - **Pièges** : chapitres voisins pris par d'autres sessions (`6e-nombres-decimaux`, `6e-division`, `6e-cercle`) : ne
   modifier aucun modèle publié sans regarder s'ils s'en servent.
+- **Pièges (modèles)** : générés par `docs/wip/questions/objectifs-6e-operations/g1.py` à `g4.py` ; ne plus les relancer une fois les `id`
+  écrits. O21a et O21b (blocs à assembler) n'ont pas été joués : le demander à David à la relecture.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-operations-sur-les-decimaux`, branche
   `feat/objectifs-6e-operations-sur-les-decimaux`.
 
@@ -185,3 +189,11 @@ additifs du CM2 (`f0f354c8`, `fd017309`, `960e6a84`) n'ont pas la 6e dans leurs 
 7 modèles à créer, 47 en tout. Les trois existants mélangent les cas : pas dans T. Avec un seul nombre, une addition suffit
 toujours, d'où O21b. O21a et O21b : blocs à assembler, qu'`essai-du-lot.ts` ne sait pas jouer ; David les essaie à la relecture.
 Écartés : `98f54315` et `42881663` (CM2 seulement), `363058b7` et `4cdf6959` (tracé et robot, pas de nombre de départ).
+
+## Étape 3 : les modèles (2027-01-02)
+
+- Specs des 47 modèles vertes, simulation `create-questions` sans refus, trois tirages par modèle relus.
+- Photos de toutes les variations regardées. Retouches : guillemets et « ? » liés à leur mot, « 1 419,8 » avec son espace, « × 2 » d'un seul
+  tenant, phrases d'O18b finies par un point.
+- `essai-du-lot.ts` (une réponse juste, une fausse) : 45 modèles sur 47 ; O21a et O21b, blocs à assembler, ne se jouent pas par ce script.
+- `sonde-ecritures.ts` : 0 écriture essayée, ne prouve rien.

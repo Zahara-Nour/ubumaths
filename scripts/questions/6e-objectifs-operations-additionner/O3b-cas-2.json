@@ -60,7 +60,7 @@
 					"Il reste un calcul facile à faire de tête, ${{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u)/100;d}}+{{eval:(100*m+10*t+10-u)/100;d}}={{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u+100*m+10*t+10-u)/100;d}}$."
 				]
 			},
-			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
 		},
 		{
 			"statement": "On veut calculer vite ${{eval:(100*m+10*t+10-u)/100;d}}+{{eval:(100*a+10*p+u)/100;d}}+{{eval:(100*b+10*(9-p)+10-u)/100;d}}$. Coche les deux nombres à additionner en premier.\n\n```choix\nplusieurs: oui\n- ${{eval:(100*a+10*p+u)/100;d}}$\n- ${{eval:(100*b+10*(9-p)+10-u)/100;d}}$\n- ${{eval:(100*m+10*t+10-u)/100;d}}$\n```",
@@ -109,7 +109,7 @@
 					"Il reste un calcul facile à faire de tête, ${{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u)/100;d}}+{{eval:(100*m+10*t+10-u)/100;d}}={{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u+100*m+10*t+10-u)/100;d}}$."
 				]
 			},
-			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
 		},
 		{
 			"statement": "On veut calculer vite ${{eval:(100*b+10*(9-p)+10-u)/100;d}}+{{eval:(100*m+10*t+10-u)/100;d}}+{{eval:(100*a+10*p+u)/100;d}}$. Coche les deux nombres à additionner en premier.\n\n```choix\nplusieurs: oui\n- ${{eval:(100*a+10*p+u)/100;d}}$\n- ${{eval:(100*b+10*(9-p)+10-u)/100;d}}$\n- ${{eval:(100*m+10*t+10-u)/100;d}}$\n```",
@@ -158,7 +158,7 @@
 					"Il reste un calcul facile à faire de tête, ${{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u)/100;d}}+{{eval:(100*m+10*t+10-u)/100;d}}={{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u+100*m+10*t+10-u)/100;d}}$."
 				]
 			},
-			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
 		}
 	],
 	"testSpecs": [

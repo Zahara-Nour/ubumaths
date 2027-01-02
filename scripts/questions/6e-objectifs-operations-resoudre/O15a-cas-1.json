@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Au marché, Inès achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises à ${{eval:(10*p)/100;d2}}~\\unit{€}$ le kilogramme. Elle a $20$ euros et le marché ferme à ${{f}}$ heures.\n\n**Question.** Combien coûtent les cerises ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Inès a $20$ euros\n- Elle achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises\n- Le marché ferme à ${{f}}$ heures\n- Un kilogramme coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Il manque une information\n```",
+			"statement": "Au marché, Inès achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises à ${{eval:(10*p)/100;d2}}~\\unit{€}$ le kilogramme. Elle a $20$ euros et le marché ferme à ${{f}}$ heures.\n\n**Question.** Combien coûtent les cerises ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Inès a $20$ euros\n- Elle achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises\n- Le marché ferme à ${{f}}$ heures\n- Un kilogramme coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Il manque une information\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -62,10 +62,10 @@
 					"Les informations utiles sont les deux nombres de ce calcul. Les autres ne servent pas."
 				]
 			},
-			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
 		},
 		{
-			"statement": "Léo achète ${{eval:q/10;d}}~\\unit{m}$ de tissu à ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre. Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$ et Léo a ${{f}}$ ans.\n\n**Question.** Combien paie Léo ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Léo achète ${{eval:q/10;d}}~\\unit{m}$ de tissu\n- Un mètre coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$\n- Léo a ${{f}}$ ans\n- Il manque une information\n```",
+			"statement": "Léo achète ${{eval:q/10;d}}~\\unit{m}$ de tissu à ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre. Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$ et Léo a ${{f}}$ ans.\n\n**Question.** Combien paie Léo ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Léo achète ${{eval:q/10;d}}~\\unit{m}$ de tissu\n- Un mètre coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$\n- Léo a ${{f}}$ ans\n- Il manque une information\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -113,10 +113,10 @@
 					"Les informations utiles sont les deux nombres de ce calcul. Les autres ne servent pas."
 				]
 			},
-			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
 		},
 		{
-			"statement": "Un jardin rectangulaire mesure ${{eval:(z+50)/10;d}}~\\unit{m}$ sur ${{eval:p/10;d}}~\\unit{m}$. Il compte ${{f}}$ arbres et sa haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$.\n\n**Question.** Quelle est l'aire du jardin ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Un côté mesure ${{eval:(z+50)/10;d}}~\\unit{m}$\n- Il y a ${{f}}$ arbres\n- La haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$\n- L'autre côté mesure ${{eval:p/10;d}}~\\unit{m}$\n- Il manque une information\n```",
+			"statement": "Un jardin rectangulaire mesure ${{eval:(z+50)/10;d}}~\\unit{m}$ sur ${{eval:p/10;d}}~\\unit{m}$. Il compte ${{f}}$ arbres et sa haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$.\n\n**Question.** Quelle est l'aire du jardin ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Un côté mesure ${{eval:(z+50)/10;d}}~\\unit{m}$\n- Il y a ${{f}}$ arbres\n- La haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$\n- L'autre côté mesure ${{eval:p/10;d}}~\\unit{m}$\n- Il manque une information\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -164,7 +164,7 @@
 					"Les informations utiles sont les deux nombres de ce calcul. Les autres ne servent pas."
 				]
 			},
-			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
 		}
 	],
 	"testSpecs": [

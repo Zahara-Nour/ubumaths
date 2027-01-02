@@ -77,7 +77,7 @@
 					"En tout : ${{eval:(p*q)/100;d2}}+{{eval:(r*s)/100;d2}}={{eval:(p*q+r*s)/100;d2}}$ euros."
 				]
 			},
-			"hint": "Combien coûte chaque achat ?"
+			"hint": "Combien coûte chaque achat ?"
 		},
 		{
 			"statement": "Malik achète ${{eval:q/10;d}}~\\unit{m}$ de ruban à ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre et ${{eval:s/10;d}}~\\unit{m}$ de dentelle à ${{eval:(10*r)/100;d2}}~\\unit{€}$ le mètre.\n\nIl paie $?$ euros en tout.",
@@ -138,7 +138,7 @@
 					"En tout : ${{eval:(p*q)/100;d2}}+{{eval:(r*s)/100;d2}}={{eval:(p*q+r*s)/100;d2}}$ euros."
 				]
 			},
-			"hint": "Combien coûte chaque achat ?"
+			"hint": "Combien coûte chaque achat ?"
 		}
 	],
 	"testSpecs": [

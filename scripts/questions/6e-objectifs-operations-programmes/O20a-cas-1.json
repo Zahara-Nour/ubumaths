@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici un programme de calcul.\n\n- Choisir un nombre.\n- Le multiplier par ${{a}}$\n- Ajouter ${{b}}$ au résultat\n- Multiplier le résultat par ${{k}}$\n\nOn choisit le nombre ${{eval:x/10;d}}$. Le résultat est $?$.",
+			"statement": "Voici un programme de calcul.\n\n- Choisir un nombre\n- Le multiplier par ${{a}}$\n- Ajouter ${{b}}$ au résultat\n- Multiplier le résultat par ${{k}}$\n\nOn choisit le nombre ${{eval:x/10;d}}$. Le résultat est $?$.",
 			"variables": [
 				{
 					"name": "x",

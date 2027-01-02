@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Au marché, Inès achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises. Elle paie avec un billet de $20$ euros et le marché ferme à ${{f}}$ heures. Elle habite à ${{eval:z/10;d}}~\\unit{km}$ du marché.\n\n**Question.** Combien coûtent les cerises ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Inès paie avec $20$ euros\n- Elle achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises\n- Le marché ferme à ${{f}}$ heures\n- Elle habite à ${{eval:z/10;d}}~\\unit{km}$\n- Il manque une information\n```",
+			"statement": "Au marché, Inès achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises. Elle paie avec un billet de $20$ euros et le marché ferme à ${{f}}$ heures. Elle habite à ${{eval:z/10;d}}~\\unit{km}$ du marché.\n\n**Question.** Combien coûtent les cerises ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Inès paie avec $20$ euros\n- Elle achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises\n- Le marché ferme à ${{f}}$ heures\n- Elle habite à ${{eval:z/10;d}}~\\unit{km}$\n- Il manque une information\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -67,10 +67,10 @@
 					"L'énoncé ne le dit pas : il manque une information."
 				]
 			},
-			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
 		},
 		{
-			"statement": "Dans un magasin, le tissu coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre. Léo, qui a ${{f}}$ ans, en achète un morceau. Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$ et sa largeur est de ${{eval:q/10;d}}~\\unit{m}$.\n\n**Question.** Combien paie Léo ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Un mètre coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Léo a ${{f}}$ ans\n- Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$\n- La largeur est de ${{eval:q/10;d}}~\\unit{m}$\n- Il manque une information\n```",
+			"statement": "Dans un magasin, le tissu coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre. Léo, qui a ${{f}}$ ans, en achète un morceau. Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$ et sa largeur est de ${{eval:q/10;d}}~\\unit{m}$.\n\n**Question.** Combien paie Léo ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Un mètre coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Léo a ${{f}}$ ans\n- Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$\n- La largeur est de ${{eval:q/10;d}}~\\unit{m}$\n- Il manque une information\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -123,10 +123,10 @@
 					"L'énoncé ne le dit pas : il manque une information."
 				]
 			},
-			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
 		},
 		{
-			"statement": "Un jardin rectangulaire a une longueur de ${{eval:(z+50)/10;d}}~\\unit{m}$. Il compte ${{f}}$ arbres. Sa haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$ et a coûté ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre.\n\n**Question.** Quelle est l'aire du jardin ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- La longueur est de ${{eval:(z+50)/10;d}}~\\unit{m}$\n- Il y a ${{f}}$ arbres\n- La haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$\n- Un mètre de haie coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Il manque une information\n```",
+			"statement": "Un jardin rectangulaire a une longueur de ${{eval:(z+50)/10;d}}~\\unit{m}$. Il compte ${{f}}$ arbres. Sa haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$ et a coûté ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre.\n\n**Question.** Quelle est l'aire du jardin ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- La longueur est de ${{eval:(z+50)/10;d}}~\\unit{m}$\n- Il y a ${{f}}$ arbres\n- La haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$\n- Un mètre de haie coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Il manque une information\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -179,7 +179,7 @@
 					"L'énoncé ne le dit pas : il manque une information."
 				]
 			},
-			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
 		}
 	],
 	"testSpecs": [
