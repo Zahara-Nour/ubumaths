@@ -94,7 +94,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le segment $[EF]$ passe par le centre $O$ : c'est un diamètre. Le segment $[EG]$ est une corde qui ne passe pas par $O$.",
+					"Le segment $[EF]$ est un diamètre, car il passe par le centre $O$. Le segment $[EG]$ est une corde qui ne passe pas par $O$.",
 					"Le cercle a pour centre $O$ et il passe par $G$."
 				]
 			},

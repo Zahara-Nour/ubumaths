@@ -7,62 +7,74 @@
 	"description": "Segment en biais ; piège : piquer le compas sur une extrémité.",
 	"grades": ["6"],
 	"level": 1,
-	"delay": 120,
+	"delay": 90,
 	"status": "draft",
 	"shared": {
 		"cleanCoefficients": true
 	},
 	"variations": [
 		{
-			"statement": "Le segment $[AB]$ est un diamètre d'un cercle. Place le centre $I$ de ce cercle, puis trace le cercle.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 12\noutils: regle, compas, point\nverifier: point I = milieu(A, B)\nverifier: cercle c = cercle(I, passant=A)\n---\nA = point(3.5, 5, etiquette=\"gauche\")\nB = point(A, longueur={{eval:h/5;d}}, angle=15, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"statement": "Trace le cercle de diamètre $[AB]$. Son centre est l'un des points marqués sur le segment.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\ngrille: 1\noutils: compas\nverifier: cercle c = cercle(C, passant=A)\n---\nA = point({{eval:7-2*p}}, {{eval:7-2*q}}, etiquette=\"haut-gauche\")\nB = point({{eval:7+2*p}}, {{eval:7+2*q}}, etiquette=\"haut-gauche\")\nC = point({{eval:7+0*p}}, {{eval:7+0*q}}, etiquette=\"haut-gauche\")\nD = point({{eval:7+1*p}}, {{eval:7+1*q}}, etiquette=\"haut-gauche\")\nsegment(A, B)\n```",
 			"variables": [
 				{
-					"name": "h",
-					"expression": "32..44"
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
 				}
 			],
-			"conditions": [],
+			"conditions": ["p*p+q*q <= 10"],
 			"correction": {
 				"steps": [
-					"Le centre d'un cercle de diamètre $[AB]$ est le milieu $I$ de $[AB]$.",
-					"On mesure $AB={{eval:h/5;d}}~\\unit{cm}$, puis on place $I$ à ${{eval:h/10;d}}~\\unit{cm}$ de $A$.",
-					"On pique le compas en $I$, on l'ouvre jusqu'à $A$ et on trace : le cercle passe aussi par $B$."
+					"Le centre d'un cercle de diamètre $[AB]$ est le milieu de $[AB]$.",
+					"En comptant les carreaux, on voit que $C$ est à la même distance de $A$ et de $B$.",
+					"On pique le compas en $C$ et on l'ouvre jusqu'à $A$. Le cercle passe aussi par $B$."
 				]
 			},
 			"hint": "Où est le centre d'un cercle dont $[AB]$ est un diamètre ?"
 		},
 		{
-			"statement": "Le segment $[AB]$ est un diamètre d'un cercle. Place le centre $I$ de ce cercle, puis trace le cercle.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 12\noutils: regle, compas, point\nverifier: point I = milieu(A, B)\nverifier: cercle c = cercle(I, passant=A)\n---\nA = point(3.5, 7.5, etiquette=\"gauche\")\nB = point(A, longueur={{eval:h/5;d}}, angle=-25, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"statement": "Trace le cercle de diamètre $[AB]$. Son centre est l'un des points marqués sur le segment.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\ngrille: 1\noutils: compas\nverifier: cercle c = cercle(D, passant=A)\n---\nA = point({{eval:7-2*p}}, {{eval:7+2*q}}, etiquette=\"haut-droite\")\nB = point({{eval:7+2*p}}, {{eval:7-2*q}}, etiquette=\"haut-droite\")\nD = point({{eval:7+0*p}}, {{eval:7-0*q}}, etiquette=\"haut-droite\")\nC = point({{eval:7-1*p}}, {{eval:7+1*q}}, etiquette=\"haut-droite\")\nsegment(A, B)\n```",
 			"variables": [
 				{
-					"name": "h",
-					"expression": "32..44"
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
 				}
 			],
-			"conditions": [],
+			"conditions": ["p*p+q*q <= 10"],
 			"correction": {
 				"steps": [
-					"Le centre d'un cercle de diamètre $[AB]$ est le milieu $I$ de $[AB]$.",
-					"On mesure $AB={{eval:h/5;d}}~\\unit{cm}$, puis on place $I$ à ${{eval:h/10;d}}~\\unit{cm}$ de $A$.",
-					"On pique le compas en $I$, on l'ouvre jusqu'à $A$ et on trace : le cercle passe aussi par $B$."
+					"Le centre d'un cercle de diamètre $[AB]$ est le milieu de $[AB]$.",
+					"En comptant les carreaux, on voit que $D$ est à la même distance de $A$ et de $B$.",
+					"On pique le compas en $D$ et on l'ouvre jusqu'à $A$. Le cercle passe aussi par $B$."
 				]
 			},
 			"hint": "Où est le centre d'un cercle dont $[AB]$ est un diamètre ?"
 		},
 		{
-			"statement": "Le segment $[AB]$ est un diamètre d'un cercle. Place le centre $I$ de ce cercle, puis trace le cercle.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 12\noutils: regle, compas, point\nverifier: point I = milieu(A, B)\nverifier: cercle c = cercle(I, passant=A)\n---\nA = point(5, 3, etiquette=\"gauche\")\nB = point(A, longueur={{eval:h/5;d}}, angle=50, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"statement": "Trace le cercle de diamètre $[AB]$. Son centre est l'un des points marqués sur le segment.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\ngrille: 1\noutils: compas\nverifier: cercle c = cercle(D, passant=A)\n---\nA = point({{eval:7-2*p}}, {{eval:7-2*q}}, etiquette=\"haut-gauche\")\nB = point({{eval:7+2*p}}, {{eval:7+2*q}}, etiquette=\"haut-gauche\")\nD = point({{eval:7+0*p}}, {{eval:7+0*q}}, etiquette=\"haut-gauche\")\nC = point({{eval:7-1*p}}, {{eval:7-1*q}}, etiquette=\"haut-gauche\")\nsegment(A, B)\n```",
 			"variables": [
 				{
-					"name": "h",
-					"expression": "32..44"
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
 				}
 			],
-			"conditions": [],
+			"conditions": ["p*p+q*q <= 10"],
 			"correction": {
 				"steps": [
-					"Le centre d'un cercle de diamètre $[AB]$ est le milieu $I$ de $[AB]$.",
-					"On mesure $AB={{eval:h/5;d}}~\\unit{cm}$, puis on place $I$ à ${{eval:h/10;d}}~\\unit{cm}$ de $A$.",
-					"On pique le compas en $I$, on l'ouvre jusqu'à $A$ et on trace : le cercle passe aussi par $B$."
+					"Le centre d'un cercle de diamètre $[AB]$ est le milieu de $[AB]$.",
+					"En comptant les carreaux, on voit que $D$ est à la même distance de $A$ et de $B$.",
+					"On pique le compas en $D$ et on l'ouvre jusqu'à $A$. Le cercle passe aussi par $B$."
 				]
 			},
 			"hint": "Où est le centre d'un cercle dont $[AB]$ est un diamètre ?"
@@ -73,11 +85,10 @@
 			"description": "juste",
 			"variationIndex": 0,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(3.5;5.0;10.647851114539105;6.9152609337586535;1)|point(7.073925557269552;5.957630466879326)|cercle(7.073925557269552;5.957630466879326;3.5;5.0)"
-			],
+			"answers": ["cercle(7;7;3;5)"],
 			"expected": {
 				"status": "correct"
 			}
@@ -86,37 +97,34 @@
 			"description": "Erreur : compas piqué en A",
 			"variationIndex": 0,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(3.5;5.0;10.647851114539105;6.9152609337586535;1)|point(7.073925557269552;5.957630466879326)|cercle(3.5;5.0;10.647851114539105;6.9152609337586535)"
-			],
+			"answers": ["cercle(3;5;11;9)"],
 			"expected": {
 				"status": "incorrect"
 			}
 		},
 		{
-			"description": "Erreur : centre mal placé",
+			"description": "Erreur : compas piqué sur l'autre point",
 			"variationIndex": 0,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(3.5;5.0;10.647851114539105;6.9152609337586535;1)|point(7.556888470414087;6.087039989430587)|cercle(7.556888470414087;6.087039989430587;3.5;5.0)"
-			],
+			"answers": ["cercle(9;8;3;5)"],
 			"expected": {
 				"status": "incorrect"
 			}
 		},
 		{
-			"description": "Erreur : cercle oublié",
+			"description": "Erreur : compas pas assez ouvert",
 			"variationIndex": 0,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(3.5;5.0;10.647851114539105;6.9152609337586535;1)|point(7.073925557269552;5.957630466879326)"
-			],
+			"answers": ["cercle(7;7;9;8)"],
 			"expected": {
 				"status": "incorrect"
 			}
@@ -125,11 +133,10 @@
 			"description": "juste",
 			"variationIndex": 1,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(3.5;7.5;10.20667762407121;4.3726248631188245;1)|point(6.853338812035605;5.936312431559412)|cercle(6.853338812035605;5.936312431559412;3.5;7.5)"
-			],
+			"answers": ["cercle(7;7;3;9)"],
 			"expected": {
 				"status": "correct"
 			}
@@ -138,37 +145,34 @@
 			"description": "Erreur : compas piqué en A",
 			"variationIndex": 1,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(3.5;7.5;10.20667762407121;4.3726248631188245;1)|point(6.853338812035605;5.936312431559412)|cercle(3.5;7.5;10.20667762407121;4.3726248631188245)"
-			],
+			"answers": ["cercle(3;9;11;5)"],
 			"expected": {
 				"status": "incorrect"
 			}
 		},
 		{
-			"description": "Erreur : centre mal placé",
+			"description": "Erreur : compas piqué sur l'autre point",
 			"variationIndex": 1,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(3.5;7.5;10.20667762407121;4.3726248631188245;1)|point(7.30649270555393;5.725003300689062)|cercle(7.30649270555393;5.725003300689062;3.5;7.5)"
-			],
+			"answers": ["cercle(5;8;3;9)"],
 			"expected": {
 				"status": "incorrect"
 			}
 		},
 		{
-			"description": "Erreur : cercle oublié",
+			"description": "Erreur : compas pas assez ouvert",
 			"variationIndex": 1,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(3.5;7.5;10.20667762407121;4.3726248631188245;1)|point(6.853338812035605;5.936312431559412)"
-			],
+			"answers": ["cercle(7;7;5;8)"],
 			"expected": {
 				"status": "incorrect"
 			}
@@ -177,11 +181,10 @@
 			"description": "juste",
 			"variationIndex": 2,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(5.0;3.0;9.756628311680391;8.668728879080437;1)|point(7.3783141558401955;5.834364439540218)|cercle(7.3783141558401955;5.834364439540218;5.0;3.0)"
-			],
+			"answers": ["cercle(7;7;3;5)"],
 			"expected": {
 				"status": "correct"
 			}
@@ -190,37 +193,34 @@
 			"description": "Erreur : compas piqué en A",
 			"variationIndex": 2,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(5.0;3.0;9.756628311680391;8.668728879080437;1)|point(7.3783141558401955;5.834364439540218)|cercle(5.0;3.0;9.756628311680391;8.668728879080437)"
-			],
+			"answers": ["cercle(3;5;11;9)"],
 			"expected": {
 				"status": "incorrect"
 			}
 		},
 		{
-			"description": "Erreur : centre mal placé",
+			"description": "Erreur : compas piqué sur l'autre point",
 			"variationIndex": 2,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(5.0;3.0;9.756628311680391;8.668728879080437;1)|point(7.699707960683465;6.217386661099708)|cercle(7.699707960683465;6.217386661099708;5.0;3.0)"
-			],
+			"answers": ["cercle(5;6;3;5)"],
 			"expected": {
 				"status": "incorrect"
 			}
 		},
 		{
-			"description": "Erreur : cercle oublié",
+			"description": "Erreur : compas pas assez ouvert",
 			"variationIndex": 2,
 			"variables": {
-				"h": "37"
+				"p": "2",
+				"q": "1"
 			},
-			"answers": [
-				"regle(5.0;3.0;9.756628311680391;8.668728879080437;1)|point(7.3783141558401955;5.834364439540218)"
-			],
+			"answers": ["cercle(7;7;5;6)"],
 			"expected": {
 				"status": "incorrect"
 			}

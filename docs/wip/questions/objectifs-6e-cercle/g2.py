@@ -122,34 +122,35 @@ modele('O9b-diametre-donne', T9 + '2', 'Le diamètre est donné ; piège : ouvri
        [{'d': 7}, {'h': 32}], delay=90, en_plus=gestes(0, {'d': 7}, rond(3.5), {'Erreur : compas ouvert du diamètre': rond(7)}) + gestes(1, {'h': 32}, rond(3.2), {'Erreur : compas ouvert du diamètre': rond(6.4)}))
 
 # --- Objectif 10 : diamètre [AB] ----------------------------------------------------------------------------
-OUTILS = 'outils: regle, compas, point\n'
-MILIEU = 'Le centre d\'un cercle de diamètre $[AB]$ est le milieu $I$ de $[AB]$.'
+# Sans règle graduée : règle posée, un cercle piqué ailleurs qu'au 0 s'accroche au millimètre et non au point touché, et
+# ‹ 1 mm › ne le règle pas (écart du site). D'où le quadrillage, et deux points marqués dont un seul est le centre.
+def sur_diametre(sens, centre, autre):
+    """[AB] fait quatre pas de (p ; q) autour de (7 ; 7) ; `centre` et `autre` : noms du milieu et du point à un quart (C) ou trois quarts (D)."""
+    sg = '+' if sens == 1 else '-'
+    cote = 'haut-gauche' if sens == 1 else 'haut-droite'
+
+    def point(nom, k):  # k pas depuis le milieu
+        y = f'7{sg}{k}*q' if k >= 0 else f'7{"-" if sens == 1 else "+"}{-k}*q'
+        return f'{nom} = point({E(f"7+{k}*p" if k >= 0 else f"7-{-k}*p")}, {E(y)}, etiquette="{cote}")'
+    return variation('Trace le cercle de diamètre $[AB]$. Son centre est l\'un des points marqués sur le segment.\n\n'
+                     + construire('0 ; 14 ; 0 ; 14', f'outils: compas\nverifier: cercle c = cercle({centre}, passant=A)',
+                                  '\n'.join([point('A', -2), point('B', 2), point(centre, 0), point(autre, -1 if autre == 'C' else 1), 'segment(A, B)']), True),
+                     [var('p', '1..3'), var('q', '1..3')], [],
+                     ['Le centre d\'un cercle de diamètre $[AB]$ est le milieu de $[AB]$.', f'En comptant les carreaux, on voit que ${centre}$ est à la même distance de $A$ et de $B$.',
+                      f'On pique le compas en ${centre}$ et on l\'ouvre jusqu\'à $A$. Le cercle passe aussi par $B$.'],
+                     'Où est le centre d\'un cercle dont $[AB]$ est un diamètre ?', ['p*p+q*q <= 10'])
 
 
-def sur_diametre(x, y, angle):
-    return variation('Le segment $[AB]$ est un diamètre d\'un cercle. Place le centre $I$ de ce cercle, puis trace le cercle.\n\n'
-                     + construire('0 ; 14 ; 0 ; 12', OUTILS + 'verifier: point I = milieu(A, B)\nverifier: cercle c = cercle(I, passant=A)',
-                                  f'A = point({x}, {y}, etiquette="gauche")\nB = point(A, longueur={{{{eval:h/5;d}}}}, angle={angle}, etiquette="droite")\nsegment(A, B)'),
-                     [var('h', '32..44')], [], [MILIEU, f'On mesure $AB={E("h/5", "d")}{CM}$, puis on place $I$ à ${E("h/10", "d")}{CM}$ de $A$.', 'On pique le compas en $I$, on l\'ouvre jusqu\'à $A$ et on trace : le cercle passe aussi par $B$.'],
-                     'Où est le centre d\'un cercle dont $[AB]$ est un diamètre ?')
+def specs_diametre(vi, sens, centre, autre):
+    P = lambda k: f'{7 + 2 * k};{7 + sens * k}'  # p = 2, q = 1
+    a = P(-1 if autre == 'C' else 1)
+    return gestes(vi, {'p': 2, 'q': 1}, f'cercle({P(0)};{P(-2)})', {'Erreur : compas piqué en A': f'cercle({P(-2)};{P(2)})', 'Erreur : compas piqué sur l\'autre point': f'cercle({a};{P(-2)})',
+                                                                   'Erreur : compas pas assez ouvert': f'cercle({P(0)};{a})'})
 
 
-def n(c):
-    return '%r;%r' % tuple(map(float, c))
-
-
-def specs_diametre(vi, x, y, angle, h):
-    A, B, I, F = (x, y), polaire(x, y, h / 5, angle), polaire(x, y, h / 10, angle), polaire(x, y, h / 10 + .5, angle)
-    regle = f'regle({n(A)};{n(B)};1)|'
-    return gestes(vi, {'h': h}, f'{regle}point({n(I)})|cercle({n(I)};{n(A)})', {
-        'Erreur : compas piqué en A': f'{regle}point({n(I)})|cercle({n(A)};{n(B)})',
-        'Erreur : centre mal placé': f'{regle}point({n(F)})|cercle({n(F)};{n(A)})',
-        'Erreur : cercle oublié': f'{regle}point({n(I)})'})
-
-
-R10 = [(3.5, 5, 15), (3.5, 7.5, -25), (5, 3, 50)]
+R10 = [(1, 'C', 'D'), (-1, 'D', 'C'), (1, 'D', 'C')]
 modele('O10a-diametre-trace', 'Tracer un cercle dont un segment donné est un diamètre', 'Segment en biais ; piège : piquer le compas sur une extrémité.', V,
-       [sur_diametre(*r) for r in R10], [{'h': 37}] * 3, delay=120, en_plus=[s for i, r in enumerate(R10) for s in specs_diametre(i, *r, 37)])
+       [sur_diametre(*r) for r in R10], [{'p': 2, 'q': 1}] * 3, delay=90, en_plus=[x for i, r in enumerate(R10) for x in specs_diametre(i, *r)])
 
 # --- Objectif 11 : décrire un cercle tracé ------------------------------------------------------------------
 T11 = 'Retrouver la description d\'un cercle déjà tracé : cas '
@@ -182,7 +183,7 @@ modele('O11a-points', T11 + '1', 'Cercle décrit par son centre et un point, ou 
         decrire('', '\n'.join(['O = point(0, 0, etiquette="bas-droite")', 'cercle(O, rayon=3, couleur="bleu", epaisseur=2)', sur_cercle('E', 160), sur_cercle('F', 340), sur_cercle('G', 60), 'segment(E, F)', 'segment(E, G)']),
                 'Un cercle de centre O ; le segment EF passe par O, le segment EG non.', ['le cercle de diamètre $[EF]$', 'le cercle de centre $O$ qui passe par $G$'],
                 [('le cercle de diamètre $[EG]$', *PASDIAM), ('le cercle de centre $E$ qui passe par $F$', *CENTRE)],
-                ['Le segment $[EF]$ passe par le centre $O$ : c\'est un diamètre. Le segment $[EG]$ est une corde qui ne passe pas par $O$.', 'Le cercle a pour centre $O$ et il passe par $G$.'], HD)],
+                ['Le segment $[EF]$ est un diamètre, car il passe par le centre $O$. Le segment $[EG]$ est une corde qui ne passe pas par $O$.', 'Le cercle a pour centre $O$ et il passe par $G$.'], HD)],
        [{}] * 3, delay=60)
 
 
@@ -205,45 +206,49 @@ modele('O11b-longueur-ecrite', T11 + '2', 'Une longueur est écrite sur la figur
 
 # --- Objectif 12 : programme de construction ----------------------------------------------------------------
 T12 = 'Suivre un programme de construction avec plusieurs cercles : cas '
-SEG = 'A = point(4, 7, etiquette="bas")\nB = point({{eval:4+n}}, 7, etiquette="bas")\nsegment(A, B)'
 DEUXC = 'Pour chaque cercle, repère deux choses : où piquer le compas, et jusqu\'où l\'ouvrir.'
-CADRE12 = '-3 ; 17 ; -1 ; 15'
 
 
-def programme(lignes, outils, verifs, variables, etapes, trace=True):
-    """`trace` : le segment [AB] est donné ; sinon l'élève le trace (rayon en cm et « passant par » ne se mêlent que dans une figure composée)."""
-    return variation(('Le segment $[AB]$ est déjà tracé. ' if trace else '') + 'Suis ce programme de construction.\n\n' + '\n'.join(f'{i + 1}. {x}' for i, x in enumerate(lignes)) + '\n\n'
-                     + construire(CADRE12 if trace else '-4 ; 18 ; -2 ; 14', f'outils: {outils}\n' + '\n'.join('verifier: ' + x for x in verifs), SEG if trace else 'A = point(4, 6, etiquette="bas")'),
-                     variables, [], etapes, DEUXC)
+def programme(lignes, outils, verifs, variables, etapes, xa, conditions=()):
+    """`xa` : abscisse de A. L'élève trace [AB] (rayon en cm et « passant par » ne se mêlent que dans une figure composée)."""
+    return variation('Suis ce programme de construction.\n\n' + '\n'.join(f'{i + 1}. {x}' for i, x in enumerate(lignes)) + '\n\n'
+                     + construire('0 ; 14 ; 0 ; 12', f'outils: {outils}\n' + '\n'.join('verifier: ' + x for x in verifs), f'A = point({xa}, 6, etiquette="bas")'),
+                     variables, [], etapes, DEUXC, list(conditions))
 
 
-NR = [var('n', '6..7'), var('r', '2..4')]
+NR = [var('n', '4..5'), var('r', '2..3')]  # figure de 14 cm de large : plus grande, un millimètre ne se vise plus sur téléphone
 RC = 'segment, regle, compas'
 S1 = 'Trace le segment $[AB]$ de ${{n}}~\\unit{cm}$.'
 E1 = 'On trace $[AB]$ à la règle graduée, le zéro posé sur $A$.'
 VS = 'segment AB = {{n}} cm'
 modele('O12a-deux-cercles', T12 + '1', 'Un segment et deux cercles, de rayon ou de diamètre donné, ou passant par un point.', V,
-       [programme([S1, 'Trace le cercle de centre $A$ et de rayon ${{r}}~\\unit{cm}$.', 'Trace le cercle de centre $B$ qui passe par $A$.'], RC, [VS, 'cercle c1 = cercle(A, rayon={{r}} cm)', 'cercle c2 = cercle(B, passant=A)'], NR,
-                  [E1, 'Premier cercle : compas piqué en $A$, ouvert de ${{r}}~\\unit{cm}$ sur la règle graduée.', 'Second cercle : compas piqué en $B$, ouvert jusqu\'à $A$.'], False),
+       [programme([S1, 'Trace le cercle de centre $A$ qui passe par $B$.', 'Trace le cercle de centre $B$ et de rayon ${{r}}~\\unit{cm}$.'], RC, [VS, 'cercle c1 = cercle(A, passant=B)', 'cercle c2 = cercle(B, rayon={{r}} cm)'], NR,
+                  [E1, 'Premier cercle : compas piqué en $A$, ouvert jusqu\'à $B$.', 'Second cercle : on repose la règle, le zéro sur $B$. Compas piqué en $B$, ouvert de ${{r}}~\\unit{cm}$.'], 5.5),
         programme([S1, 'Trace le cercle de centre $A$ qui passe par $B$.', 'Trace le cercle de centre $A$ et de diamètre ${{eval:2*r}}~\\unit{cm}$.'], RC, [VS, 'cercle c1 = cercle(A, passant=B)', 'cercle c2 = cercle(A, rayon={{r}} cm)'], NR,
-                  [E1, 'Premier cercle : compas piqué en $A$, ouvert jusqu\'à $B$.', 'Second cercle : son rayon est la moitié du diamètre, ${{eval:2*r}}\\div2={{r}}~\\unit{cm}$. Compas piqué en $A$.'], False)],
-       [{'n': 6, 'r': 4}, {'n': 6, 'r': 2}], delay=150,
-       en_plus=gestes(0, {'n': 6, 'r': 4}, 'regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(4;6;8;6)|cercle(10;6;4;6)', {
-           'Erreur : second cercle de centre A': 'regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(4;6;8;6)|cercle(4;6;10;6)', 'Erreur : second cercle oublié': 'regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(4;6;8;6)'})
-       + gestes(1, {'n': 6, 'r': 2}, 'regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(4;6;10;6)|cercle(4;6;6;6)', {
-           'Erreur : diamètre pris pour le rayon': 'regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(4;6;10;6)|cercle(4;6;8;6)', 'Erreur : premier cercle de centre B': 'regle(4;6;10;6;1)|segment(4;6;10;6)|cercle(10;6;4;6)|cercle(4;6;6;6)'}))
-NN = [var('n', '5..7')]
-MIL12 = 'On place $I$ à ${{eval:n/2;d}}~\\unit{cm}$ de $A$ : la moitié de $AB={{n}}~\\unit{cm}$'
+                  [E1, 'Premier cercle : compas piqué en $A$, ouvert jusqu\'à $B$.', 'Second cercle : son rayon est la moitié du diamètre, ${{eval:2*r}}\\div2={{r}}~\\unit{cm}$. Compas piqué en $A$.'], 6, ['n != 2*r'])],
+       [{'n': 5, 'r': 3}, {'n': 5, 'r': 2}], delay=150,
+       en_plus=gestes(0, {'n': 5, 'r': 3}, 'regle(5.5;6;10.5;6;1)|segment(5.5;6;10.5;6)|cercle(5.5;6;10.5;6)|regle(10.5;6;5.5;6;1)|cercle(10.5;6;7.5;6)', {
+           'Erreur : second cercle de centre A': 'regle(5.5;6;10.5;6;1)|segment(5.5;6;10.5;6)|cercle(5.5;6;10.5;6)|cercle(5.5;6;8.5;6)', 'Erreur : second cercle oublié': 'regle(5.5;6;10.5;6;1)|segment(5.5;6;10.5;6)|cercle(5.5;6;10.5;6)'})
+       + gestes(1, {'n': 5, 'r': 2}, 'regle(6;6;11;6;1)|segment(6;6;11;6)|cercle(6;6;11;6)|cercle(6;6;8;6)', {
+           'Erreur : diamètre pris pour le rayon': 'regle(6;6;11;6;1)|segment(6;6;11;6)|cercle(6;6;11;6)|cercle(6;6;10;6)', 'Erreur : premier cercle de centre B': 'regle(6;6;11;6;1)|segment(6;6;11;6)|cercle(11;6;6;6)|cercle(6;6;8;6)'}))
+# Le milieu est donné et la règle absente : voir l'objectif 10
+NN = [var('n', '4..6')]
+IDIAM = 'Cercle de diamètre $[AB]$ : compas piqué en $I$, ouvert jusqu\'à $A$.'
+
+
+def depuis_milieu(xa, dernier, verif, etape):
+    return variation('Le point $I$ est le milieu du segment $[AB]$. Suis ce programme de construction.\n\n1. Trace le cercle de diamètre $[AB]$.\n2. ' + dernier + '\n\n'
+                     + construire('0 ; 14 ; 0 ; 14', f'outils: compas\nverifier: cercle c1 = cercle(I, passant=A)\nverifier: cercle c2 = {verif}',
+                                  f'A = point({xa}, 7, etiquette="bas-gauche")\nB = point({E(f"{xa}+n")}, 7, etiquette="bas-droite")\nI = point({E(f"{xa}+n/2", "d").replace(",", ".")}, 7, etiquette="bas")\nsegment(A, B)'),
+                     NN, [], [IDIAM, etape], DEUXC)
+
+
 modele('O12b-diametre-puis-cercle', T12 + '2', 'Le cercle de diamètre [AB], puis un second cercle.', V,
-       [programme(['Place le milieu $I$ du segment $[AB]$.', 'Trace le cercle de diamètre $[AB]$.', 'Trace le cercle de centre $B$ qui passe par $I$.'], 'regle, compas, point', ['point I = milieu(A, B)', 'cercle c1 = cercle(I, passant=A)', 'cercle c2 = cercle(B, passant=I)'], NN,
-                  [MIL12, 'Cercle de diamètre $[AB]$ : compas piqué en $I$, ouvert jusqu\'à $A$.', 'Dernier cercle : compas piqué en $B$, ouvert jusqu\'à $I$.']),
-        programme(['Place le milieu $I$ du segment $[AB]$.', 'Trace le cercle de diamètre $[AB]$.', 'Trace le cercle de centre $A$ qui passe par $B$.'], 'regle, compas, point', ['point I = milieu(A, B)', 'cercle c1 = cercle(I, passant=A)', 'cercle c2 = cercle(A, passant=B)'], NN,
-                  [MIL12, 'Cercle de diamètre $[AB]$ : compas piqué en $I$, ouvert jusqu\'à $A$.', 'Dernier cercle : compas piqué en $A$, ouvert jusqu\'à $B$.'])],
-       [{'n': 7}] * 2, delay=150,
-       en_plus=gestes(0, {'n': 7}, 'regle(4;7;11;7;1)|point(7.5;7)|cercle(7.5;7;4;7)|cercle(11;7;7.5;7)', {'Erreur : dernier cercle passant par A': 'regle(4;7;11;7;1)|point(7.5;7)|cercle(7.5;7;4;7)|cercle(11;7;4;7)',
-                                                                                                  'Erreur : diamètre pris pour un rayon': 'regle(4;7;11;7;1)|point(7.5;7)|cercle(4;7;11;7)|cercle(11;7;7.5;7)'})
-       + gestes(1, {'n': 7}, 'regle(4;7;11;7;1)|point(7.5;7)|cercle(7.5;7;4;7)|cercle(4;7;11;7)', {'Erreur : dernier cercle passant par I': 'regle(4;7;11;7;1)|point(7.5;7)|cercle(7.5;7;4;7)|cercle(4;7;7.5;7)',
-                                                                                                 'Erreur : cercle de diamètre oublié': 'regle(4;7;11;7;1)|point(7.5;7)|cercle(4;7;11;7)'}))
+       [depuis_milieu(3, 'Trace le cercle de centre $B$ qui passe par $I$.', 'cercle(B, passant=I)', 'Second cercle : compas piqué en $B$, ouvert jusqu\'à $I$.'),
+        depuis_milieu(7, 'Trace le cercle de centre $A$ qui passe par $B$.', 'cercle(A, passant=B)', 'Second cercle : compas piqué en $A$, ouvert jusqu\'à $B$.')],
+       [{'n': 5}] * 2, delay=120,
+       en_plus=gestes(0, {'n': 5}, 'cercle(5.5;7;3;7)|cercle(8;7;5.5;7)', {'Erreur : second cercle passant par A': 'cercle(5.5;7;3;7)|cercle(8;7;3;7)', 'Erreur : diamètre pris pour un rayon': 'cercle(3;7;8;7)|cercle(8;7;5.5;7)'})
+       + gestes(1, {'n': 5}, 'cercle(9.5;7;7;7)|cercle(7;7;12;7)', {'Erreur : second cercle passant par I': 'cercle(9.5;7;7;7)|cercle(7;7;9.5;7)', 'Erreur : cercle de diamètre oublié': 'cercle(7;7;12;7)'}))
 
 # Cercles d'une petite figure : centre (abscisse depuis A) et rayon, pour AB = 1.6
 CERC = {'AB': (0, 1.6), 'BA': (1.6, 1.6), 'D': (.8, .8), 'AI': (0, .8), 'BI': (1.6, .8)}

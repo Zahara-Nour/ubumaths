@@ -50,7 +50,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La plus grande longueur est $AC={{eval:x+y}}~\\unit{cm}$. Les deux autres ont pour somme ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
+					"La plus grande longueur est $AC={{eval:x+y}}~\\unit{cm}$ et la somme des deux autres est ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
 					"La somme est égale à $AC$, donc $B$ est sur le segment $[AC]$"
 				]
 			},
@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La plus grande longueur est $BC={{eval:x+y}}~\\unit{cm}$. Les deux autres ont pour somme ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
+					"La plus grande longueur est $BC={{eval:x+y}}~\\unit{cm}$ et la somme des deux autres est ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
 					"La somme est égale à $BC$, donc $A$ est sur le segment $[BC]$"
 				]
 			},
@@ -136,7 +136,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La plus grande longueur est $AB={{eval:x+y}}~\\unit{cm}$. Les deux autres ont pour somme ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
+					"La plus grande longueur est $AB={{eval:x+y}}~\\unit{cm}$ et la somme des deux autres est ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
 					"La somme est égale à $AB$, donc $C$ est sur le segment $[AB]$"
 				]
 			},
@@ -183,7 +183,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La plus grande longueur est $BC={{eval:x+y-z}}~\\unit{cm}$. Les deux autres ont pour somme ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
+					"La plus grande longueur est $BC={{eval:x+y-z}}~\\unit{cm}$ et la somme des deux autres est ${{eval:x}}+{{eval:y}}={{eval:x+y}}~\\unit{cm}$",
 					"La somme est plus grande que $BC$ : les trois points ne sont pas alignés, aucun n'est entre les deux autres."
 				]
 			},

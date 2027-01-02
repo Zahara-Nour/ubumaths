@@ -50,7 +50,7 @@
 			"correction": {
 				"steps": [
 					"On garde les terrains qui sont à la fois à moins de $5~\\unit{km}$ du lac et à plus de $2~\\unit{km}$ de l'autoroute.",
-					"Les deux conditions sont vraies pour terrain B et terrain D seulement."
+					"On garde donc le terrain B et le terrain D."
 				]
 			},
 			"hint": "Élimine d'abord tout ce qui ne vérifie pas la première condition, puis regarde la seconde."
@@ -92,7 +92,7 @@
 			"correction": {
 				"steps": [
 					"On garde les emplacements qui sont à la fois à moins de $9~\\unit{m}$ de l'eau et à plus de $6~\\unit{m}$ de la maison.",
-					"Les deux conditions sont vraies pour emplacement A et emplacement B seulement."
+					"On garde donc l'emplacement A et l'emplacement B."
 				]
 			},
 			"hint": "Élimine d'abord tout ce qui ne vérifie pas la première condition, puis regarde la seconde."
@@ -134,7 +134,7 @@
 			"correction": {
 				"steps": [
 					"On garde les plots qui sont à la fois à moins de $7~\\unit{m}$ du but et à plus de $3~\\unit{m}$ du mur.",
-					"Les deux conditions sont vraies pour plot B et plot D seulement."
+					"On garde donc le plot B et le plot D."
 				]
 			},
 			"hint": "Élimine d'abord tout ce qui ne vérifie pas la première condition, puis regarde la seconde."

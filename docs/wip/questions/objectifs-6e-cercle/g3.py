@@ -74,7 +74,16 @@ modele('O14a-a-distance-exacte', T14 + '1', 'À une distance exacte : l\'élève
        [{'x': 37}] * 2, delay=90, en_plus=[s for i in (0, 1) for s in gestes(i, {'x': 37}, rond(3.7), {'Erreur : rayon trop petit': rond(3.2), 'Erreur : distance prise pour le diamètre': rond(1.85), 'Erreur : compas ouvert sans la règle': rond(3.7).split('|')[1]})])
 
 FOND = 'couleur="bleu", epaisseur=2, remplissage="bleu", opacite_fond=0.35'
-TROU = 'couleur="bleu", epaisseur=2, remplissage="blanc", opacite_fond=1'
+BORD_BLEU = 'couleur="bleu", epaisseur=2'
+PLEIN = 'remplissage="bleu", opacite_fond=0.35'
+
+
+def dehors(c, i, x, y, R, a, b):
+    """Extérieur du cercle de centre `c` (x ; y), dans un cadre de demi-côtés a et b : deux moitiés, sans rien cacher dedans."""
+    P = {'N': (x, y + R), 'S': (x, y - R), 'T': (x, y + b), 'B': (x, y - b), 'G': (x - a, y + b), 'H': (x - a, y - b), 'D': (x + a, y + b), 'F': (x + a, y - b)}
+    return [f'{k}{i} = point({p!r}, {q!r}, visible=faux)' for k, (p, q) in P.items()] + [
+        f'g{i} = arc(N{i}, {c}, S{i}, visible=faux)', f'd{i} = arc(S{i}, {c}, N{i}, visible=faux)',
+        f'zone(N{i}, g{i}, S{i}, B{i}, H{i}, G{i}, T{i}, {PLEIN})', f'zone(S{i}, d{i}, N{i}, T{i}, D{i}, F{i}, B{i}, {PLEIN})', f'cercle({c}, rayon={R}, {BORD_BLEU})']
 
 
 def zones(ordre):
@@ -85,11 +94,10 @@ def zones(ordre):
         R = 1 if g == 'petit' else 2
         l += [f'texte({x}, {y + 3}, "Figure {i + 1}")', f'O{i} = point({x}, {y}, etiquette="aucune")']
         if g == 'dehors':
-            l += [f'{c}{i} = point({x + dx}, {y + dy}, visible=faux)' for c, dx, dy in (('P', -2.6, -2.5), ('Q', 2.6, -2.5), ('R', 2.6, 2.5), ('S', -2.6, 2.5))]
-            l += [f'polygone(P{i}, Q{i}, R{i}, S{i}, couleur="bleu", epaisseur=0, remplissage="bleu", opacite_fond=0.35)', f'cercle(O{i}, rayon=2, {TROU})']
+            l += dehors(f'O{i}', i, x, y, 2, 2.6, 2.5)
         else:
             l.append(f'cercle(O{i}, rayon={R}, ' + ('couleur="bleu", epaisseur=2)' if g == 'cercle' else FOND + ')'))
-        l += [f'M{i} = point({x + R}, {y}, visible=faux)', f'N{i} = point({x - (1 if g == "petit" else 0)}, {y}, visible=faux)', f'segment(N{i}, M{i}, trait="tirets")',
+        l += [f'M{i} = point({x + R}, {y}, visible=faux)', f'L{i} = point({x - (1 if g == "petit" else 0)}, {y}, visible=faux)', f'segment(L{i}, M{i}, trait="tirets")',
               f'texte({x + (0 if g == "petit" else 1)}, {y + (.4 if g != "petit" else 1.4)}, "{{{{r}}}} cm")', f'texte({x - (.35 if g != "petit" else 0)}, {y - .4}, "O")']
     return figure('0 ; 12.2 ; -0.2 ; 12.8', '\n'.join(l), 'Quatre figures numérotées : un disque, un cercle seul, l\'extérieur d\'un cercle, un petit disque.')
 
@@ -100,7 +108,7 @@ def quelle_zone(mots, ordre, bon, etape):
            'cercle': ('Cercle seul', 'Le cercle ne contient que les points situés exactement à cette distance.'),
            'dehors': ('Extérieur du cercle', 'Ta figure contient des points plus éloignés du centre que la distance demandée.'),
            'petit': ('Diamètre pris pour le rayon', 'Dans ta figure, la longueur écrite est celle du diamètre, pas celle du rayon.')}
-    return qcm(f'Quelle figure montre **tous** les points situés {mots} du point $O$ (en bleu) ?\n\n' + zones(ordre), [f'Figure {i + 1}' for i in range(4)], juste,
+    return qcm(f'Sur quelle figure l\'ensemble de **tous** les points situés {mots} du point $O$ est-il en bleu ?\n\n' + zones(ordre), [f'Figure {i + 1}' for i in range(4)], juste,
                {i: msg[g] for i, g in enumerate(ordre) if i != juste}, [var('r', '2..9')], [etape, f'C\'est la figure {juste + 1}.'],
                'Choisis un point bleu dans chaque figure : est-il à la bonne distance de $O$ ?')
 
@@ -124,14 +132,15 @@ def zone(fig, justes, faux, etapes, hint, variables, conditions=()):
     return cocher(fig + VRAI, justes + [f[0] for f in faux], list(range(len(justes))), {len(justes) + i: f[1:] for i, f in enumerate(faux)}, variables, etapes, hint, list(conditions))
 
 
-def un_cercle(dehors, diam=False):
+def un_cercle(ext, diam=False):
     l = ['O = point(0, 0, etiquette="bas")']
-    if dehors:
-        l += [f'{c} = point({x}, {y}, visible=faux)' for c, x, y in (('P', -4.2, -3.9), ('Q', 4.2, -3.9), ('R', 4.2, 3.9), ('S', -4.2, 3.9))]
-        l += ['polygone(P, Q, R, S, couleur="bleu", epaisseur=0, remplissage="bleu", opacite_fond=0.35)']
-    l += [f'cercle(O, rayon=2.7, {TROU if dehors else FOND})', 'A = point(2.7, 0, etiquette="aucune")']
+    if ext:
+        l += dehors('O', 0, 0, 0, 2.7, 4.2, 3.9)
+    else:
+        l.append(f'cercle(O, rayon=2.7, {FOND})')
+    l += ['A = point(2.7, 0, etiquette="aucune")']
     l += ['B = point(-2.7, 0, etiquette="aucune")', 'segment(B, A, trait="tirets")', 'texte(1.3, 0.45, "{{eval:2*r}} cm")'] if diam else ['segment(O, A, trait="tirets")', 'texte(1.35, 0.45, "{{r}} cm")']
-    return figure('-4.3 ; 4.3 ; -4 ; 4', '\n'.join(l), 'Un cercle de centre O ; la zone coloriée est ' + ('à l\'extérieur.' if dehors else 'à l\'intérieur.'))
+    return figure('-4.3 ; 4.3 ; -4 ; 4', '\n'.join(l), 'Un cercle de centre O ; la zone coloriée est ' + ('à l\'extérieur.' if ext else 'à l\'intérieur.'))
 
 
 VR = [var('r', '3..9')]
@@ -148,7 +157,9 @@ modele('O15a-un-cercle', T15 + '1', 'Un seul cercle : zone intérieure ou extér
        [{'r': 5}] * 3, delay=60)
 
 AA, BB = f'${{{{a}}}}{CM}$', f'${{{{b}}}}{CM}$'
-COUR = figure('-4.3 ; 4.3 ; -4.2 ; 4.2', '\n'.join(['O = point(0, 0, etiquette="bas")', f'cercle(O, rayon=3.7, {FOND})', f'cercle(O, rayon=1.9, {TROU})', 'A = point(1.9, 0, etiquette="aucune")', 'B = point(-2.616, 2.616, etiquette="aucune")',
+COUR = figure('-4.3 ; 4.3 ; -4.2 ; 4.2', '\n'.join(['O = point(0, 0, etiquette="bas")', *(f'{k} = point(0, {v}, visible=faux)' for k, v in (('N', 3.7), ('S', -3.7), ('P', 1.9), ('Q', -1.9))),
+              *(f'{k} = arc({u}, O, {v}, visible=faux)' for k, u, v in (('g1', 'N', 'S'), ('d1', 'S', 'N'), ('g2', 'P', 'Q'), ('d2', 'Q', 'P'))),
+              f'zone(N, g1, S, Q, g2, P, {PLEIN})', f'zone(S, d1, N, P, d2, Q, {PLEIN})', f'cercle(O, rayon=3.7, {BORD_BLEU})', f'cercle(O, rayon=1.9, {BORD_BLEU})', 'A = point(1.9, 0, etiquette="aucune")', 'B = point(-2.616, 2.616, etiquette="aucune")',
               'segment(O, A, trait="tirets")', 'segment(O, B, trait="tirets")', 'texte(0.95, 0.4, "{{a}} cm")', 'texte(-0.45, 1.25, "{{b}} cm")']), 'Deux cercles de même centre O ; la zone coloriée est entre les deux.')
 # Deux disques : A(0 ; 0), B(4 ; 0), rayons 3 et 2,6
 XI = (16 + 9 - 2.6 ** 2) / 8
@@ -253,7 +264,7 @@ def zone_commune(ca, cb, ordre, bon, etape):
     j = ordre.index(bon)
     msg = ('Une condition oubliée', 'Choisis un point bleu de ta figure et vérifie ses deux distances : une des conditions est fausse.')
     union = ('Deux disques entiers', 'Le mot « et » demande les deux conditions à la fois : certains points de ta figure n\'en vérifient qu\'une.')
-    return qcm(f'Le cercle de centre $A$ a pour rayon {AA} et le cercle de centre $B$ a pour rayon {BB}.\n\nQuelle figure montre **tous** les points (en bleu) situés à {AA} **{ca}** de $A$ **et** à {BB} **{cb}** de $B$ ?\n\n' + quatre_zones(ordre),
+    return qcm(f'Le cercle de centre $A$ a pour rayon {AA} et le cercle de centre $B$ a pour rayon {BB}.\n\nSur quelle figure l\'ensemble de **tous** les points situés à {AA} **{ca}** de $A$ **et** à {BB} **{cb}** de $B$ est-il en bleu ?\n\n' + quatre_zones(ordre),
                [f'Figure {i + 1}' for i in range(4)], j, {i: union if g == 'union' else msg for i, g in enumerate(ordre) if i != j}, [var('a', '5..8'), var('b', '3..7')], [*etape, f'C\'est la figure {j + 1}.'],
                'Traite une condition à la fois : quelle partie du dessin vérifie la première ? Et la seconde ?', ['a > b'])
 
@@ -266,7 +277,7 @@ modele('O16c-choisir-la-zone', T16 + '3', 'Choisir la zone qui vérifie deux con
 
 # --- Objectif 17 : longueurs et cercles ---------------------------------------------------------------------
 T17 = 'Trouver une longueur sur une figure formée de cercles : cas '
-ECH = '(La figure n\'est pas à l\'échelle.)'
+ECH = '(La figure n\'est pas en vraie grandeur.)'
 TRI = figure('-3.4 ; 7 ; -3.4 ; 3.4', '\n'.join(['A = point(0, 0, etiquette="bas")', 'B = point(4, 0, etiquette="bas")', f'C = point({XI!r}, {YI!r}, etiquette="haut")', 'cercle(A, rayon=3, couleur="bleu")', 'cercle(B, rayon=2.6, couleur="rouge")',
                                                  'segment(A, B)', 'segment(B, C)', 'segment(A, C)']), 'Un cercle bleu de centre A et un cercle rouge de centre B se coupent en C ; le triangle ABC est tracé.')
 XE = (9 + 9 - 4) / 6
@@ -301,7 +312,7 @@ modele('O17b-centres-alignes', T17 + '2', 'Centres et points alignés ; piège :
        [variation(f'Le point $T$ du segment $[AB]$ est sur les deux cercles. {ECH}\n\n' + TOUCHE + f'\n\n- le cercle de centre $A$ a pour rayon ${{{{a}}}}{CM}$\n- le cercle de centre $B$ a pour **diamètre** ${{{{eval:2*b}}}}{CM}$\n\n$AB=?{CM}$',
                   [var('a', '5..9'), var('b', '2..6')], [case(E('a+b'), [err(E('a+2*b'), 'Diamètre pris pour un rayon', 'Entre $T$ et $B$, il n\'y a qu\'un rayon du second cercle : prends la moitié de son diamètre.'), err(E('abs(a-b)'), 'Différence au lieu de la somme', 'Les deux morceaux sont bout à bout : ajoute-les.'),
                                                                          err(E('2*a+2*b'), 'Diamètres ajoutés', 'Tu as ajouté deux diamètres : le segment va d\'un centre à l\'autre.')])],
-                  ['$AT$ est un rayon du premier cercle : ${{a}}~\\unit{cm}$. $TB$ est un rayon du second : ${{eval:2*b}}\\div2={{b}}~\\unit{cm}$', '$AB={{a}}+{{b}}={{eval:a+b}}~\\unit{cm}$'], HL, ['a != b'] + distinctes('a+b', 'a+2*b', 'abs(a-b)', '2*a+2*b')),
+                  ['$[AT]$ est un rayon du premier cercle : $AT={{a}}~\\unit{cm}$', '$[TB]$ est un rayon du second cercle : $TB={{eval:2*b}}\\div2={{b}}~\\unit{cm}$', '$AB={{a}}+{{b}}={{eval:a+b}}~\\unit{cm}$'], HL, ['a != b'] + distinctes('a+b', 'a+2*b', 'abs(a-b)', '2*a+2*b')),
         variation(f'Les trois cercles sont identiques et se touchent. Le segment $[EF]$ passe par leurs centres. {ECH}\n\n' + FILE + f'\n\nChaque cercle a pour rayon ${{{{a}}}}{CM}$.\n\n$EF=?{CM}$', [var('a', '2..9')],
                   [case(E('6*a'), [err(E('3*a'), 'Rayon pris pour un diamètre', 'Le segment traverse chaque cercle en entier : compte un diamètre par cercle.'), err(E('4*a'), 'Distance entre les centres', 'C\'est la distance entre $A$ et $C$ : il manque un rayon de chaque côté.'),
                                    err(E('2*a'), 'Un seul cercle', 'C\'est le diamètre d\'un seul cercle : il y en a trois.')])],
@@ -327,7 +338,7 @@ def portee(debut, question, noms, prefixe, unite, ordre, trop, etape, diam=False
     bons = ' et '.join(noms[i] for i in justes)
     return cocher(debut + '\n\n' + '\n'.join(f'- {prefixe}{nom} : {km(L[g], unite)}' for nom, g in zip(noms, ordre)) + '\n\n' + question, [f'{prefixe}{nom}' for nom in noms], justes,
                   {i: msg[g] for i, g in enumerate(ordre) if g in msg}, [var('r', '4..9'), var('x', '2..9'), var('y', '11..25'), var('z', '2..9')],
-                  [etape, f'C\'est le cas de {bons}.'], 'La zone atteinte est un disque : quel est son rayon ?', melanger=False)
+                  [etape, f'On garde donc {bons}.'], 'La zone atteinte est un disque : quel est son rayon ?', melanger=False)
 
 
 J18 = {'r': 6, 'x': 4, 'y': 13, 'z': 5}
@@ -349,7 +360,7 @@ def deux_conditions(debut, question, u1, u2, lieu, unite, r, s, ordre, etape):
     noms = [f'{lieu} {c}' for c in 'ABCD']
     return cocher(debut + '\n\n' + '\n'.join(f'- {nom} : {u1} à {km(L[g][0], unite)}, {u2} à {km(L[g][1], unite)}' for nom, g in zip(noms, ordre)) + '\n\n' + question, noms, justes,
                   {i: msg[g] for i, g in enumerate(ordre) if g in msg}, [var('x', '2..9'), var('y', '3..14'), var('z', '5..15')],
-                  [etape, 'Les deux conditions sont vraies pour ' + ' et '.join(noms[i] for i in justes) + ' seulement.'], 'Élimine d\'abord tout ce qui ne vérifie pas la première condition, puis regarde la seconde.', melanger=False)
+                  [etape, 'On garde donc ' + ' et '.join(('l\'' if lieu[0] == 'e' else 'le ') + noms[i] for i in justes) + '.'], 'Élimine d\'abord tout ce qui ne vérifie pas la première condition, puis regarde la seconde.', melanger=False)
 
 
 J18b = {'x': 4, 'y': 8, 'z': 11}

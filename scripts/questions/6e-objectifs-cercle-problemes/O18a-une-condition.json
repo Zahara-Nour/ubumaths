@@ -54,7 +54,7 @@
 			"correction": {
 				"steps": [
 					"Un village reçoit le signal s'il est à ${{r}}~\\unit{km}$ de l'antenne ou moins.",
-					"C'est le cas de Arbois et Dormans."
+					"On garde donc Arbois et Dormans."
 				]
 			},
 			"hint": "La zone atteinte est un disque : quel est son rayon ?"
@@ -100,7 +100,7 @@
 			"correction": {
 				"steps": [
 					"Le jet d'eau est au centre : le rayon du disque arrosé est ${{eval:2*r}}\\div2={{r}}~\\unit{m}$. On garde les plantes situées à ${{r}}~\\unit{m}$ ou moins.",
-					"C'est le cas de le lilas et la menthe."
+					"On garde donc le lilas et la menthe."
 				]
 			},
 			"hint": "La zone atteinte est un disque : quel est son rayon ?"
@@ -146,7 +146,7 @@
 			"correction": {
 				"steps": [
 					"La chèvre atteint tout ce qui est à ${{r}}~\\unit{m}$ du piquet ou moins.",
-					"C'est le cas de la touffe 2 et la touffe 3."
+					"On garde donc la touffe 2 et la touffe 3."
 				]
 			},
 			"hint": "La zone atteinte est un disque : quel est son rayon ?"

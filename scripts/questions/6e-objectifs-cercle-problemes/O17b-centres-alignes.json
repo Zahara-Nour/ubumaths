@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Le point $T$ du segment $[AB]$ est sur les deux cercles. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -3.4 ; 7.4 ; -3.2 ; 3.2\ndescription: Deux cercles de centres A et B qui se touchent au point T du segment AB.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(5, 0, etiquette=\"bas\")\nT = point(3, 0, etiquette=\"haut-droite\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2, couleur=\"rouge\")\nsegment(A, B)\n```\n\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour **diamètre** ${{eval:2*b}}~\\unit{cm}$\n\n$AB=?~\\unit{cm}$",
+			"statement": "Le point $T$ du segment $[AB]$ est sur les deux cercles. (La figure n'est pas en vraie grandeur.)\n\n```figure\nfenetre: -3.4 ; 7.4 ; -3.2 ; 3.2\ndescription: Deux cercles de centres A et B qui se touchent au point T du segment AB.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(5, 0, etiquette=\"bas\")\nT = point(3, 0, etiquette=\"haut-droite\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2, couleur=\"rouge\")\nsegment(A, B)\n```\n\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour **diamètre** ${{eval:2*b}}~\\unit{cm}$\n\n$AB=?~\\unit{cm}$",
 			"variables": [
 				{
 					"name": "a",
@@ -58,14 +58,15 @@
 			],
 			"correction": {
 				"steps": [
-					"$AT$ est un rayon du premier cercle : ${{a}}~\\unit{cm}$. $TB$ est un rayon du second : ${{eval:2*b}}\\div2={{b}}~\\unit{cm}$",
+					"$[AT]$ est un rayon du premier cercle : $AT={{a}}~\\unit{cm}$",
+					"$[TB]$ est un rayon du second cercle : $TB={{eval:2*b}}\\div2={{b}}~\\unit{cm}$",
 					"$AB={{a}}+{{b}}={{eval:a+b}}~\\unit{cm}$"
 				]
 			},
 			"hint": "Découpe le segment en morceaux : chacun est-il un rayon ou un diamètre ?"
 		},
 		{
-			"statement": "Les trois cercles sont identiques et se touchent. Le segment $[EF]$ passe par leurs centres. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -0.8 ; 12.8 ; -2.4 ; 2.4\ndescription: Trois cercles identiques de centres A, B et C, côte à côte ; le segment EF les traverse par leurs centres.\n---\nE = point(0, 0, etiquette=\"haut-droite\")\nF = point(12, 0, etiquette=\"haut-gauche\")\nA = point(2, 0, etiquette=\"bas\")\ncercle(A, rayon=2, couleur=\"bleu\")\nB = point(6, 0, etiquette=\"bas\")\ncercle(B, rayon=2, couleur=\"bleu\")\nC = point(10, 0, etiquette=\"bas\")\ncercle(C, rayon=2, couleur=\"bleu\")\nsegment(E, F)\n```\n\nChaque cercle a pour rayon ${{a}}~\\unit{cm}$.\n\n$EF=?~\\unit{cm}$",
+			"statement": "Les trois cercles sont identiques et se touchent. Le segment $[EF]$ passe par leurs centres. (La figure n'est pas en vraie grandeur.)\n\n```figure\nfenetre: -0.8 ; 12.8 ; -2.4 ; 2.4\ndescription: Trois cercles identiques de centres A, B et C, côte à côte ; le segment EF les traverse par leurs centres.\n---\nE = point(0, 0, etiquette=\"haut-droite\")\nF = point(12, 0, etiquette=\"haut-gauche\")\nA = point(2, 0, etiquette=\"bas\")\ncercle(A, rayon=2, couleur=\"bleu\")\nB = point(6, 0, etiquette=\"bas\")\ncercle(B, rayon=2, couleur=\"bleu\")\nC = point(10, 0, etiquette=\"bas\")\ncercle(C, rayon=2, couleur=\"bleu\")\nsegment(E, F)\n```\n\nChaque cercle a pour rayon ${{a}}~\\unit{cm}$.\n\n$EF=?~\\unit{cm}$",
 			"variables": [
 				{
 					"name": "a",
@@ -105,7 +106,7 @@
 			"hint": "Découpe le segment en morceaux : chacun est-il un rayon ou un diamètre ?"
 		},
 		{
-			"statement": "Le grand cercle a pour centre $O$ et passe par $B$. Le petit cercle a pour centre $A$ et pour diamètre $[OB]$. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -3.6 ; 3.6 ; -3.4 ; 3.4\ndescription: Un grand cercle de centre O passe par B ; un petit cercle de centre A a pour diamètre OB.\n---\nO = point(0, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"droite\")\nA = point(1.5, 0, etiquette=\"bas\")\ncercle(O, rayon=3, couleur=\"bleu\")\ncercle(A, rayon=1.5, couleur=\"rouge\")\nsegment(O, B)\n```\n\nLe **diamètre** du grand cercle mesure ${{eval:4*a}}~\\unit{cm}$.\n\n$AB=?~\\unit{cm}$",
+			"statement": "Le grand cercle a pour centre $O$ et passe par $B$. Le petit cercle a pour centre $A$ et pour diamètre $[OB]$. (La figure n'est pas en vraie grandeur.)\n\n```figure\nfenetre: -3.6 ; 3.6 ; -3.4 ; 3.4\ndescription: Un grand cercle de centre O passe par B ; un petit cercle de centre A a pour diamètre OB.\n---\nO = point(0, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"droite\")\nA = point(1.5, 0, etiquette=\"bas\")\ncercle(O, rayon=3, couleur=\"bleu\")\ncercle(A, rayon=1.5, couleur=\"rouge\")\nsegment(O, B)\n```\n\nLe **diamètre** du grand cercle mesure ${{eval:4*a}}~\\unit{cm}$.\n\n$AB=?~\\unit{cm}$",
 			"variables": [
 				{
 					"name": "a",

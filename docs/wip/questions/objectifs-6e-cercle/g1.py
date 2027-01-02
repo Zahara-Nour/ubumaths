@@ -138,7 +138,7 @@ def entre(juste):
         erreurs[3] = rien
     grand = max(lg, key=lambda k: len(lg[k]))
     p, q = [k for k in lg if k != grand]
-    calc = f'La plus grande longueur est ${grand}={E(lg[grand])}{CM}$. Les deux autres ont pour somme ${E(lg[p])}+{E(lg[q])}={E("x+y")}{CM}$'
+    calc = f'La plus grande longueur est ${grand}={E(lg[grand])}{CM}$ et la somme des deux autres est ${E(lg[p])}+{E(lg[q])}={E("x+y")}{CM}$'
     fin = (f'La somme est égale à ${grand}$, donc ${juste}$ est sur le segment $[{grand}]$' if juste
            else f'La somme est plus grande que ${grand}$ : les trois points ne sont pas alignés, aucun n\'est entre les deux autres.')
     return qcm('On connaît les distances entre trois points $A$, $B$ et $C$.\n\n' + donnees(*(f'{k}={E(lg[k])}{CM}' for k in ('AB', 'BC', 'AC')))

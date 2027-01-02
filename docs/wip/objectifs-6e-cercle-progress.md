@@ -8,10 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies : 18 objectifs et leurs paquets validés par David le 2027-01-02. Aucun modèle écrit.
-- **Prochaine action** : étape 3, écrire les 39 modèles, un dossier par groupe.
-- **En attente de David** : rien.
-- **Pièges** : modèle de chapitre en brouillon, lié à aucune classe.
+- **État** : étapes 1 et 2 validées ; étape 3, les 39 modèles sont écrits, vus et joués à l'écran (PR des modèles).
+- **Prochaine action** : PR mergée → rouvrir un worktree, simuler, puis David crée les 39 brouillons (trois dossiers
+  `scripts/questions/6e-objectifs-cercle-{distances,tracer,problemes}`) ; ensuite commiter les `id`, migration de rangement.
+- **En attente de David** : rien avant le merge ; ensuite, la création des brouillons.
+- **Pièges** : modèle de chapitre en brouillon, lié à aucune classe. Une fois les `id` écrits, ne plus relancer `g1.py` à `g3.py`.
 - **Worktree** : `ubumaths-wt-objectifs-6e-cercle`, branche `feat/objectifs-6e-cercle`.
 
 Démarche : skill `/objectifs-chapitre`.
@@ -158,3 +159,16 @@ Pas pris : `4ad75841` (milieu au compas, avec la médiatrice : autre chapitre), 
       « moins de… » et « plus de… » (piège : n'en vérifier qu'une).
 
 Total des trois groupes : 39 modèles à créer.
+
+## Étape 3 : les modèles (2027-01-02)
+
+- 39 modèles, 13 par groupe. Specs, sondes et simulation vertes ; toutes les variations vues à l'écran ; réponse juste et
+  réponse fausse jouées pour chacun (`essai-du-lot.ts`, et `essai-regle-compas.ts` pour les 9 constructions).
+- Trois modèles s'écartent un peu des paquets validés, à cause d'un défaut du site : règle graduée posée, un cercle piqué
+  ailleurs qu'au 0 s'accroche au millimètre et non au point touché, sans réglage possible (inscrit au registre des écarts).
+  - O10a : segment en biais sur quadrillage, deux points marqués, l'élève reconnaît le centre puis trace (il ne le place plus).
+  - O12a, cas 1 : cercle de centre A passant par B, puis cercle de centre B de rayon donné.
+  - O12b : le milieu I est donné, l'élève trace les deux cercles au compas seul.
+- Pièges neufs, à fondre dans la skill à l'étape 6 : rayon en cm et « passant par » seulement dans une figure composée ; figure à
+  construire de 14 cm de large au plus ; un cercle rempli de blanc cache les segments (zone en deux moitiés) ; « point + cercle »
+  refusé sur quadrillage, un cercle seul y est permis.

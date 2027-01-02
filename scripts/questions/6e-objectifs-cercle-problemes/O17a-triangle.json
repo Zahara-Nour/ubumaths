@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Les deux cercles se coupent au point $C$. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -3.4 ; 7 ; -3.4 ; 3.4\ndescription: Un cercle bleu de centre A et un cercle rouge de centre B se coupent en C ; le triangle ABC est tracé.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(4, 0, etiquette=\"bas\")\nC = point(2.28, 1.9497692171126306, etiquette=\"haut\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2.6, couleur=\"rouge\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, C)\n```\n\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour **diamètre** ${{eval:2*b}}~\\unit{cm}$\n\n$BC=?~\\unit{cm}$",
+			"statement": "Les deux cercles se coupent au point $C$. (La figure n'est pas en vraie grandeur.)\n\n```figure\nfenetre: -3.4 ; 7 ; -3.4 ; 3.4\ndescription: Un cercle bleu de centre A et un cercle rouge de centre B se coupent en C ; le triangle ABC est tracé.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(4, 0, etiquette=\"bas\")\nC = point(2.28, 1.9497692171126306, etiquette=\"haut\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2.6, couleur=\"rouge\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, C)\n```\n\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour **diamètre** ${{eval:2*b}}~\\unit{cm}$\n\n$BC=?~\\unit{cm}$",
 			"variables": [
 				{
 					"name": "a",
@@ -57,7 +57,7 @@
 			"hint": "Pour chaque segment, demande-toi s'il joint le centre d'un cercle à un point de ce cercle."
 		},
 		{
-			"statement": "Les deux cercles se coupent au point $C$. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -3.4 ; 7 ; -3.4 ; 3.4\ndescription: Un cercle bleu de centre A et un cercle rouge de centre B se coupent en C ; le triangle ABC est tracé.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(4, 0, etiquette=\"bas\")\nC = point(2.28, 1.9497692171126306, etiquette=\"haut\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2.6, couleur=\"rouge\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, C)\n```\n\n- $AB={{c}}~\\unit{cm}$\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour rayon ${{b}}~\\unit{cm}$\n\nLe périmètre du triangle $ABC$ mesure $?~\\unit{cm}$.",
+			"statement": "Les deux cercles se coupent au point $C$. (La figure n'est pas en vraie grandeur.)\n\n```figure\nfenetre: -3.4 ; 7 ; -3.4 ; 3.4\ndescription: Un cercle bleu de centre A et un cercle rouge de centre B se coupent en C ; le triangle ABC est tracé.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(4, 0, etiquette=\"bas\")\nC = point(2.28, 1.9497692171126306, etiquette=\"haut\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2.6, couleur=\"rouge\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, C)\n```\n\n- $AB={{c}}~\\unit{cm}$\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour rayon ${{b}}~\\unit{cm}$\n\nLe périmètre du triangle $ABC$ mesure $?~\\unit{cm}$.",
 			"variables": [
 				{
 					"name": "a",
@@ -104,7 +104,7 @@
 			"hint": "Pour chaque segment, demande-toi s'il joint le centre d'un cercle à un point de ce cercle."
 		},
 		{
-			"statement": "Le cercle de centre $A$ passe par $B$ et par $C$. Le cercle de centre $B$ passe par $C$. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -3.4 ; 5.4 ; -3.4 ; 3.4\ndescription: Un cercle bleu de centre A passe par B et C ; un cercle rouge de centre B passe par C ; le triangle ABC est tracé.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"bas-droite\")\nC = point(2.3333333333333335, 1.8856180831641265, etiquette=\"haut\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2, couleur=\"rouge\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, C)\n```\n\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour rayon ${{b}}~\\unit{cm}$\n\nLe périmètre du triangle $ABC$ mesure $?~\\unit{cm}$.",
+			"statement": "Le cercle de centre $A$ passe par $B$ et par $C$. Le cercle de centre $B$ passe par $C$. (La figure n'est pas en vraie grandeur.)\n\n```figure\nfenetre: -3.4 ; 5.4 ; -3.4 ; 3.4\ndescription: Un cercle bleu de centre A passe par B et C ; un cercle rouge de centre B passe par C ; le triangle ABC est tracé.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"bas-droite\")\nC = point(2.3333333333333335, 1.8856180831641265, etiquette=\"haut\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2, couleur=\"rouge\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, C)\n```\n\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour rayon ${{b}}~\\unit{cm}$\n\nLe périmètre du triangle $ABC$ mesure $?~\\unit{cm}$.",
 			"variables": [
 				{
 					"name": "a",
