@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1, liste de 21 objectifs en 4 groupes proposée le 2027-01-02.
-- **Prochaine action** : dès la liste validée, étape 2 (les deux paquets), groupe « Chiffres et rangs ».
-- **En attente de David** : la validation de la liste.
+- **État** : étape 1 finie, liste de 21 objectifs en 4 groupes validée le 2027-01-02. Étape 2 en cours.
+- **Prochaine action** : étape 2 (les deux paquets), groupe « Chiffres et rangs ».
+- **En attente de David** : rien.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
@@ -25,7 +25,7 @@ Démarche : skill `/objectifs-chapitre`.
 - 11 points du programme, tous attendus, aucun approfondissement.
 - Séries : [`6-nombres-decimaux.json`](../../scripts/series/chapitres/6-nombres-decimaux.json).
 
-## Étape 1 : la liste (proposée le 2027-01-02, pas encore validée)
+## Étape 1 : la liste (validée par David le 2027-01-02, telle quelle)
 
 **Chiffres et rangs**
 
