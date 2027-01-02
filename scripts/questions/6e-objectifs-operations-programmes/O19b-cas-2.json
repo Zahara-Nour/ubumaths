@@ -1,0 +1,322 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Préalgorithmique",
+		"point": "6-194"
+	},
+	"title": "Reconnaître le rôle d'une instruction : cas 2",
+	"description": "Avant, dans ou après une répétition.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\nmettre [nombre v] à ({{b}})\nrépéter ({{n}}) fois\najouter ({{a}}) à [nombre v]\nfin\ndire (nombre)\n```\n\nDans ce programme, l'instruction « mettre nombre à ${{b}}$ » :\n\n```choix\nmelanger: non\n- est exécutée une seule fois, avant les répétitions\n- est exécutée ${{n}}$ fois\n- est exécutée une seule fois, après les répétitions\n- n'est jamais exécutée\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "À chaque tour",
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+						},
+						{
+							"answer": "2",
+							"label": "Une fois, après",
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+						},
+						{
+							"answer": "3",
+							"label": "Jamais",
+							"message": "Toutes les instructions sous le drapeau vert sont exécutées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'instruction est placée au-dessus du bloc « répéter » : elle est exécutée une seule fois, avant les répétitions."
+				]
+			},
+			"hint": "L'instruction est-elle à l'intérieur du bloc « répéter » ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\nmettre [nombre v] à ({{b}})\nrépéter ({{n}}) fois\najouter ({{a}}) à [nombre v]\nfin\ndire (nombre)\n```\n\nDans ce programme, l'instruction « ajouter ${{a}}$ à nombre » :\n\n```choix\nmelanger: non\n- est exécutée une seule fois, avant les répétitions\n- est exécutée ${{n}}$ fois\n- est exécutée une seule fois, après les répétitions\n- n'est jamais exécutée\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Une fois, avant",
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+						},
+						{
+							"answer": "2",
+							"label": "Une fois, après",
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+						},
+						{
+							"answer": "3",
+							"label": "Jamais",
+							"message": "Toutes les instructions sous le drapeau vert sont exécutées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'instruction est placée à l'intérieur du bloc « répéter » : elle est exécutée à chaque tour, donc ${{n}}$ fois."
+				]
+			},
+			"hint": "L'instruction est-elle à l'intérieur du bloc « répéter » ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\nmettre [nombre v] à ({{b}})\nrépéter ({{n}}) fois\najouter ({{a}}) à [nombre v]\nfin\ndire (nombre)\n```\n\nDans ce programme, l'instruction « dire nombre » :\n\n```choix\nmelanger: non\n- est exécutée une seule fois, avant les répétitions\n- est exécutée ${{n}}$ fois\n- est exécutée une seule fois, après les répétitions\n- n'est jamais exécutée\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Une fois, avant",
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+						},
+						{
+							"answer": "1",
+							"label": "À chaque tour",
+							"message": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+						},
+						{
+							"answer": "3",
+							"label": "Jamais",
+							"message": "Toutes les instructions sous le drapeau vert sont exécutées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'instruction est placée au-dessous du bloc « répéter » : elle est exécutée une seule fois, après les répétitions."
+				]
+			},
+			"hint": "L'instruction est-elle à l'intérieur du bloc « répéter » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "À chaque tour",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+			}
+		},
+		{
+			"description": "Une fois, après",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+			}
+		},
+		{
+			"description": "Jamais",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les instructions sous le drapeau vert sont exécutées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une fois, avant",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+			}
+		},
+		{
+			"description": "Une fois, après",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+			}
+		},
+		{
+			"description": "Jamais",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les instructions sous le drapeau vert sont exécutées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une fois, avant",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+			}
+		},
+		{
+			"description": "À chaque tour",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la place de l'instruction : est-elle à l'intérieur du bloc « répéter » ?"
+			}
+		},
+		{
+			"description": "Jamais",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"n": "6",
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les instructions sous le drapeau vert sont exécutées."
+			}
+		}
+	]
+}

@@ -1,0 +1,139 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-118"
+	},
+	"title": "Calculer le produit de deux nombres décimaux : cas 2",
+	"description": "À poser.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$${{eval:(10*a+p)/10;d}}\\times{{eval:(10*b+q)/10;d}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"mod((10*a+p)*(10*b+q),10) != 0",
+				"((10*a+p)*(10*b+q)) - (100*a*b+p*q) != 0",
+				"((10*a+p)*(10*b+q)) - (10*((10*a+p)*(10*b+q))) != 0",
+				"((10*a+p)*(10*b+q)) - ((10*a+p)*q+(10*a+p)*b) != 0",
+				"(100*a*b+p*q) - (10*((10*a+p)*(10*b+q))) != 0",
+				"(100*a*b+p*q) - ((10*a+p)*q+(10*a+p)*b) != 0",
+				"(10*((10*a+p)*(10*b+q))) - ((10*a+p)*q+(10*a+p)*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((10*a+p)*(10*b+q))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100*a*b+p*q)/100;d}}",
+							"label": "Parties entières et décimales à part",
+							"message": "Tu as multiplié les unités entre elles et les dixièmes entre eux : il manque des produits."
+						},
+						{
+							"answer": "{{eval:(10*((10*a+p)*(10*b+q)))/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "Le produit est proche de ${{a}}\\times{{b}}$. Vérifie la place de la virgule."
+						},
+						{
+							"answer": "{{eval:((10*a+p)*q+(10*a+p)*b)/100;d}}",
+							"label": "Décalage oublié",
+							"message": "Dans la multiplication posée, la deuxième ligne doit être décalée d'un rang."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule sans les virgules. ${{eval:10*a+p}}\\times{{eval:10*b+q}}={{if:(10*a+p)*(10*b+q)>=1000|{{eval:floor(((10*a+p)*(10*b+q))/1000)}}\\,{{eval:floor(mod((10*a+p)*(10*b+q),1000)/100)}}{{eval:floor(mod((10*a+p)*(10*b+q),100)/10)}}{{eval:mod((10*a+p)*(10*b+q),10)}}|{{eval:(10*a+p)*(10*b+q)}}}}$",
+					"On compte les chiffres après la virgule : $1+1=2$.",
+					"${{eval:(10*a+p)/10;d}}\\times{{eval:(10*b+q)/10;d}}={{eval:((10*a+p)*(10*b+q))/100;d}}$"
+				]
+			},
+			"hint": "Pose la multiplication sans les virgules, puis place la virgule dans le résultat."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"p": "3",
+				"b": "4",
+				"q": "6"
+			},
+			"answers": ["38.18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parties entières et décimales à part",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"p": "3",
+				"b": "4",
+				"q": "6"
+			},
+			"answers": ["32.18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les unités entre elles et les dixièmes entre eux : il manque des produits."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"p": "3",
+				"b": "4",
+				"q": "6"
+			},
+			"answers": ["381.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit est proche de $8\\times4$. Vérifie la place de la virgule."
+			}
+		},
+		{
+			"description": "Décalage oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"p": "3",
+				"b": "4",
+				"q": "6"
+			},
+			"answers": ["8.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la multiplication posée, la deuxième ligne doit être décalée d'un rang."
+			}
+		}
+	]
+}

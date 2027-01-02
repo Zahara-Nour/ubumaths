@@ -1,0 +1,101 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs",
+		"point": "6-116"
+	},
+	"title": "Passer d'une multiplication à une division : cas 2",
+	"description": "Trouver le facteur.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{eval:n/10;d}}\\div{{if:k==3|1\\,000|{{eval:10^k}}}}={{eval:n/10;d}}\\times?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "101..999!m(10)"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10^k}}",
+							"label": "Même nombre recopié",
+							"message": "Multiplier par ${{if:k==3|1\\,000|{{eval:10^k}}}}$ agrandit le nombre : ici, il devient plus petit."
+						},
+						{
+							"answer": "{{eval:1/10^(k+1);d}}",
+							"label": "Un zéro de trop",
+							"message": "Il y a un zéro de trop : compte les zéros de ${{if:k==3|1\\,000|{{eval:10^k}}}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par ${{if:k==3|1\\,000|{{eval:10^k}}}}$, c'est prendre un {{if:k==1|dixième|{{if:k==2|centième|millième}}}}.",
+					"${{eval:n/10;d}}\\div{{if:k==3|1\\,000|{{eval:10^k}}}}={{eval:n/10;d}}\\times{{eval:1/10^k;d}}$"
+				]
+			},
+			"hint": "Un dixième, c'est une part quand on partage en $10$. Et un centième ? Un millième ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "913",
+				"k": "3"
+			},
+			"answers": ["0.001"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "913",
+				"k": "3"
+			},
+			"answers": ["1000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par $1\\,000$ agrandit le nombre : ici, il devient plus petit."
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"n": "913",
+				"k": "3"
+			},
+			"answers": ["0.0001"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un zéro de trop : compte les zéros de $1\\,000$."
+			}
+		}
+	]
+}

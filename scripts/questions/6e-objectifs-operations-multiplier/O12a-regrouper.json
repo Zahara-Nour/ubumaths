@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-118"
+	},
+	"title": "Choisir les nombres à multiplier en premier",
+	"description": "Deux facteurs dont le produit est 1 ou 10.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut calculer vite ${{if:j==0|0.25|{{if:j==1|2.5|{{if:j==2|0.5|{{if:j==3|1.25|0.2}}}}}}}}\\times{{eval:n/10;d}}\\times{{if:j==0|4|{{if:j==1|4|{{if:j==2|2|{{if:j==3|8|5}}}}}}}}$. Coche les deux nombres à multiplier en premier.\n\n```choix\nplusieurs: oui\n- ${{if:j==0|0.25|{{if:j==1|2.5|{{if:j==2|0.5|{{if:j==3|1.25|0.2}}}}}}}}$\n- ${{if:j==0|4|{{if:j==1|4|{{if:j==2|2|{{if:j==3|8|5}}}}}}}}$\n- ${{eval:n/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..4"
+				},
+				{
+					"name": "n",
+					"expression": "23..98!m(10)"
+				}
+			],
+			"conditions": ["mod(n,5) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre qui n'aide pas",
+							"message": "Avec ${{eval:n/10;d}}$, le produit n'est pas un nombre simple comme $1$ ou $10$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{if:j==0|0.25|{{if:j==1|2.5|{{if:j==2|0.5|{{if:j==3|1.25|0.2}}}}}}}}\\times{{if:j==0|4|{{if:j==1|4|{{if:j==2|2|{{if:j==3|8|5}}}}}}}}={{if:j==1|10|{{if:j==3|10|1}}}}$, un nombre simple : on multiplie d'abord ces deux nombres.",
+					"Il reste un calcul facile à faire de tête, ${{if:j==1|10|{{if:j==3|10|1}}}}\\times{{eval:n/10;d}}={{if:j==1|{{n}}|{{if:j==3|{{n}}|{{eval:n/10;d}}}}}}$."
+				]
+			},
+			"hint": "Quels sont les deux nombres dont le produit est $1$ ou $10$ ?"
+		},
+		{
+			"statement": "On veut calculer vite ${{eval:n/10;d}}\\times{{if:j==0|0.25|{{if:j==1|2.5|{{if:j==2|0.5|{{if:j==3|1.25|0.2}}}}}}}}\\times{{if:j==0|4|{{if:j==1|4|{{if:j==2|2|{{if:j==3|8|5}}}}}}}}$. Coche les deux nombres à multiplier en premier.\n\n```choix\nplusieurs: oui\n- ${{if:j==0|0.25|{{if:j==1|2.5|{{if:j==2|0.5|{{if:j==3|1.25|0.2}}}}}}}}$\n- ${{if:j==0|4|{{if:j==1|4|{{if:j==2|2|{{if:j==3|8|5}}}}}}}}$\n- ${{eval:n/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..4"
+				},
+				{
+					"name": "n",
+					"expression": "23..98!m(10)"
+				}
+			],
+			"conditions": ["mod(n,5) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre qui n'aide pas",
+							"message": "Avec ${{eval:n/10;d}}$, le produit n'est pas un nombre simple comme $1$ ou $10$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{if:j==0|0.25|{{if:j==1|2.5|{{if:j==2|0.5|{{if:j==3|1.25|0.2}}}}}}}}\\times{{if:j==0|4|{{if:j==1|4|{{if:j==2|2|{{if:j==3|8|5}}}}}}}}={{if:j==1|10|{{if:j==3|10|1}}}}$, un nombre simple : on multiplie d'abord ces deux nombres.",
+					"Il reste un calcul facile à faire de tête, ${{if:j==1|10|{{if:j==3|10|1}}}}\\times{{eval:n/10;d}}={{if:j==1|{{n}}|{{if:j==3|{{n}}|{{eval:n/10;d}}}}}}$."
+				]
+			},
+			"hint": "Quels sont les deux nombres dont le produit est $1$ ou $10$ ?"
+		},
+		{
+			"statement": "On veut calculer vite ${{if:j==0|4|{{if:j==1|4|{{if:j==2|2|{{if:j==3|8|5}}}}}}}}\\times{{eval:n/10;d}}\\times{{if:j==0|0.25|{{if:j==1|2.5|{{if:j==2|0.5|{{if:j==3|1.25|0.2}}}}}}}}$. Coche les deux nombres à multiplier en premier.\n\n```choix\nplusieurs: oui\n- ${{if:j==0|0.25|{{if:j==1|2.5|{{if:j==2|0.5|{{if:j==3|1.25|0.2}}}}}}}}$\n- ${{if:j==0|4|{{if:j==1|4|{{if:j==2|2|{{if:j==3|8|5}}}}}}}}$\n- ${{eval:n/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..4"
+				},
+				{
+					"name": "n",
+					"expression": "23..98!m(10)"
+				}
+			],
+			"conditions": ["mod(n,5) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre qui n'aide pas",
+							"message": "Avec ${{eval:n/10;d}}$, le produit n'est pas un nombre simple comme $1$ ou $10$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{if:j==0|0.25|{{if:j==1|2.5|{{if:j==2|0.5|{{if:j==3|1.25|0.2}}}}}}}}\\times{{if:j==0|4|{{if:j==1|4|{{if:j==2|2|{{if:j==3|8|5}}}}}}}}={{if:j==1|10|{{if:j==3|10|1}}}}$, un nombre simple : on multiplie d'abord ces deux nombres.",
+					"Il reste un calcul facile à faire de tête, ${{if:j==1|10|{{if:j==3|10|1}}}}\\times{{eval:n/10;d}}={{if:j==1|{{n}}|{{if:j==3|{{n}}|{{eval:n/10;d}}}}}}$."
+				]
+			},
+			"hint": "Quels sont les deux nombres dont le produit est $1$ ou $10$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"n": "33"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui n'aide pas",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"n": "33"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $3.3$, le produit n'est pas un nombre simple comme $1$ ou $10$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4",
+				"n": "33"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui n'aide pas",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4",
+				"n": "33"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $3.3$, le produit n'est pas un nombre simple comme $1$ ou $10$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "4",
+				"n": "33"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui n'aide pas",
+			"variationIndex": 2,
+			"variables": {
+				"j": "4",
+				"n": "33"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $3.3$, le produit n'est pas un nombre simple comme $1$ ou $10$."
+			}
+		}
+	]
+}

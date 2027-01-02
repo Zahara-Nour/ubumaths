@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Préalgorithmique",
+		"point": "6-194"
+	},
+	"title": "Reconnaître le rôle d'une instruction : cas 1",
+	"description": "Demander, calculer ou afficher.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [nombre v] à ((réponse) * ({{a}}))\ndire (nombre)\n```\n\nDans ce programme, l'instruction « demander Choisis un nombre. et attendre » :\n\n```choix\n- demande un nombre à l'utilisateur\n- fait un calcul et garde le résultat\n- affiche le résultat\n- lance le programme\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul",
+							"message": "Le calcul est fait par l'instruction « mettre nombre à … »."
+						},
+						{
+							"answer": "2",
+							"label": "Affichage",
+							"message": "Le résultat est affiché par l'instruction « dire nombre »."
+						},
+						{
+							"answer": "3",
+							"label": "Lancement",
+							"message": "Le programme est lancé quand on clique sur le drapeau vert."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« demander … et attendre » pose la question, puis attend qu'on tape un nombre.",
+					"Dans ce programme, cette instruction demande un nombre à l'utilisateur."
+				]
+			},
+			"hint": "Imagine que tu lances le programme : que se passe-t-il à l'écran quand vient cette instruction ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [nombre v] à ((réponse) * ({{a}}))\ndire (nombre)\n```\n\nDans ce programme, l'instruction « mettre nombre à réponse $\\times$ ${{a}}$ » :\n\n```choix\n- demande un nombre à l'utilisateur\n- fait un calcul et garde le résultat\n- affiche le résultat\n- lance le programme\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Entrée",
+							"message": "Pour demander un nombre, le programme utilise « demander … et attendre »."
+						},
+						{
+							"answer": "2",
+							"label": "Affichage",
+							"message": "Le résultat est affiché par l'instruction « dire nombre »."
+						},
+						{
+							"answer": "3",
+							"label": "Lancement",
+							"message": "Le programme est lancé quand on clique sur le drapeau vert."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« mettre nombre à … » fait le calcul et garde le résultat, sans rien afficher.",
+					"Dans ce programme, cette instruction fait un calcul et garde le résultat."
+				]
+			},
+			"hint": "Imagine que tu lances le programme : que se passe-t-il à l'écran quand vient cette instruction ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [nombre v] à ((réponse) * ({{a}}))\ndire (nombre)\n```\n\nDans ce programme, l'instruction « dire nombre » :\n\n```choix\n- demande un nombre à l'utilisateur\n- fait un calcul et garde le résultat\n- affiche le résultat\n- lance le programme\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Entrée",
+							"message": "Pour demander un nombre, le programme utilise « demander … et attendre »."
+						},
+						{
+							"answer": "1",
+							"label": "Calcul",
+							"message": "Le calcul est fait par l'instruction « mettre nombre à … »."
+						},
+						{
+							"answer": "3",
+							"label": "Lancement",
+							"message": "Le programme est lancé quand on clique sur le drapeau vert."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« dire nombre » affiche le résultat dans une bulle.",
+					"Dans ce programme, cette instruction affiche le résultat."
+				]
+			},
+			"hint": "Imagine que tu lances le programme : que se passe-t-il à l'écran quand vient cette instruction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le calcul est fait par l'instruction « mettre nombre à … »."
+			}
+		},
+		{
+			"description": "Affichage",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat est affiché par l'instruction « dire nombre »."
+			}
+		},
+		{
+			"description": "Lancement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme est lancé quand on clique sur le drapeau vert."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entrée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour demander un nombre, le programme utilise « demander … et attendre »."
+			}
+		},
+		{
+			"description": "Affichage",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat est affiché par l'instruction « dire nombre »."
+			}
+		},
+		{
+			"description": "Lancement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme est lancé quand on clique sur le drapeau vert."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entrée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour demander un nombre, le programme utilise « demander … et attendre »."
+			}
+		},
+		{
+			"description": "Calcul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le calcul est fait par l'instruction « mettre nombre à … »."
+			}
+		},
+		{
+			"description": "Lancement",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme est lancé quand on clique sur le drapeau vert."
+			}
+		}
+	]
+}

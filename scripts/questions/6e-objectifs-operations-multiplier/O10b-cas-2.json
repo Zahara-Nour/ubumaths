@@ -1,0 +1,115 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-118"
+	},
+	"title": "Placer la virgule dans un produit : cas 2",
+	"description": "Des zéros à écrire au début du résultat.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que ${{a}}\\times{{b}}={{if:a*b>=1000|{{eval:floor((a*b)/1000)}}\\,{{eval:floor(mod(a*b,1000)/100)}}{{eval:floor(mod(a*b,100)/10)}}{{eval:mod(a*b,10)}}|{{eval:a*b}}}}$.\n\n$${{eval:a/10^1;d}}\\times{{eval:b/10^2;d}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "11..39!m(10)"
+				}
+			],
+			"conditions": ["mod(a*b,10) != 0", "a*b < 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/10^3;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/100;d}}",
+							"label": "Zéro oublié",
+							"message": "Il manque un zéro après la virgule : le produit est $1\\,000$ fois plus petit."
+						},
+						{
+							"answer": "{{eval:a*b/10;d}}",
+							"label": "Un seul nombre compté",
+							"message": "Tu n'as tenu compte que d'un seul des deux nombres : les deux sont plus petits."
+						},
+						{
+							"answer": "{{eval:a*b/10000;d}}",
+							"label": "Zéro de trop",
+							"message": "Il y a un zéro de trop après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a/10^1;d}}$ est $10$ fois plus petit que ${{a}}$, et ${{eval:b/10^2;d}}$ est $100$ fois plus petit que ${{b}}$.",
+					"Le produit est donc $1\\,000$ fois plus petit que ${{if:a*b>=1000|{{eval:floor((a*b)/1000)}}\\,{{eval:floor(mod(a*b,1000)/100)}}{{eval:floor(mod(a*b,100)/10)}}{{eval:mod(a*b,10)}}|{{eval:a*b}}}}$.",
+					"On écrit les zéros qui manquent.",
+					"${{eval:a/10^1;d}}\\times{{eval:b/10^2;d}}={{eval:a*b/10^3;d}}$"
+				]
+			},
+			"hint": "Combien de fois ${{eval:a/10^1;d}}$ est-il plus petit que ${{a}}$ ? Et ${{eval:b/10^2;d}}$, que ${{b}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["0.048"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["0.48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un zéro après la virgule : le produit est $1\\,000$ fois plus petit."
+			}
+		},
+		{
+			"description": "Un seul nombre compté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["4.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as tenu compte que d'un seul des deux nombres : les deux sont plus petits."
+			}
+		},
+		{
+			"description": "Zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["0.0048"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un zéro de trop après la virgule."
+			}
+		}
+	]
+}

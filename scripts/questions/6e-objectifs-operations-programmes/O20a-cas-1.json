@@ -1,0 +1,130 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Préalgorithmique",
+		"point": "6-195"
+	},
+	"title": "Trouver le résultat d'un programme de calcul : cas 1",
+	"description": "Un programme en phrases, un nombre de départ décimal.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme de calcul.\n\n- Choisir un nombre.\n- Le multiplier par ${{a}}$\n- Ajouter ${{b}}$ au résultat\n- Multiplier le résultat par ${{k}}$\n\nOn choisit le nombre ${{eval:x/10;d}}$. Le résultat est $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "12..49!m(10)"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["mod(a*x,10) != 0", "mod((a*x+10*b)*k,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((a*x+10*b)*k)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*x+10*b)/10;d}}",
+							"label": "Dernière étape oubliée",
+							"message": "Tu as oublié la dernière étape : multiplie encore le résultat."
+						},
+						{
+							"answer": "{{eval:(a*x*k+10*b)/10;d}}",
+							"label": "Étapes dans le désordre",
+							"message": "La dernière multiplication porte sur tout le résultat, pas seulement sur le premier produit."
+						},
+						{
+							"answer": "{{eval:(x+10*b)*a*k/10;d}}",
+							"label": "Étapes dans le désordre",
+							"message": "Tu as ajouté avant de multiplier : suis les étapes dans l'ordre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:x/10;d}}\\times{{a}}={{eval:a*x/10;d}}$",
+					"${{eval:a*x/10;d}}+{{b}}={{eval:(a*x+10*b)/10;d}}$",
+					"${{eval:(a*x+10*b)/10;d}}\\times{{k}}={{eval:((a*x+10*b)*k)/10;d}}$"
+				]
+			},
+			"hint": "Suis les étapes dans l'ordre et écris chaque résultat."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "48",
+				"a": "2",
+				"b": "9",
+				"k": "3"
+			},
+			"answers": ["55.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernière étape oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x": "48",
+				"a": "2",
+				"b": "9",
+				"k": "3"
+			},
+			"answers": ["18.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la dernière étape : multiplie encore le résultat."
+			}
+		},
+		{
+			"description": "Étapes dans le désordre",
+			"variationIndex": 0,
+			"variables": {
+				"x": "48",
+				"a": "2",
+				"b": "9",
+				"k": "3"
+			},
+			"answers": ["37.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière multiplication porte sur tout le résultat, pas seulement sur le premier produit."
+			}
+		},
+		{
+			"description": "Étapes dans le désordre",
+			"variationIndex": 0,
+			"variables": {
+				"x": "48",
+				"a": "2",
+				"b": "9",
+				"k": "3"
+			},
+			"answers": ["82.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté avant de multiplier : suis les étapes dans l'ordre."
+			}
+		}
+	]
+}

@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-120"
+	},
+	"title": "Résoudre un problème à plusieurs étapes avec des décimaux : cas 2",
+	"description": "Un produit, puis ce qui reste ou ce qu'on rend.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Des cerises coûtent ${{eval:(10*p)/100;d2}}~\\unit{€}$ le kilogramme. Noé en achète ${{eval:q/10;d}}~\\unit{kg}$ et paie avec un billet de ${{t}}$ euros.\n\nOn lui rend $?$ euros.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "20|50"
+				},
+				{
+					"name": "p",
+					"expression": "41..89!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "12..38!m(10)"
+				}
+			],
+			"conditions": [
+				"p*q < 100*t-100",
+				"mod(p*q,10) != 0",
+				"p*q > 1000",
+				"(100*t-p*q) - (p*q) != 0",
+				"(100*t-p*q) - (100*t-10*p) != 0",
+				"(100*t-p*q) - (100*t-p*q+100) != 0",
+				"(p*q) - (100*t-10*p) != 0",
+				"(p*q) - (100*t-p*q+100) != 0",
+				"(100*t-10*p) - (100*t-p*q+100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*t-p*q)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p*q)/100;d}}",
+							"label": "Dernière étape oubliée",
+							"message": "C'est le prix des cerises : il reste à trouver la monnaie rendue."
+						},
+						{
+							"answer": "{{eval:(100*t-10*p)/100;d}}",
+							"label": "Multiplication oubliée",
+							"message": "Tu as retiré le prix d'un seul kilogramme : calcule d'abord le prix des cerises achetées."
+						},
+						{
+							"answer": "{{eval:(100*t-p*q+100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Une retenue est oubliée dans la soustraction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}={{eval:(p*q)/100;d2}}$ euros",
+					"${{eval:t}}-{{eval:(p*q)/100;d2}}={{eval:(100*t-p*q)/100;d2}}$ euros"
+				]
+			},
+			"hint": "Calcule d'abord le prix des cerises."
+		},
+		{
+			"statement": "Dans un rouleau de ${{t}}~\\unit{m}$ de ruban, Inès coupe ${{n}}$ morceaux de ${{eval:(b)/100;d}}~\\unit{m}$.\n\nIl reste $?~\\unit{m}$ de ruban.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "10|15|20"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "b",
+					"expression": "105..195!m(10)"
+				}
+			],
+			"conditions": [
+				"n*b < 100*t-100",
+				"mod(n*b,10) != 0",
+				"(100*t-n*b) - (n*b) != 0",
+				"(100*t-n*b) - (100*t-b) != 0",
+				"(100*t-n*b) - (100*t-n*b+100) != 0",
+				"(n*b) - (100*t-b) != 0",
+				"(n*b) - (100*t-n*b+100) != 0",
+				"(100*t-b) - (100*t-n*b+100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*t-n*b)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n*b)/100;d}}",
+							"label": "Dernière étape oubliée",
+							"message": "C'est la longueur coupée : il reste à trouver ce qui reste dans le rouleau."
+						},
+						{
+							"answer": "{{eval:(100*t-b)/100;d}}",
+							"label": "Multiplication oubliée",
+							"message": "Tu as retiré un seul morceau : Inès en coupe ${{n}}$."
+						},
+						{
+							"answer": "{{eval:(100*t-n*b+100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Une retenue est oubliée dans la soustraction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\times{{eval:(b)/100;d}}={{eval:(n*b)/100;d}}$ mètres",
+					"${{eval:t}}-{{eval:(n*b)/100;d}}={{eval:(100*t-n*b)/100;d}}$ mètres"
+				]
+			},
+			"hint": "Calcule d'abord la longueur de ruban coupée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "50",
+				"p": "61",
+				"q": "36"
+			},
+			"answers": ["28.04"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernière étape oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "50",
+				"p": "61",
+				"q": "36"
+			},
+			"answers": ["21.96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix des cerises : il reste à trouver la monnaie rendue."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "50",
+				"p": "61",
+				"q": "36"
+			},
+			"answers": ["43.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré le prix d'un seul kilogramme : calcule d'abord le prix des cerises achetées."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "50",
+				"p": "61",
+				"q": "36"
+			},
+			"answers": ["29.04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une retenue est oubliée dans la soustraction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"n": "3",
+				"b": "167"
+			},
+			"answers": ["14.99"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernière étape oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"n": "3",
+				"b": "167"
+			},
+			"answers": ["5.01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur coupée : il reste à trouver ce qui reste dans le rouleau."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"n": "3",
+				"b": "167"
+			},
+			"answers": ["18.33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré un seul morceau : Inès en coupe $3$."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"n": "3",
+				"b": "167"
+			},
+			"answers": ["15.99"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une retenue est oubliée dans la soustraction."
+			}
+		}
+	]
+}

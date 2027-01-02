@@ -1,0 +1,148 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > soustraction",
+		"point": "6-198"
+	},
+	"title": "Soustraire deux nombres décimaux : cas 3",
+	"description": "Un zéro aux dixièmes du premier nombre.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$${{eval:(100*a+p)/100;d}}-{{eval:(100*b+10*q+r)/100;d}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..19"
+				},
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"a >= b+2",
+				"r > p",
+				"(100*a+p-100*b-10*q-r) - (100*a-100*b+10*q+r-p) != 0",
+				"(100*a+p-100*b-10*q-r) - (100*a+p-100*b-10*q-r+100) != 0",
+				"(100*a+p-100*b-10*q-r) - (100*a+p-100*b-10*q-r+10) != 0",
+				"(100*a-100*b+10*q+r-p) - (100*a+p-100*b-10*q-r+100) != 0",
+				"(100*a-100*b+10*q+r-p) - (100*a+p-100*b-10*q-r+10) != 0",
+				"(100*a+p-100*b-10*q-r+100) - (100*a+p-100*b-10*q-r+10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*a+p-100*b-10*q-r)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100*a-100*b+10*q+r-p)/100;d}}",
+							"label": "Petit chiffre retiré du grand",
+							"message": "Dans chaque colonne, tu as retiré le plus petit chiffre du plus grand : c'est toujours le deuxième nombre que l'on retire."
+						},
+						{
+							"answer": "{{eval:(100*a+p-100*b-10*q-r+100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Une retenue est oubliée : vérifie en ajoutant ton résultat à ${{eval:(100*b+10*q+r)/100;d}}$."
+						},
+						{
+							"answer": "{{eval:(100*a+p-100*b-10*q-r+10)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Une retenue est oubliée : vérifie en ajoutant ton résultat à ${{eval:(100*b+10*q+r)/100;d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a $0$ dixième en haut : il faut une retenue pour les centièmes, puis une autre pour les dixièmes.",
+					"${{eval:(100*a+p)/100;d}}-{{eval:(100*b+10*q+r)/100;d}}={{eval:(100*a+p-100*b-10*q-r)/100;d}}$",
+					"On vérifie : ${{eval:(100*a+p-100*b-10*q-r)/100;d}}+{{eval:(100*b+10*q+r)/100;d}}={{eval:(100*a+p)/100;d}}$."
+				]
+			},
+			"hint": "Pose la soustraction. Il te faudra deux retenues."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10",
+				"p": "5",
+				"b": "2",
+				"q": "7",
+				"r": "7"
+			},
+			"answers": ["7.28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Petit chiffre retiré du grand",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10",
+				"p": "5",
+				"b": "2",
+				"q": "7",
+				"r": "7"
+			},
+			"answers": ["8.72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans chaque colonne, tu as retiré le plus petit chiffre du plus grand : c'est toujours le deuxième nombre que l'on retire."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10",
+				"p": "5",
+				"b": "2",
+				"q": "7",
+				"r": "7"
+			},
+			"answers": ["8.28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une retenue est oubliée : vérifie en ajoutant ton résultat à $2.77$."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10",
+				"p": "5",
+				"b": "2",
+				"q": "7",
+				"r": "7"
+			},
+			"answers": ["7.38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une retenue est oubliée : vérifie en ajoutant ton résultat à $2.77$."
+			}
+		}
+	]
+}

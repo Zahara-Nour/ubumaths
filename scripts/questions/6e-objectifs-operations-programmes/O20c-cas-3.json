@@ -1,0 +1,131 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Préalgorithmique",
+		"point": "6-195"
+	},
+	"title": "Trouver le résultat d'un programme de calcul : cas 3",
+	"description": "Un programme en blocs.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme de calcul.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [nombre v] à ((réponse) + ({{a}}))\nmettre [nombre v] à ((nombre) * ({{b}}))\nmettre [nombre v] à ((nombre) - ({{k}}))\ndire (nombre)\n```\n\nOn choisit le nombre ${{eval:x/10;d}}$. Le résultat est $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "12..49!m(10)"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["mod(x*b,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((x+10*a)*b-10*k)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((x+10*a)*b)/10;d}}",
+							"label": "Dernière instruction oubliée",
+							"message": "Tu as oublié la dernière soustraction."
+						},
+						{
+							"answer": "{{eval:(x+10*a*b-10*k)/10;d}}",
+							"label": "Seul le nombre ajouté multiplié",
+							"message": "Le bloc multiplie tout le nombre obtenu, pas seulement le nombre ajouté."
+						},
+						{
+							"answer": "{{eval:(x*b+10*a-10*k)/10;d}}",
+							"label": "Étapes dans le désordre",
+							"message": "Le programme ajoute d'abord, puis il multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« nombre » garde à chaque fois le dernier résultat.",
+					"${{eval:x/10;d}}+{{a}}={{eval:(x+10*a)/10;d}}$",
+					"${{eval:(x+10*a)/10;d}}\\times{{b}}={{eval:(x+10*a)*b/10;d}}$",
+					"${{eval:(x+10*a)*b/10;d}}-{{k}}={{eval:((x+10*a)*b-10*k)/10;d}}$"
+				]
+			},
+			"hint": "Suis les étapes dans l'ordre et écris chaque résultat."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "14",
+				"a": "1",
+				"b": "3",
+				"k": "8"
+			},
+			"answers": ["-0.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernière instruction oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x": "14",
+				"a": "1",
+				"b": "3",
+				"k": "8"
+			},
+			"answers": ["7.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la dernière soustraction."
+			}
+		},
+		{
+			"description": "Seul le nombre ajouté multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"x": "14",
+				"a": "1",
+				"b": "3",
+				"k": "8"
+			},
+			"answers": ["-3.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc multiplie tout le nombre obtenu, pas seulement le nombre ajouté."
+			}
+		},
+		{
+			"description": "Étapes dans le désordre",
+			"variationIndex": 0,
+			"variables": {
+				"x": "14",
+				"a": "1",
+				"b": "3",
+				"k": "8"
+			},
+			"answers": ["-2.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme ajoute d'abord, puis il multiplie."
+			}
+		}
+	]
+}

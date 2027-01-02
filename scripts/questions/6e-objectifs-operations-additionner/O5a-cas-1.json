@@ -1,0 +1,408 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > addition",
+		"point": "6-114"
+	},
+	"title": "Résoudre un problème d'addition et de soustraction : cas 1",
+	"description": "Une addition.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une valise pèse ${{eval:(100*a+10*p)/100;d}}~\\unit{kg}$. Léa y ajoute des livres qui pèsent ${{eval:(100*b+10*q+r)/100;d}}~\\unit{kg}$.\n\nLa valise pèse maintenant $?~\\unit{kg}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..39"
+				},
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"p+q >= 10",
+				"p+10*q+r < 100",
+				"(100*a+100*b+10*p+10*q+r) - (10*a+p+100*b+10*q+r) != 0",
+				"(100*a+100*b+10*p+10*q+r) - (100*a+100*b+p+10*q+r) != 0",
+				"(100*a+100*b+10*p+10*q+r) - (100*a+100*b+10*p+10*q+r-100) != 0",
+				"(10*a+p+100*b+10*q+r) - (100*a+100*b+p+10*q+r) != 0",
+				"(10*a+p+100*b+10*q+r) - (100*a+100*b+10*p+10*q+r-100) != 0",
+				"(100*a+100*b+p+10*q+r) - (100*a+100*b+10*p+10*q+r-100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*a+100*b+10*p+10*q+r)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*a+p+100*b+10*q+r)/100;d}}",
+							"label": "Derniers chiffres alignés",
+							"message": "Aligne les virgules, pas les derniers chiffres : les unités s'ajoutent aux unités."
+						},
+						{
+							"answer": "{{eval:(100*a+100*b+p+10*q+r)/100;d}}",
+							"label": "Parties décimales ajoutées comme des entiers",
+							"message": "Tu as ajouté les parties décimales comme des nombres entiers : les dixièmes s'ajoutent aux dixièmes."
+						},
+						{
+							"answer": "{{eval:(100*a+100*b+10*p+10*q+r-100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Tu as oublié la retenue : dix dixièmes font une unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le total : on ajoute les deux nombres.",
+					"${{eval:(100*a+10*p)/100;d}}+{{eval:(100*b+10*q+r)/100;d}}={{eval:(100*a+100*b+10*p+10*q+r)/100;d}}$",
+					"La valise pèse ${{eval:(100*a+100*b+10*p+10*q+r)/100;d}}~\\unit{kg}$."
+				]
+			},
+			"hint": "Le résultat sera-t-il plus grand ou plus petit que ${{eval:(100*a+10*p)/100;d}}$ ?"
+		},
+		{
+			"statement": "À vélo, Noé fait ${{eval:(100*a+10*p)/100;d}}~\\unit{km}$ le matin et ${{eval:(100*b+10*q+r)/100;d}}~\\unit{km}$ l'après-midi.\n\nIl fait $?~\\unit{km}$ en tout.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..39"
+				},
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"p+q >= 10",
+				"p+10*q+r < 100",
+				"(100*a+100*b+10*p+10*q+r) - (10*a+p+100*b+10*q+r) != 0",
+				"(100*a+100*b+10*p+10*q+r) - (100*a+100*b+p+10*q+r) != 0",
+				"(100*a+100*b+10*p+10*q+r) - (100*a+100*b+10*p+10*q+r-100) != 0",
+				"(10*a+p+100*b+10*q+r) - (100*a+100*b+p+10*q+r) != 0",
+				"(10*a+p+100*b+10*q+r) - (100*a+100*b+10*p+10*q+r-100) != 0",
+				"(100*a+100*b+p+10*q+r) - (100*a+100*b+10*p+10*q+r-100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*a+100*b+10*p+10*q+r)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*a+p+100*b+10*q+r)/100;d}}",
+							"label": "Derniers chiffres alignés",
+							"message": "Aligne les virgules, pas les derniers chiffres : les unités s'ajoutent aux unités."
+						},
+						{
+							"answer": "{{eval:(100*a+100*b+p+10*q+r)/100;d}}",
+							"label": "Parties décimales ajoutées comme des entiers",
+							"message": "Tu as ajouté les parties décimales comme des nombres entiers : les dixièmes s'ajoutent aux dixièmes."
+						},
+						{
+							"answer": "{{eval:(100*a+100*b+10*p+10*q+r-100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Tu as oublié la retenue : dix dixièmes font une unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le total : on ajoute les deux nombres.",
+					"${{eval:(100*a+10*p)/100;d}}+{{eval:(100*b+10*q+r)/100;d}}={{eval:(100*a+100*b+10*p+10*q+r)/100;d}}$",
+					"Noé fait ${{eval:(100*a+100*b+10*p+10*q+r)/100;d}}~\\unit{km}$ en tout."
+				]
+			},
+			"hint": "Le résultat sera-t-il plus grand ou plus petit que ${{eval:(100*a+10*p)/100;d}}$ ?"
+		},
+		{
+			"statement": "Un jeu coûte ${{eval:(100*a+10*p)/100;d2}}~\\unit{€}$ et un carnet coûte ${{eval:(100*b+10*q+r)/100;d2}}~\\unit{€}$.\n\nIls coûtent $?$ euros en tout.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..39"
+				},
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"p+q >= 10",
+				"p+10*q+r < 100",
+				"(100*a+100*b+10*p+10*q+r) - (10*a+p+100*b+10*q+r) != 0",
+				"(100*a+100*b+10*p+10*q+r) - (100*a+100*b+p+10*q+r) != 0",
+				"(100*a+100*b+10*p+10*q+r) - (100*a+100*b+10*p+10*q+r-100) != 0",
+				"(10*a+p+100*b+10*q+r) - (100*a+100*b+p+10*q+r) != 0",
+				"(10*a+p+100*b+10*q+r) - (100*a+100*b+10*p+10*q+r-100) != 0",
+				"(100*a+100*b+p+10*q+r) - (100*a+100*b+10*p+10*q+r-100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*a+100*b+10*p+10*q+r)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*a+p+100*b+10*q+r)/100;d}}",
+							"label": "Derniers chiffres alignés",
+							"message": "Aligne les virgules, pas les derniers chiffres : les unités s'ajoutent aux unités."
+						},
+						{
+							"answer": "{{eval:(100*a+100*b+p+10*q+r)/100;d}}",
+							"label": "Parties décimales ajoutées comme des entiers",
+							"message": "Tu as ajouté les parties décimales comme des nombres entiers : les dixièmes s'ajoutent aux dixièmes."
+						},
+						{
+							"answer": "{{eval:(100*a+100*b+10*p+10*q+r-100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Tu as oublié la retenue : dix dixièmes font une unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le total : on ajoute les deux nombres.",
+					"${{eval:(100*a+10*p)/100;d2}}+{{eval:(100*b+10*q+r)/100;d2}}={{eval:(100*a+100*b+10*p+10*q+r)/100;d}}$",
+					"Ils coûtent ${{eval:(100*a+100*b+10*p+10*q+r)/100;d}}$ euros en tout."
+				]
+			},
+			"hint": "Le résultat sera-t-il plus grand ou plus petit que ${{eval:(100*a+10*p)/100;d2}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["40.55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Derniers chiffres alignés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["7.52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aligne les virgules, pas les derniers chiffres : les unités s'ajoutent aux unités."
+			}
+		},
+		{
+			"description": "Parties décimales ajoutées comme des entiers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["39.92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les parties décimales comme des nombres entiers : les dixièmes s'ajoutent aux dixièmes."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["39.55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la retenue : dix dixièmes font une unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["40.55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Derniers chiffres alignés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["7.52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aligne les virgules, pas les derniers chiffres : les unités s'ajoutent aux unités."
+			}
+		},
+		{
+			"description": "Parties décimales ajoutées comme des entiers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["39.92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les parties décimales comme des nombres entiers : les dixièmes s'ajoutent aux dixièmes."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["39.55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la retenue : dix dixièmes font une unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["40.55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Derniers chiffres alignés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["7.52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aligne les virgules, pas les derniers chiffres : les unités s'ajoutent aux unités."
+			}
+		},
+		{
+			"description": "Parties décimales ajoutées comme des entiers",
+			"variationIndex": 2,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["39.92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les parties décimales comme des nombres entiers : les dixièmes s'ajoutent aux dixièmes."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "36",
+				"p": "7",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["39.55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la retenue : dix dixièmes font une unité."
+			}
+		}
+	]
+}

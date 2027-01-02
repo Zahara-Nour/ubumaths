@@ -1,0 +1,408 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > soustraction",
+		"point": "6-198"
+	},
+	"title": "Résoudre un problème d'addition et de soustraction : cas 2",
+	"description": "L'énoncé dit « de plus », mais il faut soustraire.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le sac de Léo pèse ${{eval:(100*a+10*p)/100;d}}~\\unit{kg}$. Il pèse ${{eval:(100*b+10*q+r)/100;d}}~\\unit{kg}$ de plus que celui d'Inès.\n\nLe sac d'Inès pèse $?~\\unit{kg}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..19"
+				},
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"a >= b+2",
+				"q >= p",
+				"(100*a+10*p-100*b-10*q-r) - (100*a+10*p+100*b+10*q+r) != 0",
+				"(100*a+10*p-100*b-10*q-r) - (100*a+10*p-100*b-10*q+r) != 0",
+				"(100*a+10*p-100*b-10*q-r) - (100*a+10*p-100*b-10*q-r+100) != 0",
+				"(100*a+10*p+100*b+10*q+r) - (100*a+10*p-100*b-10*q+r) != 0",
+				"(100*a+10*p+100*b+10*q+r) - (100*a+10*p-100*b-10*q-r+100) != 0",
+				"(100*a+10*p-100*b-10*q+r) - (100*a+10*p-100*b-10*q-r+100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*a+10*p-100*b-10*q-r)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100*a+10*p+100*b+10*q+r)/100;d}}",
+							"label": "Addition",
+							"message": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+						},
+						{
+							"answer": "{{eval:(100*a+10*p-100*b-10*q+r)/100;d}}",
+							"label": "Dernier chiffre abaissé",
+							"message": "C'est bien une soustraction, mais il y a un zéro au-dessus du ${{r}}$. Pose-la avec deux chiffres après la virgule."
+						},
+						{
+							"answer": "{{eval:(100*a+10*p-100*b-10*q-r+100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "C'est bien une soustraction, mais une retenue est oubliée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le plus petit des deux nombres : on soustrait.",
+					"${{eval:(100*a+10*p)/100;d}}-{{eval:(100*b+10*q+r)/100;d}}={{eval:(100*a+10*p-100*b-10*q-r)/100;d}}$",
+					"Le sac d'Inès pèse ${{eval:(100*a+10*p-100*b-10*q-r)/100;d}}~\\unit{kg}$."
+				]
+			},
+			"hint": "Fais un dessin : lequel des deux est le plus grand ?"
+		},
+		{
+			"statement": "Un ruban rouge mesure ${{eval:(100*a+10*p)/100;d}}~\\unit{m}$. Il mesure ${{eval:(100*b+10*q+r)/100;d}}~\\unit{m}$ de plus que le ruban bleu.\n\nLe ruban bleu mesure $?~\\unit{m}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..19"
+				},
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"a >= b+2",
+				"q >= p",
+				"(100*a+10*p-100*b-10*q-r) - (100*a+10*p+100*b+10*q+r) != 0",
+				"(100*a+10*p-100*b-10*q-r) - (100*a+10*p-100*b-10*q+r) != 0",
+				"(100*a+10*p-100*b-10*q-r) - (100*a+10*p-100*b-10*q-r+100) != 0",
+				"(100*a+10*p+100*b+10*q+r) - (100*a+10*p-100*b-10*q+r) != 0",
+				"(100*a+10*p+100*b+10*q+r) - (100*a+10*p-100*b-10*q-r+100) != 0",
+				"(100*a+10*p-100*b-10*q+r) - (100*a+10*p-100*b-10*q-r+100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*a+10*p-100*b-10*q-r)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100*a+10*p+100*b+10*q+r)/100;d}}",
+							"label": "Addition",
+							"message": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+						},
+						{
+							"answer": "{{eval:(100*a+10*p-100*b-10*q+r)/100;d}}",
+							"label": "Dernier chiffre abaissé",
+							"message": "C'est bien une soustraction, mais il y a un zéro au-dessus du ${{r}}$. Pose-la avec deux chiffres après la virgule."
+						},
+						{
+							"answer": "{{eval:(100*a+10*p-100*b-10*q-r+100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "C'est bien une soustraction, mais une retenue est oubliée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le plus petit des deux nombres : on soustrait.",
+					"${{eval:(100*a+10*p)/100;d}}-{{eval:(100*b+10*q+r)/100;d}}={{eval:(100*a+10*p-100*b-10*q-r)/100;d}}$",
+					"Le ruban bleu mesure ${{eval:(100*a+10*p-100*b-10*q-r)/100;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Fais un dessin : lequel des deux est le plus grand ?"
+		},
+		{
+			"statement": "Un livre coûte ${{eval:(100*a+10*p)/100;d2}}~\\unit{€}$. Il coûte ${{eval:(100*b+10*q+r)/100;d2}}~\\unit{€}$ de plus qu'un cahier.\n\nLe cahier coûte $?$ euros.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..19"
+				},
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"a >= b+2",
+				"q >= p",
+				"(100*a+10*p-100*b-10*q-r) - (100*a+10*p+100*b+10*q+r) != 0",
+				"(100*a+10*p-100*b-10*q-r) - (100*a+10*p-100*b-10*q+r) != 0",
+				"(100*a+10*p-100*b-10*q-r) - (100*a+10*p-100*b-10*q-r+100) != 0",
+				"(100*a+10*p+100*b+10*q+r) - (100*a+10*p-100*b-10*q+r) != 0",
+				"(100*a+10*p+100*b+10*q+r) - (100*a+10*p-100*b-10*q-r+100) != 0",
+				"(100*a+10*p-100*b-10*q+r) - (100*a+10*p-100*b-10*q-r+100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*a+10*p-100*b-10*q-r)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100*a+10*p+100*b+10*q+r)/100;d}}",
+							"label": "Addition",
+							"message": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+						},
+						{
+							"answer": "{{eval:(100*a+10*p-100*b-10*q+r)/100;d}}",
+							"label": "Dernier chiffre abaissé",
+							"message": "C'est bien une soustraction, mais il y a un zéro au-dessus du ${{r}}$. Pose-la avec deux chiffres après la virgule."
+						},
+						{
+							"answer": "{{eval:(100*a+10*p-100*b-10*q-r+100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "C'est bien une soustraction, mais une retenue est oubliée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le plus petit des deux nombres : on soustrait.",
+					"${{eval:(100*a+10*p)/100;d2}}-{{eval:(100*b+10*q+r)/100;d2}}={{eval:(100*a+10*p-100*b-10*q-r)/100;d}}$",
+					"Le cahier coûte ${{eval:(100*a+10*p-100*b-10*q-r)/100;d}}$ euros."
+				]
+			},
+			"hint": "Fais un dessin : lequel des deux est le plus grand ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["12.59"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["21.81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+			}
+		},
+		{
+			"description": "Dernier chiffre abaissé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["12.61"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien une soustraction, mais il y a un zéro au-dessus du $1$. Pose-la avec deux chiffres après la virgule."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["13.59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien une soustraction, mais une retenue est oubliée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["12.59"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["21.81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+			}
+		},
+		{
+			"description": "Dernier chiffre abaissé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["12.61"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien une soustraction, mais il y a un zéro au-dessus du $1$. Pose-la avec deux chiffres après la virgule."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["13.59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien une soustraction, mais une retenue est oubliée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["12.59"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["21.81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les mots « de plus » ne disent pas toujours d'ajouter : ici, on cherche le plus petit des deux nombres."
+			}
+		},
+		{
+			"description": "Dernier chiffre abaissé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["12.61"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien une soustraction, mais il y a un zéro au-dessus du $1$. Pose-la avec deux chiffres après la virgule."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "17",
+				"p": "2",
+				"b": "4",
+				"q": "6",
+				"r": "1"
+			},
+			"answers": ["13.59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est bien une soustraction, mais une retenue est oubliée."
+			}
+		}
+	]
+}

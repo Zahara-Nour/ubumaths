@@ -1,0 +1,202 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > addition",
+		"point": "6-114"
+	},
+	"title": "Additionner deux nombres décimaux : cas 2",
+	"description": "Un nombre entier et un nombre décimal.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$${{n}}+{{eval:(100*b+10*q+r)/100;d}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..89!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*n+100*b+10*q+r)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+100*b+10*q+r)/100;d}}",
+							"label": "Entier placé sous les décimales",
+							"message": "Les unités de ${{n}}$ s'ajoutent aux unités de l'autre nombre, pas à ses derniers chiffres."
+						},
+						{
+							"answer": "{{eval:100*n+100*b+10*q+r;d}}",
+							"label": "Virgule oubliée",
+							"message": "Tu as oublié la virgule dans le résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ n'a pas de partie décimale : on ajoute les unités aux unités.",
+					"${{n}}+{{b}}={{eval:n+b;d}}$, et la partie décimale ne change pas.",
+					"${{n}}+{{eval:(100*b+10*q+r)/100;d}}={{eval:(100*n+100*b+10*q+r)/100;d}}$"
+				]
+			},
+			"hint": "Où est le chiffre des unités de ${{n}}$ ?"
+		},
+		{
+			"statement": "$${{eval:(10*b+q)/10;d}}+{{n}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..89!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(10*n+10*b+q)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+10*b+q)/10;d}}",
+							"label": "Entier placé sous les décimales",
+							"message": "Les unités de ${{n}}$ s'ajoutent aux unités de l'autre nombre, pas à ses derniers chiffres."
+						},
+						{
+							"answer": "{{eval:10*n+10*b+q;d}}",
+							"label": "Virgule oubliée",
+							"message": "Tu as oublié la virgule dans le résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ n'a pas de partie décimale : on ajoute les unités aux unités.",
+					"${{n}}+{{b}}={{eval:n+b;d}}$, et la partie décimale ne change pas.",
+					"${{eval:(10*b+q)/10;d}}+{{n}}={{eval:(10*n+10*b+q)/10;d}}$"
+				]
+			},
+			"hint": "Où est le chiffre des unités de ${{n}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "85",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["88.85"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier placé sous les décimales",
+			"variationIndex": 0,
+			"variables": {
+				"n": "85",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["4.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les unités de $85$ s'ajoutent aux unités de l'autre nombre, pas à ses derniers chiffres."
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "85",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["8885"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule dans le résultat."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "85",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["88.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier placé sous les décimales",
+			"variationIndex": 1,
+			"variables": {
+				"n": "85",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["12.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les unités de $85$ s'ajoutent aux unités de l'autre nombre, pas à ses derniers chiffres."
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "85",
+				"b": "3",
+				"q": "8",
+				"r": "5"
+			},
+			"answers": ["888"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule dans le résultat."
+			}
+		}
+	]
+}

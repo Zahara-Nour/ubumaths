@@ -1,0 +1,102 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-118"
+	},
+	"title": "Placer la virgule dans un produit : cas 3",
+	"description": "Le produit des nombres entiers finit par un zéro.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On sait que ${{a}}\\times{{b}}={{if:a*b>=1000|{{eval:floor((a*b)/1000)}}\\,{{eval:floor(mod(a*b,1000)/100)}}{{eval:floor(mod(a*b,100)/10)}}{{eval:mod(a*b,10)}}|{{eval:a*b}}}}$.\n\n$${{eval:a/10^1;d}}\\times{{eval:b/10^1;d}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "15|25|35|45"
+				},
+				{
+					"name": "b",
+					"expression": "12|14|16|18|22|24|26|28"
+				}
+			],
+			"conditions": ["mod(a*b,100) != 0", "mod(a*b,10) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/10^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/1000;d}}",
+							"label": "Zéro effacé trop tôt",
+							"message": "Place la virgule avant d'enlever le zéro : il compte dans les chiffres de ${{eval:a*b}}$."
+						},
+						{
+							"answer": "{{eval:a*b/10}}",
+							"label": "Un seul nombre compté",
+							"message": "Tu n'as tenu compte que d'un seul des deux nombres : les deux sont plus petits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a/10^1;d}}$ est $10$ fois plus petit que ${{a}}$, et ${{eval:b/10^1;d}}$ est $10$ fois plus petit que ${{b}}$.",
+					"Le produit est donc $100$ fois plus petit que ${{if:a*b>=1000|{{eval:floor((a*b)/1000)}}\\,{{eval:floor(mod(a*b,1000)/100)}}{{eval:floor(mod(a*b,100)/10)}}{{eval:mod(a*b,10)}}|{{eval:a*b}}}}$.",
+					"On place la virgule dans ${{eval:a*b}}$, puis on enlève le zéro de la fin s'il est inutile.",
+					"${{eval:a/10^1;d}}\\times{{eval:b/10^1;d}}={{eval:a*b/10^2;d}}$"
+				]
+			},
+			"hint": "Combien de fois ${{eval:a/10^1;d}}$ est-il plus petit que ${{a}}$ ? Et ${{eval:b/10^1;d}}$, que ${{b}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "15",
+				"b": "28"
+			},
+			"answers": ["4.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro effacé trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"a": "15",
+				"b": "28"
+			},
+			"answers": ["0.42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place la virgule avant d'enlever le zéro : il compte dans les chiffres de $420$."
+			}
+		},
+		{
+			"description": "Un seul nombre compté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "15",
+				"b": "28"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as tenu compte que d'un seul des deux nombres : les deux sont plus petits."
+			}
+		}
+	]
+}

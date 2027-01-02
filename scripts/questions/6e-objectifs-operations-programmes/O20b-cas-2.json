@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Préalgorithmique",
+		"point": "6-195"
+	},
+	"title": "Trouver le résultat d'un programme de calcul : cas 2",
+	"description": "Le nombre de départ sert une deuxième fois.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme de calcul.\n\n- Choisir un nombre.\n- Le multiplier par ${{a}}$\n- Ajouter ${{b}}$ au résultat\n- Ajouter le nombre de départ\n\nOn choisit le nombre ${{eval:x/10;d}}$. Le résultat est $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "12..49!m(10)"
+				},
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["mod(a*x,10) != 0", "mod(a*x+x,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*x+10*b+x)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*x+10*b)/10;d}}",
+							"label": "Dernière étape oubliée",
+							"message": "Tu as oublié la dernière étape : ajoute le nombre de départ, ${{eval:x/10;d}}$."
+						},
+						{
+							"answer": "{{eval:(a*x+10*b+a*x)/10;d}}",
+							"label": "Mauvais nombre repris",
+							"message": "Le nombre de départ est celui qu'on a choisi, ${{eval:x/10;d}}$, pas le résultat de la première étape."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:x/10;d}}\\times{{a}}={{eval:a*x/10;d}}$",
+					"${{eval:a*x/10;d}}+{{b}}={{eval:(a*x+10*b)/10;d}}$",
+					"Le nombre de départ est ${{eval:x/10;d}}$.",
+					"${{eval:(a*x+10*b)/10;d}}+{{eval:x/10;d}}={{eval:(a*x+10*b+x)/10;d}}$"
+				]
+			},
+			"hint": "Quel est le nombre de départ ? Il sert deux fois."
+		},
+		{
+			"statement": "Voici un programme de calcul.\n\n- Choisir un nombre.\n- Le multiplier par ${{a}}$\n- Ajouter ${{b}}$ au résultat\n- Soustraire le nombre de départ\n\nOn choisit le nombre ${{eval:x/10;d}}$. Le résultat est $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "12..49!m(10)"
+				},
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["mod(a*x,10) != 0", "mod(a*x-x,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*x+10*b-x)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*x+10*b)/10;d}}",
+							"label": "Dernière étape oubliée",
+							"message": "Tu as oublié la dernière étape : soustrais le nombre de départ, ${{eval:x/10;d}}$."
+						},
+						{
+							"answer": "{{eval:(a*x+10*b-a*x)/10;d}}",
+							"label": "Mauvais nombre repris",
+							"message": "Le nombre de départ est celui qu'on a choisi, ${{eval:x/10;d}}$, pas le résultat de la première étape."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:x/10;d}}\\times{{a}}={{eval:a*x/10;d}}$",
+					"${{eval:a*x/10;d}}+{{b}}={{eval:(a*x+10*b)/10;d}}$",
+					"Le nombre de départ est ${{eval:x/10;d}}$.",
+					"${{eval:(a*x+10*b)/10;d}}-{{eval:x/10;d}}={{eval:(a*x+10*b-x)/10;d}}$"
+				]
+			},
+			"hint": "Quel est le nombre de départ ? Il sert deux fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "48",
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["28.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernière étape oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x": "48",
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["23.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la dernière étape : ajoute le nombre de départ, $4.8$."
+			}
+		},
+		{
+			"description": "Mauvais nombre repris",
+			"variationIndex": 0,
+			"variables": {
+				"x": "48",
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["37.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de départ est celui qu'on a choisi, $4.8$, pas le résultat de la première étape."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "48",
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["18.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernière étape oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x": "48",
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["23.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la dernière étape : soustrais le nombre de départ, $4.8$."
+			}
+		},
+		{
+			"description": "Mauvais nombre repris",
+			"variationIndex": 1,
+			"variables": {
+				"x": "48",
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de départ est celui qu'on a choisi, $4.8$, pas le résultat de la première étape."
+			}
+		}
+	]
+}

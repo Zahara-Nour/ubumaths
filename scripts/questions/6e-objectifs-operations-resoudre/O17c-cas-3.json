@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-120"
+	},
+	"title": "Résoudre un problème avec une multiplication de décimaux : cas 3",
+	"description": "Des grammes à convertir en kilogrammes.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un fromage coûte ${{eval:(20*h)/100;d2}}~\\unit{€}$ le kilogramme. Noé en achète ${{eval:50*w}}~\\unit{g}$.\n\nNoé paie $?$ euros.",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "3..19"
+				},
+				{
+					"name": "h",
+					"expression": "31..98"
+				}
+			],
+			"conditions": ["mod(w,10) != 0", "mod(h,5) != 0", "mod(w*h,10) != 0", "w*h > 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(w*h)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*w*h}}",
+							"label": "Grammes non convertis",
+							"message": "Le prix est donné pour un kilogramme : convertis d'abord les grammes en kilogrammes."
+						},
+						{
+							"answer": "{{eval:(10*(w*h))/100;d}}",
+							"label": "Conversion fausse",
+							"message": "Vérifie ta conversion : un kilogramme vaut mille grammes."
+						},
+						{
+							"answer": "{{eval:(20*h+5*w)/100;d}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un prix et une masse : on multiplie le prix d'un kilogramme par la masse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le prix est donné pour un kilogramme. On convertit : ${{eval:50*w}}~\\unit{g}={{eval:w/20;d}}~\\unit{kg}$.",
+					"${{eval:(20*h)/100;d2}}\\times{{eval:w/20;d}}={{eval:(w*h)/100;d2}}$",
+					"Noé paie ${{eval:(w*h)/100;d2}}$ euros."
+				]
+			},
+			"hint": "Combien de kilogrammes font ${{eval:50*w}}~\\unit{g}$ ?"
+		},
+		{
+			"statement": "Des noix coûtent ${{eval:(20*h)/100;d2}}~\\unit{€}$ le kilogramme. Inès en achète ${{eval:50*w}}~\\unit{g}$.\n\nInès paie $?$ euros.",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "3..19"
+				},
+				{
+					"name": "h",
+					"expression": "31..98"
+				}
+			],
+			"conditions": ["mod(w,10) != 0", "mod(h,5) != 0", "mod(w*h,10) != 0", "w*h > 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(w*h)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*w*h}}",
+							"label": "Grammes non convertis",
+							"message": "Le prix est donné pour un kilogramme : convertis d'abord les grammes en kilogrammes."
+						},
+						{
+							"answer": "{{eval:(10*(w*h))/100;d}}",
+							"label": "Conversion fausse",
+							"message": "Vérifie ta conversion : un kilogramme vaut mille grammes."
+						},
+						{
+							"answer": "{{eval:(20*h+5*w)/100;d}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un prix et une masse : on multiplie le prix d'un kilogramme par la masse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le prix est donné pour un kilogramme. On convertit : ${{eval:50*w}}~\\unit{g}={{eval:w/20;d}}~\\unit{kg}$.",
+					"${{eval:(20*h)/100;d2}}\\times{{eval:w/20;d}}={{eval:(w*h)/100;d2}}$",
+					"Inès paie ${{eval:(w*h)/100;d2}}$ euros."
+				]
+			},
+			"hint": "Combien de kilogrammes font ${{eval:50*w}}~\\unit{g}$ ?"
+		},
+		{
+			"statement": "Un jambon coûte ${{eval:(20*h)/100;d2}}~\\unit{€}$ le kilogramme. Léo en achète ${{eval:50*w}}~\\unit{g}$.\n\nLéo paie $?$ euros.",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "3..19"
+				},
+				{
+					"name": "h",
+					"expression": "31..98"
+				}
+			],
+			"conditions": ["mod(w,10) != 0", "mod(h,5) != 0", "mod(w*h,10) != 0", "w*h > 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(w*h)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*w*h}}",
+							"label": "Grammes non convertis",
+							"message": "Le prix est donné pour un kilogramme : convertis d'abord les grammes en kilogrammes."
+						},
+						{
+							"answer": "{{eval:(10*(w*h))/100;d}}",
+							"label": "Conversion fausse",
+							"message": "Vérifie ta conversion : un kilogramme vaut mille grammes."
+						},
+						{
+							"answer": "{{eval:(20*h+5*w)/100;d}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un prix et une masse : on multiplie le prix d'un kilogramme par la masse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le prix est donné pour un kilogramme. On convertit : ${{eval:50*w}}~\\unit{g}={{eval:w/20;d}}~\\unit{kg}$.",
+					"${{eval:(20*h)/100;d2}}\\times{{eval:w/20;d}}={{eval:(w*h)/100;d2}}$",
+					"Léo paie ${{eval:(w*h)/100;d2}}$ euros."
+				]
+			},
+			"hint": "Combien de kilogrammes font ${{eval:50*w}}~\\unit{g}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["4.65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grammes non convertis",
+			"variationIndex": 0,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["4650"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le prix est donné pour un kilogramme : convertis d'abord les grammes en kilogrammes."
+			}
+		},
+		{
+			"description": "Conversion fausse",
+			"variationIndex": 0,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["46.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta conversion : un kilogramme vaut mille grammes."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["18.85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un prix et une masse : on multiplie le prix d'un kilogramme par la masse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["4.65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grammes non convertis",
+			"variationIndex": 1,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["4650"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le prix est donné pour un kilogramme : convertis d'abord les grammes en kilogrammes."
+			}
+		},
+		{
+			"description": "Conversion fausse",
+			"variationIndex": 1,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["46.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta conversion : un kilogramme vaut mille grammes."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["18.85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un prix et une masse : on multiplie le prix d'un kilogramme par la masse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["4.65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grammes non convertis",
+			"variationIndex": 2,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["4650"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le prix est donné pour un kilogramme : convertis d'abord les grammes en kilogrammes."
+			}
+		},
+		{
+			"description": "Conversion fausse",
+			"variationIndex": 2,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["46.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta conversion : un kilogramme vaut mille grammes."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"w": "5",
+				"h": "93"
+			},
+			"answers": ["18.85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un prix et une masse : on multiplie le prix d'un kilogramme par la masse."
+			}
+		}
+	]
+}

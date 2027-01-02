@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-120"
+	},
+	"title": "Choisir l'opération qui résout un problème : cas 1",
+	"description": "Une multiplication par un nombre plus petit que 1.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un jus d'orange coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le litre. Léa en achète ${{eval:q/10;d}}~\\unit{L}$.\n\nPour trouver le prix payé, on calcule :\n\n```choix\nmelanger: non\n- ${{eval:(10*p)/100;d2}}+{{eval:q/10;d}}$\n- ${{eval:(10*p)/100;d2}}-{{eval:q/10;d}}$\n- ${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}$\n- ${{eval:(10*p)/100;d2}}\\div{{eval:q/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..89!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Addition",
+							"message": "Ajouter un prix et une quantité n'a pas de sens."
+						},
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "Soustraire une quantité d'un prix n'a pas de sens."
+						},
+						{
+							"answer": "3",
+							"label": "Division",
+							"message": "Pour $2$ litres, on multiplierait par $2$. On garde la même opération, même quand la quantité est plus petite que $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $2$ litres, on multiplierait le prix d'un litre par $2$.",
+					"C'est la même opération avec ${{eval:q/10;d}}$. On calcule ${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}$.",
+					"Le résultat est plus petit que ${{eval:(10*p)/100;d2}}$, car la quantité est plus petite que $1$."
+				]
+			},
+			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
+		},
+		{
+			"statement": "Un fromage coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le kilogramme. Noé en achète ${{eval:q/10;d}}~\\unit{kg}$.\n\nPour trouver le prix payé, on calcule :\n\n```choix\nmelanger: non\n- ${{eval:(10*p)/100;d2}}+{{eval:q/10;d}}$\n- ${{eval:(10*p)/100;d2}}-{{eval:q/10;d}}$\n- ${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}$\n- ${{eval:(10*p)/100;d2}}\\div{{eval:q/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..89!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Addition",
+							"message": "Ajouter un prix et une quantité n'a pas de sens."
+						},
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "Soustraire une quantité d'un prix n'a pas de sens."
+						},
+						{
+							"answer": "3",
+							"label": "Division",
+							"message": "Pour $2$ kilogrammes, on multiplierait par $2$. On garde la même opération, même quand la quantité est plus petite que $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $2$ kilogrammes, on multiplierait le prix d'un kilogramme par $2$.",
+					"C'est la même opération avec ${{eval:q/10;d}}$. On calcule ${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}$.",
+					"Le résultat est plus petit que ${{eval:(10*p)/100;d2}}$, car la quantité est plus petite que $1$."
+				]
+			},
+			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
+		},
+		{
+			"statement": "Un ruban coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre. Inès en achète ${{eval:q/10;d}}~\\unit{m}$.\n\nPour trouver le prix payé, on calcule :\n\n```choix\nmelanger: non\n- ${{eval:(10*p)/100;d2}}+{{eval:q/10;d}}$\n- ${{eval:(10*p)/100;d2}}-{{eval:q/10;d}}$\n- ${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}$\n- ${{eval:(10*p)/100;d2}}\\div{{eval:q/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..89!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Addition",
+							"message": "Ajouter un prix et une quantité n'a pas de sens."
+						},
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "Soustraire une quantité d'un prix n'a pas de sens."
+						},
+						{
+							"answer": "3",
+							"label": "Division",
+							"message": "Pour $2$ mètres, on multiplierait par $2$. On garde la même opération, même quand la quantité est plus petite que $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $2$ mètres, on multiplierait le prix d'un mètre par $2$.",
+					"C'est la même opération avec ${{eval:q/10;d}}$. On calcule ${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}$.",
+					"Le résultat est plus petit que ${{eval:(10*p)/100;d2}}$, car la quantité est plus petite que $1$."
+				]
+			},
+			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter un prix et une quantité n'a pas de sens."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustraire une quantité d'un prix n'a pas de sens."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $2$ litres, on multiplierait par $2$. On garde la même opération, même quand la quantité est plus petite que $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter un prix et une quantité n'a pas de sens."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustraire une quantité d'un prix n'a pas de sens."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $2$ kilogrammes, on multiplierait par $2$. On garde la même opération, même quand la quantité est plus petite que $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter un prix et une quantité n'a pas de sens."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustraire une quantité d'un prix n'a pas de sens."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $2$ mètres, on multiplierait par $2$. On garde la même opération, même quand la quantité est plus petite que $1$."
+			}
+		}
+	]
+}

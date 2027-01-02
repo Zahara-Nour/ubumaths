@@ -1,0 +1,102 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-115"
+	},
+	"title": "Trouver le nombre qui manque dans une multiplication par 0,1, 0,01 ou 0,001 : cas 1",
+	"description": "Trouver le nombre de départ.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$$?\\times{{eval:1/10^k;d}}={{eval:n/100;d}}$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "101..999!m(10)"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/100*10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/100/10^k;d}}",
+							"label": "Mauvais sens",
+							"message": "Multiplier par ${{eval:1/10^k;d}}$ rend plus petit : le nombre cherché est plus grand que ${{eval:n/100;d}}$."
+						},
+						{
+							"answer": "{{eval:n/100*10^(k+1);d}}",
+							"label": "Un rang de trop",
+							"message": "Les chiffres ont trop glissé : vérifie en multipliant ton nombre par ${{eval:1/10^k;d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par ${{eval:1/10^k;d}}$, c'est diviser par ${{if:k==3|1\\,000|{{eval:10^k}}}}$. Pour revenir en arrière, on multiplie par ${{if:k==3|1\\,000|{{eval:10^k}}}}$.",
+					"${{eval:n/100;d}}\\times{{if:k==3|1\\,000|{{eval:10^k}}}}={{if:k==3|{{if:10*n>=1000|{{eval:floor((10*n)/1000)}}\\,{{eval:floor(mod(10*n,1000)/100)}}{{eval:floor(mod(10*n,100)/10)}}{{eval:mod(10*n,10)}}|{{eval:10*n}}}}|{{eval:n/100*10^k;d}}}}$",
+					"On vérifie. ${{if:k==3|{{if:10*n>=1000|{{eval:floor((10*n)/1000)}}\\,{{eval:floor(mod(10*n,1000)/100)}}{{eval:floor(mod(10*n,100)/10)}}{{eval:mod(10*n,10)}}|{{eval:10*n}}}}|{{eval:n/100*10^k;d}}}}\\times{{eval:1/10^k;d}}={{eval:n/100;d}}$"
+				]
+			},
+			"hint": "Le nombre cherché est-il plus grand ou plus petit que ${{eval:n/100;d}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "913",
+				"k": "3"
+			},
+			"answers": ["9130"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"n": "913",
+				"k": "3"
+			},
+			"answers": ["0.00913"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par $0.001$ rend plus petit : le nombre cherché est plus grand que $9.13$."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"n": "913",
+				"k": "3"
+			},
+			"answers": ["91300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les chiffres ont trop glissé : vérifie en multipliant ton nombre par $0.001$."
+			}
+		}
+	]
+}

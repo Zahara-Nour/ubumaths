@@ -1,0 +1,331 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-117"
+	},
+	"title": "Calculer l'aire d'un rectangle aux côtés décimaux : cas 1",
+	"description": "Les côtés mesurent plus d'un mètre.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un tapis rectangulaire mesure ${{eval:a/10;d}}~\\unit{m}$ sur ${{eval:b/10;d}}~\\unit{m}$.\n\nSon aire est $?~\\unit{m^2}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "13..49!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "12..39!m(10)"
+				}
+			],
+			"conditions": [
+				"a > b",
+				"mod(a*b,10) != 0",
+				"a < 3*b",
+				"(a*b) - (20*a+20*b) != 0",
+				"(a*b) - (10*a+10*b) != 0",
+				"(a*b) - (10*a*b) != 0",
+				"(20*a+20*b) - (10*a+10*b) != 0",
+				"(20*a+20*b) - (10*a*b) != 0",
+				"(10*a+10*b) - (10*a*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*b)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(20*a+20*b)/100;d}}",
+							"label": "Périmètre",
+							"message": "Tu as calculé le périmètre : l'aire est le produit des deux côtés."
+						},
+						{
+							"answer": "{{eval:(10*a+10*b)/100;d}}",
+							"label": "Côtés additionnés",
+							"message": "Tu as additionné les côtés : l'aire est leur produit."
+						},
+						{
+							"answer": "{{eval:(10*a*b)/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "Ta virgule est mal placée : chaque côté a un chiffre après la virgule, donc l'aire en a deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un rectangle est le produit de ses deux côtés.",
+					"${{eval:a/10;d}}\\times{{eval:b/10;d}}={{eval:(a*b)/100;d}}$"
+				]
+			},
+			"hint": "Comment calcules-tu l'aire d'un rectangle de $3~\\unit{m}$ sur $2~\\unit{m}$ ?"
+		},
+		{
+			"statement": "Une chambre rectangulaire mesure ${{eval:a/10;d}}~\\unit{m}$ sur ${{eval:b/10;d}}~\\unit{m}$.\n\nSon aire est $?~\\unit{m^2}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "13..49!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "12..39!m(10)"
+				}
+			],
+			"conditions": [
+				"a > b",
+				"mod(a*b,10) != 0",
+				"a < 3*b",
+				"(a*b) - (20*a+20*b) != 0",
+				"(a*b) - (10*a+10*b) != 0",
+				"(a*b) - (10*a*b) != 0",
+				"(20*a+20*b) - (10*a+10*b) != 0",
+				"(20*a+20*b) - (10*a*b) != 0",
+				"(10*a+10*b) - (10*a*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*b)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(20*a+20*b)/100;d}}",
+							"label": "Périmètre",
+							"message": "Tu as calculé le périmètre : l'aire est le produit des deux côtés."
+						},
+						{
+							"answer": "{{eval:(10*a+10*b)/100;d}}",
+							"label": "Côtés additionnés",
+							"message": "Tu as additionné les côtés : l'aire est leur produit."
+						},
+						{
+							"answer": "{{eval:(10*a*b)/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "Ta virgule est mal placée : chaque côté a un chiffre après la virgule, donc l'aire en a deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un rectangle est le produit de ses deux côtés.",
+					"${{eval:a/10;d}}\\times{{eval:b/10;d}}={{eval:(a*b)/100;d}}$"
+				]
+			},
+			"hint": "Comment calcules-tu l'aire d'un rectangle de $3~\\unit{m}$ sur $2~\\unit{m}$ ?"
+		},
+		{
+			"statement": "Un potager rectangulaire mesure ${{eval:a/10;d}}~\\unit{m}$ sur ${{eval:b/10;d}}~\\unit{m}$.\n\nSon aire est $?~\\unit{m^2}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "13..49!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "12..39!m(10)"
+				}
+			],
+			"conditions": [
+				"a > b",
+				"mod(a*b,10) != 0",
+				"a < 3*b",
+				"(a*b) - (20*a+20*b) != 0",
+				"(a*b) - (10*a+10*b) != 0",
+				"(a*b) - (10*a*b) != 0",
+				"(20*a+20*b) - (10*a+10*b) != 0",
+				"(20*a+20*b) - (10*a*b) != 0",
+				"(10*a+10*b) - (10*a*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*b)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(20*a+20*b)/100;d}}",
+							"label": "Périmètre",
+							"message": "Tu as calculé le périmètre : l'aire est le produit des deux côtés."
+						},
+						{
+							"answer": "{{eval:(10*a+10*b)/100;d}}",
+							"label": "Côtés additionnés",
+							"message": "Tu as additionné les côtés : l'aire est leur produit."
+						},
+						{
+							"answer": "{{eval:(10*a*b)/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "Ta virgule est mal placée : chaque côté a un chiffre après la virgule, donc l'aire en a deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un rectangle est le produit de ses deux côtés.",
+					"${{eval:a/10;d}}\\times{{eval:b/10;d}}={{eval:(a*b)/100;d}}$"
+				]
+			},
+			"hint": "Comment calcules-tu l'aire d'un rectangle de $3~\\unit{m}$ sur $2~\\unit{m}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["18.62"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Périmètre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["17.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre : l'aire est le produit des deux côtés."
+			}
+		},
+		{
+			"description": "Côtés additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["8.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les côtés : l'aire est leur produit."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["186.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta virgule est mal placée : chaque côté a un chiffre après la virgule, donc l'aire en a deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["18.62"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Périmètre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["17.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre : l'aire est le produit des deux côtés."
+			}
+		},
+		{
+			"description": "Côtés additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["8.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les côtés : l'aire est leur produit."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["186.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta virgule est mal placée : chaque côté a un chiffre après la virgule, donc l'aire en a deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["18.62"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Périmètre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["17.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre : l'aire est le produit des deux côtés."
+			}
+		},
+		{
+			"description": "Côtés additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["8.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les côtés : l'aire est leur produit."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "49",
+				"b": "38"
+			},
+			"answers": ["186.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta virgule est mal placée : chaque côté a un chiffre après la virgule, donc l'aire en a deux."
+			}
+		}
+	]
+}
