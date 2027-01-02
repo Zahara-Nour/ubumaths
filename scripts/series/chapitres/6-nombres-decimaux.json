@@ -70,61 +70,6 @@
 			]
 		},
 		{
-			"id": "7a06cece-5aa3-4ff9-b731-8922554fbb5f",
-			"title": "6e · Chiffres et rangs · Applications",
-			"series_type": "applications",
-			"notion": "Décimaux : numération",
-			"notion_node_id": "c1718129-d89c-4291-8015-905e41307b0d",
-			"group_name": "Chiffres et rangs",
-			"part_name": "Écrire les nombres",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Le chiffre d'un rang",
-					"templateId": "4d825d44-928a-4461-9df0-3b3c3fdc74fc",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Le nombre de dizaines, de centièmes…",
-					"templateId": "4bcbbaae-a01d-43c2-903c-1b365a438761",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Liens entre les unités de numération",
-					"templateId": "2c5bae8f-03e3-44c6-9dbd-6849c7177ceb",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Par combien multiplier ou diviser pour changer le rang d'un chiffre",
-					"templateId": "67954fbb-d89f-4893-a2a0-30d393e979c5",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Recomposer un nombre décimal",
-					"templateId": "e831225e-20fc-4aad-9c51-994dd2032de8",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Lire un nombre décimal sur le matériel",
-					"templateId": "111ba9c5-8069-4416-8699-7de77939ae77",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Reconnaître un nombre décimal",
-					"templateId": "d7781eed-7930-4619-9b00-caade882a637",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1, 3, 4]
-				}
-			]
-		},
-		{
 			"id": "31267cc1-7345-4c31-aed3-099d121900a3",
 			"title": "6e · Lire et écrire les nombres · Méthodes",
 			"series_type": "methods",
@@ -144,48 +89,6 @@
 					"modele": "Méthode : une classe vide dans l'écriture d'un grand nombre",
 					"templateId": "df5b75e6-c526-4ea4-b32b-cd1624d288ac",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "3db84a09-23c1-4b1e-8ce6-be22ceaf59de",
-			"title": "6e · Lire et écrire les nombres · Applications",
-			"series_type": "applications",
-			"notion": "Entiers : numération",
-			"notion_node_id": "8bd9867e-2828-4155-9027-31de2bedffe8",
-			"group_name": "Lire et écrire les nombres",
-			"part_name": "Écrire les nombres",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Lire et écrire un nombre décimal (jusqu'à 999 999,999)",
-					"templateId": "8166ccbf-cdc7-4d47-aa6f-8db2cbd80267",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Écrire un nombre sans zéros inutiles",
-					"templateId": "d9c8ff67-3f11-4a45-94c4-1068627c700e",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Grands nombres jusqu'aux milliards",
-					"templateId": "8d7edbde-d1d0-4a9d-bb6e-7e516ef1381d",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Écrire un grand nombre en lettres et en chiffres",
-					"templateId": "e76ab26f-60f2-4fd6-b045-1be72afd9154",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Le nombre mystère",
-					"templateId": "b7d28fdd-58ad-4b27-acc1-891820883536",
-					"quantity": 2,
 					"delay": 0
 				}
 			]
@@ -342,36 +245,6 @@
 			]
 		},
 		{
-			"id": "6d98711a-faf0-4ada-9973-17299fdfa999",
-			"title": "6e · Demi-droite graduée · Applications",
-			"series_type": "applications",
-			"notion": "droite graduée",
-			"notion_node_id": "47c3b363-5e0c-41b0-abf5-1c5c79e6122a",
-			"group_name": "Demi-droite graduée",
-			"part_name": "Repérer, comparer, arrondir",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Placer un nombre décimal",
-					"templateId": "0ce253ea-fd79-4810-81c3-5a0dc2e9d38d",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Repérer un nombre décimal",
-					"templateId": "8adac6d1-3537-48b8-9bc4-dcf41eb27590",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Lire une abscisse grâce à des zooms",
-					"templateId": "6dba93c8-b8e6-4888-843b-ac9f821c4a7e",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "33c8789c-92e5-4066-82d0-19613d6749cf",
 			"title": "6e · Comparer et ranger · Cours",
 			"series_type": "course",
@@ -420,48 +293,6 @@
 			]
 		},
 		{
-			"id": "04ec7103-1b87-4b17-a0d9-830070138a99",
-			"title": "6e · Comparer et ranger · Applications",
-			"series_type": "applications",
-			"notion": "ordre",
-			"notion_node_id": "89798048-ae78-417d-98b3-b92ce3296957",
-			"group_name": "Comparer et ranger",
-			"part_name": "Repérer, comparer, arrondir",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Comparer deux nombres décimaux",
-					"templateId": "a1b46489-4566-449e-a4e9-e1e144a0b11d",
-					"quantity": 5,
-					"delay": 0
-				},
-				{
-					"modele": "Ranger des nombres décimaux",
-					"templateId": "92db5823-66b8-4778-9c40-42f6b5eed9fe",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "80d0f33f-49c8-45e4-a7ca-2aeba99dbcd3",
-			"title": "6e · Comparer et ranger · Problèmes",
-			"series_type": "problems",
-			"notion": "ordre",
-			"notion_node_id": "89798048-ae78-417d-98b3-b92ce3296957",
-			"group_name": "Comparer et ranger",
-			"part_name": "Repérer, comparer, arrondir",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problème : classer des sauts, des temps et des prix",
-					"templateId": "141acd14-7465-4171-9a84-4574685a6cea",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "6ea40331-fe3a-4963-836b-1b35c019049a",
 			"title": "6e · Arrondir et encadrer · Cours",
 			"series_type": "course",
@@ -505,36 +336,6 @@
 					"modele": "Méthode : intercaler un nombre entre deux décimaux",
 					"templateId": "e7df72a6-2e4d-41e5-b96c-4b9b06ee9642",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "a5037d10-016f-4e18-85d2-6de2a6414e38",
-			"title": "6e · Arrondir et encadrer · Applications",
-			"series_type": "applications",
-			"notion": "Décimaux : numération",
-			"notion_node_id": "c1718129-d89c-4291-8015-905e41307b0d",
-			"group_name": "Arrondir et encadrer",
-			"part_name": "Repérer, comparer, arrondir",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Arrondir un nombre décimal",
-					"templateId": "e75cb1a3-56f6-4498-b6bf-06e852b3252d",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Encadrer un nombre décimal",
-					"templateId": "030e3554-0a49-4a22-9931-bebd2a8cb227",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Intercaler un nombre décimal",
-					"templateId": "2e982062-0fc9-473f-8aa2-affaf55c567d",
-					"quantity": 3,
 					"delay": 0
 				}
 			]
