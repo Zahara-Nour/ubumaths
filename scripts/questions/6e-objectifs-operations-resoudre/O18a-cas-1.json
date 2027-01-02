@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-120"
+	},
+	"title": "Résoudre un problème à plusieurs étapes avec des décimaux : cas 1",
+	"description": "Deux produits à additionner.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Léa achète ${{eval:q/10;d}}~\\unit{kg}$ de pommes à ${{eval:(10*p)/100;d2}}~\\unit{€}$ le kilogramme et ${{eval:s/10;d}}~\\unit{kg}$ de poires à ${{eval:(10*r)/100;d2}}~\\unit{€}$ le kilogramme.\n\nElle paie $?$ euros en tout.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..49!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "12..28!m(10)"
+				},
+				{
+					"name": "r",
+					"expression": "21..49!m(10)"
+				},
+				{
+					"name": "s",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [
+				"p != r",
+				"mod(p*q+r*s,10) != 0",
+				"(p*q+r*s) - (p*q) != 0",
+				"(p*q+r*s) - (r*s) != 0",
+				"(p*q+r*s) - (10*p+10*r) != 0",
+				"(p*q) - (r*s) != 0",
+				"(p*q) - (10*p+10*r) != 0",
+				"(r*s) - (10*p+10*r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p*q+r*s)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p*q)/100;d}}",
+							"label": "Un seul achat",
+							"message": "C'est le prix du premier achat seulement : ajoute celui du second."
+						},
+						{
+							"answer": "{{eval:(r*s)/100;d}}",
+							"label": "Un seul achat",
+							"message": "C'est le prix du second achat seulement : ajoute celui du premier."
+						},
+						{
+							"answer": "{{eval:(10*p+10*r)/100;d}}",
+							"label": "Prix simplement ajoutés",
+							"message": "Tu as ajouté les deux prix de l'énoncé : multiplie d'abord chaque prix par sa quantité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier achat : ${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}={{eval:(p*q)/100;d2}}$ euros.",
+					"Second achat : ${{eval:(10*r)/100;d2}}\\times{{eval:s/10;d}}={{eval:(r*s)/100;d2}}$ euros.",
+					"En tout : ${{eval:(p*q)/100;d2}}+{{eval:(r*s)/100;d2}}={{eval:(p*q+r*s)/100;d2}}$ euros."
+				]
+			},
+			"hint": "Combien coûte chaque achat ?"
+		},
+		{
+			"statement": "Malik achète ${{eval:q/10;d}}~\\unit{m}$ de ruban à ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre et ${{eval:s/10;d}}~\\unit{m}$ de dentelle à ${{eval:(10*r)/100;d2}}~\\unit{€}$ le mètre.\n\nIl paie $?$ euros en tout.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..49!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "12..28!m(10)"
+				},
+				{
+					"name": "r",
+					"expression": "21..49!m(10)"
+				},
+				{
+					"name": "s",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [
+				"p != r",
+				"mod(p*q+r*s,10) != 0",
+				"(p*q+r*s) - (p*q) != 0",
+				"(p*q+r*s) - (r*s) != 0",
+				"(p*q+r*s) - (10*p+10*r) != 0",
+				"(p*q) - (r*s) != 0",
+				"(p*q) - (10*p+10*r) != 0",
+				"(r*s) - (10*p+10*r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p*q+r*s)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p*q)/100;d}}",
+							"label": "Un seul achat",
+							"message": "C'est le prix du premier achat seulement : ajoute celui du second."
+						},
+						{
+							"answer": "{{eval:(r*s)/100;d}}",
+							"label": "Un seul achat",
+							"message": "C'est le prix du second achat seulement : ajoute celui du premier."
+						},
+						{
+							"answer": "{{eval:(10*p+10*r)/100;d}}",
+							"label": "Prix simplement ajoutés",
+							"message": "Tu as ajouté les deux prix de l'énoncé : multiplie d'abord chaque prix par sa quantité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier achat : ${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}={{eval:(p*q)/100;d2}}$ euros.",
+					"Second achat : ${{eval:(10*r)/100;d2}}\\times{{eval:s/10;d}}={{eval:(r*s)/100;d2}}$ euros.",
+					"En tout : ${{eval:(p*q)/100;d2}}+{{eval:(r*s)/100;d2}}={{eval:(p*q+r*s)/100;d2}}$ euros."
+				]
+			},
+			"hint": "Combien coûte chaque achat ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "22",
+				"q": "12",
+				"r": "25",
+				"s": "9"
+			},
+			"answers": ["4.89"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul achat",
+			"variationIndex": 0,
+			"variables": {
+				"p": "22",
+				"q": "12",
+				"r": "25",
+				"s": "9"
+			},
+			"answers": ["2.64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix du premier achat seulement : ajoute celui du second."
+			}
+		},
+		{
+			"description": "Un seul achat",
+			"variationIndex": 0,
+			"variables": {
+				"p": "22",
+				"q": "12",
+				"r": "25",
+				"s": "9"
+			},
+			"answers": ["2.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix du second achat seulement : ajoute celui du premier."
+			}
+		},
+		{
+			"description": "Prix simplement ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "22",
+				"q": "12",
+				"r": "25",
+				"s": "9"
+			},
+			"answers": ["4.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux prix de l'énoncé : multiplie d'abord chaque prix par sa quantité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "22",
+				"q": "12",
+				"r": "25",
+				"s": "9"
+			},
+			"answers": ["4.89"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul achat",
+			"variationIndex": 1,
+			"variables": {
+				"p": "22",
+				"q": "12",
+				"r": "25",
+				"s": "9"
+			},
+			"answers": ["2.64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix du premier achat seulement : ajoute celui du second."
+			}
+		},
+		{
+			"description": "Un seul achat",
+			"variationIndex": 1,
+			"variables": {
+				"p": "22",
+				"q": "12",
+				"r": "25",
+				"s": "9"
+			},
+			"answers": ["2.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix du second achat seulement : ajoute celui du premier."
+			}
+		},
+		{
+			"description": "Prix simplement ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "22",
+				"q": "12",
+				"r": "25",
+				"s": "9"
+			},
+			"answers": ["4.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux prix de l'énoncé : multiplie d'abord chaque prix par sa quantité."
+			}
+		}
+	]
+}

@@ -1,0 +1,241 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-119"
+	},
+	"title": "Donner un ordre de grandeur : cas 1",
+	"description": "Un produit.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un ordre de grandeur de ${{eval:(100*m-t)/10;d}}\\times{{eval:(10*n+s)/10;d}}$ est :\n\n```choix\n- ${{if:10*m*n>=1000|{{eval:floor((10*m*n)/1000)}}\\,{{eval:floor(mod(10*m*n,1000)/100)}}{{eval:floor(mod(10*m*n,100)/10)}}{{eval:mod(10*m*n,10)}}|{{eval:10*m*n}}}}$\n- ${{if:1*m*n>=1000|{{eval:floor((1*m*n)/1000)}}\\,{{eval:floor(mod(1*m*n,1000)/100)}}{{eval:floor(mod(1*m*n,100)/10)}}{{eval:mod(1*m*n,10)}}|{{eval:1*m*n}}}}$\n- ${{if:100*m*n>=1000|{{eval:floor((100*m*n)/1000)}}\\,{{eval:floor(mod(100*m*n,1000)/100)}}{{eval:floor(mod(100*m*n,100)/10)}}{{eval:mod(100*m*n,10)}}|{{eval:100*m*n}}}}$\n- ${{eval:10*m+n}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "s",
+					"expression": "1..2"
+				},
+				{
+					"name": "t",
+					"expression": "3..14"
+				}
+			],
+			"conditions": ["mod(t,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dix fois trop petit",
+							"message": "Ce nombre est dix fois trop petit : calcule ${{eval:10*m}}\\times{{n}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Dix fois trop grand",
+							"message": "Ce nombre est dix fois trop grand : calcule ${{eval:10*m}}\\times{{n}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Addition",
+							"message": "C'est un ordre de grandeur de la somme : ici, on multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace chaque nombre par un nombre rond proche.",
+					"${{eval:10*m}}\\times{{n}}={{if:10*m*n>=1000|{{eval:floor((10*m*n)/1000)}}\\,{{eval:floor(mod(10*m*n,1000)/100)}}{{eval:floor(mod(10*m*n,100)/10)}}{{eval:mod(10*m*n,10)}}|{{eval:10*m*n}}}}$",
+					"Donc ${{eval:(100*m-t)/10;d}}\\times{{eval:(10*n+s)/10;d}}$ est proche de ${{if:10*m*n>=1000|{{eval:floor((10*m*n)/1000)}}\\,{{eval:floor(mod(10*m*n,1000)/100)}}{{eval:floor(mod(10*m*n,100)/10)}}{{eval:mod(10*m*n,10)}}|{{eval:10*m*n}}}}$."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
+		},
+		{
+			"statement": "Un ordre de grandeur de ${{eval:(1000*m-t)/10;d}}\\times{{eval:(10*n+s)/10;d}}$ est :\n\n```choix\n- ${{if:100*m*n>=1000|{{eval:floor((100*m*n)/1000)}}\\,{{eval:floor(mod(100*m*n,1000)/100)}}{{eval:floor(mod(100*m*n,100)/10)}}{{eval:mod(100*m*n,10)}}|{{eval:100*m*n}}}}$\n- ${{if:10*m*n>=1000|{{eval:floor((10*m*n)/1000)}}\\,{{eval:floor(mod(10*m*n,1000)/100)}}{{eval:floor(mod(10*m*n,100)/10)}}{{eval:mod(10*m*n,10)}}|{{eval:10*m*n}}}}$\n- ${{if:1000*m*n>=1000|{{eval:floor((1000*m*n)/1000)}}\\,{{eval:floor(mod(1000*m*n,1000)/100)}}{{eval:floor(mod(1000*m*n,100)/10)}}{{eval:mod(1000*m*n,10)}}|{{eval:1000*m*n}}}}$\n- ${{eval:100*m+n}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "s",
+					"expression": "1..2"
+				},
+				{
+					"name": "t",
+					"expression": "3..14"
+				}
+			],
+			"conditions": ["mod(t,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dix fois trop petit",
+							"message": "Ce nombre est dix fois trop petit : calcule ${{eval:100*m}}\\times{{n}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Dix fois trop grand",
+							"message": "Ce nombre est dix fois trop grand : calcule ${{eval:100*m}}\\times{{n}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Addition",
+							"message": "C'est un ordre de grandeur de la somme : ici, on multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace chaque nombre par un nombre rond proche.",
+					"${{eval:100*m}}\\times{{n}}={{if:100*m*n>=1000|{{eval:floor((100*m*n)/1000)}}\\,{{eval:floor(mod(100*m*n,1000)/100)}}{{eval:floor(mod(100*m*n,100)/10)}}{{eval:mod(100*m*n,10)}}|{{eval:100*m*n}}}}$",
+					"Donc ${{eval:(1000*m-t)/10;d}}\\times{{eval:(10*n+s)/10;d}}$ est proche de ${{if:100*m*n>=1000|{{eval:floor((100*m*n)/1000)}}\\,{{eval:floor(mod(100*m*n,1000)/100)}}{{eval:floor(mod(100*m*n,100)/10)}}{{eval:mod(100*m*n,10)}}|{{eval:100*m*n}}}}$."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dix fois trop petit",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est dix fois trop petit : calcule $30\\times6$."
+			}
+		},
+		{
+			"description": "Dix fois trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est dix fois trop grand : calcule $30\\times6$."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un ordre de grandeur de la somme : ici, on multiplie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dix fois trop petit",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est dix fois trop petit : calcule $300\\times6$."
+			}
+		},
+		{
+			"description": "Dix fois trop grand",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est dix fois trop grand : calcule $300\\times6$."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"s": "2",
+				"t": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un ordre de grandeur de la somme : ici, on multiplie."
+			}
+		}
+	]
+}

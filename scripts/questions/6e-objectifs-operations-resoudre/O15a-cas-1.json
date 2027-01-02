@@ -1,0 +1,349 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-120"
+	},
+	"title": "Trouver les informations utiles dans un problème : cas 1",
+	"description": "Toutes les informations utiles sont données.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Au marché, Inès achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises à ${{eval:(10*p)/100;d2}}~\\unit{€}$ le kilogramme. Elle a $20$ euros et le marché ferme à ${{f}}$ heures.\n\n**Question.** Combien coûtent les cerises ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Inès a $20$ euros\n- Elle achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises\n- Le marché ferme à ${{f}}$ heures\n- Un kilogramme coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Il manque une information\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "12..28!m(10)"
+				},
+				{
+					"name": "p",
+					"expression": "31..79!m(10)"
+				},
+				{
+					"name": "f",
+					"expression": "12..19"
+				},
+				{
+					"name": "z",
+					"expression": "41..68!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Information inutile",
+							"message": "Cette information n'entre pas dans le calcul qui répond à la question."
+						},
+						{
+							"answer": "2",
+							"label": "Information inutile",
+							"message": "Cette information n'entre pas dans le calcul qui répond à la question."
+						},
+						{
+							"answer": "4",
+							"label": "Information manquante",
+							"message": "Rien ne manque : avec les bonnes informations, un seul calcul donne la réponse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour répondre, on calcule ${{eval:q/10;d}}\\times{{eval:(10*p)/100;d2}}$.",
+					"Les informations utiles sont les deux nombres de ce calcul. Les autres ne servent pas."
+				]
+			},
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+		},
+		{
+			"statement": "Léo achète ${{eval:q/10;d}}~\\unit{m}$ de tissu à ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre. Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$ et Léo a ${{f}}$ ans.\n\n**Question.** Combien paie Léo ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Léo achète ${{eval:q/10;d}}~\\unit{m}$ de tissu\n- Un mètre coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$\n- Léo a ${{f}}$ ans\n- Il manque une information\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "12..28!m(10)"
+				},
+				{
+					"name": "p",
+					"expression": "31..79!m(10)"
+				},
+				{
+					"name": "f",
+					"expression": "12..19"
+				},
+				{
+					"name": "z",
+					"expression": "41..68!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Information inutile",
+							"message": "Cette information n'entre pas dans le calcul qui répond à la question."
+						},
+						{
+							"answer": "3",
+							"label": "Information inutile",
+							"message": "Cette information n'entre pas dans le calcul qui répond à la question."
+						},
+						{
+							"answer": "4",
+							"label": "Information manquante",
+							"message": "Rien ne manque : avec les bonnes informations, un seul calcul donne la réponse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour répondre, on calcule ${{eval:q/10;d}}\\times{{eval:(10*p)/100;d2}}$.",
+					"Les informations utiles sont les deux nombres de ce calcul. Les autres ne servent pas."
+				]
+			},
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+		},
+		{
+			"statement": "Un jardin rectangulaire mesure ${{eval:(z+50)/10;d}}~\\unit{m}$ sur ${{eval:p/10;d}}~\\unit{m}$. Il compte ${{f}}$ arbres et sa haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$.\n\n**Question.** Quelle est l'aire du jardin ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Un côté mesure ${{eval:(z+50)/10;d}}~\\unit{m}$\n- Il y a ${{f}}$ arbres\n- La haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$\n- L'autre côté mesure ${{eval:p/10;d}}~\\unit{m}$\n- Il manque une information\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "12..28!m(10)"
+				},
+				{
+					"name": "p",
+					"expression": "31..79!m(10)"
+				},
+				{
+					"name": "f",
+					"expression": "12..19"
+				},
+				{
+					"name": "z",
+					"expression": "41..68!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Information inutile",
+							"message": "Cette information n'entre pas dans le calcul qui répond à la question."
+						},
+						{
+							"answer": "2",
+							"label": "Information inutile",
+							"message": "Cette information n'entre pas dans le calcul qui répond à la question."
+						},
+						{
+							"answer": "4",
+							"label": "Information manquante",
+							"message": "Rien ne manque : avec les bonnes informations, un seul calcul donne la réponse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour répondre, on calcule ${{eval:(z+50)/10;d}}\\times{{eval:p/10;d}}$.",
+					"Les informations utiles sont les deux nombres de ce calcul. Les autres ne servent pas."
+				]
+			},
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Information inutile",
+			"variationIndex": 0,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["1;3;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette information n'entre pas dans le calcul qui répond à la question."
+			}
+		},
+		{
+			"description": "Information inutile",
+			"variationIndex": 0,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["1;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette information n'entre pas dans le calcul qui répond à la question."
+			}
+		},
+		{
+			"description": "Information manquante",
+			"variationIndex": 0,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["1;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne manque : avec les bonnes informations, un seul calcul donne la réponse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Information inutile",
+			"variationIndex": 1,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette information n'entre pas dans le calcul qui répond à la question."
+			}
+		},
+		{
+			"description": "Information inutile",
+			"variationIndex": 1,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette information n'entre pas dans le calcul qui répond à la question."
+			}
+		},
+		{
+			"description": "Information manquante",
+			"variationIndex": 1,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne manque : avec les bonnes informations, un seul calcul donne la réponse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Information inutile",
+			"variationIndex": 2,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["0;3;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette information n'entre pas dans le calcul qui répond à la question."
+			}
+		},
+		{
+			"description": "Information inutile",
+			"variationIndex": 2,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["0;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette information n'entre pas dans le calcul qui répond à la question."
+			}
+		},
+		{
+			"description": "Information manquante",
+			"variationIndex": 2,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["0;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne manque : avec les bonnes informations, un seul calcul donne la réponse."
+			}
+		}
+	]
+}

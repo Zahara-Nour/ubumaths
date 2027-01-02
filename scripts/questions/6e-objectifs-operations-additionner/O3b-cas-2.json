@@ -1,0 +1,265 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > addition",
+		"point": "6-114"
+	},
+	"title": "Choisir les nombres à regrouper dans une somme : cas 2",
+	"description": "Deux nombres dont les centièmes et les dixièmes se complètent.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut calculer vite ${{eval:(100*a+10*p+u)/100;d}}+{{eval:(100*m+10*t+10-u)/100;d}}+{{eval:(100*b+10*(9-p)+10-u)/100;d}}$. Coche les deux nombres à additionner en premier.\n\n```choix\nplusieurs: oui\n- ${{eval:(100*a+10*p+u)/100;d}}$\n- ${{eval:(100*b+10*(9-p)+10-u)/100;d}}$\n- ${{eval:(100*m+10*t+10-u)/100;d}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["t != 9-p", "t != p", "mod(100*b+10*(9-p)+10-u+100*m+10*t+10-u,100) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre qui ne complète pas",
+							"message": "Avec ${{eval:(100*m+10*t+10-u)/100;d}}$, la somme n'est pas un nombre entier : regarde les dixièmes et les centièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(100*a+10*p+u)/100;d}}+{{eval:(100*b+10*(9-p)+10-u)/100;d}}={{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u)/100;d}}$ est un nombre entier : on additionne d'abord ces deux nombres.",
+					"Il reste un calcul facile à faire de tête, ${{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u)/100;d}}+{{eval:(100*m+10*t+10-u)/100;d}}={{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u+100*m+10*t+10-u)/100;d}}$."
+				]
+			},
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+		},
+		{
+			"statement": "On veut calculer vite ${{eval:(100*m+10*t+10-u)/100;d}}+{{eval:(100*a+10*p+u)/100;d}}+{{eval:(100*b+10*(9-p)+10-u)/100;d}}$. Coche les deux nombres à additionner en premier.\n\n```choix\nplusieurs: oui\n- ${{eval:(100*a+10*p+u)/100;d}}$\n- ${{eval:(100*b+10*(9-p)+10-u)/100;d}}$\n- ${{eval:(100*m+10*t+10-u)/100;d}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["t != 9-p", "t != p", "mod(100*b+10*(9-p)+10-u+100*m+10*t+10-u,100) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre qui ne complète pas",
+							"message": "Avec ${{eval:(100*m+10*t+10-u)/100;d}}$, la somme n'est pas un nombre entier : regarde les dixièmes et les centièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(100*a+10*p+u)/100;d}}+{{eval:(100*b+10*(9-p)+10-u)/100;d}}={{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u)/100;d}}$ est un nombre entier : on additionne d'abord ces deux nombres.",
+					"Il reste un calcul facile à faire de tête, ${{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u)/100;d}}+{{eval:(100*m+10*t+10-u)/100;d}}={{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u+100*m+10*t+10-u)/100;d}}$."
+				]
+			},
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+		},
+		{
+			"statement": "On veut calculer vite ${{eval:(100*b+10*(9-p)+10-u)/100;d}}+{{eval:(100*m+10*t+10-u)/100;d}}+{{eval:(100*a+10*p+u)/100;d}}$. Coche les deux nombres à additionner en premier.\n\n```choix\nplusieurs: oui\n- ${{eval:(100*a+10*p+u)/100;d}}$\n- ${{eval:(100*b+10*(9-p)+10-u)/100;d}}$\n- ${{eval:(100*m+10*t+10-u)/100;d}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["t != 9-p", "t != p", "mod(100*b+10*(9-p)+10-u+100*m+10*t+10-u,100) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre qui ne complète pas",
+							"message": "Avec ${{eval:(100*m+10*t+10-u)/100;d}}$, la somme n'est pas un nombre entier : regarde les dixièmes et les centièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(100*a+10*p+u)/100;d}}+{{eval:(100*b+10*(9-p)+10-u)/100;d}}={{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u)/100;d}}$ est un nombre entier : on additionne d'abord ces deux nombres.",
+					"Il reste un calcul facile à faire de tête, ${{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u)/100;d}}+{{eval:(100*m+10*t+10-u)/100;d}}={{eval:(100*a+10*p+u+100*b+10*(9-p)+10-u+100*m+10*t+10-u)/100;d}}$."
+				]
+			},
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"m": "6",
+				"p": "1",
+				"t": "5",
+				"u": "8"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui ne complète pas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"m": "6",
+				"p": "1",
+				"t": "5",
+				"u": "8"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $6.52$, la somme n'est pas un nombre entier : regarde les dixièmes et les centièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"m": "6",
+				"p": "1",
+				"t": "5",
+				"u": "8"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui ne complète pas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"m": "6",
+				"p": "1",
+				"t": "5",
+				"u": "8"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $6.52$, la somme n'est pas un nombre entier : regarde les dixièmes et les centièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"m": "6",
+				"p": "1",
+				"t": "5",
+				"u": "8"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui ne complète pas",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"m": "6",
+				"p": "1",
+				"t": "5",
+				"u": "8"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $6.52$, la somme n'est pas un nombre entier : regarde les dixièmes et les centièmes."
+			}
+		}
+	]
+}

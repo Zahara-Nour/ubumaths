@@ -1,0 +1,121 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > addition",
+		"point": "6-114"
+	},
+	"title": "Remplacer un calcul par un calcul plus simple : cas 1",
+	"description": "Une addition.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le calcul qui donne le même résultat que ${{eval:x/10;d}}+{{eval:k-m/10;d}}$ est :\n\n```choix\nmelanger: non\n- ${{eval:x/10;d}}+{{k}}-{{eval:m/10;d}}$\n- ${{eval:x/10;d}}+{{k}}+{{eval:m/10;d}}$\n- ${{eval:x/10;d}}-{{k}}+{{eval:m/10;d}}$\n- ${{eval:x/10;d}}-{{k}}-{{eval:m/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "41..98!m(10)"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "m",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Ajouter trop, puis ajouter encore",
+							"message": "En ajoutant ${{k}}$, on ajoute déjà trop : il ne faut pas ajouter encore."
+						},
+						{
+							"answer": "2",
+							"label": "Retirer trop, puis rajouter",
+							"message": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
+						},
+						{
+							"answer": "3",
+							"label": "Retirer trop, puis retirer encore",
+							"message": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:k-m/10;d}}={{k}}-{{eval:m/10;d}}$. En ajoutant ${{k}}$, on ajoute ${{eval:m/10;d}}$ de trop, donc on retire ${{eval:m/10;d}}$.",
+					"${{eval:x/10;d}}+{{eval:k-m/10;d}}={{eval:x/10+(k-m/10);d}}$"
+				]
+			},
+			"hint": "Si tu ajoutes ${{k}}$, as-tu ajouté trop ou pas assez ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "91",
+				"k": "4",
+				"m": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajouter trop, puis ajouter encore",
+			"variationIndex": 0,
+			"variables": {
+				"x": "91",
+				"k": "4",
+				"m": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ajoutant $4$, on ajoute déjà trop : il ne faut pas ajouter encore."
+			}
+		},
+		{
+			"description": "Retirer trop, puis rajouter",
+			"variationIndex": 0,
+			"variables": {
+				"x": "91",
+				"k": "4",
+				"m": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
+			}
+		},
+		{
+			"description": "Retirer trop, puis retirer encore",
+			"variationIndex": 0,
+			"variables": {
+				"x": "91",
+				"k": "4",
+				"m": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du calcul de départ : ajouter ou retirer ?"
+			}
+		}
+	]
+}

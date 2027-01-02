@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-115"
+	},
+	"title": "Multiplier par 0,1, par 0,01 ou par 0,001 : cas 1",
+	"description": "Aucun zéro à écrire au début du résultat.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{eval:n/10;d}}\\times{{eval:1/10^k;d}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1001..9999!m(10)"
+				},
+				{
+					"name": "k",
+					"expression": "2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n/10)/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n/10)*10^k;d}}",
+							"label": "Multiplication par 10, 100 ou 1 000",
+							"message": "Ton résultat est plus grand que le nombre de départ : multiplier par ${{eval:1/10^k;d}}$, c'est diviser par ${{if:k==3|1\\,000|{{eval:10^k}}}}$."
+						},
+						{
+							"answer": "{{eval:n/10/10^(k-1);d}}",
+							"label": "Un rang de moins",
+							"message": "Les chiffres n'ont pas assez glissé : ${{k}}$ rang{{if:k>1|s|}} vers la droite."
+						},
+						{
+							"answer": "{{eval:n/10/10^(k+1);d}}",
+							"label": "Un rang de trop",
+							"message": "Les chiffres ont trop glissé : ${{k}}$ rang{{if:k>1|s|}} seulement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par ${{eval:1/10^k;d}}$, c'est diviser par ${{if:k==3|1\\,000|{{eval:10^k}}}}$.",
+					"Chaque chiffre glisse de ${{k}}$ rang{{if:k>1|s|}} vers la droite.",
+					"${{eval:n/10;d}}\\times{{eval:1/10^k;d}}={{eval:(n/10)/10^k;d}}$"
+				]
+			},
+			"hint": "Multiplier par ${{eval:1/10^k;d}}$, c'est prendre un {{if:k==1|dixième|{{if:k==2|centième|millième}}}} du nombre."
+		},
+		{
+			"statement": "$${{n}}\\times{{eval:1/10^k;d}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "101..999!m(10)"
+				},
+				{
+					"name": "k",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n)/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n)*10^k;d}}",
+							"label": "Multiplication par 10, 100 ou 1 000",
+							"message": "Ton résultat est plus grand que le nombre de départ : multiplier par ${{eval:1/10^k;d}}$, c'est diviser par ${{if:k==3|1\\,000|{{eval:10^k}}}}$."
+						},
+						{
+							"answer": "{{eval:n/10^(k+1);d}}",
+							"label": "Un rang de trop",
+							"message": "Les chiffres ont trop glissé : ${{k}}$ rang{{if:k>1|s|}} seulement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par ${{eval:1/10^k;d}}$, c'est diviser par ${{if:k==3|1\\,000|{{eval:10^k}}}}$.",
+					"Chaque chiffre glisse de ${{k}}$ rang{{if:k>1|s|}} vers la droite.",
+					"${{n}}\\times{{eval:1/10^k;d}}={{eval:(n)/10^k;d}}$"
+				]
+			},
+			"hint": "Multiplier par ${{eval:1/10^k;d}}$, c'est prendre un {{if:k==1|dixième|{{if:k==2|centième|millième}}}} du nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2321",
+				"k": "2"
+			},
+			"answers": ["2.321"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication par 10, 100 ou 1 000",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2321",
+				"k": "2"
+			},
+			"answers": ["23210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est plus grand que le nombre de départ : multiplier par $0.01$, c'est diviser par $100$."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2321",
+				"k": "2"
+			},
+			"answers": ["23.21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les chiffres n'ont pas assez glissé : $2$ rangs vers la droite."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2321",
+				"k": "2"
+			},
+			"answers": ["0.2321"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les chiffres ont trop glissé : $2$ rangs seulement."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "913",
+				"k": "1"
+			},
+			"answers": ["91.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication par 10, 100 ou 1 000",
+			"variationIndex": 1,
+			"variables": {
+				"n": "913",
+				"k": "1"
+			},
+			"answers": ["9130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est plus grand que le nombre de départ : multiplier par $0.1$, c'est diviser par $10$."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 1,
+			"variables": {
+				"n": "913",
+				"k": "1"
+			},
+			"answers": ["9.13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les chiffres ont trop glissé : $1$ rang seulement."
+			}
+		}
+	]
+}

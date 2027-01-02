@@ -1,0 +1,409 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-120"
+	},
+	"title": "Trouver les informations utiles dans un problème : cas 2",
+	"description": "Il manque une information.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Au marché, Inès achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises. Elle paie avec un billet de $20$ euros et le marché ferme à ${{f}}$ heures. Elle habite à ${{eval:z/10;d}}~\\unit{km}$ du marché.\n\n**Question.** Combien coûtent les cerises ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Inès paie avec $20$ euros\n- Elle achète ${{eval:q/10;d}}~\\unit{kg}$ de cerises\n- Le marché ferme à ${{f}}$ heures\n- Elle habite à ${{eval:z/10;d}}~\\unit{km}$\n- Il manque une information\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "12..28!m(10)"
+				},
+				{
+					"name": "p",
+					"expression": "31..79!m(10)"
+				},
+				{
+					"name": "f",
+					"expression": "12..19"
+				},
+				{
+					"name": "z",
+					"expression": "41..68!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas le prix d'un kilogramme de cerises."
+						},
+						{
+							"answer": "1",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas le prix d'un kilogramme de cerises."
+						},
+						{
+							"answer": "2",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas le prix d'un kilogramme de cerises."
+						},
+						{
+							"answer": "3",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas le prix d'un kilogramme de cerises."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour répondre, il faudrait connaître le prix d'un kilogramme de cerises.",
+					"L'énoncé ne le dit pas : il manque une information."
+				]
+			},
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+		},
+		{
+			"statement": "Dans un magasin, le tissu coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre. Léo, qui a ${{f}}$ ans, en achète un morceau. Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$ et sa largeur est de ${{eval:q/10;d}}~\\unit{m}$.\n\n**Question.** Combien paie Léo ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Un mètre coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Léo a ${{f}}$ ans\n- Le rouleau pèse ${{eval:z/10;d}}~\\unit{kg}$\n- La largeur est de ${{eval:q/10;d}}~\\unit{m}$\n- Il manque une information\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "12..28!m(10)"
+				},
+				{
+					"name": "p",
+					"expression": "31..79!m(10)"
+				},
+				{
+					"name": "f",
+					"expression": "12..19"
+				},
+				{
+					"name": "z",
+					"expression": "41..68!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la longueur de tissu achetée."
+						},
+						{
+							"answer": "1",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la longueur de tissu achetée."
+						},
+						{
+							"answer": "2",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la longueur de tissu achetée."
+						},
+						{
+							"answer": "3",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la longueur de tissu achetée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour répondre, il faudrait connaître la longueur de tissu achetée.",
+					"L'énoncé ne le dit pas : il manque une information."
+				]
+			},
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+		},
+		{
+			"statement": "Un jardin rectangulaire a une longueur de ${{eval:(z+50)/10;d}}~\\unit{m}$. Il compte ${{f}}$ arbres. Sa haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$ et a coûté ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre.\n\n**Question.** Quelle est l'aire du jardin ?\n\nCoche toutes les informations utiles pour répondre. S'il manque une information, coche seulement la dernière case.\n\n```choix\nplusieurs: oui\nmelanger: non\n- La longueur est de ${{eval:(z+50)/10;d}}~\\unit{m}$\n- Il y a ${{f}}$ arbres\n- La haie a une hauteur de ${{eval:q/10;d}}~\\unit{m}$\n- Un mètre de haie coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$\n- Il manque une information\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "12..28!m(10)"
+				},
+				{
+					"name": "p",
+					"expression": "31..79!m(10)"
+				},
+				{
+					"name": "f",
+					"expression": "12..19"
+				},
+				{
+					"name": "z",
+					"expression": "41..68!m(10)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la largeur du jardin."
+						},
+						{
+							"answer": "1",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la largeur du jardin."
+						},
+						{
+							"answer": "2",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la largeur du jardin."
+						},
+						{
+							"answer": "3",
+							"label": "Information insuffisante",
+							"message": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la largeur du jardin."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour répondre, il faudrait connaître la largeur du jardin.",
+					"L'énoncé ne le dit pas : il manque une information."
+				]
+			},
+			"hint": "Quel calcul répond à la question ? De quels nombres a-t-il besoin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 0,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas le prix d'un kilogramme de cerises."
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 0,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas le prix d'un kilogramme de cerises."
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 0,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas le prix d'un kilogramme de cerises."
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 0,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas le prix d'un kilogramme de cerises."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 1,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la longueur de tissu achetée."
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 1,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la longueur de tissu achetée."
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 1,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la longueur de tissu achetée."
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 1,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la longueur de tissu achetée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 2,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la largeur du jardin."
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 2,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la largeur du jardin."
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 2,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la largeur du jardin."
+			}
+		},
+		{
+			"description": "Information insuffisante",
+			"variationIndex": 2,
+			"variables": {
+				"q": "14",
+				"p": "62",
+				"f": "16",
+				"z": "42"
+			},
+			"answers": ["4;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette information, on ne peut pas répondre : l'énoncé ne donne pas la largeur du jardin."
+			}
+		}
+	]
+}

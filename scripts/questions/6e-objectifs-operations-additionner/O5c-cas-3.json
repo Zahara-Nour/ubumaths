@@ -1,0 +1,248 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > soustraction",
+		"point": "6-198"
+	},
+	"title": "Résoudre un problème d'addition et de soustraction : cas 3",
+	"description": "Deux achats, puis la monnaie rendue.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Léa achète un livre à ${{eval:(10*x)/100;d2}}~\\unit{€}$ et un stylo à ${{eval:(5*y)/100;d2}}~\\unit{€}$. Elle paie avec un billet de ${{t}}$ euros.\n\nOn lui rend $?$ euros.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "20|50"
+				},
+				{
+					"name": "x",
+					"expression": "52..139!m(10)"
+				},
+				{
+					"name": "y",
+					"expression": "21..119!m(2)"
+				}
+			],
+			"conditions": [
+				"10*x+5*y < 100*t-100",
+				"mod(10*x+5*y,100) != 0",
+				"10*x+5*y > 1000",
+				"(100*t-(10*x+5*y)) - (10*x+5*y) != 0",
+				"(100*t-(10*x+5*y)) - (100*t-10*x) != 0",
+				"(100*t-(10*x+5*y)) - (100*t-(10*x+5*y)+100) != 0",
+				"(10*x+5*y) - (100*t-10*x) != 0",
+				"(10*x+5*y) - (100*t-(10*x+5*y)+100) != 0",
+				"(100*t-10*x) - (100*t-(10*x+5*y)+100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*t-(10*x+5*y))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*x+5*y)/100;d}}",
+							"label": "Dernière étape oubliée",
+							"message": "C'est le prix des deux objets : il reste à trouver la monnaie rendue."
+						},
+						{
+							"answer": "{{eval:(100*t-10*x)/100;d}}",
+							"label": "Deuxième objet oublié",
+							"message": "Tu as oublié de payer le deuxième objet."
+						},
+						{
+							"answer": "{{eval:(100*t-(10*x+5*y)+100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Une retenue est oubliée : vérifie en ajoutant ton résultat au prix total."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prix des deux objets : ${{eval:(10*x)/100;d2}}+{{eval:(5*y)/100;d2}}={{eval:(10*x+5*y)/100;d2}}$ euros.",
+					"Monnaie rendue : ${{t}}-{{eval:(10*x+5*y)/100;d2}}={{eval:(100*t-(10*x+5*y))/100;d2}}$ euros."
+				]
+			},
+			"hint": "Combien coûtent les deux objets ensemble ?"
+		},
+		{
+			"statement": "Malik achète un gâteau à ${{eval:(10*x)/100;d2}}~\\unit{€}$ et du pain à ${{eval:(5*y)/100;d2}}~\\unit{€}$. Il paie avec un billet de ${{t}}$ euros.\n\nOn lui rend $?$ euros.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "20|50"
+				},
+				{
+					"name": "x",
+					"expression": "52..139!m(10)"
+				},
+				{
+					"name": "y",
+					"expression": "21..119!m(2)"
+				}
+			],
+			"conditions": [
+				"10*x+5*y < 100*t-100",
+				"mod(10*x+5*y,100) != 0",
+				"10*x+5*y > 1000",
+				"(100*t-(10*x+5*y)) - (10*x+5*y) != 0",
+				"(100*t-(10*x+5*y)) - (100*t-10*x) != 0",
+				"(100*t-(10*x+5*y)) - (100*t-(10*x+5*y)+100) != 0",
+				"(10*x+5*y) - (100*t-10*x) != 0",
+				"(10*x+5*y) - (100*t-(10*x+5*y)+100) != 0",
+				"(100*t-10*x) - (100*t-(10*x+5*y)+100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100*t-(10*x+5*y))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*x+5*y)/100;d}}",
+							"label": "Dernière étape oubliée",
+							"message": "C'est le prix des deux objets : il reste à trouver la monnaie rendue."
+						},
+						{
+							"answer": "{{eval:(100*t-10*x)/100;d}}",
+							"label": "Deuxième objet oublié",
+							"message": "Tu as oublié de payer le deuxième objet."
+						},
+						{
+							"answer": "{{eval:(100*t-(10*x+5*y)+100)/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Une retenue est oubliée : vérifie en ajoutant ton résultat au prix total."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prix des deux objets : ${{eval:(10*x)/100;d2}}+{{eval:(5*y)/100;d2}}={{eval:(10*x+5*y)/100;d2}}$ euros.",
+					"Monnaie rendue : ${{t}}-{{eval:(10*x+5*y)/100;d2}}={{eval:(100*t-(10*x+5*y))/100;d2}}$ euros."
+				]
+			},
+			"hint": "Combien coûtent les deux objets ensemble ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"x": "114",
+				"y": "25"
+			},
+			"answers": ["7.35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernière étape oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"x": "114",
+				"y": "25"
+			},
+			"answers": ["12.65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix des deux objets : il reste à trouver la monnaie rendue."
+			}
+		},
+		{
+			"description": "Deuxième objet oublié",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"x": "114",
+				"y": "25"
+			},
+			"answers": ["8.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de payer le deuxième objet."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"x": "114",
+				"y": "25"
+			},
+			"answers": ["8.35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une retenue est oubliée : vérifie en ajoutant ton résultat au prix total."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"x": "114",
+				"y": "25"
+			},
+			"answers": ["7.35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernière étape oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"x": "114",
+				"y": "25"
+			},
+			"answers": ["12.65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix des deux objets : il reste à trouver la monnaie rendue."
+			}
+		},
+		{
+			"description": "Deuxième objet oublié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"x": "114",
+				"y": "25"
+			},
+			"answers": ["8.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de payer le deuxième objet."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"x": "114",
+				"y": "25"
+			},
+			"answers": ["8.35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une retenue est oubliée : vérifie en ajoutant ton résultat au prix total."
+			}
+		}
+	]
+}

@@ -1,0 +1,241 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-119"
+	},
+	"title": "Donner un ordre de grandeur : cas 2",
+	"description": "Une somme ou une différence.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un ordre de grandeur de ${{eval:(1000*m-t)/10;d}}+{{eval:(100*n+s)/10;d}}$ est :\n\n```choix\n- ${{if:100*m+10*n>=1000|{{eval:floor((100*m+10*n)/1000)}}\\,{{eval:floor(mod(100*m+10*n,1000)/100)}}{{eval:floor(mod(100*m+10*n,100)/10)}}{{eval:mod(100*m+10*n,10)}}|{{eval:100*m+10*n}}}}$\n- ${{if:10*m+n>=1000|{{eval:floor((10*m+n)/1000)}}\\,{{eval:floor(mod(10*m+n,1000)/100)}}{{eval:floor(mod(10*m+n,100)/10)}}{{eval:mod(10*m+n,10)}}|{{eval:10*m+n}}}}$\n- ${{if:1000*m+100*n>=1000|{{eval:floor((1000*m+100*n)/1000)}}\\,{{eval:floor(mod(1000*m+100*n,1000)/100)}}{{eval:floor(mod(1000*m+100*n,100)/10)}}{{eval:mod(1000*m+100*n,10)}}|{{eval:1000*m+100*n}}}}$\n- ${{if:100*m+100*n>=1000|{{eval:floor((100*m+100*n)/1000)}}\\,{{eval:floor(mod(100*m+100*n,1000)/100)}}{{eval:floor(mod(100*m+100*n,100)/10)}}{{eval:mod(100*m+100*n,10)}}|{{eval:100*m+100*n}}}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..8"
+				},
+				{
+					"name": "s",
+					"expression": "3..19"
+				},
+				{
+					"name": "t",
+					"expression": "3..19"
+				}
+			],
+			"conditions": ["mod(t,10) != 0", "mod(s,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dix fois trop petit",
+							"message": "Ce nombre est dix fois trop petit : calcule ${{eval:100*m}}+{{eval:10*n}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Dix fois trop grand",
+							"message": "Ce nombre est dix fois trop grand : calcule ${{eval:100*m}}+{{eval:10*n}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Dizaines prises pour des centaines",
+							"message": "Le deuxième nombre est proche de ${{eval:10*n}}$, pas de ${{eval:100*n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace chaque nombre par un nombre rond proche.",
+					"${{eval:100*m}}+{{eval:10*n}}={{if:100*m+10*n>=1000|{{eval:floor((100*m+10*n)/1000)}}\\,{{eval:floor(mod(100*m+10*n,1000)/100)}}{{eval:floor(mod(100*m+10*n,100)/10)}}{{eval:mod(100*m+10*n,10)}}|{{eval:100*m+10*n}}}}$",
+					"Donc ${{eval:(1000*m-t)/10;d}}+{{eval:(100*n+s)/10;d}}$ est proche de ${{if:100*m+10*n>=1000|{{eval:floor((100*m+10*n)/1000)}}\\,{{eval:floor(mod(100*m+10*n,1000)/100)}}{{eval:floor(mod(100*m+10*n,100)/10)}}{{eval:mod(100*m+10*n,10)}}|{{eval:100*m+10*n}}}}$."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
+		},
+		{
+			"statement": "Un ordre de grandeur de ${{eval:(1000*m-t)/10;d}}-{{eval:(1000*n+s)/10;d}}$ est :\n\n```choix\n- ${{if:100*m-100*n>=1000|{{eval:floor((100*m-100*n)/1000)}}\\,{{eval:floor(mod(100*m-100*n,1000)/100)}}{{eval:floor(mod(100*m-100*n,100)/10)}}{{eval:mod(100*m-100*n,10)}}|{{eval:100*m-100*n}}}}$\n- ${{if:10*m-10*n>=1000|{{eval:floor((10*m-10*n)/1000)}}\\,{{eval:floor(mod(10*m-10*n,1000)/100)}}{{eval:floor(mod(10*m-10*n,100)/10)}}{{eval:mod(10*m-10*n,10)}}|{{eval:10*m-10*n}}}}$\n- ${{if:1000*m-1000*n>=1000|{{eval:floor((1000*m-1000*n)/1000)}}\\,{{eval:floor(mod(1000*m-1000*n,1000)/100)}}{{eval:floor(mod(1000*m-1000*n,100)/10)}}{{eval:mod(1000*m-1000*n,10)}}|{{eval:1000*m-1000*n}}}}$\n- ${{if:100*m+100*n>=1000|{{eval:floor((100*m+100*n)/1000)}}\\,{{eval:floor(mod(100*m+100*n,1000)/100)}}{{eval:floor(mod(100*m+100*n,100)/10)}}{{eval:mod(100*m+100*n,10)}}|{{eval:100*m+100*n}}}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..9"
+				},
+				{
+					"name": "n",
+					"expression": "1..6"
+				},
+				{
+					"name": "s",
+					"expression": "3..19"
+				},
+				{
+					"name": "t",
+					"expression": "3..19"
+				}
+			],
+			"conditions": ["m >= n+2", "m+n != 10*(m-n)", "mod(t,10) != 0", "mod(s,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dix fois trop petit",
+							"message": "Ce nombre est dix fois trop petit : calcule ${{eval:100*m}}-{{eval:100*n}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Dix fois trop grand",
+							"message": "Ce nombre est dix fois trop grand : calcule ${{eval:100*m}}-{{eval:100*n}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Addition",
+							"message": "C'est un ordre de grandeur de la somme : ici, on soustrait."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace chaque nombre par un nombre rond proche.",
+					"${{eval:100*m}}-{{eval:100*n}}={{if:100*m-100*n>=1000|{{eval:floor((100*m-100*n)/1000)}}\\,{{eval:floor(mod(100*m-100*n,1000)/100)}}{{eval:floor(mod(100*m-100*n,100)/10)}}{{eval:mod(100*m-100*n,10)}}|{{eval:100*m-100*n}}}}$",
+					"Donc ${{eval:(1000*m-t)/10;d}}-{{eval:(1000*n+s)/10;d}}$ est proche de ${{if:100*m-100*n>=1000|{{eval:floor((100*m-100*n)/1000)}}\\,{{eval:floor(mod(100*m-100*n,1000)/100)}}{{eval:floor(mod(100*m-100*n,100)/10)}}{{eval:mod(100*m-100*n,10)}}|{{eval:100*m-100*n}}}}$."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "8",
+				"s": "5",
+				"t": "18"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dix fois trop petit",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "8",
+				"s": "5",
+				"t": "18"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est dix fois trop petit : calcule $600 + 80$."
+			}
+		},
+		{
+			"description": "Dix fois trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "8",
+				"s": "5",
+				"t": "18"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est dix fois trop grand : calcule $600 + 80$."
+			}
+		},
+		{
+			"description": "Dizaines prises pour des centaines",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "8",
+				"s": "5",
+				"t": "18"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le deuxième nombre est proche de $80$, pas de $800$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"n": "1",
+				"s": "18",
+				"t": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dix fois trop petit",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"n": "1",
+				"s": "18",
+				"t": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est dix fois trop petit : calcule $900 - 100$."
+			}
+		},
+		{
+			"description": "Dix fois trop grand",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"n": "1",
+				"s": "18",
+				"t": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est dix fois trop grand : calcule $900 - 100$."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"n": "1",
+				"s": "18",
+				"t": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un ordre de grandeur de la somme : ici, on soustrait."
+			}
+		}
+	]
+}

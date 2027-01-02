@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > addition",
+		"point": "6-114"
+	},
+	"title": "Choisir les nombres à regrouper dans une somme : cas 1",
+	"description": "Deux nombres dont les dixièmes se complètent.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut calculer vite ${{eval:(10*a+u)/10;d}}+{{eval:(10*m+t)/10;d}}+{{eval:(10*b+10-u)/10;d}}$. Coche les deux nombres à additionner en premier.\n\n```choix\nplusieurs: oui\n- ${{eval:(10*a+u)/10;d}}$\n- ${{eval:(10*b+10-u)/10;d}}$\n- ${{eval:(10*m+t)/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["t != u", "t != 10-u", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre qui ne complète pas",
+							"message": "Avec ${{eval:(10*m+t)/10;d}}$, la somme n'est pas un nombre entier : regarde les dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(10*a+u)/10;d}}+{{eval:(10*b+10-u)/10;d}}={{eval:(10*a+u+10*b+10-u)/10;d}}$ est un nombre entier : on additionne d'abord ces deux nombres.",
+					"Il reste un calcul facile à faire de tête, ${{eval:(10*a+u+10*b+10-u)/10;d}}+{{eval:(10*m+t)/10;d}}={{eval:(10*a+u+10*b+10-u+10*m+t)/10;d}}$."
+				]
+			},
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+		},
+		{
+			"statement": "On veut calculer vite ${{eval:(10*m+t)/10;d}}+{{eval:(10*a+u)/10;d}}+{{eval:(10*b+10-u)/10;d}}$. Coche les deux nombres à additionner en premier.\n\n```choix\nplusieurs: oui\n- ${{eval:(10*a+u)/10;d}}$\n- ${{eval:(10*b+10-u)/10;d}}$\n- ${{eval:(10*m+t)/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["t != u", "t != 10-u", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre qui ne complète pas",
+							"message": "Avec ${{eval:(10*m+t)/10;d}}$, la somme n'est pas un nombre entier : regarde les dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(10*a+u)/10;d}}+{{eval:(10*b+10-u)/10;d}}={{eval:(10*a+u+10*b+10-u)/10;d}}$ est un nombre entier : on additionne d'abord ces deux nombres.",
+					"Il reste un calcul facile à faire de tête, ${{eval:(10*a+u+10*b+10-u)/10;d}}+{{eval:(10*m+t)/10;d}}={{eval:(10*a+u+10*b+10-u+10*m+t)/10;d}}$."
+				]
+			},
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+		},
+		{
+			"statement": "On veut calculer vite ${{eval:(10*b+10-u)/10;d}}+{{eval:(10*m+t)/10;d}}+{{eval:(10*a+u)/10;d}}$. Coche les deux nombres à additionner en premier.\n\n```choix\nplusieurs: oui\n- ${{eval:(10*a+u)/10;d}}$\n- ${{eval:(10*b+10-u)/10;d}}$\n- ${{eval:(10*m+t)/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["t != u", "t != 10-u", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre qui ne complète pas",
+							"message": "Avec ${{eval:(10*m+t)/10;d}}$, la somme n'est pas un nombre entier : regarde les dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(10*a+u)/10;d}}+{{eval:(10*b+10-u)/10;d}}={{eval:(10*a+u+10*b+10-u)/10;d}}$ est un nombre entier : on additionne d'abord ces deux nombres.",
+					"Il reste un calcul facile à faire de tête, ${{eval:(10*a+u+10*b+10-u)/10;d}}+{{eval:(10*m+t)/10;d}}={{eval:(10*a+u+10*b+10-u+10*m+t)/10;d}}$."
+				]
+			},
+			"hint": "Quels sont les deux nombres dont la somme est un nombre entier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "8",
+				"u": "5",
+				"m": "1",
+				"t": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui ne complète pas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "8",
+				"u": "5",
+				"m": "1",
+				"t": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $1.1$, la somme n'est pas un nombre entier : regarde les dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "8",
+				"u": "5",
+				"m": "1",
+				"t": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui ne complète pas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "8",
+				"u": "5",
+				"m": "1",
+				"t": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $1.1$, la somme n'est pas un nombre entier : regarde les dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "8",
+				"u": "5",
+				"m": "1",
+				"t": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui ne complète pas",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "8",
+				"u": "5",
+				"m": "1",
+				"t": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $1.1$, la somme n'est pas un nombre entier : regarde les dixièmes."
+			}
+		}
+	]
+}

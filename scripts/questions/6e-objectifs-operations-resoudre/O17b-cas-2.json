@@ -1,0 +1,336 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-120"
+	},
+	"title": "Résoudre un problème avec une multiplication de décimaux : cas 2",
+	"description": "La quantité est plus petite que 1.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Des cerises coûtent ${{eval:(10*p)/100;d2}}~\\unit{€}$ le kilogramme. Léa en achète ${{eval:q/10;d}}~\\unit{kg}$.\n\nLéa paie $?$ euros.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..89!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"mod(p*q,10) != 0",
+				"(p*q) - (10*p*q) != 0",
+				"(p*q) - (10*p+10*q) != 0",
+				"(p*q) - (p*q/10) != 0",
+				"(10*p*q) - (10*p+10*q) != 0",
+				"(10*p*q) - (p*q/10) != 0",
+				"(10*p+10*q) - (p*q/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p*q)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*p*q)/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "La quantité est plus petite que $1$. Le prix payé est plus petit que le prix d'un kilogramme."
+						},
+						{
+							"answer": "{{eval:(10*p+10*q)/100;d}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un prix et une quantité : on multiplie le prix d'un kilogramme par la quantité."
+						},
+						{
+							"answer": "{{eval:(p*q/10)/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "Ce prix est trop petit : vérifie la place de la virgule avec un ordre de grandeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le prix d'un kilogramme par la quantité.",
+					"${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}={{eval:(p*q)/100;d2}}$",
+					"Léa paie ${{eval:(p*q)/100;d2}}$ euros.",
+					"La quantité est plus petite que $1$, donc le prix payé est plus petit que ${{eval:(10*p)/100;d2}}$ euros."
+				]
+			},
+			"hint": "Que ferais-tu pour $2$ kilogrammes ?"
+		},
+		{
+			"statement": "Un tissu coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le mètre. Malik en achète ${{eval:q/10;d}}~\\unit{m}$.\n\nMalik paie $?$ euros.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..89!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"mod(p*q,10) != 0",
+				"(p*q) - (10*p*q) != 0",
+				"(p*q) - (10*p+10*q) != 0",
+				"(p*q) - (p*q/10) != 0",
+				"(10*p*q) - (10*p+10*q) != 0",
+				"(10*p*q) - (p*q/10) != 0",
+				"(10*p+10*q) - (p*q/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p*q)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*p*q)/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "La quantité est plus petite que $1$. Le prix payé est plus petit que le prix d'un mètre."
+						},
+						{
+							"answer": "{{eval:(10*p+10*q)/100;d}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un prix et une quantité : on multiplie le prix d'un mètre par la quantité."
+						},
+						{
+							"answer": "{{eval:(p*q/10)/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "Ce prix est trop petit : vérifie la place de la virgule avec un ordre de grandeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le prix d'un mètre par la quantité.",
+					"${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}={{eval:(p*q)/100;d2}}$",
+					"Malik paie ${{eval:(p*q)/100;d2}}$ euros.",
+					"La quantité est plus petite que $1$, donc le prix payé est plus petit que ${{eval:(10*p)/100;d2}}$ euros."
+				]
+			},
+			"hint": "Que ferais-tu pour $2$ mètres ?"
+		},
+		{
+			"statement": "Une huile coûte ${{eval:(10*p)/100;d2}}~\\unit{€}$ le litre. Inès en achète ${{eval:q/10;d}}~\\unit{L}$.\n\nInès paie $?$ euros.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..89!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"mod(p*q,10) != 0",
+				"(p*q) - (10*p*q) != 0",
+				"(p*q) - (10*p+10*q) != 0",
+				"(p*q) - (p*q/10) != 0",
+				"(10*p*q) - (10*p+10*q) != 0",
+				"(10*p*q) - (p*q/10) != 0",
+				"(10*p+10*q) - (p*q/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p*q)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*p*q)/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "La quantité est plus petite que $1$. Le prix payé est plus petit que le prix d'un litre."
+						},
+						{
+							"answer": "{{eval:(10*p+10*q)/100;d}}",
+							"label": "Addition",
+							"message": "Tu as ajouté un prix et une quantité : on multiplie le prix d'un litre par la quantité."
+						},
+						{
+							"answer": "{{eval:(p*q/10)/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "Ce prix est trop petit : vérifie la place de la virgule avec un ordre de grandeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le prix d'un litre par la quantité.",
+					"${{eval:(10*p)/100;d2}}\\times{{eval:q/10;d}}={{eval:(p*q)/100;d2}}$",
+					"Inès paie ${{eval:(p*q)/100;d2}}$ euros.",
+					"La quantité est plus petite que $1$, donc le prix payé est plus petit que ${{eval:(10*p)/100;d2}}$ euros."
+				]
+			},
+			"hint": "Que ferais-tu pour $2$ litres ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["1.86"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["18.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité est plus petite que $1$. Le prix payé est plus petit que le prix d'un kilogramme."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un prix et une quantité : on multiplie le prix d'un kilogramme par la quantité."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["0.186"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce prix est trop petit : vérifie la place de la virgule avec un ordre de grandeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["1.86"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["18.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité est plus petite que $1$. Le prix payé est plus petit que le prix d'un mètre."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un prix et une quantité : on multiplie le prix d'un mètre par la quantité."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["0.186"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce prix est trop petit : vérifie la place de la virgule avec un ordre de grandeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["1.86"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["18.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité est plus petite que $1$. Le prix payé est plus petit que le prix d'un litre."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un prix et une quantité : on multiplie le prix d'un litre par la quantité."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["0.186"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce prix est trop petit : vérifie la place de la virgule avec un ordre de grandeur."
+			}
+		}
+	]
+}

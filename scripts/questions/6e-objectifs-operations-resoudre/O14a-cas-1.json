@@ -1,0 +1,327 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-119"
+	},
+	"title": "Repérer un résultat impossible : cas 1",
+	"description": "La virgule est mal placée.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un seul de ces trois résultats est impossible. Trouve-le sans poser les opérations.\n\n```choix\n- ${{eval:(100*m1+t1)/10;d}}\\times{{eval:(10*n1+s1)/10;d}}={{eval:((100*m1+t1)*(10*n1+s1))/1000;d}}$\n- ${{eval:(100*m2+t2)/10;d}}\\times{{eval:(10*n2+s2)/10;d}}={{eval:((100*m2+t2)*(10*n2+s2))/100;d}}$\n- ${{eval:(100*m3+t3)/10;d}}\\times{{eval:(10*n3+s3)/10;d}}={{eval:((100*m3+t3)*(10*n3+s3))/100;d}}$\n```",
+			"variables": [
+				{
+					"name": "m1",
+					"expression": "2..8"
+				},
+				{
+					"name": "n1",
+					"expression": "3..8"
+				},
+				{
+					"name": "s1",
+					"expression": "1..2"
+				},
+				{
+					"name": "t1",
+					"expression": "3..29!m(10)"
+				},
+				{
+					"name": "m2",
+					"expression": "2..8"
+				},
+				{
+					"name": "n2",
+					"expression": "3..8"
+				},
+				{
+					"name": "s2",
+					"expression": "1..2"
+				},
+				{
+					"name": "t2",
+					"expression": "3..29!m(10)"
+				},
+				{
+					"name": "m3",
+					"expression": "2..8"
+				},
+				{
+					"name": "n3",
+					"expression": "3..8"
+				},
+				{
+					"name": "s3",
+					"expression": "1..2"
+				},
+				{
+					"name": "t3",
+					"expression": "3..29!m(10)"
+				}
+			],
+			"conditions": [
+				"m1 != m2",
+				"m1 != m3",
+				"m2 != m3",
+				"mod((100*m2+t2)*(10*n2+s2),10) != 0",
+				"mod((100*m3+t3)*(10*n3+s3),10) != 0",
+				"mod((100*m1+t1)*(10*n1+s1),10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Résultat possible",
+							"message": "Ce résultat est possible : ${{eval:10*m2}}\\times{{n2}}={{eval:10*m2*n2}}$, et il en est proche."
+						},
+						{
+							"answer": "2",
+							"label": "Résultat possible",
+							"message": "Ce résultat est possible : ${{eval:10*m3}}\\times{{n3}}={{eval:10*m3*n3}}$, et il en est proche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un ordre de grandeur de chaque produit.",
+					"${{eval:10*m1}}\\times{{n1}}={{eval:10*m1*n1}}$, mais le résultat proposé est ${{eval:((100*m1+t1)*(10*n1+s1))/1000;d}}$. C'est très loin.",
+					"La virgule est mal placée. En fait, ${{eval:(100*m1+t1)/10;d}}\\times{{eval:(10*n1+s1)/10;d}}={{eval:((100*m1+t1)*(10*n1+s1))/100;d}}$."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
+		},
+		{
+			"statement": "Un seul de ces trois résultats est impossible. Trouve-le sans poser les opérations.\n\n```choix\n- ${{eval:(100*m1+t1)/10;d}}\\times{{eval:(10*n1+s1)/10;d}}={{if:floor(((100*m1+t1)*(10*n1+s1))/10)>=1000|{{eval:floor((floor(((100*m1+t1)*(10*n1+s1))/10))/1000)}}\\,{{eval:floor(mod(floor(((100*m1+t1)*(10*n1+s1))/10),1000)/100)}}{{eval:floor(mod(floor(((100*m1+t1)*(10*n1+s1))/10),100)/10)}}{{eval:mod(floor(((100*m1+t1)*(10*n1+s1))/10),10)}}|{{eval:floor(((100*m1+t1)*(10*n1+s1))/10)}}}}.{{eval:mod((100*m1+t1)*(10*n1+s1),10)}}$\n- ${{eval:(100*m2+t2)/10;d}}\\times{{eval:(10*n2+s2)/10;d}}={{eval:((100*m2+t2)*(10*n2+s2))/100;d}}$\n- ${{eval:(100*m3+t3)/10;d}}\\times{{eval:(10*n3+s3)/10;d}}={{eval:((100*m3+t3)*(10*n3+s3))/100;d}}$\n```",
+			"variables": [
+				{
+					"name": "m1",
+					"expression": "2..8"
+				},
+				{
+					"name": "n1",
+					"expression": "3..8"
+				},
+				{
+					"name": "s1",
+					"expression": "1..2"
+				},
+				{
+					"name": "t1",
+					"expression": "3..29!m(10)"
+				},
+				{
+					"name": "m2",
+					"expression": "2..8"
+				},
+				{
+					"name": "n2",
+					"expression": "3..8"
+				},
+				{
+					"name": "s2",
+					"expression": "1..2"
+				},
+				{
+					"name": "t2",
+					"expression": "3..29!m(10)"
+				},
+				{
+					"name": "m3",
+					"expression": "2..8"
+				},
+				{
+					"name": "n3",
+					"expression": "3..8"
+				},
+				{
+					"name": "s3",
+					"expression": "1..2"
+				},
+				{
+					"name": "t3",
+					"expression": "3..29!m(10)"
+				}
+			],
+			"conditions": [
+				"m1 != m2",
+				"m1 != m3",
+				"m2 != m3",
+				"mod((100*m2+t2)*(10*n2+s2),10) != 0",
+				"mod((100*m3+t3)*(10*n3+s3),10) != 0",
+				"mod((100*m1+t1)*(10*n1+s1),10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Résultat possible",
+							"message": "Ce résultat est possible : ${{eval:10*m2}}\\times{{n2}}={{eval:10*m2*n2}}$, et il en est proche."
+						},
+						{
+							"answer": "2",
+							"label": "Résultat possible",
+							"message": "Ce résultat est possible : ${{eval:10*m3}}\\times{{n3}}={{eval:10*m3*n3}}$, et il en est proche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un ordre de grandeur de chaque produit.",
+					"${{eval:10*m1}}\\times{{n1}}={{eval:10*m1*n1}}$, mais le résultat proposé est ${{if:floor(((100*m1+t1)*(10*n1+s1))/10)>=1000|{{eval:floor((floor(((100*m1+t1)*(10*n1+s1))/10))/1000)}}\\,{{eval:floor(mod(floor(((100*m1+t1)*(10*n1+s1))/10),1000)/100)}}{{eval:floor(mod(floor(((100*m1+t1)*(10*n1+s1))/10),100)/10)}}{{eval:mod(floor(((100*m1+t1)*(10*n1+s1))/10),10)}}|{{eval:floor(((100*m1+t1)*(10*n1+s1))/10)}}}}.{{eval:mod((100*m1+t1)*(10*n1+s1),10)}}$. C'est très loin.",
+					"La virgule est mal placée. En fait, ${{eval:(100*m1+t1)/10;d}}\\times{{eval:(10*n1+s1)/10;d}}={{eval:((100*m1+t1)*(10*n1+s1))/100;d}}$."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m1": "7",
+				"n1": "5",
+				"s1": "2",
+				"t1": "27",
+				"m2": "2",
+				"n2": "5",
+				"s2": "2",
+				"t2": "28",
+				"m3": "3",
+				"n3": "8",
+				"s3": "2",
+				"t3": "24"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Résultat possible",
+			"variationIndex": 0,
+			"variables": {
+				"m1": "7",
+				"n1": "5",
+				"s1": "2",
+				"t1": "27",
+				"m2": "2",
+				"n2": "5",
+				"s2": "2",
+				"t2": "28",
+				"m3": "3",
+				"n3": "8",
+				"s3": "2",
+				"t3": "24"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est possible : $20\\times5=100$, et il en est proche."
+			}
+		},
+		{
+			"description": "Résultat possible",
+			"variationIndex": 0,
+			"variables": {
+				"m1": "7",
+				"n1": "5",
+				"s1": "2",
+				"t1": "27",
+				"m2": "2",
+				"n2": "5",
+				"s2": "2",
+				"t2": "28",
+				"m3": "3",
+				"n3": "8",
+				"s3": "2",
+				"t3": "24"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est possible : $30\\times8=240$, et il en est proche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m1": "7",
+				"n1": "5",
+				"s1": "2",
+				"t1": "27",
+				"m2": "2",
+				"n2": "5",
+				"s2": "2",
+				"t2": "28",
+				"m3": "3",
+				"n3": "8",
+				"s3": "2",
+				"t3": "24"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Résultat possible",
+			"variationIndex": 1,
+			"variables": {
+				"m1": "7",
+				"n1": "5",
+				"s1": "2",
+				"t1": "27",
+				"m2": "2",
+				"n2": "5",
+				"s2": "2",
+				"t2": "28",
+				"m3": "3",
+				"n3": "8",
+				"s3": "2",
+				"t3": "24"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est possible : $20\\times5=100$, et il en est proche."
+			}
+		},
+		{
+			"description": "Résultat possible",
+			"variationIndex": 1,
+			"variables": {
+				"m1": "7",
+				"n1": "5",
+				"s1": "2",
+				"t1": "27",
+				"m2": "2",
+				"n2": "5",
+				"s2": "2",
+				"t2": "28",
+				"m3": "3",
+				"n3": "8",
+				"s3": "2",
+				"t3": "24"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est possible : $30\\times8=240$, et il en est proche."
+			}
+		}
+	]
+}

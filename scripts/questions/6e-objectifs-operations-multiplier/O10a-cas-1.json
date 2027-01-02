@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-118"
+	},
+	"title": "Placer la virgule dans un produit : cas 1",
+	"description": "Aucun zéro à écrire, aucun zéro à la fin.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que ${{a}}\\times{{b}}={{if:a*b>=1000|{{eval:floor((a*b)/1000)}}\\,{{eval:floor(mod(a*b,1000)/100)}}{{eval:floor(mod(a*b,100)/10)}}{{eval:mod(a*b,10)}}|{{eval:a*b}}}}$.\n\n$${{eval:a/10^1;d}}\\times{{eval:b/10^1;d}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "12..49!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "12..39!m(10)"
+				}
+			],
+			"conditions": ["mod(a*b,10) != 0", "a*b >= 200"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/10^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/10;d}}",
+							"label": "Un seul nombre compté",
+							"message": "Tu n'as tenu compte que d'un seul des deux nombres : les deux sont plus petits."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Produit recopié",
+							"message": "Tu as recopié le produit des nombres entiers : les deux nombres sont plus petits, le produit aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a/10^1;d}}$ est $10$ fois plus petit que ${{a}}$, et ${{eval:b/10^1;d}}$ est $10$ fois plus petit que ${{b}}$.",
+					"Le produit est donc $100$ fois plus petit que ${{if:a*b>=1000|{{eval:floor((a*b)/1000)}}\\,{{eval:floor(mod(a*b,1000)/100)}}{{eval:floor(mod(a*b,100)/10)}}{{eval:mod(a*b,10)}}|{{eval:a*b}}}}$.",
+					"${{eval:a/10^1;d}}\\times{{eval:b/10^1;d}}={{eval:a*b/10^2;d}}$"
+				]
+			},
+			"hint": "Combien de fois ${{eval:a/10^1;d}}$ est-il plus petit que ${{a}}$ ? Et ${{eval:b/10^1;d}}$, que ${{b}}$ ?"
+		},
+		{
+			"statement": "On sait que ${{a}}\\times{{b}}={{if:a*b>=1000|{{eval:floor((a*b)/1000)}}\\,{{eval:floor(mod(a*b,1000)/100)}}{{eval:floor(mod(a*b,100)/10)}}{{eval:mod(a*b,10)}}|{{eval:a*b}}}}$.\n\n$${{eval:a/10^1;d}}\\times{{eval:b/10^2;d}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "102..149!m(10)"
+				},
+				{
+					"name": "b",
+					"expression": "12..39!m(10)"
+				}
+			],
+			"conditions": ["mod(a*b,10) != 0", "a*b >= 200"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/10^3;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/10;d}}",
+							"label": "Un seul nombre compté",
+							"message": "Tu n'as tenu compte que d'un seul des deux nombres : les deux sont plus petits."
+						},
+						{
+							"answer": "{{eval:a*b/100;d}}",
+							"label": "Un seul nombre compté",
+							"message": "Tu n'as tenu compte que d'un seul des deux nombres : les deux sont plus petits."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Produit recopié",
+							"message": "Tu as recopié le produit des nombres entiers : les deux nombres sont plus petits, le produit aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a/10^1;d}}$ est $10$ fois plus petit que ${{a}}$, et ${{eval:b/10^2;d}}$ est $100$ fois plus petit que ${{b}}$.",
+					"Le produit est donc $1\\,000$ fois plus petit que ${{if:a*b>=1000|{{eval:floor((a*b)/1000)}}\\,{{eval:floor(mod(a*b,1000)/100)}}{{eval:floor(mod(a*b,100)/10)}}{{eval:mod(a*b,10)}}|{{eval:a*b}}}}$.",
+					"${{eval:a/10^1;d}}\\times{{eval:b/10^2;d}}={{eval:a*b/10^3;d}}$"
+				]
+			},
+			"hint": "Combien de fois ${{eval:a/10^1;d}}$ est-il plus petit que ${{a}}$ ? Et ${{eval:b/10^2;d}}$, que ${{b}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "48",
+				"b": "38"
+			},
+			"answers": ["18.24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul nombre compté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "48",
+				"b": "38"
+			},
+			"answers": ["182.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as tenu compte que d'un seul des deux nombres : les deux sont plus petits."
+			}
+		},
+		{
+			"description": "Produit recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "48",
+				"b": "38"
+			},
+			"answers": ["1824"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le produit des nombres entiers : les deux nombres sont plus petits, le produit aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "138",
+				"b": "38"
+			},
+			"answers": ["5.244"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul nombre compté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "138",
+				"b": "38"
+			},
+			"answers": ["524.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as tenu compte que d'un seul des deux nombres : les deux sont plus petits."
+			}
+		},
+		{
+			"description": "Un seul nombre compté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "138",
+				"b": "38"
+			},
+			"answers": ["52.44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as tenu compte que d'un seul des deux nombres : les deux sont plus petits."
+			}
+		},
+		{
+			"description": "Produit recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "138",
+				"b": "38"
+			},
+			"answers": ["5244"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le produit des nombres entiers : les deux nombres sont plus petits, le produit aussi."
+			}
+		}
+	]
+}

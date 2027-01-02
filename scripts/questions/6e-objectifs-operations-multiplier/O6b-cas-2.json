@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-115"
+	},
+	"title": "Multiplier par 0,1, par 0,01 ou par 0,001 : cas 2",
+	"description": "Des zéros à écrire au début du résultat.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{eval:n/10;d}}\\times{{eval:1/10^k;d}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n/10)/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/10/10^(k-1);d}}",
+							"label": "Zéro oublié",
+							"message": "Il manque un zéro après la virgule : compte les rangs, ${{k}}$ vers la droite."
+						},
+						{
+							"answer": "{{eval:n/10/10^(k+1);d}}",
+							"label": "Zéro de trop",
+							"message": "Il y a un zéro de trop : compte les rangs, ${{k}}$ vers la droite."
+						},
+						{
+							"answer": "{{eval:(n/10)*10^k;d}}",
+							"label": "Multiplication par 10, 100 ou 1 000",
+							"message": "Ton résultat est plus grand que le nombre de départ : multiplier par ${{eval:1/10^k;d}}$, c'est diviser par ${{if:k==3|1\\,000|{{eval:10^k}}}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par ${{eval:1/10^k;d}}$, c'est diviser par ${{if:k==3|1\\,000|{{eval:10^k}}}}$.",
+					"Chaque chiffre glisse de ${{k}}$ rang{{if:k>1|s|}} vers la droite.",
+					"On écrit les zéros qui manquent entre la virgule et le premier chiffre.",
+					"${{eval:n/10;d}}\\times{{eval:1/10^k;d}}={{eval:(n/10)/10^k;d}}$"
+				]
+			},
+			"hint": "Multiplier par ${{eval:1/10^k;d}}$, c'est prendre un {{if:k==1|dixième|{{if:k==2|centième|millième}}}} du nombre."
+		},
+		{
+			"statement": "$${{n}}\\times{{eval:1/10^k;d}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..99!m(10)"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": ["n < 10^(k-1)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n)/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/10^(k-1);d}}",
+							"label": "Zéro oublié",
+							"message": "Il manque un zéro après la virgule : compte les rangs, ${{k}}$ vers la droite."
+						},
+						{
+							"answer": "{{eval:n/10^(k+1);d}}",
+							"label": "Zéro de trop",
+							"message": "Il y a un zéro de trop : compte les rangs, ${{k}}$ vers la droite."
+						},
+						{
+							"answer": "{{eval:(n)*10^k;d}}",
+							"label": "Multiplication par 10, 100 ou 1 000",
+							"message": "Ton résultat est plus grand que le nombre de départ : multiplier par ${{eval:1/10^k;d}}$, c'est diviser par ${{if:k==3|1\\,000|{{eval:10^k}}}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par ${{eval:1/10^k;d}}$, c'est diviser par ${{if:k==3|1\\,000|{{eval:10^k}}}}$.",
+					"Chaque chiffre glisse de ${{k}}$ rang{{if:k>1|s|}} vers la droite.",
+					"On écrit les zéros qui manquent entre la virgule et le premier chiffre.",
+					"${{n}}\\times{{eval:1/10^k;d}}={{eval:(n)/10^k;d}}$"
+				]
+			},
+			"hint": "Multiplier par ${{eval:1/10^k;d}}$, c'est prendre un {{if:k==1|dixième|{{if:k==2|centième|millième}}}} du nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "84",
+				"k": "2"
+			},
+			"answers": ["0.084"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "84",
+				"k": "2"
+			},
+			"answers": ["0.84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un zéro après la virgule : compte les rangs, $2$ vers la droite."
+			}
+		},
+		{
+			"description": "Zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"n": "84",
+				"k": "2"
+			},
+			"answers": ["0.0084"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un zéro de trop : compte les rangs, $2$ vers la droite."
+			}
+		},
+		{
+			"description": "Multiplication par 10, 100 ou 1 000",
+			"variationIndex": 0,
+			"variables": {
+				"n": "84",
+				"k": "2"
+			},
+			"answers": ["840"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est plus grand que le nombre de départ : multiplier par $0.01$, c'est diviser par $100$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "64",
+				"k": "3"
+			},
+			"answers": ["0.064"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "64",
+				"k": "3"
+			},
+			"answers": ["0.64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un zéro après la virgule : compte les rangs, $3$ vers la droite."
+			}
+		},
+		{
+			"description": "Zéro de trop",
+			"variationIndex": 1,
+			"variables": {
+				"n": "64",
+				"k": "3"
+			},
+			"answers": ["0.0064"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un zéro de trop : compte les rangs, $3$ vers la droite."
+			}
+		},
+		{
+			"description": "Multiplication par 10, 100 ou 1 000",
+			"variationIndex": 1,
+			"variables": {
+				"n": "64",
+				"k": "3"
+			},
+			"answers": ["64000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est plus grand que le nombre de départ : multiplier par $0.001$, c'est diviser par $1\\,000$."
+			}
+		}
+	]
+}

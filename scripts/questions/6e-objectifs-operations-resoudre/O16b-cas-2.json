@@ -1,0 +1,301 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-120"
+	},
+	"title": "Choisir l'opération qui résout un problème : cas 2",
+	"description": "Une addition, une soustraction ou une division.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un colis pèse ${{eval:p/10;d}}~\\unit{kg}$. On y ajoute un livre de ${{eval:q/10;d}}~\\unit{kg}$.\n\nPour trouver la masse du colis avec le livre, on calcule :\n\n```choix\nmelanger: non\n- ${{eval:p/10;d}}+{{eval:q/10;d}}$\n- ${{eval:p/10;d}}-{{eval:q/10;d}}$\n- ${{eval:p/10;d}}\\times{{eval:q/10;d}}$\n- ${{eval:p/10;d}}\\div{{eval:q/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..89!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "On ajoute un livre : le colis devient plus lourd."
+						},
+						{
+							"answer": "2",
+							"label": "Multiplication",
+							"message": "Multiplier deux masses n'a pas de sens."
+						},
+						{
+							"answer": "3",
+							"label": "Division",
+							"message": "On ne partage rien : on réunit deux masses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On réunit deux masses : on les ajoute.",
+					"On calcule ${{eval:p/10;d}}+{{eval:q/10;d}}$."
+				]
+			},
+			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
+		},
+		{
+			"statement": "Un bidon contient ${{eval:p/10;d}}~\\unit{L}$ d'eau. Malik en verse ${{eval:q/10;d}}~\\unit{L}$ dans un seau.\n\nPour trouver la quantité d'eau qui reste dans le bidon, on calcule :\n\n```choix\nmelanger: non\n- ${{eval:p/10;d}}+{{eval:q/10;d}}$\n- ${{eval:p/10;d}}-{{eval:q/10;d}}$\n- ${{eval:p/10;d}}\\times{{eval:q/10;d}}$\n- ${{eval:p/10;d}}\\div{{eval:q/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..89!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Addition",
+							"message": "On enlève de l'eau : il en reste moins."
+						},
+						{
+							"answer": "2",
+							"label": "Multiplication",
+							"message": "Multiplier deux quantités d'eau n'a pas de sens."
+						},
+						{
+							"answer": "3",
+							"label": "Division",
+							"message": "On ne partage pas l'eau en parts égales : on en enlève."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève une quantité d'eau : on soustrait.",
+					"On calcule ${{eval:p/10;d}}-{{eval:q/10;d}}$."
+				]
+			},
+			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
+		},
+		{
+			"statement": "${{q}}$ cahiers identiques coûtent ${{eval:(10*p*q)/100;d2}}~\\unit{€}$ en tout.\n\nPour trouver le prix d'un cahier, on calcule :\n\n```choix\nmelanger: non\n- ${{eval:(10*p*q)/100;d2}}+{{q}}$\n- ${{eval:(10*p*q)/100;d2}}-{{q}}$\n- ${{eval:(10*p*q)/100;d2}}\\times{{q}}$\n- ${{eval:(10*p*q)/100;d2}}\\div{{q}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "21..89!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Addition",
+							"message": "Ajouter un prix et un nombre de cahiers n'a pas de sens."
+						},
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "Soustraire un nombre de cahiers d'un prix n'a pas de sens."
+						},
+						{
+							"answer": "2",
+							"label": "Multiplication",
+							"message": "Multiplier donnerait un prix plus grand que le prix total."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage le prix total en ${{q}}$ parts égales : on divise.",
+					"On calcule ${{eval:(10*p*q)/100;d2}}\\div{{q}}$."
+				]
+			},
+			"hint": "Remplace les nombres décimaux par des nombres entiers simples : quelle opération ferais-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute un livre : le colis devient plus lourd."
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier deux masses n'a pas de sens."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne partage rien : on réunit deux masses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On enlève de l'eau : il en reste moins."
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier deux quantités d'eau n'a pas de sens."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 1,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne partage pas l'eau en parts égales : on en enlève."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter un prix et un nombre de cahiers n'a pas de sens."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustraire un nombre de cahiers d'un prix n'a pas de sens."
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"p": "31",
+				"q": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier donnerait un prix plus grand que le prix total."
+			}
+		}
+	]
+}

@@ -1,0 +1,153 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Préalgorithmique",
+		"point": "6-210"
+	},
+	"title": "Écrire un programme qui donne un résultat demandé : cas 1",
+	"description": "Un seul nombre et son résultat.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris un programme qui affiche ${{eval:n*a}}$ quand on choisit le nombre ${{n}}$.\n\n```calcul\nattendu: afficher nombre × {{a}}\nessais: {{n}}\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["n != a"],
+			"correction": {
+				"steps": [
+					"On cherche une opération qui transforme ${{n}}$ en ${{eval:n*a}}$.",
+					"Par exemple, ${{n}}\\times{{a}}={{eval:n*a}}$. Le programme affiche « nombre choisi $\\times{{a}}$ ».",
+					"D'autres programmes sont justes, s'ils utilisent le nombre choisi et affichent ce qui est demandé."
+				]
+			},
+			"hint": "Quelle opération transforme ${{n}}$ en ${{eval:n*a}}$ ?"
+		},
+		{
+			"statement": "Écris un programme qui affiche ${{r}}$ quand on choisit le nombre ${{n}}$.\n\n```calcul\nattendu: afficher nombre - {{a}}\nessais: {{n}}\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..30"
+				},
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "r",
+					"expression": "eval:n-a"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On cherche une opération qui transforme ${{n}}$ en ${{r}}$.",
+					"Par exemple, ${{n}}-{{a}}={{r}}$. Le programme affiche « nombre choisi $-{{a}}$ ».",
+					"D'autres programmes sont justes, s'ils utilisent le nombre choisi et affichent ce qui est demandé."
+				]
+			},
+			"hint": "Le résultat est-il plus grand ou plus petit que ${{n}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"a": "3"
+			},
+			"answers": ["afficher nombre × 3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste, par une addition",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"a": "3"
+			},
+			"answers": ["afficher nombre + 8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "résultat recopié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"a": "3"
+			},
+			"answers": ["afficher 12"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ajoute le résultat",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"a": "3"
+			},
+			"answers": ["afficher nombre + 12"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "rien d'affiché",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"a": "3"
+			},
+			"answers": ["mettre résultat à nombre × 3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"a": "6",
+				"r": "9"
+			},
+			"answers": ["afficher nombre - 6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "addition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"a": "6",
+				"r": "9"
+			},
+			"answers": ["afficher nombre + 6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
