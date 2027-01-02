@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 21 objectifs en 4 groupes validée le 2027-01-02. Étape 2 en cours.
-- **Prochaine action** : dès le groupe « Comparer, encadrer, arrondir » validé, étape 3, écrire les 34 modèles neufs.
-- **En attente de David** : la validation des paquets de « Comparer, encadrer, arrondir ».
+- **État** : étape 1 finie, liste de 21 objectifs en 4 groupes validée, paquets des 4 groupes validés le 2027-01-02.
+- **Prochaine action** : étape 3, écrire les 34 modèles neufs, un dossier par groupe (`scripts/questions/6-objectifs-nombres-decimaux-<groupe>/`).
+- **En attente de David** : rien.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
@@ -152,7 +152,7 @@ Huit modèles neufs. `5077e030` et `48a4d101` (poser la division) restent au cha
 
 Sept modèles neufs. Écarté : `df574c92` (axe vertical d'un diagramme, chapitre « Mesurer la chance »).
 
-### Comparer, encadrer, arrondir (proposés le 2027-01-02, pas encore validés)
+### Comparer, encadrer, arrondir (validés par David le 2027-01-02)
 
 15. Comparer deux nombres décimaux
     - M'entraîner : `a1b46489`, `6d2b7f6c` (étapes), `ef73bd99` (quel raisonnement), et les deux modèles neufs.
