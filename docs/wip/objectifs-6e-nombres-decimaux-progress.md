@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste et paquets validés ; les 34 modèles neufs sont mergés (PR #5004, 2027-01-02), pas encore en base.
-- **Prochaine action** : une fois les brouillons créés, commiter les `id`, générer la migration de rangement (test,
-  `security-auditor`, `db:migrate`), puis donner les adresses de relecture dans `/dev/modeles`.
-- **En attente de David** : lancer la création des 34 brouillons en prod (`create-questions.ts --publier`, quatre dossiers),
-  depuis le worktree ci-dessous.
+- **État** : liste et paquets validés ; les 34 modèles neufs sont créés en brouillon en prod (2027-01-02), `id` dans les
+  fichiers ; migration de rangement `20270102103103` écrite, rouge sans elle, verte avec.
+- **Prochaine action** : merger la PR de rangement, `db:migrate`, puis donner à David les adresses de relecture
+  (`/dev/modeles`) ; après sa relecture, simuler la publication et lui donner la commande.
+- **En attente de David** : rien avant la relecture.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.

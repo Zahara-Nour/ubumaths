@@ -1,0 +1,313 @@
+{
+	"migration": "supabase/migrations/20270102103103_questions_6_objectifs_nombres_decimaux_rangs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "97004306-5497-4032-bdc3-c1e7fc3740aa",
+			"title": "Donner le chiffre d'un rang : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-rangs/O1a-nombre-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "cfd20217-d966-4451-a36e-c4817e348d6c",
+			"title": "Donner le chiffre d'un rang : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-rangs/O1b-grand-nombre.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "070eff89-1bc9-45b0-8810-fa5d29cb0c1e",
+			"title": "Trouver le nombre de dizaines, de dixièmes… : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-rangs/O2a-dizaines-centaines-milliers.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "d4de12ee-3370-45b7-912a-9abf8c3da2a8",
+			"title": "Trouver le nombre de dizaines, de dixièmes… : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-rangs/O2b-dixiemes-centiemes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "dbd9107b-4fe7-4ce0-bcbd-ebd601886abe",
+			"title": "Passer d'une unité de numération à une autre : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-rangs/O3a-vers-plus-petite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-102"]
+		},
+		{
+			"id": "9568db45-0c03-49a1-9227-84057b3d8e48",
+			"title": "Passer d'une unité de numération à une autre : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-rangs/O3b-vers-plus-grande.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-102"]
+		},
+		{
+			"id": "9399e730-c0c6-4cbe-a2f4-d4d1a67c3a4a",
+			"title": "Changer le rang d'un chiffre : multiplier ou diviser",
+			"fichier": "6-objectifs-nombres-decimaux-rangs/O4a-multiplier-ou-diviser.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-102"]
+		},
+		{
+			"id": "a1717051-cb9a-42f8-82d9-c2ba531a0afc",
+			"title": "Recomposer un nombre décimal : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-rangs/O5a-rang-vide.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "8bf78f0d-f3b6-48d1-b07c-12bd77ea85a6",
+			"title": "Recomposer un nombre décimal : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-rangs/O5b-groupes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "82a6df4e-5d24-4e6b-a069-3942c7988606",
+			"title": "Écrire en chiffres un nombre décimal donné en lettres : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-ecritures/O6a-unites-et-centiemes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "278cb65f-ee3b-45ae-b8fc-07ff8e485a9f",
+			"title": "Écrire en chiffres un nombre décimal donné en lettres : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-ecritures/O6b-mille-virgule.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "89e7a675-33e9-45a1-bee5-b375b26a06af",
+			"title": "Grands nombres en chiffres et en lettres : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-ecritures/O7a-des-lettres-aux-chiffres.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "écritures",
+			"points": ["6-103"]
+		},
+		{
+			"id": "8ffe715b-03b8-4e10-9962-423f8af1aaa6",
+			"title": "Grands nombres en chiffres et en lettres : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-ecritures/O7b-des-chiffres-aux-lettres.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "écritures",
+			"points": ["6-103"]
+		},
+		{
+			"id": "23ff108f-b593-4c41-9aed-7494da5dc0cd",
+			"title": "Fraction décimale et écriture à virgule : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-ecritures/O8a-de-la-fraction-a-la-virgule.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "forme fractionnaire",
+			"points": ["6-106"]
+		},
+		{
+			"id": "88522d50-2365-4403-b2f2-12d69a052a20",
+			"title": "Fraction décimale et écriture à virgule : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-ecritures/O8b-de-la-virgule-a-la-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "forme fractionnaire",
+			"points": ["6-106"]
+		},
+		{
+			"id": "b2c9038d-8fa1-41e4-a1ea-bc6e719054ac",
+			"title": "Fraction décimale et écriture à virgule : cas 3",
+			"fichier": "6-objectifs-nombres-decimaux-ecritures/O8c-somme-de-fractions.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "forme fractionnaire",
+			"points": ["6-106"]
+		},
+		{
+			"id": "6c18c93d-90ef-4c59-b328-19f4494762f3",
+			"title": "Cocher les nombres décimaux",
+			"fichier": "6-objectifs-nombres-decimaux-ecritures/O9a-cocher-les-decimaux.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": null,
+			"points": ["6-104"]
+		},
+		{
+			"id": "250f4130-0d83-462b-9bdf-418938758f85",
+			"title": "Ce que vaut un petit intervalle : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-droite/O11a-partage-en-dix.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-108"]
+		},
+		{
+			"id": "8d5bb181-9cf2-4578-9d82-fb465c0515c2",
+			"title": "Ce que vaut un petit intervalle : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-droite/O11b-autre-partage.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-108"]
+		},
+		{
+			"id": "b9b8858b-db79-41f1-b888-237acc057631",
+			"title": "Lire l'abscisse d'un point : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-droite/O12a-partage-en-dix.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-108"]
+		},
+		{
+			"id": "dd511421-b79f-42bb-aac4-15b56f0677ff",
+			"title": "Lire l'abscisse d'un point : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-droite/O12b-autre-partage.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-108"]
+		},
+		{
+			"id": "b0921164-ae12-448c-b720-4c8d5678defa",
+			"title": "Lire une abscisse sur une demi-droite agrandie deux fois",
+			"fichier": "6-objectifs-nombres-decimaux-droite/O13a-deux-agrandissements.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-108"]
+		},
+		{
+			"id": "9044a4b3-0fd0-4ea4-8f09-57fb3a8e6f8f",
+			"title": "Placer un point sur une demi-droite graduée : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-droite/O14a-partage-en-dix.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-107"]
+		},
+		{
+			"id": "b9ca8274-1639-4243-a953-3b9100e3ebb1",
+			"title": "Placer un point sur une demi-droite graduée : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-droite/O14b-autre-partage.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-107"]
+		},
+		{
+			"id": "84c09fe2-aebe-4462-a9a5-123bed5b8460",
+			"title": "Comparer deux nombres décimaux : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-comparer/O15a-nombres-de-longueurs-differentes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "ordre",
+			"points": ["6-109"]
+		},
+		{
+			"id": "da8e1068-2625-46ce-b150-e65563f2fca6",
+			"title": "Comparer deux nombres décimaux : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-comparer/O15b-avec-des-zeros.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "ordre",
+			"points": ["6-109"]
+		},
+		{
+			"id": "ab22dffa-dd61-45a4-9722-a6d35b7f6f1c",
+			"title": "Comparer pour répondre à un problème : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-comparer/O17a-le-plus-grand-ou-le-plus-petit.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "ordre",
+			"points": ["6-109"]
+		},
+		{
+			"id": "1bcd20bd-2726-4700-b860-f83bf3f7b3b3",
+			"title": "Comparer pour répondre à un problème : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-comparer/O17b-classer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "ordre",
+			"points": ["6-109"]
+		},
+		{
+			"id": "57ea4876-12b1-4916-8d0a-21a378835533",
+			"title": "Encadrer un nombre décimal au rang demandé : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-comparer/O18a-sans-retenue.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "encadrement",
+			"points": ["6-113"]
+		},
+		{
+			"id": "78d95e80-7882-4852-9731-21016b03641c",
+			"title": "Encadrer un nombre décimal au rang demandé : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-comparer/O18b-avec-un-neuf.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "encadrement",
+			"points": ["6-113"]
+		},
+		{
+			"id": "e9d4fc38-dc3c-4414-9144-237ca9b5a653",
+			"title": "Arrondir au rang demandé : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-comparer/O20a-unite-dixieme-centieme.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["6-111"]
+		},
+		{
+			"id": "e1cc7a02-fca0-49a9-9278-89f5a349f814",
+			"title": "Arrondir au rang demandé : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-comparer/O20b-avec-un-neuf.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["6-111"]
+		},
+		{
+			"id": "617debe0-18ce-442f-b178-31a44ad93630",
+			"title": "Retrouver un nombre à partir de son arrondi : cas 1",
+			"fichier": "6-objectifs-nombres-decimaux-comparer/O21a-cocher-les-nombres.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["6-111"]
+		},
+		{
+			"id": "40cdff75-f2c1-4eb2-885c-73f24b829019",
+			"title": "Retrouver un nombre à partir de son arrondi : cas 2",
+			"fichier": "6-objectifs-nombres-decimaux-comparer/O21b-ecrire-un-nombre.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["6-111"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
