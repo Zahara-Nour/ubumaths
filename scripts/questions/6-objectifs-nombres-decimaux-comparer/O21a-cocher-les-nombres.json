@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-111"
+	},
+	"title": "Retrouver un nombre à partir de son arrondi : cas 1",
+	"description": "Cocher les nombres qui ont l'arrondi donné.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Parmi ces nombres, lesquels ont pour arrondi au dixième ${{u}}{,}{{a}}$ ?\n\n```choix\nplusieurs: oui\n- ${{eval:u+a/10+b/100;d}}$\n- ${{eval:u+(a-1)/10+c/100;d}}$\n- ${{eval:u+a/10+f/100;d}}$\n- ${{eval:u+(a-1)/10+g/100;d}}$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..28"
+				},
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "5..9"
+				},
+				{
+					"name": "f",
+					"expression": "5..9"
+				},
+				{
+					"name": "g",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre coupé",
+							"message": "Ce nombre commence bien, mais son arrondi est la valeur du dessus."
+						},
+						{
+							"answer": "3",
+							"label": "Trop petit",
+							"message": "Ce nombre est trop petit : son arrondi est la valeur du dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres qui ont cet arrondi vont de ${{eval:u+a/10-5/100;d}}$ compris à ${{eval:u+a/10+5/100;d}}$ non compris.",
+					"Ce sont ${{eval:u+a/10+b/100;d}}$ et ${{eval:u+(a-1)/10+c/100;d}}$."
+				]
+			},
+			"hint": "Entre quels nombres se trouvent tous ceux qui donnent cet arrondi ? Il y en a aussi en dessous."
+		},
+		{
+			"statement": "Parmi ces nombres, lesquels ont pour arrondi à l'unité ${{u}}$ ?\n\n```choix\nplusieurs: oui\n- ${{eval:u+b/10;d}}$\n- ${{eval:u-1+c/10;d}}$\n- ${{eval:u+f/10;d}}$\n- ${{eval:u-1+g/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..28"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "5..9"
+				},
+				{
+					"name": "f",
+					"expression": "5..9"
+				},
+				{
+					"name": "g",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["u > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre coupé",
+							"message": "Ce nombre commence bien, mais son arrondi est la valeur du dessus."
+						},
+						{
+							"answer": "3",
+							"label": "Trop petit",
+							"message": "Ce nombre est trop petit : son arrondi est la valeur du dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres qui ont cet arrondi vont de ${{eval:u-5/10;d}}$ compris à ${{eval:u+5/10;d}}$ non compris.",
+					"Ce sont ${{eval:u+b/10;d}}$ et ${{eval:u-1+c/10;d}}$."
+				]
+			},
+			"hint": "Entre quels nombres se trouvent tous ceux qui donnent cet arrondi ? Il y en a aussi en dessous."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5",
+				"b": "2",
+				"c": "7",
+				"f": "8",
+				"g": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre coupé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5",
+				"b": "2",
+				"c": "7",
+				"f": "8",
+				"g": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre commence bien, mais son arrondi est la valeur du dessus."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5",
+				"b": "2",
+				"c": "7",
+				"f": "8",
+				"g": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est trop petit : son arrondi est la valeur du dessous."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7",
+				"b": "2",
+				"c": "6",
+				"f": "8",
+				"g": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre coupé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7",
+				"b": "2",
+				"c": "6",
+				"f": "8",
+				"g": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre commence bien, mais son arrondi est la valeur du dessus."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7",
+				"b": "2",
+				"c": "6",
+				"f": "8",
+				"g": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est trop petit : son arrondi est la valeur du dessous."
+			}
+		}
+	]
+}
