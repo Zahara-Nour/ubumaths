@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 18 objectifs validée par David le 2027-01-02. Aucun modèle écrit.
-- **Prochaine action** : après la validation du groupe 3, étape 3, écrire les modèles, un dossier par groupe.
-- **En attente de David** : la validation des paquets du groupe 3 (groupes 1 et 2 validés).
+- **État** : étapes 1 et 2 finies : 18 objectifs et leurs paquets validés par David le 2027-01-02. Aucun modèle écrit.
+- **Prochaine action** : étape 3, écrire les 39 modèles, un dossier par groupe.
+- **En attente de David** : rien.
 - **Pièges** : modèle de chapitre en brouillon, lié à aucune classe.
 - **Worktree** : `ubumaths-wt-objectifs-6e-cercle`, branche `feat/objectifs-6e-cercle`.
 
@@ -130,7 +130,7 @@ Pas pris : `4ad75841` (milieu au compas, avec la médiatrice : autre chapitre), 
 
 `2e15c33a` (tracer un cercle de rayon donné) est de CM1-CM2 et sert à la Préparation : pas pris, O9a demande une ouverture au millimètre.
 
-**Utiliser un cercle ou un disque pour résoudre un problème de distances : proposé le 2027-01-02, non validé.** 13 modèles à créer.
+**Utiliser un cercle ou un disque pour résoudre un problème de distances : validé par David le 2027-01-02.** 13 modèles à créer.
 
 13. Dire si un point est sur un cercle, à l'intérieur ou à l'extérieur, d'après sa distance au centre
     - M'entraîner : `48524505`, O13a, O13b.
