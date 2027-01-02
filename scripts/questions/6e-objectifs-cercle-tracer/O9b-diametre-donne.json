@@ -1,0 +1,97 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Tracer un cercle dont on connaît le centre et le rayon ou le diamètre : cas 2",
+	"description": "Le diamètre est donné ; piège : ouvrir le compas du diamètre.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trace le cercle de centre $O$ et de **diamètre** ${{d}}~\\unit{cm}$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\noutils: regle, compas\nverifier: cercle c = cercle(O, rayon={{eval:d/2;d}} cm)\n---\nO = point(7, 7)\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5|7|9|11"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre : ${{d}}\\div2={{eval:d/2;d}}~\\unit{cm}$",
+					"On pose le zéro de la règle graduée sur $O$, on pique le compas en $O$ et on l'ouvre jusqu'à ${{eval:d/2;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "De combien faut-il ouvrir le compas : du rayon ou du diamètre ?"
+		},
+		{
+			"statement": "Trace le cercle de centre $O$ et de **diamètre** ${{eval:(2*h)/10;d}}~\\unit{cm}$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\noutils: regle, compas\nverifier: cercle c = cercle(O, rayon={{eval:h/10;d}} cm)\n---\nO = point(7, 7)\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "26..54"
+				}
+			],
+			"conditions": ["mod(h,5) != 0"],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre : ${{eval:2*h/10;d}}\\div2={{eval:(h)/10;d}}~\\unit{cm}$",
+					"On pose le zéro de la règle graduée sur $O$, on pique le compas en $O$ et on l'ouvre jusqu'à ${{eval:(h)/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "De combien faut-il ouvrir le compas : du rayon ou du diamètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;10.5;7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : compas ouvert du diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;14;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "32"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;10.2;7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : compas ouvert du diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"h": "32"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;13.4;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

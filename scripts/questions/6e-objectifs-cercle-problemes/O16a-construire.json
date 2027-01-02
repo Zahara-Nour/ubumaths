@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-164"
+	},
+	"title": "Trouver les points situés à des distances données de deux points : cas 1",
+	"description": "L'élève construit un point au compas.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Construis un point $C$ situé à ${{a}}~\\unit{cm}$ de $A$ **et** à ${{b}}~\\unit{cm}$ de $B$, puis trace les segments $[AC]$ et $[BC]$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 13\nverifier: triangle ABC : AC = {{a}} cm ; BC = {{b}} cm\n---\nA = point(3.5, 6, etiquette=\"gauche\")\nB = point(A, longueur=7, angle=0, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..5"
+				}
+			],
+			"conditions": ["a != b", "a+b >= 9"],
+			"correction": {
+				"steps": [
+					"Les points situés à ${{a}}~\\unit{cm}$ de $A$ forment un cercle de centre $A$.",
+					"Les points situés à ${{b}}~\\unit{cm}$ de $B$ forment un cercle de centre $B$.",
+					"Le point $C$ est à l'endroit où les deux cercles se coupent : il y a deux positions possibles."
+				]
+			},
+			"hint": "Où sont tous les points situés à la bonne distance de $A$ ? Et ceux situés à la bonne distance de $B$ ?"
+		},
+		{
+			"statement": "Construis un point $C$ situé à ${{a}}~\\unit{cm}$ de $A$ **et** à ${{b}}~\\unit{cm}$ de $B$, puis trace les segments $[AC]$ et $[BC]$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 13\nverifier: triangle ABC : AC = {{a}} cm ; BC = {{b}} cm\n---\nA = point(4, 5, etiquette=\"gauche\")\nB = point(A, longueur=6, angle=20, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..5"
+				}
+			],
+			"conditions": ["a != b", "a+b >= 9"],
+			"correction": {
+				"steps": [
+					"Les points situés à ${{a}}~\\unit{cm}$ de $A$ forment un cercle de centre $A$.",
+					"Les points situés à ${{b}}~\\unit{cm}$ de $B$ forment un cercle de centre $B$.",
+					"Le point $C$ est à l'endroit où les deux cercles se coupent : il y a deux positions possibles."
+				]
+			},
+			"hint": "Où sont tous les points situés à la bonne distance de $A$ ? Et ceux situés à la bonne distance de $B$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4"
+			},
+			"answers": [
+				"regle(3.5;6.0;10.5;6.0;1)|cercle(3.5;6.0;8.5;6.0)|regle(10.5;6.0;3.5;6.0;1)|cercle(10.5;6.0;6.5;6.000000000000001)|segment(3.5;6.0;7.642857142857143;8.79941684889506)|segment(10.5;6.0;7.642857142857143;8.79941684889506)"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : distances échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4"
+			},
+			"answers": [
+				"regle(3.5;6.0;10.5;6.0;1)|cercle(3.5;6.0;7.5;6.0)|regle(10.5;6.0;3.5;6.0;1)|cercle(10.5;6.0;5.5;6.000000000000001)|segment(3.5;6.0;6.357142857142858;8.79941684889506)|segment(10.5;6.0;6.357142857142858;8.79941684889506)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point placé à l'œil",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4"
+			},
+			"answers": [
+				"segment(3.5;6.0;7.642857142857143;8.79941684889506)|segment(10.5;6.0;7.642857142857143;8.79941684889506)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "4"
+			},
+			"answers": [
+				"regle(4.0;5.0;9.63815572471545;7.052120859954012;1)|cercle(4.0;5.0;8.698463103929543;6.710100716628343)|regle(9.63815572471545;7.052120859954012;4.0;5.0;1)|cercle(9.63815572471545;7.052120859954012;5.879385241571816;5.684040286651338)|segment(4.0;5.0;6.3927220246791725;9.390316766773806)|segment(9.63815572471545;7.052120859954012;6.3927220246791725;9.390316766773806)"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : distances échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "4"
+			},
+			"answers": [
+				"regle(4.0;5.0;9.63815572471545;7.052120859954012;1)|cercle(4.0;5.0;7.758770483143634;6.368080573302675)|regle(9.63815572471545;7.052120859954012;4.0;5.0;1)|cercle(9.63815572471545;7.052120859954012;4.939692620785907;5.342020143325669)|segment(4.0;5.0;4.98318309350031;8.877286551785302)|segment(9.63815572471545;7.052120859954012;4.98318309350031;8.877286551785302)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point placé à l'œil",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "4"
+			},
+			"answers": [
+				"segment(4.0;5.0;6.3927220246791725;9.390316766773806)|segment(9.63815572471545;7.052120859954012;6.3927220246791725;9.390316766773806)"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

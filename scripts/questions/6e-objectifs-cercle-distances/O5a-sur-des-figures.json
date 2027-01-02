@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Dire si un point est le milieu d'un segment : cas 1",
+	"description": "Quatre figures codées ou cotées : pièges, point hors du segment et longueurs différentes.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```figure\nfenetre: 0 ; 12 ; 0 ; 13.6\ndescription: Quatre figures numérotées : un segment AB et un point I, avec des codages ou des longueurs.\n---\ntexte(1, 12.200000000000001, \"Figure 1\")\nA1 = point(3, 11.3, etiquette=\"aucune\")\nB1 = point(10, 11.3, etiquette=\"aucune\")\nI1 = point(6.5, 11.3, etiquette=\"aucune\")\ntexte(2.6, 11.200000000000001, \"A\")\ntexte(10.4, 11.200000000000001, \"B\")\ntexte(6.5, 11.850000000000001, \"I\")\nsegment(A1, B1)\nmarque_segment(A1, I1)\nmarque_segment(I1, B1)\ntexte(1, 8.9, \"Figure 2\")\nA2 = point(3, 8.0, etiquette=\"aucune\")\nB2 = point(10, 8.0, etiquette=\"aucune\")\nI2 = point(6.5, 9.3, etiquette=\"aucune\")\ntexte(2.6, 7.9, \"A\")\ntexte(10.4, 7.9, \"B\")\ntexte(6.5, 9.850000000000001, \"I\")\nsegment(A2, B2)\nsegment(A2, I2)\nsegment(I2, B2)\nmarque_segment(A2, I2)\nmarque_segment(I2, B2)\ntexte(1, 5.600000000000001, \"Figure 3\")\nA3 = point(3, 4.700000000000001, etiquette=\"aucune\")\nB3 = point(10, 4.700000000000001, etiquette=\"aucune\")\nI3 = point(6.1, 4.700000000000001, etiquette=\"aucune\")\ntexte(2.6, 4.600000000000001, \"A\")\ntexte(10.4, 4.600000000000001, \"B\")\ntexte(6.1, 5.250000000000001, \"I\")\nsegment(A3, B3)\ntexte(4.55, 4.050000000000001, \"{{eval:m/10;d}} cm\")\ntexte(8.05, 4.050000000000001, \"{{eval:(m+4)/10;d}} cm\")\ntexte(1, 2.300000000000002, \"Figure 4\")\nA4 = point(3, 1.4000000000000021, etiquette=\"aucune\")\nB4 = point(10, 1.4000000000000021, etiquette=\"aucune\")\nI4 = point(6.5, 1.4000000000000021, etiquette=\"aucune\")\ntexte(2.6, 1.300000000000002, \"A\")\ntexte(10.4, 1.300000000000002, \"B\")\ntexte(6.5, 1.9500000000000022, \"I\")\nsegment(A4, B4)\ntexte(4.75, 0.7500000000000021, \"{{eval:m/10;d}} cm\")\ntexte(8.25, 0.7500000000000021, \"{{eval:m/10;d}} cm\")\n```\n\nCoche **toutes** les figures où $I$ est le milieu du segment $[AB]$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Figure 1\n- Figure 2\n- Figure 3\n- Figure 4\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "26..39"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Hors du segment",
+							"message": "Dans une de tes figures, $I$ est à égale distance de $A$ et de $B$, mais il n'est pas sur le segment."
+						},
+						{
+							"answer": "2",
+							"label": "Longueurs différentes",
+							"message": "Dans une de tes figures, $I$ n'est pas à la même distance de $A$ et de $B$ : lis les longueurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est le milieu de $[AB]$ quand il est **sur** le segment **et** à la même distance de $A$ et de $B$.",
+					"Les deux conditions sont vraies pour la figure 1 et la figure 4 seulement."
+				]
+			},
+			"hint": "Pour chaque figure, vérifie deux choses : $I$ est-il sur le segment ? Les deux longueurs sont-elles égales ?"
+		},
+		{
+			"statement": "```figure\nfenetre: 0 ; 12 ; 0 ; 13.6\ndescription: Quatre figures numérotées : un segment AB et un point I, avec des codages ou des longueurs.\n---\ntexte(1, 12.200000000000001, \"Figure 1\")\nA1 = point(3, 11.3, etiquette=\"aucune\")\nB1 = point(10, 11.3, etiquette=\"aucune\")\nI1 = point(6.1, 11.3, etiquette=\"aucune\")\ntexte(2.6, 11.200000000000001, \"A\")\ntexte(10.4, 11.200000000000001, \"B\")\ntexte(6.1, 11.850000000000001, \"I\")\nsegment(A1, B1)\ntexte(4.55, 10.65, \"{{eval:m/10;d}} cm\")\ntexte(8.05, 10.65, \"{{eval:(m+4)/10;d}} cm\")\ntexte(1, 8.9, \"Figure 2\")\nA2 = point(3, 8.0, etiquette=\"aucune\")\nB2 = point(10, 8.0, etiquette=\"aucune\")\nI2 = point(6.5, 8.0, etiquette=\"aucune\")\ntexte(2.6, 7.9, \"A\")\ntexte(10.4, 7.9, \"B\")\ntexte(6.5, 8.55, \"I\")\nsegment(A2, B2)\ntexte(4.75, 7.35, \"{{eval:m/10;d}} cm\")\ntexte(8.25, 7.35, \"{{eval:m/10;d}} cm\")\ntexte(1, 5.600000000000001, \"Figure 3\")\nA3 = point(3, 4.700000000000001, etiquette=\"aucune\")\nB3 = point(10, 4.700000000000001, etiquette=\"aucune\")\nI3 = point(6.5, 4.700000000000001, etiquette=\"aucune\")\ntexte(2.6, 4.600000000000001, \"A\")\ntexte(10.4, 4.600000000000001, \"B\")\ntexte(6.5, 5.250000000000001, \"I\")\nsegment(A3, B3)\nmarque_segment(A3, I3)\nmarque_segment(I3, B3)\ntexte(1, 2.300000000000002, \"Figure 4\")\nA4 = point(3, 1.4000000000000021, etiquette=\"aucune\")\nB4 = point(10, 1.4000000000000021, etiquette=\"aucune\")\nI4 = point(6.5, 2.700000000000002, etiquette=\"aucune\")\ntexte(2.6, 1.300000000000002, \"A\")\ntexte(10.4, 1.300000000000002, \"B\")\ntexte(6.5, 3.2500000000000018, \"I\")\nsegment(A4, B4)\nsegment(A4, I4)\nsegment(I4, B4)\nmarque_segment(A4, I4)\nmarque_segment(I4, B4)\n```\n\nCoche **toutes** les figures où $I$ est le milieu du segment $[AB]$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Figure 1\n- Figure 2\n- Figure 3\n- Figure 4\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "26..39"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Longueurs différentes",
+							"message": "Dans une de tes figures, $I$ n'est pas à la même distance de $A$ et de $B$ : lis les longueurs."
+						},
+						{
+							"answer": "3",
+							"label": "Hors du segment",
+							"message": "Dans une de tes figures, $I$ est à égale distance de $A$ et de $B$, mais il n'est pas sur le segment."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est le milieu de $[AB]$ quand il est **sur** le segment **et** à la même distance de $A$ et de $B$.",
+					"Les deux conditions sont vraies pour la figure 2 et la figure 3 seulement."
+				]
+			},
+			"hint": "Pour chaque figure, vérifie deux choses : $I$ est-il sur le segment ? Les deux longueurs sont-elles égales ?"
+		},
+		{
+			"statement": "```figure\nfenetre: 0 ; 12 ; 0 ; 13.6\ndescription: Quatre figures numérotées : un segment AB et un point I, avec des codages ou des longueurs.\n---\ntexte(1, 12.200000000000001, \"Figure 1\")\nA1 = point(3, 11.3, etiquette=\"aucune\")\nB1 = point(10, 11.3, etiquette=\"aucune\")\nI1 = point(6.5, 12.600000000000001, etiquette=\"aucune\")\ntexte(2.6, 11.200000000000001, \"A\")\ntexte(10.4, 11.200000000000001, \"B\")\ntexte(6.5, 13.150000000000002, \"I\")\nsegment(A1, B1)\nsegment(A1, I1)\nsegment(I1, B1)\nmarque_segment(A1, I1)\nmarque_segment(I1, B1)\ntexte(1, 8.9, \"Figure 2\")\nA2 = point(3, 8.0, etiquette=\"aucune\")\nB2 = point(10, 8.0, etiquette=\"aucune\")\nI2 = point(6.5, 8.0, etiquette=\"aucune\")\ntexte(2.6, 7.9, \"A\")\ntexte(10.4, 7.9, \"B\")\ntexte(6.5, 8.55, \"I\")\nsegment(A2, B2)\nmarque_segment(A2, I2)\nmarque_segment(I2, B2)\ntexte(1, 5.600000000000001, \"Figure 3\")\nA3 = point(3, 4.700000000000001, etiquette=\"aucune\")\nB3 = point(10, 4.700000000000001, etiquette=\"aucune\")\nI3 = point(6.5, 4.700000000000001, etiquette=\"aucune\")\ntexte(2.6, 4.600000000000001, \"A\")\ntexte(10.4, 4.600000000000001, \"B\")\ntexte(6.5, 5.250000000000001, \"I\")\nsegment(A3, B3)\ntexte(4.75, 4.050000000000001, \"{{eval:m/10;d}} cm\")\ntexte(8.25, 4.050000000000001, \"{{eval:m/10;d}} cm\")\ntexte(1, 2.300000000000002, \"Figure 4\")\nA4 = point(3, 1.4000000000000021, etiquette=\"aucune\")\nB4 = point(10, 1.4000000000000021, etiquette=\"aucune\")\nI4 = point(6.1, 1.4000000000000021, etiquette=\"aucune\")\ntexte(2.6, 1.300000000000002, \"A\")\ntexte(10.4, 1.300000000000002, \"B\")\ntexte(6.1, 1.9500000000000022, \"I\")\nsegment(A4, B4)\ntexte(4.55, 0.7500000000000021, \"{{eval:m/10;d}} cm\")\ntexte(8.05, 0.7500000000000021, \"{{eval:(m+4)/10;d}} cm\")\n```\n\nCoche **toutes** les figures où $I$ est le milieu du segment $[AB]$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Figure 1\n- Figure 2\n- Figure 3\n- Figure 4\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "26..39"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Hors du segment",
+							"message": "Dans une de tes figures, $I$ est à égale distance de $A$ et de $B$, mais il n'est pas sur le segment."
+						},
+						{
+							"answer": "3",
+							"label": "Longueurs différentes",
+							"message": "Dans une de tes figures, $I$ n'est pas à la même distance de $A$ et de $B$ : lis les longueurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est le milieu de $[AB]$ quand il est **sur** le segment **et** à la même distance de $A$ et de $B$.",
+					"Les deux conditions sont vraies pour la figure 2 et la figure 3 seulement."
+				]
+			},
+			"hint": "Pour chaque figure, vérifie deux choses : $I$ est-il sur le segment ? Les deux longueurs sont-elles égales ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "32"
+			},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors du segment",
+			"variationIndex": 0,
+			"variables": {
+				"m": "32"
+			},
+			"answers": ["0;3;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une de tes figures, $I$ est à égale distance de $A$ et de $B$, mais il n'est pas sur le segment."
+			}
+		},
+		{
+			"description": "Longueurs différentes",
+			"variationIndex": 0,
+			"variables": {
+				"m": "32"
+			},
+			"answers": ["0;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une de tes figures, $I$ n'est pas à la même distance de $A$ et de $B$ : lis les longueurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "32"
+			},
+			"answers": ["1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs différentes",
+			"variationIndex": 1,
+			"variables": {
+				"m": "32"
+			},
+			"answers": ["1;2;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une de tes figures, $I$ n'est pas à la même distance de $A$ et de $B$ : lis les longueurs."
+			}
+		},
+		{
+			"description": "Hors du segment",
+			"variationIndex": 1,
+			"variables": {
+				"m": "32"
+			},
+			"answers": ["1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une de tes figures, $I$ est à égale distance de $A$ et de $B$, mais il n'est pas sur le segment."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "32"
+			},
+			"answers": ["1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors du segment",
+			"variationIndex": 2,
+			"variables": {
+				"m": "32"
+			},
+			"answers": ["1;2;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une de tes figures, $I$ est à égale distance de $A$ et de $B$, mais il n'est pas sur le segment."
+			}
+		},
+		{
+			"description": "Longueurs différentes",
+			"variationIndex": 2,
+			"variables": {
+				"m": "32"
+			},
+			"answers": ["1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une de tes figures, $I$ n'est pas à la même distance de $A$ et de $B$ : lis les longueurs."
+			}
+		}
+	]
+}

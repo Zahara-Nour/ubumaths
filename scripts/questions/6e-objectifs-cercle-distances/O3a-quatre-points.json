@@ -1,0 +1,331 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-160"
+	},
+	"title": "Dire si un point est sur un segment quand on connaît trois longueurs : cas 1",
+	"description": "Distances de quatre points aux deux extrémités.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que $AB={{n}}~\\unit{cm}$. On connaît aussi les distances de quatre points à $A$ et à $B$.\n\n- $AC={{eval:a}}~\\unit{cm}$ et $CB={{eval:n-a}}~\\unit{cm}$\n- $AD={{eval:n+c}}~\\unit{cm}$ et $DB={{eval:c}}~\\unit{cm}$\n- $AE={{eval:g}}~\\unit{cm}$ et $EB={{eval:n-g+f}}~\\unit{cm}$\n- $AF={{eval:b}}~\\unit{cm}$ et $FB={{eval:n-b}}~\\unit{cm}$\n\nCoche **tous** les points du segment $[AB]$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $C$\n- $D$\n- $E$\n- $F$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "9..13"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "g",
+					"expression": "3..7"
+				},
+				{
+					"name": "f",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Aligné, mais hors du segment",
+							"message": "Un de tes points est plus loin de $A$ que $B$ : il ne peut pas être entre $A$ et $B$."
+						},
+						{
+							"answer": "2",
+							"label": "Somme trop grande",
+							"message": "Pour un de tes points, la somme des deux distances dépasse $AB$ : il n'est pas sur le segment."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un point est sur $[AB]$ quand ses distances à $A$ et à $B$ ont pour somme $AB$.",
+					"C'est le cas de $C$ et $F$ : ${{eval:a}}+{{eval:n-a}}={{n}}$ et ${{eval:b}}+{{eval:n-b}}={{n}}$"
+				]
+			},
+			"hint": "Pour chaque point, ajoute ses deux distances. Quand le point est sur le segment, que vaut cette somme ?"
+		},
+		{
+			"statement": "On sait que $AB={{n}}~\\unit{cm}$. On connaît aussi les distances de quatre points à $A$ et à $B$.\n\n- $AC={{eval:n+c}}~\\unit{cm}$ et $CB={{eval:c}}~\\unit{cm}$\n- $AD={{eval:a}}~\\unit{cm}$ et $DB={{eval:n-a}}~\\unit{cm}$\n- $AE={{eval:b}}~\\unit{cm}$ et $EB={{eval:n-b}}~\\unit{cm}$\n- $AF={{eval:g}}~\\unit{cm}$ et $FB={{eval:n-g+f}}~\\unit{cm}$\n\nCoche **tous** les points du segment $[AB]$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $C$\n- $D$\n- $E$\n- $F$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "9..13"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "g",
+					"expression": "3..7"
+				},
+				{
+					"name": "f",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aligné, mais hors du segment",
+							"message": "Un de tes points est plus loin de $A$ que $B$ : il ne peut pas être entre $A$ et $B$."
+						},
+						{
+							"answer": "3",
+							"label": "Somme trop grande",
+							"message": "Pour un de tes points, la somme des deux distances dépasse $AB$ : il n'est pas sur le segment."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un point est sur $[AB]$ quand ses distances à $A$ et à $B$ ont pour somme $AB$.",
+					"C'est le cas de $D$ et $E$ : ${{eval:a}}+{{eval:n-a}}={{n}}$ et ${{eval:b}}+{{eval:n-b}}={{n}}$"
+				]
+			},
+			"hint": "Pour chaque point, ajoute ses deux distances. Quand le point est sur le segment, que vaut cette somme ?"
+		},
+		{
+			"statement": "On sait que $AB={{n}}~\\unit{cm}$. On connaît aussi les distances de quatre points à $A$ et à $B$.\n\n- $AC={{eval:g}}~\\unit{cm}$ et $CB={{eval:n-g+f}}~\\unit{cm}$\n- $AD={{eval:b}}~\\unit{cm}$ et $DB={{eval:n-b}}~\\unit{cm}$\n- $AE={{eval:n+c}}~\\unit{cm}$ et $EB={{eval:c}}~\\unit{cm}$\n- $AF={{eval:a}}~\\unit{cm}$ et $FB={{eval:n-a}}~\\unit{cm}$\n\nCoche **tous** les points du segment $[AB]$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $C$\n- $D$\n- $E$\n- $F$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "9..13"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "g",
+					"expression": "3..7"
+				},
+				{
+					"name": "f",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "1;3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Somme trop grande",
+							"message": "Pour un de tes points, la somme des deux distances dépasse $AB$ : il n'est pas sur le segment."
+						},
+						{
+							"answer": "2",
+							"label": "Aligné, mais hors du segment",
+							"message": "Un de tes points est plus loin de $A$ que $B$ : il ne peut pas être entre $A$ et $B$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un point est sur $[AB]$ quand ses distances à $A$ et à $B$ ont pour somme $AB$.",
+					"C'est le cas de $D$ et $F$ : ${{eval:b}}+{{eval:n-b}}={{n}}$ et ${{eval:a}}+{{eval:n-a}}={{n}}$"
+				]
+			},
+			"hint": "Pour chaque point, ajoute ses deux distances. Quand le point est sur le segment, que vaut cette somme ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"g": "6",
+				"f": "2"
+			},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aligné, mais hors du segment",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"g": "6",
+				"f": "2"
+			},
+			"answers": ["0;3;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes points est plus loin de $A$ que $B$ : il ne peut pas être entre $A$ et $B$."
+			}
+		},
+		{
+			"description": "Somme trop grande",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"g": "6",
+				"f": "2"
+			},
+			"answers": ["0;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un de tes points, la somme des deux distances dépasse $AB$ : il n'est pas sur le segment."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"g": "6",
+				"f": "2"
+			},
+			"answers": ["1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aligné, mais hors du segment",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"g": "6",
+				"f": "2"
+			},
+			"answers": ["1;2;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes points est plus loin de $A$ que $B$ : il ne peut pas être entre $A$ et $B$."
+			}
+		},
+		{
+			"description": "Somme trop grande",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"g": "6",
+				"f": "2"
+			},
+			"answers": ["1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un de tes points, la somme des deux distances dépasse $AB$ : il n'est pas sur le segment."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"g": "6",
+				"f": "2"
+			},
+			"answers": ["1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme trop grande",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"g": "6",
+				"f": "2"
+			},
+			"answers": ["1;3;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un de tes points, la somme des deux distances dépasse $AB$ : il n'est pas sur le segment."
+			}
+		},
+		{
+			"description": "Aligné, mais hors du segment",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"g": "6",
+				"f": "2"
+			},
+			"answers": ["1;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes points est plus loin de $A$ que $B$ : il ne peut pas être entre $A$ et $B$."
+			}
+		}
+	]
+}

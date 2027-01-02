@@ -1,0 +1,161 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Placer le milieu d'un segment : cas 2",
+	"description": "Segment en biais sur un quadrillage.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Place le milieu $I$ du segment $[AB]$.\n\n```figure-a-completer\nfenetre: 0 ; 13 ; 0 ; 10\ngrille: 1\noutils: point\nverifier: point I = milieu(A, B)\n---\nA = point({{x}}, {{y}}, etiquette=\"gauche\")\nB = point({{eval:x+2*a}}, {{eval:y+2*b}}, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "1..3"
+				},
+				{
+					"name": "y",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["a != b"],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on avance de {{eval:2*a}} carreaux vers la droite et de {{eval:2*b}} vers le haut.",
+					"Le milieu est à la moitié de chaque déplacement : à partir de $A$, {{eval:a}} carreaux vers la droite et {{eval:b}} vers le haut."
+				]
+			},
+			"hint": "Compte les carreaux de $A$ à $B$ : combien vers la droite, et combien vers le haut ou le bas ? Prends la moitié de chaque nombre."
+		},
+		{
+			"statement": "Place le milieu $I$ du segment $[AB]$.\n\n```figure-a-completer\nfenetre: 0 ; 13 ; 0 ; 10\ngrille: 1\noutils: point\nverifier: point I = milieu(A, B)\n---\nA = point({{x}}, {{eval:y+2*b}}, etiquette=\"gauche\")\nB = point({{eval:x+2*a}}, {{y}}, etiquette=\"droite\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "1..3"
+				},
+				{
+					"name": "y",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["a != b"],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on avance de {{eval:2*a}} carreaux vers la droite et de {{eval:2*b}} vers le bas.",
+					"Le milieu est à la moitié de chaque déplacement : à partir de $A$, {{eval:a}} carreaux vers la droite et {{eval:b}} vers le bas."
+				]
+			},
+			"hint": "Compte les carreaux de $A$ à $B$ : combien vers la droite, et combien vers le haut ou le bas ? Prends la moitié de chaque nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "1",
+				"y": "2",
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["point(5;4)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un carreau trop à droite",
+			"variationIndex": 0,
+			"variables": {
+				"x": "1",
+				"y": "2",
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["point(6;4)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un carreau trop haut",
+			"variationIndex": 0,
+			"variables": {
+				"x": "1",
+				"y": "2",
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["point(5;5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "1",
+				"y": "2",
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["point(5;4)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un carreau trop à droite",
+			"variationIndex": 1,
+			"variables": {
+				"x": "1",
+				"y": "2",
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["point(6;4)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un carreau trop haut",
+			"variationIndex": 1,
+			"variables": {
+				"x": "1",
+				"y": "2",
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["point(5;5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

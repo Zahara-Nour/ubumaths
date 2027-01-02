@@ -1,0 +1,344 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-164"
+	},
+	"title": "Trouver les points situés à des distances données de deux points : cas 2",
+	"description": "Aucun, un seul ou deux points ; piège : toujours deux.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points $A$ et $B$ sont tels que $AB={{eval:a+b-k}}~\\unit{cm}$.\n\nCombien de points sont à la fois à ${{eval:a}}~\\unit{cm}$ de $A$ et à ${{eval:b}}~\\unit{cm}$ de $B$ ?\n\n```choix\nmelanger: non\n- aucun\n- un seul\n- deux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "k",
+					"expression": "1..2"
+				}
+			],
+			"conditions": ["a+b-k > max(a,b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Position des cercles",
+							"message": "Fais un dessin à main levée des deux cercles : se coupent-ils, se touchent-ils, ou sont-ils séparés ?"
+						},
+						{
+							"answer": "1",
+							"label": "Position des cercles",
+							"message": "Fais un dessin à main levée des deux cercles : se coupent-ils, se touchent-ils, ou sont-ils séparés ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On imagine le cercle de centre $A$ et le cercle de centre $B$ qui ont ces rayons.",
+					"La somme des rayons, ${{a}}+{{b}}={{eval:a+b}}~\\unit{cm}$, est plus grande que $AB$ : les deux cercles se coupent en deux points."
+				]
+			},
+			"hint": "Fais un dessin à main levée : les deux cercles ont-ils des points communs ?"
+		},
+		{
+			"statement": "Les points $A$ et $B$ sont tels que $AB={{eval:a+b}}~\\unit{cm}$.\n\nCombien de points sont à la fois à ${{eval:a}}~\\unit{cm}$ de $A$ et à ${{eval:b}}~\\unit{cm}$ de $B$ ?\n\n```choix\nmelanger: non\n- aucun\n- un seul\n- deux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Position des cercles",
+							"message": "Fais un dessin à main levée des deux cercles : se coupent-ils, se touchent-ils, ou sont-ils séparés ?"
+						},
+						{
+							"answer": "2",
+							"label": "Toujours deux points",
+							"message": "Deux cercles ne se coupent pas toujours en deux points : compare avec la distance entre les centres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On imagine le cercle de centre $A$ et le cercle de centre $B$ qui ont ces rayons.",
+					"La somme des rayons, ${{a}}+{{b}}={{eval:a+b}}~\\unit{cm}$, est égale à $AB$ : les cercles se touchent en un seul point, sur le segment $[AB]$."
+				]
+			},
+			"hint": "Fais un dessin à main levée : les deux cercles ont-ils des points communs ?"
+		},
+		{
+			"statement": "Les points $A$ et $B$ sont tels que $AB={{eval:a+b+k}}~\\unit{cm}$.\n\nCombien de points sont à la fois à ${{eval:a}}~\\unit{cm}$ de $A$ et à ${{eval:b}}~\\unit{cm}$ de $B$ ?\n\n```choix\nmelanger: non\n- aucun\n- un seul\n- deux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Position des cercles",
+							"message": "Fais un dessin à main levée des deux cercles : se coupent-ils, se touchent-ils, ou sont-ils séparés ?"
+						},
+						{
+							"answer": "2",
+							"label": "Toujours deux points",
+							"message": "Deux cercles ne se coupent pas toujours en deux points : compare avec la distance entre les centres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On imagine le cercle de centre $A$ et le cercle de centre $B$ qui ont ces rayons.",
+					"La somme des rayons, ${{a}}+{{b}}={{eval:a+b}}~\\unit{cm}$, est plus petite que $AB$ : les cercles sont trop loin l'un de l'autre."
+				]
+			},
+			"hint": "Fais un dessin à main levée : les deux cercles ont-ils des points communs ?"
+		},
+		{
+			"statement": "Les points $A$ et $B$ sont tels que $AB={{eval:a}}~\\unit{cm}$.\n\nCombien de points sont à la fois à ${{eval:a+b+k}}~\\unit{cm}$ de $A$ et à ${{eval:b}}~\\unit{cm}$ de $B$ ?\n\n```choix\nmelanger: non\n- aucun\n- un seul\n- deux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Position des cercles",
+							"message": "Fais un dessin à main levée des deux cercles : se coupent-ils, se touchent-ils, ou sont-ils séparés ?"
+						},
+						{
+							"answer": "2",
+							"label": "Toujours deux points",
+							"message": "Deux cercles ne se coupent pas toujours en deux points : compare avec la distance entre les centres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On imagine le cercle de centre $A$ et le cercle de centre $B$ qui ont ces rayons.",
+					"Le cercle de centre $B$ est entièrement à l'intérieur de l'autre : $AB+{{b}}={{eval:a+b}}~\\unit{cm}$, c'est moins que ${{eval:a+b+k}}~\\unit{cm}$. Ils n'ont aucun point commun."
+				]
+			},
+			"hint": "Fais un dessin à main levée : les deux cercles ont-ils des points communs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position des cercles",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais un dessin à main levée des deux cercles : se coupent-ils, se touchent-ils, ou sont-ils séparés ?"
+			}
+		},
+		{
+			"description": "Position des cercles",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais un dessin à main levée des deux cercles : se coupent-ils, se touchent-ils, ou sont-ils séparés ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position des cercles",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais un dessin à main levée des deux cercles : se coupent-ils, se touchent-ils, ou sont-ils séparés ?"
+			}
+		},
+		{
+			"description": "Toujours deux points",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux cercles ne se coupent pas toujours en deux points : compare avec la distance entre les centres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position des cercles",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais un dessin à main levée des deux cercles : se coupent-ils, se touchent-ils, ou sont-ils séparés ?"
+			}
+		},
+		{
+			"description": "Toujours deux points",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux cercles ne se coupent pas toujours en deux points : compare avec la distance entre les centres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position des cercles",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais un dessin à main levée des deux cercles : se coupent-ils, se touchent-ils, ou sont-ils séparés ?"
+			}
+		},
+		{
+			"description": "Toujours deux points",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux cercles ne se coupent pas toujours en deux points : compare avec la distance entre les centres."
+			}
+		}
+	]
+}

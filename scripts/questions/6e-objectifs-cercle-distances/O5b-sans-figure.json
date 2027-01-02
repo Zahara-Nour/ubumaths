@@ -1,0 +1,378 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Dire si un point est le milieu d'un segment : cas 2",
+	"description": "Sans figure, à partir de longueurs : oui, non ou on ne peut pas savoir.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "- $IA={{eval:(h)/10;d}}~\\unit{cm}$\n- $IB={{eval:(h)/10;d}}~\\unit{cm}$\n\nLe point $I$ est-il le milieu du segment $[AB]$ ?\n\n```choix\nmelanger: non\n- oui\n- non\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Égalité seule",
+							"message": "L'égalité ne suffit pas : $I$ peut être hors du segment, comme le sommet d'un triangle."
+						},
+						{
+							"answer": "1",
+							"label": "Milieu possible",
+							"message": "Il pourrait l'être : rien ne dit que $I$ est hors du segment."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est à la même distance de $A$ et de $B$, mais on ne sait pas s'il est sur le segment $[AB]$.",
+					"Il manque la longueur $AB$ : on ne peut pas savoir."
+				]
+			},
+			"hint": "Deux conditions à vérifier : $I$ est sur le segment $[AB]$, et il est à la même distance de $A$ et de $B$."
+		},
+		{
+			"statement": "- $IA={{eval:(h)/10;d}}~\\unit{cm}$\n- $IB={{eval:(h)/10;d}}~\\unit{cm}$\n- $AB={{eval:(2*h-d)/10;d}}~\\unit{cm}$\n\nLe point $I$ est-il le milieu du segment $[AB]$ ?\n\n```choix\nmelanger: non\n- oui\n- non\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "35..60"
+				},
+				{
+					"name": "d",
+					"expression": "10..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Égalité seule",
+							"message": "L'égalité ne suffit pas : ajoute les deux morceaux et compare avec la longueur du segment."
+						},
+						{
+							"answer": "2",
+							"label": "On peut savoir",
+							"message": "Les données suffisent : compare la somme des deux morceaux avec la longueur du segment."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$IA+IB={{eval:h/10;d}}+{{eval:h/10;d}}={{eval:2*h/10;d}}~\\unit{cm}$, mais $AB={{eval:(2*h-d)/10;d}}~\\unit{cm}$",
+					"La somme est plus grande que $AB$ : $I$ n'est pas sur le segment, ce n'est pas son milieu."
+				]
+			},
+			"hint": "Deux conditions à vérifier : $I$ est sur le segment $[AB]$, et il est à la même distance de $A$ et de $B$."
+		},
+		{
+			"statement": "- $IA={{eval:(h)/10;d}}~\\unit{cm}$\n- $IB={{eval:(h)/10;d}}~\\unit{cm}$\n- $AB={{eval:(2*h)/10;d}}~\\unit{cm}$\n\nLe point $I$ est-il le milieu du segment $[AB]$ ?\n\n```choix\nmelanger: non\n- oui\n- non\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Milieu non reconnu",
+							"message": "Vérifie les deux conditions : les longueurs sont égales, et leur somme donne la longueur du segment."
+						},
+						{
+							"answer": "2",
+							"label": "On peut savoir",
+							"message": "Les données suffisent : compare la somme des deux morceaux avec la longueur du segment."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$IA+IB={{eval:2*h/10;d}}~\\unit{cm}=AB$, donc $I$ est sur le segment $[AB]$",
+					"De plus, $IA=IB$ : $I$ est le milieu de $[AB]$"
+				]
+			},
+			"hint": "Deux conditions à vérifier : $I$ est sur le segment $[AB]$, et il est à la même distance de $A$ et de $B$."
+		},
+		{
+			"statement": "Le point $I$ est sur le segment $[AB]$.\n\n- $AB={{eval:(2*h)/10;d}}~\\unit{cm}$\n- $IA={{eval:(h)/10;d}}~\\unit{cm}$\n\nLe point $I$ est-il le milieu du segment $[AB]$ ?\n\n```choix\nmelanger: non\n- oui\n- non\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Milieu non reconnu",
+							"message": "Calcule l'autre morceau : il a la même longueur que celui qui est donné."
+						},
+						{
+							"answer": "2",
+							"label": "On peut savoir",
+							"message": "Les données suffisent : calcule l'autre morceau."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est sur $[AB]$, donc $IB={{eval:2*h/10;d}}-{{eval:h/10;d}}={{eval:h/10;d}}~\\unit{cm}$",
+					"$IA=IB$ et $I$ est sur le segment : $I$ est le milieu de $[AB]$"
+				]
+			},
+			"hint": "Deux conditions à vérifier : $I$ est sur le segment $[AB]$, et il est à la même distance de $A$ et de $B$."
+		},
+		{
+			"statement": "Le point $I$ est sur le segment $[AB]$.\n\n- $AB={{eval:(2*h+d)/10;d}}~\\unit{cm}$\n- $IA={{eval:(h)/10;d}}~\\unit{cm}$\n\nLe point $I$ est-il le milieu du segment $[AB]$ ?\n\n```choix\nmelanger: non\n- oui\n- non\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "25..50"
+				},
+				{
+					"name": "d",
+					"expression": "4..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sur le segment seulement",
+							"message": "Être sur le segment ne suffit pas : calcule l'autre morceau et compare."
+						},
+						{
+							"answer": "2",
+							"label": "On peut savoir",
+							"message": "Les données suffisent : calcule l'autre morceau."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est sur $[AB]$, donc $IB={{eval:(2*h+d)/10;d}}-{{eval:h/10;d}}={{eval:(h+d)/10;d}}~\\unit{cm}$",
+					"$IA$ et $IB$ sont différents : $I$ n'est pas le milieu de $[AB]$"
+				]
+			},
+			"hint": "Deux conditions à vérifier : $I$ est sur le segment $[AB]$, et il est à la même distance de $A$ et de $B$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égalité seule",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité ne suffit pas : $I$ peut être hors du segment, comme le sommet d'un triangle."
+			}
+		},
+		{
+			"description": "Milieu possible",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il pourrait l'être : rien ne dit que $I$ est hors du segment."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "42",
+				"d": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égalité seule",
+			"variationIndex": 1,
+			"variables": {
+				"h": "42",
+				"d": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité ne suffit pas : ajoute les deux morceaux et compare avec la longueur du segment."
+			}
+		},
+		{
+			"description": "On peut savoir",
+			"variationIndex": 1,
+			"variables": {
+				"h": "42",
+				"d": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les données suffisent : compare la somme des deux morceaux avec la longueur du segment."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu non reconnu",
+			"variationIndex": 2,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : les longueurs sont égales, et leur somme donne la longueur du segment."
+			}
+		},
+		{
+			"description": "On peut savoir",
+			"variationIndex": 2,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les données suffisent : compare la somme des deux morceaux avec la longueur du segment."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu non reconnu",
+			"variationIndex": 3,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'autre morceau : il a la même longueur que celui qui est donné."
+			}
+		},
+		{
+			"description": "On peut savoir",
+			"variationIndex": 3,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les données suffisent : calcule l'autre morceau."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"h": "37",
+				"d": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur le segment seulement",
+			"variationIndex": 4,
+			"variables": {
+				"h": "37",
+				"d": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Être sur le segment ne suffit pas : calcule l'autre morceau et compare."
+			}
+		},
+		{
+			"description": "On peut savoir",
+			"variationIndex": 4,
+			"variables": {
+				"h": "37",
+				"d": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les données suffisent : calcule l'autre morceau."
+			}
+		}
+	]
+}

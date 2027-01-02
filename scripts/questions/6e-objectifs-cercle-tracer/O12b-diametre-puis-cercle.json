@@ -1,0 +1,119 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Suivre un programme de construction avec plusieurs cercles : cas 2",
+	"description": "Le cercle de diamètre [AB], puis un second cercle.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $I$ est le milieu du segment $[AB]$. Suis ce programme de construction.\n\n1. Trace le cercle de diamètre $[AB]$.\n2. Trace le cercle de centre $B$ qui passe par $I$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\noutils: compas\nverifier: cercle c1 = cercle(I, passant=A)\nverifier: cercle c2 = cercle(B, passant=I)\n---\nA = point(3, 7, etiquette=\"bas-gauche\")\nB = point({{eval:3+n}}, 7, etiquette=\"bas-droite\")\nI = point({{eval:3+n/2;d}}, 7, etiquette=\"bas\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Cercle de diamètre $[AB]$ : compas piqué en $I$, ouvert jusqu'à $A$.",
+					"Second cercle : compas piqué en $B$, ouvert jusqu'à $I$."
+				]
+			},
+			"hint": "Pour chaque cercle, repère deux choses : où piquer le compas, et jusqu'où l'ouvrir."
+		},
+		{
+			"statement": "Le point $I$ est le milieu du segment $[AB]$. Suis ce programme de construction.\n\n1. Trace le cercle de diamètre $[AB]$.\n2. Trace le cercle de centre $A$ qui passe par $B$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\noutils: compas\nverifier: cercle c1 = cercle(I, passant=A)\nverifier: cercle c2 = cercle(A, passant=B)\n---\nA = point(7, 7, etiquette=\"bas-gauche\")\nB = point({{eval:7+n}}, 7, etiquette=\"bas-droite\")\nI = point({{eval:7+n/2;d}}, 7, etiquette=\"bas\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Cercle de diamètre $[AB]$ : compas piqué en $I$, ouvert jusqu'à $A$.",
+					"Second cercle : compas piqué en $A$, ouvert jusqu'à $B$."
+				]
+			},
+			"hint": "Pour chaque cercle, repère deux choses : où piquer le compas, et jusqu'où l'ouvrir."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["cercle(5.5;7;3;7)|cercle(8;7;5.5;7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : second cercle passant par A",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["cercle(5.5;7;3;7)|cercle(8;7;3;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diamètre pris pour un rayon",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["cercle(3;7;8;7)|cercle(8;7;5.5;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["cercle(9.5;7;7;7)|cercle(7;7;12;7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : second cercle passant par I",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["cercle(9.5;7;7;7)|cercle(7;7;9.5;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cercle de diamètre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["cercle(7;7;12;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

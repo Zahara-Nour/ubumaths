@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-163"
+	},
+	"title": "Trouver tous les points situés à une distance donnée d'un point, ou plus près : cas 2",
+	"description": "Choisir, parmi quatre figures, l'ensemble de points décrit.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur quelle figure l'ensemble de **tous** les points situés à ${{r}}~\\unit{cm}$ **ou moins** du point $O$ est-il en bleu ?\n\n```figure\nfenetre: 0 ; 12.2 ; -0.2 ; 12.8\ndescription: Quatre figures numérotées : un disque, un cercle seul, l'extérieur d'un cercle, un petit disque.\n---\ntexte(3.0, 12.2, \"Figure 1\")\nO0 = point(3.0, 9.2, etiquette=\"aucune\")\ncercle(O0, rayon=2, couleur=\"bleu\", epaisseur=2)\nM0 = point(5.0, 9.2, visible=faux)\nL0 = point(3.0, 9.2, visible=faux)\nsegment(L0, M0, trait=\"tirets\")\ntexte(4.0, 9.6, \"{{r}} cm\")\ntexte(2.65, 8.799999999999999, \"O\")\ntexte(9.2, 12.2, \"Figure 2\")\nO1 = point(9.2, 9.2, etiquette=\"aucune\")\ncercle(O1, rayon=1, couleur=\"bleu\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.35)\nM1 = point(10.2, 9.2, visible=faux)\nL1 = point(8.2, 9.2, visible=faux)\nsegment(L1, M1, trait=\"tirets\")\ntexte(9.2, 10.6, \"{{r}} cm\")\ntexte(9.2, 8.799999999999999, \"O\")\ntexte(3.0, 5.6, \"Figure 3\")\nO2 = point(3.0, 2.5999999999999996, etiquette=\"aucune\")\ncercle(O2, rayon=2, couleur=\"bleu\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.35)\nM2 = point(5.0, 2.5999999999999996, visible=faux)\nL2 = point(3.0, 2.5999999999999996, visible=faux)\nsegment(L2, M2, trait=\"tirets\")\ntexte(4.0, 2.9999999999999996, \"{{r}} cm\")\ntexte(2.65, 2.1999999999999997, \"O\")\ntexte(9.2, 5.6, \"Figure 4\")\nO3 = point(9.2, 2.5999999999999996, etiquette=\"aucune\")\nN3 = point(9.2, 4.6, visible=faux)\nS3 = point(9.2, 0.5999999999999996, visible=faux)\nT3 = point(9.2, 5.1, visible=faux)\nB3 = point(9.2, 0.09999999999999964, visible=faux)\nG3 = point(6.6, 5.1, visible=faux)\nH3 = point(6.6, 0.09999999999999964, visible=faux)\nD3 = point(11.799999999999999, 5.1, visible=faux)\nF3 = point(11.799999999999999, 0.09999999999999964, visible=faux)\ng3 = arc(N3, O3, S3, visible=faux)\nd3 = arc(S3, O3, N3, visible=faux)\nzone(N3, g3, S3, B3, H3, G3, T3, remplissage=\"bleu\", opacite_fond=0.35)\nzone(S3, d3, N3, T3, D3, F3, B3, remplissage=\"bleu\", opacite_fond=0.35)\ncercle(O3, rayon=2, couleur=\"bleu\", epaisseur=2)\nM3 = point(11.2, 2.5999999999999996, visible=faux)\nL3 = point(9.2, 2.5999999999999996, visible=faux)\nsegment(L3, M3, trait=\"tirets\")\ntexte(10.2, 2.9999999999999996, \"{{r}} cm\")\ntexte(8.85, 2.1999999999999997, \"O\")\n```\n\n```choix\nmelanger: non\n- Figure 1\n- Figure 2\n- Figure 3\n- Figure 4\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cercle seul",
+							"message": "Le cercle ne contient que les points situés exactement à cette distance."
+						},
+						{
+							"answer": "1",
+							"label": "Diamètre pris pour le rayon",
+							"message": "Dans ta figure, la longueur écrite est celle du diamètre, pas celle du rayon."
+						},
+						{
+							"answer": "3",
+							"label": "Extérieur du cercle",
+							"message": "Ta figure contient des points plus éloignés du centre que la distance demandée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points situés à ${{r}}~\\unit{cm}$ ou moins de $O$ forment le disque de centre $O$ et de rayon ${{r}}~\\unit{cm}$",
+					"C'est la figure 3."
+				]
+			},
+			"hint": "Choisis un point bleu dans chaque figure : est-il à la bonne distance de $O$ ?"
+		},
+		{
+			"statement": "Sur quelle figure l'ensemble de **tous** les points situés à ${{r}}~\\unit{cm}$ **exactement** du point $O$ est-il en bleu ?\n\n```figure\nfenetre: 0 ; 12.2 ; -0.2 ; 12.8\ndescription: Quatre figures numérotées : un disque, un cercle seul, l'extérieur d'un cercle, un petit disque.\n---\ntexte(3.0, 12.2, \"Figure 1\")\nO0 = point(3.0, 9.2, etiquette=\"aucune\")\ncercle(O0, rayon=2, couleur=\"bleu\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.35)\nM0 = point(5.0, 9.2, visible=faux)\nL0 = point(3.0, 9.2, visible=faux)\nsegment(L0, M0, trait=\"tirets\")\ntexte(4.0, 9.6, \"{{r}} cm\")\ntexte(2.65, 8.799999999999999, \"O\")\ntexte(9.2, 12.2, \"Figure 2\")\nO1 = point(9.2, 9.2, etiquette=\"aucune\")\ncercle(O1, rayon=2, couleur=\"bleu\", epaisseur=2)\nM1 = point(11.2, 9.2, visible=faux)\nL1 = point(9.2, 9.2, visible=faux)\nsegment(L1, M1, trait=\"tirets\")\ntexte(10.2, 9.6, \"{{r}} cm\")\ntexte(8.85, 8.799999999999999, \"O\")\ntexte(3.0, 5.6, \"Figure 3\")\nO2 = point(3.0, 2.5999999999999996, etiquette=\"aucune\")\nN2 = point(3.0, 4.6, visible=faux)\nS2 = point(3.0, 0.5999999999999996, visible=faux)\nT2 = point(3.0, 5.1, visible=faux)\nB2 = point(3.0, 0.09999999999999964, visible=faux)\nG2 = point(0.3999999999999999, 5.1, visible=faux)\nH2 = point(0.3999999999999999, 0.09999999999999964, visible=faux)\nD2 = point(5.6, 5.1, visible=faux)\nF2 = point(5.6, 0.09999999999999964, visible=faux)\ng2 = arc(N2, O2, S2, visible=faux)\nd2 = arc(S2, O2, N2, visible=faux)\nzone(N2, g2, S2, B2, H2, G2, T2, remplissage=\"bleu\", opacite_fond=0.35)\nzone(S2, d2, N2, T2, D2, F2, B2, remplissage=\"bleu\", opacite_fond=0.35)\ncercle(O2, rayon=2, couleur=\"bleu\", epaisseur=2)\nM2 = point(5.0, 2.5999999999999996, visible=faux)\nL2 = point(3.0, 2.5999999999999996, visible=faux)\nsegment(L2, M2, trait=\"tirets\")\ntexte(4.0, 2.9999999999999996, \"{{r}} cm\")\ntexte(2.65, 2.1999999999999997, \"O\")\ntexte(9.2, 5.6, \"Figure 4\")\nO3 = point(9.2, 2.5999999999999996, etiquette=\"aucune\")\ncercle(O3, rayon=1, couleur=\"bleu\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.35)\nM3 = point(10.2, 2.5999999999999996, visible=faux)\nL3 = point(8.2, 2.5999999999999996, visible=faux)\nsegment(L3, M3, trait=\"tirets\")\ntexte(9.2, 3.9999999999999996, \"{{r}} cm\")\ntexte(9.2, 2.1999999999999997, \"O\")\n```\n\n```choix\nmelanger: non\n- Figure 1\n- Figure 2\n- Figure 3\n- Figure 4\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Points plus proches ajoutés",
+							"message": "Ta figure contient des points plus proches du centre que la distance demandée."
+						},
+						{
+							"answer": "2",
+							"label": "Extérieur du cercle",
+							"message": "Ta figure contient des points plus éloignés du centre que la distance demandée."
+						},
+						{
+							"answer": "3",
+							"label": "Diamètre pris pour le rayon",
+							"message": "Dans ta figure, la longueur écrite est celle du diamètre, pas celle du rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points situés exactement à ${{r}}~\\unit{cm}$ de $O$ forment le cercle de centre $O$ et de rayon ${{r}}~\\unit{cm}$",
+					"C'est la figure 2."
+				]
+			},
+			"hint": "Choisis un point bleu dans chaque figure : est-il à la bonne distance de $O$ ?"
+		},
+		{
+			"statement": "Sur quelle figure l'ensemble de **tous** les points situés à ${{r}}~\\unit{cm}$ **ou plus** du point $O$ est-il en bleu ?\n\n```figure\nfenetre: 0 ; 12.2 ; -0.2 ; 12.8\ndescription: Quatre figures numérotées : un disque, un cercle seul, l'extérieur d'un cercle, un petit disque.\n---\ntexte(3.0, 12.2, \"Figure 1\")\nO0 = point(3.0, 9.2, etiquette=\"aucune\")\ncercle(O0, rayon=1, couleur=\"bleu\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.35)\nM0 = point(4.0, 9.2, visible=faux)\nL0 = point(2.0, 9.2, visible=faux)\nsegment(L0, M0, trait=\"tirets\")\ntexte(3.0, 10.6, \"{{r}} cm\")\ntexte(3.0, 8.799999999999999, \"O\")\ntexte(9.2, 12.2, \"Figure 2\")\nO1 = point(9.2, 9.2, etiquette=\"aucune\")\ncercle(O1, rayon=2, couleur=\"bleu\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.35)\nM1 = point(11.2, 9.2, visible=faux)\nL1 = point(9.2, 9.2, visible=faux)\nsegment(L1, M1, trait=\"tirets\")\ntexte(10.2, 9.6, \"{{r}} cm\")\ntexte(8.85, 8.799999999999999, \"O\")\ntexte(3.0, 5.6, \"Figure 3\")\nO2 = point(3.0, 2.5999999999999996, etiquette=\"aucune\")\ncercle(O2, rayon=2, couleur=\"bleu\", epaisseur=2)\nM2 = point(5.0, 2.5999999999999996, visible=faux)\nL2 = point(3.0, 2.5999999999999996, visible=faux)\nsegment(L2, M2, trait=\"tirets\")\ntexte(4.0, 2.9999999999999996, \"{{r}} cm\")\ntexte(2.65, 2.1999999999999997, \"O\")\ntexte(9.2, 5.6, \"Figure 4\")\nO3 = point(9.2, 2.5999999999999996, etiquette=\"aucune\")\nN3 = point(9.2, 4.6, visible=faux)\nS3 = point(9.2, 0.5999999999999996, visible=faux)\nT3 = point(9.2, 5.1, visible=faux)\nB3 = point(9.2, 0.09999999999999964, visible=faux)\nG3 = point(6.6, 5.1, visible=faux)\nH3 = point(6.6, 0.09999999999999964, visible=faux)\nD3 = point(11.799999999999999, 5.1, visible=faux)\nF3 = point(11.799999999999999, 0.09999999999999964, visible=faux)\ng3 = arc(N3, O3, S3, visible=faux)\nd3 = arc(S3, O3, N3, visible=faux)\nzone(N3, g3, S3, B3, H3, G3, T3, remplissage=\"bleu\", opacite_fond=0.35)\nzone(S3, d3, N3, T3, D3, F3, B3, remplissage=\"bleu\", opacite_fond=0.35)\ncercle(O3, rayon=2, couleur=\"bleu\", epaisseur=2)\nM3 = point(11.2, 2.5999999999999996, visible=faux)\nL3 = point(9.2, 2.5999999999999996, visible=faux)\nsegment(L3, M3, trait=\"tirets\")\ntexte(10.2, 2.9999999999999996, \"{{r}} cm\")\ntexte(8.85, 2.1999999999999997, \"O\")\n```\n\n```choix\nmelanger: non\n- Figure 1\n- Figure 2\n- Figure 3\n- Figure 4\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Diamètre pris pour le rayon",
+							"message": "Dans ta figure, la longueur écrite est celle du diamètre, pas celle du rayon."
+						},
+						{
+							"answer": "1",
+							"label": "Points plus proches ajoutés",
+							"message": "Ta figure contient des points plus proches du centre que la distance demandée."
+						},
+						{
+							"answer": "2",
+							"label": "Cercle seul",
+							"message": "Le cercle ne contient que les points situés exactement à cette distance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points situés à ${{r}}~\\unit{cm}$ ou plus de $O$ sont sur le cercle de rayon ${{r}}~\\unit{cm}$ ou à l'extérieur.",
+					"C'est la figure 4."
+				]
+			},
+			"hint": "Choisis un point bleu dans chaque figure : est-il à la bonne distance de $O$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle seul",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cercle ne contient que les points situés exactement à cette distance."
+			}
+		},
+		{
+			"description": "Diamètre pris pour le rayon",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ta figure, la longueur écrite est celle du diamètre, pas celle du rayon."
+			}
+		},
+		{
+			"description": "Extérieur du cercle",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta figure contient des points plus éloignés du centre que la distance demandée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Points plus proches ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta figure contient des points plus proches du centre que la distance demandée."
+			}
+		},
+		{
+			"description": "Extérieur du cercle",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta figure contient des points plus éloignés du centre que la distance demandée."
+			}
+		},
+		{
+			"description": "Diamètre pris pour le rayon",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ta figure, la longueur écrite est celle du diamètre, pas celle du rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre pris pour le rayon",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ta figure, la longueur écrite est celle du diamètre, pas celle du rayon."
+			}
+		},
+		{
+			"description": "Points plus proches ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta figure contient des points plus proches du centre que la distance demandée."
+			}
+		},
+		{
+			"description": "Cercle seul",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cercle ne contient que les points situés exactement à cette distance."
+			}
+		}
+	]
+}

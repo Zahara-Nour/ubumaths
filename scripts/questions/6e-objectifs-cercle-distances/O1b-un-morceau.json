@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-160"
+	},
+	"title": "Calculer une longueur quand un point est sur un segment : cas 2",
+	"description": "Le segment entier et un morceau sont donnés, sans figure.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $C$ est sur le segment $[AB]$.\n\n- $AB={{eval:(p+q)/10;d}}~\\unit{cm}$\n- $AC={{eval:(p)/10;d}}~\\unit{cm}$\n\n$CB=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "16..68"
+				},
+				{
+					"name": "q",
+					"expression": "16..68"
+				}
+			],
+			"conditions": [
+				"mod(p+q,10) < mod(p,10)",
+				"mod(q,10) != 0",
+				"mod(p,10) != 0",
+				"mod(p+q,10) != 0",
+				"(q) - (p) != 0",
+				"(q) - (2*p+q) != 0",
+				"(q) - (10*(floor((p+q)/10)-floor(p/10))+abs(mod(p+q,10)-mod(p,10))) != 0",
+				"(p) - (2*p+q) != 0",
+				"(p) - (10*(floor((p+q)/10)-floor(p/10))+abs(mod(p+q,10)-mod(p,10))) != 0",
+				"(2*p+q) - (10*(floor((p+q)/10)-floor(p/10))+abs(mod(p+q,10)-mod(p,10))) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*p+q)/10;d}}",
+							"label": "Somme au lieu de la différence",
+							"message": "Tu as ajouté : le morceau cherché est plus petit que le segment entier."
+						},
+						{
+							"answer": "{{eval:floor((p+q)/10)-floor(p/10)+abs(mod(p+q,10)-mod(p,10))/10;d}}",
+							"label": "Retenue oubliée",
+							"message": "Attention à la soustraction des dixièmes : tu as enlevé le plus petit chiffre du plus grand."
+						},
+						{
+							"answer": "{{eval:p/10;d}}",
+							"label": "Morceau donné",
+							"message": "C'est le morceau déjà donné : on cherche l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C$ est sur $[AB]$, donc $AC+CB=AB$",
+					"$CB={{eval:(p+q)/10;d}}-{{eval:p/10;d}}={{eval:q/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Fais un dessin à main levée : le segment entier est formé de deux morceaux. Lequel manque ?"
+		},
+		{
+			"statement": "Le point $M$ est sur le segment $[EF]$.\n\n- $EF={{eval:(p+q)/10;d}}~\\unit{cm}$\n- $MF={{eval:(p)/10;d}}~\\unit{cm}$\n\n$EM=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "16..68"
+				},
+				{
+					"name": "q",
+					"expression": "16..68"
+				}
+			],
+			"conditions": [
+				"mod(p+q,10) < mod(p,10)",
+				"mod(q,10) != 0",
+				"mod(p,10) != 0",
+				"mod(p+q,10) != 0",
+				"(q) - (p) != 0",
+				"(q) - (2*p+q) != 0",
+				"(q) - (10*(floor((p+q)/10)-floor(p/10))+abs(mod(p+q,10)-mod(p,10))) != 0",
+				"(p) - (2*p+q) != 0",
+				"(p) - (10*(floor((p+q)/10)-floor(p/10))+abs(mod(p+q,10)-mod(p,10))) != 0",
+				"(2*p+q) - (10*(floor((p+q)/10)-floor(p/10))+abs(mod(p+q,10)-mod(p,10))) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*p+q)/10;d}}",
+							"label": "Somme au lieu de la différence",
+							"message": "Tu as ajouté : le morceau cherché est plus petit que le segment entier."
+						},
+						{
+							"answer": "{{eval:floor((p+q)/10)-floor(p/10)+abs(mod(p+q,10)-mod(p,10))/10;d}}",
+							"label": "Retenue oubliée",
+							"message": "Attention à la soustraction des dixièmes : tu as enlevé le plus petit chiffre du plus grand."
+						},
+						{
+							"answer": "{{eval:p/10;d}}",
+							"label": "Morceau donné",
+							"message": "C'est le morceau déjà donné : on cherche l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est sur $[EF]$, donc $EM+MF=EF$",
+					"$EM={{eval:(p+q)/10;d}}-{{eval:p/10;d}}={{eval:q/10;d}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Fais un dessin à main levée : le segment entier est formé de deux morceaux. Lequel manque ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "27",
+				"q": "38"
+			},
+			"answers": ["3.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu de la différence",
+			"variationIndex": 0,
+			"variables": {
+				"p": "27",
+				"q": "38"
+			},
+			"answers": ["9.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté : le morceau cherché est plus petit que le segment entier."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "27",
+				"q": "38"
+			},
+			"answers": ["4.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à la soustraction des dixièmes : tu as enlevé le plus petit chiffre du plus grand."
+			}
+		},
+		{
+			"description": "Morceau donné",
+			"variationIndex": 0,
+			"variables": {
+				"p": "27",
+				"q": "38"
+			},
+			"answers": ["2.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le morceau déjà donné : on cherche l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "27",
+				"q": "38"
+			},
+			"answers": ["3.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu de la différence",
+			"variationIndex": 1,
+			"variables": {
+				"p": "27",
+				"q": "38"
+			},
+			"answers": ["9.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté : le morceau cherché est plus petit que le segment entier."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "27",
+				"q": "38"
+			},
+			"answers": ["4.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à la soustraction des dixièmes : tu as enlevé le plus petit chiffre du plus grand."
+			}
+		},
+		{
+			"description": "Morceau donné",
+			"variationIndex": 1,
+			"variables": {
+				"p": "27",
+				"q": "38"
+			},
+			"answers": ["2.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le morceau déjà donné : on cherche l'autre."
+			}
+		}
+	]
+}

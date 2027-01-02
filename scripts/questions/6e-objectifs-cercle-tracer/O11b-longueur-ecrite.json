@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Retrouver la description d'un cercle déjà tracé : cas 2",
+	"description": "Une longueur est écrite sur la figure ; piège : rayon et diamètre échangés.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```figure\nfenetre: -4.3 ; 4.3 ; -4 ; 4\ndescription: Un cercle de centre O et un segment dont la longueur est écrite.\n---\nO = point(0, 0, etiquette=\"bas\")\ncercle(O, rayon=3, couleur=\"bleu\", epaisseur=2)\nA = point(3.0, 0.0, etiquette=\"aucune\")\ntexte(3.55, 0.0, \"A\")\nsegment(O, A)\ntexte(1.5, 0.45, \"{{k}} cm\")\n```\n\nCoche **toutes** les phrases qui décrivent ce cercle.\n\n```choix\nplusieurs: oui\n- le cercle de centre $O$ et de rayon ${{eval:k;d}}~\\unit{cm}$\n- le cercle de centre $O$ et de diamètre ${{eval:2*(k);d}}~\\unit{cm}$\n- le cercle de centre $O$ et de diamètre ${{eval:k;d}}~\\unit{cm}$\n- le cercle de centre $O$ et de rayon ${{eval:2*(k);d}}~\\unit{cm}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Rayon et diamètre échangés",
+							"message": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+						},
+						{
+							"answer": "3",
+							"label": "Rayon et diamètre échangés",
+							"message": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur écrite est celle d'un rayon : le rayon est ${{eval:k;d}}~\\unit{cm}$, et le diamètre ${{eval:2*(k);d}}~\\unit{cm}$",
+					"Le diamètre est le double du rayon."
+				]
+			},
+			"hint": "La longueur écrite est-elle celle d'un rayon ou celle d'un diamètre ? Calcule l'autre."
+		},
+		{
+			"statement": "```figure\nfenetre: -4.3 ; 4.3 ; -4 ; 4\ndescription: Un cercle de centre O et un segment dont la longueur est écrite.\n---\nO = point(0, 0, etiquette=\"bas\")\ncercle(O, rayon=3, couleur=\"bleu\", epaisseur=2)\nA = point(3.0, 0.0, etiquette=\"aucune\")\ntexte(3.55, 0.0, \"A\")\nB = point(-3.0, 0.0, etiquette=\"aucune\")\ntexte(-3.55, 0.0, \"B\")\nsegment(A, B)\ntexte(-1.5, 0.45, \"{{eval:2*k}} cm\")\n```\n\nCoche **toutes** les phrases qui décrivent ce cercle.\n\n```choix\nplusieurs: oui\n- le cercle de centre $O$ et de rayon ${{eval:k;d}}~\\unit{cm}$\n- le cercle de centre $O$ et de diamètre ${{eval:2*(k);d}}~\\unit{cm}$\n- le cercle de centre $O$ et de diamètre ${{eval:k;d}}~\\unit{cm}$\n- le cercle de centre $O$ et de rayon ${{eval:2*(k);d}}~\\unit{cm}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Rayon et diamètre échangés",
+							"message": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+						},
+						{
+							"answer": "3",
+							"label": "Rayon et diamètre échangés",
+							"message": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur écrite est celle d'un diamètre : le diamètre est ${{eval:2*(k);d}}~\\unit{cm}$, et le rayon ${{eval:k;d}}~\\unit{cm}$",
+					"Le rayon est la moitié du diamètre."
+				]
+			},
+			"hint": "La longueur écrite est-elle celle d'un rayon ou celle d'un diamètre ? Calcule l'autre."
+		},
+		{
+			"statement": "```figure\nfenetre: -4.3 ; 4.3 ; -4 ; 4\ndescription: Un cercle de centre O et un segment dont la longueur est écrite.\n---\nO = point(0, 0, etiquette=\"bas\")\ncercle(O, rayon=3, couleur=\"bleu\", epaisseur=2)\nA = point(3.0, 0.0, etiquette=\"aucune\")\ntexte(3.55, 0.0, \"A\")\nB = point(-3.0, 0.0, etiquette=\"aucune\")\ntexte(-3.55, 0.0, \"B\")\nsegment(A, B)\ntexte(-1.5, 0.45, \"{{k}} cm\")\n```\n\nCoche **toutes** les phrases qui décrivent ce cercle.\n\n```choix\nplusieurs: oui\n- le cercle de centre $O$ et de rayon ${{eval:k/2;d}}~\\unit{cm}$\n- le cercle de centre $O$ et de diamètre ${{eval:2*(k/2);d}}~\\unit{cm}$\n- le cercle de centre $O$ et de diamètre ${{eval:k/2;d}}~\\unit{cm}$\n- le cercle de centre $O$ et de rayon ${{eval:2*(k/2);d}}~\\unit{cm}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5|7|9|11|13"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Rayon et diamètre échangés",
+							"message": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+						},
+						{
+							"answer": "3",
+							"label": "Rayon et diamètre échangés",
+							"message": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur écrite est celle d'un diamètre : le diamètre est ${{eval:2*(k/2);d}}~\\unit{cm}$, et le rayon ${{eval:k/2;d}}~\\unit{cm}$",
+					"Le rayon est la moitié du diamètre."
+				]
+			},
+			"hint": "La longueur écrite est-elle celle d'un rayon ou celle d'un diamètre ? Calcule l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon et diamètre échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+			}
+		},
+		{
+			"description": "Rayon et diamètre échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon et diamètre échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+			}
+		},
+		{
+			"description": "Rayon et diamètre échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon et diamètre échangés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+			}
+		},
+		{
+			"description": "Rayon et diamètre échangés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le segment tracé : va-t-il du centre au cercle, ou traverse-t-il tout le cercle ?"
+			}
+		}
+	]
+}
