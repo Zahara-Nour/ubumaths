@@ -1,0 +1,387 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Calculer l'aire d'une section de pavé ou de cylindre : cas 2",
+	"description": "Un cylindre coupé perpendiculairement à son axe.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un cylindre a pour rayon ${{r}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. On le coupe par un plan perpendiculaire à son axe.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsommets: O O'\nsection: perpendiculaire {{k}}\n```\n\nCalcule l'aire de la section, arrondie au dixième.\n\nAire $\\approx ?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				},
+				{
+					"name": "h",
+					"expression": "5..18"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [
+				"abs(10*(\\pi*r^2)-round(10*(\\pi*r^2))) < 0.4",
+				"mod(round(10*(\\pi*r^2)),10) != 0",
+				"abs(10*(\\pi*r^2)-round(10*(\\pi*r^2))) > 0.001",
+				"abs((\\pi*r^2)-(2*\\pi*r)) > 0.11",
+				"abs((\\pi*r^2)-(2*\\pi*r^2)) > 0.11",
+				"abs((\\pi*r^2)-(\\pi*r^2*h)) > 0.11",
+				"abs((2*\\pi*r)-(2*\\pi*r^2)) > 0.11",
+				"abs((2*\\pi*r)-(\\pi*r^2*h)) > 0.11",
+				"abs((2*\\pi*r^2)-(\\pi*r^2*h)) > 0.11",
+				"h <= 3*r"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(\\pi*r^2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(2*\\pi*r))/10;d}}",
+							"label": "Longueur du cercle",
+							"message": "C'est la longueur du cercle. L'aire d'un disque est égale à pi fois le carré du rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(2*\\pi*r^2))/10;d}}",
+							"label": "Doublé à tort",
+							"message": "Tu as multiplié par deux à tort : l'aire d'un disque est égale à pi fois le carré du rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(\\pi*r^2*h))/10;d}}",
+							"label": "Volume du cylindre",
+							"message": "C'est le volume du cylindre. La section est une figure plane : on demande son aire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La section est un disque superposable à la base du cylindre : son rayon est de ${{r}}~\\unit{cm}$ exactement.",
+					"L'aire d'un disque est égale à pi fois le carré de son rayon.",
+					"$$\\pi\\times {{r}}^2\\approx {{eval:round(10*(\\pi*r^2))/10;d}}$$",
+					"L'aire de la section est d'environ ${{eval:round(10*(\\pi*r^2))/10;d}}~\\unit{cm^2}$ au dixième près."
+				]
+			},
+			"hint": "Quelle est la forme de la section, et quelles sont ses dimensions ? Calcule ensuite l'aire de cette figure plane."
+		},
+		{
+			"statement": "Un cylindre a pour diamètre ${{D}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. On le coupe par un plan perpendiculaire à son axe.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsommets: O O'\nsection: perpendiculaire {{k}}\n```\n\nCalcule l'aire de la section, arrondie au dixième.\n\nAire $\\approx ?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				},
+				{
+					"name": "h",
+					"expression": "5..18"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [
+				"abs(10*(\\pi*r^2)-round(10*(\\pi*r^2))) < 0.4",
+				"mod(round(10*(\\pi*r^2)),10) != 0",
+				"abs(10*(\\pi*r^2)-round(10*(\\pi*r^2))) > 0.001",
+				"abs((\\pi*r^2)-(2*\\pi*r)) > 0.11",
+				"abs((\\pi*r^2)-(4*\\pi*r^2)) > 0.11",
+				"abs((\\pi*r^2)-(\\pi*r^2*h)) > 0.11",
+				"abs((2*\\pi*r)-(4*\\pi*r^2)) > 0.11",
+				"abs((2*\\pi*r)-(\\pi*r^2*h)) > 0.11",
+				"abs((4*\\pi*r^2)-(\\pi*r^2*h)) > 0.11",
+				"h <= 3*r"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(\\pi*r^2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(2*\\pi*r))/10;d}}",
+							"label": "Longueur du cercle",
+							"message": "C'est la longueur du cercle. L'aire d'un disque est égale à pi fois le carré du rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r^2))/10;d}}",
+							"label": "Diamètre au carré",
+							"message": "Tu as mis le diamètre au carré. L'aire d'un disque se calcule avec le rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(\\pi*r^2*h))/10;d}}",
+							"label": "Volume du cylindre",
+							"message": "C'est le volume du cylindre. La section est une figure plane : on demande son aire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La section est un disque superposable à la base du cylindre : son rayon est de ${{r}}~\\unit{cm}$ exactement.",
+					"L'aire d'un disque est égale à pi fois le carré de son rayon.",
+					"$$\\pi\\times {{r}}^2\\approx {{eval:round(10*(\\pi*r^2))/10;d}}$$",
+					"L'aire de la section est d'environ ${{eval:round(10*(\\pi*r^2))/10;d}}~\\unit{cm^2}$ au dixième près."
+				]
+			},
+			"hint": "Quelle est la forme de la section, et quelles sont ses dimensions ? Calcule ensuite l'aire de cette figure plane."
+		},
+		{
+			"statement": "Un gâteau roulé a la forme d'un cylindre de diamètre ${{D}}~\\unit{cm}$ et de longueur ${{h}}~\\unit{cm}$. On coupe une tranche perpendiculairement à son axe.\n\nCalcule l'aire de la section, arrondie au dixième.\n\nAire $\\approx ?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				},
+				{
+					"name": "h",
+					"expression": "5..18"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [
+				"abs(10*(\\pi*r^2)-round(10*(\\pi*r^2))) < 0.4",
+				"mod(round(10*(\\pi*r^2)),10) != 0",
+				"abs(10*(\\pi*r^2)-round(10*(\\pi*r^2))) > 0.001",
+				"abs((\\pi*r^2)-(2*\\pi*r)) > 0.11",
+				"abs((\\pi*r^2)-(4*\\pi*r^2)) > 0.11",
+				"abs((\\pi*r^2)-(\\pi*r^2*h)) > 0.11",
+				"abs((2*\\pi*r)-(4*\\pi*r^2)) > 0.11",
+				"abs((2*\\pi*r)-(\\pi*r^2*h)) > 0.11",
+				"abs((4*\\pi*r^2)-(\\pi*r^2*h)) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(\\pi*r^2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(2*\\pi*r))/10;d}}",
+							"label": "Longueur du cercle",
+							"message": "C'est la longueur du cercle. L'aire d'un disque est égale à pi fois le carré du rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r^2))/10;d}}",
+							"label": "Diamètre au carré",
+							"message": "Tu as mis le diamètre au carré. L'aire d'un disque se calcule avec le rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(\\pi*r^2*h))/10;d}}",
+							"label": "Volume du cylindre",
+							"message": "C'est le volume du cylindre. La section est une figure plane : on demande son aire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La section est un disque superposable à la base du cylindre : son rayon est de ${{r}}~\\unit{cm}$ exactement.",
+					"L'aire d'un disque est égale à pi fois le carré de son rayon.",
+					"$$\\pi\\times {{r}}^2\\approx {{eval:round(10*(\\pi*r^2))/10;d}}$$",
+					"L'aire de la section est d'environ ${{eval:round(10*(\\pi*r^2))/10;d}}~\\unit{cm^2}$ au dixième près."
+				]
+			},
+			"hint": "Quelle est la forme de la section, et quelles sont ses dimensions ? Calcule ensuite l'aire de cette figure plane."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["78.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueur du cercle",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["31.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du cercle. L'aire d'un disque est égale à pi fois le carré du rayon."
+			}
+		},
+		{
+			"description": "Doublé à tort",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["157.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par deux à tort : l'aire d'un disque est égale à pi fois le carré du rayon."
+			}
+		},
+		{
+			"description": "Volume du cylindre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["1099.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du cylindre. La section est une figure plane : on demande son aire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["78.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueur du cercle",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["31.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du cercle. L'aire d'un disque est égale à pi fois le carré du rayon."
+			}
+		},
+		{
+			"description": "Diamètre au carré",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["314.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au carré. L'aire d'un disque se calcule avec le rayon."
+			}
+		},
+		{
+			"description": "Volume du cylindre",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["1099.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du cylindre. La section est une figure plane : on demande son aire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["78.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueur du cercle",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["31.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du cercle. L'aire d'un disque est égale à pi fois le carré du rayon."
+			}
+		},
+		{
+			"description": "Diamètre au carré",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["314.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au carré. L'aire d'un disque se calcule avec le rayon."
+			}
+		},
+		{
+			"description": "Volume du cylindre",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"h": "14",
+				"k": "4",
+				"D": "10"
+			},
+			"answers": ["1099.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du cylindre. La section est une figure plane : on demande son aire."
+			}
+		}
+	]
+}

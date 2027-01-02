@@ -1,0 +1,258 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Résoudre un problème avec le volume d'une boule : cas 1",
+	"description": "Le nombre de billes fabriquées avec un bloc de métal.",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un bloc de métal est un cube de côté ${{a}}~\\unit{cm}$ exactement. On fond tout le métal pour fabriquer des billes pleines de rayon ${{eval:r;d}}~\\unit{cm}$ chacune.\n\nCalcule le nombre de billes entières qu'on peut fabriquer.\n\nNombre de billes $= ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6..15"
+				},
+				{
+					"name": "r",
+					"expression": "1|1.5|2|2.5"
+				}
+			],
+			"conditions": [
+				"3*a^3/(4*\\pi*r^3)-floor(3*a^3/(4*\\pi*r^3)) > 0.1",
+				"3*a^3/(4*\\pi*r^3)-floor(3*a^3/(4*\\pi*r^3)) < 0.95",
+				"3*a^3/(4*\\pi*r^3) > 9",
+				"3*a^3/(4*\\pi*r^3) < 900",
+				"abs((floor(3*a^3/(4*\\pi*r^3)))-(floor(3*a^3/(4*\\pi*r^3))+1)) > 0.04",
+				"abs((floor(3*a^3/(4*\\pi*r^3)))-(floor(a^3/(\\pi*r^3)))) > 0.04",
+				"abs((floor(3*a^3/(4*\\pi*r^3)))-(floor(3*a^3/(4*\\pi*r^2)))) > 0.04",
+				"abs((floor(3*a^3/(4*\\pi*r^3))+1)-(floor(a^3/(\\pi*r^3)))) > 0.04",
+				"abs((floor(3*a^3/(4*\\pi*r^3))+1)-(floor(3*a^3/(4*\\pi*r^2)))) > 0.04",
+				"abs((floor(a^3/(\\pi*r^3)))-(floor(3*a^3/(4*\\pi*r^2)))) > 0.04"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(3*a^3/(4*\\pi*r^3));d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(3*a^3/(4*\\pi*r^3))+1;d}}",
+							"label": "Arrondi au-dessus",
+							"message": "Il ne reste pas assez de métal pour une bille de plus. On garde seulement les billes entières."
+						},
+						{
+							"answer": "{{eval:floor(a^3/(\\pi*r^3));d}}",
+							"label": "Quatre tiers oublié",
+							"message": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						},
+						{
+							"answer": "{{eval:floor(3*a^3/(4*\\pi*r^2));d}}",
+							"label": "Rayon au carré",
+							"message": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Volume du bloc de métal, en centimètres cubes :\n\n$${{a}}^3={{eval:a^3;d}}$$",
+					"Volume d'une bille, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
+					"On divise le volume du bloc par celui d'une bille : on trouve environ ${{eval:round(100*3*a^3/(4*\\pi*r^3))/100;d}}$ billes.",
+					"On ne garde que les billes entières : on peut en fabriquer {{eval:floor(3*a^3/(4*\\pi*r^3));d}} au plus."
+				]
+			},
+			"hint": "Le métal garde le même volume. Combien de fois le volume d'une bille tient-il dans celui du bloc ?"
+		},
+		{
+			"statement": "Un lingot de métal est un pavé droit de ${{a}}~\\unit{cm}$ sur ${{b}}~\\unit{cm}$ sur ${{c}}~\\unit{cm}$ exactement. On fond tout le métal pour fabriquer des billes pleines de diamètre ${{D}}~\\unit{cm}$ chacune.\n\nCalcule le nombre de billes entières qu'on peut fabriquer.\n\nNombre de billes $= ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "12..25"
+				},
+				{
+					"name": "b",
+					"expression": "6..11"
+				},
+				{
+					"name": "c",
+					"expression": "3..5"
+				},
+				{
+					"name": "D",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "r",
+					"expression": "eval:D/2"
+				}
+			],
+			"conditions": [
+				"3*a*b*c/(4*\\pi*r^3)-floor(3*a*b*c/(4*\\pi*r^3)) > 0.1",
+				"3*a*b*c/(4*\\pi*r^3)-floor(3*a*b*c/(4*\\pi*r^3)) < 0.95",
+				"3*a*b*c/(4*\\pi*r^3) > 9",
+				"3*a*b*c/(4*\\pi*r^3) < 900",
+				"abs((floor(3*a*b*c/(4*\\pi*r^3)))-(floor(3*a*b*c/(4*\\pi*r^3))+1)) > 0.04",
+				"abs((floor(3*a*b*c/(4*\\pi*r^3)))-(floor(a*b*c/(\\pi*r^3)))) > 0.04",
+				"abs((floor(3*a*b*c/(4*\\pi*r^3)))-(floor(3*a*b*c/(4*\\pi*r^3)/8))) > 0.04",
+				"abs((floor(3*a*b*c/(4*\\pi*r^3))+1)-(floor(a*b*c/(\\pi*r^3)))) > 0.04",
+				"abs((floor(3*a*b*c/(4*\\pi*r^3))+1)-(floor(3*a*b*c/(4*\\pi*r^3)/8))) > 0.04",
+				"abs((floor(a*b*c/(\\pi*r^3)))-(floor(3*a*b*c/(4*\\pi*r^3)/8))) > 0.04"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(3*a*b*c/(4*\\pi*r^3));d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(3*a*b*c/(4*\\pi*r^3))+1;d}}",
+							"label": "Arrondi au-dessus",
+							"message": "Il ne reste pas assez de métal pour une bille de plus. On garde seulement les billes entières."
+						},
+						{
+							"answer": "{{eval:floor(a*b*c/(\\pi*r^3));d}}",
+							"label": "Quatre tiers oublié",
+							"message": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						},
+						{
+							"answer": "{{eval:floor(3*a*b*c/(4*\\pi*r^3)/8);d}}",
+							"label": "Diamètre au cube",
+							"message": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{eval:r;d}}$$",
+					"Volume du bloc de métal, en centimètres cubes :\n\n$${{a}}\\times {{b}}\\times {{c}}={{eval:a*b*c;d}}$$",
+					"Volume d'une bille, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
+					"On divise le volume du bloc par celui d'une bille : on trouve environ ${{eval:round(100*3*a*b*c/(4*\\pi*r^3))/100;d}}$ billes.",
+					"On ne garde que les billes entières : on peut en fabriquer {{eval:floor(3*a*b*c/(4*\\pi*r^3));d}} au plus."
+				]
+			},
+			"hint": "Le métal garde le même volume. Combien de fois le volume d'une bille tient-il dans celui du bloc ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9",
+				"r": "1.5"
+			},
+			"answers": ["51"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9",
+				"r": "1.5"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il ne reste pas assez de métal pour une bille de plus. On garde seulement les billes entières."
+			}
+		},
+		{
+			"description": "Quatre tiers oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9",
+				"r": "1.5"
+			},
+			"answers": ["68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "Rayon au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9",
+				"r": "1.5"
+			},
+			"answers": ["77"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "17",
+				"b": "10",
+				"c": "4",
+				"D": "4",
+				"r": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 1,
+			"variables": {
+				"a": "17",
+				"b": "10",
+				"c": "4",
+				"D": "4",
+				"r": "2"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il ne reste pas assez de métal pour une bille de plus. On garde seulement les billes entières."
+			}
+		},
+		{
+			"description": "Quatre tiers oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "17",
+				"b": "10",
+				"c": "4",
+				"D": "4",
+				"r": "2"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "Diamètre au cube",
+			"variationIndex": 1,
+			"variables": {
+				"a": "17",
+				"b": "10",
+				"c": "4",
+				"D": "4",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+			}
+		}
+	]
+}

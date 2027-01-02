@@ -1,0 +1,353 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "3-018"
+	},
+	"title": "Situer un point par rapport à une sphère : cas 1",
+	"description": "Le rayon est donné.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une sphère de centre $O$ a pour rayon ${{r}}~\\unit{cm}$. Le point $M$ est à ${{eval:d;d}}~\\unit{cm}$ du centre $O$.\n\nLe point $M$ est :\n\n```choix\nmelanger: non\n- à l'intérieur de la sphère\n- sur la sphère\n- à l'extérieur de la sphère\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..15"
+				},
+				{
+					"name": "k",
+					"expression": "3..25"
+				},
+				{
+					"name": "d",
+					"expression": "eval:r-k/10"
+				}
+			],
+			"conditions": ["d > 0.5"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sur la sphère à tort",
+							"message": "Le point est sur la sphère quand sa distance au centre est égale au rayon. Ce n'est pas le cas ici."
+						},
+						{
+							"answer": "2",
+							"label": "À l'extérieur à tort",
+							"message": "Le point est à l'extérieur quand sa distance au centre est plus grande que le rayon. Ce n'est pas le cas ici."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare la distance au rayon :\n\n$${{eval:d;d}} < {{r}}$$",
+					"La distance du point $M$ au centre est plus petite que le rayon : il est à l'intérieur de la sphère."
+				]
+			},
+			"hint": "Compare la distance du point au centre avec le rayon. Vérifie que les deux longueurs ont la même unité."
+		},
+		{
+			"statement": "Une sphère de centre $O$ a pour rayon ${{r}}~\\unit{cm}$. Le point $M$ est à ${{eval:d;d}}~\\unit{cm}$ du centre $O$.\n\nLe point $M$ est :\n\n```choix\nmelanger: non\n- à l'intérieur de la sphère\n- sur la sphère\n- à l'extérieur de la sphère\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..15"
+				},
+				{
+					"name": "k",
+					"expression": "3..25"
+				},
+				{
+					"name": "d",
+					"expression": "eval:r+k/10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "À l'intérieur à tort",
+							"message": "Le point est à l'intérieur quand sa distance au centre est plus petite que le rayon. Ce n'est pas le cas ici."
+						},
+						{
+							"answer": "1",
+							"label": "Sur la sphère à tort",
+							"message": "Le point est sur la sphère quand sa distance au centre est égale au rayon. Ce n'est pas le cas ici."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare la distance au rayon :\n\n$${{eval:d;d}} > {{r}}$$",
+					"La distance du point $M$ au centre est plus grande que le rayon : il est à l'extérieur de la sphère."
+				]
+			},
+			"hint": "Compare la distance du point au centre avec le rayon. Vérifie que les deux longueurs ont la même unité."
+		},
+		{
+			"statement": "Une sphère de centre $O$ a pour rayon ${{r}}~\\unit{cm}$. Le point $M$ est à ${{m}}~\\unit{mm}$ du centre $O$.\n\nLe point $M$ est :\n\n```choix\nmelanger: non\n- à l'intérieur de la sphère\n- sur la sphère\n- à l'extérieur de la sphère\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..15"
+				},
+				{
+					"name": "m",
+					"expression": "eval:10*r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "À l'intérieur à tort",
+							"message": "Le point est à l'intérieur quand sa distance au centre est plus petite que le rayon. Ce n'est pas le cas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Unités oubliées",
+							"message": "Les deux longueurs ne sont pas dans la même unité. Convertis-les avant de comparer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On met les longueurs dans la même unité : ${{m}}~\\unit{mm}$ font ${{r}}~\\unit{cm}$ exactement.",
+					"On compare la distance au rayon :\n\n$${{r}} = {{r}}$$",
+					"La distance du point $M$ au centre est égale au rayon : il est sur la sphère."
+				]
+			},
+			"hint": "Compare la distance du point au centre avec le rayon. Vérifie que les deux longueurs ont la même unité."
+		},
+		{
+			"statement": "Une sphère de centre $O$ a pour rayon ${{r}}~\\unit{cm}$. Le point $M$ est à ${{m}}~\\unit{mm}$ du centre $O$.\n\nLe point $M$ est :\n\n```choix\nmelanger: non\n- à l'intérieur de la sphère\n- sur la sphère\n- à l'extérieur de la sphère\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..15"
+				},
+				{
+					"name": "k",
+					"expression": "3..25"
+				},
+				{
+					"name": "d",
+					"expression": "eval:r-k/10"
+				},
+				{
+					"name": "m",
+					"expression": "eval:10*r-k"
+				}
+			],
+			"conditions": ["d > 0.5"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sur la sphère à tort",
+							"message": "Le point est sur la sphère quand sa distance au centre est égale au rayon. Ce n'est pas le cas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Unités oubliées",
+							"message": "Les deux longueurs ne sont pas dans la même unité. Convertis-les avant de comparer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On met les longueurs dans la même unité : ${{m}}~\\unit{mm}$ font ${{eval:d;d}}~\\unit{cm}$ exactement.",
+					"On compare la distance au rayon :\n\n$${{eval:d;d}} < {{r}}$$",
+					"La distance du point $M$ au centre est plus petite que le rayon : il est à l'intérieur de la sphère."
+				]
+			},
+			"hint": "Compare la distance du point au centre avec le rayon. Vérifie que les deux longueurs ont la même unité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"k": "21",
+				"d": "4.9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur la sphère à tort",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"k": "21",
+				"d": "4.9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est sur la sphère quand sa distance au centre est égale au rayon. Ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "À l'extérieur à tort",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"k": "21",
+				"d": "4.9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est à l'extérieur quand sa distance au centre est plus grande que le rayon. Ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"k": "21",
+				"d": "9.1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "À l'intérieur à tort",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"k": "21",
+				"d": "9.1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est à l'intérieur quand sa distance au centre est plus petite que le rayon. Ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Sur la sphère à tort",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"k": "21",
+				"d": "9.1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est sur la sphère quand sa distance au centre est égale au rayon. Ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "7",
+				"m": "70"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "À l'intérieur à tort",
+			"variationIndex": 2,
+			"variables": {
+				"r": "7",
+				"m": "70"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est à l'intérieur quand sa distance au centre est plus petite que le rayon. Ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Unités oubliées",
+			"variationIndex": 2,
+			"variables": {
+				"r": "7",
+				"m": "70"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité. Convertis-les avant de comparer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"r": "7",
+				"k": "21",
+				"d": "4.9",
+				"m": "49"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur la sphère à tort",
+			"variationIndex": 3,
+			"variables": {
+				"r": "7",
+				"k": "21",
+				"d": "4.9",
+				"m": "49"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est sur la sphère quand sa distance au centre est égale au rayon. Ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Unités oubliées",
+			"variationIndex": 3,
+			"variables": {
+				"r": "7",
+				"k": "21",
+				"d": "4.9",
+				"m": "49"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité. Convertis-les avant de comparer."
+			}
+		}
+	]
+}

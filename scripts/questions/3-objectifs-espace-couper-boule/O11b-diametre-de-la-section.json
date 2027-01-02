@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Calculer la distance du centre d'une boule au plan de coupe : cas 2",
+	"description": "Le diamètre de la section est donné, sans figure.",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une boule de centre $O$ a pour rayon ${{R}}~\\unit{cm}$. Un plan la coupe : la section est un disque de diamètre ${{S}}~\\unit{cm}$ exactement.\n\nCalcule la distance du point $O$ au plan de coupe, arrondie au dixième. Tu peux faire un schéma.\n\nDistance $\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "5..18"
+				},
+				{
+					"name": "s",
+					"expression": "2..14"
+				},
+				{
+					"name": "S",
+					"expression": "eval:2*s"
+				}
+			],
+			"conditions": [
+				"s < R-1",
+				"abs(10*(sqrt(R^2-s^2))-round(10*(sqrt(R^2-s^2)))) < 0.4",
+				"mod(round(10*(sqrt(R^2-s^2))),10) != 0",
+				"abs(10*(sqrt(R^2-s^2))-round(10*(sqrt(R^2-s^2)))) > 0.001",
+				"abs((sqrt(R^2-s^2))-(sqrt(R^2+s^2))) > 0.11",
+				"abs((sqrt(R^2-s^2))-(R-s)) > 0.11",
+				"abs((sqrt(R^2-s^2))-(sqrt(abs(R^2-S^2)))) > 0.11",
+				"abs((sqrt(R^2+s^2))-(R-s)) > 0.11",
+				"abs((sqrt(R^2+s^2))-(sqrt(abs(R^2-S^2)))) > 0.11",
+				"abs((R-s)-(sqrt(abs(R^2-S^2)))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(R^2-s^2)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(sqrt(R^2+s^2)))/10;d}}",
+							"label": "Carrés ajoutés",
+							"message": "Le rayon de la boule est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+						},
+						{
+							"answer": "{{eval:round(10*(R-s))/10;d}}",
+							"label": "Longueurs soustraites",
+							"message": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(abs(R^2-S^2))))/10;d}}",
+							"label": "Diamètre de la section",
+							"message": "Tu as pris le diamètre de la section. Le côté du triangle rectangle est son rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon de la section est la moitié de son diamètre : il mesure ${{s}}~\\unit{cm}$ exactement.",
+					"On note $H$ le centre de la section et $M$ un point de son bord. Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon de la boule.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Boule vue de profil : cercle de centre O, section de centre H, triangle OHM rectangle en H.\n---\nO = point(5, 3.3, etiquette=\"bas\")\nH = point(5, {{eval:round(100*(3.3+2.7*(sqrt(R^2-s^2))/({{R}})))/100;d}}, etiquette=\"bas-gauche\")\nM = point({{eval:round(100*(5+2.7*sqrt(({{R}})^2-(sqrt(R^2-s^2))^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*(sqrt(R^2-s^2))/({{R}})))/100;d}}, etiquette=\"droite\")\nN = point({{eval:round(100*(5-2.7*sqrt(({{R}})^2-(sqrt(R^2-s^2))^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*(sqrt(R^2-s^2))/({{R}})))/100;d}}, visible=faux)\ncercle(O, 2.7)\nsegment(N, M)\nsegment(O, H)\nsegment(O, M)\nangle(O, H, M, marque=\"carre\")\n```",
+					"$$OH^2=OM^2-HM^2={{R}}^2-{{s}}^2={{eval:R^2-s^2;d}}$$",
+					"$$OH=\\sqrt{{{eval:R^2-s^2;d}}}\\approx {{eval:round(10*(sqrt(R^2-s^2)))/10;d}}$$",
+					"Le plan est à environ ${{eval:round(10*(sqrt(R^2-s^2)))/10;d}}~\\unit{cm}$ du centre de la boule."
+				]
+			},
+			"hint": "Le centre de la boule, le centre de la section et un point de son bord forment un triangle rectangle. Lequel de ses côtés est un rayon de la boule ?"
+		},
+		{
+			"statement": "Une pastèque ressemble à une boule de centre $O$ et de rayon ${{R}}~\\unit{cm}$. On la coupe : la tranche est un disque de diamètre ${{S}}~\\unit{cm}$ exactement.\n\nCalcule la distance du point $O$ au plan de coupe, arrondie au dixième. Tu peux faire un schéma.\n\nDistance $\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "5..18"
+				},
+				{
+					"name": "s",
+					"expression": "2..14"
+				},
+				{
+					"name": "S",
+					"expression": "eval:2*s"
+				}
+			],
+			"conditions": [
+				"s < R-1",
+				"abs(10*(sqrt(R^2-s^2))-round(10*(sqrt(R^2-s^2)))) < 0.4",
+				"mod(round(10*(sqrt(R^2-s^2))),10) != 0",
+				"abs(10*(sqrt(R^2-s^2))-round(10*(sqrt(R^2-s^2)))) > 0.001",
+				"abs((sqrt(R^2-s^2))-(sqrt(R^2+s^2))) > 0.11",
+				"abs((sqrt(R^2-s^2))-(R-s)) > 0.11",
+				"abs((sqrt(R^2-s^2))-(sqrt(abs(R^2-S^2)))) > 0.11",
+				"abs((sqrt(R^2+s^2))-(R-s)) > 0.11",
+				"abs((sqrt(R^2+s^2))-(sqrt(abs(R^2-S^2)))) > 0.11",
+				"abs((R-s)-(sqrt(abs(R^2-S^2)))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(R^2-s^2)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(sqrt(R^2+s^2)))/10;d}}",
+							"label": "Carrés ajoutés",
+							"message": "Le rayon de la boule est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+						},
+						{
+							"answer": "{{eval:round(10*(R-s))/10;d}}",
+							"label": "Longueurs soustraites",
+							"message": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(abs(R^2-S^2))))/10;d}}",
+							"label": "Diamètre de la section",
+							"message": "Tu as pris le diamètre de la section. Le côté du triangle rectangle est son rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon de la section est la moitié de son diamètre : il mesure ${{s}}~\\unit{cm}$ exactement.",
+					"On note $H$ le centre de la section et $M$ un point de son bord. Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon de la boule.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Boule vue de profil : cercle de centre O, section de centre H, triangle OHM rectangle en H.\n---\nO = point(5, 3.3, etiquette=\"bas\")\nH = point(5, {{eval:round(100*(3.3+2.7*(sqrt(R^2-s^2))/({{R}})))/100;d}}, etiquette=\"bas-gauche\")\nM = point({{eval:round(100*(5+2.7*sqrt(({{R}})^2-(sqrt(R^2-s^2))^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*(sqrt(R^2-s^2))/({{R}})))/100;d}}, etiquette=\"droite\")\nN = point({{eval:round(100*(5-2.7*sqrt(({{R}})^2-(sqrt(R^2-s^2))^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*(sqrt(R^2-s^2))/({{R}})))/100;d}}, visible=faux)\ncercle(O, 2.7)\nsegment(N, M)\nsegment(O, H)\nsegment(O, M)\nangle(O, H, M, marque=\"carre\")\n```",
+					"$$OH^2=OM^2-HM^2={{R}}^2-{{s}}^2={{eval:R^2-s^2;d}}$$",
+					"$$OH=\\sqrt{{{eval:R^2-s^2;d}}}\\approx {{eval:round(10*(sqrt(R^2-s^2)))/10;d}}$$",
+					"Le plan est à environ ${{eval:round(10*(sqrt(R^2-s^2)))/10;d}}~\\unit{cm}$ du centre de la boule."
+				]
+			},
+			"hint": "Le centre de la boule, le centre de la section et un point de son bord forment un triangle rectangle. Lequel de ses côtés est un rayon de la boule ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "13",
+				"s": "4",
+				"S": "8"
+			},
+			"answers": ["12.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carrés ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"R": "13",
+				"s": "4",
+				"S": "8"
+			},
+			"answers": ["13.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rayon de la boule est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 0,
+			"variables": {
+				"R": "13",
+				"s": "4",
+				"S": "8"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "Diamètre de la section",
+			"variationIndex": 0,
+			"variables": {
+				"R": "13",
+				"s": "4",
+				"S": "8"
+			},
+			"answers": ["10.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre de la section. Le côté du triangle rectangle est son rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "13",
+				"s": "4",
+				"S": "8"
+			},
+			"answers": ["12.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carrés ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"R": "13",
+				"s": "4",
+				"S": "8"
+			},
+			"answers": ["13.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rayon de la boule est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"R": "13",
+				"s": "4",
+				"S": "8"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "Diamètre de la section",
+			"variationIndex": 1,
+			"variables": {
+				"R": "13",
+				"s": "4",
+				"S": "8"
+			},
+			"answers": ["10.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre de la section. Le côté du triangle rectangle est son rayon."
+			}
+		}
+	]
+}

@@ -1,0 +1,266 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Résoudre un problème avec la section d'une boule : cas 1",
+	"description": "La hauteur d'eau dans un récipient en demi-boule.",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un bol a la forme d'une demi-boule de rayon ${{R}}~\\unit{cm}$. Il contient de l'eau : la surface de l'eau est un disque de rayon ${{c}}~\\unit{cm}$ exactement.\n\nCalcule la hauteur d'eau au milieu du récipient.\n\nHauteur $= ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "5|10|13|15|17|20"
+				},
+				{
+					"name": "d",
+					"expression": "3|4|5|6|8|9|12|15|16"
+				},
+				{
+					"name": "c",
+					"expression": "eval:round(sqrt(abs(R^2-d^2)))"
+				},
+				{
+					"name": "S",
+					"expression": "eval:2*c"
+				}
+			],
+			"conditions": [
+				"d < R",
+				"abs(sqrt(abs(R^2-d^2))-round(sqrt(abs(R^2-d^2)))) < 0.0001",
+				"abs((R-d)-(d)) > 0.04",
+				"abs((R-d)-(R-c)) > 0.04",
+				"abs((R-d)-(R+d)) > 0.04",
+				"abs((d)-(R-c)) > 0.04",
+				"abs((d)-(R+d)) > 0.04",
+				"abs((R-c)-(R+d)) > 0.04"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R-d;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d;d}}",
+							"label": "Distance au centre",
+							"message": "C'est la distance du centre à la surface de l'eau. La hauteur d'eau est ce qui reste jusqu'au fond du bol."
+						},
+						{
+							"answer": "{{eval:R-c;d}}",
+							"label": "Longueurs soustraites",
+							"message": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+						},
+						{
+							"answer": "{{eval:R+d;d}}",
+							"label": "Distance ajoutée",
+							"message": "La surface de l'eau est plus bas que le centre : on retire la distance du rayon, on ne l'ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La surface de l'eau est une section de la boule dont le récipient est la moitié. Le centre $O$ de cette boule est au niveau du bord.",
+					"On note $H$ le centre de la section et $M$ un point de son bord. Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon de la boule.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Boule vue de profil : cercle de centre O, section de centre H, triangle OHM rectangle en H.\n---\nO = point(5, 3.3, etiquette=\"haut\")\nH = point(5, {{eval:round(100*(3.3+2.7*((0-d))/({{R}})))/100;d}}, etiquette=\"haut-gauche\")\nM = point({{eval:round(100*(5+2.7*sqrt(({{R}})^2-((0-d))^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*((0-d))/({{R}})))/100;d}}, etiquette=\"droite\")\nN = point({{eval:round(100*(5-2.7*sqrt(({{R}})^2-((0-d))^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*((0-d))/({{R}})))/100;d}}, visible=faux)\ncercle(O, 2.7)\nsegment(N, M)\nsegment(O, H)\nsegment(O, M)\nangle(O, H, M, marque=\"carre\")\n```",
+					"$$OH^2=OM^2-HM^2={{R}}^2-{{c}}^2={{eval:R^2-c^2;d}}$$",
+					"$$OH=\\sqrt{{{eval:R^2-c^2;d}}}={{d}}$$",
+					"Du centre au fond, il y a un rayon. La hauteur d'eau est la différence :",
+					"$${{R}}-{{d}}={{eval:R-d;d}}$$"
+				]
+			},
+			"hint": "Le centre de la boule est au niveau du bord du bol. Calcule d'abord la distance de ce centre à la surface de l'eau."
+		},
+		{
+			"statement": "Une vasque a la forme d'une demi-boule de rayon ${{R}}~\\unit{cm}$. Elle contient de l'eau : la surface de l'eau est un disque de diamètre ${{S}}~\\unit{cm}$ exactement.\n\nCalcule la hauteur d'eau au milieu du récipient.\n\nHauteur $= ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "5|10|13|15|17|20"
+				},
+				{
+					"name": "d",
+					"expression": "3|4|5|6|8|9|12|15|16"
+				},
+				{
+					"name": "c",
+					"expression": "eval:round(sqrt(abs(R^2-d^2)))"
+				},
+				{
+					"name": "S",
+					"expression": "eval:2*c"
+				}
+			],
+			"conditions": [
+				"d < R",
+				"abs(sqrt(abs(R^2-d^2))-round(sqrt(abs(R^2-d^2)))) < 0.0001",
+				"abs((R-d)-(d)) > 0.04",
+				"abs((R-d)-(R-c)) > 0.04",
+				"abs((R-d)-(R+d)) > 0.04",
+				"abs((d)-(R-c)) > 0.04",
+				"abs((d)-(R+d)) > 0.04",
+				"abs((R-c)-(R+d)) > 0.04"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R-d;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d;d}}",
+							"label": "Distance au centre",
+							"message": "C'est la distance du centre à la surface de l'eau. La hauteur d'eau est ce qui reste jusqu'au fond du bol."
+						},
+						{
+							"answer": "{{eval:R-c;d}}",
+							"label": "Longueurs soustraites",
+							"message": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+						},
+						{
+							"answer": "{{eval:R+d;d}}",
+							"label": "Distance ajoutée",
+							"message": "La surface de l'eau est plus bas que le centre : on retire la distance du rayon, on ne l'ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La surface de l'eau est une section de la boule dont le récipient est la moitié. Le centre $O$ de cette boule est au niveau du bord.",
+					"Le rayon de la surface est la moitié de son diamètre : il mesure ${{c}}~\\unit{cm}$ exactement.",
+					"On note $H$ le centre de la section et $M$ un point de son bord. Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon de la boule.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Boule vue de profil : cercle de centre O, section de centre H, triangle OHM rectangle en H.\n---\nO = point(5, 3.3, etiquette=\"haut\")\nH = point(5, {{eval:round(100*(3.3+2.7*((0-d))/({{R}})))/100;d}}, etiquette=\"haut-gauche\")\nM = point({{eval:round(100*(5+2.7*sqrt(({{R}})^2-((0-d))^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*((0-d))/({{R}})))/100;d}}, etiquette=\"droite\")\nN = point({{eval:round(100*(5-2.7*sqrt(({{R}})^2-((0-d))^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*((0-d))/({{R}})))/100;d}}, visible=faux)\ncercle(O, 2.7)\nsegment(N, M)\nsegment(O, H)\nsegment(O, M)\nangle(O, H, M, marque=\"carre\")\n```",
+					"$$OH^2=OM^2-HM^2={{R}}^2-{{c}}^2={{eval:R^2-c^2;d}}$$",
+					"$$OH=\\sqrt{{{eval:R^2-c^2;d}}}={{d}}$$",
+					"Du centre au fond, il y a un rayon. La hauteur d'eau est la différence :",
+					"$${{R}}-{{d}}={{eval:R-d;d}}$$"
+				]
+			},
+			"hint": "Le centre de la boule est au niveau du bord du bol. Calcule d'abord la distance de ce centre à la surface de l'eau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8",
+				"S": "16"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance au centre",
+			"variationIndex": 0,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8",
+				"S": "16"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance du centre à la surface de l'eau. La hauteur d'eau est ce qui reste jusqu'au fond du bol."
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 0,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8",
+				"S": "16"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "Distance ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8",
+				"S": "16"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La surface de l'eau est plus bas que le centre : on retire la distance du rayon, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8",
+				"S": "16"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance au centre",
+			"variationIndex": 1,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8",
+				"S": "16"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance du centre à la surface de l'eau. La hauteur d'eau est ce qui reste jusqu'au fond du bol."
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8",
+				"S": "16"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "Distance ajoutée",
+			"variationIndex": 1,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8",
+				"S": "16"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La surface de l'eau est plus bas que le centre : on retire la distance du rayon, on ne l'ajoute pas."
+			}
+		}
+	]
+}

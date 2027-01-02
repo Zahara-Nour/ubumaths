@@ -1,0 +1,357 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Résoudre un problème avec le volume d'une boule : cas 2",
+	"description": "La masse d'une boule.",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une bille pleine en acier a pour rayon ${{eval:r;d}}~\\unit{cm}$ exactement. Un centimètre cube de cet acier a une masse de ${{eval:m;d}}$ grammes.\n\nCalcule la masse de cette boule, arrondie au gramme.\n\nMasse $\\approx ?~\\unit{g}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1.5|2|2.5|3|3.5"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				},
+				{
+					"name": "m",
+					"expression": "7.8|7.9"
+				}
+			],
+			"conditions": [
+				"abs((4*\\pi*r^3/3*m)-round((4*\\pi*r^3/3*m))) < 0.4",
+				"abs((4*\\pi*r^3/3*m)-(4*\\pi*r^3/3)) > 1.1",
+				"abs((4*\\pi*r^3/3*m)-(4*\\pi*r^3/(3*m))) > 1.1",
+				"abs((4*\\pi*r^3/3*m)-(\\pi*r^3*m)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(4*\\pi*r^3/(3*m))) > 1.1",
+				"abs((4*\\pi*r^3/3)-(\\pi*r^3*m)) > 1.1",
+				"abs((4*\\pi*r^3/(3*m))-(\\pi*r^3*m)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(4*\\pi*r^3/3*m);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/3);d}}",
+							"label": "Volume au lieu de la masse",
+							"message": "C'est le volume de la boule. Il reste à calculer sa masse."
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/(3*m));d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "Chaque centimètre cube a la même masse : on multiplie le volume par cette masse, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(\\pi*r^3*m);d}}",
+							"label": "Quatre tiers oublié",
+							"message": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Volume de la boule, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
+					"On multiplie le volume par la masse d'un centimètre cube, sans arrondir avant :",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\times {{eval:m;d}}\\approx {{eval:round(4*\\pi*r^3/3*m);d}}$$",
+					"La masse de la boule est d'environ ${{eval:round(4*\\pi*r^3/3*m);d}}~\\unit{g}$ au gramme près."
+				]
+			},
+			"hint": "Calcule d'abord le volume. Si chaque centimètre cube a la même masse, comment trouver la masse totale ?"
+		},
+		{
+			"statement": "Une boule pleine en bois a pour diamètre ${{D}}~\\unit{cm}$ exactement. Un centimètre cube de ce bois a une masse de ${{eval:m;d}}$ grammes.\n\nCalcule la masse de cette boule, arrondie au gramme.\n\nMasse $\\approx ?~\\unit{g}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				},
+				{
+					"name": "m",
+					"expression": "0.6|0.7|0.8"
+				}
+			],
+			"conditions": [
+				"abs((4*\\pi*r^3/3*m)-round((4*\\pi*r^3/3*m))) < 0.4",
+				"abs((4*\\pi*r^3/3*m)-(4*\\pi*r^3/3)) > 1.1",
+				"abs((4*\\pi*r^3/3*m)-(4*\\pi*r^3/(3*m))) > 1.1",
+				"abs((4*\\pi*r^3/3*m)-(32*\\pi*r^3/3*m)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(4*\\pi*r^3/(3*m))) > 1.1",
+				"abs((4*\\pi*r^3/3)-(32*\\pi*r^3/3*m)) > 1.1",
+				"abs((4*\\pi*r^3/(3*m))-(32*\\pi*r^3/3*m)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(4*\\pi*r^3/3*m);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/3);d}}",
+							"label": "Volume au lieu de la masse",
+							"message": "C'est le volume de la boule. Il reste à calculer sa masse."
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/(3*m));d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "Chaque centimètre cube a la même masse : on multiplie le volume par cette masse, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(32*\\pi*r^3/3*m);d}}",
+							"label": "Diamètre au cube",
+							"message": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
+					"Volume de la boule, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
+					"On multiplie le volume par la masse d'un centimètre cube, sans arrondir avant :",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\times {{eval:m;d}}\\approx {{eval:round(4*\\pi*r^3/3*m);d}}$$",
+					"La masse de la boule est d'environ ${{eval:round(4*\\pi*r^3/3*m);d}}~\\unit{g}$ au gramme près."
+				]
+			},
+			"hint": "Calcule d'abord le volume. Si chaque centimètre cube a la même masse, comment trouver la masse totale ?"
+		},
+		{
+			"statement": "Une boule pleine en verre a pour diamètre ${{D}}~\\unit{cm}$ exactement. Un centimètre cube de ce verre a une masse de ${{eval:m;d}}$ grammes.\n\nCalcule la masse de cette boule, arrondie au gramme.\n\nMasse $\\approx ?~\\unit{g}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				},
+				{
+					"name": "m",
+					"expression": "2.4|2.5|2.6"
+				}
+			],
+			"conditions": [
+				"abs((4*\\pi*r^3/3*m)-round((4*\\pi*r^3/3*m))) < 0.4",
+				"abs((4*\\pi*r^3/3*m)-(4*\\pi*r^3/3)) > 1.1",
+				"abs((4*\\pi*r^3/3*m)-(4*\\pi*r^3/(3*m))) > 1.1",
+				"abs((4*\\pi*r^3/3*m)-(32*\\pi*r^3/3*m)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(4*\\pi*r^3/(3*m))) > 1.1",
+				"abs((4*\\pi*r^3/3)-(32*\\pi*r^3/3*m)) > 1.1",
+				"abs((4*\\pi*r^3/(3*m))-(32*\\pi*r^3/3*m)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(4*\\pi*r^3/3*m);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/3);d}}",
+							"label": "Volume au lieu de la masse",
+							"message": "C'est le volume de la boule. Il reste à calculer sa masse."
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/(3*m));d}}",
+							"label": "Division au lieu de multiplication",
+							"message": "Chaque centimètre cube a la même masse : on multiplie le volume par cette masse, on ne divise pas."
+						},
+						{
+							"answer": "{{eval:round(32*\\pi*r^3/3*m);d}}",
+							"label": "Diamètre au cube",
+							"message": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
+					"Volume de la boule, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
+					"On multiplie le volume par la masse d'un centimètre cube, sans arrondir avant :",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\times {{eval:m;d}}\\approx {{eval:round(4*\\pi*r^3/3*m);d}}$$",
+					"La masse de la boule est d'environ ${{eval:round(4*\\pi*r^3/3*m);d}}~\\unit{g}$ au gramme près."
+				]
+			},
+			"hint": "Calcule d'abord le volume. Si chaque centimètre cube a la même masse, comment trouver la masse totale ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "7.8",
+				"D": "4"
+			},
+			"answers": ["261"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Volume au lieu de la masse",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "7.8",
+				"D": "4"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume de la boule. Il reste à calculer sa masse."
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "7.8",
+				"D": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque centimètre cube a la même masse : on multiplie le volume par cette masse, on ne divise pas."
+			}
+		},
+		{
+			"description": "Quatre tiers oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "7.8",
+				"D": "4"
+			},
+			"answers": ["196"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"m": "0.6",
+				"D": "14"
+			},
+			"answers": ["862"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Volume au lieu de la masse",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"m": "0.6",
+				"D": "14"
+			},
+			"answers": ["1437"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume de la boule. Il reste à calculer sa masse."
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"m": "0.6",
+				"D": "14"
+			},
+			"answers": ["2395"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque centimètre cube a la même masse : on multiplie le volume par cette masse, on ne divise pas."
+			}
+		},
+		{
+			"description": "Diamètre au cube",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"m": "0.6",
+				"D": "14"
+			},
+			"answers": ["6896"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"m": "2.6",
+				"D": "6"
+			},
+			"answers": ["294"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Volume au lieu de la masse",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"m": "2.6",
+				"D": "6"
+			},
+			"answers": ["113"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume de la boule. Il reste à calculer sa masse."
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"m": "2.6",
+				"D": "6"
+			},
+			"answers": ["43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque centimètre cube a la même masse : on multiplie le volume par cette masse, on ne divise pas."
+			}
+		},
+		{
+			"description": "Diamètre au cube",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"m": "2.6",
+				"D": "6"
+			},
+			"answers": ["2352"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+			}
+		}
+	]
+}
