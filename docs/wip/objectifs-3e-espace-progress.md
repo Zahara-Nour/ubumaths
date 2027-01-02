@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1, liste de 16 objectifs proposée à David le 2027-01-01, pas encore validée.
-- **Prochaine action** : après sa réponse, étape 2 (les deux paquets, groupe par groupe).
-- **En attente de David** : la validation de la liste (validation 1).
+- **État** : étape 1 validée le 2027-01-02 (16 objectifs). Étape 2 en cours : les deux paquets, groupe par groupe.
+- **Prochaine action** : proposer les paquets du groupe 1, puis des suivants.
+- **En attente de David** : la validation des paquets (validation 2), un groupe à la fois.
 - **Pièges** : `7bb95104` mélange les sections du pavé, du cylindre et de la boule, et sert aux séries : ne pas le découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace`.
 
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarit : trigonométrie, `docs/archive
   3-021 (volume d'une boule).
 - 25 modèles de questions publiés reliés à ces points, tous de 3e ; aucun n'est encore dans un objectif.
 
-## Étape 1 : la liste (proposée le 2027-01-01, à valider)
+## Étape 1 : la liste (validée par David le 2027-01-02, telle quelle)
 
 **Reconnaître une sphère et une boule**
 
