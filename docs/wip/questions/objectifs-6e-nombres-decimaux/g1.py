@@ -4,7 +4,7 @@ Usage : python3 docs/wip/questions/objectifs-6e-nombres-decimaux/g1.py scripts/q
 """
 import sys
 
-from commun_6dec import COMPLETE, DECIMAUX, ENTIERS, RANG, RANGS, chiffre, d, distinctes, ev, groupe, nombre, qcm, selon, var
+from commun_6dec import COMPLETE, DECIMALE, DECIMAUX, ENTIERS, RANG, RANGS, chiffre, d, distinctes, ev, groupe, nombre, qcm, selon, var
 
 modele = groupe(sys.argv[1], ENTIERS + ' > décomposition')
 A, B = '6-101', '6-102'
@@ -82,7 +82,7 @@ modele('O2b-dixiemes-centiemes', T2 % 2, 'Dixièmes ou centièmes.', A,
         nombre('Dans $%s$, le nombre de centièmes est $?$.' % Y, 'floor((1000*u+c)/10)', [('floor(c/10)', 'Partie décimale seule', PART % 'centièmes'), ('mod(floor(c/10),10)', 'Chiffre seul', SEUL), ('floor((1000*u+c)/100)', 'Un rang trop tôt', TOT)], V2,
                ['${{u}}$ unités, c\'est $%s$ centièmes, et il y en a encore $%s$ après la virgule.' % (ev('100*u'), ev('floor(c/10)')), 'Dans $%s$, il y a $%s$ centièmes.' % (Y, ev('floor((1000*u+c)/10)'))], H2B, ['mod(c,10) != 0']),
         nombre('Dans ${{u}}{,}{{c}}$, le nombre de centièmes est $?$.', '100*u+10*c', [('10*u+c', 'Un rang trop tôt', TOT), ('10*c', 'Partie décimale seule', PART % 'centièmes'), ('c', 'Chiffre après la virgule', 'Ce chiffre compte des dixièmes, et chaque unité contient aussi des centièmes.')], [var('u', '2..99'), var('c', '1..9')],
-               ['${{u}}$ unités, c\'est $%s$ centièmes ; ${{c}}$ dixième{{if:c>1|s}}, c\'est $%s$ centièmes.' % (ev('100*u'), ev('10*c')), 'Dans ${{u}}{,}{{c}}$, il y a $%s$ centièmes.' % ev('100*u+10*c')], H2B)],
+               ['${{u}}$ unités, c\'est $%s$ centièmes. ${{c}}$ dixième{{if:c>1|s}}, c\'est $%s$ centièmes.' % (ev('100*u'), ev('10*c')), 'Dans ${{u}}{,}{{c}}$, il y a $%s$ centièmes.' % ev('100*u+10*c')], H2B)],
        [{'u': 12, 'c': 347}, {'u': 12, 'c': 347}, {'u': 3, 'c': 4}], delay=40)
 
 # --- Objectif 3 : d'une unité à une autre --------------------------------------------------------------------------
@@ -121,7 +121,7 @@ modele('O3b-vers-plus-grande', T3 % 2, 'Vers une unité plus grande, résultat e
        [grande(ev('k*10^(w-u)'), 'k*10^(w-u)', [var('k', '2..9'), var('u', '0..4'), var('w', '1..6')], PLUS, 'w', selon('w', RANGS), ['w-u >= 1', 'w-u <= 3']),
         grande('{{n}}', 'n', [var('n', '11..99'), var('u', '0..2')], {0: 'millièmes', 1: 'centièmes', 2: 'dixièmes'}, '3', '{{if:n>=2*10^(3-u)|unités|unité}}', ['mod(n,10) != 0']),
         grande('{{n}}', 'n', [var('n', '2..9'), var('u', '1..5'), var('w', '2..6')], {1: 'centièmes', 2: 'dixièmes', 3: 'unités', 4: 'dizaines', 5: 'centaines'}, 'w', selon('w', RANG), ['w-u >= 1', 'w-u <= 2'])],
-       [{'k': 6, 'u': 2, 'w': 4}, {'n': 45, 'u': 1}, {'n': 7, 'u': 3, 'w': 4}], consigne=COMPLETE, delay=45, noeud=DEC)
+       [{'k': 6, 'u': 2, 'w': 4}, {'n': 45, 'u': 1}, {'n': 7, 'u': 3, 'w': 4}], consigne=DECIMALE, delay=45, noeud=DEC)
 
 # --- Objectif 4 : changer le rang d'un chiffre ----------------------------------------------------------------------
 H4 = 'Le chiffre doit-il valoir plus ou moins ? Compte ensuite les rangs à franchir.'
@@ -157,7 +157,7 @@ modele('O5a-rang-vide', T5 % 1, 'Unités de numération dans le désordre, avec 
        [nombre(ECRIT % ('${{b}}$ %s et ${{a}}$ %s' % (selon('l', RANGS[:2]), selon('h', {4: 'dizaines', 5: 'centaines'}))), 'a*10^(h-3)+b/10^(3-l)',
                [('a*10^(h-3)+b/10', 'Zéro oublié après la virgule', VIDE % 'après la virgule'), ('a+b/10^(3-l)', 'Zéro oublié avant la virgule', VIDE % 'avant la virgule'), ('a+b/10', 'Tous les zéros oubliés', VIDE % 'avant et après la virgule')],
                AB + [var('h', '4|5'), var('l', '0|1')],
-               ['${{a}}$ %s : $%s$ ; ${{b}}$ %s : $%s$.' % (selon('h', {4: 'dizaines', 5: 'centaines'}), ev('a*10^(h-3)'), selon('l', RANGS[:2]), d('b/10^(3-l)')), '$%s+%s=%s$.' % (ev('a*10^(h-3)'), d('b/10^(3-l)'), d('a*10^(h-3)+b/10^(3-l)'))], H5),
+               ['${{a}}$ %s, c\'est $%s$. ${{b}}$ %s, c\'est $%s$.' % (selon('h', {4: 'dizaines', 5: 'centaines'}), ev('a*10^(h-3)'), selon('l', RANGS[:2]), d('b/10^(3-l)')), '$%s+%s=%s$.' % (ev('a*10^(h-3)'), d('b/10^(3-l)'), d('a*10^(h-3)+b/10^(3-l)'))], H5),
         nombre(ECRIT % '${{b}}$ dixièmes, ${{a}}$ centaines et ${{c}}$ millièmes', 'a*100+b/10+c/1000',
                [('a*100+b/10+c/100', 'Zéro oublié après la virgule', VIDE % 'après la virgule'), ('a+b/10+c/1000', 'Zéros oubliés avant la virgule', VIDE % 'avant la virgule'), ('a+b/10+c/100', 'Tous les zéros oubliés', VIDE % 'avant et après la virgule')], ABC,
                ['Il n\'y a ni dizaine, ni unité, ni centième : on écrit $0$ à ces rangs.', '$%s+%s+%s=%s$.' % (ev('100*a'), d('b/10'), d('c/1000'), d('a*100+b/10+c/1000'))], H5),
@@ -171,9 +171,9 @@ APRESV = 'Tu as écrit tout le premier groupe après la virgule : il contient d�
 UNI = 'Tu as compté le premier groupe comme des unités.'
 modele('O5b-groupes', T5 % 2, 'Plus de dix dixièmes, plus de cent centièmes.', A,
        [nombre(ECRIT % '${{n}}$ dixièmes et ${{b}}$ millièmes', 'n/10+b/1000', [('n/100+b/1000', 'Tout après la virgule', APRESV), ('n+b/1000', 'Groupe compté en unités', UNI), ('n/10+b/100', 'Rang vide oublié', 'Il n\'y a pas de centième : ce rang s\'écrit avec un zéro.')], [var('n', '11..99'), var('b', '2..9')],
-               ['${{n}}$ dixièmes : $%s$ ; ${{b}}$ millièmes : $%s$.' % (d('n/10'), d('b/1000')), '$%s+%s=%s$.' % (d('n/10'), d('b/1000'), d('n/10+b/1000'))], H5B, ['mod(n,10) != 0']),
+               ['${{n}}$ dixièmes, c\'est $%s$. ${{b}}$ millièmes, c\'est $%s$.' % (d('n/10'), d('b/1000')), '$%s+%s=%s$.' % (d('n/10'), d('b/1000'), d('n/10+b/1000'))], H5B, ['mod(n,10) != 0']),
         nombre(ECRIT % '${{n}}$ dixièmes et ${{b}}$ centièmes', 'n/10+b/100', [('n/100+b/1000', 'Tout après la virgule', APRESV), ('n+b/100', 'Groupe compté en unités', UNI), ('(n+b)/10', 'Centièmes comptés en dixièmes', 'Un centième est dix fois plus petit qu\'un dixième.')], [var('n', '11..99'), var('b', '2..9')],
-               ['${{n}}$ dixièmes : $%s$ ; ${{b}}$ centièmes : $%s$.' % (d('n/10'), d('b/100')), '$%s+%s=%s$.' % (d('n/10'), d('b/100'), d('n/10+b/100'))], H5B, ['mod(n,10) != 0']),
+               ['${{n}}$ dixièmes, c\'est $%s$. ${{b}}$ centièmes, c\'est $%s$.' % (d('n/10'), d('b/100')), '$%s+%s=%s$.' % (d('n/10'), d('b/100'), d('n/10+b/100'))], H5B, ['mod(n,10) != 0']),
         nombre(ECRIT % '${{n}}$ centièmes et ${{b}}$ millièmes', 'n/100+b/1000', [('n/1000+b/10000', 'Tout après la virgule', APRESV), ('n+b/1000', 'Groupe compté en unités', UNI), ('(n+b)/100', 'Millièmes comptés en centièmes', 'Un millième est dix fois plus petit qu\'un centième.')], [var('n', '101..999'), var('b', '2..9')],
-               ['${{n}}$ centièmes : $%s$ ; ${{b}}$ millièmes : $%s$.' % (d('n/100'), d('b/1000')), '$%s+%s=%s$.' % (d('n/100'), d('b/1000'), d('n/100+b/1000'))], H5B, ['mod(n,10) != 0'])],
+               ['${{n}}$ centièmes, c\'est $%s$. ${{b}}$ millièmes, c\'est $%s$.' % (d('n/100'), d('b/1000')), '$%s+%s=%s$.' % (d('n/100'), d('b/1000'), d('n/100+b/1000'))], H5B, ['mod(n,10) != 0'])],
        [{'n': 34, 'b': 5}, {'n': 34, 'b': 5}, {'n': 327, 'b': 5}], delay=45)

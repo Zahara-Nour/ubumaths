@@ -12,7 +12,7 @@
 	"shared": {
 		"cleanCoefficients": true
 	},
-	"exerciseInstruction": "Complète.",
+	"exerciseInstruction": "Donne l'écriture décimale.",
 	"options": {
 		"constraints": {
 			"spacesFromFourDigits": true,

@@ -63,7 +63,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Classe des millions : ${{M}}$ ; classe des mille : $000$ ; classe des unités : $0{{U}}$.",
+					"Dans l'ordre des classes : ${{M}}$ millions, $000$ mille, $0{{U}}$ unités.",
 					"Le nombre s'écrit ${{eval:1000000*M+U}}$."
 				]
 			},
@@ -113,7 +113,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Classe des milliards : ${{G}}$ ; classe des millions : $000$ ; classe des mille : $0{{K}}$ ; classe des unités : $000$.",
+					"Dans l'ordre des classes : ${{G}}$ milliards, $000$ million, $0{{K}}$ mille, $000$ unité.",
 					"Le nombre s'écrit ${{eval:1000000000*G+1000*K}}$."
 				]
 			},
@@ -167,7 +167,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Classe des millions : ${{M}}$ ; classe des mille : $00{{K}}$ ; classe des unités : $0{{U}}$.",
+					"Dans l'ordre des classes : ${{M}}$ millions, $00{{K}}$ mille, $0{{U}}$ unités.",
 					"Le nombre s'écrit ${{eval:1000000*M+1000*K+U}}$."
 				]
 			},

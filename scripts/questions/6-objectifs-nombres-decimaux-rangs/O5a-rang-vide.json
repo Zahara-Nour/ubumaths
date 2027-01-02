@@ -71,7 +71,7 @@
 			],
 			"correction": {
 				"steps": [
-					"${{a}}$ {{if:h==4|dizaines|centaines}} : ${{eval:a*10^(h-3)}}$ ; ${{b}}$ {{if:l==0|millièmes|centièmes}} : ${{eval:b/10^(3-l);d}}$.",
+					"${{a}}$ {{if:h==4|dizaines|centaines}}, c'est ${{eval:a*10^(h-3)}}$. ${{b}}$ {{if:l==0|millièmes|centièmes}}, c'est ${{eval:b/10^(3-l);d}}$.",
 					"${{eval:a*10^(h-3)}}+{{eval:b/10^(3-l);d}}={{eval:a*10^(h-3)+b/10^(3-l);d}}$."
 				]
 			},

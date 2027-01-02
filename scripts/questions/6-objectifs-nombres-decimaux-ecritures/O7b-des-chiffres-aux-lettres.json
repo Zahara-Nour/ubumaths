@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Classe des milliards : ${{G}}$ ; des millions : ${{M}}$ ; des mille : rien ; des unités : ${{U}}$.",
+					"Dans l'ordre des classes : ${{G}}$ milliards, ${{M}}$ millions, aucun millier, ${{U}}$ unités.",
 					"On lit : {{if:G==2|deux|{{if:G==3|trois|{{if:G==4|quatre|{{if:G==5|cinq|{{if:G==6|six|{{if:G==7|sept|{{if:G==8|huit|neuf}}}}}}}}}}}}}} milliards {{if:M==12|douze|{{if:M==25|vingt-cinq|{{if:M==34|trente-quatre|{{if:M==46|quarante-six|{{if:M==58|cinquante-huit|soixante-trois}}}}}}}}}} millions {{if:U==12|douze|{{if:U==25|vingt-cinq|{{if:U==34|trente-quatre|{{if:U==46|quarante-six|{{if:U==58|cinquante-huit|soixante-trois}}}}}}}}}}."
 				]
 			},
@@ -107,7 +107,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Classe des millions : ${{M}}$ ; des mille : ${{K}}$ ; des unités : ${{c}}00$.",
+					"Dans l'ordre des classes : ${{M}}$ millions, ${{K}}$ mille, ${{c}}00$ unités.",
 					"On lit : {{if:M==2|deux|{{if:M==3|trois|{{if:M==4|quatre|{{if:M==5|cinq|{{if:M==6|six|{{if:M==7|sept|{{if:M==8|huit|neuf}}}}}}}}}}}}}} millions {{if:K==12|douze|{{if:K==25|vingt-cinq|{{if:K==34|trente-quatre|{{if:K==46|quarante-six|{{if:K==58|cinquante-huit|soixante-trois}}}}}}}}}}-mille-{{if:c==2|deux|{{if:c==3|trois|{{if:c==4|quatre|{{if:c==5|cinq|{{if:c==6|six|{{if:c==7|sept|{{if:c==8|huit|neuf}}}}}}}}}}}}}}-cents."
 				]
 			},

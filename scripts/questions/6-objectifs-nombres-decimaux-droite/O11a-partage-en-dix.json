@@ -20,7 +20,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Sur cette demi-droite graduée, un petit intervalle vaut $?$.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(n+1)/10^p;d}}\nstep: {{eval:1/(10*10^p);d}}\nmajor: 10\n```",
+			"statement": "Sur cette demi-droite graduée, un petit intervalle vaut, en écriture décimale, $?$.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(n+1)/10^p;d}}\nstep: {{eval:1/(10*10^p);d}}\nmajor: 10\nlabels: {{eval:(n+0)/10^p;d}}, {{eval:(n+1)/10^p;d}}\n```",
 			"variables": [
 				{
 					"name": "p",

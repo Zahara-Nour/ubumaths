@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le chiffre qui suit est ${{c}}$ : on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.",
+					"Après le rang demandé, le chiffre ${{c}}$ est supérieur ou égal à $5$, on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.",
 					"L'arrondi est ${{eval:u+1}}$, qu'on peut écrire ${{eval:u+1}}{,}0$."
 				]
 			},
@@ -118,7 +118,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le chiffre qui suit est ${{c}}$ : on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.",
+					"Après le rang demandé, le chiffre ${{c}}$ est supérieur ou égal à $5$, on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.",
 					"L'arrondi est ${{eval:u+(a+1)/10;d}}$, qu'on peut écrire ${{eval:u+(a+1)/10;d}}0$."
 				]
 			},
@@ -168,7 +168,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le chiffre qui suit est ${{c}}$ : on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.",
+					"Après le rang demandé, le chiffre ${{c}}$ est supérieur ou égal à $5$, on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.",
 					"L'arrondi est ${{eval:10*t+10}}$."
 				]
 			},

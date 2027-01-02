@@ -8,9 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 21 objectifs en 4 groupes validée, paquets des 4 groupes validés le 2027-01-02.
-- **Prochaine action** : étape 3, écrire les 34 modèles neufs, un dossier par groupe (`scripts/questions/6-objectifs-nombres-decimaux-<groupe>/`).
-- **En attente de David** : rien.
+- **État** : liste et paquets validés ; les 34 modèles neufs sont écrits (étape 3), joués en base locale et vus à l'écran.
+- **Prochaine action** : PR des modèles mergée → rouvrir un worktree, David crée les brouillons, commiter les `id`, puis la
+  migration de rangement et la relecture dans `/dev/modeles`.
+- **En attente de David** : la création des brouillons en prod (après le merge), quatre dossiers.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
@@ -180,3 +181,16 @@ Sept modèles neufs. Écarté : `df574c92` (axe vertical d'un diagramme, chapitr
       un, différent de 3,5 ; toute réponse juste est acceptée).
 
 Dix modèles neufs. Total du chapitre : 9 + 8 + 7 + 10 = 34.
+
+## Étape 3 : les modèles (2027-01-02)
+
+Quatre dossiers `scripts/questions/6-objectifs-nombres-decimaux-<groupe>/` : `rangs` (9), `ecritures` (8), `droite` (7),
+`comparer` (10). Générés par `docs/wip/questions/objectifs-6e-nombres-decimaux/g1.py` à `g4.py`.
+
+- Simulation en prod : 34 modèles acceptés, aucun homonyme. Droites graduées : 2 100 tirages, 0 problème.
+- Une variation au moins de chaque modèle photographiée au format téléphone, énoncé et correction.
+- Joués dans l'aperçu local, une réponse juste puis une fausse : 32 par `essai-du-lot.ts`, les 2 « placer » par `placer.ts`.
+- Espaces : affichés dès 4 chiffres, mais une réponse écrite sans espace est juste. « 6,0 » est accepté quand on arrondit
+  ou encadre avec un 9 (O18b, O20b).
+- O3b, O11, O12, O13 demandent l'écriture décimale : une fraction y vaut la moitié des points.
+- O21b : aucune erreur prévue (le juge ne l'admet pas pour une case à plusieurs bonnes réponses), un seul message.

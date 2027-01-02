@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"${{n}}$ dixièmes : ${{eval:n/10;d}}$ ; ${{b}}$ millièmes : ${{eval:b/1000;d}}$.",
+					"${{n}}$ dixièmes, c'est ${{eval:n/10;d}}$. ${{b}}$ millièmes, c'est ${{eval:b/1000;d}}$.",
 					"${{eval:n/10;d}}+{{eval:b/1000;d}}={{eval:n/10+b/1000;d}}$."
 				]
 			},
@@ -115,7 +115,7 @@
 			],
 			"correction": {
 				"steps": [
-					"${{n}}$ dixièmes : ${{eval:n/10;d}}$ ; ${{b}}$ centièmes : ${{eval:b/100;d}}$.",
+					"${{n}}$ dixièmes, c'est ${{eval:n/10;d}}$. ${{b}}$ centièmes, c'est ${{eval:b/100;d}}$.",
 					"${{eval:n/10;d}}+{{eval:b/100;d}}={{eval:n/10+b/100;d}}$."
 				]
 			},
@@ -166,7 +166,7 @@
 			],
 			"correction": {
 				"steps": [
-					"${{n}}$ centièmes : ${{eval:n/100;d}}$ ; ${{b}}$ millièmes : ${{eval:b/1000;d}}$.",
+					"${{n}}$ centièmes, c'est ${{eval:n/100;d}}$. ${{b}}$ millièmes, c'est ${{eval:b/1000;d}}$.",
 					"${{eval:n/100;d}}+{{eval:b/1000;d}}={{eval:n/100+b/1000;d}}$."
 				]
 			},

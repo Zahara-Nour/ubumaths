@@ -10,13 +10,15 @@ modele = groupe(sys.argv[1], DECIMAUX + ' > droite graduée')
 W = '10^p'  # l'écart entre deux nombres écrits est 1/W
 
 
-def droite(debut, fin, pas, parts, suite=''):
-    return '\n\n```line\nstart: %s\nend: %s\nstep: %s\nmajor: %s\n%s```' % (d(debut), d(fin), d(pas), parts, suite)
+def droite(debut, fin, pas, parts, suite='', ecrits=2):
+    """`ecrits` : combien de nombres écrits ; sans `labels`, une droite au centième affiche des fractions (17/5)."""
+    labels = ', '.join(d('(n+%d)/%s' % (i, W)) for i in range(ecrits))
+    return '\n\n```line\nstart: %s\nend: %s\nstep: %s\nmajor: %s\nlabels: %s\n%s```' % (d(debut), d(fin), d(pas), parts, labels, suite)
 
 
 # --- Objectif 11 : ce que vaut un petit intervalle -------------------------------------------------------------------
 T11 = 'Ce que vaut un petit intervalle : cas %d'
-VAUT = 'Sur cette demi-droite graduée, un petit intervalle vaut $?$.'
+VAUT = 'Sur cette demi-droite graduée, un petit intervalle vaut, en écriture décimale, $?$.'
 H11 = 'Calcule l\'écart entre deux nombres écrits, puis compte les petits intervalles entre eux.'
 GRAND = 'C\'est l\'écart entre deux nombres écrits : il est partagé en plusieurs petits intervalles.'
 PETIT = 'C\'est dix fois trop petit : regarde les deux nombres écrits.'
@@ -36,7 +38,7 @@ modele('O11a-partage-en-dix', T11 % 1, 'Partage en dix, entre deux entiers, deux
 
 
 def partage(k, erreurs):
-    return nombre(VAUT + droite('n/' + W, '(n+2)/' + W, '1/(k*%s)' % W, '{{k}}'), '1/(k*%s)' % W, erreurs + [('1/(10*%s)' % W, 'Partage en dix supposé', OFFICE), ('k/(10*%s)' % W, 'Nombre de parts écrit après la virgule', PARTS)],
+    return nombre(VAUT + droite('n/' + W, '(n+2)/' + W, '1/(k*%s)' % W, '{{k}}', ecrits=3), '1/(k*%s)' % W, erreurs + [('1/(10*%s)' % W, 'Partage en dix supposé', OFFICE), ('k/(10*%s)' % W, 'Nombre de parts écrit après la virgule', PARTS)],
                   [var('k', k), var('p', '0|1'), var('n', '2..48')], e11('{{k}}'), H11, ['mod(n,10) != 0', 'mod(n,10) < 8'])
 
 
@@ -46,7 +48,7 @@ modele('O11b-autre-partage', T11 % 2, 'Partage en deux, quatre ou cinq.', '6-108
 
 # --- Objectif 12 : lire une abscisse -----------------------------------------------------------------------------------
 T12 = 'Lire l\'abscisse d\'un point : cas %d'
-ABS = 'L\'abscisse du point $A$ est $?$.'
+ABS = 'L\'abscisse du point $A$, en écriture décimale, est $?$.'
 H12 = 'Cherche d\'abord ce que vaut un petit intervalle, puis avance depuis le nombre écrit à gauche du point.'
 TRAITS = 'Tu as compté le trait de départ : compte les petits intervalles, d\'un trait au suivant.'
 UNPAS = 'Un petit intervalle ne vaut pas l\'écart entre deux nombres écrits : cet écart est partagé.'
@@ -55,7 +57,7 @@ C12 = ['mod(n,10) != 0', 'mod(n,10) < 8']
 
 
 def lire(j, k, x):
-    return ['Un petit intervalle vaut $%s$.' % d('1/(%s*%s)' % (k, W)), 'Le point est à $%s$ petit{{if:%s>1|s}} intervalle{{if:%s>1|s}} de $%s$ : $%s+%s=%s$.' % (ev(j), j, j, d('n/' + W), d('n/' + W), d('(%s)/(%s*%s)' % (j, k, W)), d(x))]
+    return ['Un petit intervalle vaut $%s$.' % d('1/(%s*%s)' % (k, W)), 'Le point est à $%s$ petit{{if:%s>1|s}} intervalle{{if:%s>1|s}} de $%s$.' % (ev(j), j, j, d('n/' + W)), '$%s+%s=%s$.' % (d('n/' + W), d('(%s)/(%s*%s)' % (j, k, W)), d(x))]
 
 
 X = 'n/%s+j/(10*%s)' % (W, W)
@@ -71,7 +73,7 @@ CK = C12 + ['mod(j,k) != 0', 'j < 2*k']
 
 
 def autre(k, erreurs):
-    return nombre(ABS + droite('n/' + W, '(n+2)/' + W, '1/(k*%s)' % W, '{{k}}', 'points: A=%s\n' % d(XK)), XK,
+    return nombre(ABS + droite('n/' + W, '(n+2)/' + W, '1/(k*%s)' % W, '{{k}}', 'points: A=%s\n' % d(XK), 3), XK,
                   [('n/%s+j/(10*%s)' % (W, W), 'Partage en dix supposé', OFFICE), ('n/%s+j/%s' % (W, W), 'Un rang trop grand', UNPAS)] + erreurs, [var('k', k)] + VK[1:], lire('j', 'k', XK), H12, CK)
 
 
@@ -106,7 +108,7 @@ H14 = 'Cherche d\'abord ce que vaut un petit intervalle, puis avance depuis le n
 
 
 def placer(x, fin, k, variables, conditions):
-    return variation('Place le nombre $%s$ sur la demi-droite graduée.' % d(x) + droite('n/' + W, fin, '1/(%s*%s)' % (k, W), k if k == '10' else '{{k}}', 'placer: %s\n' % d(x)), variables, [], lire('j', k, x), H14, conditions)
+    return variation('Place le nombre $%s$ sur la demi-droite graduée.' % d(x) + droite('n/' + W, fin, '1/(%s*%s)' % (k, W), k if k == '10' else '{{k}}', 'placer: %s\n' % d(x), 2 if k == '10' else 3), variables, [], lire('j', k, x), H14, conditions)
 
 
 modele('O14a-partage-en-dix', T14 % 1, 'Partage en dix, au dixième ou au centième.', '6-107',

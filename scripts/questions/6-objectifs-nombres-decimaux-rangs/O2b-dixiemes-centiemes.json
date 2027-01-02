@@ -165,7 +165,7 @@
 			],
 			"correction": {
 				"steps": [
-					"${{u}}$ unités, c'est ${{eval:100*u}}$ centièmes ; ${{c}}$ dixième{{if:c>1|s}}, c'est ${{eval:10*c}}$ centièmes.",
+					"${{u}}$ unités, c'est ${{eval:100*u}}$ centièmes. ${{c}}$ dixième{{if:c>1|s}}, c'est ${{eval:10*c}}$ centièmes.",
 					"Dans ${{u}}{,}{{c}}$, il y a ${{eval:100*u+10*c}}$ centièmes."
 				]
 			},

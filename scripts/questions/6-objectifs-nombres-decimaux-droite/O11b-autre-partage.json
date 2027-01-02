@@ -20,7 +20,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Sur cette demi-droite graduée, un petit intervalle vaut $?$.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(n+2)/10^p;d}}\nstep: {{eval:1/(k*10^p);d}}\nmajor: {{k}}\n```",
+			"statement": "Sur cette demi-droite graduée, un petit intervalle vaut, en écriture décimale, $?$.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(n+2)/10^p;d}}\nstep: {{eval:1/(k*10^p);d}}\nmajor: {{k}}\nlabels: {{eval:(n+0)/10^p;d}}, {{eval:(n+1)/10^p;d}}, {{eval:(n+2)/10^p;d}}\n```",
 			"variables": [
 				{
 					"name": "k",
@@ -76,7 +76,7 @@
 			"hint": "Calcule l'écart entre deux nombres écrits, puis compte les petits intervalles entre eux."
 		},
 		{
-			"statement": "Sur cette demi-droite graduée, un petit intervalle vaut $?$.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(n+2)/10^p;d}}\nstep: {{eval:1/(k*10^p);d}}\nmajor: {{k}}\n```",
+			"statement": "Sur cette demi-droite graduée, un petit intervalle vaut, en écriture décimale, $?$.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(n+2)/10^p;d}}\nstep: {{eval:1/(k*10^p);d}}\nmajor: {{k}}\nlabels: {{eval:(n+0)/10^p;d}}, {{eval:(n+1)/10^p;d}}, {{eval:(n+2)/10^p;d}}\n```",
 			"variables": [
 				{
 					"name": "k",

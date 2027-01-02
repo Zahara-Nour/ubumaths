@@ -70,7 +70,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le chiffre qui suit le rang demandé est ${{eval:mod(floor(N/10^(2-k)),10)}}$ : il est supérieur ou égal à $5$, on prend la valeur du dessus.",
+					"Après le rang demandé, le chiffre ${{eval:mod(floor(N/10^(2-k)),10)}}$ est supérieur ou égal à $5$, on prend la valeur du dessus.",
 					"L'arrondi est ${{eval:(floor(N/10^(3-k))+1)/10^k;d}}$."
 				]
 			},
@@ -127,7 +127,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le chiffre qui suit le rang demandé est ${{eval:mod(floor(N/10^(2-k)),10)}}$ : il est plus petit que $5$, on garde la valeur du dessous.",
+					"Après le rang demandé, le chiffre ${{eval:mod(floor(N/10^(2-k)),10)}}$ est plus petit que $5$, on garde la valeur du dessous.",
 					"L'arrondi est ${{eval:floor(N/10^(3-k))/10^k;d}}$."
 				]
 			},

@@ -60,13 +60,13 @@ DIX = [12, 25, 34, 46, 58, 63]
 modele('O7a-des-lettres-aux-chiffres', T7 % 1, 'Des lettres aux chiffres, avec une classe vide ou incomplète.', '6-103',
        [nombre(EN % ('%s millions %s' % (mots('M', DIX), mots('U', DIX))), '1000000*M+U',
                [('1000*M+U', 'Classe vide oubliée', 'Il manque la classe des mille. ' + VIDE), ('100000*M+U', 'Classe incomplète', COMPL), ('1000000*M+1000*U', 'Mauvaise classe', 'Tu as écrit les unités dans la classe des mille.')],
-               [var('M', liste(DIX)), var('U', liste(DIX))], ['Classe des millions : ${{M}}$ ; classe des mille : $000$ ; classe des unités : $0{{U}}$.', 'Le nombre s\'écrit $%s$.' % ev('1000000*M+U')], H7),
+               [var('M', liste(DIX)), var('U', liste(DIX))], ['Dans l\'ordre des classes : ${{M}}$ millions, $000$ mille, $0{{U}}$ unités.', 'Le nombre s\'écrit $%s$.' % ev('1000000*M+U')], H7),
         nombre(EN % ('%s milliards %s-mille' % (mots('G', PETITS), mots('K', DIX, False))), '1000000000*G+1000*K',
                [('1000000*G+1000*K', 'Classe vide oubliée', 'Il manque la classe des millions. ' + VIDE), ('1000000000*G+1000000*K', 'Mauvaise classe', 'Tu as écrit les mille dans la classe des millions.'), ('1000000000*G+K', 'Mille oublié', 'Ce nombre se termine par « mille » : il reste une classe à écrire.')],
-               [var('G', '2..9'), var('K', liste(DIX))], ['Classe des milliards : ${{G}}$ ; classe des millions : $000$ ; classe des mille : $0{{K}}$ ; classe des unités : $000$.', 'Le nombre s\'écrit $%s$.' % ev('1000000000*G+1000*K')], H7),
+               [var('G', '2..9'), var('K', liste(DIX))], ['Dans l\'ordre des classes : ${{G}}$ milliards, $000$ million, $0{{K}}$ mille, $000$ unité.', 'Le nombre s\'écrit $%s$.' % ev('1000000000*G+1000*K')], H7),
         nombre(EN % ('%s millions %s-mille-%s' % (mots('M', DIX), mots('K', PETITS, False), mots('U', DIX))), '1000000*M+1000*K+U',
                [('10000*M+1000*K+U', 'Classe des mille incomplète', 'Regarde la classe des mille. ' + COMPL), ('100000*M+100*K+U', 'Classe des unités incomplète', 'Regarde la classe des unités. ' + COMPL), ('1000*M+100*K+U', 'Deux classes incomplètes', COMPL)],
-               [var('M', liste(DIX)), var('K', '2..9'), var('U', liste(DIX))], ['Classe des millions : ${{M}}$ ; classe des mille : $00{{K}}$ ; classe des unités : $0{{U}}$.', 'Le nombre s\'écrit $%s$.' % ev('1000000*M+1000*K+U')], H7)],
+               [var('M', liste(DIX)), var('K', '2..9'), var('U', liste(DIX))], ['Dans l\'ordre des classes : ${{M}}$ millions, $00{{K}}$ mille, $0{{U}}$ unités.', 'Le nombre s\'écrit $%s$.' % ev('1000000*M+1000*K+U')], H7)],
        [{'M': 25, 'U': 12}, {'G': 4, 'K': 34}, {'M': 25, 'K': 3, 'U': 46}], delay=60, noeud=ENTIERS + ' > écritures')
 
 H7B = 'Coupe le nombre en groupes de trois chiffres depuis la droite et nomme chaque groupe.'
@@ -83,12 +83,12 @@ modele('O7b-des-chiffres-aux-lettres', T7 % 2, 'Des chiffres aux lettres, choisi
             ['%s milliards %s millions %s' % (mots('G', PETITS), mots('M', DIX), mots('U', DIX)), '%s millions %s-mille-%s' % (mots('G', PETITS), mots('M', DIX, False), mots('U', DIX)),
              '%s milliards %s-mille-%s' % (mots('G', PETITS), mots('M', DIX, False), mots('U', DIX)), '%s milliards %s millions %s' % (mots('G', PETITS), dix_fois('M', DIX), mots('U', DIX))], 0,
             {1: ('Classe vide oubliée', GR), 2: ('Millions et mille confondus', GR), 3: ('Zéro mal lu', PT)}, [var('G', '2..9'), var('M', liste(DIX)), var('U', liste(DIX))],
-            ['Classe des milliards : ${{G}}$ ; des millions : ${{M}}$ ; des mille : rien ; des unités : ${{U}}$.', 'On lit : %s milliards %s millions %s.' % (mots('G', PETITS), mots('M', DIX), mots('U', DIX))], H7B, melanger=True),
+            ['Dans l\'ordre des classes : ${{G}}$ milliards, ${{M}}$ millions, aucun millier, ${{U}}$ unités.', 'On lit : %s milliards %s millions %s.' % (mots('G', PETITS), mots('M', DIX), mots('U', DIX))], H7B, melanger=True),
         qcm('Le nombre ${{M}}\\,0{{K}}\\,{{c}}00$ se lit :',
             ['%s millions %s-mille-%s-cents' % (mots('M', PETITS), mots('K', DIX, False), mots('c', PETITS)), '%s milliards %s millions %s-cents' % (mots('M', PETITS), mots('K', DIX), mots('c', PETITS)),
              '%s millions %s-mille-%s-cents' % (mots('M', PETITS), dix_fois('K', DIX, False), mots('c', PETITS)), '%s millions %s-mille-%s' % (mots('M', PETITS), mots('K', DIX, False), mots('c', PETITS))], 0,
             {1: ('Classes décalées', GR), 2: ('Zéro mal lu', PT), 3: ('Centaines lues comme des unités', 'Le premier chiffre de la classe des unités compte des centaines.')}, [var('M', '2..9'), var('K', liste(DIX)), var('c', '2..9')],
-            ['Classe des millions : ${{M}}$ ; des mille : ${{K}}$ ; des unités : ${{c}}00$.', 'On lit : %s millions %s-mille-%s-cents.' % (mots('M', PETITS), mots('K', DIX, False), mots('c', PETITS))], H7B, melanger=True)],
+            ['Dans l\'ordre des classes : ${{M}}$ millions, ${{K}}$ mille, ${{c}}00$ unités.', 'On lit : %s millions %s-mille-%s-cents.' % (mots('M', PETITS), mots('K', DIX, False), mots('c', PETITS))], H7B, melanger=True)],
        [{'G': 4, 'M': 25, 'U': 12}, {'M': 7, 'K': 46, 'c': 3}], delay=45, noeud=ENTIERS + ' > écritures')
 
 # --- Objectif 8 : fractions décimales -------------------------------------------------------------------------------------
@@ -145,9 +145,9 @@ modele('O8c-somme-de-fractions', T8 % 3, 'Somme d\'un entier et de fractions dé
 
 # --- Objectif 9 : reconnaître un nombre décimal --------------------------------------------------------------------------
 Q9 = 'Parmi ces nombres, lesquels sont des nombres décimaux ?'
-H9 = 'Peut-on l\'écrire comme une fraction de dénominateur $1$, $10$, $100$… ? Un nombre entier le peut aussi.'
+H9 = 'Peut-on l\'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple ? Un nombre entier le peut aussi.'
 INF = 'En posant la division, on ne s\'arrête jamais : ce nombre n\'a pas d\'écriture décimale exacte.'
-BASE = 'Un nombre décimal peut s\'écrire comme une fraction de dénominateur $1$, $10$, $100$… Les nombres entiers sont donc des nombres décimaux.'
+BASE = 'Un nombre décimal peut s\'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple. Un nombre entier le peut aussi : c\'est un nombre décimal.'
 modele('O9a-cocher-les-decimaux', 'Cocher les nombres décimaux', 'Entiers, écritures à virgule et fractions.', '6-104',
        [cocher(Q9, ['${{n}}$', '$\\frac{{{a}}}{100}$', '$\\frac{7}{20}$'], [('$\\frac{{{b}}}{3}$', 'Tiers', INF)], [var('n', '11..99'), var('a', '3|7|9|13|27'), var('b', '1|2|4|5')],
                [BASE, '$\\frac{7}{20}=\\frac{35}{100}$ : c\'est un nombre décimal.', 'Le nombre $\\frac{{{b}}}{3}$ n\'est pas un nombre décimal : la division ne s\'arrête jamais.'], H9),

@@ -141,7 +141,7 @@ def arrondir(haut):
     autre = 'floor(N/10^(3-(mod(k+1,3)))+1/2)/10^(mod(k+1,3))'
     erreur = ('Nombre coupé', TRONQ) if haut else ('Valeur du dessus', 'Tu as pris la valeur du dessus : le chiffre suivant est plus petit que cinq.')
     return nombre('L\'arrondi de $%s$ %s est $?$.' % (d(XN), AU), juste, [(faux, *erreur), (autre, 'Mauvais rang', RAUTRE), ('N/1000+1/10^k' if haut else 'N/1000-1/10^k', 'Nombre non coupé', 'Un arrondi s\'arrête au rang demandé : rien après.')], [var('N', '1101..29899'), var('k', '0..2')],
-                  ['Le chiffre qui suit le rang demandé est $%s$ : il est %s.' % (ev(SUIV), 'supérieur ou égal à $5$, on prend la valeur du dessus' if haut else 'plus petit que $5$, on garde la valeur du dessous'), 'L\'arrondi est $%s$.' % d(juste)], H20,
+                  ['Après le rang demandé, le chiffre $%s$ est %s.' % (ev(SUIV), 'supérieur ou égal à $5$, on prend la valeur du dessus' if haut else 'plus petit que $5$, on garde la valeur du dessous'), 'L\'arrondi est $%s$.' % d(juste)], H20,
                   ['mod(N,10) != 0', SUIV + (' >= 5' if haut else ' < 5'), 'mod(floor(N/10),10) != 0', 'mod(floor(N/10),10) != 9', 'mod(floor(N/100),10) != 0', 'mod(floor(N/100),10) != 9', 'mod(floor(N/1000),10) != 9'])
 
 
@@ -149,7 +149,7 @@ modele('O20a-unite-dixieme-centieme', T20 % 1, 'À l\'unité, au dixième ou au 
        [[{'N': 3678, 'k': 0}, {'N': 3478, 'k': 1}, {'N': 3478, 'k': 2}], [{'N': 3478, 'k': 0}, {'N': 3628, 'k': 1}, {'N': 3673, 'k': 2}]], delay=30, noeud=ARR)
 
 AR20 = 'L\'arrondi de $%s$ %s est $?$.'
-ET20 = 'Le chiffre qui suit est ${{c}}$ : on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.'
+ET20 = 'Après le rang demandé, le chiffre ${{c}}$ est supérieur ou égal à $5$, on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.'
 modele('O20b-avec-un-neuf', T20 % 2, 'Avec un 9 au rang demandé.', '6-111',
        [nombre(AR20 % (d('u+9/10+c/100'), 'au dixième'), 'u+1', [('u+1/10', 'Retenue oubliée', RET), ('u+9/10', 'Nombre coupé', TRONQ), ('u', 'Neuf devenu zéro', RET)], [var('u', '1..28'), var('c', '5..9')], [ET20, 'L\'arrondi est $%s$, qu\'on peut écrire $%s{,}0$.' % (ev('u+1'), ev('u+1'))], H20),
         nombre(AR20 % (d('u+a/10+9/100+c/1000'), 'au centième'), 'u+(a+1)/10', [('u+a/10+1/100', 'Retenue oubliée', RET), ('u+a/10+9/100', 'Nombre coupé', TRONQ), ('u+a/10', 'Neuf devenu zéro', RET)], [var('u', '1..28'), var('a', '1..8'), var('c', '5..9')], [ET20, 'L\'arrondi est $%s$, qu\'on peut écrire $%s0$.' % (d('u+(a+1)/10'), d('u+(a+1)/10'))], H20),

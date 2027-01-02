@@ -20,7 +20,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Place le nombre ${{eval:n/10^p+j/(10*10^p);d}}$ sur la demi-droite graduée.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(10*n+12)/(10*10^p);d}}\nstep: {{eval:1/(10*10^p);d}}\nmajor: 10\nplacer: {{eval:n/10^p+j/(10*10^p);d}}\n```",
+			"statement": "Place le nombre ${{eval:n/10^p+j/(10*10^p);d}}$ sur la demi-droite graduée.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(10*n+12)/(10*10^p);d}}\nstep: {{eval:1/(10*10^p);d}}\nmajor: 10\nlabels: {{eval:(n+0)/10^p;d}}, {{eval:(n+1)/10^p;d}}\nplacer: {{eval:n/10^p+j/(10*10^p);d}}\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -39,7 +39,8 @@
 			"correction": {
 				"steps": [
 					"Un petit intervalle vaut ${{eval:1/(10*10^p);d}}$.",
-					"Le point est à ${{eval:j}}$ petit{{if:j>1|s}} intervalle{{if:j>1|s}} de ${{eval:n/10^p;d}}$ : ${{eval:n/10^p;d}}+{{eval:(j)/(10*10^p);d}}={{eval:n/10^p+j/(10*10^p);d}}$."
+					"Le point est à ${{eval:j}}$ petit{{if:j>1|s}} intervalle{{if:j>1|s}} de ${{eval:n/10^p;d}}$.",
+					"${{eval:n/10^p;d}}+{{eval:(j)/(10*10^p);d}}={{eval:n/10^p+j/(10*10^p);d}}$."
 				]
 			},
 			"hint": "Cherche d'abord ce que vaut un petit intervalle, puis avance depuis le nombre écrit juste avant."

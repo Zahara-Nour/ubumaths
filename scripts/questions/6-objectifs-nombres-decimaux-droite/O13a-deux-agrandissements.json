@@ -20,7 +20,7 @@
 	},
 	"variations": [
 		{
-			"statement": "L'abscisse du point $A$ est $?$.\n\n```line\nstart: {{n}}\nend: {{eval:n+1}}\nstep: 0.1\nlabels: {{n}}, {{eval:n+1}}\npoints: A={{eval:n+a/10+b/100+c/1000;d}}\nzoom: {{eval:n+a/10;d}} ; {{eval:n+a/10+1/10;d}} ; step 0.01 ; labels {{eval:n+a/10;d}}, {{eval:n+a/10+1/10;d}}\nzoom: {{eval:n+a/10+b/100;d}} ; {{eval:n+a/10+b/100+1/100;d}} ; step 0.001 ; labels {{eval:n+a/10+b/100;d}}, {{eval:n+a/10+b/100+1/100;d}}\n```",
+			"statement": "L'abscisse du point $A$, en écriture décimale, est $?$.\n\n```line\nstart: {{n}}\nend: {{eval:n+1}}\nstep: 0.1\nlabels: {{n}}, {{eval:n+1}}\npoints: A={{eval:n+a/10+b/100+c/1000;d}}\nzoom: {{eval:n+a/10;d}} ; {{eval:n+a/10+1/10;d}} ; step 0.01 ; labels {{eval:n+a/10;d}}, {{eval:n+a/10+1/10;d}}\nzoom: {{eval:n+a/10+b/100;d}} ; {{eval:n+a/10+b/100+1/100;d}} ; step 0.001 ; labels {{eval:n+a/10+b/100;d}}, {{eval:n+a/10+b/100+1/100;d}}\n```",
 			"variables": [
 				{
 					"name": "n",
@@ -80,7 +80,7 @@
 			"hint": "Chaque droite agrandit un petit intervalle de celle du dessus. Cherche les nombres de ses deux bouts."
 		},
 		{
-			"statement": "L'abscisse du point $A$ est $?$.\n\n```line\nstart: {{n}}\nend: {{eval:n+1}}\nstep: 0.1\nlabels: {{n}}, {{eval:n+1}}\npoints: A={{eval:n+a/10+b/100+c/1000;d}}\nzoom: {{eval:n+a/10;d}} ; {{eval:n+a/10+1/10;d}} ; step 0.01\nzoom: {{eval:n+a/10+b/100;d}} ; {{eval:n+a/10+b/100+1/100;d}} ; step 0.001\n```",
+			"statement": "L'abscisse du point $A$, en écriture décimale, est $?$.\n\n```line\nstart: {{n}}\nend: {{eval:n+1}}\nstep: 0.1\nlabels: {{n}}, {{eval:n+1}}\npoints: A={{eval:n+a/10+b/100+c/1000;d}}\nzoom: {{eval:n+a/10;d}} ; {{eval:n+a/10+1/10;d}} ; step 0.01\nzoom: {{eval:n+a/10+b/100;d}} ; {{eval:n+a/10+b/100+1/100;d}} ; step 0.001\n```",
 			"variables": [
 				{
 					"name": "n",

@@ -51,12 +51,12 @@
 			],
 			"correction": {
 				"steps": [
-					"Un nombre décimal peut s'écrire comme une fraction de dénominateur $1$, $10$, $100$… Les nombres entiers sont donc des nombres décimaux.",
+					"Un nombre décimal peut s'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple. Un nombre entier le peut aussi : c'est un nombre décimal.",
 					"$\\frac{7}{20}=\\frac{35}{100}$ : c'est un nombre décimal.",
 					"Le nombre $\\frac{{{b}}}{3}$ n'est pas un nombre décimal : la division ne s'arrête jamais."
 				]
 			},
-			"hint": "Peut-on l'écrire comme une fraction de dénominateur $1$, $10$, $100$… ? Un nombre entier le peut aussi."
+			"hint": "Peut-on l'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple ? Un nombre entier le peut aussi."
 		},
 		{
 			"statement": "Parmi ces nombres, lesquels sont des nombres décimaux ?\n\n```choix\nplusieurs: oui\n- ${{u}}{,}0{{c}}$\n- $\\frac{{{a}}}{4}$\n- $\\frac{{{b}}}{9}$\n- $\\frac{{{k}}}{7}$\n```",
@@ -102,12 +102,12 @@
 			],
 			"correction": {
 				"steps": [
-					"Un nombre décimal peut s'écrire comme une fraction de dénominateur $1$, $10$, $100$… Les nombres entiers sont donc des nombres décimaux.",
+					"Un nombre décimal peut s'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple. Un nombre entier le peut aussi : c'est un nombre décimal.",
 					"$\\frac{{{a}}}{4}=\\frac{{{eval:25*a}}}{100}$ : c'est un nombre décimal.",
 					"Les divisions par $9$ et par $7$ ne s'arrêtent pas : les deux autres fractions ne sont pas des nombres décimaux."
 				]
 			},
-			"hint": "Peut-on l'écrire comme une fraction de dénominateur $1$, $10$, $100$… ? Un nombre entier le peut aussi."
+			"hint": "Peut-on l'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple ? Un nombre entier le peut aussi."
 		},
 		{
 			"statement": "Parmi ces nombres, lesquels sont des nombres décimaux ?\n\n```choix\nplusieurs: oui\n- ${{n}}$\n- $\\frac{{{a}}}{5}$\n- ${{u}}{,}{{c}}$\n- $\\frac{{{b}}}{6}$\n```",
@@ -148,12 +148,12 @@
 			],
 			"correction": {
 				"steps": [
-					"Un nombre décimal peut s'écrire comme une fraction de dénominateur $1$, $10$, $100$… Les nombres entiers sont donc des nombres décimaux.",
+					"Un nombre décimal peut s'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple. Un nombre entier le peut aussi : c'est un nombre décimal.",
 					"$\\frac{{{a}}}{5}=\\frac{{{eval:2*a}}}{10}$ : c'est un nombre décimal.",
 					"Le nombre $\\frac{{{b}}}{6}$ n'est pas un nombre décimal : la division ne s'arrête jamais."
 				]
 			},
-			"hint": "Peut-on l'écrire comme une fraction de dénominateur $1$, $10$, $100$… ? Un nombre entier le peut aussi."
+			"hint": "Peut-on l'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple ? Un nombre entier le peut aussi."
 		}
 	],
 	"testSpecs": [
