@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste et paquets validés ; les 34 modèles neufs sont en brouillon en prod, rangés et tagués (PR #5005,
-  migration `20270102103103` appliquée le 2027-01-02).
-- **Relecture** : les 34 modèles validés par David le 2027-01-02, dans la conversation (aucun verdict en base).
-- **Prochaine action** : vérifier en base les 34 publiés, puis étape 4 (fichier des objectifs généré depuis les paquets).
-- **En attente de David** : la publication des quatre dossiers (`publier-lot.ts --publier`), simulation verte (9, 8, 7, 10).
+- **État** : les 34 modèles neufs sont relus et publiés (2027-01-02) ; le fichier des 21 objectifs est mergé (PR #5009),
+  `scripts/objectifs/chapitres/6-nombres-decimaux.json`, simulation verte (68 modèles).
+- **Prochaine action** : vérifier en base les 21 objectifs, puis demander l'accord pour retirer les 6 séries en double
+  (5 Applications, et Comparer et ranger · Problèmes ; rattachées à ce seul chapitre, aucune évaluation ni devoir).
+- **En attente de David** : `creer-objectifs-chapitre.ts --fichier … --publier`, puis l'accord sur les séries.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
