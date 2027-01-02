@@ -8,15 +8,17 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste et paquets validés ; les 34 modèles neufs sont créés en brouillon en prod (2027-01-02), `id` dans les
-  fichiers ; migration de rangement `20270102103103` écrite, rouge sans elle, verte avec.
-- **Prochaine action** : merger la PR de rangement, `db:migrate`, puis donner à David les adresses de relecture
-  (`/dev/modeles`) ; après sa relecture, simuler la publication et lui donner la commande.
-- **En attente de David** : rien avant la relecture.
+- **État** : liste et paquets validés ; les 34 modèles neufs sont en brouillon en prod, rangés et tagués (PR #5005,
+  migration `20270102103103` appliquée le 2027-01-02).
+- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger, simuler la publication des
+  quatre dossiers et lui donner la commande ; puis étape 4 (fichier des objectifs).
+- **En attente de David** : la relecture dans `/dev/modeles`, deux adresses :
+  `https://www.chiph.re/dev/modeles?statut=draft&noeud=6~c1718129-d89c-4291-8015-905e41307b0d` (24 modèles) et
+  `https://www.chiph.re/dev/modeles?statut=draft&noeud=6~8bd9867e-2828-4155-9027-31de2bedffe8` (10 modèles).
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
-- **Worktree** : `../ubumaths-wt-objectifs-6e-nombres-decimaux`, branche `feat/objectifs-6e-nombres-decimaux-rangement`.
+- **Worktree** : aucun (retiré au merge) ; en rouvrir un s'il y a des corrections.
 
 Démarche : skill `/objectifs-chapitre`.
 
