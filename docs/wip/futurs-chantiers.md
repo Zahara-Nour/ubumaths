@@ -216,12 +216,6 @@
 
 ## Sécurité et outillage
 
-- **Failles `glob` et `minimatch`** (David, 2026-12-31 : PR à préparer **à partir du 2027-01-02**, quand les
-  correctifs auront 3 jours). 12 alertes Dependabot modérées ou faibles, non exploitables : aucun import
-  dans `src/`, seulement un script, ESLint et le build Vercel. Une seule PR : `glob` 15 en dépendance de
-  développement, planchers `glob@13` (≥ 15.0.14) et `minimatch` (≥ 11.0.25) relevés dans
-  `pnpm-workspace.yaml`, build Vercel vérifié avant le merge. Elle remplace la PR Dependabot #4942, à
-  fermer alors : seule, elle laisse l'ancien `glob` de `@vercel/nft`.
 - **`max_attempts` des exercices Python contournable** (2026-12-10, quand un prof s'en servira) :
   un essai sans distribution échappe à la limite ; compter tous les essais de l'élève sur
   l'exercice. Noté dans `docs/systeme/python/README.md` § Lacunes connues.
