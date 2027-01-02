@@ -1,0 +1,332 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Calculer la probabilité de « A ou B, mais pas les deux » : cas 2",
+	"description": "Il faut compter les issues.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On tire au hasard une carte parmi ${{n}}$ cartes numérotées de $1$ à ${{n}}$. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité que le numéro soit un multiple de ${{p}}$ ou un multiple de ${{q}}$, **mais pas les deux**, est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..40"
+				},
+				{
+					"name": "p",
+					"expression": "2|3"
+				},
+				{
+					"name": "q",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:floor(n/p)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:floor(n/q)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:floor(n/(p*q))"
+				}
+			],
+			"conditions": [
+				"p != q",
+				"c > 0",
+				"(a+b-2*c) - (a+b-c) != 0",
+				"(a+b-2*c) - (a+b) != 0",
+				"(a+b-2*c) - (a-c) != 0",
+				"(a+b-c) - (a+b) != 0",
+				"(a+b-c) - (a-c) != 0",
+				"(a+b) - (a-c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b-2*c)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b-c)/n}}",
+							"label": "« ou » ordinaire",
+							"message": "Tu as gardé les issues où les deux se réalisent : ici, elles ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:(a+b)/n}}",
+							"label": "Somme seule",
+							"message": "Les issues communes sont comptées deux fois, alors qu'elles ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:(a-c)/n}}",
+							"label": "Un seul côté",
+							"message": "Tu as compté un seul côté : ajoute l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les ${{n}}$ cartes, ${{a}}$ portent un multiple de ${{p}}$ et ${{b}}$ un multiple de ${{q}}$.",
+					"{{if:c==1|Une seule carte porte|{{c}} cartes portent}} un multiple des deux à la fois{{if:c==1| (le numéro ${{eval:p*q}}$)|}}.",
+					"On les retire des deux côtés, et il reste $({{a}}-{{c}})+({{b}}-{{c}})={{eval:a+b-2*c}}$ cartes.",
+					"La probabilité est $\\dfrac{ {{eval:a+b-2*c}} }{ {{eval:n}} }{{if:gcd(a+b-2*c,n)>1|={{eval:(a+b-2*c)/(n)}}|}}$."
+				]
+			},
+			"hint": "Écris les multiples de ${{p}}$, puis ceux de ${{q}}$. Barre les numéros qui sont dans les deux listes."
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges, numérotées de $1$ à ${{r}}$, et ${{v}}$ boules vertes, numérotées de $1$ à ${{v}}$. On tire une boule au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité qu'elle soit rouge ou porte un numéro pair, **mais pas les deux**, est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "5..12"
+				},
+				{
+					"name": "v",
+					"expression": "5..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				},
+				{
+					"name": "a",
+					"expression": "eval:r"
+				},
+				{
+					"name": "c",
+					"expression": "eval:floor(r/2)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:floor(r/2)+floor(v/2)"
+				}
+			],
+			"conditions": [
+				"r != v",
+				"(a+b-2*c) - (a+b-c) != 0",
+				"(a+b-2*c) - (a+b) != 0",
+				"(a+b-2*c) - (a-c) != 0",
+				"(a+b-c) - (a+b) != 0",
+				"(a+b-c) - (a-c) != 0",
+				"(a+b) - (a-c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b-2*c)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b-c)/n}}",
+							"label": "« ou » ordinaire",
+							"message": "Tu as gardé les issues où les deux se réalisent : ici, elles ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:(a+b)/n}}",
+							"label": "Somme seule",
+							"message": "Les issues communes sont comptées deux fois, alors qu'elles ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:(a-c)/n}}",
+							"label": "Un seul côté",
+							"message": "Tu as compté un seul côté : ajoute l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les boules rouges à numéro impair conviennent : il y en a ${{r}}-{{c}}={{eval:r-c}}$.",
+					"Les boules vertes à numéro pair conviennent aussi : il y en a ${{eval:b-c}}$.",
+					"Cela fait ${{eval:r-c}}+{{eval:b-c}}={{eval:a+b-2*c}}$ boules sur ${{n}}$.",
+					"La probabilité est $\\dfrac{ {{eval:a+b-2*c}} }{ {{eval:n}} }{{if:gcd(a+b-2*c,n)>1|={{eval:(a+b-2*c)/(n)}}|}}$."
+				]
+			},
+			"hint": "Quelles boules rouges conviennent ? Quelles boules vertes conviennent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "3",
+				"a": "15",
+				"b": "10",
+				"c": "5"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "3",
+				"a": "15",
+				"b": "10",
+				"c": "5"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« ou » ordinaire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "3",
+				"a": "15",
+				"b": "10",
+				"c": "5"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé les issues où les deux se réalisent : ici, elles ne conviennent pas."
+			}
+		},
+		{
+			"description": "Somme seule",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "3",
+				"a": "15",
+				"b": "10",
+				"c": "5"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues communes sont comptées deux fois, alors qu'elles ne conviennent pas."
+			}
+		},
+		{
+			"description": "Un seul côté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "3",
+				"a": "15",
+				"b": "10",
+				"c": "5"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un seul côté : ajoute l'autre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« ou » ordinaire",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{11}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé les issues où les deux se réalisent : ici, elles ne conviennent pas."
+			}
+		},
+		{
+			"description": "Somme seule",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{15}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues communes sont comptées deux fois, alors qu'elles ne conviennent pas."
+			}
+		},
+		{
+			"description": "Un seul côté",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un seul côté : ajoute l'autre."
+			}
+		}
+	]
+}

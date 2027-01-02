@@ -1,0 +1,467 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Compter les issues de « A et B » ou de « A ou B » : cas 1",
+	"description": "« A et B » : les deux conditions à la fois.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité d'obtenir un nombre pair **et** supérieur ou égal à ${{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "4|5|6|10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:2*h"
+				},
+				{
+					"name": "s",
+					"expression": "3..14"
+				},
+				{
+					"name": "a",
+					"expression": "eval:h"
+				},
+				{
+					"name": "b",
+					"expression": "eval:n-s+1"
+				},
+				{
+					"name": "c",
+					"expression": "eval:h-floor((s-1)/2)"
+				}
+			],
+			"conditions": [
+				"b > 2",
+				"c > 1",
+				"c < h",
+				"(c) - (a+b-c) != 0",
+				"(c) - (a) != 0",
+				"(c) - (n*c) != 0",
+				"(a+b-c) - (a) != 0",
+				"(a+b-c) - (n*c) != 0",
+				"(a) - (n*c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b-c)/n}}",
+							"label": "« ou » au lieu de « et »",
+							"message": "Tu as compté les issues qui réalisent l'un ou l'autre : ici, il faut les deux en même temps."
+						},
+						{
+							"answer": "{{eval:a/n}}",
+							"label": "Une seule condition",
+							"message": "Tu as tenu compte d'une seule des deux conditions."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Nombre d'issues",
+							"message": "Tu as donné le nombre d'issues qui conviennent : divise-le par le nombre total d'issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les nombres pairs, de ${{s}}$ à ${{n}}$ : le plus petit est ${{eval:n-2*c+2}}$ et le plus grand est ${{n}}$.",
+					"Il y en a ${{c}}$ sur ${{n}}$ faces.",
+					"La probabilité est $\\dfrac{ {{eval:c}} }{ {{eval:n}} }{{if:gcd(c,n)>1|={{eval:(c)/(n)}}|}}$."
+				]
+			},
+			"hint": "« Et » : les deux conditions doivent être vraies en même temps. Écris la liste des issues qui conviennent."
+		},
+		{
+			"statement": "On tire au hasard une carte parmi ${{n}}$ cartes numérotées de $1$ à ${{n}}$. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité que le numéro soit un multiple de ${{p}}$ **et** un multiple de ${{q}}$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..40"
+				},
+				{
+					"name": "p",
+					"expression": "2|3"
+				},
+				{
+					"name": "q",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:floor(n/p)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:floor(n/q)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:floor(n/(p*q))"
+				}
+			],
+			"conditions": [
+				"p != q",
+				"c > 0",
+				"(c) - (a+b-c) != 0",
+				"(c) - (a) != 0",
+				"(c) - (n*c) != 0",
+				"(a+b-c) - (a) != 0",
+				"(a+b-c) - (n*c) != 0",
+				"(a) - (n*c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b-c)/n}}",
+							"label": "« ou » au lieu de « et »",
+							"message": "Tu as compté les issues qui réalisent l'un ou l'autre : ici, il faut les deux en même temps."
+						},
+						{
+							"answer": "{{eval:a/n}}",
+							"label": "Une seule condition",
+							"message": "Tu as tenu compte d'une seule des deux conditions."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Nombre d'issues",
+							"message": "Tu as donné le nombre d'issues qui conviennent : divise-le par le nombre total d'issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un multiple de ${{p}}$ et de ${{q}}$ est un multiple de ${{eval:p*q}}$.",
+					"De $1$ à ${{n}}$, il y en a ${{c}}$, {{if:c==1|et c'est ${{eval:p*q}}$|et le plus grand est ${{eval:p*q*c}}$}}.",
+					"La probabilité est $\\dfrac{ {{eval:c}} }{ {{eval:n}} }{{if:gcd(c,n)>1|={{eval:(c)/(n)}}|}}$."
+				]
+			},
+			"hint": "« Et » : les deux conditions doivent être vraies en même temps. Écris la liste des issues qui conviennent."
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges, numérotées de $1$ à ${{r}}$, et ${{v}}$ boules vertes, numérotées de $1$ à ${{v}}$. On tire une boule au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité qu'elle soit rouge **et** porte un numéro pair est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "5..12"
+				},
+				{
+					"name": "v",
+					"expression": "5..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				},
+				{
+					"name": "a",
+					"expression": "eval:r"
+				},
+				{
+					"name": "c",
+					"expression": "eval:floor(r/2)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:floor(r/2)+floor(v/2)"
+				}
+			],
+			"conditions": [
+				"r != v",
+				"(c) - (a+b-c) != 0",
+				"(c) - (a) != 0",
+				"(c) - (n*c) != 0",
+				"(a+b-c) - (a) != 0",
+				"(a+b-c) - (n*c) != 0",
+				"(a) - (n*c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b-c)/n}}",
+							"label": "« ou » au lieu de « et »",
+							"message": "Tu as compté les issues qui réalisent l'un ou l'autre : ici, il faut les deux en même temps."
+						},
+						{
+							"answer": "{{eval:a/n}}",
+							"label": "Une seule condition",
+							"message": "Tu as tenu compte d'une seule des deux conditions."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Nombre d'issues",
+							"message": "Tu as donné le nombre d'issues qui conviennent : divise-le par le nombre total d'issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les ${{r}}$ boules rouges, celles à numéro pair vont de $2$ à ${{eval:2*c}}$ : il y en a ${{c}}$.",
+					"Il y a ${{r}}+{{v}}={{n}}$ boules en tout.",
+					"La probabilité est $\\dfrac{ {{eval:c}} }{ {{eval:n}} }{{if:gcd(c,n)>1|={{eval:(c)/(n)}}|}}$."
+				]
+			},
+			"hint": "« Et » : les deux conditions doivent être vraies en même temps. Écris la liste des issues qui conviennent."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"s": "8",
+				"n": "12",
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"s": "8",
+				"n": "12",
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["0{,}25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« ou » au lieu de « et »",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"s": "8",
+				"n": "12",
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les issues qui réalisent l'un ou l'autre : ici, il faut les deux en même temps."
+			}
+		},
+		{
+			"description": "Une seule condition",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"s": "8",
+				"n": "12",
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tenu compte d'une seule des deux conditions."
+			}
+		},
+		{
+			"description": "Nombre d'issues",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"s": "8",
+				"n": "12",
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre d'issues qui conviennent : divise-le par le nombre total d'issues."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "5",
+				"a": "15",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "5",
+				"a": "15",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["0{,}1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« ou » au lieu de « et »",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "5",
+				"a": "15",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les issues qui réalisent l'un ou l'autre : ici, il faut les deux en même temps."
+			}
+		},
+		{
+			"description": "Une seule condition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "5",
+				"a": "15",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tenu compte d'une seule des deux conditions."
+			}
+		},
+		{
+			"description": "Nombre d'issues",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "5",
+				"a": "15",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre d'issues qui conviennent : divise-le par le nombre total d'issues."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« ou » au lieu de « et »",
+			"variationIndex": 2,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{11}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les issues qui réalisent l'un ou l'autre : ici, il faut les deux en même temps."
+			}
+		},
+		{
+			"description": "Une seule condition",
+			"variationIndex": 2,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{4}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tenu compte d'une seule des deux conditions."
+			}
+		},
+		{
+			"description": "Nombre d'issues",
+			"variationIndex": 2,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre d'issues qui conviennent : divise-le par le nombre total d'issues."
+			}
+		}
+	]
+}

@@ -11,7 +11,8 @@ status: en cours
 _Mis à jour le 2027-01-02._
 
 - **État** : 18 objectifs et tous les paquets validés le 2027-01-02 ; 35 modèles à créer (étape 3).
-- **Prochaine action** : écrire les modèles du groupe 1 (13) dans `scripts/questions/3e-objectifs-probabilites-et-ou/`, puis les groupes 2 à 4.
+- **Prochaine action** : écrire les modèles du groupe 2 (9), puis 3 (2) et 4 (11). Groupe 1 écrit et vert
+  (`scripts/questions/3e-objectifs-probabilites-et-ou/`, `docs/wip/questions/objectifs-3e-probabilites/g1.py`) ; pas encore vu à l'écran.
 - **En attente de David** : rien avant la création des brouillons.
 - **Pièges** : `b28ed4fa` (Deux épreuves) et `abd1eeb7` (Contraire, réunion, intersection) sont des modèles de 4e, partagés :
   créer à côté, jamais découper sur place.

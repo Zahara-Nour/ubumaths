@@ -1,0 +1,299 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Calculer la probabilité de « A ou B, mais pas les deux » : cas 1",
+	"description": "Les probabilités de A, de B et de « A et B » sont données.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(A)={{eval:(a)/100;d}}$, $P(B)={{eval:(b)/100;d}}$ et $P(A\\cap B)={{eval:(c)/100;d}}$.\n\nLa probabilité que $A$ ou $B$ se réalise, **mais pas les deux**, est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..65"
+				},
+				{
+					"name": "b",
+					"expression": "20..65"
+				},
+				{
+					"name": "c",
+					"expression": "5..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a-3",
+				"c < b-3",
+				"u < 96",
+				"a != b",
+				"(a+b-2*c) - (a+b-c) != 0",
+				"(a+b-2*c) - (a+b) != 0",
+				"(a+b-2*c) - (a-c) != 0",
+				"(a+b-c) - (a+b) != 0",
+				"(a+b-c) - (a-c) != 0",
+				"(a+b) - (a-c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((a+b-2*c))/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b-c)/100}}",
+							"label": "« ou » ordinaire",
+							"message": "Tu as gardé les issues où les deux se réalisent : ici, elles ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:(a+b)/100}}",
+							"label": "Somme seule",
+							"message": "Les issues communes sont comptées deux fois, alors qu'elles ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:(a-c)/100}}",
+							"label": "Un seul côté",
+							"message": "Tu as compté un seul côté : ajoute l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ se réalise sans $B$ avec la probabilité ${{eval:(a)/100;d}}-{{eval:(c)/100;d}}={{eval:(a-c)/100;d}}$.",
+					"$B$ se réalise sans $A$ avec la probabilité ${{eval:(b)/100;d}}-{{eval:(c)/100;d}}={{eval:(b-c)/100;d}}$.",
+					"On additionne les deux résultats, ce qui donne ${{eval:(a-c)/100;d}}+{{eval:(b-c)/100;d}}={{eval:(a+b-2*c)/100;d}}$."
+				]
+			},
+			"hint": "Un seul des deux doit se réaliser. Pars de « $A$ ou $B$ », ou compte « $A$ sans $B$ », puis « $B$ sans $A$ »."
+		},
+		{
+			"statement": "Parmi les clients d'un café, ${{a}}\\,\\%$ prennent une boisson chaude, ${{b}}\\,\\%$ prennent une pâtisserie et ${{c}}\\,\\%$ prennent les deux. On choisit un client au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité qu'il prenne une boisson chaude ou une pâtisserie, **mais pas les deux**, est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..65"
+				},
+				{
+					"name": "b",
+					"expression": "20..65"
+				},
+				{
+					"name": "c",
+					"expression": "5..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a-3",
+				"c < b-3",
+				"u < 96",
+				"a != b",
+				"(a+b-2*c) - (a+b-c) != 0",
+				"(a+b-2*c) - (a+b) != 0",
+				"(a+b-2*c) - (a-c) != 0",
+				"(a+b-c) - (a+b) != 0",
+				"(a+b-c) - (a-c) != 0",
+				"(a+b) - (a-c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((a+b-2*c))/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b-c)/100}}",
+							"label": "« ou » ordinaire",
+							"message": "Tu as gardé les issues où les deux se réalisent : ici, elles ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:(a+b)/100}}",
+							"label": "Somme seule",
+							"message": "Les issues communes sont comptées deux fois, alors qu'elles ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:(a-c)/100}}",
+							"label": "Un seul côté",
+							"message": "Tu as compté un seul côté : ajoute l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Clients qui prennent seulement une boisson chaude, en pourcentage : ${{a}}-{{c}}={{eval:a-c}}$.",
+					"Clients qui prennent seulement une pâtisserie, en pourcentage : ${{b}}-{{c}}={{eval:b-c}}$.",
+					"${{eval:a-c}}+{{eval:b-c}}={{eval:a+b-2*c}}$, donc la probabilité est ${{eval:(a+b-2*c)/100;d}}$."
+				]
+			},
+			"hint": "Combien de clients, sur cent, prennent seulement une boisson chaude ? Et seulement une pâtisserie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{59}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["0{,}59"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« ou » ordinaire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{71}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé les issues où les deux se réalisent : ici, elles ne conviennent pas."
+			}
+		},
+		{
+			"description": "Somme seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{83}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues communes sont comptées deux fois, alors qu'elles ne conviennent pas."
+			}
+		},
+		{
+			"description": "Un seul côté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{33}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un seul côté : ajoute l'autre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "55",
+				"b": "32",
+				"c": "17",
+				"u": "70"
+			},
+			"answers": ["\\frac{53}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "55",
+				"b": "32",
+				"c": "17",
+				"u": "70"
+			},
+			"answers": ["0{,}53"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« ou » ordinaire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "55",
+				"b": "32",
+				"c": "17",
+				"u": "70"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé les issues où les deux se réalisent : ici, elles ne conviennent pas."
+			}
+		},
+		{
+			"description": "Somme seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "55",
+				"b": "32",
+				"c": "17",
+				"u": "70"
+			},
+			"answers": ["\\frac{87}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues communes sont comptées deux fois, alors qu'elles ne conviennent pas."
+			}
+		},
+		{
+			"description": "Un seul côté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "55",
+				"b": "32",
+				"c": "17",
+				"u": "70"
+			},
+			"answers": ["\\frac{19}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un seul côté : ajoute l'autre."
+			}
+		}
+	]
+}

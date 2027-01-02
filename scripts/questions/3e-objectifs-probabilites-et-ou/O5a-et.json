@@ -1,0 +1,453 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 1",
+	"description": "« A et B » : une seule case convient.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On a relevé comment les élèves d'un club viennent à l'entrainement.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Vélo ; Bus\nFilles = {{p}} ; {{q}}\nGarçons = {{r}} ; {{s}}\n```\n\nOn choisit un élève du club au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité que ce soit une fille **et** qu'elle vienne à vélo est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "8..40"
+				},
+				{
+					"name": "q",
+					"expression": "8..40"
+				},
+				{
+					"name": "r",
+					"expression": "8..40"
+				},
+				{
+					"name": "s",
+					"expression": "8..40"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+q+r+s"
+				}
+			],
+			"conditions": [
+				"q != r",
+				"(p*(p+q)) - ((p+q)*(p+q)) != 0",
+				"(p*(p+q)) - (p*n) != 0",
+				"((p+q)*(p+q)) - (p*n) != 0",
+				"(p*(p+r)) - ((p+q)*(p+r)) != 0",
+				"(p*(p+r)) - (p*n) != 0",
+				"((p+q)*(p+r)) - (p*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/(p+q)}}",
+							"label": "Divisé par le total de la ligne",
+							"message": "Tu as divisé par le total de la ligne : on choisit parmi tous, divise par le total général."
+						},
+						{
+							"answer": "{{eval:p/(p+r)}}",
+							"label": "Divisé par le total de la colonne",
+							"message": "Tu as divisé par le total de la colonne : on choisit parmi tous, divise par le total général."
+						},
+						{
+							"answer": "{{eval:(p+q)/n}}",
+							"label": "Toute la ligne",
+							"message": "Tu as compté les filles : il faut aussi la seconde condition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les filles qui viennent à vélo sont dans une seule case du tableau : il y en a ${{p}}$.",
+					"Le total général est ${{n}}$.",
+					"La probabilité est $\\dfrac{ {{eval:p}} }{ {{eval:n}} }{{if:gcd(p,n)>1|={{eval:(p)/(n)}}|}}$."
+				]
+			},
+			"hint": "Quelle case du tableau remplit les deux conditions ? Parmi combien choisit-on ?"
+		},
+		{
+			"statement": "Une bibliothèque a classé ses livres selon leur genre et leur format.\n\n```tableau-croise\nlignes: Romans ; BD\ncolonnes: Poche ; Grand\nRomans = {{p}} ; {{q}}\nBD = {{r}} ; {{s}}\n```\n\nOn choisit un livre au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité que ce soit un roman **et** qu'il soit en format de poche est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "8..40"
+				},
+				{
+					"name": "q",
+					"expression": "8..40"
+				},
+				{
+					"name": "r",
+					"expression": "8..40"
+				},
+				{
+					"name": "s",
+					"expression": "8..40"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+q+r+s"
+				}
+			],
+			"conditions": [
+				"q != r",
+				"(p*(p+q)) - ((p+q)*(p+q)) != 0",
+				"(p*(p+q)) - (p*n) != 0",
+				"((p+q)*(p+q)) - (p*n) != 0",
+				"(p*(p+r)) - ((p+q)*(p+r)) != 0",
+				"(p*(p+r)) - (p*n) != 0",
+				"((p+q)*(p+r)) - (p*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/(p+q)}}",
+							"label": "Divisé par le total de la ligne",
+							"message": "Tu as divisé par le total de la ligne : on choisit parmi tous, divise par le total général."
+						},
+						{
+							"answer": "{{eval:p/(p+r)}}",
+							"label": "Divisé par le total de la colonne",
+							"message": "Tu as divisé par le total de la colonne : on choisit parmi tous, divise par le total général."
+						},
+						{
+							"answer": "{{eval:(p+q)/n}}",
+							"label": "Toute la ligne",
+							"message": "Tu as compté les romans : il faut aussi la seconde condition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les romans de poche sont dans une seule case du tableau : il y en a ${{p}}$.",
+					"Le total général est ${{n}}$.",
+					"La probabilité est $\\dfrac{ {{eval:p}} }{ {{eval:n}} }{{if:gcd(p,n)>1|={{eval:(p)/(n)}}|}}$."
+				]
+			},
+			"hint": "Quelle case du tableau remplit les deux conditions ? Parmi combien choisit-on ?"
+		},
+		{
+			"statement": "Un magasin a relevé le type et l'état de ses vélos.\n\n```tableau-croise\nlignes: Ville ; VTT\ncolonnes: Neufs ; Occasion\nVille = {{p}} ; {{q}}\nVTT = {{r}} ; {{s}}\n```\n\nOn choisit un vélo du magasin au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité que ce soit un vélo de ville **et** qu'il soit neuf est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "8..40"
+				},
+				{
+					"name": "q",
+					"expression": "8..40"
+				},
+				{
+					"name": "r",
+					"expression": "8..40"
+				},
+				{
+					"name": "s",
+					"expression": "8..40"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+q+r+s"
+				}
+			],
+			"conditions": [
+				"q != r",
+				"(p*(p+q)) - ((p+q)*(p+q)) != 0",
+				"(p*(p+q)) - (p*n) != 0",
+				"((p+q)*(p+q)) - (p*n) != 0",
+				"(p*(p+r)) - ((p+q)*(p+r)) != 0",
+				"(p*(p+r)) - (p*n) != 0",
+				"((p+q)*(p+r)) - (p*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/(p+q)}}",
+							"label": "Divisé par le total de la ligne",
+							"message": "Tu as divisé par le total de la ligne : on choisit parmi tous, divise par le total général."
+						},
+						{
+							"answer": "{{eval:p/(p+r)}}",
+							"label": "Divisé par le total de la colonne",
+							"message": "Tu as divisé par le total de la colonne : on choisit parmi tous, divise par le total général."
+						},
+						{
+							"answer": "{{eval:(p+q)/n}}",
+							"label": "Toute la ligne",
+							"message": "Tu as compté les vélos de ville : il faut aussi la seconde condition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les vélos de ville neufs sont dans une seule case du tableau : il y en a ${{p}}$.",
+					"Le total général est ${{n}}$.",
+					"La probabilité est $\\dfrac{ {{eval:p}} }{ {{eval:n}} }{{if:gcd(p,n)>1|={{eval:(p)/(n)}}|}}$."
+				]
+			},
+			"hint": "Quelle case du tableau remplit les deux conditions ? Parmi combien choisit-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"q": "15",
+				"r": "18",
+				"s": "15",
+				"n": "60"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"q": "15",
+				"r": "18",
+				"s": "15",
+				"n": "60"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par le total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"q": "15",
+				"r": "18",
+				"s": "15",
+				"n": "60"
+			},
+			"answers": ["\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : on choisit parmi tous, divise par le total général."
+			}
+		},
+		{
+			"description": "Divisé par le total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"q": "15",
+				"r": "18",
+				"s": "15",
+				"n": "60"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : on choisit parmi tous, divise par le total général."
+			}
+		},
+		{
+			"description": "Toute la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"q": "15",
+				"r": "18",
+				"s": "15",
+				"n": "60"
+			},
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les filles : il faut aussi la seconde condition."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "16",
+				"r": "24",
+				"s": "20",
+				"n": "80"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "16",
+				"r": "24",
+				"s": "20",
+				"n": "80"
+			},
+			"answers": ["0{,}25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par le total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "16",
+				"r": "24",
+				"s": "20",
+				"n": "80"
+			},
+			"answers": ["\\frac{5}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : on choisit parmi tous, divise par le total général."
+			}
+		},
+		{
+			"description": "Divisé par le total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "16",
+				"r": "24",
+				"s": "20",
+				"n": "80"
+			},
+			"answers": ["\\frac{5}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : on choisit parmi tous, divise par le total général."
+			}
+		},
+		{
+			"description": "Toute la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "16",
+				"r": "24",
+				"s": "20",
+				"n": "80"
+			},
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les romans : il faut aussi la seconde condition."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "25",
+				"r": "15",
+				"s": "30",
+				"n": "80"
+			},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "25",
+				"r": "15",
+				"s": "30",
+				"n": "80"
+			},
+			"answers": ["0{,}125"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par le total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "25",
+				"r": "15",
+				"s": "30",
+				"n": "80"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : on choisit parmi tous, divise par le total général."
+			}
+		},
+		{
+			"description": "Divisé par le total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "25",
+				"r": "15",
+				"s": "30",
+				"n": "80"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : on choisit parmi tous, divise par le total général."
+			}
+		},
+		{
+			"description": "Toute la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "25",
+				"r": "15",
+				"s": "30",
+				"n": "80"
+			},
+			"answers": ["\\frac{7}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les vélos de ville : il faut aussi la seconde condition."
+			}
+		}
+	]
+}
