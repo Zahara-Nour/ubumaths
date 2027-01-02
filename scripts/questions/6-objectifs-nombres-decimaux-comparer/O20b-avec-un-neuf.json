@@ -1,0 +1,362 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-111"
+	},
+	"title": "Arrondir au rang demandé : cas 2",
+	"description": "Avec un 9 au rang demandé.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off",
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "L'arrondi de ${{eval:u+9/10+c/100;d}}$ au dixième est $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..28"
+				},
+				{
+					"name": "c",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [
+				"(u+1) - (u+1/10) != 0",
+				"(u+1) - (u+9/10) != 0",
+				"(u+1) - (u) != 0",
+				"(u+1/10) - (u+9/10) != 0",
+				"(u+1/10) - (u) != 0",
+				"(u+9/10) - (u) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+1;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+1/10;d}}",
+							"label": "Retenue oubliée",
+							"message": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+						},
+						{
+							"answer": "{{eval:u+9/10;d}}",
+							"label": "Nombre coupé",
+							"message": "Tu as seulement coupé le nombre : regarde le chiffre suivant."
+						},
+						{
+							"answer": "{{eval:u;d}}",
+							"label": "Neuf devenu zéro",
+							"message": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre qui suit est ${{c}}$ : on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.",
+					"L'arrondi est ${{eval:u+1}}$, qu'on peut écrire ${{eval:u+1}}{,}0$."
+				]
+			},
+			"hint": "Regarde le chiffre juste après le rang demandé : est-il plus petit que cinq ?"
+		},
+		{
+			"statement": "L'arrondi de ${{eval:u+a/10+9/100+c/1000;d}}$ au centième est $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..28"
+				},
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "c",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [
+				"(u+(a+1)/10) - (u+a/10+1/100) != 0",
+				"(u+(a+1)/10) - (u+a/10+9/100) != 0",
+				"(u+(a+1)/10) - (u+a/10) != 0",
+				"(u+a/10+1/100) - (u+a/10+9/100) != 0",
+				"(u+a/10+1/100) - (u+a/10) != 0",
+				"(u+a/10+9/100) - (u+a/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+(a+1)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+a/10+1/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+						},
+						{
+							"answer": "{{eval:u+a/10+9/100;d}}",
+							"label": "Nombre coupé",
+							"message": "Tu as seulement coupé le nombre : regarde le chiffre suivant."
+						},
+						{
+							"answer": "{{eval:u+a/10;d}}",
+							"label": "Neuf devenu zéro",
+							"message": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre qui suit est ${{c}}$ : on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.",
+					"L'arrondi est ${{eval:u+(a+1)/10;d}}$, qu'on peut écrire ${{eval:u+(a+1)/10;d}}0$."
+				]
+			},
+			"hint": "Regarde le chiffre juste après le rang demandé : est-il plus petit que cinq ?"
+		},
+		{
+			"statement": "L'arrondi de ${{eval:10*t+9+c/10;d}}$ à l'unité est $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..18"
+				},
+				{
+					"name": "c",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [
+				"(10*t+10) - (10*t) != 0",
+				"(10*t+10) - (10*t+9) != 0",
+				"(10*t+10) - (10*t+10+c/10) != 0",
+				"(10*t) - (10*t+9) != 0",
+				"(10*t) - (10*t+10+c/10) != 0",
+				"(10*t+9) - (10*t+10+c/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*t+10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*t;d}}",
+							"label": "Retenue oubliée",
+							"message": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+						},
+						{
+							"answer": "{{eval:10*t+9;d}}",
+							"label": "Nombre coupé",
+							"message": "Tu as seulement coupé le nombre : regarde le chiffre suivant."
+						},
+						{
+							"answer": "{{eval:10*t+10+c/10;d}}",
+							"label": "Nombre non coupé",
+							"message": "Un arrondi à l'unité est un nombre entier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre qui suit est ${{c}}$ : on prend la valeur du dessus. Comme il y a déjà $9$ au rang demandé, on passe au rang de gauche.",
+					"L'arrondi est ${{eval:10*t+10}}$."
+				]
+			},
+			"hint": "Regarde le chiffre juste après le rang demandé : est-il plus petit que cinq ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"c": "7"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"c": "7"
+			},
+			"answers": ["5.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+			}
+		},
+		{
+			"description": "Nombre coupé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"c": "7"
+			},
+			"answers": ["5.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement coupé le nombre : regarde le chiffre suivant."
+			}
+		},
+		{
+			"description": "Neuf devenu zéro",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"c": "7"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"a": "3",
+				"c": "7"
+			},
+			"answers": ["5.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"a": "3",
+				"c": "7"
+			},
+			"answers": ["5.31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+			}
+		},
+		{
+			"description": "Nombre coupé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"a": "3",
+				"c": "7"
+			},
+			"answers": ["5.39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement coupé le nombre : regarde le chiffre suivant."
+			}
+		},
+		{
+			"description": "Neuf devenu zéro",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"a": "3",
+				"c": "7"
+			},
+			"answers": ["5.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"c": "6"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"c": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+			}
+		},
+		{
+			"description": "Nombre coupé",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"c": "6"
+			},
+			"answers": ["39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement coupé le nombre : regarde le chiffre suivant."
+			}
+		},
+		{
+			"description": "Nombre non coupé",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"c": "6"
+			},
+			"answers": ["40.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arrondi à l'unité est un nombre entier."
+			}
+		},
+		{
+			"description": "écrit avec son zéro",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"c": "7"
+			},
+			"answers": ["6,0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "écrit avec son zéro",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"a": "3",
+				"c": "7"
+			},
+			"answers": ["5,40"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

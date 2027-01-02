@@ -1,0 +1,263 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > droite graduée",
+		"point": "6-108"
+	},
+	"title": "Lire une abscisse sur une demi-droite agrandie deux fois",
+	"description": "Lecture jusqu'au millième.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "L'abscisse du point $A$ est $?$.\n\n```line\nstart: {{n}}\nend: {{eval:n+1}}\nstep: 0.1\nlabels: {{n}}, {{eval:n+1}}\npoints: A={{eval:n+a/10+b/100+c/1000;d}}\nzoom: {{eval:n+a/10;d}} ; {{eval:n+a/10+1/10;d}} ; step 0.01 ; labels {{eval:n+a/10;d}}, {{eval:n+a/10+1/10;d}}\nzoom: {{eval:n+a/10+b/100;d}} ; {{eval:n+a/10+b/100+1/100;d}} ; step 0.001 ; labels {{eval:n+a/10+b/100;d}}, {{eval:n+a/10+b/100+1/100;d}}\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..8"
+				},
+				{
+					"name": "c",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [
+				"(n+a/10+b/100+c/1000) - (n+a/10+b/100) != 0",
+				"(n+a/10+b/100+c/1000) - (n+a/10+c/100) != 0",
+				"(n+a/10+b/100+c/1000) - (n+a/10+b/100+(c+1)/1000) != 0",
+				"(n+a/10+b/100) - (n+a/10+c/100) != 0",
+				"(n+a/10+b/100) - (n+a/10+b/100+(c+1)/1000) != 0",
+				"(n+a/10+c/100) - (n+a/10+b/100+(c+1)/1000) != 0",
+				"b != c"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+a/10+b/100+c/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+a/10+b/100;d}}",
+							"label": "Arrêt au premier agrandissement",
+							"message": "Tu t'es arrêté au premier agrandissement : continue la lecture sur la dernière droite."
+						},
+						{
+							"answer": "{{eval:n+a/10+c/100;d}}",
+							"label": "Agrandissement du milieu oublié",
+							"message": "Tu as sauté la droite du milieu : elle donne les centièmes."
+						},
+						{
+							"answer": "{{eval:n+a/10+b/100+(c+1)/1000;d}}",
+							"label": "Traits comptés",
+							"message": "Tu as compté le trait de départ : compte les petits intervalles, d'un trait au suivant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Première droite, en dixièmes : le point est entre ${{eval:n+a/10;d}}$ et ${{eval:n+a/10+1/10;d}}$.",
+					"Deuxième droite, en centièmes : il est entre ${{eval:n+a/10+b/100;d}}$ et ${{eval:n+a/10+b/100+1/100;d}}$.",
+					"Dernière droite, en millièmes : il est à ${{c}}$ petits intervalles de ${{eval:n+a/10+b/100;d}}$, son abscisse est ${{eval:n+a/10+b/100+c/1000;d}}$."
+				]
+			},
+			"hint": "Chaque droite agrandit un petit intervalle de celle du dessus. Cherche les nombres de ses deux bouts."
+		},
+		{
+			"statement": "L'abscisse du point $A$ est $?$.\n\n```line\nstart: {{n}}\nend: {{eval:n+1}}\nstep: 0.1\nlabels: {{n}}, {{eval:n+1}}\npoints: A={{eval:n+a/10+b/100+c/1000;d}}\nzoom: {{eval:n+a/10;d}} ; {{eval:n+a/10+1/10;d}} ; step 0.01\nzoom: {{eval:n+a/10+b/100;d}} ; {{eval:n+a/10+b/100+1/100;d}} ; step 0.001\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..8"
+				},
+				{
+					"name": "c",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [
+				"(n+a/10+b/100+c/1000) - (n+a/10+b/100) != 0",
+				"(n+a/10+b/100+c/1000) - (n+a/10+c/100) != 0",
+				"(n+a/10+b/100+c/1000) - (n+a/10+b/100+(c+1)/1000) != 0",
+				"(n+a/10+b/100) - (n+a/10+c/100) != 0",
+				"(n+a/10+b/100) - (n+a/10+b/100+(c+1)/1000) != 0",
+				"(n+a/10+c/100) - (n+a/10+b/100+(c+1)/1000) != 0",
+				"b != c"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+a/10+b/100+c/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+a/10+b/100;d}}",
+							"label": "Arrêt au premier agrandissement",
+							"message": "Tu t'es arrêté au premier agrandissement : continue la lecture sur la dernière droite."
+						},
+						{
+							"answer": "{{eval:n+a/10+c/100;d}}",
+							"label": "Agrandissement du milieu oublié",
+							"message": "Tu as sauté la droite du milieu : elle donne les centièmes."
+						},
+						{
+							"answer": "{{eval:n+a/10+b/100+(c+1)/1000;d}}",
+							"label": "Traits comptés",
+							"message": "Tu as compté le trait de départ : compte les petits intervalles, d'un trait au suivant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Première droite, en dixièmes : le point est entre ${{eval:n+a/10;d}}$ et ${{eval:n+a/10+1/10;d}}$.",
+					"Deuxième droite, en centièmes : il est entre ${{eval:n+a/10+b/100;d}}$ et ${{eval:n+a/10+b/100+1/100;d}}$.",
+					"Dernière droite, en millièmes : il est à ${{c}}$ petits intervalles de ${{eval:n+a/10+b/100;d}}$, son abscisse est ${{eval:n+a/10+b/100+c/1000;d}}$."
+				]
+			},
+			"hint": "Chaque droite agrandit un petit intervalle de celle du dessus. Cherche les nombres de ses deux bouts."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "4",
+				"b": "7",
+				"c": "3"
+			},
+			"answers": ["2.473"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrêt au premier agrandissement",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "4",
+				"b": "7",
+				"c": "3"
+			},
+			"answers": ["2.47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté au premier agrandissement : continue la lecture sur la dernière droite."
+			}
+		},
+		{
+			"description": "Agrandissement du milieu oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "4",
+				"b": "7",
+				"c": "3"
+			},
+			"answers": ["2.43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as sauté la droite du milieu : elle donne les centièmes."
+			}
+		},
+		{
+			"description": "Traits comptés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "4",
+				"b": "7",
+				"c": "3"
+			},
+			"answers": ["2.474"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le trait de départ : compte les petits intervalles, d'un trait au suivant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "4",
+				"b": "7",
+				"c": "3"
+			},
+			"answers": ["2.473"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrêt au premier agrandissement",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "4",
+				"b": "7",
+				"c": "3"
+			},
+			"answers": ["2.47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté au premier agrandissement : continue la lecture sur la dernière droite."
+			}
+		},
+		{
+			"description": "Agrandissement du milieu oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "4",
+				"b": "7",
+				"c": "3"
+			},
+			"answers": ["2.43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as sauté la droite du milieu : elle donne les centièmes."
+			}
+		},
+		{
+			"description": "Traits comptés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "4",
+				"b": "7",
+				"c": "3"
+			},
+			"answers": ["2.474"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le trait de départ : compte les petits intervalles, d'un trait au suivant."
+			}
+		}
+	]
+}

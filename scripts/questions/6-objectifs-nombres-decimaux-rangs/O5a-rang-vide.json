@@ -1,0 +1,360 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > décomposition",
+		"point": "6-101"
+	},
+	"title": "Recomposer un nombre décimal : cas 1",
+	"description": "Unités de numération dans le désordre, avec un rang vide.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le nombre formé de ${{b}}$ {{if:l==0|millièmes|centièmes}} et ${{a}}$ {{if:h==4|dizaines|centaines}} s'écrit, en écriture décimale, $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "h",
+					"expression": "4|5"
+				},
+				{
+					"name": "l",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [
+				"(a*10^(h-3)+b/10^(3-l)) - (a*10^(h-3)+b/10) != 0",
+				"(a*10^(h-3)+b/10^(3-l)) - (a+b/10^(3-l)) != 0",
+				"(a*10^(h-3)+b/10^(3-l)) - (a+b/10) != 0",
+				"(a*10^(h-3)+b/10) - (a+b/10^(3-l)) != 0",
+				"(a*10^(h-3)+b/10) - (a+b/10) != 0",
+				"(a+b/10^(3-l)) - (a+b/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*10^(h-3)+b/10^(3-l);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*10^(h-3)+b/10;d}}",
+							"label": "Zéro oublié après la virgule",
+							"message": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié après la virgule."
+						},
+						{
+							"answer": "{{eval:a+b/10^(3-l);d}}",
+							"label": "Zéro oublié avant la virgule",
+							"message": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié avant la virgule."
+						},
+						{
+							"answer": "{{eval:a+b/10;d}}",
+							"label": "Tous les zéros oubliés",
+							"message": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié avant et après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ {{if:h==4|dizaines|centaines}} : ${{eval:a*10^(h-3)}}$ ; ${{b}}$ {{if:l==0|millièmes|centièmes}} : ${{eval:b/10^(3-l);d}}$.",
+					"${{eval:a*10^(h-3)}}+{{eval:b/10^(3-l);d}}={{eval:a*10^(h-3)+b/10^(3-l);d}}$."
+				]
+			},
+			"hint": "Place chaque chiffre à son rang, puis écris un zéro dans les rangs vides."
+		},
+		{
+			"statement": "Le nombre formé de ${{b}}$ dixièmes, ${{a}}$ centaines et ${{c}}$ millièmes s'écrit, en écriture décimale, $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(a*100+b/10+c/1000) - (a*100+b/10+c/100) != 0",
+				"(a*100+b/10+c/1000) - (a+b/10+c/1000) != 0",
+				"(a*100+b/10+c/1000) - (a+b/10+c/100) != 0",
+				"(a*100+b/10+c/100) - (a+b/10+c/1000) != 0",
+				"(a*100+b/10+c/100) - (a+b/10+c/100) != 0",
+				"(a+b/10+c/1000) - (a+b/10+c/100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*100+b/10+c/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*100+b/10+c/100;d}}",
+							"label": "Zéro oublié après la virgule",
+							"message": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié après la virgule."
+						},
+						{
+							"answer": "{{eval:a+b/10+c/1000;d}}",
+							"label": "Zéros oubliés avant la virgule",
+							"message": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié avant la virgule."
+						},
+						{
+							"answer": "{{eval:a+b/10+c/100;d}}",
+							"label": "Tous les zéros oubliés",
+							"message": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié avant et après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a ni dizaine, ni unité, ni centième : on écrit $0$ à ces rangs.",
+					"${{eval:100*a}}+{{eval:b/10;d}}+{{eval:c/1000;d}}={{eval:a*100+b/10+c/1000;d}}$."
+				]
+			},
+			"hint": "Place chaque chiffre à son rang, puis écris un zéro dans les rangs vides."
+		},
+		{
+			"statement": "Le nombre formé de ${{c}}$ millièmes, ${{b}}$ unités et ${{a}}$ dizaines s'écrit, en écriture décimale, $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(10*a+b+c/1000) - (10*a+b+c/10) != 0",
+				"(10*a+b+c/1000) - (10*a+b+c/100) != 0",
+				"(10*a+b+c/1000) - (10*b+a+c/1000) != 0",
+				"(10*a+b+c/10) - (10*a+b+c/100) != 0",
+				"(10*a+b+c/10) - (10*b+a+c/1000) != 0",
+				"(10*a+b+c/100) - (10*b+a+c/1000) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*a+b+c/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*a+b+c/10;d}}",
+							"label": "Zéros oubliés après la virgule",
+							"message": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié après la virgule."
+						},
+						{
+							"answer": "{{eval:10*a+b+c/100;d}}",
+							"label": "Un zéro oublié après la virgule",
+							"message": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié un après la virgule."
+						},
+						{
+							"answer": "{{eval:10*b+a+c/1000;d}}",
+							"label": "Dizaines et unités échangées",
+							"message": "Les dizaines s'écrivent à gauche des unités, même si elles sont données après."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a ni dixième ni centième : on écrit $0$ à ces rangs.",
+					"${{eval:10*a}}+{{b}}+{{eval:c/1000;d}}={{eval:10*a+b+c/1000;d}}$."
+				]
+			},
+			"hint": "Place chaque chiffre à son rang, puis écris un zéro dans les rangs vides."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"h": "4",
+				"l": "1"
+			},
+			"answers": ["30.05"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro oublié après la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"h": "4",
+				"l": "1"
+			},
+			"answers": ["30.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié après la virgule."
+			}
+		},
+		{
+			"description": "Zéro oublié avant la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"h": "4",
+				"l": "1"
+			},
+			"answers": ["3.05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié avant la virgule."
+			}
+		},
+		{
+			"description": "Tous les zéros oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"h": "4",
+				"l": "1"
+			},
+			"answers": ["3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié avant et après la virgule."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["200.704"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro oublié après la virgule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["200.74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié après la virgule."
+			}
+		},
+		{
+			"description": "Zéros oubliés avant la virgule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["2.704"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié avant la virgule."
+			}
+		},
+		{
+			"description": "Tous les zéros oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["2.74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié avant et après la virgule."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "7"
+			},
+			"answers": ["35.007"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéros oubliés après la virgule",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "7"
+			},
+			"answers": ["35.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié après la virgule."
+			}
+		},
+		{
+			"description": "Un zéro oublié après la virgule",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "7"
+			},
+			"answers": ["35.07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang sans chiffre s'écrit avec un zéro : tu en as oublié un après la virgule."
+			}
+		},
+		{
+			"description": "Dizaines et unités échangées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "7"
+			},
+			"answers": ["53.007"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les dizaines s'écrivent à gauche des unités, même si elles sont données après."
+			}
+		}
+	]
+}

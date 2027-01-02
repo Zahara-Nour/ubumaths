@@ -1,0 +1,302 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > droite graduée",
+		"point": "6-108"
+	},
+	"title": "Ce que vaut un petit intervalle : cas 2",
+	"description": "Partage en deux, quatre ou cinq.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Sur cette demi-droite graduée, un petit intervalle vaut $?$.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(n+2)/10^p;d}}\nstep: {{eval:1/(k*10^p);d}}\nmajor: {{k}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|5"
+				},
+				{
+					"name": "p",
+					"expression": "0|1"
+				},
+				{
+					"name": "n",
+					"expression": "2..48"
+				}
+			],
+			"conditions": [
+				"(1/(k*10^p)) - (1/10^p) != 0",
+				"(1/(k*10^p)) - (1/(10*10^p)) != 0",
+				"(1/(k*10^p)) - (k/(10*10^p)) != 0",
+				"(1/10^p) - (1/(10*10^p)) != 0",
+				"(1/10^p) - (k/(10*10^p)) != 0",
+				"(1/(10*10^p)) - (k/(10*10^p)) != 0",
+				"mod(n,10) != 0",
+				"mod(n,10) < 8"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/(k*10^p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/10^p;d}}",
+							"label": "Grand intervalle",
+							"message": "C'est l'écart entre deux nombres écrits : il est partagé en plusieurs petits intervalles."
+						},
+						{
+							"answer": "{{eval:1/(10*10^p);d}}",
+							"label": "Partage en dix supposé",
+							"message": "Compte les petits intervalles : il n'y en a pas dix entre deux nombres écrits."
+						},
+						{
+							"answer": "{{eval:k/(10*10^p);d}}",
+							"label": "Nombre de parts écrit après la virgule",
+							"message": "Le nombre de petits intervalles ne s'écrit pas après la virgule : il faut partager l'écart."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre deux nombres écrits qui se suivent, l'écart est ${{eval:1/10^p;d}}$ et il y a ${{k}}$ petits intervalles.",
+					"Un petit intervalle vaut ${{eval:1/10^p;d}}\\div{{k}}={{eval:1/(10^p*(k));d}}$."
+				]
+			},
+			"hint": "Calcule l'écart entre deux nombres écrits, puis compte les petits intervalles entre eux."
+		},
+		{
+			"statement": "Sur cette demi-droite graduée, un petit intervalle vaut $?$.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(n+2)/10^p;d}}\nstep: {{eval:1/(k*10^p);d}}\nmajor: {{k}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4"
+				},
+				{
+					"name": "p",
+					"expression": "0|1"
+				},
+				{
+					"name": "n",
+					"expression": "2..48"
+				}
+			],
+			"conditions": [
+				"(1/(k*10^p)) - (1/(5*10^p)) != 0",
+				"(1/(k*10^p)) - (1/(10*10^p)) != 0",
+				"(1/(k*10^p)) - (k/(10*10^p)) != 0",
+				"(1/(5*10^p)) - (1/(10*10^p)) != 0",
+				"(1/(5*10^p)) - (k/(10*10^p)) != 0",
+				"(1/(10*10^p)) - (k/(10*10^p)) != 0",
+				"mod(n,10) != 0",
+				"mod(n,10) < 8"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/(k*10^p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/(5*10^p);d}}",
+							"label": "Traits comptés",
+							"message": "Tu as compté les traits : compte les petits intervalles, d'un trait au suivant."
+						},
+						{
+							"answer": "{{eval:1/(10*10^p);d}}",
+							"label": "Partage en dix supposé",
+							"message": "Compte les petits intervalles : il n'y en a pas dix entre deux nombres écrits."
+						},
+						{
+							"answer": "{{eval:k/(10*10^p);d}}",
+							"label": "Nombre de parts écrit après la virgule",
+							"message": "Le nombre de petits intervalles ne s'écrit pas après la virgule : il faut partager l'écart."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre deux nombres écrits qui se suivent, l'écart est ${{eval:1/10^p;d}}$ et il y a ${{k}}$ petits intervalles.",
+					"Un petit intervalle vaut ${{eval:1/10^p;d}}\\div{{k}}={{eval:1/(10^p*(k));d}}$."
+				]
+			},
+			"hint": "Calcule l'écart entre deux nombres écrits, puis compte les petits intervalles entre eux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "0",
+				"n": "3"
+			},
+			"answers": ["0.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grand intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "0",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre deux nombres écrits : il est partagé en plusieurs petits intervalles."
+			}
+		},
+		{
+			"description": "Partage en dix supposé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "0",
+				"n": "3"
+			},
+			"answers": ["0.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les petits intervalles : il n'y en a pas dix entre deux nombres écrits."
+			}
+		},
+		{
+			"description": "Nombre de parts écrit après la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "0",
+				"n": "3"
+			},
+			"answers": ["0.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de petits intervalles ne s'écrit pas après la virgule : il faut partager l'écart."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"p": "1",
+				"n": "23"
+			},
+			"answers": ["0.02"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grand intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"p": "1",
+				"n": "23"
+			},
+			"answers": ["0.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre deux nombres écrits : il est partagé en plusieurs petits intervalles."
+			}
+		},
+		{
+			"description": "Partage en dix supposé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"p": "1",
+				"n": "23"
+			},
+			"answers": ["0.01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les petits intervalles : il n'y en a pas dix entre deux nombres écrits."
+			}
+		},
+		{
+			"description": "Nombre de parts écrit après la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"p": "1",
+				"n": "23"
+			},
+			"answers": ["0.05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de petits intervalles ne s'écrit pas après la virgule : il faut partager l'écart."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"p": "0",
+				"n": "6"
+			},
+			"answers": ["0.25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Traits comptés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"p": "0",
+				"n": "6"
+			},
+			"answers": ["0.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les traits : compte les petits intervalles, d'un trait au suivant."
+			}
+		},
+		{
+			"description": "Partage en dix supposé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"p": "0",
+				"n": "6"
+			},
+			"answers": ["0.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les petits intervalles : il n'y en a pas dix entre deux nombres écrits."
+			}
+		},
+		{
+			"description": "Nombre de parts écrit après la virgule",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"p": "0",
+				"n": "6"
+			},
+			"answers": ["0.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de petits intervalles ne s'écrit pas après la virgule : il faut partager l'écart."
+			}
+		}
+	]
+}
