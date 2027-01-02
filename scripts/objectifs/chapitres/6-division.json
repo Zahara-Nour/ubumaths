@@ -1,0 +1,571 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Faire des parts égales : la division",
+		"id": "b4817adc-7ae3-4f6c-b9e6-04fd00c67251"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "4c0b69b8-b2f5-4364-a407-d731d1d975d1",
+			"titre": "6e · Division euclidienne · Applications"
+		},
+		{
+			"id": "943a2312-4390-4cf0-b4a6-ef2a5e52edff",
+			"titre": "6e · Problèmes de division euclidienne · Problèmes"
+		},
+		{
+			"id": "ea8f1bdb-24e0-4376-9ae4-b3781c74fc2c",
+			"titre": "6e · Diviser un décimal par un entier · Applications"
+		},
+		{
+			"id": "cee203de-aebd-4c25-8e8f-6029fd1751e5",
+			"titre": "6e · Problèmes de division décimale · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Prévoir combien de chiffres aura le quotient d'une division",
+			"group_name": "Division euclidienne",
+			"entrainer": [
+				{
+					"templateId": "a077fd29-19aa-4d11-8d65-a39d08cb065f",
+					"modele": "Méthode : prévoir le nombre de chiffres du quotient avant de poser"
+				},
+				{
+					"templateId": "39c7511e-45e3-42a5-bb54-550d2df1b5eb",
+					"modele": "Prévoir le nombre de chiffres d'un quotient : cas 1"
+				},
+				{
+					"templateId": "defb821e-f91e-480f-b564-ccbbc991954d",
+					"modele": "Prévoir le nombre de chiffres d'un quotient : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "39c7511e-45e3-42a5-bb54-550d2df1b5eb",
+					"modele": "Prévoir le nombre de chiffres d'un quotient : cas 1"
+				},
+				{
+					"templateId": "defb821e-f91e-480f-b564-ccbbc991954d",
+					"modele": "Prévoir le nombre de chiffres d'un quotient : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Effectuer une division euclidienne",
+			"group_name": "Division euclidienne",
+			"entrainer": [
+				{
+					"templateId": "3c9284c5-2277-4b95-956e-c2d287b9d077",
+					"modele": "Poser une division euclidienne"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2d786661-493a-4654-9401-94ea6880118f",
+					"modele": "Effectuer une division euclidienne : cas 1"
+				},
+				{
+					"templateId": "f52cc4f7-71cc-42e9-b00b-2918ebc9deb3",
+					"modele": "Effectuer une division euclidienne : cas 2"
+				},
+				{
+					"templateId": "0c80a777-fb57-4d6a-8171-0655ebf98c00",
+					"modele": "Effectuer une division euclidienne : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si une égalité est celle d'une division euclidienne, et la corriger",
+			"group_name": "Division euclidienne",
+			"entrainer": [
+				{
+					"templateId": "595b954a-8134-44b2-922c-9d2077acb694",
+					"modele": "Méthode : vérifier le résultat d'une division euclidienne"
+				},
+				{
+					"templateId": "c04b78f8-04ab-46e9-b8c9-cc330fb84b19",
+					"modele": "L'égalité de la division euclidienne"
+				},
+				{
+					"templateId": "b9a31aae-7739-4250-9b18-8e43e14e6a6f",
+					"modele": "Reconnaître l'égalité d'une division euclidienne"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b9a31aae-7739-4250-9b18-8e43e14e6a6f",
+					"modele": "Reconnaître l'égalité d'une division euclidienne"
+				},
+				{
+					"templateId": "9639474a-a68b-4160-943b-e7b55fb23ccf",
+					"modele": "Corriger l'égalité d'une division euclidienne"
+				},
+				{
+					"templateId": "7eed2f18-8b72-405e-b115-412f5c05a26e",
+					"modele": "Trouver par quel nombre on a divisé"
+				}
+			]
+		},
+		{
+			"content": "Retrouver le nombre de départ quand je connais le diviseur, le quotient et le reste",
+			"group_name": "Division euclidienne",
+			"entrainer": [
+				{
+					"templateId": "98aa1e39-dcb9-44ad-93b7-8ad98b414303",
+					"modele": "Retrouver le nombre de départ d'une division : cas 1"
+				},
+				{
+					"templateId": "b50ccb4e-b7ce-4df0-bae0-b9289e3163e8",
+					"modele": "Retrouver le nombre de départ d'une division : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "98aa1e39-dcb9-44ad-93b7-8ad98b414303",
+					"modele": "Retrouver le nombre de départ d'une division : cas 1"
+				},
+				{
+					"templateId": "b50ccb4e-b7ce-4df0-bae0-b9289e3163e8",
+					"modele": "Retrouver le nombre de départ d'une division : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver combien de groupes complets on peut faire, et combien il reste",
+			"group_name": "Problèmes avec un reste",
+			"entrainer": [
+				{
+					"templateId": "c98c7039-53fb-42bf-bfe8-f0a46461dbba",
+					"modele": "Méthode : reconnaître une division euclidienne dans un problème"
+				},
+				{
+					"templateId": "1f76360a-d863-4f76-9e94-0dd6ecea7e66",
+					"modele": "Méthode : répondre par le quotient, le quotient plus 1 ou le reste"
+				},
+				{
+					"templateId": "5e75842f-9546-4e8d-81c0-d39bb004dec6",
+					"modele": "Trouver un nombre de parts et ce qui reste : cas 1"
+				},
+				{
+					"templateId": "1ef95bbd-28b3-43ff-9203-3ec8f32c5867",
+					"modele": "Trouver un nombre de parts et ce qui reste : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5e75842f-9546-4e8d-81c0-d39bb004dec6",
+					"modele": "Trouver un nombre de parts et ce qui reste : cas 1"
+				},
+				{
+					"templateId": "1ef95bbd-28b3-43ff-9203-3ec8f32c5867",
+					"modele": "Trouver un nombre de parts et ce qui reste : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver combien il faut de boîtes ou de bus pour que tout tienne",
+			"group_name": "Problèmes avec un reste",
+			"entrainer": [
+				{
+					"templateId": "1f76360a-d863-4f76-9e94-0dd6ecea7e66",
+					"modele": "Méthode : répondre par le quotient, le quotient plus 1 ou le reste"
+				},
+				{
+					"templateId": "755a6c8e-06a8-4bc5-ab8e-8f1005bb5fb4",
+					"modele": "Trouver combien il en faut pour que tout tienne : cas 1"
+				},
+				{
+					"templateId": "e9b9d1fa-76b4-47d4-925c-2168e35fd130",
+					"modele": "Trouver combien il en faut pour que tout tienne : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "755a6c8e-06a8-4bc5-ab8e-8f1005bb5fb4",
+					"modele": "Trouver combien il en faut pour que tout tienne : cas 1"
+				},
+				{
+					"templateId": "e9b9d1fa-76b4-47d4-925c-2168e35fd130",
+					"modele": "Trouver combien il en faut pour que tout tienne : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver combien il manque pour faire un groupe de plus",
+			"group_name": "Problèmes avec un reste",
+			"entrainer": [
+				{
+					"templateId": "4de005ab-869c-40aa-9de1-31a4947f13b8",
+					"modele": "Trouver ce qui manque pour un groupe de plus, étape par étape"
+				},
+				{
+					"templateId": "b9fe835c-8d3d-4484-8476-62c8c0dcf788",
+					"modele": "Trouver ce qui manque pour un groupe de plus"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b9fe835c-8d3d-4484-8476-62c8c0dcf788",
+					"modele": "Trouver ce qui manque pour un groupe de plus"
+				}
+			]
+		},
+		{
+			"content": "Convertir une durée avec une division (des minutes en heures et minutes, des jours en semaines et jours)",
+			"group_name": "Problèmes avec un reste",
+			"entrainer": [
+				{
+					"templateId": "156e00d4-f673-4b7d-b300-dfe7adeec7eb",
+					"modele": "Méthode : convertir des minutes en heures et minutes"
+				},
+				{
+					"templateId": "3e21300d-4634-4810-8d64-90e5177d1653",
+					"modele": "Convertir des durées"
+				},
+				{
+					"templateId": "ebdc9d34-2444-4fe2-847e-7552611e4cfe",
+					"modele": "Convertir des durées"
+				},
+				{
+					"templateId": "fc244fa1-6ad2-4169-b50c-b872670be4f7",
+					"modele": "Convertir des durées : jours, semaines, mois"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "70ad184d-03bd-4937-a154-079e60371c9f",
+					"modele": "Convertir une durée avec une division : cas 1"
+				},
+				{
+					"templateId": "117d9f69-2db3-44f5-aa49-9817287c5dd8",
+					"modele": "Convertir une durée avec une division : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver ce qui arrive au bout d'un grand nombre de répétitions (le jour dans 100 jours, la 50e perle d'un motif)",
+			"group_name": "Problèmes avec un reste",
+			"entrainer": [
+				{
+					"templateId": "c48a6695-461a-4da1-bd3f-b27fd8e3bc7d",
+					"modele": "Méthode : la forme n° R d'un motif répétitif"
+				},
+				{
+					"templateId": "b407006d-6e2b-4503-9f45-4d60b73f107c",
+					"modele": "Motif répétitif : la forme d'un rang lointain"
+				},
+				{
+					"templateId": "a07f9a16-e737-4d1d-89c0-1b3da5f1a8b7",
+					"modele": "Trouver le jour de la semaine dans N jours"
+				},
+				{
+					"templateId": "4df327ee-28c6-4142-8781-5c722aedc8e8",
+					"modele": "Trouver un élément lointain d'un motif qui se répète : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a07f9a16-e737-4d1d-89c0-1b3da5f1a8b7",
+					"modele": "Trouver le jour de la semaine dans N jours"
+				},
+				{
+					"templateId": "4df327ee-28c6-4142-8781-5c722aedc8e8",
+					"modele": "Trouver un élément lointain d'un motif qui se répète : cas 1"
+				},
+				{
+					"templateId": "1cb0b2ad-8484-47e0-807f-dd93ad6f3ff6",
+					"modele": "Trouver un élément lointain d'un motif qui se répète : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Diviser de tête un nombre décimal par un nombre entier",
+			"group_name": "Diviser un nombre décimal",
+			"entrainer": [
+				{
+					"templateId": "7f0fbff0-88ee-41b7-962c-8ddeb3880a9d",
+					"modele": "Calculer un quotient"
+				},
+				{
+					"templateId": "5677c799-27aa-4ca2-b3c0-5370357f1744",
+					"modele": "Diviser de tête un nombre décimal : cas 1"
+				},
+				{
+					"templateId": "f7fe5b14-583f-4d3a-a8a7-23bb22adee4b",
+					"modele": "Diviser de tête un nombre décimal : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7f0fbff0-88ee-41b7-962c-8ddeb3880a9d",
+					"modele": "Calculer un quotient"
+				},
+				{
+					"templateId": "5677c799-27aa-4ca2-b3c0-5370357f1744",
+					"modele": "Diviser de tête un nombre décimal : cas 1"
+				},
+				{
+					"templateId": "f7fe5b14-583f-4d3a-a8a7-23bb22adee4b",
+					"modele": "Diviser de tête un nombre décimal : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Diviser un nombre entier en continuant après la virgule",
+			"group_name": "Diviser un nombre décimal",
+			"entrainer": [
+				{
+					"templateId": "37e0a7f4-d4d1-400d-89cc-9a73e1077455",
+					"modele": "Méthode : continuer une division après la virgule"
+				},
+				{
+					"templateId": "dfb52584-0f74-460e-acd3-7a6c6c6007f7",
+					"modele": "Poser une division décimale : dividende entier"
+				},
+				{
+					"templateId": "a21834b8-a02f-496d-a769-598fde04e3ce",
+					"modele": "Diviser un nombre entier et continuer après la virgule : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a21834b8-a02f-496d-a769-598fde04e3ce",
+					"modele": "Diviser un nombre entier et continuer après la virgule : cas 1"
+				},
+				{
+					"templateId": "ff012afc-8021-418b-ab21-028048499e7c",
+					"modele": "Diviser un nombre entier et continuer après la virgule : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Diviser un nombre décimal par un nombre entier inférieur à 10",
+			"group_name": "Diviser un nombre décimal",
+			"entrainer": [
+				{
+					"templateId": "33ea5b73-012f-44b8-92e9-62941e9cf552",
+					"modele": "Méthode : les étapes de la division d'un décimal par un entier"
+				},
+				{
+					"templateId": "65422e1d-d7e2-46fa-86b0-b82df875717a",
+					"modele": "Méthode : vérifier un quotient par une multiplication"
+				},
+				{
+					"templateId": "d6415687-a82d-40dc-affd-1ef7f0ac37c1",
+					"modele": "Poser une division décimale : dividende décimal"
+				},
+				{
+					"templateId": "9262b5ad-ac36-42c5-915a-1740b5dff1e6",
+					"modele": "Diviser un nombre décimal par un nombre entier : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9262b5ad-ac36-42c5-915a-1740b5dff1e6",
+					"modele": "Diviser un nombre décimal par un nombre entier : cas 1"
+				},
+				{
+					"templateId": "6c49e418-0cf6-4e5d-a52a-211d648f9022",
+					"modele": "Diviser un nombre décimal par un nombre entier : cas 2"
+				},
+				{
+					"templateId": "60b0132b-af59-4395-885e-88db764b92bf",
+					"modele": "Diviser un nombre décimal par un nombre entier : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Donner la valeur arrondie d'un quotient qui ne tombe pas juste",
+			"group_name": "Diviser un nombre décimal",
+			"entrainer": [
+				{
+					"templateId": "feba8d4e-a7a7-4b51-a98f-470874802ddc",
+					"modele": "Donner la valeur arrondie d'un quotient : cas 1"
+				},
+				{
+					"templateId": "c9e973f5-a20d-4519-b7ce-b95f2b19998d",
+					"modele": "Donner la valeur arrondie d'un quotient : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "feba8d4e-a7a7-4b51-a98f-470874802ddc",
+					"modele": "Donner la valeur arrondie d'un quotient : cas 1"
+				},
+				{
+					"templateId": "c9e973f5-a20d-4519-b7ce-b95f2b19998d",
+					"modele": "Donner la valeur arrondie d'un quotient : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver le nombre qui manque dans une division (… ÷ 4 = 2,5)",
+			"group_name": "Diviser un nombre décimal",
+			"entrainer": [
+				{
+					"templateId": "5c50ed60-5096-49b3-be3e-a5142b43ba1c",
+					"modele": "Trouver le nombre qui manque dans une division : cas 1"
+				},
+				{
+					"templateId": "1d7fad39-3bf6-4d63-8385-9a0546f842c5",
+					"modele": "Trouver le nombre qui manque dans une division : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5c50ed60-5096-49b3-be3e-a5142b43ba1c",
+					"modele": "Trouver le nombre qui manque dans une division : cas 1"
+				},
+				{
+					"templateId": "1d7fad39-3bf6-4d63-8385-9a0546f842c5",
+					"modele": "Trouver le nombre qui manque dans une division : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir entre une multiplication et une division",
+			"group_name": "Problèmes avec des nombres décimaux",
+			"entrainer": [
+				{
+					"templateId": "521c3ec8-d21c-4dde-b156-8436ab7d4038",
+					"modele": "Méthode : diviser ou multiplier dans un problème de prix"
+				},
+				{
+					"templateId": "607ad9c5-049e-402e-ad26-4dc2a8c05c31",
+					"modele": "Méthode : choisir l'opération dans un problème de produit de décimaux"
+				},
+				{
+					"templateId": "56ee9a2f-f536-48f4-ba34-14468d5d1202",
+					"modele": "Choisir entre multiplier et diviser : cas 1"
+				},
+				{
+					"templateId": "055c3da1-0616-4365-baa2-b1ef15810603",
+					"modele": "Choisir entre multiplier et diviser : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "56ee9a2f-f536-48f4-ba34-14468d5d1202",
+					"modele": "Choisir entre multiplier et diviser : cas 1"
+				},
+				{
+					"templateId": "055c3da1-0616-4365-baa2-b1ef15810603",
+					"modele": "Choisir entre multiplier et diviser : cas 2"
+				},
+				{
+					"templateId": "86407955-b834-40e1-86e1-c8badf04c80e",
+					"modele": "Choisir entre multiplier et diviser : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Choisir entre une division avec un reste et une division qui continue après la virgule",
+			"group_name": "Problèmes avec des nombres décimaux",
+			"entrainer": [
+				{
+					"templateId": "62178135-7893-49e3-82e3-08eff3ca312a",
+					"modele": "Méthode : choisir entre division euclidienne et division décimale"
+				},
+				{
+					"templateId": "b7de14e4-b2ad-4021-9421-dbdd832a7b27",
+					"modele": "Choisir la division qui convient à la situation : cas 1"
+				},
+				{
+					"templateId": "49a43d47-7b27-4b3e-8e8b-d7bb1c8f17b8",
+					"modele": "Choisir la division qui convient à la situation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b7de14e4-b2ad-4021-9421-dbdd832a7b27",
+					"modele": "Choisir la division qui convient à la situation : cas 1"
+				},
+				{
+					"templateId": "49a43d47-7b27-4b3e-8e8b-d7bb1c8f17b8",
+					"modele": "Choisir la division qui convient à la situation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la valeur d'une part ou le prix d'un objet",
+			"group_name": "Problèmes avec des nombres décimaux",
+			"entrainer": [
+				{
+					"templateId": "c08ca781-a9a0-4496-85e5-775485ff8938",
+					"modele": "Calculer la valeur d'une part : cas 1"
+				},
+				{
+					"templateId": "f0b10477-dfd1-457b-9307-4431e472dfe9",
+					"modele": "Calculer la valeur d'une part : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c08ca781-a9a0-4496-85e5-775485ff8938",
+					"modele": "Calculer la valeur d'une part : cas 1"
+				},
+				{
+					"templateId": "f0b10477-dfd1-457b-9307-4431e472dfe9",
+					"modele": "Calculer la valeur d'une part : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer un nombre de parts ou une quantité achetée",
+			"group_name": "Problèmes avec des nombres décimaux",
+			"entrainer": [
+				{
+					"templateId": "23a35ea9-3825-4c1a-9542-4b4797f19720",
+					"modele": "Calculer un nombre de parts ou une quantité achetée : cas 1"
+				},
+				{
+					"templateId": "b428682c-da2b-4564-8569-e6565aa4e23e",
+					"modele": "Calculer un nombre de parts ou une quantité achetée : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "23a35ea9-3825-4c1a-9542-4b4797f19720",
+					"modele": "Calculer un nombre de parts ou une quantité achetée : cas 1"
+				},
+				{
+					"templateId": "b428682c-da2b-4564-8569-e6565aa4e23e",
+					"modele": "Calculer un nombre de parts ou une quantité achetée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Arrondir le résultat d'un partage comme la situation le demande",
+			"group_name": "Problèmes avec des nombres décimaux",
+			"entrainer": [
+				{
+					"templateId": "562baad2-a647-40d2-8d3c-3e4f57cbddda",
+					"modele": "Arrondir le résultat d'un partage : cas 1"
+				},
+				{
+					"templateId": "de4d5f8e-b544-487f-876a-afcd4bd7442a",
+					"modele": "Arrondir le résultat d'un partage : cas 2"
+				},
+				{
+					"templateId": "7d2b2837-f991-4c39-bab8-2695b015e51f",
+					"modele": "Arrondir le résultat d'un partage : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "562baad2-a647-40d2-8d3c-3e4f57cbddda",
+					"modele": "Arrondir le résultat d'un partage : cas 1"
+				},
+				{
+					"templateId": "de4d5f8e-b544-487f-876a-afcd4bd7442a",
+					"modele": "Arrondir le résultat d'un partage : cas 2"
+				},
+				{
+					"templateId": "7d2b2837-f991-4c39-bab8-2695b015e51f",
+					"modele": "Arrondir le résultat d'un partage : cas 3"
+				}
+			]
+		}
+	]
+}
