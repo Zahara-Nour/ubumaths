@@ -42,7 +42,7 @@ def prix_total(debut, fin, un):
 
 modele('O15b-cas-2', T15 % 2, 'Le prix de plusieurs objets.',
        [prix_total('Un cahier coûte $%s' + E + '$.', 'Le calcul qui donne le prix de ${{n}}$ cahiers identiques est :', 'd\'un cahier'), prix_total('Un mètre de ruban coûte $%s' + E + '$.', 'Le calcul qui donne le prix de ${{n}}$ mètres de ruban est :', 'd\'un mètre'),
-        prix_total('Un kilogramme de pommes coûte $%s' + E + '$.', 'Le calcul qui donne le prix de ${{n}}$ kilogrammes de pommes est :', 'd\'un kilogramme')], delay=45)
+        prix_total('Les pommes coûtent $%s' + E + '$ le kilogramme.', 'Le calcul qui donne le prix de ${{n}}$ kilogrammes de pommes est :', 'd\'un kilogramme')], delay=45)
 
 
 def quantite(debut, fin, unite):

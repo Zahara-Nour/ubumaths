@@ -2,11 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : étape 1 validée le 2027-01-02 (19 objectifs). Étape 2 : les 4 groupes validés (44 modèles à créer). Étape 3 en cours.
-- **Prochaine action** : écrire les 44 modèles, groupe par groupe (`scripts/questions/6e-objectifs-division-<groupe>/`).
-- **En attente de David** : rien.
-- **Pièges** : `d6415687` et `dfb52584` (divisions décimales posées) sont des modèles de CM2, déjà dans les séries du
-  chapitre ; à signaler avant de les prendre dans un paquet.
+- **État** : étapes 1 et 2 validées le 2027-01-02. Étape 3 : les 44 modèles sont écrits, joués en base locale (juste
+  accepté, faux refusé, 44 sur 44) et regardés au format téléphone. Aucun n'est en prod.
+- **Prochaine action** : une fois la PR mergée, rouvrir un worktree ; David crée les brouillons, lot par lot ; commiter les
+  ids ; migration de rangement ; relecture dans `/dev/modeles`.
+- **En attente de David** : la création des brouillons en prod (`create-questions.ts --dir <chemin absolu> --publier`), pour
+  `scripts/questions/6e-objectifs-division-{euclidienne,reste,decimale,problemes}`.
+- **Pièges** : une fois les ids écrits, ne plus relancer `g1.py` à `g4.py` (ils les effacent). Division posée sur téléphone :
+  la grille défile à droite dès que le dividende a 4 chiffres ou des décimales.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-division`, branche `feat/objectifs-6e-division`.
 
 ## Le modèle de chapitre

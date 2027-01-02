@@ -106,7 +106,7 @@
 			"hint": "Le résultat sera-t-il plus grand ou plus petit que le prix donné ?"
 		},
 		{
-			"statement": "Un kilogramme de pommes coûte ${{eval:p/100;d2}}~\\unit{€}$.\n\nLe calcul qui donne le prix de ${{n}}$ kilogrammes de pommes est :\n\n```choix\nmelanger: non\n- ${{eval:p/100;d2}}\\div{{n}}$\n- ${{eval:p/100;d2}}\\times{{n}}$\n- ${{n}}\\div{{eval:p/100;d2}}$\n- ${{eval:p/100;d2}}+{{n}}$\n```",
+			"statement": "Les pommes coûtent ${{eval:p/100;d2}}~\\unit{€}$ le kilogramme.\n\nLe calcul qui donne le prix de ${{n}}$ kilogrammes de pommes est :\n\n```choix\nmelanger: non\n- ${{eval:p/100;d2}}\\div{{n}}$\n- ${{eval:p/100;d2}}\\times{{n}}$\n- ${{n}}\\div{{eval:p/100;d2}}$\n- ${{eval:p/100;d2}}+{{n}}$\n```",
 			"variables": [
 				{
 					"name": "n",
