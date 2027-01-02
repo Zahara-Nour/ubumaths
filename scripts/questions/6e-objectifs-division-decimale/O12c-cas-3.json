@@ -1,0 +1,96 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Diviser un nombre décimal par un nombre entier : cas 3",
+	"description": "Des zéros à ajouter au dividende.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pose et effectue la division. Continue après la virgule jusqu'à ce que le reste soit nul.\n\n```operation\ncalcul: {{eval:T/10;d}} ÷ {{d}}\nquotient: décimal\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "T",
+					"expression": "51..399!m(10)"
+				}
+			],
+			"conditions": ["mod(T,d) != 0", "mod(100*T,d) == 0"],
+			"correction": {
+				"steps": [
+					"Après les dixièmes, il reste ${{eval:mod(T,d)}}$. On ajoute un zéro au dividende et on continue.",
+					"${{eval:T/10;d}}\\div{{d}}={{eval:T/d/10;d}}$",
+					"On vérifie : ${{d}}\\times{{eval:T/d/10;d}}={{eval:T/10;d}}$."
+				]
+			},
+			"hint": "Un nombre décimal ne change pas quand on ajoute des zéros à droite, après la virgule.",
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(T/d)/10;d}}",
+							"label": "Arrêtée aux dixièmes",
+							"message": "Il reste quelque chose : ajoute un zéro au dividende et continue."
+						},
+						{
+							"answer": "{{eval:floor(T/d)/10+mod(T,d)/100;d}}",
+							"label": "Reste écrit à la suite",
+							"message": "Le reste ne s'écrit pas au quotient : ajoute un zéro au dividende et continue."
+						}
+					]
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"T": "92"
+			},
+			"answers": ["1.15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrêtée aux dixièmes",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"T": "92"
+			},
+			"answers": ["1.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste quelque chose : ajoute un zéro au dividende et continue."
+			}
+		},
+		{
+			"description": "Reste écrit à la suite",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"T": "92"
+			},
+			"answers": ["1.14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste ne s'écrit pas au quotient : ajoute un zéro au dividende et continue."
+			}
+		}
+	]
+}

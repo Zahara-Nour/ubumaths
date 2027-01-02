@@ -1,0 +1,445 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-111"
+	},
+	"title": "Arrondir au rang demandé : cas 1",
+	"description": "À l'unité, au dixième ou au centième.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "L'arrondi de ${{eval:N/1000;d}}$ {{if:k==0|à l'unité|{{if:k==1|au dixième|au centième}}}} est $?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "1101..29899"
+				},
+				{
+					"name": "k",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [
+				"((floor(N/10^(3-k))+1)/10^k) - (floor(N/10^(3-k))/10^k) != 0",
+				"((floor(N/10^(3-k))+1)/10^k) - (floor(N/10^(3-(mod(k+1,3)))+1/2)/10^(mod(k+1,3))) != 0",
+				"((floor(N/10^(3-k))+1)/10^k) - (N/1000+1/10^k) != 0",
+				"(floor(N/10^(3-k))/10^k) - (floor(N/10^(3-(mod(k+1,3)))+1/2)/10^(mod(k+1,3))) != 0",
+				"(floor(N/10^(3-k))/10^k) - (N/1000+1/10^k) != 0",
+				"(floor(N/10^(3-(mod(k+1,3)))+1/2)/10^(mod(k+1,3))) - (N/1000+1/10^k) != 0",
+				"mod(N,10) != 0",
+				"mod(floor(N/10^(2-k)),10) >= 5",
+				"mod(floor(N/10),10) != 0",
+				"mod(floor(N/10),10) != 9",
+				"mod(floor(N/100),10) != 0",
+				"mod(floor(N/100),10) != 9",
+				"mod(floor(N/1000),10) != 9"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(floor(N/10^(3-k))+1)/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(N/10^(3-k))/10^k;d}}",
+							"label": "Nombre coupé",
+							"message": "Tu as seulement coupé le nombre : regarde le chiffre suivant."
+						},
+						{
+							"answer": "{{eval:floor(N/10^(3-(mod(k+1,3)))+1/2)/10^(mod(k+1,3));d}}",
+							"label": "Mauvais rang",
+							"message": "Ce n'est pas le rang demandé : relis la consigne."
+						},
+						{
+							"answer": "{{eval:N/1000+1/10^k;d}}",
+							"label": "Nombre non coupé",
+							"message": "Un arrondi s'arrête au rang demandé : rien après."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après le rang demandé, le chiffre ${{eval:mod(floor(N/10^(2-k)),10)}}$ est supérieur ou égal à $5$, on prend la valeur du dessus.",
+					"L'arrondi est ${{eval:(floor(N/10^(3-k))+1)/10^k;d}}$."
+				]
+			},
+			"hint": "Regarde le chiffre juste après le rang demandé : est-il plus petit que cinq ?"
+		},
+		{
+			"statement": "L'arrondi de ${{eval:N/1000;d}}$ {{if:k==0|à l'unité|{{if:k==1|au dixième|au centième}}}} est $?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "1101..29899"
+				},
+				{
+					"name": "k",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [
+				"(floor(N/10^(3-k))/10^k) - ((floor(N/10^(3-k))+1)/10^k) != 0",
+				"(floor(N/10^(3-k))/10^k) - (floor(N/10^(3-(mod(k+1,3)))+1/2)/10^(mod(k+1,3))) != 0",
+				"(floor(N/10^(3-k))/10^k) - (N/1000-1/10^k) != 0",
+				"((floor(N/10^(3-k))+1)/10^k) - (floor(N/10^(3-(mod(k+1,3)))+1/2)/10^(mod(k+1,3))) != 0",
+				"((floor(N/10^(3-k))+1)/10^k) - (N/1000-1/10^k) != 0",
+				"(floor(N/10^(3-(mod(k+1,3)))+1/2)/10^(mod(k+1,3))) - (N/1000-1/10^k) != 0",
+				"mod(N,10) != 0",
+				"mod(floor(N/10^(2-k)),10) < 5",
+				"mod(floor(N/10),10) != 0",
+				"mod(floor(N/10),10) != 9",
+				"mod(floor(N/100),10) != 0",
+				"mod(floor(N/100),10) != 9",
+				"mod(floor(N/1000),10) != 9"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(N/10^(3-k))/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(floor(N/10^(3-k))+1)/10^k;d}}",
+							"label": "Valeur du dessus",
+							"message": "Tu as pris la valeur du dessus : le chiffre suivant est plus petit que cinq."
+						},
+						{
+							"answer": "{{eval:floor(N/10^(3-(mod(k+1,3)))+1/2)/10^(mod(k+1,3));d}}",
+							"label": "Mauvais rang",
+							"message": "Ce n'est pas le rang demandé : relis la consigne."
+						},
+						{
+							"answer": "{{eval:N/1000-1/10^k;d}}",
+							"label": "Nombre non coupé",
+							"message": "Un arrondi s'arrête au rang demandé : rien après."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après le rang demandé, le chiffre ${{eval:mod(floor(N/10^(2-k)),10)}}$ est plus petit que $5$, on garde la valeur du dessous.",
+					"L'arrondi est ${{eval:floor(N/10^(3-k))/10^k;d}}$."
+				]
+			},
+			"hint": "Regarde le chiffre juste après le rang demandé : est-il plus petit que cinq ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3678",
+				"k": "0"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre coupé",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3678",
+				"k": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement coupé le nombre : regarde le chiffre suivant."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3678",
+				"k": "0"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Nombre non coupé",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3678",
+				"k": "0"
+			},
+			"answers": ["4.678"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arrondi s'arrête au rang demandé : rien après."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "1"
+			},
+			"answers": ["3.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre coupé",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "1"
+			},
+			"answers": ["3.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement coupé le nombre : regarde le chiffre suivant."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "1"
+			},
+			"answers": ["3.48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Nombre non coupé",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "1"
+			},
+			"answers": ["3.578"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arrondi s'arrête au rang demandé : rien après."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "2"
+			},
+			"answers": ["3.48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre coupé",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "2"
+			},
+			"answers": ["3.47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement coupé le nombre : regarde le chiffre suivant."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Nombre non coupé",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "2"
+			},
+			"answers": ["3.488"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arrondi s'arrête au rang demandé : rien après."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3478",
+				"k": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur du dessus",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3478",
+				"k": "0"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur du dessus : le chiffre suivant est plus petit que cinq."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3478",
+				"k": "0"
+			},
+			"answers": ["3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Nombre non coupé",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3478",
+				"k": "0"
+			},
+			"answers": ["2.478"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arrondi s'arrête au rang demandé : rien après."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3628",
+				"k": "1"
+			},
+			"answers": ["3.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur du dessus",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3628",
+				"k": "1"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur du dessus : le chiffre suivant est plus petit que cinq."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3628",
+				"k": "1"
+			},
+			"answers": ["3.63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Nombre non coupé",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3628",
+				"k": "1"
+			},
+			"answers": ["3.528"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arrondi s'arrête au rang demandé : rien après."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3673",
+				"k": "2"
+			},
+			"answers": ["3.67"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur du dessus",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3673",
+				"k": "2"
+			},
+			"answers": ["3.68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur du dessus : le chiffre suivant est plus petit que cinq."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3673",
+				"k": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Nombre non coupé",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3673",
+				"k": "2"
+			},
+			"answers": ["3.663"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arrondi s'arrête au rang demandé : rien après."
+			}
+		}
+	]
+}

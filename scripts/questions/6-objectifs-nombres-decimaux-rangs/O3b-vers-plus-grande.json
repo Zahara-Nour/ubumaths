@@ -1,0 +1,350 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > décomposition",
+		"point": "6-102"
+	},
+	"title": "Passer d'une unité de numération à une autre : cas 2",
+	"description": "Vers une unité plus grande, résultat entier ou décimal.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne l'écriture décimale.",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{eval:k*10^(w-u)}}~\\text{{{if:u==1|centièmes|{{if:u==2|dixièmes|{{if:u==3|unités|{{if:u==4|dizaines|millièmes}}}}}}}}}=?~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|{{if:w==3|unités|{{if:w==4|dizaines|{{if:w==5|centaines|milliers}}}}}}}}}}}}}$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "0..4"
+				},
+				{
+					"name": "w",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [
+				"((k*10^(w-u))/10^(w-u)) - ((k*10^(w-u))*10^(w-u)) != 0",
+				"((k*10^(w-u))/10^(w-u)) - ((k*10^(w-u))/10^(w-u+1)) != 0",
+				"((k*10^(w-u))/10^(w-u)) - ((k*10^(w-u))/10^(w-u-1)) != 0",
+				"((k*10^(w-u))*10^(w-u)) - ((k*10^(w-u))/10^(w-u+1)) != 0",
+				"((k*10^(w-u))*10^(w-u)) - ((k*10^(w-u))/10^(w-u-1)) != 0",
+				"((k*10^(w-u))/10^(w-u+1)) - ((k*10^(w-u))/10^(w-u-1)) != 0",
+				"w-u >= 1",
+				"w-u <= 3"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(k*10^(w-u))/10^(w-u);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(k*10^(w-u))*10^(w-u);d}}",
+							"label": "Multiplication",
+							"message": "Une grande unité en contient plusieurs petites : il en faut moins, le nombre doit diminuer."
+						},
+						{
+							"answer": "{{eval:(k*10^(w-u))/10^(w-u+1);d}}",
+							"label": "Un rang de trop",
+							"message": "Compte les rangs qui séparent les deux unités : tu en as compté un de trop."
+						},
+						{
+							"answer": "{{eval:(k*10^(w-u))/10^(w-u-1);d}}",
+							"label": "Un rang de moins",
+							"message": "Compte les rangs qui séparent les deux unités : tu en as oublié un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut ${{eval:10^(w-u)}}$ {{if:u==1|centièmes|{{if:u==2|dixièmes|{{if:u==3|unités|{{if:u==4|dizaines|millièmes}}}}}}}} pour faire $1$ {{if:w==0|millième|{{if:w==1|centième|{{if:w==2|dixième|{{if:w==3|unité|{{if:w==4|dizaine|{{if:w==5|centaine|millier}}}}}}}}}}}}.",
+					"${{eval:k*10^(w-u)}}\\div{{eval:10^(w-u)}}={{eval:(k*10^(w-u))/10^(w-u);d}}$."
+				]
+			},
+			"hint": "Écris les rangs dans l'ordre et compte combien de rangs séparent les deux unités. D'un rang au suivant, le nombre change de dix fois."
+		},
+		{
+			"statement": "$${{n}}~\\text{{{if:u==0|millièmes|{{if:u==1|centièmes|dixièmes}}}}}=?~\\text{{{if:n>=2*10^(3-u)|unités|unité}}}$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..99"
+				},
+				{
+					"name": "u",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [
+				"((n)/10^(3-u)) - ((n)*10^(3-u)) != 0",
+				"((n)/10^(3-u)) - ((n)/10^(3-u+1)) != 0",
+				"((n)/10^(3-u)) - ((n)/10^(3-u-1)) != 0",
+				"((n)*10^(3-u)) - ((n)/10^(3-u+1)) != 0",
+				"((n)*10^(3-u)) - ((n)/10^(3-u-1)) != 0",
+				"((n)/10^(3-u+1)) - ((n)/10^(3-u-1)) != 0",
+				"mod(n,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n)/10^(3-u);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n)*10^(3-u);d}}",
+							"label": "Multiplication",
+							"message": "Une grande unité en contient plusieurs petites : il en faut moins, le nombre doit diminuer."
+						},
+						{
+							"answer": "{{eval:(n)/10^(3-u+1);d}}",
+							"label": "Un rang de trop",
+							"message": "Compte les rangs qui séparent les deux unités : tu en as compté un de trop."
+						},
+						{
+							"answer": "{{eval:(n)/10^(3-u-1);d}}",
+							"label": "Un rang de moins",
+							"message": "Compte les rangs qui séparent les deux unités : tu en as oublié un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut ${{eval:10^(3-u)}}$ {{if:u==0|millièmes|{{if:u==1|centièmes|dixièmes}}}} pour faire $1$ unité.",
+					"${{n}}\\div{{eval:10^(3-u)}}={{eval:(n)/10^(3-u);d}}$."
+				]
+			},
+			"hint": "Écris les rangs dans l'ordre et compte combien de rangs séparent les deux unités. D'un rang au suivant, le nombre change de dix fois."
+		},
+		{
+			"statement": "$${{n}}~\\text{{{if:u==1|centièmes|{{if:u==2|dixièmes|{{if:u==3|unités|{{if:u==4|dizaines|centaines}}}}}}}}}=?~\\text{{{if:w==0|millième|{{if:w==1|centième|{{if:w==2|dixième|{{if:w==3|unité|{{if:w==4|dizaine|{{if:w==5|centaine|millier}}}}}}}}}}}}}$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "w",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"((n)/10^(w-u)) - ((n)*10^(w-u)) != 0",
+				"((n)/10^(w-u)) - ((n)/10^(w-u+1)) != 0",
+				"((n)/10^(w-u)) - ((n)/10^(w-u-1)) != 0",
+				"((n)*10^(w-u)) - ((n)/10^(w-u+1)) != 0",
+				"((n)*10^(w-u)) - ((n)/10^(w-u-1)) != 0",
+				"((n)/10^(w-u+1)) - ((n)/10^(w-u-1)) != 0",
+				"w-u >= 1",
+				"w-u <= 2"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n)/10^(w-u);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n)*10^(w-u);d}}",
+							"label": "Multiplication",
+							"message": "Une grande unité en contient plusieurs petites : il en faut moins, le nombre doit diminuer."
+						},
+						{
+							"answer": "{{eval:(n)/10^(w-u+1);d}}",
+							"label": "Un rang de trop",
+							"message": "Compte les rangs qui séparent les deux unités : tu en as compté un de trop."
+						},
+						{
+							"answer": "{{eval:(n)/10^(w-u-1);d}}",
+							"label": "Un rang de moins",
+							"message": "Compte les rangs qui séparent les deux unités : tu en as oublié un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut ${{eval:10^(w-u)}}$ {{if:u==1|centièmes|{{if:u==2|dixièmes|{{if:u==3|unités|{{if:u==4|dizaines|centaines}}}}}}}} pour faire $1$ {{if:w==0|millième|{{if:w==1|centième|{{if:w==2|dixième|{{if:w==3|unité|{{if:w==4|dizaine|{{if:w==5|centaine|millier}}}}}}}}}}}}.",
+					"${{n}}\\div{{eval:10^(w-u)}}={{eval:(n)/10^(w-u);d}}$."
+				]
+			},
+			"hint": "Écris les rangs dans l'ordre et compte combien de rangs séparent les deux unités. D'un rang au suivant, le nombre change de dix fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"u": "2",
+				"w": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"u": "2",
+				"w": "4"
+			},
+			"answers": ["60000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une grande unité en contient plusieurs petites : il en faut moins, le nombre doit diminuer."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"u": "2",
+				"w": "4"
+			},
+			"answers": ["0.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu en as compté un de trop."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"u": "2",
+				"w": "4"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu en as oublié un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "45",
+				"u": "1"
+			},
+			"answers": ["0.45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"n": "45",
+				"u": "1"
+			},
+			"answers": ["4500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une grande unité en contient plusieurs petites : il en faut moins, le nombre doit diminuer."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 1,
+			"variables": {
+				"n": "45",
+				"u": "1"
+			},
+			"answers": ["0.045"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu en as compté un de trop."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 1,
+			"variables": {
+				"n": "45",
+				"u": "1"
+			},
+			"answers": ["4.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu en as oublié un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"u": "3",
+				"w": "4"
+			},
+			"answers": ["0.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"u": "3",
+				"w": "4"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une grande unité en contient plusieurs petites : il en faut moins, le nombre doit diminuer."
+			}
+		},
+		{
+			"description": "Un rang de trop",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"u": "3",
+				"w": "4"
+			},
+			"answers": ["0.07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu en as compté un de trop."
+			}
+		},
+		{
+			"description": "Un rang de moins",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"u": "3",
+				"w": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu en as oublié un."
+			}
+		}
+	]
+}

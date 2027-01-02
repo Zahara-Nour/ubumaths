@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-123"
+	},
+	"title": "Corriger l'égalité d'une division euclidienne",
+	"description": "Le reste écrit est trop grand.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a écrit l'égalité juste ${{N}}=({{d}}\\times{{eval:q-1}})+{{eval:r+1*d}}$, mais le reste est trop grand.\n\nL'égalité de la division euclidienne de ${{N}}$ par ${{d}}$ est :\n\n$${{N}}=({{d}}\\times?)+?$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6..15!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "8..40"
+				},
+				{
+					"name": "r",
+					"expression": "0..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q-1}}",
+							"label": "Quotient recopié",
+							"message": "Le reste était trop grand : le quotient doit augmenter."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r+1*d}}",
+							"label": "Reste recopié",
+							"message": "Ce reste est plus grand que le diviseur ${{d}}$. On peut encore enlever ${{d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans ${{eval:r+1*d}}$, le diviseur ${{d}}$ tient encore une fois.",
+					"Le quotient augmente de $1$. Il vaut ${{q}}$. Le reste vaut ${{eval:r+1*d}}-{{eval:1*d}}={{r}}$.",
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ et ${{r}}$ est plus petit que ${{d}}$."
+				]
+			},
+			"hint": "Combien de fois le diviseur ${{d}}$ tient-il encore dans ${{eval:r+1*d}}$ ?"
+		},
+		{
+			"statement": "On a écrit l'égalité juste ${{N}}=({{d}}\\times{{eval:q-2}})+{{eval:r+2*d}}$, mais le reste est trop grand.\n\nL'égalité de la division euclidienne de ${{N}}$ par ${{d}}$ est :\n\n$${{N}}=({{d}}\\times?)+?$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6..15!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "8..40"
+				},
+				{
+					"name": "r",
+					"expression": "0..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q-2}}",
+							"label": "Quotient recopié",
+							"message": "Le reste était trop grand : le quotient doit augmenter."
+						},
+						{
+							"answer": "{{eval:q-1}}",
+							"label": "Diviseur enlevé une seule fois",
+							"message": "Le reste est encore plus grand que ${{d}}$. On peut mettre ${{d}}$ une fois de plus."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r+2*d}}",
+							"label": "Reste recopié",
+							"message": "Ce reste est plus grand que le diviseur ${{d}}$. On peut encore enlever ${{d}}$."
+						},
+						{
+							"answer": "{{eval:r+d}}",
+							"label": "Diviseur enlevé une seule fois",
+							"message": "Ce reste est encore plus grand que ${{d}}$. Enlève ${{d}}$ une fois de plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans ${{eval:r+2*d}}$, le diviseur ${{d}}$ tient encore deux fois.",
+					"Le quotient augmente de $2$. Il vaut ${{q}}$. Le reste vaut ${{eval:r+2*d}}-{{eval:2*d}}={{r}}$.",
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ et ${{r}}$ est plus petit que ${{d}}$."
+				]
+			},
+			"hint": "Combien de fois le diviseur ${{d}}$ tient-il encore dans ${{eval:r+2*d}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "13",
+				"r": "7",
+				"N": "202"
+			},
+			"answers": ["13", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient recopié",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "13",
+				"r": "7",
+				"N": "202"
+			},
+			"answers": ["12", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste était trop grand : le quotient doit augmenter."
+			}
+		},
+		{
+			"description": "Reste recopié",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "13",
+				"r": "7",
+				"N": "202"
+			},
+			"answers": ["13", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce reste est plus grand que le diviseur $15$. On peut encore enlever $15$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "15",
+				"q": "13",
+				"r": "7",
+				"N": "202"
+			},
+			"answers": ["13", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient recopié",
+			"variationIndex": 1,
+			"variables": {
+				"d": "15",
+				"q": "13",
+				"r": "7",
+				"N": "202"
+			},
+			"answers": ["11", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste était trop grand : le quotient doit augmenter."
+			}
+		},
+		{
+			"description": "Diviseur enlevé une seule fois",
+			"variationIndex": 1,
+			"variables": {
+				"d": "15",
+				"q": "13",
+				"r": "7",
+				"N": "202"
+			},
+			"answers": ["12", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste est encore plus grand que $15$. On peut mettre $15$ une fois de plus."
+			}
+		},
+		{
+			"description": "Reste recopié",
+			"variationIndex": 1,
+			"variables": {
+				"d": "15",
+				"q": "13",
+				"r": "7",
+				"N": "202"
+			},
+			"answers": ["13", "37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce reste est plus grand que le diviseur $15$. On peut encore enlever $15$."
+			}
+		},
+		{
+			"description": "Diviseur enlevé une seule fois",
+			"variationIndex": 1,
+			"variables": {
+				"d": "15",
+				"q": "13",
+				"r": "7",
+				"N": "202"
+			},
+			"answers": ["13", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce reste est encore plus grand que $15$. Enlève $15$ une fois de plus."
+			}
+		}
+	]
+}

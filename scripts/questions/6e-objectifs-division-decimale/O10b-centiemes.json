@@ -1,0 +1,97 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Diviser de tête un nombre décimal : cas 2",
+	"description": "Un nombre de centièmes.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$${{eval:d*Q/100;d}}\\div{{d}}=?$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "Q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["d*Q >= 10", "mod(d*Q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Q/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:Q/10;d}}",
+							"label": "Virgule décalée",
+							"message": "Ce sont des centièmes que tu partages : le quotient est aussi un nombre de centièmes."
+						},
+						{
+							"answer": "{{Q}}",
+							"label": "Virgule oubliée",
+							"message": "Tu as oublié la virgule au quotient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:d*Q/100;d}}$, c'est ${{eval:d*Q}}$ centièmes.",
+					"${{eval:d*Q}}\\div{{d}}={{Q}}$ : le quotient est ${{Q}}$ centièmes.",
+					"${{eval:d*Q/100;d}}\\div{{d}}={{eval:Q/100;d}}$"
+				]
+			},
+			"hint": "Combien de centièmes y a-t-il dans ${{eval:d*Q/100;d}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"Q": "9"
+			},
+			"answers": ["0.09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule décalée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"Q": "9"
+			},
+			"answers": ["0.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont des centièmes que tu partages : le quotient est aussi un nombre de centièmes."
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"Q": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule au quotient."
+			}
+		}
+	]
+}

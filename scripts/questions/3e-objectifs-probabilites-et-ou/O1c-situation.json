@@ -1,0 +1,296 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Calculer la probabilité de « A ou B » : cas 3",
+	"description": "Une situation racontée, avec des pourcentages ou des probabilités.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un collège, ${{a}}\\,\\%$ des élèves font du sport, ${{b}}\\,\\%$ font de la musique et ${{c}}\\,\\%$ font les deux. On choisit un élève au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité qu'il fasse du sport ou de la musique est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..65"
+				},
+				{
+					"name": "b",
+					"expression": "20..65"
+				},
+				{
+					"name": "c",
+					"expression": "5..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a-3",
+				"c < b-3",
+				"u < 96",
+				"a != b",
+				"(u) - (a+b) != 0",
+				"(u) - (a+b-2*c) != 0",
+				"(a+b) - (a+b-2*c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(u)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/100}}",
+							"label": "Les deux comptés deux fois",
+							"message": "Tu as compté deux fois les élèves qui font les deux."
+						},
+						{
+							"answer": "{{eval:(a+b-2*c)/100}}",
+							"label": "« Les deux » retirés deux fois",
+							"message": "Les élèves qui font les deux conviennent aussi : on ne les retire qu'une fois."
+						},
+						{
+							"answer": "{{u}}",
+							"label": "Nombre pour cent",
+							"message": "Tu as donné le nombre pour cent : une probabilité ne dépasse jamais 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les élèves qui font les deux sont comptés dans les deux pourcentages : on les retire une fois.",
+					"${{a}}+{{b}}-{{c}}={{u}}$, donc ${{u}}\\,\\%$ des élèves conviennent.",
+					"La probabilité est ${{eval:(u)/100;d}}$."
+				]
+			},
+			"hint": "Les élèves qui font les deux sont comptés dans les deux pourcentages."
+		},
+		{
+			"statement": "D'après la météo, la probabilité qu'il pleuve samedi est ${{eval:(a)/100;d}}$, celle qu'il pleuve dimanche est ${{eval:(b)/100;d}}$, et celle qu'il pleuve les deux jours est ${{eval:(c)/100;d}}$.\n\nLa probabilité qu'il pleuve au moins un des deux jours est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..65"
+				},
+				{
+					"name": "b",
+					"expression": "20..65"
+				},
+				{
+					"name": "c",
+					"expression": "5..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a-3",
+				"c < b-3",
+				"u < 96",
+				"a != b",
+				"(u) - (a+b) != 0",
+				"(u) - (a+b-2*c) != 0",
+				"(u) - (100-u) != 0",
+				"(a+b) - (a+b-2*c) != 0",
+				"(a+b) - (100-u) != 0",
+				"(a+b-2*c) - (100-u) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(u)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/100}}",
+							"label": "Les deux jours comptés deux fois",
+							"message": "Le cas où il pleut les deux jours est compté deux fois : retire-le une fois."
+						},
+						{
+							"answer": "{{eval:(a+b-2*c)/100}}",
+							"label": "Un seul jour",
+							"message": "C'est la probabilité qu'il pleuve un seul des deux jours : « au moins un » compte aussi les deux jours."
+						},
+						{
+							"answer": "{{eval:1-u/100}}",
+							"label": "Aucun jour",
+							"message": "C'est la probabilité qu'il ne pleuve aucun des deux jours."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Au moins un des deux jours » veut dire : samedi **ou** dimanche.",
+					"Le cas des deux jours est compté deux fois : on le retire une fois.",
+					"${{eval:(a)/100;d}}+{{eval:(b)/100;d}}-{{eval:(c)/100;d}}={{eval:(u)/100;d}}$."
+				]
+			},
+			"hint": "« Au moins un des deux jours » : samedi ou dimanche. Quel cas est compté deux fois quand on additionne ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "30",
+				"c": "12",
+				"u": "63"
+			},
+			"answers": ["\\frac{63}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "30",
+				"c": "12",
+				"u": "63"
+			},
+			"answers": ["0{,}63"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les deux comptés deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "30",
+				"c": "12",
+				"u": "63"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux fois les élèves qui font les deux."
+			}
+		},
+		{
+			"description": "« Les deux » retirés deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "30",
+				"c": "12",
+				"u": "63"
+			},
+			"answers": ["\\frac{51}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les élèves qui font les deux conviennent aussi : on ne les retire qu'une fois."
+			}
+		},
+		{
+			"description": "Nombre pour cent",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "30",
+				"c": "12",
+				"u": "63"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre pour cent : une probabilité ne dépasse jamais 1."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "35",
+				"c": "22",
+				"u": "53"
+			},
+			"answers": ["\\frac{53}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "35",
+				"c": "22",
+				"u": "53"
+			},
+			"answers": ["0{,}53"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les deux jours comptés deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "35",
+				"c": "22",
+				"u": "53"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cas où il pleut les deux jours est compté deux fois : retire-le une fois."
+			}
+		},
+		{
+			"description": "Un seul jour",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "35",
+				"c": "22",
+				"u": "53"
+			},
+			"answers": ["\\frac{31}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il pleuve un seul des deux jours : « au moins un » compte aussi les deux jours."
+			}
+		},
+		{
+			"description": "Aucun jour",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "35",
+				"c": "22",
+				"u": "53"
+			},
+			"answers": ["\\frac{47}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il ne pleuve aucun des deux jours."
+			}
+		}
+	]
+}

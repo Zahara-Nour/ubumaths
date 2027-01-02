@@ -1,0 +1,275 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-035"
+	},
+	"title": "Dire si des résultats observés font douter d'une probabilité : cas 2",
+	"description": "Trois dés, pièces ou roues : lequel est suspect ?",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a lancé trois dés à six faces et compté les $6$.\n\n| Dé | Lancers | Nombre de $6$ |\n| --- | --- | --- |\n| A | $6\\,000$ | $1\\,0{{x}}$ |\n| B | $6\\,000$ | $1\\,{{y}}$ |\n| C | $20$ | ${{z}}$ |\n\nUn seul des trois est sans doute truqué. Lequel ?\n\n```choix\nmelanger: non\n- le dé A\n- le dé B\n- le dé C\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "11..39"
+				},
+				{
+					"name": "y",
+					"expression": "320..680"
+				},
+				{
+					"name": "z",
+					"expression": "5|6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "Sur une longue série, ce résultat est tout près de ce qu'on attend."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La fréquence est loin de la probabilité, mais la série est bien trop courte pour conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec un dé équilibré, le $6$ sort environ une fois sur six, donc environ $1\\,000$ fois sur $6\\,000$ lancers.",
+					"Le dé A est tout près de $1\\,000$. Le dé C n'a été lancé que $20$ fois : on ne peut rien conclure.",
+					"Le dé B est bien au-dessus : il est sans doute truqué."
+				]
+			},
+			"hint": "Calcule les fréquences et compare-les à la probabilité. Méfie-toi de la série la plus courte."
+		},
+		{
+			"statement": "On a lancé trois pièces et calculé la fréquence de Pile.\n\n| Pièce | Lancers | Fréquence de Pile |\n| --- | --- | --- |\n| A | $10$ | $0{,}{{z}}$ |\n| B | $5\\,000$ | $0{,}50{{x}}$ |\n| C | $5\\,000$ | $0{,}{{y}}$ |\n\nUne seule des trois est sans doute truquée. Laquelle ?\n\n```choix\nmelanger: non\n- la pièce A\n- la pièce B\n- la pièce C\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "1..9"
+				},
+				{
+					"name": "y",
+					"expression": "41|42|43|57|58|59"
+				},
+				{
+					"name": "z",
+					"expression": "3|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "La fréquence est loin de la probabilité, mais la série est bien trop courte pour conclure."
+						},
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Sur une longue série, ce résultat est tout près de ce qu'on attend."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec une pièce équilibrée, la fréquence de Pile est proche de $0{,}5$ sur un grand nombre de lancers.",
+					"La pièce B est tout près de $0{,}5$. La pièce A n'a été lancée que $10$ fois : on ne peut rien conclure.",
+					"La pièce C a été lancée $5\\,000$ fois et sa fréquence est loin de $0{,}5$ : elle est sans doute truquée."
+				]
+			},
+			"hint": "Calcule les fréquences et compare-les à la probabilité. Méfie-toi de la série la plus courte."
+		},
+		{
+			"statement": "Trois roues devraient faire gagner une fois sur cinq. On a compté les parties gagnées.\n\n| Roue | Parties | Gagnées |\n| --- | --- | --- |\n| A | $5\\,000$ | ${{y}}$ |\n| B | $15$ | ${{z}}$ |\n| C | $5\\,000$ | $1\\,0{{x}}$ |\n\nUne seule des trois est sans doute truquée. Laquelle ?\n\n```choix\nmelanger: non\n- la roue A\n- la roue B\n- la roue C\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "11..39"
+				},
+				{
+					"name": "y",
+					"expression": "610..790"
+				},
+				{
+					"name": "z",
+					"expression": "1|5|6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La fréquence est loin de la probabilité, mais la série est bien trop courte pour conclure."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Sur une longue série, ce résultat est tout près de ce qu'on attend."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fois sur cinq, cela fait environ $1\\,000$ parties gagnées sur $5\\,000$.",
+					"La roue C est tout près de $1\\,000$. La roue B n'a tourné que $15$ fois : on ne peut rien conclure.",
+					"La roue A est bien en dessous : elle est sans doute truquée."
+				]
+			},
+			"hint": "Calcule les fréquences et compare-les à la probabilité. Méfie-toi de la série la plus courte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "23",
+				"y": "450",
+				"z": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 0,
+			"variables": {
+				"x": "23",
+				"y": "450",
+				"z": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur une longue série, ce résultat est tout près de ce qu'on attend."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"x": "23",
+				"y": "450",
+				"z": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fréquence est loin de la probabilité, mais la série est bien trop courte pour conclure."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "4",
+				"y": "58",
+				"z": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 1,
+			"variables": {
+				"x": "4",
+				"y": "58",
+				"z": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fréquence est loin de la probabilité, mais la série est bien trop courte pour conclure."
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"x": "4",
+				"y": "58",
+				"z": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur une longue série, ce résultat est tout près de ce qu'on attend."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"x": "18",
+				"y": "700",
+				"z": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"x": "18",
+				"y": "700",
+				"z": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fréquence est loin de la probabilité, mais la série est bien trop courte pour conclure."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"x": "18",
+				"y": "700",
+				"z": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur une longue série, ce résultat est tout près de ce qu'on attend."
+			}
+		}
+	]
+}

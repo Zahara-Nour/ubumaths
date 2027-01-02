@@ -1,0 +1,288 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "3-033"
+	},
+	"title": "Trouver le nombre d'issues de deux épreuves : cas 2",
+	"description": "Deux fois le même objet.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance deux fois un dé à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. On note les deux nombres dans l'ordre.\n\nLe nombre d'issues de cette expérience est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*n}}",
+							"label": "Nombres additionnés",
+							"message": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"label": "Ordre oublié",
+							"message": "Tu as confondu des issues comme (1 ; 2) et (2 ; 1) : le premier résultat et le second sont notés dans l'ordre."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Une seule épreuve",
+							"message": "Tu as compté les résultats d'une seule épreuve."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier lancer a ${{n}}$ résultats possibles. Pour chacun, le second en a aussi ${{n}}$.",
+					"Il y a donc ${{n}}\\times {{n}}={{eval:n*n}}$ issues.",
+					"Par exemple, $(1\\,;\\,2)$ et $(2\\,;\\,1)$ sont deux issues différentes."
+				]
+			},
+			"hint": "Imagine un tableau : les résultats de la première épreuve en lignes, ceux de la seconde en colonnes. Combien a-t-il de cases ?"
+		},
+		{
+			"statement": "Une urne contient ${{n}}$ boules numérotées de $1$ à ${{n}}$. On tire une boule, on note son numéro, on la remet dans l'urne, puis on en tire une seconde et on note son numéro à la suite.\n\nLe nombre d'issues de cette expérience est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*n}}",
+							"label": "Nombres additionnés",
+							"message": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"label": "Ordre oublié",
+							"message": "Tu as confondu des issues comme (1 ; 2) et (2 ; 1) : le premier résultat et le second sont notés dans l'ordre."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Une seule épreuve",
+							"message": "Tu as compté les résultats d'une seule épreuve."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier tirage a ${{n}}$ résultats possibles. La boule est remise : pour chacun, le second en a aussi ${{n}}$.",
+					"Il y a donc ${{n}}\\times {{n}}={{eval:n*n}}$ issues.",
+					"Par exemple, $(1\\,;\\,2)$ et $(2\\,;\\,1)$ sont deux issues différentes."
+				]
+			},
+			"hint": "Imagine un tableau : les résultats de la première épreuve en lignes, ceux de la seconde en colonnes. Combien a-t-il de cases ?"
+		},
+		{
+			"statement": "Une roue est partagée en ${{n}}$ secteurs numérotés de $1$ à ${{n}}$. On la fait tourner deux fois et on note les deux numéros dans l'ordre.\n\nLe nombre d'issues de cette expérience est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*n}}",
+							"label": "Nombres additionnés",
+							"message": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"label": "Ordre oublié",
+							"message": "Tu as confondu des issues comme (1 ; 2) et (2 ; 1) : le premier résultat et le second sont notés dans l'ordre."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Une seule épreuve",
+							"message": "Tu as compté les résultats d'une seule épreuve."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier tour a ${{n}}$ résultats possibles. Pour chacun, le second en a aussi ${{n}}$.",
+					"Il y a donc ${{n}}\\times {{n}}={{eval:n*n}}$ issues.",
+					"Par exemple, $(1\\,;\\,2)$ et $(2\\,;\\,1)$ sont deux issues différentes."
+				]
+			},
+			"hint": "Imagine un tableau : les résultats de la première épreuve en lignes, ceux de la seconde en colonnes. Combien a-t-il de cases ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+			}
+		},
+		{
+			"description": "Ordre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu des issues comme (1 ; 2) et (2 ; 1) : le premier résultat et le second sont notés dans l'ordre."
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les résultats d'une seule épreuve."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+			}
+		},
+		{
+			"description": "Ordre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu des issues comme (1 ; 2) et (2 ; 1) : le premier résultat et le second sont notés dans l'ordre."
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les résultats d'une seule épreuve."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+			}
+		},
+		{
+			"description": "Ordre oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu des issues comme (1 ; 2) et (2 ; 1) : le premier résultat et le second sont notés dans l'ordre."
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les résultats d'une seule épreuve."
+			}
+		}
+	]
+}

@@ -1,0 +1,111 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > droite graduée",
+		"point": "6-107"
+	},
+	"title": "Placer un point sur une demi-droite graduée : cas 2",
+	"description": "Partage en deux, quatre ou cinq.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Place le nombre ${{eval:n/10^p+j/(k*10^p);d}}$ sur la demi-droite graduée.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(n+2)/10^p;d}}\nstep: {{eval:1/(k*10^p);d}}\nmajor: {{k}}\nlabels: {{eval:(n+0)/10^p;d}}, {{eval:(n+1)/10^p;d}}, {{eval:(n+2)/10^p;d}}\nplacer: {{eval:n/10^p+j/(k*10^p);d}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "p",
+					"expression": "0|1"
+				},
+				{
+					"name": "n",
+					"expression": "2..48"
+				},
+				{
+					"name": "j",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["mod(n,10) != 0", "mod(n,10) < 8", "mod(j,k) != 0", "j < 2*k"],
+			"correction": {
+				"steps": [
+					"Un petit intervalle vaut ${{eval:1/(k*10^p);d}}$.",
+					"Le point est à ${{eval:j}}$ petit{{if:j>1|s}} intervalle{{if:j>1|s}} de ${{eval:n/10^p;d}}$.",
+					"${{eval:n/10^p;d}}+{{eval:(j)/(k*10^p);d}}={{eval:n/10^p+j/(k*10^p);d}}$."
+				]
+			},
+			"hint": "Cherche d'abord ce que vaut un petit intervalle, puis avance depuis le nombre écrit juste avant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste, partage en cinq",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"p": "0",
+				"n": "3",
+				"j": "3"
+			},
+			"answers": ["3.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste, partage en quatre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"p": "0",
+				"n": "6",
+				"j": "5"
+			},
+			"answers": ["7.25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste, partage en deux, au centième",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"p": "1",
+				"n": "23",
+				"j": "1"
+			},
+			"answers": ["2.35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "six petits intervalles au lieu de trois",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"p": "0",
+				"n": "3",
+				"j": "3"
+			},
+			"answers": ["4.2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

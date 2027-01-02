@@ -1,0 +1,288 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Retrouver la probabilité de « A et B » ou de A : cas 1",
+	"description": "On cherche la probabilité de « A et B ».",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(A)={{eval:(a)/100;d}}$\n- $P(B)={{eval:(b)/100;d}}$\n- $P(A\\cup B)={{eval:(u)/100;d}}$\n\n$P(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..65"
+				},
+				{
+					"name": "b",
+					"expression": "20..65"
+				},
+				{
+					"name": "c",
+					"expression": "5..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a-3",
+				"c < b-3",
+				"u < 96",
+				"a != b",
+				"(c) - (a+b) != 0",
+				"(c) - (u-a) != 0",
+				"(a+b) - (u-a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/100}}",
+							"label": "Somme seule",
+							"message": "Tu as additionné les deux probabilités sans retirer celle de « A ou B »."
+						},
+						{
+							"answer": "{{eval:(u-a)/100}}",
+							"label": "B oublié",
+							"message": "Tu n'as utilisé qu'une des deux probabilités : il faut additionner celles de A et de B, puis retirer celle de « A ou B »."
+						},
+						{
+							"answer": "{{eval:-c/100}}",
+							"label": "Soustraction à l'envers",
+							"message": "Une probabilité n'est jamais négative : tu as fait la soustraction à l'envers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
+					"$P(A\\cap B)=P(A)+P(B)-P(A\\cup B)$.",
+					"$P(A\\cap B)={{eval:(a)/100;d}}+{{eval:(b)/100;d}}-{{eval:(u)/100;d}}={{eval:(c)/100;d}}$."
+				]
+			},
+			"hint": "Écris la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$, puis remplace ce que tu connais. Que manque-t-il ?"
+		},
+		{
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(A)=\\dfrac{ {{eval:a}} }{ {{eval:n}} }$\n- $P(B)=\\dfrac{ {{eval:b}} }{ {{eval:n}} }$\n- $P(A\\cup B)=\\dfrac{ {{eval:u}} }{ {{eval:n}} }$\n\nRéponds par une fraction ou par un nombre décimal.\n\n$P(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..20"
+				},
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "b",
+					"expression": "2..12"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a",
+				"c < b",
+				"u < n",
+				"a != b",
+				"(c) - (a+b) != 0",
+				"(c) - (u-a) != 0",
+				"(a+b) - (u-a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/n}}",
+							"label": "Somme seule",
+							"message": "Tu as additionné les deux probabilités sans retirer celle de « A ou B »."
+						},
+						{
+							"answer": "{{eval:(u-a)/n}}",
+							"label": "B oublié",
+							"message": "Tu n'as utilisé qu'une des deux probabilités : il faut additionner celles de A et de B, puis retirer celle de « A ou B »."
+						},
+						{
+							"answer": "{{eval:-c/n}}",
+							"label": "Soustraction à l'envers",
+							"message": "Une probabilité n'est jamais négative : tu as fait la soustraction à l'envers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
+					"$P(A\\cap B)=P(A)+P(B)-P(A\\cup B)$.",
+					"$P(A\\cap B)=\\dfrac{ {{a}}+{{b}}-{{u}} }{ {{n}} }$.",
+					"$P(A\\cap B)=\\dfrac{ {{eval:c}} }{ {{eval:n}} }{{if:gcd(c,n)>1|={{eval:(c)/(n)}}|}}$."
+				]
+			},
+			"hint": "Écris la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$, puis remplace ce que tu connais. Que manque-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{83}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités sans retirer celle de « A ou B »."
+			}
+		},
+		{
+			"description": "B oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{13}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé qu'une des deux probabilités : il faut additionner celles de A et de B, puis retirer celle de « A ou B »."
+			}
+		},
+		{
+			"description": "Soustraction à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["-\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité n'est jamais négative : tu as fait la soustraction à l'envers."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "6",
+				"c": "2",
+				"u": "11"
+			},
+			"answers": ["\\frac{2}{15}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme seule",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "6",
+				"c": "2",
+				"u": "11"
+			},
+			"answers": ["\\frac{13}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités sans retirer celle de « A ou B »."
+			}
+		},
+		{
+			"description": "B oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "6",
+				"c": "2",
+				"u": "11"
+			},
+			"answers": ["\\frac{4}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé qu'une des deux probabilités : il faut additionner celles de A et de B, puis retirer celle de « A ou B »."
+			}
+		},
+		{
+			"description": "Soustraction à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "6",
+				"c": "2",
+				"u": "11"
+			},
+			"answers": ["-\\frac{2}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité n'est jamais négative : tu as fait la soustraction à l'envers."
+			}
+		}
+	]
+}
