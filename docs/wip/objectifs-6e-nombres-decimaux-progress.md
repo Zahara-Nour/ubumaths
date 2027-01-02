@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 21 objectifs en 4 groupes validée le 2027-01-02. Étape 2 en cours.
-- **Prochaine action** : dès le groupe « Demi-droite graduée » validé, paquets de « Comparer, encadrer, arrondir ».
-- **En attente de David** : la validation des paquets de « Demi-droite graduée ».
+- **Prochaine action** : étape 2, paquets de « Comparer, encadrer, arrondir ».
+- **En attente de David** : rien.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
@@ -134,7 +134,7 @@ Neuf modèles neufs. `25b269de` n'a pas `6` dans ses niveaux.
 Huit modèles neufs. `5077e030` et `48a4d101` (poser la division) restent au chapitre « Mesurer ce qui ne tombe pas juste ».
 `a2ae7206` n'est dans aucune série ; le lot `6e-fractions-et-pourcentages` peut aussi le prendre.
 
-### Demi-droite graduée (proposés le 2027-01-02, pas encore validés)
+### Demi-droite graduée (validés par David le 2027-01-02)
 
 11. Ce que vaut un petit intervalle
     - M'entraîner : `b7c38273` (comment trouver), et les deux modèles neufs.
