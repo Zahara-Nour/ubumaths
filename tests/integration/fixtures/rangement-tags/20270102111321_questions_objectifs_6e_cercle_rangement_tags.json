@@ -1,0 +1,358 @@
+{
+	"migration": "supabase/migrations/20270102111321_questions_objectifs_6e_cercle_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "d044a212-4ec6-4e37-ba2e-4c63d05309af",
+			"title": "Calculer une longueur quand un point est sur un segment : cas 1",
+			"fichier": "6e-objectifs-cercle-distances/O1a-deux-morceaux.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-160"]
+		},
+		{
+			"id": "5a7092a9-916e-4f5d-890d-69796e80b9e4",
+			"title": "Calculer une longueur quand un point est sur un segment : cas 2",
+			"fichier": "6e-objectifs-cercle-distances/O1b-un-morceau.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-160"]
+		},
+		{
+			"id": "9e387391-bab3-40f6-8637-26b11cf8adf1",
+			"title": "Comparer un trajet direct et un trajet qui fait un détour : cas 1",
+			"fichier": "6e-objectifs-cercle-distances/O2a-sur-une-figure.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-160"]
+		},
+		{
+			"id": "3ca3f63e-db66-4606-a9a3-a53fa65066a3",
+			"title": "Comparer un trajet direct et un trajet qui fait un détour : cas 2",
+			"fichier": "6e-objectifs-cercle-distances/O2b-longueurs-possibles.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-160"]
+		},
+		{
+			"id": "6e8f59cd-b594-4885-a37b-c62b4ecd4ecb",
+			"title": "Dire si un point est sur un segment quand on connaît trois longueurs : cas 1",
+			"fichier": "6e-objectifs-cercle-distances/O3a-quatre-points.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-160"]
+		},
+		{
+			"id": "a4b828a2-0b8b-4392-82b6-3e6b21b93731",
+			"title": "Dire si un point est sur un segment quand on connaît trois longueurs : cas 2",
+			"fichier": "6e-objectifs-cercle-distances/O3b-quel-point-est-entre.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-160"]
+		},
+		{
+			"id": "a07e18ce-8959-4813-bff6-cc255ad68e25",
+			"title": "Calculer une longueur grâce au milieu d'un segment : cas 1",
+			"fichier": "6e-objectifs-cercle-distances/O4a-segment-donne.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "b75c93ee-885a-47c9-89ce-011cf7f708b4",
+			"title": "Calculer une longueur grâce au milieu d'un segment : cas 2",
+			"fichier": "6e-objectifs-cercle-distances/O4b-moitie-donnee.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "454416f8-0f6f-44a6-8484-36a1a8885ffa",
+			"title": "Calculer une longueur grâce au milieu d'un segment : cas 3",
+			"fichier": "6e-objectifs-cercle-distances/O4c-milieu-d-une-moitie.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "922eea1a-bb45-48fb-94e2-3ef80cd1d46b",
+			"title": "Dire si un point est le milieu d'un segment : cas 1",
+			"fichier": "6e-objectifs-cercle-distances/O5a-sur-des-figures.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "7edd3632-b293-4c46-a7db-ae082d395acc",
+			"title": "Dire si un point est le milieu d'un segment : cas 2",
+			"fichier": "6e-objectifs-cercle-distances/O5b-sans-figure.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "7bf908ae-5c7a-42ef-a5ff-932b0a3f9765",
+			"title": "Placer le milieu d'un segment : cas 1",
+			"fichier": "6e-objectifs-cercle-distances/O6a-a-la-regle-graduee.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "60ea1117-b692-4aa4-92a7-9be2afd4f3f3",
+			"title": "Placer le milieu d'un segment : cas 2",
+			"fichier": "6e-objectifs-cercle-distances/O6b-sur-quadrillage.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "098c1650-ae8b-4933-9173-c5540c5822da",
+			"title": "Tracer un cercle dont un segment donné est un diamètre",
+			"fichier": "6e-objectifs-cercle-tracer/O10a-diametre-trace.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "4ff8e2ba-d5e3-457e-a262-832eac8edb28",
+			"title": "Retrouver la description d'un cercle déjà tracé : cas 1",
+			"fichier": "6e-objectifs-cercle-tracer/O11a-points.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "0c1a6cd6-4040-4df1-ae26-0adc924de1c3",
+			"title": "Retrouver la description d'un cercle déjà tracé : cas 2",
+			"fichier": "6e-objectifs-cercle-tracer/O11b-longueur-ecrite.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "3978044a-14c6-4c07-9c3d-e8cade04829f",
+			"title": "Suivre un programme de construction avec plusieurs cercles : cas 1",
+			"fichier": "6e-objectifs-cercle-tracer/O12a-deux-cercles.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "fb1ae295-ad27-428c-bcc9-47533abe90f5",
+			"title": "Suivre un programme de construction avec plusieurs cercles : cas 2",
+			"fichier": "6e-objectifs-cercle-tracer/O12b-diametre-puis-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "3688027f-bdc7-453b-8ea2-7915b148df01",
+			"title": "Suivre un programme de construction avec plusieurs cercles : cas 3",
+			"fichier": "6e-objectifs-cercle-tracer/O12c-choisir-la-figure.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "464f3282-2826-40cb-ac86-b92bb65647ea",
+			"title": "Reconnaître un rayon, un diamètre, une corde sur une figure : cas 1",
+			"fichier": "6e-objectifs-cercle-tracer/O7a-des-rayons.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "8a215dfd-c2dc-4ce6-8d05-37c12ef27ed0",
+			"title": "Reconnaître un rayon, un diamètre, une corde sur une figure : cas 2",
+			"fichier": "6e-objectifs-cercle-tracer/O7b-des-diametres.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "9625a14f-1635-49ef-b5f3-f90a6d76a1d1",
+			"title": "Reconnaître un rayon, un diamètre, une corde sur une figure : cas 3",
+			"fichier": "6e-objectifs-cercle-tracer/O7c-des-cordes.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "3b47474b-5b00-40fa-9382-883cf7de4f63",
+			"title": "Calculer le diamètre quand on connaît le rayon, et inversement : cas 1",
+			"fichier": "6e-objectifs-cercle-tracer/O8a-rayon-donne.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "04bc4e39-ba3b-45b0-8273-421a5b30ae3c",
+			"title": "Calculer le diamètre quand on connaît le rayon, et inversement : cas 2",
+			"fichier": "6e-objectifs-cercle-tracer/O8b-diametre-donne.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "308e80e1-8573-48fe-832d-5efe6b3e2f3b",
+			"title": "Tracer un cercle dont on connaît le centre et le rayon ou le diamètre : cas 1",
+			"fichier": "6e-objectifs-cercle-tracer/O9a-rayon-donne.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "d7c87b78-ab87-4b1c-82af-aee9708952c9",
+			"title": "Tracer un cercle dont on connaît le centre et le rayon ou le diamètre : cas 2",
+			"fichier": "6e-objectifs-cercle-tracer/O9b-diametre-donne.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "c0ab0742-bb82-4675-935f-cfe888f6ad27",
+			"title": "Dire si un point est sur un cercle, à l'intérieur ou à l'extérieur : cas 1",
+			"fichier": "6e-objectifs-cercle-problemes/O13a-rayon-donne.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-163"]
+		},
+		{
+			"id": "c1aa2a2b-90e6-4efd-8254-92d46e93d98e",
+			"title": "Dire si un point est sur un cercle, à l'intérieur ou à l'extérieur : cas 2",
+			"fichier": "6e-objectifs-cercle-problemes/O13b-diametre-donne.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-163"]
+		},
+		{
+			"id": "f1601ebb-b3ce-488a-8c07-e66cc0af60a8",
+			"title": "Trouver tous les points situés à une distance donnée d'un point, ou plus près : cas 1",
+			"fichier": "6e-objectifs-cercle-problemes/O14a-a-distance-exacte.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-163"]
+		},
+		{
+			"id": "3a541786-398e-423d-a965-508034517fd9",
+			"title": "Trouver tous les points situés à une distance donnée d'un point, ou plus près : cas 2",
+			"fichier": "6e-objectifs-cercle-problemes/O14b-choisir-la-zone.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-163"]
+		},
+		{
+			"id": "855e674f-b219-4936-888f-8affe0ee34ce",
+			"title": "Décrire une zone coloriée avec des distances : cas 1",
+			"fichier": "6e-objectifs-cercle-problemes/O15a-un-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-163"]
+		},
+		{
+			"id": "974d5cd0-5d5c-488c-aaa1-e187f25f982b",
+			"title": "Décrire une zone coloriée avec des distances : cas 2",
+			"fichier": "6e-objectifs-cercle-problemes/O15b-deux-cercles.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-163"]
+		},
+		{
+			"id": "2c539bc8-b819-46fd-83da-8964e03b9713",
+			"title": "Trouver les points situés à des distances données de deux points : cas 1",
+			"fichier": "6e-objectifs-cercle-problemes/O16a-construire.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-164"]
+		},
+		{
+			"id": "76a2a332-45a1-474f-995e-a425312e94e9",
+			"title": "Trouver les points situés à des distances données de deux points : cas 2",
+			"fichier": "6e-objectifs-cercle-problemes/O16b-combien-de-points.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-164"]
+		},
+		{
+			"id": "2aaaeb25-fa53-4d76-b3ee-b907d7445f51",
+			"title": "Trouver les points situés à des distances données de deux points : cas 3",
+			"fichier": "6e-objectifs-cercle-problemes/O16c-choisir-la-zone.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-164"]
+		},
+		{
+			"id": "0bbb44e4-81f5-4621-a6a9-b40de18c78d4",
+			"title": "Trouver une longueur sur une figure formée de cercles : cas 1",
+			"fichier": "6e-objectifs-cercle-problemes/O17a-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-164"]
+		},
+		{
+			"id": "3e9fda0f-3b6c-4c05-b9e1-4df5284b4680",
+			"title": "Trouver une longueur sur une figure formée de cercles : cas 2",
+			"fichier": "6e-objectifs-cercle-problemes/O17b-centres-alignes.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-164"]
+		},
+		{
+			"id": "8082d053-6e31-4eae-bd18-2e6d3321bc19",
+			"title": "Résoudre un problème de la vie courante avec des distances à un point : cas 1",
+			"fichier": "6e-objectifs-cercle-problemes/O18a-une-condition.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-164"]
+		},
+		{
+			"id": "1a1aa00d-1196-4fac-9791-a6140b1cd13f",
+			"title": "Résoudre un problème de la vie courante avec des distances à un point : cas 2",
+			"fichier": "6e-objectifs-cercle-problemes/O18b-deux-conditions.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-164"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
