@@ -10,14 +10,12 @@ status: en cours
 
 _Mis à jour le 2027-01-02._
 
-- **État** : 18 objectifs et paquets validés ; 35 modèles neufs en brouillon en prod, rangés et tagués le 2027-01-02 (PR #5003,
-  #5007, migration `20270102103136` appliquée, 35/35 contrôlés en base).
-- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger, puis publication par David (`publier-lot.ts`, 4
-  dossiers, après ma simulation) ; ensuite le fichier des objectifs (étape 4 du skill).
-- **En attente de David** : relire les 35 brouillons dans `/dev/modeles?statut=draft&point=` `3-033` (20), `3-034` (4), `3-035` (2),
-  `3-051` (9).
-- **Vérifié** : specs vertes, 32 modèles joués en local (juste et faux), 35 vus au format iPhone. **Pas joué** : les 3
-  programmes en blocs à assembler (O18a à O18c), à essayer par David.
+- **État** : 35 modèles neufs validés et publiés par David le 2027-01-02 ; fichier `scripts/objectifs/chapitres/3-probabilites.json`
+  (18 objectifs, 53 modèles, section « Les exercices »), simulation en prod verte.
+- **Prochaine action** : vérifier les 18 objectifs en base, puis accord de David sur le retrait de 5 séries en double (A ou B, A et B :
+  Applications et Problèmes ; Stabilisation : Applications ; Simuler des épreuves : Applications ; Simuler avec un programme : Algorithmes).
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/3-probabilites.json --publier`
+  depuis le dépôt principal à jour, une fois la PR mergée.
 - **Pièges** : `b28ed4fa` (Deux épreuves) et `abd1eeb7` (Contraire, réunion, intersection) sont des modèles de 4e, partagés :
   créer à côté, jamais découper sur place.
 - **Worktree** : aucun (retiré au merge de #5007) ; en ouvrir un pour les corrections ou l'étape 4.
