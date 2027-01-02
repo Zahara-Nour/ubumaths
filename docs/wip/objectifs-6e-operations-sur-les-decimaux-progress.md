@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste des 21 objectifs validée (2027-01-02) ; paquets du groupe 1 validés, groupe 2 proposés.
-- **Prochaine action** : après validation du groupe 2, proposer les paquets du groupe 3 (Contrôler et résoudre).
-- **En attente de David** : valider les paquets du groupe 2, « Multiplier » (étape 2).
+- **État** : liste des 21 objectifs validée (2027-01-02) ; paquets des groupes 1 et 2 validés, groupe 3 proposés.
+- **Prochaine action** : après validation du groupe 3, proposer les paquets du groupe 4 (Programmes de calcul).
+- **En attente de David** : valider les paquets du groupe 3, « Contrôler et résoudre » (étape 2).
 - **Pièges** : chapitres voisins pris par d'autres sessions (`6e-nombres-decimaux`, `6e-division`, `6e-cercle`) : ne
   modifier aucun modèle publié sans regarder s'ils s'en servent.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-operations-sur-les-decimaux`, branche
@@ -100,7 +100,7 @@ E = « M'entraîner », T = « Me tester ».
 `08bbf1c6` (sert au Grand Prix), les grilles à rayer `92c614f3` et `967b47ac` (jeu de recherche). Les modèles de problèmes
 additifs du CM2 (`f0f354c8`, `fd017309`, `960e6a84`) n'ont pas la 6e dans leurs niveaux et mêlent fractions et grands nombres.
 
-### Multiplier — proposé le 2027-01-02, à valider
+### Multiplier — validé par David (2027-01-02)
 
 | Objectif | Modèle                                                                                             | Paquets | État     |
 | -------- | -------------------------------------------------------------------------------------------------- | ------- | -------- |
@@ -135,3 +135,34 @@ additifs du CM2 (`f0f354c8`, `fd017309`, `960e6a84`) n'ont pas la 6e dans leurs 
 
 14 modèles à créer. `e3d87166` et `44d352a2` mélangent les deux cas : pas dans T. L'aire d'un rectangle sert aussi au chapitre
 `6e-perimetres-et-aires` : `fdd849f5` n'est pas repris, il mêle entiers, conversions et lectures de figures.
+
+### Contrôler et résoudre — proposé le 2027-01-02, à valider
+
+| Objectif | Modèle                                                                                          | Paquets | État    |
+| -------- | ----------------------------------------------------------------------------------------------- | ------- | ------- |
+| 13       | `6b62535b` Méthode : choisir le calcul qui donne un ordre de grandeur                           | E       | existe  |
+| 13       | `7deff4e0` Contrôler par un ordre de grandeur                                                   | E       | existe  |
+| 13       | O13a : cas 1, choisir un ordre de grandeur d'un produit (48,7 × 6,2 : 30, 300, 3 000)           | E, T    | à créer |
+| 13       | O13b : cas 2, même énoncé, une somme ou une différence (398,7 + 51,2)                           | E, T    | à créer |
+| 14       | `33305f4f` Méthode : juger un résultat avec un ordre de grandeur                                | E       | existe  |
+| 14       | O14a : cas 1, trois calculs et leurs résultats, trouver l'impossible (virgule mal placée)       | E, T    | à créer |
+| 14       | O14b : cas 2, même énoncé, un facteur plus petit que 1 (0,8 × 45,5 = 364)                       | E, T    | à créer |
+| 15       | `60ad8893` Quelles informations servent ? (5e, 6e)                                              | E       | existe  |
+| 15       | `2aae946c` Problèmes avec des données inutiles (5e, 6e)                                         | E       | existe  |
+| 15       | O15a : cas 1, cocher toutes les informations utiles                                             | E, T    | à créer |
+| 15       | O15b : cas 2, même énoncé, une information manque : on ne peut pas répondre                     | E, T    | à créer |
+| 16       | `607ad9c5` Méthode : choisir l'opération dans un problème de produit de décimaux                | E       | existe  |
+| 16       | `521c3ec8` Méthode : diviser ou multiplier dans un problème de prix                             | E       | existe  |
+| 16       | O16a : cas 1, il faut multiplier, même par un nombre plus petit que 1 (0,8 L à 2,50 € le litre) | E, T    | à créer |
+| 16       | O16b : cas 2, même énoncé, il faut additionner, soustraire ou diviser                           | E, T    | à créer |
+| 17       | `32b7a9bc` Problèmes de produits décimaux                                                       | E       | existe  |
+| 17       | O17a : cas 1, quantité plus grande que 1 (1,5 kg à 3,20 € le kilogramme)                        | E, T    | à créer |
+| 17       | O17b : cas 2, quantité plus petite que 1 (0,6 kg)                                               | E, T    | à créer |
+| 17       | O17c : cas 3, grammes à convertir en kilogrammes (350 g)                                        | E, T    | à créer |
+| 18       | `7dcb0da1` Problèmes à plusieurs étapes avec des décimaux                                       | E       | existe  |
+| 18       | O18a : cas 1, deux produits à additionner                                                       | E, T    | à créer |
+| 18       | O18b : cas 2, un produit, puis ce qui reste ou ce qu'on rend                                    | E, T    | à créer |
+
+13 modèles à créer. `607ad9c5` n'a que des multiplications : la réponse se devine, d'où O16b. `7deff4e0`, `60ad8893` et
+`32b7a9bc` mélangent les cas : pas dans T. `60ad8893` et `2aae946c` servent aussi en 5e, `521c3ec8` au chapitre
+`6e-division` (session en cours) : ne pas les modifier.
