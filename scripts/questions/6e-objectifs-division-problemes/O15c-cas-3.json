@@ -1,0 +1,221 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Choisir entre multiplier et diviser : cas 3",
+	"description": "La quantité achetée.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un tissu coûte ${{p}}~\\unit{€}$ le mètre. Léo paie ${{eval:T/10;d2}}~\\unit{€}$.\n\nLe calcul qui donne la longueur de tissu achetée, en mètres, est :\n\n```choix\nmelanger: non\n- ${{eval:T/10;d2}}\\div{{p}}$\n- ${{eval:T/10;d2}}\\times{{p}}$\n- ${{p}}\\div{{eval:T/10;d2}}$\n- ${{eval:T/10;d2}}+{{p}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "Q",
+					"expression": "12..68!m(10)"
+				},
+				{
+					"name": "T",
+					"expression": "eval:p*Q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Multiplication",
+							"message": "Multiplier deux prix ne donne pas une quantité."
+						},
+						{
+							"answer": "2",
+							"label": "Division dans le mauvais sens",
+							"message": "On cherche combien de fois le prix d'un mètre tient dans le prix payé : c'est le prix payé que l'on divise."
+						},
+						{
+							"answer": "3",
+							"label": "Addition",
+							"message": "Ajouter deux prix donne un prix, pas une quantité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche combien de fois ${{p}}$ euros tiennent dans ${{eval:T/10;d2}}$ euros : ${{eval:T/10;d2}}\\div{{p}}={{eval:Q/10;d}}$."
+				]
+			},
+			"hint": "Combien de fois le prix d'un mètre tient-il dans le prix payé ?"
+		},
+		{
+			"statement": "Un fromage coûte ${{p}}~\\unit{€}$ le kilogramme. Inès en achète pour ${{eval:T/10;d2}}~\\unit{€}$.\n\nLe calcul qui donne la masse de fromage achetée, en kilogrammes, est :\n\n```choix\nmelanger: non\n- ${{eval:T/10;d2}}\\div{{p}}$\n- ${{eval:T/10;d2}}\\times{{p}}$\n- ${{p}}\\div{{eval:T/10;d2}}$\n- ${{eval:T/10;d2}}+{{p}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "Q",
+					"expression": "12..68!m(10)"
+				},
+				{
+					"name": "T",
+					"expression": "eval:p*Q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Multiplication",
+							"message": "Multiplier deux prix ne donne pas une quantité."
+						},
+						{
+							"answer": "2",
+							"label": "Division dans le mauvais sens",
+							"message": "On cherche combien de fois le prix d'un kilogramme tient dans le prix payé : c'est le prix payé que l'on divise."
+						},
+						{
+							"answer": "3",
+							"label": "Addition",
+							"message": "Ajouter deux prix donne un prix, pas une quantité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche combien de fois ${{p}}$ euros tiennent dans ${{eval:T/10;d2}}$ euros : ${{eval:T/10;d2}}\\div{{p}}={{eval:Q/10;d}}$."
+				]
+			},
+			"hint": "Combien de fois le prix d'un kilogramme tient-il dans le prix payé ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "9",
+				"Q": "48",
+				"T": "432"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"p": "9",
+				"Q": "48",
+				"T": "432"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier deux prix ne donne pas une quantité."
+			}
+		},
+		{
+			"description": "Division dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"p": "9",
+				"Q": "48",
+				"T": "432"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche combien de fois le prix d'un mètre tient dans le prix payé : c'est le prix payé que l'on divise."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"p": "9",
+				"Q": "48",
+				"T": "432"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter deux prix donne un prix, pas une quantité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"Q": "48",
+				"T": "432"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"Q": "48",
+				"T": "432"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier deux prix ne donne pas une quantité."
+			}
+		},
+		{
+			"description": "Division dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"Q": "48",
+				"T": "432"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche combien de fois le prix d'un kilogramme tient dans le prix payé : c'est le prix payé que l'on divise."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"Q": "48",
+				"T": "432"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter deux prix donne un prix, pas une quantité."
+			}
+		}
+	]
+}

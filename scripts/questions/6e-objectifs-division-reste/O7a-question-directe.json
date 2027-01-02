@@ -1,0 +1,382 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Trouver ce qui manque pour un groupe de plus",
+	"description": "Une seule question.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Zoé a ${{N}}$ perles. Elle fait des colliers de ${{d}}$ perles, le plus possible.\n\nPour faire un collier de plus, il lui manque $?$ perles.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "8..15"
+				},
+				{
+					"name": "q",
+					"expression": "6..20"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-2}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [
+				"(d-r) - (r) != 0",
+				"(d-r) - (d) != 0",
+				"(d-r) - (q+1) != 0",
+				"(d-r) - (q) != 0",
+				"(r) - (d) != 0",
+				"(r) - (q+1) != 0",
+				"(r) - (q) != 0",
+				"(d) - (q+1) != 0",
+				"(d) - (q) != 0",
+				"(q+1) - (q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d-r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Reste donné",
+							"message": "Tu as donné ce qui reste : on demande ce qui manque."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Un groupe entier",
+							"message": "Il en reste déjà ${{r}}$ : il n'en manque pas ${{d}}$."
+						},
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Nombre de colliers",
+							"message": "Tu as compté des colliers : on demande un nombre de perles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ : il y a ${{q}}$ colliers et il reste ${{r}}$ perles.",
+					"Il en faut ${{d}}$ pour un collier : il manque ${{d}}-{{r}}={{eval:d-r}}$ perles."
+				]
+			},
+			"hint": "Cherche d'abord ce qui reste quand on en fait le plus possible."
+		},
+		{
+			"statement": "Hugo a ${{N}}$ photos. Il remplit des pages de ${{d}}$ photos, le plus possible.\n\nPour remplir une page de plus, il lui manque $?$ photos.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6..9"
+				},
+				{
+					"name": "q",
+					"expression": "11..30"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-2}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [
+				"(d-r) - (r) != 0",
+				"(d-r) - (d) != 0",
+				"(d-r) - (q+1) != 0",
+				"(d-r) - (q) != 0",
+				"(r) - (d) != 0",
+				"(r) - (q+1) != 0",
+				"(r) - (q) != 0",
+				"(d) - (q+1) != 0",
+				"(d) - (q) != 0",
+				"(q+1) - (q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d-r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Reste donné",
+							"message": "Tu as donné ce qui reste : on demande ce qui manque."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Un groupe entier",
+							"message": "Il en reste déjà ${{r}}$ : il n'en manque pas ${{d}}$."
+						},
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Nombre de pages",
+							"message": "Tu as compté des pages : on demande un nombre de photos."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ : il y a ${{q}}$ pages et il reste ${{r}}$ photos.",
+					"Il en faut ${{d}}$ pour une page : il manque ${{d}}-{{r}}={{eval:d-r}}$ photos."
+				]
+			},
+			"hint": "Cherche d'abord ce qui reste quand on en fait le plus possible."
+		},
+		{
+			"statement": "${{N}}$ enfants forment des équipes de ${{d}}$, le plus possible.\n\nPour faire une équipe de plus, il manque $?$ enfants.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "7..11"
+				},
+				{
+					"name": "q",
+					"expression": "6..15"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-2}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [
+				"(d-r) - (r) != 0",
+				"(d-r) - (d) != 0",
+				"(d-r) - (q+1) != 0",
+				"(d-r) - (q) != 0",
+				"(r) - (d) != 0",
+				"(r) - (q+1) != 0",
+				"(r) - (q) != 0",
+				"(d) - (q+1) != 0",
+				"(d) - (q) != 0",
+				"(q+1) - (q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d-r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Reste donné",
+							"message": "Tu as donné ce qui reste : on demande ce qui manque."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Un groupe entier",
+							"message": "Il en reste déjà ${{r}}$ : il n'en manque pas ${{d}}$."
+						},
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Nombre d'équipes",
+							"message": "Tu as compté des équipes : on demande un nombre d'enfants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ : il y a ${{q}}$ équipes et il reste ${{r}}$ enfants.",
+					"Il en faut ${{d}}$ pour une équipe : il manque ${{d}}-{{r}}={{eval:d-r}}$ enfants."
+				]
+			},
+			"hint": "Cherche d'abord ce qui reste quand on en fait le plus possible."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"q": "13",
+				"r": "4",
+				"N": "121"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste donné",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"q": "13",
+				"r": "4",
+				"N": "121"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné ce qui reste : on demande ce qui manque."
+			}
+		},
+		{
+			"description": "Un groupe entier",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"q": "13",
+				"r": "4",
+				"N": "121"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il en reste déjà $4$ : il n'en manque pas $9$."
+			}
+		},
+		{
+			"description": "Nombre de colliers",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"q": "13",
+				"r": "4",
+				"N": "121"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté des colliers : on demande un nombre de perles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"q": "11",
+				"r": "2",
+				"N": "68"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste donné",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"q": "11",
+				"r": "2",
+				"N": "68"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné ce qui reste : on demande ce qui manque."
+			}
+		},
+		{
+			"description": "Un groupe entier",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"q": "11",
+				"r": "2",
+				"N": "68"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il en reste déjà $2$ : il n'en manque pas $6$."
+			}
+		},
+		{
+			"description": "Nombre de pages",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"q": "11",
+				"r": "2",
+				"N": "68"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté des pages : on demande un nombre de photos."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"d": "11",
+				"q": "7",
+				"r": "9",
+				"N": "86"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste donné",
+			"variationIndex": 2,
+			"variables": {
+				"d": "11",
+				"q": "7",
+				"r": "9",
+				"N": "86"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné ce qui reste : on demande ce qui manque."
+			}
+		},
+		{
+			"description": "Un groupe entier",
+			"variationIndex": 2,
+			"variables": {
+				"d": "11",
+				"q": "7",
+				"r": "9",
+				"N": "86"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il en reste déjà $9$ : il n'en manque pas $11$."
+			}
+		},
+		{
+			"description": "Nombre d'équipes",
+			"variationIndex": 2,
+			"variables": {
+				"d": "11",
+				"q": "7",
+				"r": "9",
+				"N": "86"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté des équipes : on demande un nombre d'enfants."
+			}
+		}
+	]
+}

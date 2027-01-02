@@ -1,0 +1,305 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Trouver un nombre de parts et ce qui reste : cas 2",
+	"description": "Partager entre un nombre connu de personnes.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On distribue ${{N}}$ cartes à ${{d}}$ joueurs : chacun en reçoit autant, le plus possible.\n\nChaque joueur reçoit $?$ cartes et il reste $?$ cartes.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "4..9"
+				},
+				{
+					"name": "q",
+					"expression": "12..40"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [
+				"(q) - (r) != 0",
+				"(q) - (q+1) != 0",
+				"(q) - (d-r) != 0",
+				"(r) - (q+1) != 0",
+				"(r) - (d-r) != 0",
+				"(q+1) - (d-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Une part de trop",
+							"message": "Il n'y a pas assez de cartes pour en donner une de plus à chacun."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Quotient et reste échangés",
+							"message": "Tu as échangé le quotient et le reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-r}}",
+							"label": "Ce qui manque au lieu du reste",
+							"message": "Tu as compté les cartes qui manquent pour en donner une de plus à chacun : on demande celles qui restent."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Quotient et reste échangés",
+							"message": "Tu as échangé le quotient et le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On fait la division euclidienne de ${{N}}$ par ${{d}}$.",
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$, et ${{r}}$ est plus petit que ${{d}}$.",
+					"Chaque joueur reçoit ${{q}}$ cartes et il reste ${{r}}$ cartes."
+				]
+			},
+			"hint": "On partage ${{N}}$ cartes en ${{d}}$ parts égales : quelle opération donne une part ?"
+		},
+		{
+			"statement": "Un professeur partage ${{N}}$ feuilles entre ${{d}}$ élèves : chacun en reçoit autant, le plus possible.\n\nChaque élève reçoit $?$ feuilles et il reste $?$ feuilles.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "21..29"
+				},
+				{
+					"name": "q",
+					"expression": "4..20"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [
+				"(q) - (r) != 0",
+				"(q) - (q+1) != 0",
+				"(q) - (d-r) != 0",
+				"(r) - (q+1) != 0",
+				"(r) - (d-r) != 0",
+				"(q+1) - (d-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Une part de trop",
+							"message": "Il n'y a pas assez de feuilles pour en donner une de plus à chacun."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Quotient et reste échangés",
+							"message": "Tu as échangé le quotient et le reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-r}}",
+							"label": "Ce qui manque au lieu du reste",
+							"message": "Tu as compté les feuilles qui manquent pour en donner une de plus à chacun : on demande celles qui restent."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Quotient et reste échangés",
+							"message": "Tu as échangé le quotient et le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On fait la division euclidienne de ${{N}}$ par ${{d}}$.",
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$, et ${{r}}$ est plus petit que ${{d}}$.",
+					"Chaque élève reçoit ${{q}}$ feuilles et il reste ${{r}}$ feuilles."
+				]
+			},
+			"hint": "On partage ${{N}}$ feuilles en ${{d}}$ parts égales : quelle opération donne une part ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"q": "38",
+				"r": "2",
+				"N": "306"
+			},
+			"answers": ["38", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une part de trop",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"q": "38",
+				"r": "2",
+				"N": "306"
+			},
+			"answers": ["39", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas assez de cartes pour en donner une de plus à chacun."
+			}
+		},
+		{
+			"description": "Quotient et reste échangés",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"q": "38",
+				"r": "2",
+				"N": "306"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le quotient et le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque au lieu du reste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"q": "38",
+				"r": "2",
+				"N": "306"
+			},
+			"answers": ["38", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cartes qui manquent pour en donner une de plus à chacun : on demande celles qui restent."
+			}
+		},
+		{
+			"description": "Quotient et reste échangés",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"q": "38",
+				"r": "2",
+				"N": "306"
+			},
+			"answers": ["38", "38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le quotient et le reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "22",
+				"q": "19",
+				"r": "10",
+				"N": "428"
+			},
+			"answers": ["19", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une part de trop",
+			"variationIndex": 1,
+			"variables": {
+				"d": "22",
+				"q": "19",
+				"r": "10",
+				"N": "428"
+			},
+			"answers": ["20", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas assez de feuilles pour en donner une de plus à chacun."
+			}
+		},
+		{
+			"description": "Quotient et reste échangés",
+			"variationIndex": 1,
+			"variables": {
+				"d": "22",
+				"q": "19",
+				"r": "10",
+				"N": "428"
+			},
+			"answers": ["10", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le quotient et le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque au lieu du reste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "22",
+				"q": "19",
+				"r": "10",
+				"N": "428"
+			},
+			"answers": ["19", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les feuilles qui manquent pour en donner une de plus à chacun : on demande celles qui restent."
+			}
+		},
+		{
+			"description": "Quotient et reste échangés",
+			"variationIndex": 1,
+			"variables": {
+				"d": "22",
+				"q": "19",
+				"r": "10",
+				"N": "428"
+			},
+			"answers": ["19", "19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le quotient et le reste."
+			}
+		}
+	]
+}

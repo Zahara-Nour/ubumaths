@@ -1,0 +1,145 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Arrondir le résultat d'un partage : cas 1",
+	"description": "Au plus proche.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un paquet de ${{d}}$ biscuits identiques pèse ${{n}}~\\unit{g}$.\n\nLa masse d'un biscuit, arrondie au gramme, est $?~\\unit{g}$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "n",
+					"expression": "60..200"
+				}
+			],
+			"conditions": [
+				"mod(1000*n,d) != 0",
+				"mod(floor(10*n/d),10) >= 5",
+				"mod(floor(1*n/d)+1,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(floor(1*n/d)+1)/1;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(1*n/d)/1;d}}",
+							"label": "Chiffres coupés",
+							"message": "Regarde le chiffre juste après celui qu'on garde : à partir de $5$, on arrondit au-dessus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\div{{d}}={{eval:floor(100*n/d)/100;d}}\\ldots$",
+					"Le chiffre des dixièmes est au moins $5$ : la valeur la plus proche est au-dessus.",
+					"Un biscuit pèse environ ${{eval:(floor(1*n/d)+1)/1;d}}~\\unit{g}$."
+				]
+			},
+			"hint": "On cherche la valeur la plus proche : quel chiffre faut-il regarder ?"
+		},
+		{
+			"statement": "En ${{d}}$ jours, une plante a grandi de ${{n}}~\\unit{mm}$, autant chaque jour.\n\nElle a grandi chaque jour de $?~\\unit{mm}$ (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "n",
+					"expression": "11..80"
+				}
+			],
+			"conditions": [
+				"mod(1000*n,d) != 0",
+				"mod(floor(100*n/d),10) < 5",
+				"mod(floor(10*n/d),10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(10*n/d)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(floor(10*n/d)+1)/10;d}}",
+							"label": "Arrondi au-dessus",
+							"message": "Regarde le chiffre juste après celui qu'on garde : à partir de $5$, on arrondit au-dessus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\div{{d}}={{eval:floor(1000*n/d)/1000;d}}\\ldots$",
+					"Le chiffre des centièmes est plus petit que $5$ : la valeur la plus proche est au-dessous.",
+					"Elle a grandi d'environ ${{eval:(floor(10*n/d))/10;d}}~\\unit{mm}$ chaque jour."
+				]
+			},
+			"hint": "On cherche la valeur la plus proche : quel chiffre faut-il regarder ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"n": "82"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Chiffres coupés",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"n": "82"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le chiffre juste après celui qu'on garde : à partir de $5$, on arrondit au-dessus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"n": "73"
+			},
+			"answers": ["24.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"n": "73"
+			},
+			"answers": ["24.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le chiffre juste après celui qu'on garde : à partir de $5$, on arrondit au-dessus."
+			}
+		}
+	]
+}

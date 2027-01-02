@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Trouver un élément lointain d'un motif qui se répète : cas 1",
+	"description": "Le reste n'est pas nul.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un collier répète toujours les mêmes perles, dans le même ordre : rouge, bleue, verte, jaune, rouge, bleue, verte, jaune…\n\nLa perle n° ${{N}}$ est :\n\n```choix\nmelanger: non\n- rouge\n- bleue\n- verte\n- jaune\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "30..120"
+				},
+				{
+					"name": "q",
+					"expression": "eval:floor(N/4)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(N,4)"
+				},
+				{
+					"name": "k",
+					"expression": "eval:r-1"
+				}
+			],
+			"conditions": ["r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Une place de trop",
+							"message": "Quand le reste est $1$, c'est la première couleur du motif."
+						},
+						{
+							"answer": "{{eval:mod(r+2,4)}}",
+							"label": "Une place de moins",
+							"message": "Recompte à partir de la première couleur : elle correspond au reste $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le motif compte $4$ perles : ${{N}}=(4\\times{{q}})+{{r}}$.",
+					"Après ${{q}}$ motifs entiers, on avance encore de ${{r}}$ : on tombe sur la couleur n° ${{r}}$ du motif, {{if:k==0|rouge|{{if:k==1|bleue|{{if:k==2|verte|jaune}}}}}}."
+				]
+			},
+			"hint": "Combien de perles compte le motif qui se répète ? Combien de motifs entiers avant celle que tu cherches ?"
+		},
+		{
+			"statement": "Une guirlande répète toujours les mêmes lampes, dans le même ordre : blanche, rouge, verte, orange, bleue, blanche, rouge, verte, orange, bleue…\n\nLa lampe n° ${{N}}$ est :\n\n```choix\nmelanger: non\n- blanche\n- rouge\n- verte\n- orange\n- bleue\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "30..120"
+				},
+				{
+					"name": "q",
+					"expression": "eval:floor(N/5)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(N,5)"
+				},
+				{
+					"name": "k",
+					"expression": "eval:r-1"
+				}
+			],
+			"conditions": ["r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Une place de trop",
+							"message": "Quand le reste est $1$, c'est la première couleur du motif."
+						},
+						{
+							"answer": "{{eval:mod(r+3,5)}}",
+							"label": "Une place de moins",
+							"message": "Recompte à partir de la première couleur : elle correspond au reste $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le motif compte $5$ lampes : ${{N}}=(5\\times{{q}})+{{r}}$.",
+					"Après ${{q}}$ motifs entiers, on avance encore de ${{r}}$ : on tombe sur la couleur n° ${{r}}$ du motif, {{if:k==0|blanche|{{if:k==1|rouge|{{if:k==2|verte|{{if:k==3|orange|bleue}}}}}}}}."
+				]
+			},
+			"hint": "Combien de lampes compte le motif qui se répète ? Combien de motifs entiers avant celle que tu cherches ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "103",
+				"q": "25",
+				"r": "3",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une place de trop",
+			"variationIndex": 0,
+			"variables": {
+				"N": "103",
+				"q": "25",
+				"r": "3",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand le reste est $1$, c'est la première couleur du motif."
+			}
+		},
+		{
+			"description": "Une place de moins",
+			"variationIndex": 0,
+			"variables": {
+				"N": "103",
+				"q": "25",
+				"r": "3",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte à partir de la première couleur : elle correspond au reste $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "103",
+				"q": "20",
+				"r": "3",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une place de trop",
+			"variationIndex": 1,
+			"variables": {
+				"N": "103",
+				"q": "20",
+				"r": "3",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand le reste est $1$, c'est la première couleur du motif."
+			}
+		},
+		{
+			"description": "Une place de moins",
+			"variationIndex": 1,
+			"variables": {
+				"N": "103",
+				"q": "20",
+				"r": "3",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte à partir de la première couleur : elle correspond au reste $1$."
+			}
+		}
+	]
+}

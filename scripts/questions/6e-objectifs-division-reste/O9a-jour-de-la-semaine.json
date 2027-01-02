@@ -1,0 +1,138 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Trouver le jour de la semaine dans N jours",
+	"description": "Un cycle de sept jours.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Aujourd'hui, c'est {{if:j==0|lundi|{{if:j==1|mardi|{{if:j==2|mercredi|{{if:j==3|jeudi|{{if:j==4|vendredi|{{if:j==5|samedi|dimanche}}}}}}}}}}}}. Dans ${{N}}$ jours, ce sera :\n\n```choix\nmelanger: non\n- lundi\n- mardi\n- mercredi\n- jeudi\n- vendredi\n- samedi\n- dimanche\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..6"
+				},
+				{
+					"name": "N",
+					"expression": "30..150"
+				},
+				{
+					"name": "q",
+					"expression": "eval:floor(N/7)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(N,7)"
+				},
+				{
+					"name": "k",
+					"expression": "eval:mod(j+r,7)"
+				}
+			],
+			"conditions": ["r >= 2", "r <= 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{j}}",
+							"label": "Même jour",
+							"message": "Ce serait le même jour si le nombre de jours était un multiple de $7$ : regarde le reste."
+						},
+						{
+							"answer": "{{eval:mod(j+r+6,7)}}",
+							"label": "Un jour de moins",
+							"message": "Compte bien : demain, c'est dans $1$ jour."
+						},
+						{
+							"answer": "{{eval:mod(j+r+1,7)}}",
+							"label": "Un jour de trop",
+							"message": "Compte bien : demain, c'est dans $1$ jour, pas aujourd'hui."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les jours reviennent toutes les semaines, c'est-à-dire tous les $7$ jours.",
+					"${{N}}=(7\\times{{q}})+{{r}}$",
+					"Après ${{q}}$ semaines, c'est encore {{if:j==0|lundi|{{if:j==1|mardi|{{if:j==2|mercredi|{{if:j==3|jeudi|{{if:j==4|vendredi|{{if:j==5|samedi|dimanche}}}}}}}}}}}}. Il reste ${{r}}$ jours à avancer : ce sera {{if:k==0|lundi|{{if:k==1|mardi|{{if:k==2|mercredi|{{if:k==3|jeudi|{{if:k==4|vendredi|{{if:k==5|samedi|dimanche}}}}}}}}}}}}."
+				]
+			},
+			"hint": "Tous les combien de jours retrouve-t-on le même jour de la semaine ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "6",
+				"N": "103",
+				"q": "14",
+				"r": "5",
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même jour",
+			"variationIndex": 0,
+			"variables": {
+				"j": "6",
+				"N": "103",
+				"q": "14",
+				"r": "5",
+				"k": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce serait le même jour si le nombre de jours était un multiple de $7$ : regarde le reste."
+			}
+		},
+		{
+			"description": "Un jour de moins",
+			"variationIndex": 0,
+			"variables": {
+				"j": "6",
+				"N": "103",
+				"q": "14",
+				"r": "5",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte bien : demain, c'est dans $1$ jour."
+			}
+		},
+		{
+			"description": "Un jour de trop",
+			"variationIndex": 0,
+			"variables": {
+				"j": "6",
+				"N": "103",
+				"q": "14",
+				"r": "5",
+				"k": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte bien : demain, c'est dans $1$ jour, pas aujourd'hui."
+			}
+		}
+	]
+}

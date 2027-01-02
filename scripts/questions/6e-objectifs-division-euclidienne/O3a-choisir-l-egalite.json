@@ -1,0 +1,129 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-123"
+	},
+	"title": "Reconnaître l'égalité d'une division euclidienne",
+	"description": "Une seule des quatre égalités convient.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'égalité de la division euclidienne de ${{N}}$ par ${{d}}$ est :\n\n```choix\n- ${{N}}=({{d}}\\times{{q}})+{{r}}$\n- ${{N}}=({{d}}\\times{{eval:q-1}})+{{eval:r+d}}$\n- ${{N}}=({{d}}\\times{{eval:q+1}})-{{eval:d-r}}$\n- ${{N}}=({{d}}\\times{{eval:q+1}})+{{r}}$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6..15!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "7..40"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Reste trop grand",
+							"message": "Cette égalité est juste, mais le reste est plus grand que le diviseur ${{d}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Soustraction",
+							"message": "Cette égalité est juste, mais dans une division euclidienne on ajoute le reste."
+						},
+						{
+							"answer": "3",
+							"label": "Égalité fausse",
+							"message": "Calcule le membre de droite : tu ne retrouves pas ${{N}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ : l'égalité est juste et le reste ${{r}}$ est plus petit que le diviseur ${{d}}$.",
+					"C'est l'égalité de la division euclidienne de ${{N}}$ par ${{d}}$."
+				]
+			},
+			"hint": "Il faut deux choses : une égalité juste, et un reste plus petit que le diviseur ${{d}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "12",
+				"r": "8",
+				"N": "188"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "12",
+				"r": "8",
+				"N": "188"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette égalité est juste, mais le reste est plus grand que le diviseur $15$."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "12",
+				"r": "8",
+				"N": "188"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette égalité est juste, mais dans une division euclidienne on ajoute le reste."
+			}
+		},
+		{
+			"description": "Égalité fausse",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "12",
+				"r": "8",
+				"N": "188"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le membre de droite : tu ne retrouves pas $188$."
+			}
+		}
+	]
+}

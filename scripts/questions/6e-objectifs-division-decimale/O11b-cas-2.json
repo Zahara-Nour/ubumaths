@@ -1,0 +1,78 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Diviser un nombre entier et continuer après la virgule : cas 2",
+	"description": "Le dividende est plus petit que le diviseur.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pose et effectue la division. Continue après la virgule jusqu'à ce que le reste soit nul.\n\n```operation\ncalcul: {{N}} ÷ {{d}}\nquotient: décimal\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "N",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["N < d", "mod(N,d) != 0"],
+			"correction": {
+				"steps": [
+					"${{N}}$ est plus petit que ${{d}}$ : le quotient commence par $0$, puis la virgule.",
+					"${{N}}\\div{{d}}={{eval:N/d;d}}$",
+					"On vérifie : ${{d}}\\times{{eval:N/d;d}}={{N}}$."
+				]
+			},
+			"hint": "Combien de fois ${{d}}$ tient-il dans ${{N}}$ ? Écris ce chiffre, puis la virgule.",
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*N/d;d}}",
+							"label": "Zéro des unités oublié",
+							"message": "Le quotient est plus petit que $1$ : il commence par un zéro."
+						}
+					]
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"N": "7"
+			},
+			"answers": ["0.875"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro des unités oublié",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"N": "7"
+			},
+			"answers": ["8.75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est plus petit que $1$ : il commence par un zéro."
+			}
+		}
+	]
+}

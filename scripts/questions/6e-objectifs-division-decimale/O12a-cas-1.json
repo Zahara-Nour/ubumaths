@@ -1,0 +1,117 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Diviser un nombre décimal par un nombre entier : cas 1",
+	"description": "La division s'arrête aux centièmes, sans zéro au quotient.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pose et effectue la division. Continue après la virgule jusqu'à ce que le reste soit nul.\n\n```operation\ncalcul: {{eval:d*Q/100;d}} ÷ {{d}}\nquotient: décimal\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "Q",
+					"expression": "eval:100*a+10*b+c"
+				}
+			],
+			"conditions": ["mod(d*Q,10) != 0"],
+			"correction": {
+				"steps": [
+					"On place la virgule au quotient au moment d'abaisser le chiffre des dixièmes.",
+					"${{eval:d*Q/100;d}}\\div{{d}}={{eval:Q/100;d}}$",
+					"On vérifie : ${{d}}\\times{{eval:Q/100;d}}={{eval:d*Q/100;d}}$."
+				]
+			},
+			"hint": "Divise d'abord la partie entière ; place la virgule au quotient quand tu abaisses le chiffre des dixièmes.",
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{Q}}",
+							"label": "Virgule oubliée",
+							"message": "Tu as oublié la virgule au quotient."
+						},
+						{
+							"answer": "{{eval:Q/10;d}}",
+							"label": "Virgule décalée",
+							"message": "Ta virgule est décalée d'un rang : vérifie en multipliant ton quotient par ${{d}}$."
+						}
+					]
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"a": "2",
+				"b": "8",
+				"c": "5",
+				"Q": "285"
+			},
+			"answers": ["2.85"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"a": "2",
+				"b": "8",
+				"c": "5",
+				"Q": "285"
+			},
+			"answers": ["285"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule au quotient."
+			}
+		},
+		{
+			"description": "Virgule décalée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"a": "2",
+				"b": "8",
+				"c": "5",
+				"Q": "285"
+			},
+			"answers": ["28.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta virgule est décalée d'un rang : vérifie en multipliant ton quotient par $9$."
+			}
+		}
+	]
+}

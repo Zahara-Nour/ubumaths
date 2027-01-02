@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : étape 1 validée le 2027-01-02 (19 objectifs). Étape 2 : groupes 1 à 3 validés (32 modèles à créer), groupe 4, le dernier, proposé.
-- **Prochaine action** : après la validation du groupe 4, l'étape 3 : écrire les 44 modèles, groupe par groupe.
-- **En attente de David** : valider les paquets du groupe 4 (étape 2, en bas).
+- **État** : étape 1 validée le 2027-01-02 (19 objectifs). Étape 2 : les 4 groupes validés (44 modèles à créer). Étape 3 en cours.
+- **Prochaine action** : écrire les 44 modèles, groupe par groupe (`scripts/questions/6e-objectifs-division-<groupe>/`).
+- **En attente de David** : rien.
 - **Pièges** : `d6415687` et `dfb52584` (divisions décimales posées) sont des modèles de CM2, déjà dans les séries du
   chapitre ; à signaler avant de les prendre dans un paquet.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-division`, branche `feat/objectifs-6e-division`.
@@ -110,7 +110,7 @@ seulement dans « M'entraîner » (accepté par David).
 14. Le nombre qui manque dans une division
     - M'entraîner et Me tester, **à créer** : O14a … ÷ 4 = 2,5 ; O14b 10 ÷ … = 2,5.
 
-**Problèmes avec des nombres décimaux : proposé le 2027-01-02, NON validé.** 12 modèles à créer. `87cfa41b` mêle les
+**Problèmes avec des nombres décimaux : validé par David le 2027-01-02.** 12 modèles à créer. `87cfa41b` mêle les
 objectifs 17 et 19 : il reste dans le Bilan et n'entre dans aucun paquet.
 
 15. Choisir entre une multiplication et une division

@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Convertir une durée avec une division : cas 1",
+	"description": "Des minutes en heures et minutes, des secondes en minutes et secondes.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Convertis.",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{N}}~\\unit{min}=?~\\unit{h}~?~\\unit{min}$$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "5..55"
+				},
+				{
+					"name": "N",
+					"expression": "eval:60*q+r"
+				}
+			],
+			"conditions": [
+				"(q) - (floor(N/100)) != 0",
+				"(r) - (mod(N,100)) != 0",
+				"(r) - (60-r) != 0",
+				"(mod(N,100)) - (60-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(N/100)}}",
+							"label": "Mauvais diviseur",
+							"message": "Une heure compte $60$ minutes, pas $100$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(N,100)}}",
+							"label": "Mauvais diviseur",
+							"message": "Une heure compte $60$ minutes, pas $100$."
+						},
+						{
+							"answer": "{{eval:60-r}}",
+							"label": "Ce qui manque",
+							"message": "Tu as compté ce qui manque pour une heure de plus : on demande ce qui reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une heure compte $60$ minutes : on divise ${{N}}$ par $60$.",
+					"${{N}}=(60\\times{{q}})+{{r}}$",
+					"Le quotient donne ${{q}}~\\unit{h}$ et le reste ${{r}}~\\unit{min}$."
+				]
+			},
+			"hint": "Combien de fois $60$ minutes dans ${{N}}$ minutes ?"
+		},
+		{
+			"statement": "$${{N}}~\\unit{s}=?~\\unit{min}~?~\\unit{s}$$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "5..55"
+				},
+				{
+					"name": "N",
+					"expression": "eval:60*q+r"
+				}
+			],
+			"conditions": [
+				"(q) - (floor(N/100)) != 0",
+				"(r) - (mod(N,100)) != 0",
+				"(r) - (60-r) != 0",
+				"(mod(N,100)) - (60-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(N/100)}}",
+							"label": "Mauvais diviseur",
+							"message": "Une minute compte $60$ secondes, pas $100$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(N,100)}}",
+							"label": "Mauvais diviseur",
+							"message": "Une minute compte $60$ secondes, pas $100$."
+						},
+						{
+							"answer": "{{eval:60-r}}",
+							"label": "Ce qui manque",
+							"message": "Tu as compté ce qui manque pour une minute de plus : on demande ce qui reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une minute compte $60$ secondes : on divise ${{N}}$ par $60$.",
+					"${{N}}=(60\\times{{q}})+{{r}}$",
+					"Le quotient donne ${{q}}~\\unit{min}$ et le reste ${{r}}~\\unit{s}$."
+				]
+			},
+			"hint": "Combien de fois $60$ secondes dans ${{N}}$ secondes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"r": "36",
+				"N": "216"
+			},
+			"answers": ["3", "36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais diviseur",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"r": "36",
+				"N": "216"
+			},
+			"answers": ["2", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure compte $60$ minutes, pas $100$."
+			}
+		},
+		{
+			"description": "Mauvais diviseur",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"r": "36",
+				"N": "216"
+			},
+			"answers": ["3", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure compte $60$ minutes, pas $100$."
+			}
+		},
+		{
+			"description": "Ce qui manque",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"r": "36",
+				"N": "216"
+			},
+			"answers": ["3", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté ce qui manque pour une heure de plus : on demande ce qui reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"r": "36",
+				"N": "216"
+			},
+			"answers": ["3", "36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais diviseur",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"r": "36",
+				"N": "216"
+			},
+			"answers": ["2", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une minute compte $60$ secondes, pas $100$."
+			}
+		},
+		{
+			"description": "Mauvais diviseur",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"r": "36",
+				"N": "216"
+			},
+			"answers": ["3", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une minute compte $60$ secondes, pas $100$."
+			}
+		},
+		{
+			"description": "Ce qui manque",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"r": "36",
+				"N": "216"
+			},
+			"answers": ["3", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté ce qui manque pour une minute de plus : on demande ce qui reste."
+			}
+		}
+	]
+}
