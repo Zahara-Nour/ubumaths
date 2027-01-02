@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée le 2027-01-02 (16 objectifs). Étape 2 en cours : les deux paquets, groupe par groupe.
-- **Prochaine action** : paquets du groupe 4 (le dernier) proposés ; ensuite étape 3, écrire les 37 modèles.
-- **En attente de David** : la validation des paquets (validation 2), un groupe à la fois.
+- **État** : étapes 1 et 2 validées le 2027-01-02 (16 objectifs, 37 modèles à créer). Étape 3 en cours.
+- **Prochaine action** : écrire les 37 modèles (`scripts/questions/3e-objectifs-espace-<groupe>/`), les essayer en local, puis PR.
+- **En attente de David** : rien.
 - **Pièges** : `7bb95104` mélange les sections du pavé, du cylindre et de la boule, et sert aux séries : ne pas le découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace`.
 
@@ -138,7 +138,7 @@ Pas pris : `9018bbe4` (carte de cours), `c727b4b7` (vrai ou faux de cours) : ils
 
 Pas pris : `2db8bbd2` (carte de cours), `1ab02b1e` (vrai ou faux de cours) : ils restent dans leur série.
 
-**Calculer le volume d'une boule : proposé le 2027-01-02, à valider.** 9 modèles à créer.
+**Calculer le volume d'une boule : validé par David le 2027-01-02.** 9 modèles à créer.
 
 13. Calculer le volume d'une boule
     - M'entraîner : `bc10dc8d`, `87f79961`, O13a, O13b.
