@@ -45,7 +45,9 @@ Aucun test changé, pas de PR._
   premier essai. Vert seul 6 fois. Rien ajouté au registre ; test laissé rouge.
 - **Suivi de la nuit du 31** : l'Atelier s'ouvre de nouveau à temps, aucun essai rouge dans ses tests.
 - **Hors tri** : sauvegarde de la base en échec deux nuits de suite (1er et 2 janvier), « lecture de la
-  base arrêtée au bout de 20 minutes ». Cause non cherchée.
+  base arrêtée au bout de 20 minutes ». Cause trouvée le
+  jour même : jeton Supabase absent sous launchd, la CLI attendait une autorisation du trousseau (PR #5012,
+  à merger). Sauvegarde du 2 janvier faite à la main, répétition réussie.
 
 ## Nuit du 2026-12-31
 

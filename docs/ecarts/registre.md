@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V454 · L289 · M85 · C72 · D67 · T63 · E128
+Derniers numéros : V454 · L290 · M85 · C72 · D67 · T63 · E128
 
 ## Écarts
 
@@ -965,3 +965,4 @@ Derniers numéros : V454 · L289 · M85 · C72 · D67 · T63 · E128
 - V452 · bug visible · courriels · Sur un serveur de développement ou de test (base locale), l'admin qui invite un élève en cours particulier lit « Invitation envoyée » alors que le courriel est seulement enregistré dans .captures/courriels : il croit le parent prévenu. sendEmail (src/lib/server/email/brevo.ts) rend success sans dire que le courriel a été capturé, et la page (dashboard/admin/cours-particuliers) ne le signale pas. Attendu : dire que rien n'est parti ; regarder aussi les autres pages qui envoient un courriel. Arrivé pour de vrai le 2026-12-26 · preuve : à la main · à faire
 - V453 · bug visible · questions · Verso d'une flash-card, téléphone (390 px, Chrome, aperçu admin) : le bas d'une fraction de la réponse est rogné (−8/5, {−10/9 ; 10/9}, x ⩾ 2/3 : dénominateur coupé), encore après 3 secondes. Vu le 2027-01-01 en local. Cause probable, non vérifiée : .correct-answer de FlashCard.svelte a overflow-x: auto, qui rend aussi la zone défilante en hauteur et coupe ce qui dépasse · preuve : à la main · à faire
 - V454 · bug visible · constructions · Figure à compléter, règle graduée posée : un cercle piqué ailleurs qu'au 0 de la règle et ouvert jusqu'à un point nommé (« centre B qui passe par A ») s'accroche au millimètre le plus proche du toucher, pas au point (handleTap, FigureACompleterView.svelte : onRuler passe avant onPoint pour le second toucher, compas compris) ; le juge veut le point exact, donc un toucher un demi-millimètre à l'intérieur donne « ne passe pas par A », et ‹ 1 mm › ne règle pas ce cercle (lastAlongRuler n'accepte que le centre au 0), il ajoute un tracé. Touche le modèle publié c9bc598a (6e). Piste : au compas, centre hors du 0, le point nommé passe avant la graduation. Contourné dans les modèles de objectifs-6e-cercle, 2027-01-02 · preuve : à la main · à faire
+- L290 · bug latent · outillage · pnpm check:incremental rejoue son résultat en cache (« rien n'a changé ») quand seul scripts/sauvegarde a changé : scripts/check-incremental.sh ne surveille que src et scripts/nuit (find … -newer), alors que tsconfig.json lit aussi scripts/sauvegarde ; vu le 2027-01-02 sur la PR #5012, FORCE=1 pour contourner, la CI n'est pas touchée · preuve : à la main · à faire
