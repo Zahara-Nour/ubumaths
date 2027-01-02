@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2027-01-02._
 
 - **État** : liste de 17 objectifs validée le 2027-01-02 ; paquets (étape 2) en cours, groupe par groupe.
-- **Prochaine action** : les paquets du groupe « A et B, A ou B ».
-- **En attente de David** : la validation des paquets du premier groupe.
+- **Prochaine action** : groupe 1 validé ; après le groupe 2, proposer les paquets des groupes 3 et 4.
+- **En attente de David** : la validation des paquets du groupe 2, « Deux épreuves à la suite ».
 - **Pièges** : `b28ed4fa` (Deux épreuves) et `abd1eeb7` (Contraire, réunion, intersection) sont des modèles de 4e, partagés :
   créer à côté, jamais découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-probabilites`, branche `feat/objectifs-3e-probabilites`.
@@ -77,7 +77,7 @@ Scratch qui utilise le hasard : à vérifier à l'étape 2).
 
 Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
 
-**« A et B », « A ou B » : PROPOSÉ, à valider par David.** 13 modèles à créer.
+**« A et B », « A ou B » : validé par David le 2027-01-02.** 13 modèles à créer.
 
 1. « A ou B », les trois autres connues
    - Me tester, à créer : O1a probabilités données ; O1b évènements incompatibles ; O1c situation racontée, en pourcentages.
@@ -96,4 +96,23 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
      la ligne ou de la colonne, case commune comptée deux fois.
 
 Écartés, ils restent dans leurs séries : `cd2ffd9b` (mêle 1, 2, 3 et 4 ; sert aussi en 2de et 1re G), `2c0bc696` (mêle 3 et 5 ; idem),
-`ff9aafea` (mêle 1 et 2), `51eae167` (4e), `abd1eeb7` (4e, écrire un ensemble). `bfb21166` : à voir avec le groupe 2.
+`ff9aafea` (mêle 1 et 2), `51eae167` (4e), `abd1eeb7` (4e, écrire un ensemble).
+
+**Deux épreuves à la suite : PROPOSÉ, à valider par David.** 9 modèles à créer. Toujours des épreuves indépendantes (avec remise).
+
+6. Nombre d'issues
+   - Me tester, à créer : O6a deux objets différents (pièce et dé, menu) ; O6b deux fois le même objet. Erreurs : nombres
+     additionnés, (1 ; 2) et (2 ; 1) confondues.
+7. Calculer une probabilité
+   - M'entraîner : `b28ed4fa`, `805fc434` (4e).
+   - Me tester, à créer : O7a deux dés ou deux roues (somme, écart, double) ; O7b une pièce puis une urne, arbre donné ; O7c une
+     urne à plusieurs boules de la même couleur. Erreurs : sommes ou couleurs prises pour des issues de même chance, total additionné.
+8. « Au moins un… »
+   - Me tester, à créer : O8a deux dés ou deux pièces ; O8b deux tirages avec remise. Erreurs : probabilités additionnées,
+     exactement un, les deux.
+9. Épreuves indépendantes
+   - M'entraîner : `56a8a031` (vrai ou faux ; une question sur quatre porte sur la simulation).
+   - Me tester, à créer : O9a avec ou sans remise, objets différents ; O9b probabilité au lancer suivant après une série (erreur :
+     la pièce « se rattrape »).
+
+Écarté : `bfb21166` (mêle 7 et 8, « et », « ou » ; difficile ; reste dans le Bilan).
