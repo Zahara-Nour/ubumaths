@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-164"
+	},
+	"title": "Trouver une longueur sur une figure formée de cercles : cas 2",
+	"description": "Centres et points alignés ; piège : diamètre pris pour rayon.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $T$ du segment $[AB]$ est sur les deux cercles. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -3.4 ; 7.4 ; -3.2 ; 3.2\ndescription: Deux cercles de centres A et B qui se touchent au point T du segment AB.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(5, 0, etiquette=\"bas\")\nT = point(3, 0, etiquette=\"haut-droite\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2, couleur=\"rouge\")\nsegment(A, B)\n```\n\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour **diamètre** ${{eval:2*b}}~\\unit{cm}$\n\n$AB=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"a != b",
+				"(a+b) - (a+2*b) != 0",
+				"(a+b) - (abs(a-b)) != 0",
+				"(a+b) - (2*a+2*b) != 0",
+				"(a+2*b) - (abs(a-b)) != 0",
+				"(a+2*b) - (2*a+2*b) != 0",
+				"(abs(a-b)) - (2*a+2*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+2*b}}",
+							"label": "Diamètre pris pour un rayon",
+							"message": "Entre $T$ et $B$, il n'y a qu'un rayon du second cercle : prends la moitié de son diamètre."
+						},
+						{
+							"answer": "{{eval:abs(a-b)}}",
+							"label": "Différence au lieu de la somme",
+							"message": "Les deux morceaux sont bout à bout : ajoute-les."
+						},
+						{
+							"answer": "{{eval:2*a+2*b}}",
+							"label": "Diamètres ajoutés",
+							"message": "Tu as ajouté deux diamètres : le segment va d'un centre à l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AT$ est un rayon du premier cercle : ${{a}}~\\unit{cm}$. $TB$ est un rayon du second : ${{eval:2*b}}\\div2={{b}}~\\unit{cm}$",
+					"$AB={{a}}+{{b}}={{eval:a+b}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Découpe le segment en morceaux : chacun est-il un rayon ou un diamètre ?"
+		},
+		{
+			"statement": "Les trois cercles sont identiques et se touchent. Le segment $[EF]$ passe par leurs centres. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -0.8 ; 12.8 ; -2.4 ; 2.4\ndescription: Trois cercles identiques de centres A, B et C, côte à côte ; le segment EF les traverse par leurs centres.\n---\nE = point(0, 0, etiquette=\"haut-droite\")\nF = point(12, 0, etiquette=\"haut-gauche\")\nA = point(2, 0, etiquette=\"bas\")\ncercle(A, rayon=2, couleur=\"bleu\")\nB = point(6, 0, etiquette=\"bas\")\ncercle(B, rayon=2, couleur=\"bleu\")\nC = point(10, 0, etiquette=\"bas\")\ncercle(C, rayon=2, couleur=\"bleu\")\nsegment(E, F)\n```\n\nChaque cercle a pour rayon ${{a}}~\\unit{cm}$.\n\n$EF=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a}}",
+							"label": "Rayon pris pour un diamètre",
+							"message": "Le segment traverse chaque cercle en entier : compte un diamètre par cercle."
+						},
+						{
+							"answer": "{{eval:4*a}}",
+							"label": "Distance entre les centres",
+							"message": "C'est la distance entre $A$ et $C$ : il manque un rayon de chaque côté."
+						},
+						{
+							"answer": "{{eval:2*a}}",
+							"label": "Un seul cercle",
+							"message": "C'est le diamètre d'un seul cercle : il y en a trois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le segment $[EF]$ est formé de trois diamètres mis bout à bout.",
+					"Un diamètre mesure $2\\times{{a}}={{eval:2*a}}~\\unit{cm}$",
+					"$EF=3\\times{{eval:2*a}}={{eval:6*a}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Découpe le segment en morceaux : chacun est-il un rayon ou un diamètre ?"
+		},
+		{
+			"statement": "Le grand cercle a pour centre $O$ et passe par $B$. Le petit cercle a pour centre $A$ et pour diamètre $[OB]$. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -3.6 ; 3.6 ; -3.4 ; 3.4\ndescription: Un grand cercle de centre O passe par B ; un petit cercle de centre A a pour diamètre OB.\n---\nO = point(0, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"droite\")\nA = point(1.5, 0, etiquette=\"bas\")\ncercle(O, rayon=3, couleur=\"bleu\")\ncercle(A, rayon=1.5, couleur=\"rouge\")\nsegment(O, B)\n```\n\nLe **diamètre** du grand cercle mesure ${{eval:4*a}}~\\unit{cm}$.\n\n$AB=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}",
+							"label": "Rayon du grand cercle",
+							"message": "C'est la longueur $OB$, le rayon du grand cercle : on cherche le rayon du petit."
+						},
+						{
+							"answer": "{{eval:4*a}}",
+							"label": "Diamètre du grand cercle",
+							"message": "C'est le diamètre du grand cercle : il faut encore deux étapes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[OB]$ est un rayon du grand cercle : $OB={{eval:4*a}}\\div2={{eval:2*a}}~\\unit{cm}$",
+					"$[OB]$ est un diamètre du petit cercle, et $[AB]$ est un rayon : $AB={{eval:2*a}}\\div2={{a}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Découpe le segment en morceaux : chacun est-il un rayon ou un diamètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre pris pour un rayon",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $T$ et $B$, il n'y a qu'un rayon du second cercle : prends la moitié de son diamètre."
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux morceaux sont bout à bout : ajoute-les."
+			}
+		},
+		{
+			"description": "Diamètres ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté deux diamètres : le segment va d'un centre à l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pris pour un diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le segment traverse chaque cercle en entier : compte un diamètre par cercle."
+			}
+		},
+		{
+			"description": "Distance entre les centres",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance entre $A$ et $C$ : il manque un rayon de chaque côté."
+			}
+		},
+		{
+			"description": "Un seul cercle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le diamètre d'un seul cercle : il y en a trois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon du grand cercle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $OB$, le rayon du grand cercle : on cherche le rayon du petit."
+			}
+		},
+		{
+			"description": "Diamètre du grand cercle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le diamètre du grand cercle : il faut encore deux étapes."
+			}
+		}
+	]
+}

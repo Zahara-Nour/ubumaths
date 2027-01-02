@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-163"
+	},
+	"title": "Décrire une zone coloriée avec des distances : cas 1",
+	"description": "Un seul cercle : zone intérieure ou extérieure.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```figure\nfenetre: -4.3 ; 4.3 ; -4 ; 4\ndescription: Un cercle de centre O ; la zone coloriée est à l'intérieur.\n---\nO = point(0, 0, etiquette=\"bas\")\ncercle(O, rayon=2.7, couleur=\"bleu\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.35)\nA = point(2.7, 0, etiquette=\"aucune\")\nsegment(O, A, trait=\"tirets\")\ntexte(1.35, 0.45, \"{{r}} cm\")\n```\n\nLe point $M$ est dans la zone coloriée, pas sur le bord. Coche **toutes** les phrases vraies.\n\n```choix\nplusieurs: oui\n- $OM$ est plus petit que ${{r}}~\\unit{cm}$\n- $M$ appartient au disque de centre $O$ et de rayon ${{r}}~\\unit{cm}$\n- $OM$ est plus grand que ${{r}}~\\unit{cm}$\n- $OM$ est égal à ${{r}}~\\unit{cm}$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Plus petit et plus grand échangés",
+							"message": "Compare la distance du point au centre avec le rayon : est-elle plus petite ou plus grande ?"
+						},
+						{
+							"answer": "3",
+							"label": "Point sur le cercle",
+							"message": "Cette égalité est vraie seulement pour les points du cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La zone est l'intérieur du disque de centre $O$ et de rayon ${{r}}~\\unit{cm}$",
+					"Le point $M$ est plus près de $O$ que le cercle."
+				]
+			},
+			"hint": "Un point de la zone est-il plus près du centre que le cercle, ou plus loin ?"
+		},
+		{
+			"statement": "```figure\nfenetre: -4.3 ; 4.3 ; -4 ; 4\ndescription: Un cercle de centre O ; la zone coloriée est à l'extérieur.\n---\nO = point(0, 0, etiquette=\"bas\")\nP = point(-4.2, -3.9, visible=faux)\nQ = point(4.2, -3.9, visible=faux)\nR = point(4.2, 3.9, visible=faux)\nS = point(-4.2, 3.9, visible=faux)\npolygone(P, Q, R, S, couleur=\"bleu\", epaisseur=0, remplissage=\"bleu\", opacite_fond=0.35)\ncercle(O, rayon=2.7, couleur=\"bleu\", epaisseur=2, remplissage=\"blanc\", opacite_fond=1)\nA = point(2.7, 0, etiquette=\"aucune\")\nsegment(O, A, trait=\"tirets\")\ntexte(1.35, 0.45, \"{{r}} cm\")\n```\n\nLe point $M$ est dans la zone coloriée, pas sur le bord. Coche **toutes** les phrases vraies.\n\n```choix\nplusieurs: oui\n- $OM$ est plus grand que ${{r}}~\\unit{cm}$\n- $M$ n'appartient pas au disque de centre $O$ et de rayon ${{r}}~\\unit{cm}$\n- $OM$ est plus petit que ${{r}}~\\unit{cm}$\n- $OM$ est égal à ${{r}}~\\unit{cm}$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Plus petit et plus grand échangés",
+							"message": "Compare la distance du point au centre avec le rayon : est-elle plus petite ou plus grande ?"
+						},
+						{
+							"answer": "3",
+							"label": "Point sur le cercle",
+							"message": "Cette égalité est vraie seulement pour les points du cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La zone est l'extérieur du disque de centre $O$ et de rayon ${{r}}~\\unit{cm}$",
+					"Le point $M$ est plus loin de $O$ que le cercle."
+				]
+			},
+			"hint": "Un point de la zone est-il plus près du centre que le cercle, ou plus loin ?"
+		},
+		{
+			"statement": "```figure\nfenetre: -4.3 ; 4.3 ; -4 ; 4\ndescription: Un cercle de centre O ; la zone coloriée est à l'intérieur.\n---\nO = point(0, 0, etiquette=\"bas\")\ncercle(O, rayon=2.7, couleur=\"bleu\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.35)\nA = point(2.7, 0, etiquette=\"aucune\")\nB = point(-2.7, 0, etiquette=\"aucune\")\nsegment(B, A, trait=\"tirets\")\ntexte(1.3, 0.45, \"{{eval:2*r}} cm\")\n```\n\nLe point $M$ est dans la zone coloriée, pas sur le bord. Coche **toutes** les phrases vraies.\n\n```choix\nplusieurs: oui\n- $OM$ est plus petit que ${{r}}~\\unit{cm}$\n- $M$ appartient au disque de centre $O$ et de rayon ${{r}}~\\unit{cm}$\n- $OM$ est plus grand que ${{r}}~\\unit{cm}$\n- $OM$ est égal à ${{eval:2*r}}~\\unit{cm}$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Plus petit et plus grand échangés",
+							"message": "Compare la distance du point au centre avec le rayon : est-elle plus petite ou plus grande ?"
+						},
+						{
+							"answer": "3",
+							"label": "Diamètre pris pour la distance",
+							"message": "La longueur écrite est celle du diamètre : le rayon est deux fois plus petit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur écrite est celle d'un diamètre : le rayon mesure ${{eval:2*r}}\\div2={{r}}~\\unit{cm}$",
+					"Le point $M$ est plus près de $O$ que le cercle."
+				]
+			},
+			"hint": "La longueur écrite est-elle celle d'un rayon ou celle d'un diamètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus petit et plus grand échangés",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la distance du point au centre avec le rayon : est-elle plus petite ou plus grande ?"
+			}
+		},
+		{
+			"description": "Point sur le cercle",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette égalité est vraie seulement pour les points du cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus petit et plus grand échangés",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la distance du point au centre avec le rayon : est-elle plus petite ou plus grande ?"
+			}
+		},
+		{
+			"description": "Point sur le cercle",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette égalité est vraie seulement pour les points du cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus petit et plus grand échangés",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la distance du point au centre avec le rayon : est-elle plus petite ou plus grande ?"
+			}
+		},
+		{
+			"description": "Diamètre pris pour la distance",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur écrite est celle du diamètre : le rayon est deux fois plus petit."
+			}
+		}
+	]
+}

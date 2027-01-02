@@ -1,0 +1,141 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-163"
+	},
+	"title": "Trouver tous les points situés à une distance donnée d'un point, ou plus près : cas 1",
+	"description": "À une distance exacte : l'élève trace le cercle.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trace l'ensemble de **tous** les points situés à ${{eval:(x)/10;d}}~\\unit{cm}$ du point $O$.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\noutils: regle, compas\nverifier: cercle c = cercle(O, rayon={{eval:x/10;d}} cm)\n---\nO = point(7, 7)\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "26..56"
+				}
+			],
+			"conditions": ["mod(x,10) != 0"],
+			"correction": {
+				"steps": [
+					"Tous les points situés à ${{eval:(x)/10;d}}~\\unit{cm}$ de $O$ forment le cercle de centre $O$ et de rayon ${{eval:(x)/10;d}}~\\unit{cm}$",
+					"On ouvre le compas de ${{eval:(x)/10;d}}~\\unit{cm}$ sur la règle graduée, on le pique en $O$ et on trace."
+				]
+			},
+			"hint": "Imagine plusieurs points à la bonne distance de $O$ : quelle ligne forment-ils ?"
+		},
+		{
+			"statement": "Sur ce plan, $1~\\unit{cm}$ représente $1~\\unit{m}$. Un trésor est enterré à ${{eval:x/10;d}}~\\unit{m}$ du chêne $O$. Trace l'ensemble de **tous** les endroits où il peut être.\n\n```figure-a-completer\nfenetre: 0 ; 14 ; 0 ; 14\noutils: regle, compas\nverifier: cercle c = cercle(O, rayon={{eval:x/10;d}} cm)\n---\nO = point(7, 7)\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "26..56"
+				}
+			],
+			"conditions": ["mod(x,10) != 0"],
+			"correction": {
+				"steps": [
+					"Sur le plan, le trésor est à ${{eval:(x)/10;d}}~\\unit{cm}$ de $O$ : il est sur le cercle de centre $O$ et de rayon ${{eval:(x)/10;d}}~\\unit{cm}$",
+					"On ouvre le compas de ${{eval:(x)/10;d}}~\\unit{cm}$ sur la règle graduée, on le pique en $O$ et on trace."
+				]
+			},
+			"hint": "Imagine plusieurs points à la bonne distance de $O$ : quelle ligne forment-ils ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;10.7;7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rayon trop petit",
+			"variationIndex": 0,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;10.2;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : distance prise pour le diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;8.85;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compas ouvert sans la règle",
+			"variationIndex": 0,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["cercle(7;7;10.7;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;10.7;7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rayon trop petit",
+			"variationIndex": 1,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;10.2;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : distance prise pour le diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["regle(7;7;8;7;1)|cercle(7;7;8.85;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compas ouvert sans la règle",
+			"variationIndex": 1,
+			"variables": {
+				"x": "37"
+			},
+			"answers": ["cercle(7;7;10.7;7)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

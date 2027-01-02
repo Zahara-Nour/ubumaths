@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-163"
+	},
+	"title": "Dire si un point est sur un cercle, à l'intérieur ou à l'extérieur : cas 1",
+	"description": "Rayon donné, quatre points : ceux du disque ; piège : oublier celui qui est sur le cercle.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un disque a pour centre $O$ et pour rayon ${{r}}~\\unit{cm}$. On connaît la distance de quatre points à $O$.\n\n- $OA={{eval:(10*r)/10;d}}~\\unit{cm}$\n- $OB={{eval:(10*r+y)/10;d}}~\\unit{cm}$\n- $OC={{eval:(20*r)/10;d}}~\\unit{cm}$\n- $OD={{eval:(10*r-x)/10;d}}~\\unit{cm}$\n\nCoche **tous** les points qui appartiennent à ce disque.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $A$\n- $B$\n- $C$\n- $D$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..6"
+				},
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Point à l'extérieur",
+							"message": "Un de tes points est plus loin du centre que le rayon : il est hors du disque."
+						},
+						{
+							"answer": "2",
+							"label": "Diamètre pris pour le rayon",
+							"message": "Compare avec le rayon, pas avec le diamètre : un de tes points est hors du disque."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le disque contient tous les points situés à ${{r}}~\\unit{cm}$ de $O$ ou moins.",
+					"C'est le cas de $D$, à l'intérieur, et de $A$, qui est sur le cercle : le bord fait partie du disque."
+				]
+			},
+			"hint": "Le disque est formé du cercle et de son intérieur. Compare chaque distance au rayon."
+		},
+		{
+			"statement": "Un disque a pour centre $O$ et pour rayon ${{r}}~\\unit{cm}$. On connaît la distance de quatre points à $O$.\n\n- $OA={{eval:(10*r+y)/10;d}}~\\unit{cm}$\n- $OB={{eval:(10*r-x)/10;d}}~\\unit{cm}$\n- $OC={{eval:(20*r)/10;d}}~\\unit{cm}$\n- $OD={{eval:(10*r)/10;d}}~\\unit{cm}$\n\nCoche **tous** les points qui appartiennent à ce disque.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $A$\n- $B$\n- $C$\n- $D$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..6"
+				},
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point à l'extérieur",
+							"message": "Un de tes points est plus loin du centre que le rayon : il est hors du disque."
+						},
+						{
+							"answer": "2",
+							"label": "Diamètre pris pour le rayon",
+							"message": "Compare avec le rayon, pas avec le diamètre : un de tes points est hors du disque."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le disque contient tous les points situés à ${{r}}~\\unit{cm}$ de $O$ ou moins.",
+					"C'est le cas de $B$, à l'intérieur, et de $D$, qui est sur le cercle : le bord fait partie du disque."
+				]
+			},
+			"hint": "Le disque est formé du cercle et de son intérieur. Compare chaque distance au rayon."
+		},
+		{
+			"statement": "Un disque a pour centre $O$ et pour rayon ${{r}}~\\unit{cm}$. On connaît la distance de quatre points à $O$.\n\n- $OA={{eval:(20*r)/10;d}}~\\unit{cm}$\n- $OB={{eval:(10*r)/10;d}}~\\unit{cm}$\n- $OC={{eval:(10*r-x)/10;d}}~\\unit{cm}$\n- $OD={{eval:(10*r+y)/10;d}}~\\unit{cm}$\n\nCoche **tous** les points qui appartiennent à ce disque.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $A$\n- $B$\n- $C$\n- $D$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..6"
+				},
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Diamètre pris pour le rayon",
+							"message": "Compare avec le rayon, pas avec le diamètre : un de tes points est hors du disque."
+						},
+						{
+							"answer": "3",
+							"label": "Point à l'extérieur",
+							"message": "Un de tes points est plus loin du centre que le rayon : il est hors du disque."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le disque contient tous les points situés à ${{r}}~\\unit{cm}$ de $O$ ou moins.",
+					"C'est le cas de $C$, à l'intérieur, et de $B$, qui est sur le cercle : le bord fait partie du disque."
+				]
+			},
+			"hint": "Le disque est formé du cercle et de son intérieur. Compare chaque distance au rayon."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"x": "3",
+				"y": "5"
+			},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point à l'extérieur",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"x": "3",
+				"y": "5"
+			},
+			"answers": ["0;3;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes points est plus loin du centre que le rayon : il est hors du disque."
+			}
+		},
+		{
+			"description": "Diamètre pris pour le rayon",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"x": "3",
+				"y": "5"
+			},
+			"answers": ["0;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec le rayon, pas avec le diamètre : un de tes points est hors du disque."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"x": "3",
+				"y": "5"
+			},
+			"answers": ["1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point à l'extérieur",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"x": "3",
+				"y": "5"
+			},
+			"answers": ["1;3;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes points est plus loin du centre que le rayon : il est hors du disque."
+			}
+		},
+		{
+			"description": "Diamètre pris pour le rayon",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"x": "3",
+				"y": "5"
+			},
+			"answers": ["1;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec le rayon, pas avec le diamètre : un de tes points est hors du disque."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"x": "3",
+				"y": "5"
+			},
+			"answers": ["1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre pris pour le rayon",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"x": "3",
+				"y": "5"
+			},
+			"answers": ["1;2;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec le rayon, pas avec le diamètre : un de tes points est hors du disque."
+			}
+		},
+		{
+			"description": "Point à l'extérieur",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"x": "3",
+				"y": "5"
+			},
+			"answers": ["1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes points est plus loin du centre que le rayon : il est hors du disque."
+			}
+		}
+	]
+}

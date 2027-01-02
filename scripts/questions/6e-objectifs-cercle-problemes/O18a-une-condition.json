@@ -1,0 +1,289 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-164"
+	},
+	"title": "Résoudre un problème de la vie courante avec des distances à un point : cas 1",
+	"description": "Une seule condition : portée d'une antenne, jet d'eau, corde.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une antenne envoie un signal jusqu'à ${{r}}~\\unit{km}$ autour d'elle. Voici la distance de quatre villages à l'antenne.\n\n- Arbois : ${{eval:(10*r-x)/10;d}}~\\unit{km}$\n- Belval : ${{eval:(10*r+z)/10;d}}~\\unit{km}$\n- Corbel : ${{eval:(20*r-x)/10;d}}~\\unit{km}$\n- Dormans : ${{eval:(10*r-y)/10;d}}~\\unit{km}$\n\nCoche **tous** les villages qui reçoivent le signal.\n\n```choix\nplusieurs: oui\nmelanger: non\n- Arbois\n- Belval\n- Corbel\n- Dormans\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..9"
+				},
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "11..25"
+				},
+				{
+					"name": "z",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Trop loin",
+							"message": "Un de tes villages est plus loin que la portée de l'antenne."
+						},
+						{
+							"answer": "2",
+							"label": "Diamètre pris pour le rayon",
+							"message": "Compare avec la distance au centre, c'est-à-dire le rayon, pas avec le diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un village reçoit le signal s'il est à ${{r}}~\\unit{km}$ de l'antenne ou moins.",
+					"C'est le cas de Arbois et Dormans."
+				]
+			},
+			"hint": "La zone atteinte est un disque : quel est son rayon ?"
+		},
+		{
+			"statement": "Un jet d'eau tournant arrose un disque de **diamètre** ${{eval:2*r}}~\\unit{m}$. Voici la distance de quatre plantes au jet d'eau.\n\n- le rosier : ${{eval:(20*r-x)/10;d}}~\\unit{m}$\n- le lilas : ${{eval:(10*r-y)/10;d}}~\\unit{m}$\n- la menthe : ${{eval:(10*r-x)/10;d}}~\\unit{m}$\n- le houx : ${{eval:(10*r+z)/10;d}}~\\unit{m}$\n\nCoche **toutes** les plantes arrosées.\n\n```choix\nplusieurs: oui\nmelanger: non\n- le rosier\n- le lilas\n- la menthe\n- le houx\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..9"
+				},
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "11..25"
+				},
+				{
+					"name": "z",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Diamètre pris pour le rayon",
+							"message": "Compare avec la distance au centre, c'est-à-dire le rayon, pas avec le diamètre."
+						},
+						{
+							"answer": "3",
+							"label": "Trop loin",
+							"message": "Une de tes plantes est plus loin que le rayon du disque arrosé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le jet d'eau est au centre : le rayon du disque arrosé est ${{eval:2*r}}\\div2={{r}}~\\unit{m}$. On garde les plantes situées à ${{r}}~\\unit{m}$ ou moins.",
+					"C'est le cas de le lilas et la menthe."
+				]
+			},
+			"hint": "La zone atteinte est un disque : quel est son rayon ?"
+		},
+		{
+			"statement": "Une chèvre est attachée à un piquet par une corde de ${{r}}~\\unit{m}$. Voici la distance de quatre touffes d'herbe au piquet.\n\n- la touffe 1 : ${{eval:(10*r+z)/10;d}}~\\unit{m}$\n- la touffe 2 : ${{eval:(10*r-x)/10;d}}~\\unit{m}$\n- la touffe 3 : ${{eval:(10*r-y)/10;d}}~\\unit{m}$\n- la touffe 4 : ${{eval:(20*r-x)/10;d}}~\\unit{m}$\n\nCoche **toutes** les touffes que la chèvre peut atteindre.\n\n```choix\nplusieurs: oui\nmelanger: non\n- la touffe 1\n- la touffe 2\n- la touffe 3\n- la touffe 4\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..9"
+				},
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "11..25"
+				},
+				{
+					"name": "z",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1;2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Trop loin",
+							"message": "Une de tes touffes est plus loin du piquet que la longueur de la corde."
+						},
+						{
+							"answer": "3",
+							"label": "Diamètre pris pour le rayon",
+							"message": "Compare avec la distance au centre, c'est-à-dire le rayon, pas avec le diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La chèvre atteint tout ce qui est à ${{r}}~\\unit{m}$ du piquet ou moins.",
+					"C'est le cas de la touffe 2 et la touffe 3."
+				]
+			},
+			"hint": "La zone atteinte est un disque : quel est son rayon ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"x": "4",
+				"y": "13",
+				"z": "5"
+			},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"x": "4",
+				"y": "13",
+				"z": "5"
+			},
+			"answers": ["0;3;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un de tes villages est plus loin que la portée de l'antenne."
+			}
+		},
+		{
+			"description": "Diamètre pris pour le rayon",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"x": "4",
+				"y": "13",
+				"z": "5"
+			},
+			"answers": ["0;3;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec la distance au centre, c'est-à-dire le rayon, pas avec le diamètre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"x": "4",
+				"y": "13",
+				"z": "5"
+			},
+			"answers": ["1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre pris pour le rayon",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"x": "4",
+				"y": "13",
+				"z": "5"
+			},
+			"answers": ["1;2;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec la distance au centre, c'est-à-dire le rayon, pas avec le diamètre."
+			}
+		},
+		{
+			"description": "Trop loin",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"x": "4",
+				"y": "13",
+				"z": "5"
+			},
+			"answers": ["1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une de tes plantes est plus loin que le rayon du disque arrosé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"x": "4",
+				"y": "13",
+				"z": "5"
+			},
+			"answers": ["1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trop loin",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"x": "4",
+				"y": "13",
+				"z": "5"
+			},
+			"answers": ["1;2;0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une de tes touffes est plus loin du piquet que la longueur de la corde."
+			}
+		},
+		{
+			"description": "Diamètre pris pour le rayon",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"x": "4",
+				"y": "13",
+				"z": "5"
+			},
+			"answers": ["1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec la distance au centre, c'est-à-dire le rayon, pas avec le diamètre."
+			}
+		}
+	]
+}

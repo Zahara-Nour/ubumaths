@@ -1,0 +1,310 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-164"
+	},
+	"title": "Trouver une longueur sur une figure formée de cercles : cas 1",
+	"description": "Un triangle dont les sommets sont deux centres et un point commun aux deux cercles.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les deux cercles se coupent au point $C$. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -3.4 ; 7 ; -3.4 ; 3.4\ndescription: Un cercle bleu de centre A et un cercle rouge de centre B se coupent en C ; le triangle ABC est tracé.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(4, 0, etiquette=\"bas\")\nC = point(2.28, 1.9497692171126306, etiquette=\"haut\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2.6, couleur=\"rouge\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, C)\n```\n\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour **diamètre** ${{eval:2*b}}~\\unit{cm}$\n\n$BC=?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["a > b", "a != 2*b", "a != 4*b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*b}}",
+							"label": "Diamètre",
+							"message": "C'est le diamètre : $C$ est sur le cercle, et $B$ est son centre."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Autre cercle",
+							"message": "C'est le rayon de l'autre cercle : quel cercle a pour centre $B$ ?"
+						},
+						{
+							"answer": "{{eval:4*b}}",
+							"label": "Double au lieu de la moitié",
+							"message": "Tu as doublé : le rayon est la moitié du diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C$ est sur le cercle de centre $B$ : $[BC]$ est un rayon de ce cercle.",
+					"${{eval:2*b}}\\div2={{b}}$, donc $BC={{b}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Pour chaque segment, demande-toi s'il joint le centre d'un cercle à un point de ce cercle."
+		},
+		{
+			"statement": "Les deux cercles se coupent au point $C$. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -3.4 ; 7 ; -3.4 ; 3.4\ndescription: Un cercle bleu de centre A et un cercle rouge de centre B se coupent en C ; le triangle ABC est tracé.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(4, 0, etiquette=\"bas\")\nC = point(2.28, 1.9497692171126306, etiquette=\"haut\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2.6, couleur=\"rouge\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, C)\n```\n\n- $AB={{c}}~\\unit{cm}$\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour rayon ${{b}}~\\unit{cm}$\n\nLe périmètre du triangle $ABC$ mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "c",
+					"expression": "8..12"
+				}
+			],
+			"conditions": ["a > b", "c < a+b", "c > a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Un côté oublié",
+							"message": "Il manque un côté : un triangle en a trois."
+						},
+						{
+							"answer": "{{eval:2*(a+b)}}",
+							"label": "Diamètres ajoutés",
+							"message": "Tu as ajouté les diamètres : les côtés du triangle sont des rayons."
+						},
+						{
+							"answer": "{{eval:2*a+2*b+c}}",
+							"label": "Diamètres pris pour des rayons",
+							"message": "Les côtés qui vont des centres au point $C$ sont des rayons, pas des diamètres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C$ est sur les deux cercles : $AC={{a}}~\\unit{cm}$ et $BC={{b}}~\\unit{cm}$",
+					"${{c}}+{{a}}+{{b}}={{eval:a+b+c}}$, donc le périmètre mesure ${{eval:a+b+c}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Pour chaque segment, demande-toi s'il joint le centre d'un cercle à un point de ce cercle."
+		},
+		{
+			"statement": "Le cercle de centre $A$ passe par $B$ et par $C$. Le cercle de centre $B$ passe par $C$. (La figure n'est pas à l'échelle.)\n\n```figure\nfenetre: -3.4 ; 5.4 ; -3.4 ; 3.4\ndescription: Un cercle bleu de centre A passe par B et C ; un cercle rouge de centre B passe par C ; le triangle ABC est tracé.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"bas-droite\")\nC = point(2.3333333333333335, 1.8856180831641265, etiquette=\"haut\")\ncercle(A, rayon=3, couleur=\"bleu\")\ncercle(B, rayon=2, couleur=\"rouge\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, C)\n```\n\n- le cercle de centre $A$ a pour rayon ${{a}}~\\unit{cm}$\n- le cercle de centre $B$ a pour rayon ${{b}}~\\unit{cm}$\n\nLe périmètre du triangle $ABC$ mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["a > b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Un côté oublié",
+							"message": "Il manque un côté : deux des trois côtés sont des rayons du même cercle."
+						},
+						{
+							"answer": "{{eval:a+2*b}}",
+							"label": "Cercles échangés",
+							"message": "Deux côtés ont pour longueur le rayon du cercle de centre $A$, et un seul celui de l'autre."
+						},
+						{
+							"answer": "{{eval:2*a+2*b}}",
+							"label": "Un rayon compté en trop",
+							"message": "Compte les côtés du triangle un par un : il y en a trois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B$ et $C$ sont sur le cercle de centre $A$ : $AB=AC={{a}}~\\unit{cm}$",
+					"$C$ est sur le cercle de centre $B$ : $BC={{b}}~\\unit{cm}$",
+					"${{a}}+{{a}}+{{b}}={{eval:2*a+b}}$, donc le périmètre mesure ${{eval:2*a+b}}~\\unit{cm}$"
+				]
+			},
+			"hint": "Pour chaque segment, demande-toi s'il joint le centre d'un cercle à un point de ce cercle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le diamètre : $C$ est sur le cercle, et $B$ est son centre."
+			}
+		},
+		{
+			"description": "Autre cercle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rayon de l'autre cercle : quel cercle a pour centre $B$ ?"
+			}
+		},
+		{
+			"description": "Double au lieu de la moitié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé : le rayon est la moitié du diamètre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "5",
+				"c": "9"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un côté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "5",
+				"c": "9"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un côté : un triangle en a trois."
+			}
+		},
+		{
+			"description": "Diamètres ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "5",
+				"c": "9"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les diamètres : les côtés du triangle sont des rayons."
+			}
+		},
+		{
+			"description": "Diamètres pris pour des rayons",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "5",
+				"c": "9"
+			},
+			"answers": ["33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les côtés qui vont des centres au point $C$ sont des rayons, pas des diamètres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "5"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un côté oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un côté : deux des trois côtés sont des rayons du même cercle."
+			}
+		},
+		{
+			"description": "Cercles échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "5"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux côtés ont pour longueur le rayon du cercle de centre $A$, et un seul celui de l'autre."
+			}
+		},
+		{
+			"description": "Un rayon compté en trop",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "5"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les côtés du triangle un par un : il y en a trois."
+			}
+		}
+	]
+}
