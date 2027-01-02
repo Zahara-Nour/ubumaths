@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 21 objectifs en 4 groupes validée le 2027-01-02. Étape 2 en cours.
-- **Prochaine action** : étape 2, paquets de « Comparer, encadrer, arrondir ».
-- **En attente de David** : rien.
+- **Prochaine action** : dès le groupe « Comparer, encadrer, arrondir » validé, étape 3, écrire les 34 modèles neufs.
+- **En attente de David** : la validation des paquets de « Comparer, encadrer, arrondir ».
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
@@ -151,3 +151,32 @@ Huit modèles neufs. `5077e030` et `48a4d101` (poser la division) restent au cha
     - Me tester : **O14a à créer** (partage en 10, au dixième ou au centième), **O14b à créer** (partage en 2, 4 ou 5).
 
 Sept modèles neufs. Écarté : `df574c92` (axe vertical d'un diagramme, chapitre « Mesurer la chance »).
+
+### Comparer, encadrer, arrondir (proposés le 2027-01-02, pas encore validés)
+
+15. Comparer deux nombres décimaux
+    - M'entraîner : `a1b46489`, `6d2b7f6c` (étapes), `ef73bd99` (quel raisonnement), et les deux modèles neufs.
+    - Me tester : **O15a à créer** (4,7 et 4,25 ; erreur : le plus long est le plus grand), **O15b à créer** (3,5, 3,50 et
+      3,05 ; erreur : tous les zéros comptent, ou aucun).
+16. Ranger une liste
+    - M'entraîner et Me tester : `92db5823` (un seul type de question).
+17. Problème où il faut comparer
+    - M'entraîner : `141acd14` (nombres fixes), et les deux modèles neufs.
+    - Me tester : **O17a à créer** (qui a sauté le plus loin, quel prix est le plus bas), **O17b à créer** (classer une
+      course ; erreur : le plus grand temps donné premier).
+18. Encadrer
+    - M'entraîner : `030e3554`, et les deux modèles neufs.
+    - Me tester : **O18a à créer** (sans retenue ; erreur : mauvais rang), **O18b à créer** (5,97 au dixième ; erreur :
+      « 5,10 »).
+19. Intercaler
+    - M'entraîner : `2e982062`, `e7df72a6` (que faire).
+    - Me tester : `2e982062` (un seul type de question).
+20. Arrondir
+    - M'entraîner : `e75cb1a3`, `2968507d` (quel chiffre regarder), et les deux modèles neufs.
+    - Me tester : **O20a à créer** (à l'unité, au dixième, au centième ; erreur : tronquer), **O20b à créer** (avec un 9 :
+      5,97 au dixième ; erreur : retenue oubliée).
+21. Retrouver un nombre à partir de son arrondi
+    - M'entraîner et Me tester, à créer : **O21a** (cocher les nombres dont l'arrondi au dixième est 3,5), **O21b** (en écrire
+      un, différent de 3,5 ; toute réponse juste est acceptée).
+
+Dix modèles neufs. Total du chapitre : 9 + 8 + 7 + 10 = 34.
