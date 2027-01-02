@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-160"
+	},
+	"title": "Comparer un trajet direct et un trajet qui fait un détour : cas 1",
+	"description": "Sur une figure, avec ou sans détour ; C peut être aligné avec A et B mais hors du segment.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points $A$, $B$ et $C$ ne sont pas alignés.\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7\ndescription: Un triangle ABC.\n---\nA = point(1.5, {{u}}, etiquette=\"gauche\")\nB = point(10.5, 2, etiquette=\"droite\")\nC = point({{x}}, 5.5, etiquette=\"haut\")\nsegment(A, B)\nsegment(A, C)\nsegment(C, B)\n```\n\nCompare le trajet de $A$ à $B$ passant par $C$ et le trajet direct.\n\n```choix\nmelanger: non\n- $AC+CB$ est plus grand que $AB$\n- $AC+CB$ est égal à $AB$\n- $AC+CB$ est plus petit que $AB$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "3..8"
+				},
+				{
+					"name": "u",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Détour pris pour la ligne droite",
+							"message": "Passer par $C$ oblige à faire un détour : le trajet est plus long que la ligne droite."
+						},
+						{
+							"answer": "2",
+							"label": "Trajet plus court que la ligne droite",
+							"message": "C'est impossible : aucun trajet de $A$ à $B$ n'est plus court que la ligne droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plus court chemin de $A$ à $B$ est la ligne droite, le segment $[AB]$.",
+					"$C$ n'est pas sur $[AB]$ : passer par $C$ fait un détour, donc $AC+CB>AB$"
+				]
+			},
+			"hint": "Pour aller de $A$ à $B$ en passant par $C$, fait-on un détour ?"
+		},
+		{
+			"statement": "Les points $A$, $B$ et $C$ sont alignés.\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7\ndescription: Un segment AB et un point C sur ce segment.\n---\nA = point(1.5, 2, etiquette=\"haut\")\nB = point(10.5, 5, etiquette=\"haut\")\nC = point({{eval:1.5+9*t/10;d}}, {{eval:2+3*t/10;d}}, etiquette=\"haut\")\nsegment(A, B)\n```\n\nCompare le trajet de $A$ à $B$ passant par $C$ et le trajet direct.\n\n```choix\nmelanger: non\n- $AC+CB$ est plus grand que $AB$\n- $AC+CB$ est égal à $AB$\n- $AC+CB$ est plus petit que $AB$\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "3..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point sur le trajet direct",
+							"message": "Regarde où est $C$ : il est sur le segment, on passe par lui sans faire de détour."
+						},
+						{
+							"answer": "2",
+							"label": "Trajet plus court que la ligne droite",
+							"message": "C'est impossible : aucun trajet de $A$ à $B$ n'est plus court que la ligne droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plus court chemin de $A$ à $B$ est la ligne droite, le segment $[AB]$.",
+					"$C$ est sur $[AB]$ : passer par $C$ ne fait pas de détour, donc $AC+CB=AB$"
+				]
+			},
+			"hint": "Pour aller de $A$ à $B$ en passant par $C$, fait-on un détour ?"
+		},
+		{
+			"statement": "Les points $A$, $B$ et $C$ sont alignés.\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7\ndescription: Trois points alignés, dans l'ordre A, B, C.\n---\nA = point(1.5, 2, etiquette=\"haut\")\nB = point({{eval:1.5+9*t/10;d}}, {{eval:2+3*t/10;d}}, etiquette=\"haut\")\nC = point(10.5, 5, etiquette=\"haut\")\nsegment(A, C)\n```\n\nCompare le trajet de $A$ à $B$ passant par $C$ et le trajet direct.\n\n```choix\nmelanger: non\n- $AC+CB$ est plus grand que $AB$\n- $AC+CB$ est égal à $AB$\n- $AC+CB$ est plus petit que $AB$\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "4..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Aligné, mais hors du segment",
+							"message": "Les trois points sont alignés, mais $C$ est plus loin que $B$ : il faut dépasser $B$, puis revenir."
+						},
+						{
+							"answer": "2",
+							"label": "Trajet plus court que la ligne droite",
+							"message": "C'est impossible : aucun trajet de $A$ à $B$ n'est plus court que la ligne droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plus court chemin de $A$ à $B$ est la ligne droite, le segment $[AB]$.",
+					"$C$ n'est pas sur $[AB]$ : on dépasse $B$, puis on revient, donc $AC+CB>AB$"
+				]
+			},
+			"hint": "Pour aller de $A$ à $B$ en passant par $C$, fait-on un détour ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"u": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Détour pris pour la ligne droite",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"u": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Passer par $C$ oblige à faire un détour : le trajet est plus long que la ligne droite."
+			}
+		},
+		{
+			"description": "Trajet plus court que la ligne droite",
+			"variationIndex": 0,
+			"variables": {
+				"x": "5",
+				"u": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est impossible : aucun trajet de $A$ à $B$ n'est plus court que la ligne droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point sur le trajet direct",
+			"variationIndex": 1,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où est $C$ : il est sur le segment, on passe par lui sans faire de détour."
+			}
+		},
+		{
+			"description": "Trajet plus court que la ligne droite",
+			"variationIndex": 1,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est impossible : aucun trajet de $A$ à $B$ n'est plus court que la ligne droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aligné, mais hors du segment",
+			"variationIndex": 2,
+			"variables": {
+				"t": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois points sont alignés, mais $C$ est plus loin que $B$ : il faut dépasser $B$, puis revenir."
+			}
+		},
+		{
+			"description": "Trajet plus court que la ligne droite",
+			"variationIndex": 2,
+			"variables": {
+				"t": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est impossible : aucun trajet de $A$ à $B$ n'est plus court que la ligne droite."
+			}
+		}
+	]
+}
