@@ -8,13 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3, les 39 brouillons sont créés en prod (2027-01-02), leurs `id` sont dans les JSON ; migration de rangement écrite
-  (`20270102111321`), verte avec, rouge sans.
-- **Prochaine action** : PR de rangement mergée → `pnpm db:migrate` (lister avant), vérifier en prod, donner à David les adresses
-  `/dev/modeles` ; après sa relecture, publication par David, puis étape 4 (fichier des objectifs).
-- **En attente de David** : rien avant la relecture.
-- **Pièges** : modèle de chapitre en brouillon, lié à aucune classe. Une fois les `id` écrits, ne plus relancer `g1.py` à `g3.py`.
-- **Worktree** : `ubumaths-wt-objectifs-6e-cercle`, branche `feat/objectifs-6e-cercle-rangement`.
+- **État** : 18 objectifs et paquets validés ; 39 modèles neufs en brouillon en prod, rangés et tagués le 2027-01-02 (#5011, #5015,
+  migration `20270102111321` appliquée, 39/39 contrôlés en base).
+- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger, puis publication par David (`publier-lot.ts`, trois
+  dossiers, après ma simulation) ; ensuite le fichier des objectifs (étape 4 du skill).
+- **En attente de David** : relire les 39 brouillons dans `/dev/modeles?statut=draft&point=` `6-160` (6), `6-161` (7), `6-162` (13),
+  `6-163` (6), `6-164` (7) ; surtout O10a, O12a et O12b, changés après sa validation.
+- **Pièges** : modèle de chapitre en brouillon, lié à aucune classe. Ne plus relancer `g1.py` à `g3.py` (ils effacent les `id`).
+- **Worktree** : aucun (retiré au merge de #5015) ; en ouvrir un pour les corrections ou l'étape 4.
 
 Démarche : skill `/objectifs-chapitre`.
 
