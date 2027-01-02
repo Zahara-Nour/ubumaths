@@ -1,0 +1,297 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "3-019"
+	},
+	"title": "Reconnaître un rayon, un diamètre et un grand cercle : cas 2",
+	"description": "Un cercle tracé sur la sphère.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un plan passe par le centre $O$ d'une sphère. Il la coupe suivant un cercle.\n\n```solide\nforme: boule 3\nsommets: O\nsection: 0\n```\n\nCe cercle est :\n\n```choix\nmelanger: non\n- un grand cercle\n- un cercle qui n'est pas un grand cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Grand cercle non reconnu",
+							"message": "Ce cercle a le même centre et le même rayon que la sphère : c'est un grand cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Le centre du cercle est celui de la sphère : c'est un grand cercle."]
+			},
+			"hint": "Un grand cercle a le même centre et le même rayon que la sphère."
+		},
+		{
+			"statement": "Un plan coupe une sphère de centre $O$ sans passer par ce centre. La section est un cercle.\n\n```solide\nforme: boule 3\nsommets: O\nsection: 1.4\n```\n\nCe cercle est :\n\n```choix\nmelanger: non\n- un grand cercle\n- un cercle qui n'est pas un grand cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Grand cercle à tort",
+							"message": "Tous les cercles tracés sur une sphère ne sont pas des grands cercles. Compare son centre ou son rayon avec ceux de la sphère."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre du cercle n'est pas celui de la sphère : ce n'est pas un grand cercle. Il est plus petit."
+				]
+			},
+			"hint": "Un grand cercle a le même centre et le même rayon que la sphère."
+		},
+		{
+			"statement": "Une sphère a pour rayon ${{r}}~\\unit{cm}$. On trace sur cette sphère un cercle de diamètre ${{D}}~\\unit{cm}$ exactement.\n\nCe cercle est :\n\n```choix\nmelanger: non\n- un grand cercle\n- un cercle qui n'est pas un grand cercle\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..12"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Grand cercle non reconnu",
+							"message": "Ce cercle a le même centre et le même rayon que la sphère : c'est un grand cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon du cercle est la moitié de {{D}}, donc {{r}} : c'est aussi le rayon de la sphère. C'est un grand cercle."
+				]
+			},
+			"hint": "Un grand cercle a le même centre et le même rayon que la sphère."
+		},
+		{
+			"statement": "Une sphère a pour rayon ${{D}}~\\unit{cm}$. On trace sur cette sphère un cercle de diamètre ${{D}}~\\unit{cm}$ exactement.\n\nCe cercle est :\n\n```choix\nmelanger: non\n- un grand cercle\n- un cercle qui n'est pas un grand cercle\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..12"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Grand cercle à tort",
+							"message": "Tous les cercles tracés sur une sphère ne sont pas des grands cercles. Compare son centre ou son rayon avec ceux de la sphère."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon du cercle est la moitié de {{D}}, donc {{r}} : il est plus petit que le rayon de la sphère. Ce n'est pas un grand cercle."
+				]
+			},
+			"hint": "Un grand cercle a le même centre et le même rayon que la sphère."
+		},
+		{
+			"statement": "La Terre ressemble à une sphère. On trace l'équateur à sa surface.\n\nCe cercle est :\n\n```choix\nmelanger: non\n- un grand cercle\n- un cercle qui n'est pas un grand cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Grand cercle non reconnu",
+							"message": "Ce cercle a le même centre et le même rayon que la sphère : c'est un grand cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Le plan de l'équateur passe par le centre de la Terre : c'est un grand cercle."]
+			},
+			"hint": "Un grand cercle a le même centre et le même rayon que la sphère."
+		},
+		{
+			"statement": "La Terre ressemble à une sphère. On trace à sa surface le cercle polaire arctique, qui entoure le pôle Nord.\n\nCe cercle est :\n\n```choix\nmelanger: non\n- un grand cercle\n- un cercle qui n'est pas un grand cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Grand cercle à tort",
+							"message": "Tous les cercles tracés sur une sphère ne sont pas des grands cercles. Compare son centre ou son rayon avec ceux de la sphère."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre de ce cercle est sur l'axe des pôles, mais ce n'est pas le centre de la Terre : ce n'est pas un grand cercle."
+				]
+			},
+			"hint": "Un grand cercle a le même centre et le même rayon que la sphère."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grand cercle non reconnu",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle a le même centre et le même rayon que la sphère : c'est un grand cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grand cercle à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les cercles tracés sur une sphère ne sont pas des grands cercles. Compare son centre ou son rayon avec ceux de la sphère."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grand cercle non reconnu",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle a le même centre et le même rayon que la sphère : c'est un grand cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grand cercle à tort",
+			"variationIndex": 3,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les cercles tracés sur une sphère ne sont pas des grands cercles. Compare son centre ou son rayon avec ceux de la sphère."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grand cercle non reconnu",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle a le même centre et le même rayon que la sphère : c'est un grand cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Grand cercle à tort",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les cercles tracés sur une sphère ne sont pas des grands cercles. Compare son centre ou son rayon avec ceux de la sphère."
+			}
+		}
+	]
+}

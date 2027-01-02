@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "3-018"
+	},
+	"title": "Distinguer une sphère d'une boule : cas 2",
+	"description": "Un ensemble de points décrit par la distance au centre.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$O$ est un point de l'espace. Tous les points situés à exactement ${{r}}~\\unit{cm}$ du point $O$ forment :\n\n```choix\nmelanger: non\n- une sphère\n- une boule\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Boule à tort",
+							"message": "La boule est pleine : elle contient la surface et tout l'intérieur. Ici, il n'y a que la surface."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous ces points sont à la même distance du centre : ils forment une surface. C'est une sphère."
+				]
+			},
+			"hint": "Demande-toi si l'intérieur compte : la sphère est seulement la surface, la boule est pleine."
+		},
+		{
+			"statement": "$O$ est un point de l'espace. Tous les points situés à ${{r}}~\\unit{cm}$ ou moins du point $O$ forment :\n\n```choix\nmelanger: non\n- une sphère\n- une boule\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sphère à tort",
+							"message": "La sphère est seulement la surface. Ici, l'intérieur compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points plus proches du centre sont pris aussi : l'intérieur est compris. C'est une boule."
+				]
+			},
+			"hint": "Demande-toi si l'intérieur compte : la sphère est seulement la surface, la boule est pleine."
+		},
+		{
+			"statement": "$O$ est un point de l'espace. Tous les points $M$ tels que $OM={{r}}~\\unit{cm}$ forment :\n\n```choix\nmelanger: non\n- une sphère\n- une boule\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Boule à tort",
+							"message": "La boule est pleine : elle contient la surface et tout l'intérieur. Ici, il n'y a que la surface."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous ces points sont à la même distance du centre : ils forment une surface. C'est une sphère."
+				]
+			},
+			"hint": "Demande-toi si l'intérieur compte : la sphère est seulement la surface, la boule est pleine."
+		},
+		{
+			"statement": "$O$ est un point de l'espace. Tous les points $M$ tels que $OM\\leqslant {{r}}~\\unit{cm}$ forment :\n\n```choix\nmelanger: non\n- une sphère\n- une boule\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sphère à tort",
+							"message": "La sphère est seulement la surface. Ici, l'intérieur compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points plus proches du centre sont pris aussi : l'intérieur est compris. C'est une boule."
+				]
+			},
+			"hint": "Demande-toi si l'intérieur compte : la sphère est seulement la surface, la boule est pleine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boule à tort",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule est pleine : elle contient la surface et tout l'intérieur. Ici, il n'y a que la surface."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sphère à tort",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La sphère est seulement la surface. Ici, l'intérieur compte aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boule à tort",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule est pleine : elle contient la surface et tout l'intérieur. Ici, il n'y a que la surface."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sphère à tort",
+			"variationIndex": 3,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La sphère est seulement la surface. Ici, l'intérieur compte aussi."
+			}
+		}
+	]
+}
