@@ -4,13 +4,13 @@
 
 - **État** : étapes 1 et 2 validées le 2027-01-02. Étape 3 : les 44 modèles sont écrits, joués en base locale (juste
   accepté, faux refusé, 44 sur 44) et regardés au format téléphone. Aucun n'est en prod.
-- **Prochaine action** : une fois la PR mergée, rouvrir un worktree ; David crée les brouillons, lot par lot ; commiter les
-  ids ; migration de rangement ; relecture dans `/dev/modeles`.
+- **Prochaine action** : PR #5002 mergée (2027-01-02). David crée les brouillons, lot par lot ; commiter les ids écrits dans
+  les JSON de ce worktree ; migration de rangement ; relecture dans `/dev/modeles`.
 - **En attente de David** : la création des brouillons en prod (`create-questions.ts --dir <chemin absolu> --publier`), pour
   `scripts/questions/6e-objectifs-division-{euclidienne,reste,decimale,problemes}`.
 - **Pièges** : une fois les ids écrits, ne plus relancer `g1.py` à `g4.py` (ils les effacent). Division posée sur téléphone :
   la grille défile à droite dès que le dividende a 4 chiffres ou des décimales.
-- **Worktree** : `../ubumaths-wt-objectifs-6e-division`, branche `feat/objectifs-6e-division`.
+- **Worktree** : `../ubumaths-wt-objectifs-6e-division`, branche `feat/objectifs-6e-division-rangement`.
 
 ## Le modèle de chapitre
 
