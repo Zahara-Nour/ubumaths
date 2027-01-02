@@ -1,21 +1,17 @@
 ---
 title: Objectifs de « Couper un solide : la sphère et les sections » (3e)
 date: 2027-01-01
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Couper un solide : la sphère et les sections » (3e)
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 validées (relecture des 37 modèles par David le 2027-01-02, telle quelle). Étape 4 : fichier
-  `scripts/objectifs/chapitres/3-espace.json` écrit (16 objectifs, 54 modèles, section « Les exercices »).
-- **Prochaine action** : modèles publiés → simulation de `creer-objectifs-chapitre.ts` sans refus (avant, les 37 refus « pas
-  publié » sont normaux), David écrit les objectifs, contrôle en base, puis étape 5.
-- **En attente de David** : publier les 37 modèles (`publier-lot.ts --publier` sur les 4 dossiers, simulation verte) ; puis écrire
-  les objectifs ; puis l'accord pour retirer les 6 séries en double (4 « Applications », 2 « Problèmes »).
-- **Pièges** : `7bb95104` mélange les sections du pavé, du cylindre et de la boule, et sert aux séries : ne pas le découper.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace-fichier`, retiré au merge.
+- **État** : chantier fini le 2027-01-02. 16 objectifs en base (#5013), 37 modèles neufs publiés (#5001, #5008), 6 séries en double
+  retirées du modèle de chapitre. Relu en base : objectifs conformes au fichier, 11 séries restantes, les 6 séries retirées existent
+  toujours.
+- **Pas entièrement vus à l'écran par la session** : la fin de O1b et O4b (contrôles automatiques seulement) ; relus par David.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit : trigonométrie, `docs/archive/wip/objectifs-3e-trigonometrie-progress.md`.
 

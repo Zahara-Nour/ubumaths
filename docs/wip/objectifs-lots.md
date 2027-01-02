@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 66 faits
+status: 111 chapitres, 67 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -91,7 +91,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `3e-trigonometrie`                  | 3      | Relier angles et longueurs : la trigonométrie                                                      | fait (#4994, 2027-01-01)                              | `3-trigonometrie` · `79ca9a2d`                        |
 | `3e-racine-carree`                  | 3      | Résoudre x² = a : racine carrée et fonction carré                                                  | fait (#4985, 2027-01-01)                              | `3-racine-carree` · `4cdc72a5`                        |
 | `3e-probabilites`                   | 3      | Simuler pour prévoir : les probabilités                                                            | objectifs-3e-probabilites (2027-01-01)                | `3-probabilites` · `6ea00eac`                         |
-| `3e-espace`                         | 3      | Couper un solide : la sphère et les sections                                                       | objectifs-3e-espace (2027-01-01)                      | `3-espace` · `6bb6a024`                               |
+| `3e-espace`                         | 3      | Couper un solide : la sphère et les sections                                                       | fait (#5013, 2027-01-02)                              | `3-espace` · `6bb6a024`                               |
 | `4e-relatifs`                       | 4      | Prévoir le signe : multiplier et diviser les relatifs                                              |                                                       | `4-relatifs` · `d309350c`                             |
 | `4e-fractions`                      | 4      | Prendre une part d'une part : multiplier des fractions                                             |                                                       | `4-fractions` · `9a4fc290`                            |
 | `4e-translation`                    | 4      | Faire glisser une figure : la translation                                                          |                                                       | `4-translation` · `4d905b7d`                          |
