@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 21 objectifs en 4 groupes validée le 2027-01-02. Étape 2 en cours.
-- **Prochaine action** : étape 2 (les deux paquets), groupe « Chiffres et rangs ».
-- **En attente de David** : rien.
+- **Prochaine action** : dès le groupe « Chiffres et rangs » validé, paquets de « Lire et écrire les nombres ».
+- **En attente de David** : la validation des paquets de « Chiffres et rangs ».
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
@@ -81,3 +81,31 @@ Démarche : skill `/objectifs-chapitre`.
 | 20, 21     | 111                                                              |
 
 Les 11 points sont couverts.
+
+## Étape 2 : les deux paquets
+
+Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
+
+### Chiffres et rangs (proposés le 2027-01-02, pas encore validés)
+
+1. Chiffre d'un rang
+   - M'entraîner : `4d825d44`, `9e3a862a` (labyrinthe), `b7d28fdd` (nombre mystère), et les deux modèles neufs.
+   - Me tester : **O1a à créer** (nombre décimal ; erreurs : rang voisin, dizaines et dixièmes confondus), **O1b à créer**
+     (grand nombre entier, jusqu'aux milliards ; erreur : mauvaise classe).
+2. Combien de dizaines, de dixièmes…
+   - M'entraîner : `4bcbbaae`, `ff506390` (que faire), et les deux modèles neufs.
+   - Me tester : **O2a à créer** (dizaines, centaines, milliers ; erreur : donner le chiffre seul), **O2b à créer**
+     (dixièmes, centièmes ; erreur : ne compter que la partie décimale).
+3. D'une unité de numération à une autre
+   - M'entraîner : `2c5bae8f`, `25b269de` (CM2), et les deux modèles neufs.
+   - Me tester : **O3a à créer** (vers une unité plus petite : 3 dizaines = ? dixièmes), **O3b à créer** (vers une unité
+     plus grande, résultat parfois décimal : 45 centièmes = ? unité).
+4. Changer le rang d'un chiffre
+   - M'entraîner : `67954fbb`, et le modèle neuf.
+   - Me tester : **O4a à créer** (choisir entre multiplier et diviser, par 10, 100 ou 1 000 ; `67954fbb` donne déjà le sens).
+5. Recomposer
+   - M'entraîner : `e831225e`, `111ba9c5` (matériel), et les deux modèles neufs.
+   - Me tester : **O5a à créer** (unités données en désordre, avec un rang vide ; erreur : zéro oublié), **O5b à créer**
+     (34 dixièmes et 5 millièmes ; erreur : 34 écrit après la virgule).
+
+Neuf modèles neufs. `25b269de` n'a pas `6` dans ses niveaux.
