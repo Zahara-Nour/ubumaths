@@ -1,0 +1,308 @@
+{
+	"id": "0c3cd658-6fd5-4984-9d66-aeff0cfb5e8a",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Résoudre un problème avec le volume d'une boule : cas 3",
+	"description": "Le volume laissé libre par des balles dans un tube.",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trois balles de tennis de rayon ${{eval:r;d}}~\\unit{cm}$ sont rangées dans un tube. Le tube est un cylindre de même rayon que les balles. Elles sont empilées et touchent le fond et le couvercle.\n\nCalcule le volume laissé libre dans le tube, arrondi à l'unité.\n\nVolume libre $\\approx ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3.2|3.3|3.4"
+				}
+			],
+			"conditions": [
+				"abs((6*\\pi*r^3-12*\\pi*r^3/3)-round((6*\\pi*r^3-12*\\pi*r^3/3))) < 0.4",
+				"abs((6*\\pi*r^3-12*\\pi*r^3/3)-(6*\\pi*r^3-4*\\pi*r^3/3)) > 1.1",
+				"abs((6*\\pi*r^3-12*\\pi*r^3/3)-(6*\\pi*r^3)) > 1.1",
+				"abs((6*\\pi*r^3-12*\\pi*r^3/3)-(12*\\pi*r^3/3)) > 1.1",
+				"abs((6*\\pi*r^3-4*\\pi*r^3/3)-(6*\\pi*r^3)) > 1.1",
+				"abs((6*\\pi*r^3-4*\\pi*r^3/3)-(12*\\pi*r^3/3)) > 1.1",
+				"abs((6*\\pi*r^3)-(12*\\pi*r^3/3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(6*\\pi*r^3-12*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(6*\\pi*r^3-4*\\pi*r^3/3);d}}",
+							"label": "Une seule balle retirée",
+							"message": "Tu as retiré le volume d'une seule balle. Il y en a trois dans le tube."
+						},
+						{
+							"answer": "{{eval:round(6*\\pi*r^3);d}}",
+							"label": "Tube entier",
+							"message": "C'est le volume du tube entier. Il faut retirer celui des balles."
+						},
+						{
+							"answer": "{{eval:round(12*\\pi*r^3/3);d}}",
+							"label": "Volume des balles",
+							"message": "C'est le volume des balles. On demande la place qui reste dans le tube."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur du tube est égale à trois diamètres :\n\n$$3\\times 2\\times {{eval:r;d}}={{eval:6*r;d}}$$",
+					"Volume du tube :\n\n$$\\pi\\times {{eval:r;d}}^2\\times {{eval:6*r;d}}\\approx {{eval:round(10*(6*\\pi*r^3))/10;d}}$$",
+					"Volume des trois balles :\n\n$$3\\times \\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(10*(12*\\pi*r^3/3))/10;d}}$$",
+					"On soustrait avec les valeurs exactes : il reste environ ${{eval:round(6*\\pi*r^3-12*\\pi*r^3/3);d}}~\\unit{cm^3}$ à l'unité près."
+				]
+			},
+			"hint": "Le volume libre est celui du tube moins celui de toutes les balles. Quelle est la hauteur du tube ?"
+		},
+		{
+			"statement": "Quatre balles en mousse de rayon ${{eval:r;d}}~\\unit{cm}$ sont rangées dans un tube. Le tube est un cylindre de même rayon que les balles. Elles sont empilées et touchent le fond et le couvercle.\n\nCalcule le volume laissé libre dans le tube, arrondi à l'unité.\n\nVolume libre $\\approx ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2|2.5|3|3.5|4|4.5|5"
+				}
+			],
+			"conditions": [
+				"abs((8*\\pi*r^3-16*\\pi*r^3/3)-round((8*\\pi*r^3-16*\\pi*r^3/3))) < 0.4",
+				"abs((8*\\pi*r^3-16*\\pi*r^3/3)-(8*\\pi*r^3-4*\\pi*r^3/3)) > 1.1",
+				"abs((8*\\pi*r^3-16*\\pi*r^3/3)-(8*\\pi*r^3)) > 1.1",
+				"abs((8*\\pi*r^3-16*\\pi*r^3/3)-(16*\\pi*r^3/3)) > 1.1",
+				"abs((8*\\pi*r^3-4*\\pi*r^3/3)-(8*\\pi*r^3)) > 1.1",
+				"abs((8*\\pi*r^3-4*\\pi*r^3/3)-(16*\\pi*r^3/3)) > 1.1",
+				"abs((8*\\pi*r^3)-(16*\\pi*r^3/3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(8*\\pi*r^3-16*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(8*\\pi*r^3-4*\\pi*r^3/3);d}}",
+							"label": "Une seule balle retirée",
+							"message": "Tu as retiré le volume d'une seule balle. Il y en a quatre dans le tube."
+						},
+						{
+							"answer": "{{eval:round(8*\\pi*r^3);d}}",
+							"label": "Tube entier",
+							"message": "C'est le volume du tube entier. Il faut retirer celui des balles."
+						},
+						{
+							"answer": "{{eval:round(16*\\pi*r^3/3);d}}",
+							"label": "Volume des balles",
+							"message": "C'est le volume des balles. On demande la place qui reste dans le tube."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur du tube est égale à quatre diamètres :\n\n$$4\\times 2\\times {{eval:r;d}}={{eval:8*r;d}}$$",
+					"Volume du tube :\n\n$$\\pi\\times {{eval:r;d}}^2\\times {{eval:8*r;d}}\\approx {{eval:round(10*(8*\\pi*r^3))/10;d}}$$",
+					"Volume des quatre balles :\n\n$$4\\times \\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(10*(16*\\pi*r^3/3))/10;d}}$$",
+					"On soustrait avec les valeurs exactes : il reste environ ${{eval:round(8*\\pi*r^3-16*\\pi*r^3/3);d}}~\\unit{cm^3}$ à l'unité près."
+				]
+			},
+			"hint": "Le volume libre est celui du tube moins celui de toutes les balles. Quelle est la hauteur du tube ?"
+		},
+		{
+			"statement": "Cinq balles de golf de rayon ${{eval:r;d}}~\\unit{cm}$ sont rangées dans un tube. Le tube est un cylindre de même rayon que les balles. Elles sont empilées et touchent le fond et le couvercle.\n\nCalcule le volume laissé libre dans le tube, arrondi à l'unité.\n\nVolume libre $\\approx ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2|2.1|2.2|2.3"
+				}
+			],
+			"conditions": [
+				"abs((10*\\pi*r^3-20*\\pi*r^3/3)-round((10*\\pi*r^3-20*\\pi*r^3/3))) < 0.4",
+				"abs((10*\\pi*r^3-20*\\pi*r^3/3)-(10*\\pi*r^3-4*\\pi*r^3/3)) > 1.1",
+				"abs((10*\\pi*r^3-20*\\pi*r^3/3)-(10*\\pi*r^3)) > 1.1",
+				"abs((10*\\pi*r^3-20*\\pi*r^3/3)-(20*\\pi*r^3/3)) > 1.1",
+				"abs((10*\\pi*r^3-4*\\pi*r^3/3)-(10*\\pi*r^3)) > 1.1",
+				"abs((10*\\pi*r^3-4*\\pi*r^3/3)-(20*\\pi*r^3/3)) > 1.1",
+				"abs((10*\\pi*r^3)-(20*\\pi*r^3/3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*\\pi*r^3-20*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*\\pi*r^3-4*\\pi*r^3/3);d}}",
+							"label": "Une seule balle retirée",
+							"message": "Tu as retiré le volume d'une seule balle. Il y en a cinq dans le tube."
+						},
+						{
+							"answer": "{{eval:round(10*\\pi*r^3);d}}",
+							"label": "Tube entier",
+							"message": "C'est le volume du tube entier. Il faut retirer celui des balles."
+						},
+						{
+							"answer": "{{eval:round(20*\\pi*r^3/3);d}}",
+							"label": "Volume des balles",
+							"message": "C'est le volume des balles. On demande la place qui reste dans le tube."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur du tube est égale à cinq diamètres :\n\n$$5\\times 2\\times {{eval:r;d}}={{eval:10*r;d}}$$",
+					"Volume du tube :\n\n$$\\pi\\times {{eval:r;d}}^2\\times {{eval:10*r;d}}\\approx {{eval:round(10*(10*\\pi*r^3))/10;d}}$$",
+					"Volume des cinq balles :\n\n$$5\\times \\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(10*(20*\\pi*r^3/3))/10;d}}$$",
+					"On soustrait avec les valeurs exactes : il reste environ ${{eval:round(10*\\pi*r^3-20*\\pi*r^3/3);d}}~\\unit{cm^3}$ à l'unité près."
+				]
+			},
+			"hint": "Le volume libre est celui du tube moins celui de toutes les balles. Quelle est la hauteur du tube ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3.2"
+			},
+			"answers": ["206"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule balle retirée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3.2"
+			},
+			"answers": ["480"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré le volume d'une seule balle. Il y en a trois dans le tube."
+			}
+		},
+		{
+			"description": "Tube entier",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3.2"
+			},
+			"answers": ["618"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du tube entier. Il faut retirer celui des balles."
+			}
+		},
+		{
+			"description": "Volume des balles",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3.2"
+			},
+			"answers": ["412"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume des balles. On demande la place qui reste dans le tube."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2.5"
+			},
+			"answers": ["131"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule balle retirée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2.5"
+			},
+			"answers": ["327"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré le volume d'une seule balle. Il y en a quatre dans le tube."
+			}
+		},
+		{
+			"description": "Tube entier",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2.5"
+			},
+			"answers": ["393"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du tube entier. Il faut retirer celui des balles."
+			}
+		},
+		{
+			"description": "Volume des balles",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2.5"
+			},
+			"answers": ["262"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume des balles. On demande la place qui reste dans le tube."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2.1"
+			},
+			"answers": ["97"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule balle retirée",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2.1"
+			},
+			"answers": ["252"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré le volume d'une seule balle. Il y en a cinq dans le tube."
+			}
+		},
+		{
+			"description": "Tube entier",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2.1"
+			},
+			"answers": ["291"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du tube entier. Il faut retirer celui des balles."
+			}
+		},
+		{
+			"description": "Volume des balles",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2.1"
+			},
+			"answers": ["194"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume des balles. On demande la place qui reste dans le tube."
+			}
+		}
+	]
+}

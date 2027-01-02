@@ -1,0 +1,350 @@
+{
+	"id": "cfd20217-d966-4451-a36e-c4817e348d6c",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > décomposition",
+		"point": "6-101"
+	},
+	"title": "Donner le chiffre d'un rang : cas 2",
+	"description": "Grand nombre entier, jusqu'aux milliards.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans ${{G}}\\,{{M}}\\,{{K}}\\,{{U}}$, le chiffre des {{if:p==0|unités|{{if:p==1|dizaines|centaines}}}} de mille est $?$.",
+			"variables": [
+				{
+					"name": "G",
+					"expression": "100..999"
+				},
+				{
+					"name": "M",
+					"expression": "100..999"
+				},
+				{
+					"name": "K",
+					"expression": "100..999"
+				},
+				{
+					"name": "U",
+					"expression": "100..999"
+				},
+				{
+					"name": "W",
+					"expression": "eval:G*10^9+M*10^6+K*1000+U"
+				},
+				{
+					"name": "p",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [
+				"(mod(floor((W)/10^(3+p)),10)) - (mod(floor((W)/10^(6+p)),10)) != 0",
+				"(mod(floor((W)/10^(3+p)),10)) - (mod(floor((W)/10^(0+p)),10)) != 0",
+				"(mod(floor((W)/10^(6+p)),10)) - (mod(floor((W)/10^(0+p)),10)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:mod(floor((W)/10^(3+p)),10);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(floor((W)/10^(6+p)),10);d}}",
+							"label": "Mauvaise classe",
+							"message": "Tu as lu dans la classe des millions."
+						},
+						{
+							"answer": "{{eval:mod(floor((W)/10^(0+p)),10);d}}",
+							"label": "Mauvaise classe",
+							"message": "Tu as lu dans la classe des unités."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La classe des mille est formée des chiffres ${{K}}$.",
+					"Le chiffre des {{if:p==0|unités|{{if:p==1|dizaines|centaines}}}} de mille est ${{eval:mod(floor((W)/10^(3+p)),10)}}$."
+				]
+			},
+			"hint": "Chaque groupe de trois chiffres est une classe. De droite à gauche : unités, mille, millions, milliards."
+		},
+		{
+			"statement": "Dans ${{G}}\\,{{M}}\\,{{K}}\\,{{U}}$, le chiffre des {{if:p==0|unités|{{if:p==1|dizaines|centaines}}}} de millions est $?$.",
+			"variables": [
+				{
+					"name": "G",
+					"expression": "100..999"
+				},
+				{
+					"name": "M",
+					"expression": "100..999"
+				},
+				{
+					"name": "K",
+					"expression": "100..999"
+				},
+				{
+					"name": "U",
+					"expression": "100..999"
+				},
+				{
+					"name": "W",
+					"expression": "eval:G*10^9+M*10^6+K*1000+U"
+				},
+				{
+					"name": "p",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [
+				"(mod(floor((W)/10^(6+p)),10)) - (mod(floor((W)/10^(3+p)),10)) != 0",
+				"(mod(floor((W)/10^(6+p)),10)) - (mod(floor((W)/10^(9+p)),10)) != 0",
+				"(mod(floor((W)/10^(3+p)),10)) - (mod(floor((W)/10^(9+p)),10)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:mod(floor((W)/10^(6+p)),10);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(floor((W)/10^(3+p)),10);d}}",
+							"label": "Mauvaise classe",
+							"message": "Tu as lu dans la classe des mille."
+						},
+						{
+							"answer": "{{eval:mod(floor((W)/10^(9+p)),10);d}}",
+							"label": "Mauvaise classe",
+							"message": "Tu as lu dans la classe des milliards."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La classe des millions est formée des chiffres ${{M}}$.",
+					"Le chiffre des {{if:p==0|unités|{{if:p==1|dizaines|centaines}}}} de millions est ${{eval:mod(floor((W)/10^(6+p)),10)}}$."
+				]
+			},
+			"hint": "Chaque groupe de trois chiffres est une classe. De droite à gauche : unités, mille, millions, milliards."
+		},
+		{
+			"statement": "Dans ${{G}}\\,{{M}}\\,{{K}}\\,{{U}}$, le chiffre des {{if:p==0|unités|{{if:p==1|dizaines|centaines}}}} de milliards est $?$.",
+			"variables": [
+				{
+					"name": "G",
+					"expression": "100..999"
+				},
+				{
+					"name": "M",
+					"expression": "100..999"
+				},
+				{
+					"name": "K",
+					"expression": "100..999"
+				},
+				{
+					"name": "U",
+					"expression": "100..999"
+				},
+				{
+					"name": "W",
+					"expression": "eval:G*10^9+M*10^6+K*1000+U"
+				},
+				{
+					"name": "p",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [
+				"(mod(floor((W)/10^(9+p)),10)) - (mod(floor((W)/10^(6+p)),10)) != 0",
+				"(mod(floor((W)/10^(9+p)),10)) - (mod(floor((W)/10^(3+p)),10)) != 0",
+				"(mod(floor((W)/10^(6+p)),10)) - (mod(floor((W)/10^(3+p)),10)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:mod(floor((W)/10^(9+p)),10);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(floor((W)/10^(6+p)),10);d}}",
+							"label": "Mauvaise classe",
+							"message": "Tu as lu dans la classe des millions."
+						},
+						{
+							"answer": "{{eval:mod(floor((W)/10^(3+p)),10);d}}",
+							"label": "Mauvaise classe",
+							"message": "Tu as lu dans la classe des mille."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La classe des milliards est formée des chiffres ${{G}}$.",
+					"Le chiffre des {{if:p==0|unités|{{if:p==1|dizaines|centaines}}}} de milliards est ${{eval:mod(floor((W)/10^(9+p)),10)}}$."
+				]
+			},
+			"hint": "Chaque groupe de trois chiffres est une classe. De droite à gauche : unités, mille, millions, milliards."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"G": "482",
+				"M": "657",
+				"K": "913",
+				"U": "264",
+				"p": "1",
+				"W": "482657913264"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise classe",
+			"variationIndex": 0,
+			"variables": {
+				"G": "482",
+				"M": "657",
+				"K": "913",
+				"U": "264",
+				"p": "1",
+				"W": "482657913264"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu dans la classe des millions."
+			}
+		},
+		{
+			"description": "Mauvaise classe",
+			"variationIndex": 0,
+			"variables": {
+				"G": "482",
+				"M": "657",
+				"K": "913",
+				"U": "264",
+				"p": "1",
+				"W": "482657913264"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu dans la classe des unités."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"G": "482",
+				"M": "657",
+				"K": "913",
+				"U": "264",
+				"p": "1",
+				"W": "482657913264"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise classe",
+			"variationIndex": 1,
+			"variables": {
+				"G": "482",
+				"M": "657",
+				"K": "913",
+				"U": "264",
+				"p": "1",
+				"W": "482657913264"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu dans la classe des mille."
+			}
+		},
+		{
+			"description": "Mauvaise classe",
+			"variationIndex": 1,
+			"variables": {
+				"G": "482",
+				"M": "657",
+				"K": "913",
+				"U": "264",
+				"p": "1",
+				"W": "482657913264"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu dans la classe des milliards."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"G": "482",
+				"M": "657",
+				"K": "913",
+				"U": "264",
+				"p": "1",
+				"W": "482657913264"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise classe",
+			"variationIndex": 2,
+			"variables": {
+				"G": "482",
+				"M": "657",
+				"K": "913",
+				"U": "264",
+				"p": "1",
+				"W": "482657913264"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu dans la classe des millions."
+			}
+		},
+		{
+			"description": "Mauvaise classe",
+			"variationIndex": 2,
+			"variables": {
+				"G": "482",
+				"M": "657",
+				"K": "913",
+				"U": "264",
+				"p": "1",
+				"W": "482657913264"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu dans la classe des mille."
+			}
+		}
+	]
+}

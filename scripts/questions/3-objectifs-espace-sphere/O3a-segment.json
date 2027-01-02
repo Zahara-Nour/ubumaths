@@ -1,0 +1,389 @@
+{
+	"id": "ac55f074-888e-4a1f-8a06-fc60fa1b75f0",
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "3-019"
+	},
+	"title": "Reconnaître un rayon, un diamètre et un grand cercle : cas 1",
+	"description": "Un segment.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points $A$ et $B$ sont sur une sphère de centre $O$. Le point $O$ est le milieu du segment $[AB]$.\n\nLe segment $[AB]$ est :\n\n```choix\nmelanger: non\n- un rayon de la sphère\n- un diamètre de la sphère\n- ni l'un ni l'autre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rayon à tort",
+							"message": "Un rayon joint le centre à un point de la sphère. Regarde les deux extrémités du segment."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre à tort",
+							"message": "Regarde les extrémités du segment : où sont-elles, et le segment passe-t-il par le centre ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le segment joint deux points de la sphère et il passe par le centre : c'est un diamètre."
+				]
+			},
+			"hint": "Un rayon joint le centre à un point de la sphère. Un diamètre joint deux points de la sphère en passant par le centre."
+		},
+		{
+			"statement": "Les points $A$ et $B$ sont sur une sphère de centre $O$ et $O$ n'est pas sur le segment $[AB]$.\n\nLe segment $[AB]$ est :\n\n```choix\nmelanger: non\n- un rayon de la sphère\n- un diamètre de la sphère\n- ni l'un ni l'autre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rayon à tort",
+							"message": "Un rayon joint le centre à un point de la sphère. Regarde les deux extrémités du segment."
+						},
+						{
+							"answer": "1",
+							"label": "Diamètre à tort",
+							"message": "Un diamètre joint deux points de la sphère et il passe par le centre. Vérifie ces deux conditions."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le segment joint deux points de la sphère, mais il ne passe pas par le centre : ce n'est pas un diamètre. Aucune extrémité n'est le centre : ce n'est pas un rayon."
+				]
+			},
+			"hint": "Un rayon joint le centre à un point de la sphère. Un diamètre joint deux points de la sphère en passant par le centre."
+		},
+		{
+			"statement": "Le point $A$ est sur une sphère de centre $O$.\n\nLe segment $[OA]$ est :\n\n```choix\nmelanger: non\n- un rayon de la sphère\n- un diamètre de la sphère\n- ni l'un ni l'autre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Diamètre à tort",
+							"message": "Un diamètre joint deux points de la sphère et il passe par le centre. Vérifie ces deux conditions."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre à tort",
+							"message": "Regarde les extrémités du segment : où sont-elles, et le segment passe-t-il par le centre ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Le segment joint le centre à un point de la sphère : c'est un rayon."]
+			},
+			"hint": "Un rayon joint le centre à un point de la sphère. Un diamètre joint deux points de la sphère en passant par le centre."
+		},
+		{
+			"statement": "Les points $A$ et $B$ sont sur une sphère de centre $O$ et de rayon ${{r}}~\\unit{cm}$. On donne $AB={{D}}~\\unit{cm}$.\n\nLe segment $[AB]$ est :\n\n```choix\nmelanger: non\n- un rayon de la sphère\n- un diamètre de la sphère\n- ni l'un ni l'autre\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..12"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rayon à tort",
+							"message": "Un rayon joint le centre à un point de la sphère. Regarde les deux extrémités du segment."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre à tort",
+							"message": "Regarde les extrémités du segment : où sont-elles, et le segment passe-t-il par le centre ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur $AB$ est le double du rayon : le segment passe par le centre, c'est un diamètre."
+				]
+			},
+			"hint": "Un rayon joint le centre à un point de la sphère. Un diamètre joint deux points de la sphère en passant par le centre."
+		},
+		{
+			"statement": "Les points $A$ et $B$ sont sur une sphère de centre $O$ et de rayon ${{r}}~\\unit{cm}$. On donne $AB={{r}}~\\unit{cm}$.\n\nLe segment $[AB]$ est :\n\n```choix\nmelanger: non\n- un rayon de la sphère\n- un diamètre de la sphère\n- ni l'un ni l'autre\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rayon à tort",
+							"message": "Un rayon joint le centre à un point de la sphère. Regarde les deux extrémités du segment."
+						},
+						{
+							"answer": "1",
+							"label": "Diamètre à tort",
+							"message": "Un diamètre joint deux points de la sphère et il passe par le centre. Vérifie ces deux conditions."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le segment a la même longueur qu'un rayon, mais aucune de ses extrémités n'est le centre : ce n'est pas un rayon. Il est trop court pour être un diamètre."
+				]
+			},
+			"hint": "Un rayon joint le centre à un point de la sphère. Un diamètre joint deux points de la sphère en passant par le centre."
+		},
+		{
+			"statement": "Le point $M$ est à l'intérieur d'une sphère de centre $O$.\n\nLe segment $[OM]$ est :\n\n```choix\nmelanger: non\n- un rayon de la sphère\n- un diamètre de la sphère\n- ni l'un ni l'autre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rayon à tort",
+							"message": "Un rayon joint le centre à un point de la sphère. Regarde les deux extrémités du segment."
+						},
+						{
+							"answer": "1",
+							"label": "Diamètre à tort",
+							"message": "Un diamètre joint deux points de la sphère et il passe par le centre. Vérifie ces deux conditions."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point $M$ n'est pas sur la sphère : le segment s'arrête avant la surface. Ce n'est ni un rayon ni un diamètre."
+				]
+			},
+			"hint": "Un rayon joint le centre à un point de la sphère. Un diamètre joint deux points de la sphère en passant par le centre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon à tort",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon joint le centre à un point de la sphère. Regarde les deux extrémités du segment."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre à tort",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les extrémités du segment : où sont-elles, et le segment passe-t-il par le centre ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon joint le centre à un point de la sphère. Regarde les deux extrémités du segment."
+			}
+		},
+		{
+			"description": "Diamètre à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diamètre joint deux points de la sphère et il passe par le centre. Vérifie ces deux conditions."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diamètre joint deux points de la sphère et il passe par le centre. Vérifie ces deux conditions."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les extrémités du segment : où sont-elles, et le segment passe-t-il par le centre ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon à tort",
+			"variationIndex": 3,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon joint le centre à un point de la sphère. Regarde les deux extrémités du segment."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre à tort",
+			"variationIndex": 3,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les extrémités du segment : où sont-elles, et le segment passe-t-il par le centre ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"r": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon à tort",
+			"variationIndex": 4,
+			"variables": {
+				"r": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon joint le centre à un point de la sphère. Regarde les deux extrémités du segment."
+			}
+		},
+		{
+			"description": "Diamètre à tort",
+			"variationIndex": 4,
+			"variables": {
+				"r": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diamètre joint deux points de la sphère et il passe par le centre. Vérifie ces deux conditions."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon à tort",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rayon joint le centre à un point de la sphère. Regarde les deux extrémités du segment."
+			}
+		},
+		{
+			"description": "Diamètre à tort",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diamètre joint deux points de la sphère et il passe par le centre. Vérifie ces deux conditions."
+			}
+		}
+	]
+}

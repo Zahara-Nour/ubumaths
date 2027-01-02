@@ -1,0 +1,91 @@
+{
+	"id": "9044a4b3-0fd0-4ea4-8f09-57fb3a8e6f8f",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > droite graduée",
+		"point": "6-107"
+	},
+	"title": "Placer un point sur une demi-droite graduée : cas 1",
+	"description": "Partage en dix, au dixième ou au centième.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Place le nombre ${{eval:n/10^p+j/(10*10^p);d}}$ sur la demi-droite graduée.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(10*n+12)/(10*10^p);d}}\nstep: {{eval:1/(10*10^p);d}}\nmajor: 10\nlabels: {{eval:(n+0)/10^p;d}}, {{eval:(n+1)/10^p;d}}\nplacer: {{eval:n/10^p+j/(10*10^p);d}}\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0|1"
+				},
+				{
+					"name": "n",
+					"expression": "2..48"
+				},
+				{
+					"name": "j",
+					"expression": "1..12"
+				}
+			],
+			"conditions": ["mod(n,10) != 0", "mod(n,10) < 8", "j != 10"],
+			"correction": {
+				"steps": [
+					"Un petit intervalle vaut ${{eval:1/(10*10^p);d}}$.",
+					"Le point est à ${{eval:j}}$ petit{{if:j>1|s}} intervalle{{if:j>1|s}} de ${{eval:n/10^p;d}}$.",
+					"${{eval:n/10^p;d}}+{{eval:(j)/(10*10^p);d}}={{eval:n/10^p+j/(10*10^p);d}}$."
+				]
+			},
+			"hint": "Cherche d'abord ce que vaut un petit intervalle, puis avance depuis le nombre écrit juste avant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste, au dixième",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"n": "7",
+				"j": "4"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste, au centième",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"n": "34",
+				"j": "12"
+			},
+			"answers": ["3.52"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "trait de départ compté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"n": "7",
+				"j": "4"
+			},
+			"answers": ["7.3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

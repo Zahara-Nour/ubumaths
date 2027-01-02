@@ -1,0 +1,290 @@
+{
+	"id": "fd041190-ded1-461d-8035-4de1d5d9153d",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Scratch : compléter un programme de simulation, cas 2",
+	"description": "Deux tirages à chaque tour.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Ce programme simule $1\\,000$ lancers de deux dés. Il doit compter les lancers où l'on obtient **au moins un** ${{k}}$.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [a v] à (nombre aléatoire entre (1) et (6))\nmettre [b v] à (nombre aléatoire entre (1) et (6))\nsi <> alors\najouter (1) à [compteur v]\nfin\nfin\ndire (compteur)\n```\n\nLa condition à écrire après « si » est…\n\n```choix\n- $a={{k}}$ ou $b={{k}}$\n- $a={{k}}$ et $b={{k}}$\n- $a+b={{k}}$\n- $a=b$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Cette condition demande les deux à la fois : un seul dé suffit."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Cette condition parle de la somme des deux dés."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Cette condition compte les doubles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a$ et $b$ sont les nombres des deux dés.",
+					"« Au moins un » veut dire l'un, l'autre ou les deux : on relie les deux conditions par « ou »."
+				]
+			},
+			"hint": "Suffit-il d'un seul dé, ou faut-il les deux ?"
+		},
+		{
+			"statement": "Une urne contient ${{n}}$ boules : ${{r}}$ rouges, numérotées de $1$ à ${{r}}$, et des vertes. Ce programme simule $1\\,000$ fois deux tirages avec remise. Il doit compter les fois où l'on tire **deux boules rouges**.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [a v] à (nombre aléatoire entre (1) et ({{n}}))\nmettre [b v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <> alors\najouter (1) à [compteur v]\nfin\nfin\ndire (compteur)\n```\n\nLa condition à écrire après « si » est…\n\n```choix\n- $a<{{eval:r+1}}$ et $b<{{eval:r+1}}$\n- $a<{{eval:r+1}}$ ou $b<{{eval:r+1}}$\n- $a+b<{{eval:r+1}}$\n- $a={{r}}$ et $b={{r}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..12"
+				},
+				{
+					"name": "r",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Cette condition est vraie dès qu'une seule boule est rouge."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Il faut regarder chaque boule, pas la somme des numéros."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Cette condition ne garde qu'une seule boule rouge : toutes conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une boule est rouge quand son numéro est strictement plus petit que ${{eval:r+1}}$.",
+					"Il faut que les deux boules soient rouges : on relie les deux conditions par « et »."
+				]
+			},
+			"hint": "Une seule boule rouge suffit-elle, ou faut-il les deux ?"
+		},
+		{
+			"statement": "Ce programme simule le lancer d'une pièce, puis celui d'un dé à ${{n}}$ faces. La variable $a$ est le résultat de la pièce, la variable $b$ celui du dé.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [a v] à (nombre aléatoire entre (1) et (2))\nmettre [b v] à ()\ndire (a) pendant (1) secondes\ndire (b) pendant (1) secondes\n```\n\nIl faut mettre $b$ à…\n\n```choix\n- un nombre aléatoire entre $1$ et ${{n}}$\n- un nombre aléatoire entre $1$ et $2$\n- un nombre aléatoire entre $1$ et ${{eval:n+2}}$\n- un nombre aléatoire entre $0$ et ${{n}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Ce tirage simule une seconde pièce."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La pièce et le dé se simulent séparément : on n'ajoute pas leurs résultats."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "De zéro à ce nombre, il y a un entier de trop."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pièce est déjà simulée par $a$.",
+					"Le dé a ${{n}}$ faces de même chance : il faut un nombre aléatoire entre $1$ et ${{n}}$."
+				]
+			},
+			"hint": "Que reste-t-il à simuler, et avec combien de résultats ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette condition demande les deux à la fois : un seul dé suffit."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette condition parle de la somme des deux dés."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette condition compte les doubles."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette condition est vraie dès qu'une seule boule est rouge."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut regarder chaque boule, pas la somme des numéros."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"r": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette condition ne garde qu'une seule boule rouge : toutes conviennent."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce tirage simule une seconde pièce."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pièce et le dé se simulent séparément : on n'ajoute pas leurs résultats."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De zéro à ce nombre, il y a un entier de trop."
+			}
+		}
+	]
+}

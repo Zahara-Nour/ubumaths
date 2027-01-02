@@ -1,0 +1,302 @@
+{
+	"id": "49a43d47-7b27-4b3e-8e8b-d7bb1c8f17b8",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Choisir la division qui convient à la situation : cas 2",
+	"description": "Ce qui reste se partage encore.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "${{n}}$ amis se partagent ${{S}}~\\unit{€}$ en parts égales.\n\nPour trouver la part de chacun, on choisit :\n\n```choix\n- la division euclidienne, car ce qui reste ne se partage pas\n- la division décimale, car ce qui reste se partage encore\n- la division euclidienne, car la division décimale ne s'arrête pas\n- la division décimale, car on ne garde jamais de reste\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5"
+				},
+				{
+					"name": "S",
+					"expression": "21..79"
+				}
+			],
+			"conditions": ["mod(S,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Euclidienne, reste non partageable",
+							"message": "Un euro se partage en centimes."
+						},
+						{
+							"answer": "2",
+							"label": "Euclidienne, mauvaise raison",
+							"message": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+						},
+						{
+							"answer": "3",
+							"label": "Décimale, mauvaise raison",
+							"message": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un euro se partage en centimes : on continue après la virgule, avec la division décimale.",
+					"${{S}}\\div{{n}}={{eval:S/n;d}}$ : chacun reçoit ${{eval:S/n;d2}}$ euros."
+				]
+			},
+			"hint": "Imagine ce qui reste après la division : peut-on encore le couper en parts égales ?"
+		},
+		{
+			"statement": "On coupe une corde de ${{S}}~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nPour trouver la longueur d'un morceau, on choisit :\n\n```choix\n- la division euclidienne, car ce qui reste ne se partage pas\n- la division décimale, car ce qui reste se partage encore\n- la division euclidienne, car la division décimale ne s'arrête pas\n- la division décimale, car on ne garde jamais de reste\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "S",
+					"expression": "21..79"
+				}
+			],
+			"conditions": ["mod(S,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Euclidienne, reste non partageable",
+							"message": "Un mètre se partage en centimètres."
+						},
+						{
+							"answer": "2",
+							"label": "Euclidienne, mauvaise raison",
+							"message": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+						},
+						{
+							"answer": "3",
+							"label": "Décimale, mauvaise raison",
+							"message": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un mètre se partage en centimètres : on continue après la virgule, avec la division décimale.",
+					"${{S}}\\div{{n}}={{eval:S/n;d}}$ : un morceau mesure ${{eval:S/n;d}}$ mètres."
+				]
+			},
+			"hint": "Imagine ce qui reste après la division : peut-on encore le couper en parts égales ?"
+		},
+		{
+			"statement": "On verse ${{S}}~\\unit{L}$ d'eau dans ${{n}}$ seaux, autant dans chacun.\n\nPour trouver le volume d'eau d'un seau, on choisit :\n\n```choix\n- la division euclidienne, car ce qui reste ne se partage pas\n- la division décimale, car ce qui reste se partage encore\n- la division euclidienne, car la division décimale ne s'arrête pas\n- la division décimale, car on ne garde jamais de reste\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "S",
+					"expression": "21..79"
+				}
+			],
+			"conditions": ["mod(S,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Euclidienne, reste non partageable",
+							"message": "Un litre se partage en centilitres."
+						},
+						{
+							"answer": "2",
+							"label": "Euclidienne, mauvaise raison",
+							"message": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+						},
+						{
+							"answer": "3",
+							"label": "Décimale, mauvaise raison",
+							"message": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un litre se partage en centilitres : on continue après la virgule, avec la division décimale.",
+					"${{S}}\\div{{n}}={{eval:S/n;d}}$ : un seau contient ${{eval:S/n;d}}$ litres."
+				]
+			},
+			"hint": "Imagine ce qui reste après la division : peut-on encore le couper en parts égales ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5",
+				"S": "23"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Euclidienne, reste non partageable",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5",
+				"S": "23"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un euro se partage en centimes."
+			}
+		},
+		{
+			"description": "Euclidienne, mauvaise raison",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5",
+				"S": "23"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+			}
+		},
+		{
+			"description": "Décimale, mauvaise raison",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5",
+				"S": "23"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Euclidienne, reste non partageable",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre se partage en centimètres."
+			}
+		},
+		{
+			"description": "Euclidienne, mauvaise raison",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+			}
+		},
+		{
+			"description": "Décimale, mauvaise raison",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Euclidienne, reste non partageable",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un litre se partage en centilitres."
+			}
+		},
+		{
+			"description": "Euclidienne, mauvaise raison",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+			}
+		},
+		{
+			"description": "Décimale, mauvaise raison",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+			}
+		}
+	]
+}

@@ -1,0 +1,269 @@
+{
+	"id": "f43ee362-eee6-48f3-9e7f-95b95bfc8f33",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-034"
+	},
+	"title": "Choisir le tirage au hasard qui simule une expérience : cas 2",
+	"description": "Deux épreuves : deux dés, deux pièces, deux tirages.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance deux dés équilibrés à ${{n}}$ faces, numérotées de $1$ à ${{n}}$, et on ajoute les deux nombres. Pour simuler cette expérience, on tire au hasard…\n\n```choix\n- deux entiers entre $1$ et ${{n}}$, et on les ajoute\n- un seul entier entre $2$ et ${{eval:2*n}}$\n- un seul entier entre $1$ et ${{eval:2*n}}$\n- un seul entier entre $1$ et ${{n}}$, et on le multiplie par $2$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Toutes les sommes auraient la même chance, alors qu'avec deux dés certaines sortent plus souvent."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La somme de deux dés ne vaut jamais $1$, et toutes les sommes n'ont pas la même chance."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Les deux dés donneraient toujours le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a deux dés : il faut deux tirages, un par dé, puis on ajoute.",
+					"Avec un seul tirage, toutes les sommes auraient la même chance, ce qui est faux pour deux dés."
+				]
+			},
+			"hint": "Combien de dés lance-t-on ? Toutes les sommes ont-elles la même chance ?"
+		},
+		{
+			"statement": "On lance deux pièces équilibrées et on compte les Pile. Pour simuler cette expérience, on tire au hasard…\n\n```choix\n- deux entiers entre $0$ et $1$ ($1$ pour Pile), et on les ajoute\n- un seul entier entre $0$ et $2$\n- un seul entier entre $0$ et $1$, et on le multiplie par $2$\n- deux entiers entre $0$ et $2$, et on les ajoute\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Avoir un seul Pile est plus fréquent que d'en avoir deux : les trois résultats n'ont pas la même chance."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Les deux pièces tomberaient toujours du même côté."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Une pièce n'a que deux côtés, et on pourrait obtenir plus de deux Pile."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque pièce a deux résultats de même chance : $1$ pour Pile, $0$ pour Face.",
+					"Il y a deux pièces : il faut deux tirages. Leur somme est le nombre de Pile."
+				]
+			},
+			"hint": "Simule chaque pièce séparément : combien de tirages faut-il ?"
+		},
+		{
+			"statement": "Une urne contient ${{n}}$ boules, numérotées de $1$ à ${{n}}$. On tire une boule, on la remet, puis on en tire une seconde. Pour simuler cette expérience, on tire au hasard…\n\n```choix\n- un entier entre $1$ et ${{n}}$, puis un autre entre $1$ et ${{n}}$\n- un entier entre $1$ et ${{n}}$, puis un autre entre $1$ et ${{eval:n-1}}$\n- un seul entier entre $1$ et ${{eval:2*n}}$\n- un seul entier entre $1$ et ${{n}}$, utilisé pour les deux boules\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La première boule est remise : il y a autant de boules au second tirage."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Il faut deux numéros, et chacun ne dépasse pas le nombre de boules."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Les deux boules auraient toujours le même numéro."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a deux tirages de boule : il faut deux tirages au hasard.",
+					"La première boule est remise : les deux fois, il y a ${{n}}$ numéros possibles."
+				]
+			},
+			"hint": "Que contient l'urne au second tirage ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les sommes auraient la même chance, alors qu'avec deux dés certaines sortent plus souvent."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme de deux dés ne vaut jamais $1$, et toutes les sommes n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux dés donneraient toujours le même nombre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avoir un seul Pile est plus fréquent que d'en avoir deux : les trois résultats n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux pièces tomberaient toujours du même côté."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une pièce n'a que deux côtés, et on pourrait obtenir plus de deux Pile."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première boule est remise : il y a autant de boules au second tirage."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut deux numéros, et chacun ne dépasse pas le nombre de boules."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux boules auraient toujours le même numéro."
+			}
+		}
+	]
+}

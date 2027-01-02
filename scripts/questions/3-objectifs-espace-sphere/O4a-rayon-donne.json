@@ -1,0 +1,322 @@
+{
+	"id": "39a7cc6f-f6eb-4f8d-8b47-ee3efa58080d",
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "3-019"
+	},
+	"title": "Calculer la longueur d'un grand cercle : cas 1",
+	"description": "Le rayon est donné.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une sphère a pour rayon ${{r}}~\\unit{cm}$ exactement.\n\nCalcule la longueur d'un grand cercle de cette sphère, arrondie au dixième.\n\nLongueur $\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..25"
+				}
+			],
+			"conditions": [
+				"abs(10*(2*\\pi*r)-round(10*(2*\\pi*r))) < 0.4",
+				"mod(round(10*(2*\\pi*r)),10) != 0",
+				"abs(10*(2*\\pi*r)-round(10*(2*\\pi*r))) > 0.001",
+				"abs((2*\\pi*r)-(\\pi*r)) > 0.11",
+				"abs((2*\\pi*r)-(\\pi*r^2)) > 0.11",
+				"abs((2*\\pi*r)-(4*\\pi*r)) > 0.11",
+				"abs((\\pi*r)-(\\pi*r^2)) > 0.11",
+				"abs((\\pi*r)-(4*\\pi*r)) > 0.11",
+				"abs((\\pi*r^2)-(4*\\pi*r)) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(2*\\pi*r))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(\\pi*r))/10;d}}",
+							"label": "Demi-cercle",
+							"message": "C'est la longueur d'un demi-cercle. La longueur d'un cercle est égale à pi fois son diamètre."
+						},
+						{
+							"answer": "{{eval:round(10*(\\pi*r^2))/10;d}}",
+							"label": "Aire du disque",
+							"message": "Tu as calculé l'aire du disque. On demande la longueur du cercle : deux fois pi fois le rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r))/10;d}}",
+							"label": "Doublé deux fois",
+							"message": "Tu as doublé une fois de trop. La longueur est égale à pi fois le diamètre, ou à deux fois pi fois le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un grand cercle a le même rayon que la sphère.",
+					"La longueur d'un cercle est égale à deux fois pi fois son rayon.",
+					"$$2\\times\\pi\\times {{r}}\\approx {{eval:round(10*(2*\\pi*r))/10;d}}$$",
+					"La longueur d'un grand cercle est d'environ ${{eval:round(10*(2*\\pi*r))/10;d}}~\\unit{cm}$ au dixième près."
+				]
+			},
+			"hint": "Un grand cercle a le même rayon que la sphère. Comment calcule-t-on la longueur d'un cercle ?"
+		},
+		{
+			"statement": "Un globe terrestre est une sphère de rayon ${{eval:r;d}}~\\unit{cm}$ exactement.\n\nCalcule la longueur d'un grand cercle de cette sphère, arrondie au dixième.\n\nLongueur $\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..60"
+				},
+				{
+					"name": "r",
+					"expression": "eval:n/4"
+				}
+			],
+			"conditions": [
+				"abs(10*(2*\\pi*r)-round(10*(2*\\pi*r))) < 0.4",
+				"mod(round(10*(2*\\pi*r)),10) != 0",
+				"abs(10*(2*\\pi*r)-round(10*(2*\\pi*r))) > 0.001",
+				"abs((2*\\pi*r)-(\\pi*r)) > 0.11",
+				"abs((2*\\pi*r)-(\\pi*r^2)) > 0.11",
+				"abs((2*\\pi*r)-(4*\\pi*r)) > 0.11",
+				"abs((\\pi*r)-(\\pi*r^2)) > 0.11",
+				"abs((\\pi*r)-(4*\\pi*r)) > 0.11",
+				"abs((\\pi*r^2)-(4*\\pi*r)) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(2*\\pi*r))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(\\pi*r))/10;d}}",
+							"label": "Demi-cercle",
+							"message": "C'est la longueur d'un demi-cercle. La longueur d'un cercle est égale à pi fois son diamètre."
+						},
+						{
+							"answer": "{{eval:round(10*(\\pi*r^2))/10;d}}",
+							"label": "Aire du disque",
+							"message": "Tu as calculé l'aire du disque. On demande la longueur du cercle : deux fois pi fois le rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r))/10;d}}",
+							"label": "Doublé deux fois",
+							"message": "Tu as doublé une fois de trop. La longueur est égale à pi fois le diamètre, ou à deux fois pi fois le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un grand cercle a le même rayon que la sphère.",
+					"La longueur d'un cercle est égale à deux fois pi fois son rayon.",
+					"$$2\\times\\pi\\times {{eval:r;d}}\\approx {{eval:round(10*(2*\\pi*r))/10;d}}$$",
+					"La longueur d'un grand cercle est d'environ ${{eval:round(10*(2*\\pi*r))/10;d}}~\\unit{cm}$ au dixième près."
+				]
+			},
+			"hint": "Un grand cercle a le même rayon que la sphère. Comment calcule-t-on la longueur d'un cercle ?"
+		},
+		{
+			"statement": "La coque d'un planétarium est une sphère de rayon ${{r}}~\\unit{m}$ exactement.\n\nCalcule la longueur d'un grand cercle de cette sphère, arrondie au dixième.\n\nLongueur $\\approx ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [
+				"abs(10*(2*\\pi*r)-round(10*(2*\\pi*r))) < 0.4",
+				"mod(round(10*(2*\\pi*r)),10) != 0",
+				"abs(10*(2*\\pi*r)-round(10*(2*\\pi*r))) > 0.001",
+				"abs((2*\\pi*r)-(\\pi*r)) > 0.11",
+				"abs((2*\\pi*r)-(\\pi*r^2)) > 0.11",
+				"abs((2*\\pi*r)-(4*\\pi*r)) > 0.11",
+				"abs((\\pi*r)-(\\pi*r^2)) > 0.11",
+				"abs((\\pi*r)-(4*\\pi*r)) > 0.11",
+				"abs((\\pi*r^2)-(4*\\pi*r)) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(2*\\pi*r))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(\\pi*r))/10;d}}",
+							"label": "Demi-cercle",
+							"message": "C'est la longueur d'un demi-cercle. La longueur d'un cercle est égale à pi fois son diamètre."
+						},
+						{
+							"answer": "{{eval:round(10*(\\pi*r^2))/10;d}}",
+							"label": "Aire du disque",
+							"message": "Tu as calculé l'aire du disque. On demande la longueur du cercle : deux fois pi fois le rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r))/10;d}}",
+							"label": "Doublé deux fois",
+							"message": "Tu as doublé une fois de trop. La longueur est égale à pi fois le diamètre, ou à deux fois pi fois le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un grand cercle a le même rayon que la sphère.",
+					"La longueur d'un cercle est égale à deux fois pi fois son rayon.",
+					"$$2\\times\\pi\\times {{r}}\\approx {{eval:round(10*(2*\\pi*r))/10;d}}$$",
+					"La longueur d'un grand cercle est d'environ ${{eval:round(10*(2*\\pi*r))/10;d}}~\\unit{m}$ au dixième près."
+				]
+			},
+			"hint": "Un grand cercle a le même rayon que la sphère. Comment calcule-t-on la longueur d'un cercle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "10"
+			},
+			"answers": ["62.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-cercle",
+			"variationIndex": 0,
+			"variables": {
+				"r": "10"
+			},
+			"answers": ["31.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur d'un demi-cercle. La longueur d'un cercle est égale à pi fois son diamètre."
+			}
+		},
+		{
+			"description": "Aire du disque",
+			"variationIndex": 0,
+			"variables": {
+				"r": "10"
+			},
+			"answers": ["314.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire du disque. On demande la longueur du cercle : deux fois pi fois le rayon."
+			}
+		},
+		{
+			"description": "Doublé deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"r": "10"
+			},
+			"answers": ["125.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé une fois de trop. La longueur est égale à pi fois le diamètre, ou à deux fois pi fois le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "57",
+				"r": "14.25"
+			},
+			"answers": ["89.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-cercle",
+			"variationIndex": 1,
+			"variables": {
+				"n": "57",
+				"r": "14.25"
+			},
+			"answers": ["44.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur d'un demi-cercle. La longueur d'un cercle est égale à pi fois son diamètre."
+			}
+		},
+		{
+			"description": "Aire du disque",
+			"variationIndex": 1,
+			"variables": {
+				"n": "57",
+				"r": "14.25"
+			},
+			"answers": ["637.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire du disque. On demande la longueur du cercle : deux fois pi fois le rayon."
+			}
+		},
+		{
+			"description": "Doublé deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "57",
+				"r": "14.25"
+			},
+			"answers": ["179.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé une fois de trop. La longueur est égale à pi fois le diamètre, ou à deux fois pi fois le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "12"
+			},
+			"answers": ["75.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-cercle",
+			"variationIndex": 2,
+			"variables": {
+				"r": "12"
+			},
+			"answers": ["37.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur d'un demi-cercle. La longueur d'un cercle est égale à pi fois son diamètre."
+			}
+		},
+		{
+			"description": "Aire du disque",
+			"variationIndex": 2,
+			"variables": {
+				"r": "12"
+			},
+			"answers": ["452.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire du disque. On demande la longueur du cercle : deux fois pi fois le rayon."
+			}
+		},
+		{
+			"description": "Doublé deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"r": "12"
+			},
+			"answers": ["150.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé une fois de trop. La longueur est égale à pi fois le diamètre, ou à deux fois pi fois le rayon."
+			}
+		}
+	]
+}

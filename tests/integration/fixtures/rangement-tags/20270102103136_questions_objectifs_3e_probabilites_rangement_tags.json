@@ -1,0 +1,322 @@
+{
+	"migration": "supabase/migrations/20270102103136_questions_objectifs_3e_probabilites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "db205d95-93be-40fd-90d6-a3110a68910e",
+			"title": "Calculer la probabilité de « A ou B » : cas 1",
+			"fichier": "3e-objectifs-probabilites-et-ou/O1a-probabilites-donnees.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "294eefd7-b1db-423a-98bf-235d8de65a1e",
+			"title": "Calculer la probabilité de « A ou B » : cas 2",
+			"fichier": "3e-objectifs-probabilites-et-ou/O1b-incompatibles.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "7ceb9c13-6d6a-4e6c-a21b-5abf53660e3d",
+			"title": "Calculer la probabilité de « A ou B » : cas 3",
+			"fichier": "3e-objectifs-probabilites-et-ou/O1c-situation.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "62a0c6df-df20-45f6-8d32-0fef9c3528a2",
+			"title": "Retrouver la probabilité de « A et B » ou de A : cas 1",
+			"fichier": "3e-objectifs-probabilites-et-ou/O2a-a-et-b.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "103d3278-7cab-41b3-bfed-5e5ac46cd7f1",
+			"title": "Retrouver la probabilité de « A et B » ou de A : cas 2",
+			"fichier": "3e-objectifs-probabilites-et-ou/O2b-a-seul.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "3994a028-e0e7-4272-b0f6-3e3de985a58d",
+			"title": "Retrouver la probabilité de « A et B » ou de A : cas 3",
+			"fichier": "3e-objectifs-probabilites-et-ou/O2c-situation.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "aa8b9272-0d61-4270-bce5-535141d44ff5",
+			"title": "Calculer la probabilité de « A ou B, mais pas les deux » : cas 1",
+			"fichier": "3e-objectifs-probabilites-et-ou/O3a-probabilites-donnees.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "ee522cd0-78dd-4c78-8fe4-908d72694e56",
+			"title": "Calculer la probabilité de « A ou B, mais pas les deux » : cas 2",
+			"fichier": "3e-objectifs-probabilites-et-ou/O3b-issues-a-compter.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "fb33fa8f-bd3a-4aa4-b0f2-80d35870e73a",
+			"title": "Compter les issues de « A et B » ou de « A ou B » : cas 1",
+			"fichier": "3e-objectifs-probabilites-et-ou/O4a-et.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "77cd6f55-60d8-4acb-a52c-f90a8fdbc1f0",
+			"title": "Compter les issues de « A et B » ou de « A ou B » : cas 2",
+			"fichier": "3e-objectifs-probabilites-et-ou/O4b-ou.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "e93d275f-731d-45d5-affd-caf231312562",
+			"title": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 1",
+			"fichier": "3e-objectifs-probabilites-et-ou/O5a-et.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "3bb2ea06-1d1b-48ce-a465-57e2d8abce24",
+			"title": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 2",
+			"fichier": "3e-objectifs-probabilites-et-ou/O5b-ou.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "95df1779-43be-447f-ae5c-fa3219557281",
+			"title": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 3",
+			"fichier": "3e-objectifs-probabilites-et-ou/O5c-case-cachee.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "53351ea1-f9ab-4a7d-92c5-0cedea1469f4",
+			"title": "Trouver le nombre d'issues de deux épreuves : cas 1",
+			"fichier": "3e-objectifs-probabilites-deux-epreuves/O6a-deux-objets.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "407e0580-c129-4030-bb7f-8b4d2f7e989c",
+			"title": "Trouver le nombre d'issues de deux épreuves : cas 2",
+			"fichier": "3e-objectifs-probabilites-deux-epreuves/O6b-deux-fois-le-meme.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "ef9226a1-eeca-4a30-88e8-d6d83626c60c",
+			"title": "Calculer une probabilité avec deux épreuves : cas 1",
+			"fichier": "3e-objectifs-probabilites-deux-epreuves/O7a-deux-des.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "62b4acfd-055a-4158-83b8-f4f3de1e866c",
+			"title": "Calculer une probabilité avec deux épreuves : cas 2",
+			"fichier": "3e-objectifs-probabilites-deux-epreuves/O7b-arbre.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "62fd9f3c-7edf-4196-8081-cbb45cd70ef9",
+			"title": "Calculer une probabilité avec deux épreuves : cas 3",
+			"fichier": "3e-objectifs-probabilites-deux-epreuves/O7c-urne.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "8444c314-0d6e-47a1-8bd2-42b9b8bfd4ce",
+			"title": "Calculer la probabilité d'obtenir « au moins un » en deux épreuves : cas 1",
+			"fichier": "3e-objectifs-probabilites-deux-epreuves/O8a-des-et-pieces.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "c4bf02c4-54e6-4ab5-831b-9014450e8540",
+			"title": "Calculer la probabilité d'obtenir « au moins un » en deux épreuves : cas 2",
+			"fichier": "3e-objectifs-probabilites-deux-epreuves/O8b-avec-remise.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "56db4bf2-2883-4949-a5ec-d3f3d47679f5",
+			"title": "Dire si deux épreuves sont indépendantes : cas 1",
+			"fichier": "3e-objectifs-probabilites-deux-epreuves/O9a-avec-ou-sans-remise.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-034"]
+		},
+		{
+			"id": "008aca64-4879-43c8-bfde-b4674a65dee7",
+			"title": "Dire si deux épreuves sont indépendantes : cas 2",
+			"fichier": "3e-objectifs-probabilites-deux-epreuves/O9b-apres-une-serie.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-034"]
+		},
+		{
+			"id": "1b358dd1-285c-4097-b798-86aff2461e23",
+			"title": "Dire si des résultats observés font douter d'une probabilité : cas 1",
+			"fichier": "3e-objectifs-probabilites-frequences/O13a-conclure.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-035"]
+		},
+		{
+			"id": "56c9df08-1117-4f4e-a4a8-8c15990f7b90",
+			"title": "Dire si des résultats observés font douter d'une probabilité : cas 2",
+			"fichier": "3e-objectifs-probabilites-frequences/O13b-lequel-est-suspect.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-035"]
+		},
+		{
+			"id": "426f71c6-d0ca-4532-9008-e75a24288a73",
+			"title": "Choisir le tirage au hasard qui simule une expérience : cas 1",
+			"fichier": "3e-objectifs-probabilites-programmes/O14a-une-epreuve.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-034"]
+		},
+		{
+			"id": "f43ee362-eee6-48f3-9e7f-95b95bfc8f33",
+			"title": "Choisir le tirage au hasard qui simule une expérience : cas 2",
+			"fichier": "3e-objectifs-probabilites-programmes/O14b-deux-epreuves.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-034"]
+		},
+		{
+			"id": "2c0a66e4-612a-4cac-a631-89f2aceac60d",
+			"title": "Scratch : trouver l'expérience simulée par un programme, cas 1",
+			"fichier": "3e-objectifs-probabilites-programmes/O15a-un-tirage.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "317ccfe9-12b9-40f6-b7cb-7f6e88e52ba5",
+			"title": "Scratch : trouver l'expérience simulée par un programme, cas 2",
+			"fichier": "3e-objectifs-probabilites-programmes/O15b-deux-tirages.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "5731dfb0-be18-430f-bf13-7383dcaac704",
+			"title": "Scratch : compléter un programme de simulation, cas 1",
+			"fichier": "3e-objectifs-probabilites-programmes/O16a-un-tirage.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "fd041190-ded1-461d-8035-4de1d5d9153d",
+			"title": "Scratch : compléter un programme de simulation, cas 2",
+			"fichier": "3e-objectifs-probabilites-programmes/O16b-deux-tirages.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "eff1ab2e-34a2-4619-91c5-9c5d2c350b49",
+			"title": "Scratch : trouver la probabilité dont s'approche une fréquence, cas 1",
+			"fichier": "3e-objectifs-probabilites-programmes/O17a-un-tirage.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "5c83ae5d-1604-4898-b22f-94e831f42c33",
+			"title": "Scratch : trouver la probabilité dont s'approche une fréquence, cas 2",
+			"fichier": "3e-objectifs-probabilites-programmes/O17b-deux-tirages.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "09f2ea9f-7b04-433d-b999-7fd64379bf87",
+			"title": "Écrire un programme qui simule une expérience aléatoire : cas 1",
+			"fichier": "3e-objectifs-probabilites-programmes/O18a-une-epreuve.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "5c71aa35-5718-4010-a8c0-957d3cf6475a",
+			"title": "Écrire un programme qui simule une expérience aléatoire : cas 2",
+			"fichier": "3e-objectifs-probabilites-programmes/O18b-deux-epreuves.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "daffc804-b786-4c77-b10e-ab65c2d8f73e",
+			"title": "Écrire un programme qui simule une expérience aléatoire : cas 3",
+			"fichier": "3e-objectifs-probabilites-programmes/O18c-compter.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

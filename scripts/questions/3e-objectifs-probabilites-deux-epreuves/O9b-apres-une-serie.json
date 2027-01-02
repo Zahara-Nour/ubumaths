@@ -1,0 +1,341 @@
+{
+	"id": "008aca64-4879-43c8-bfde-b4674a65dee7",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-034"
+	},
+	"title": "Dire si deux épreuves sont indépendantes : cas 2",
+	"description": "La probabilité au lancer suivant, après une série de résultats.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une pièce équilibrée vient de tomber ${{k}}$ fois de suite sur {{if:p==0|Pile|Face}}. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité d'obtenir {{if:p==0|Pile|Face}} au prochain lancer est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..8"
+				},
+				{
+					"name": "p",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/2",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/2^(k+1)}}",
+							"label": "Toute la série",
+							"message": "C'est la probabilité de toute la série, avant de commencer : ici, les premiers lancers sont déjà faits."
+						},
+						{
+							"answer": "0",
+							"label": "La pièce se rattrape",
+							"message": "La pièce n'a pas de mémoire : elle ne se rattrape pas."
+						},
+						{
+							"answer": "1",
+							"label": "La série continue",
+							"message": "La pièce n'a pas de mémoire : une série ne se poursuit pas toute seule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les lancers sont indépendants : la pièce ne se souvient pas des lancers passés.",
+					"Au prochain lancer, Pile et Face ont toujours la même chance : la probabilité est $\\dfrac{1}{2}$."
+				]
+			},
+			"hint": "La pièce ou le dé se souvient-il des lancers passés ?"
+		},
+		{
+			"statement": "On lance un dé équilibré à six faces. Le ${{m}}$ n'est pas sorti depuis ${{k}}$ lancers. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité d'obtenir ${{m}}$ au prochain lancer est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..6"
+				},
+				{
+					"name": "k",
+					"expression": "10..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/6",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Le dé se rattrape",
+							"message": "Le dé n'a pas de mémoire : ce nombre n'est pas obligé de sortir."
+						},
+						{
+							"answer": "0",
+							"label": "Il ne sort plus",
+							"message": "Le dé n'a pas de mémoire : ce nombre peut sortir comme les autres."
+						},
+						{
+							"answer": "1/2",
+							"label": "Sort ou ne sort pas",
+							"message": "Le dé a six faces de même chance, pas deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les lancers sont indépendants : le dé ne se souvient pas des lancers passés.",
+					"Au prochain lancer, les six faces ont toujours la même chance : la probabilité est $\\dfrac{1}{6}$."
+				]
+			},
+			"hint": "La pièce ou le dé se souvient-il des lancers passés ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard, on la remet, et on recommence. Les ${{k}}$ premières boules tirées étaient rouges. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité que la boule suivante soit rouge est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "5..9"
+				},
+				{
+					"name": "v",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": ["r != v", "(v*(n-k)) - (n*(r-k)) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(r-k)/(n-k)}}",
+							"label": "Sans remise",
+							"message": "Tu as enlevé les boules déjà tirées : elles ont été remises dans l'urne."
+						},
+						{
+							"answer": "{{eval:v/n}}",
+							"label": "Une verte",
+							"message": "C'est la probabilité de tirer une boule verte."
+						},
+						{
+							"answer": "0",
+							"label": "Les rouges se rattrapent",
+							"message": "Le hasard ne se rattrape pas : il y a toujours des boules rouges dans l'urne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque boule est remise : l'urne contient toujours ${{r}}$ rouges et ${{v}}$ vertes.",
+					"Les tirages passés ne changent rien.",
+					"La probabilité est $\\dfrac{ {{eval:r}} }{ {{eval:n}} }{{if:gcd(r,n)>1|={{eval:(r)/(n)}}|}}$."
+				]
+			},
+			"hint": "Que contient l'urne au moment du prochain tirage ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"p": "0"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toute la série",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"p": "0"
+			},
+			"answers": ["\\frac{1}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de toute la série, avant de commencer : ici, les premiers lancers sont déjà faits."
+			}
+		},
+		{
+			"description": "La pièce se rattrape",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"p": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pièce n'a pas de mémoire : elle ne se rattrape pas."
+			}
+		},
+		{
+			"description": "La série continue",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"p": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pièce n'a pas de mémoire : une série ne se poursuit pas toute seule."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"k": "20"
+			},
+			"answers": ["1/6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le dé se rattrape",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"k": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé n'a pas de mémoire : ce nombre n'est pas obligé de sortir."
+			}
+		},
+		{
+			"description": "Il ne sort plus",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"k": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé n'a pas de mémoire : ce nombre peut sortir comme les autres."
+			}
+		},
+		{
+			"description": "Sort ou ne sort pas",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"k": "20"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé a six faces de même chance, pas deux."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"v": "4",
+				"k": "3",
+				"n": "10"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"v": "4",
+				"k": "3",
+				"n": "10"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sans remise",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"v": "4",
+				"k": "3",
+				"n": "10"
+			},
+			"answers": ["\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé les boules déjà tirées : elles ont été remises dans l'urne."
+			}
+		},
+		{
+			"description": "Une verte",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"v": "4",
+				"k": "3",
+				"n": "10"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule verte."
+			}
+		},
+		{
+			"description": "Les rouges se rattrapent",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"v": "4",
+				"k": "3",
+				"n": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le hasard ne se rattrape pas : il y a toujours des boules rouges dans l'urne."
+			}
+		}
+	]
+}

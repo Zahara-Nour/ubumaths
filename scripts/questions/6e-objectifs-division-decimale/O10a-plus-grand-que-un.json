@@ -1,0 +1,131 @@
+{
+	"id": "5677c799-27aa-4ca2-b3c0-5370357f1744",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Diviser de tête un nombre décimal : cas 1",
+	"description": "Le quotient est plus grand que 1.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$${{eval:d*Q/10;d}}\\div{{d}}=?$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "Q",
+					"expression": "eval:10*a+b"
+				}
+			],
+			"conditions": ["d*b <= 9", "d*a >= 4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Q/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{Q}}",
+							"label": "Virgule oubliée",
+							"message": "Tu as oublié la virgule au quotient."
+						},
+						{
+							"answer": "{{eval:Q/100;d}}",
+							"label": "Virgule décalée",
+							"message": "Ta virgule est décalée d'un rang : vérifie en multipliant ton quotient par ${{d}}$."
+						},
+						{
+							"answer": "{{eval:a+d*b/10;d}}",
+							"label": "Partie décimale pas divisée",
+							"message": "Divise aussi les dixièmes par ${{d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage les unités, puis les dixièmes : ${{eval:d*a}}\\div{{d}}={{a}}$ unités, et ${{eval:d*b}}$ dixièmes partagés en ${{d}}$ donnent ${{b}}$ dixièmes.",
+					"${{eval:d*Q/10;d}}\\div{{d}}={{eval:Q/10;d}}$"
+				]
+			},
+			"hint": "Divise la partie entière, puis les dixièmes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "2",
+				"a": "8",
+				"b": "3",
+				"Q": "83"
+			},
+			"answers": ["8.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "2",
+				"a": "8",
+				"b": "3",
+				"Q": "83"
+			},
+			"answers": ["83"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule au quotient."
+			}
+		},
+		{
+			"description": "Virgule décalée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "2",
+				"a": "8",
+				"b": "3",
+				"Q": "83"
+			},
+			"answers": ["0.83"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta virgule est décalée d'un rang : vérifie en multipliant ton quotient par $2$."
+			}
+		},
+		{
+			"description": "Partie décimale pas divisée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "2",
+				"a": "8",
+				"b": "3",
+				"Q": "83"
+			},
+			"answers": ["8.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise aussi les dixièmes par $2$."
+			}
+		}
+	]
+}

@@ -1,0 +1,306 @@
+{
+	"id": "dbd9107b-4fe7-4ce0-bcbd-ebd601886abe",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > décomposition",
+		"point": "6-102"
+	},
+	"title": "Passer d'une unité de numération à une autre : cas 1",
+	"description": "Vers une unité plus petite.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{k}}~\\text{{{if:u==0|millièmes|{{if:u==1|centièmes|{{if:u==2|dixièmes|{{if:u==3|unités|{{if:u==4|dizaines|{{if:u==5|centaines|milliers}}}}}}}}}}}}}=?~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|{{if:w==3|unités|{{if:w==4|dizaines|centaines}}}}}}}}}}}$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "w",
+					"expression": "0..5"
+				}
+			],
+			"conditions": [
+				"(k*10^(u-w)) - (k*10^(u-w+1)) != 0",
+				"(k*10^(u-w)) - (k*10^(u-w-1)) != 0",
+				"(k*10^(u-w)) - (k/10^(u-w)) != 0",
+				"(k*10^(u-w+1)) - (k*10^(u-w-1)) != 0",
+				"(k*10^(u-w+1)) - (k/10^(u-w)) != 0",
+				"(k*10^(u-w-1)) - (k/10^(u-w)) != 0",
+				"u-w >= 1",
+				"u-w <= 3",
+				"mod(k,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*10^(u-w);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*10^(u-w+1);d}}",
+							"label": "Un zéro de trop",
+							"message": "Compte les rangs qui séparent les deux unités : tu as un zéro de trop."
+						},
+						{
+							"answer": "{{eval:k*10^(u-w-1);d}}",
+							"label": "Un zéro de moins",
+							"message": "Compte les rangs qui séparent les deux unités : tu as un zéro de moins."
+						},
+						{
+							"answer": "{{eval:k/10^(u-w);d}}",
+							"label": "Division",
+							"message": "Une grande unité en contient plusieurs petites : le nombre doit grandir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1$ {{if:u==0|millième|{{if:u==1|centième|{{if:u==2|dixième|{{if:u==3|unité|{{if:u==4|dizaine|{{if:u==5|centaine|millier}}}}}}}}}}}}, c'est ${{eval:10^(u-w)}}$ {{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|{{if:w==3|unités|{{if:w==4|dizaines|centaines}}}}}}}}}}.",
+					"${{k}}\\times{{eval:10^(u-w)}}={{eval:k*10^(u-w)}}$."
+				]
+			},
+			"hint": "Écris les rangs dans l'ordre et compte combien de rangs séparent les deux unités. D'un rang au suivant, le nombre change de dix fois."
+		},
+		{
+			"statement": "$${{k}}~\\text{{{if:u==0|millièmes|{{if:u==1|centièmes|{{if:u==2|dixièmes|{{if:u==3|unités|{{if:u==4|dizaines|{{if:u==5|centaines|milliers}}}}}}}}}}}}}=?~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|{{if:w==3|unités|{{if:w==4|dizaines|centaines}}}}}}}}}}}$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "11..99"
+				},
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "w",
+					"expression": "0..5"
+				}
+			],
+			"conditions": [
+				"(k*10^(u-w)) - (k*10^(u-w+1)) != 0",
+				"(k*10^(u-w)) - (k*10^(u-w-1)) != 0",
+				"(k*10^(u-w)) - (k/10^(u-w)) != 0",
+				"(k*10^(u-w+1)) - (k*10^(u-w-1)) != 0",
+				"(k*10^(u-w+1)) - (k/10^(u-w)) != 0",
+				"(k*10^(u-w-1)) - (k/10^(u-w)) != 0",
+				"u-w >= 1",
+				"u-w <= 3",
+				"mod(k,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*10^(u-w);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*10^(u-w+1);d}}",
+							"label": "Un zéro de trop",
+							"message": "Compte les rangs qui séparent les deux unités : tu as un zéro de trop."
+						},
+						{
+							"answer": "{{eval:k*10^(u-w-1);d}}",
+							"label": "Un zéro de moins",
+							"message": "Compte les rangs qui séparent les deux unités : tu as un zéro de moins."
+						},
+						{
+							"answer": "{{eval:k/10^(u-w);d}}",
+							"label": "Division",
+							"message": "Une grande unité en contient plusieurs petites : le nombre doit grandir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1$ {{if:u==0|millième|{{if:u==1|centième|{{if:u==2|dixième|{{if:u==3|unité|{{if:u==4|dizaine|{{if:u==5|centaine|millier}}}}}}}}}}}}, c'est ${{eval:10^(u-w)}}$ {{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|{{if:w==3|unités|{{if:w==4|dizaines|centaines}}}}}}}}}}.",
+					"${{k}}\\times{{eval:10^(u-w)}}={{eval:k*10^(u-w)}}$."
+				]
+			},
+			"hint": "Écris les rangs dans l'ordre et compte combien de rangs séparent les deux unités. D'un rang au suivant, le nombre change de dix fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"w": "2"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"w": "2"
+			},
+			"answers": ["3000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu as un zéro de trop."
+			}
+		},
+		{
+			"description": "Un zéro de moins",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"w": "2"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu as un zéro de moins."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"w": "2"
+			},
+			"answers": ["0.03"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une grande unité en contient plusieurs petites : le nombre doit grandir."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"u": "5",
+				"w": "4"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"u": "5",
+				"w": "4"
+			},
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu as un zéro de trop."
+			}
+		},
+		{
+			"description": "Un zéro de moins",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"u": "5",
+				"w": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu as un zéro de moins."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"u": "5",
+				"w": "4"
+			},
+			"answers": ["0.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une grande unité en contient plusieurs petites : le nombre doit grandir."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "24",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["2400"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 1,
+			"variables": {
+				"k": "24",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["24000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu as un zéro de trop."
+			}
+		},
+		{
+			"description": "Un zéro de moins",
+			"variationIndex": 1,
+			"variables": {
+				"k": "24",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les rangs qui séparent les deux unités : tu as un zéro de moins."
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 1,
+			"variables": {
+				"k": "24",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["0.24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une grande unité en contient plusieurs petites : le nombre doit grandir."
+			}
+		}
+	]
+}

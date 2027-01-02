@@ -1,0 +1,246 @@
+{
+	"id": "047dafff-883f-4b1a-b5f6-9f150bc1313f",
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Calculer le rayon de la section d'une boule : cas 1",
+	"description": "Le rayon de la boule est donné, le résultat est entier.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une boule de centre $O$ a pour rayon ${{R}}~\\unit{cm}$. Un plan la coupe à ${{d}}~\\unit{cm}$ du point $O$.\n\n```solide\nforme: boule {{R}}\nsommets: O\nsection: {{d}}\n```\n\nCalcule le rayon de la section.\n\nRayon $= ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "5|10|13|15|17|20"
+				},
+				{
+					"name": "d",
+					"expression": "3|4|5|6|8|9|12|15|16"
+				},
+				{
+					"name": "c",
+					"expression": "eval:round(sqrt(abs(R^2-d^2)))"
+				}
+			],
+			"conditions": [
+				"d < R",
+				"abs(sqrt(abs(R^2-d^2))-round(sqrt(abs(R^2-d^2)))) < 0.0001",
+				"abs((c)-(R-d)) > 0.04",
+				"abs((c)-(R^2-d^2)) > 0.04",
+				"abs((c)-(round(10*sqrt(R^2+d^2))/10)) > 0.04",
+				"abs((R-d)-(R^2-d^2)) > 0.04",
+				"abs((R-d)-(round(10*sqrt(R^2+d^2))/10)) > 0.04",
+				"abs((R^2-d^2)-(round(10*sqrt(R^2+d^2))/10)) > 0.04"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R-d;d}}",
+							"label": "Longueurs soustraites",
+							"message": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+						},
+						{
+							"answer": "{{eval:R^2-d^2;d}}",
+							"label": "Racine carrée oubliée",
+							"message": "C'est le carré de la longueur cherchée. Il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:round(10*sqrt(R^2+d^2))/10;d}}",
+							"label": "Carrés ajoutés",
+							"message": "Le rayon de la boule est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $H$ le centre de la section et $M$ un point de son bord. Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon de la boule.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Boule vue de profil : cercle de centre O, section de centre H, triangle OHM rectangle en H.\n---\nO = point(5, 3.3, etiquette=\"bas\")\nH = point(5, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, etiquette=\"bas-gauche\")\nM = point({{eval:round(100*(5+2.7*sqrt(({{R}})^2-({{d}})^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, etiquette=\"droite\")\nN = point({{eval:round(100*(5-2.7*sqrt(({{R}})^2-({{d}})^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, visible=faux)\ncercle(O, 2.7)\nsegment(N, M)\nsegment(O, H)\nsegment(O, M)\nangle(O, H, M, marque=\"carre\")\n```",
+					"$$HM^2=OM^2-OH^2={{R}}^2-{{d}}^2={{eval:R^2-d^2;d}}$$",
+					"$$HM=\\sqrt{{{eval:R^2-d^2;d}}}={{c}}$$",
+					"Le rayon de la section est de ${{c}}~\\unit{cm}$ exactement."
+				]
+			},
+			"hint": "Le centre de la boule, le centre de la section et un point de son bord forment un triangle rectangle. Lequel de ses côtés est un rayon de la boule ?"
+		},
+		{
+			"statement": "On coupe bien à plat une boule en mousse de centre $O$ et de rayon ${{R}}~\\unit{cm}$. La coupe passe à ${{d}}~\\unit{cm}$ du point $O$.\n\n```solide\nforme: boule {{R}}\nsommets: O\nsection: {{d}}\n```\n\nCalcule le rayon de la section.\n\nRayon $= ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "5|10|13|15|17|20"
+				},
+				{
+					"name": "d",
+					"expression": "3|4|5|6|8|9|12|15|16"
+				},
+				{
+					"name": "c",
+					"expression": "eval:round(sqrt(abs(R^2-d^2)))"
+				}
+			],
+			"conditions": [
+				"d < R",
+				"abs(sqrt(abs(R^2-d^2))-round(sqrt(abs(R^2-d^2)))) < 0.0001",
+				"abs((c)-(R-d)) > 0.04",
+				"abs((c)-(R^2-d^2)) > 0.04",
+				"abs((c)-(round(10*sqrt(R^2+d^2))/10)) > 0.04",
+				"abs((R-d)-(R^2-d^2)) > 0.04",
+				"abs((R-d)-(round(10*sqrt(R^2+d^2))/10)) > 0.04",
+				"abs((R^2-d^2)-(round(10*sqrt(R^2+d^2))/10)) > 0.04"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R-d;d}}",
+							"label": "Longueurs soustraites",
+							"message": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+						},
+						{
+							"answer": "{{eval:R^2-d^2;d}}",
+							"label": "Racine carrée oubliée",
+							"message": "C'est le carré de la longueur cherchée. Il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:round(10*sqrt(R^2+d^2))/10;d}}",
+							"label": "Carrés ajoutés",
+							"message": "Le rayon de la boule est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $H$ le centre de la section et $M$ un point de son bord. Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon de la boule.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Boule vue de profil : cercle de centre O, section de centre H, triangle OHM rectangle en H.\n---\nO = point(5, 3.3, etiquette=\"bas\")\nH = point(5, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, etiquette=\"bas-gauche\")\nM = point({{eval:round(100*(5+2.7*sqrt(({{R}})^2-({{d}})^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, etiquette=\"droite\")\nN = point({{eval:round(100*(5-2.7*sqrt(({{R}})^2-({{d}})^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, visible=faux)\ncercle(O, 2.7)\nsegment(N, M)\nsegment(O, H)\nsegment(O, M)\nangle(O, H, M, marque=\"carre\")\n```",
+					"$$HM^2=OM^2-OH^2={{R}}^2-{{d}}^2={{eval:R^2-d^2;d}}$$",
+					"$$HM=\\sqrt{{{eval:R^2-d^2;d}}}={{c}}$$",
+					"Le rayon de la section est de ${{c}}~\\unit{cm}$ exactement."
+				]
+			},
+			"hint": "Le centre de la boule, le centre de la section et un point de son bord forment un triangle rectangle. Lequel de ses côtés est un rayon de la boule ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 0,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur cherchée. Il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Carrés ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8"
+			},
+			"answers": ["22.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rayon de la boule est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur cherchée. Il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Carrés ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"R": "17",
+				"d": "15",
+				"c": "8"
+			},
+			"answers": ["22.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rayon de la boule est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+			}
+		}
+	]
+}

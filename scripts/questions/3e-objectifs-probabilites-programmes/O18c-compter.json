@@ -1,0 +1,199 @@
+{
+	"id": "daffc804-b786-4c77-b10e-ab65c2d8f73e",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Écrire un programme qui simule une expérience aléatoire : cas 3",
+	"description": "Compter combien de fois un évènement se réalise, le nombre d'essais étant choisi.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 240,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Écris un programme qui simule plusieurs lancers d'un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$, et qui affiche combien de fois le ${{k}}$ est sorti. Le nombre choisi est le nombre de lancers.\n\n```calcul\nniveau: 3e\nattendu: répéter nombre [ si nombre aléatoire entre 1 et {{n}} = {{k}} alors [ ajouter 1 à compteur ] ] ; afficher compteur\nessais: 1 ; 2\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				},
+				{
+					"name": "k",
+					"expression": "1..10"
+				}
+			],
+			"conditions": ["k <= n"],
+			"correction": {
+				"steps": [
+					"On crée une variable **compteur**, qui part de $0$",
+					"On répète **nombre** fois la même expérience",
+					"À chaque tour, si un nombre aléatoire entre $1$ et ${{n}}$ est égal à ${{k}}$, alors on ajoute $1$ à **compteur**",
+					"Après la répétition, on affiche **compteur**"
+				]
+			},
+			"hint": "Il faut une variable qui compte, et une répétition. Que fait-on à chaque tour ? Que fait-on une seule fois, à la fin ?"
+		},
+		{
+			"statement": "Une roue équilibrée a ${{n}}$ secteurs égaux, dont ${{g}}$ sont gagnants. Écris un programme qui simule plusieurs parties et qui affiche le nombre de parties gagnées. Le nombre choisi est le nombre de parties.\n\n```calcul\nniveau: 3e\nattendu: répéter nombre [ si nombre aléatoire entre 1 et {{n}} ≤ {{g}} alors [ ajouter 1 à compteur ] ] ; afficher compteur\nessais: 1 ; 2\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "g",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["g < n-1", "2*g != n"],
+			"correction": {
+				"steps": [
+					"On crée une variable **compteur**, qui part de $0$",
+					"On répète **nombre** fois la même expérience",
+					"À chaque tour, si un nombre aléatoire entre $1$ et ${{n}}$ est inférieur ou égal à ${{g}}$, alors on ajoute $1$ à **compteur**",
+					"Après la répétition, on affiche **compteur**"
+				]
+			},
+			"hint": "Il faut une variable qui compte, et une répétition. Que fait-on à chaque tour ? Que fait-on une seule fois, à la fin ?"
+		},
+		{
+			"statement": "Écris un programme qui simule plusieurs lancers de **deux** dés équilibrés à six faces et qui affiche combien de fois la somme des deux dés est égale à ${{s}}$. Le nombre choisi est le nombre de lancers.\n\n```calcul\nniveau: 3e\nattendu: répéter nombre [ si nombre aléatoire entre 1 et 6 + nombre aléatoire entre 1 et 6 = {{s}} alors [ ajouter 1 à compteur ] ] ; afficher compteur\nessais: 1 ; 2\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "4..10"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On crée une variable **compteur**, qui part de $0$",
+					"On répète **nombre** fois la même expérience",
+					"À chaque tour, si la somme de deux nombres aléatoires entre $1$ et $6$ est égale à ${{s}}$, alors on ajoute $1$ à **compteur**",
+					"Après la répétition, on affiche **compteur**"
+				]
+			},
+			"hint": "Il faut une variable qui compte, et une répétition. Que fait-on à chaque tour ? Que fait-on une seule fois, à la fin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "référence",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "6"
+			},
+			"answers": [
+				"répéter nombre [ si nombre aléatoire entre 1 et 6 = 6 alors [ ajouter 1 à compteur ] ] ; afficher compteur"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "compteur mis à 0 d'abord",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "6"
+			},
+			"answers": [
+				"mettre c à 0 ; répéter nombre [ si nombre aléatoire entre 1 et 6 = 6 alors [ ajouter 1 à c ] ] ; afficher c"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "affiché à chaque tour",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "6"
+			},
+			"answers": [
+				"répéter nombre [ si nombre aléatoire entre 1 et 6 = 6 alors [ ajouter 1 à compteur ] ; afficher compteur ]"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "tiré une seule fois",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "6"
+			},
+			"answers": [
+				"mettre x à nombre aléatoire entre 1 et 6 ; répéter nombre [ si x = 6 alors [ ajouter 1 à compteur ] ] ; afficher compteur"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "référence",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": [
+				"répéter nombre [ si nombre aléatoire entre 1 et 8 ≤ 3 alors [ ajouter 1 à compteur ] ] ; afficher compteur"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "un seul gagnant",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": [
+				"répéter nombre [ si nombre aléatoire entre 1 et 8 = 3 alors [ ajouter 1 à compteur ] ] ; afficher compteur"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "référence",
+			"variationIndex": 2,
+			"variables": {
+				"s": "7"
+			},
+			"answers": [
+				"répéter nombre [ si nombre aléatoire entre 1 et 6 + nombre aléatoire entre 1 et 6 = 7 alors [ ajouter 1 à compteur ] ] ; afficher compteur"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "un seul tirage",
+			"variationIndex": 2,
+			"variables": {
+				"s": "7"
+			},
+			"answers": [
+				"répéter nombre [ si nombre aléatoire entre 2 et 12 = 7 alors [ ajouter 1 à compteur ] ] ; afficher compteur"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,400 @@
+{
+	"id": "82a6df4e-5d24-4e6b-a069-3942c7988606",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > décomposition",
+		"point": "6-101"
+	},
+	"title": "Écrire en chiffres un nombre décimal donné en lettres : cas 1",
+	"description": "Unités et centièmes ou millièmes, avec un rang vide.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "En chiffres, « {{if:u==7|sept|{{if:u==12|douze|{{if:u==15|quinze|{{if:u==24|vingt-quatre|{{if:u==36|trente-six|{{if:u==48|quarante-huit|{{if:u==75|soixante-quinze|quatre-vingt-douze}}}}}}}}}}}}}} unités et {{if:b==2|deux|{{if:b==3|trois|{{if:b==4|quatre|{{if:b==5|cinq|{{if:b==6|six|{{if:b==7|sept|{{if:b==8|huit|neuf}}}}}}}}}}}}}} {{if:l==0|millièmes|centièmes}} » s'écrit $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "7|12|15|24|36|48|75|92"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "l",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [
+				"(u+b/10^(3-l)) - (u+b/10) != 0",
+				"(u+b/10^(3-l)) - (u+b/10^(2+l)) != 0",
+				"(u+b/10^(3-l)) - (10*u+b) != 0",
+				"(u+b/10) - (u+b/10^(2+l)) != 0",
+				"(u+b/10) - (10*u+b) != 0",
+				"(u+b/10^(2+l)) - (10*u+b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+b/10^(3-l);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+b/10;d}}",
+							"label": "Rang vide oublié",
+							"message": "Ce chiffre ne compte pas des dixièmes : écris un zéro dans chaque rang vide."
+						},
+						{
+							"answer": "{{eval:u+b/10^(2+l);d}}",
+							"label": "Centièmes et millièmes confondus",
+							"message": "Tu as confondu les centièmes et les millièmes : compte les rangs après la virgule."
+						},
+						{
+							"answer": "{{eval:10*u+b;d}}",
+							"label": "Virgule oubliée",
+							"message": "Il manque la virgule : elle sépare les unités des dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La partie entière est ${{u}}$. Le dernier chiffre doit arriver au rang des {{if:l==0|millièmes|centièmes}}.",
+					"Le nombre s'écrit ${{eval:u+b/10^(3-l);d}}$."
+				]
+			},
+			"hint": "Écris d'abord la partie entière. Demande-toi ensuite à quel rang, après la virgule, doit arriver le dernier chiffre."
+		},
+		{
+			"statement": "En chiffres, « {{if:u==7|sept|{{if:u==12|douze|{{if:u==15|quinze|{{if:u==24|vingt-quatre|{{if:u==36|trente-six|{{if:u==48|quarante-huit|{{if:u==75|soixante-quinze|quatre-vingt-douze}}}}}}}}}}}}}} unités et {{if:b==13|treize|{{if:b==25|vingt-cinq|{{if:b==34|trente-quatre|{{if:b==47|quarante-sept|{{if:b==62|soixante-deux|{{if:b==78|soixante-dix-huit|quatre-vingt-seize}}}}}}}}}}}} millièmes » s'écrit $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "7|12|15|24|36|48|75|92"
+				},
+				{
+					"name": "b",
+					"expression": "13|25|34|47|62|78|96"
+				}
+			],
+			"conditions": [
+				"(u+b/1000) - (u+b/100) != 0",
+				"(u+b/1000) - (u+b/10000) != 0",
+				"(u+b/1000) - (100*u+b) != 0",
+				"(u+b/100) - (u+b/10000) != 0",
+				"(u+b/100) - (100*u+b) != 0",
+				"(u+b/10000) - (100*u+b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+b/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+b/100;d}}",
+							"label": "Rang vide oublié",
+							"message": "Ces deux chiffres s'arrêtent aux centièmes : il manque un zéro au rang des dixièmes."
+						},
+						{
+							"answer": "{{eval:u+b/10000;d}}",
+							"label": "Un zéro de trop",
+							"message": "Il y a un zéro de trop : le dernier chiffre est au rang des millièmes."
+						},
+						{
+							"answer": "{{eval:100*u+b;d}}",
+							"label": "Virgule oubliée",
+							"message": "Il manque la virgule : elle sépare les unités des dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La partie entière est ${{u}}$. Le dernier chiffre doit arriver au rang des millièmes.",
+					"Il n'y a pas de dixième : on écrit $0$ à ce rang. Le nombre s'écrit ${{eval:u+b/1000;d}}$."
+				]
+			},
+			"hint": "Écris d'abord la partie entière. Demande-toi ensuite à quel rang, après la virgule, doit arriver le dernier chiffre."
+		},
+		{
+			"statement": "En chiffres, « {{if:u==104|cent-quatre|{{if:u==109|cent-neuf|{{if:u==206|deux-cent-six|{{if:u==308|trois-cent-huit|{{if:u==405|quatre-cent-cinq|six-cent-sept}}}}}}}}}} unités et {{if:b==2|deux|{{if:b==3|trois|{{if:b==4|quatre|{{if:b==5|cinq|{{if:b==6|six|{{if:b==7|sept|{{if:b==8|huit|neuf}}}}}}}}}}}}}} {{if:l==0|millièmes|centièmes}} » s'écrit $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "104|109|206|308|405|607"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "l",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [
+				"(u+b/10^(3-l)) - (u+b/10) != 0",
+				"(u+b/10^(3-l)) - (10*floor(u/100)+mod(u,10)+b/10^(3-l)) != 0",
+				"(u+b/10^(3-l)) - (u+b/10^(2+l)) != 0",
+				"(u+b/10) - (10*floor(u/100)+mod(u,10)+b/10^(3-l)) != 0",
+				"(u+b/10) - (u+b/10^(2+l)) != 0",
+				"(10*floor(u/100)+mod(u,10)+b/10^(3-l)) - (u+b/10^(2+l)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+b/10^(3-l);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+b/10;d}}",
+							"label": "Rang vide oublié",
+							"message": "Ce chiffre ne compte pas des dixièmes : écris un zéro dans chaque rang vide."
+						},
+						{
+							"answer": "{{eval:10*floor(u/100)+mod(u,10)+b/10^(3-l);d}}",
+							"label": "Zéro des dizaines oublié",
+							"message": "Il manque le zéro des dizaines dans la partie entière."
+						},
+						{
+							"answer": "{{eval:u+b/10^(2+l);d}}",
+							"label": "Centièmes et millièmes confondus",
+							"message": "Tu as confondu les centièmes et les millièmes : compte les rangs après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La partie entière est ${{u}}$ : il n'y a pas de dizaine. Le dernier chiffre doit arriver au rang des {{if:l==0|millièmes|centièmes}}.",
+					"Le nombre s'écrit ${{eval:u+b/10^(3-l);d}}$."
+				]
+			},
+			"hint": "Écris d'abord la partie entière. Demande-toi ensuite à quel rang, après la virgule, doit arriver le dernier chiffre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"b": "5",
+				"l": "1"
+			},
+			"answers": ["12.05"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang vide oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"b": "5",
+				"l": "1"
+			},
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce chiffre ne compte pas des dixièmes : écris un zéro dans chaque rang vide."
+			}
+		},
+		{
+			"description": "Centièmes et millièmes confondus",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"b": "5",
+				"l": "1"
+			},
+			"answers": ["12.005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu les centièmes et les millièmes : compte les rangs après la virgule."
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"b": "5",
+				"l": "1"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la virgule : elle sépare les unités des dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"b": "5",
+				"l": "0"
+			},
+			"answers": ["12.005"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang vide oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"b": "5",
+				"l": "0"
+			},
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce chiffre ne compte pas des dixièmes : écris un zéro dans chaque rang vide."
+			}
+		},
+		{
+			"description": "Centièmes et millièmes confondus",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"b": "5",
+				"l": "0"
+			},
+			"answers": ["12.05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu les centièmes et les millièmes : compte les rangs après la virgule."
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"b": "5",
+				"l": "0"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la virgule : elle sépare les unités des dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "24",
+				"b": "47"
+			},
+			"answers": ["24.047"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang vide oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "24",
+				"b": "47"
+			},
+			"answers": ["24.47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux chiffres s'arrêtent aux centièmes : il manque un zéro au rang des dixièmes."
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 1,
+			"variables": {
+				"u": "24",
+				"b": "47"
+			},
+			"answers": ["24.0047"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un zéro de trop : le dernier chiffre est au rang des millièmes."
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "24",
+				"b": "47"
+			},
+			"answers": ["2447"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la virgule : elle sépare les unités des dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "104",
+				"b": "9",
+				"l": "1"
+			},
+			"answers": ["104.09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang vide oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "104",
+				"b": "9",
+				"l": "1"
+			},
+			"answers": ["104.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce chiffre ne compte pas des dixièmes : écris un zéro dans chaque rang vide."
+			}
+		},
+		{
+			"description": "Zéro des dizaines oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "104",
+				"b": "9",
+				"l": "1"
+			},
+			"answers": ["14.09"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le zéro des dizaines dans la partie entière."
+			}
+		},
+		{
+			"description": "Centièmes et millièmes confondus",
+			"variationIndex": 2,
+			"variables": {
+				"u": "104",
+				"b": "9",
+				"l": "1"
+			},
+			"answers": ["104.009"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu les centièmes et les millièmes : compte les rangs après la virgule."
+			}
+		}
+	]
+}

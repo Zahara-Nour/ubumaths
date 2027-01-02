@@ -1,0 +1,268 @@
+{
+	"id": "b4a96839-bf8a-47bd-b9ba-eea45b7aff7d",
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "3-018"
+	},
+	"title": "Distinguer une sphère d'une boule : cas 1",
+	"description": "Des objets de la vie courante.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une bulle de savon est une pellicule très fine, avec de l'air à l'intérieur. La pellicule de savon a la forme suivante :\n\n```choix\nmelanger: non\n- une sphère\n- une boule\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Boule à tort",
+							"message": "La boule est pleine : elle contient la surface et tout l'intérieur. Ici, il n'y a que la surface."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pellicule est une surface : l'intérieur n'en fait pas partie. C'est une sphère."
+				]
+			},
+			"hint": "Demande-toi si l'intérieur compte : la sphère est seulement la surface, la boule est pleine."
+		},
+		{
+			"statement": "Une bille d'acier est remplie de métal jusqu'à son centre. Cette bille a la forme suivante :\n\n```choix\nmelanger: non\n- une sphère\n- une boule\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sphère à tort",
+							"message": "La sphère est seulement la surface. Ici, l'intérieur compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La bille est pleine : sa surface et son intérieur sont en acier. C'est une boule."
+				]
+			},
+			"hint": "Demande-toi si l'intérieur compte : la sphère est seulement la surface, la boule est pleine."
+		},
+		{
+			"statement": "Une balle de ping-pong est une coque très fine en plastique, vide à l'intérieur. Cette coque a la forme suivante :\n\n```choix\nmelanger: non\n- une sphère\n- une boule\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Boule à tort",
+							"message": "La boule est pleine : elle contient la surface et tout l'intérieur. Ici, il n'y a que la surface."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La coque est une surface très fine, sans l'intérieur. C'est une sphère."]
+			},
+			"hint": "Demande-toi si l'intérieur compte : la sphère est seulement la surface, la boule est pleine."
+		},
+		{
+			"statement": "On mange une orange bien ronde avec toute sa pulpe. L'orange entière a la forme suivante :\n\n```choix\nmelanger: non\n- une sphère\n- une boule\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sphère à tort",
+							"message": "La sphère est seulement la surface. Ici, l'intérieur compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'orange entière contient sa surface et tout ce qui est à l'intérieur. C'est une boule."
+				]
+			},
+			"hint": "Demande-toi si l'intérieur compte : la sphère est seulement la surface, la boule est pleine."
+		},
+		{
+			"statement": "Un ballon de baudruche bien rond est gonflé. La peau du ballon a la forme suivante :\n\n```choix\nmelanger: non\n- une sphère\n- une boule\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Boule à tort",
+							"message": "La boule est pleine : elle contient la surface et tout l'intérieur. Ici, il n'y a que la surface."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La peau du ballon est une surface : l'air à l'intérieur n'en fait pas partie. C'est une sphère."
+				]
+			},
+			"hint": "Demande-toi si l'intérieur compte : la sphère est seulement la surface, la boule est pleine."
+		},
+		{
+			"statement": "Un glacier sert de la glace bien tassée avec une cuillère ronde. La portion de glace a la forme suivante :\n\n```choix\nmelanger: non\n- une sphère\n- une boule\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sphère à tort",
+							"message": "La sphère est seulement la surface. Ici, l'intérieur compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La portion est pleine de glace jusqu'au centre. C'est une boule."]
+			},
+			"hint": "Demande-toi si l'intérieur compte : la sphère est seulement la surface, la boule est pleine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boule à tort",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule est pleine : elle contient la surface et tout l'intérieur. Ici, il n'y a que la surface."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sphère à tort",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La sphère est seulement la surface. Ici, l'intérieur compte aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boule à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule est pleine : elle contient la surface et tout l'intérieur. Ici, il n'y a que la surface."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sphère à tort",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La sphère est seulement la surface. Ici, l'intérieur compte aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boule à tort",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule est pleine : elle contient la surface et tout l'intérieur. Ici, il n'y a que la surface."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sphère à tort",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La sphère est seulement la surface. Ici, l'intérieur compte aussi."
+			}
+		}
+	]
+}

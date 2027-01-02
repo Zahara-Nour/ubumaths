@@ -1,0 +1,267 @@
+{
+	"id": "6c18c93d-90ef-4c59-b328-19f4494762f3",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération",
+		"point": "6-104"
+	},
+	"title": "Cocher les nombres décimaux",
+	"description": "Entiers, écritures à virgule et fractions.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Parmi ces nombres, lesquels sont des nombres décimaux ?\n\n```choix\nplusieurs: oui\n- ${{n}}$\n- $\\frac{{{a}}}{100}$\n- $\\frac{7}{20}$\n- $\\frac{{{b}}}{3}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..99"
+				},
+				{
+					"name": "a",
+					"expression": "3|7|9|13|27"
+				},
+				{
+					"name": "b",
+					"expression": "1|2|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Tiers",
+							"message": "En posant la division, on ne s'arrête jamais : ce nombre n'a pas d'écriture décimale exacte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre décimal peut s'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple. Un nombre entier le peut aussi : c'est un nombre décimal.",
+					"$\\frac{7}{20}=\\frac{35}{100}$ : c'est un nombre décimal.",
+					"Le nombre $\\frac{{{b}}}{3}$ n'est pas un nombre décimal : la division ne s'arrête jamais."
+				]
+			},
+			"hint": "Peut-on l'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple ? Un nombre entier le peut aussi."
+		},
+		{
+			"statement": "Parmi ces nombres, lesquels sont des nombres décimaux ?\n\n```choix\nplusieurs: oui\n- ${{u}}{,}0{{c}}$\n- $\\frac{{{a}}}{4}$\n- $\\frac{{{b}}}{9}$\n- $\\frac{{{k}}}{7}$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "1|3|5|7"
+				},
+				{
+					"name": "b",
+					"expression": "1|2|4|5"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Neuvièmes",
+							"message": "En posant la division, on ne s'arrête jamais : ce nombre n'a pas d'écriture décimale exacte."
+						},
+						{
+							"answer": "3",
+							"label": "Septièmes",
+							"message": "En posant la division, on ne s'arrête jamais : ce nombre n'a pas d'écriture décimale exacte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre décimal peut s'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple. Un nombre entier le peut aussi : c'est un nombre décimal.",
+					"$\\frac{{{a}}}{4}=\\frac{{{eval:25*a}}}{100}$ : c'est un nombre décimal.",
+					"Les divisions par $9$ et par $7$ ne s'arrêtent pas : les deux autres fractions ne sont pas des nombres décimaux."
+				]
+			},
+			"hint": "Peut-on l'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple ? Un nombre entier le peut aussi."
+		},
+		{
+			"statement": "Parmi ces nombres, lesquels sont des nombres décimaux ?\n\n```choix\nplusieurs: oui\n- ${{n}}$\n- $\\frac{{{a}}}{5}$\n- ${{u}}{,}{{c}}$\n- $\\frac{{{b}}}{6}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "100|250|400|1000"
+				},
+				{
+					"name": "a",
+					"expression": "1|2|3|4"
+				},
+				{
+					"name": "u",
+					"expression": "11..99"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1|5|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Sixièmes",
+							"message": "En posant la division, on ne s'arrête jamais : ce nombre n'a pas d'écriture décimale exacte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre décimal peut s'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple. Un nombre entier le peut aussi : c'est un nombre décimal.",
+					"$\\frac{{{a}}}{5}=\\frac{{{eval:2*a}}}{10}$ : c'est un nombre décimal.",
+					"Le nombre $\\frac{{{b}}}{6}$ n'est pas un nombre décimal : la division ne s'arrête jamais."
+				]
+			},
+			"hint": "Peut-on l'écrire comme une fraction de dénominateur $10$ ou $100$, par exemple ? Un nombre entier le peut aussi."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tiers",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En posant la division, on ne s'arrête jamais : ce nombre n'a pas d'écriture décimale exacte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"c": "7",
+				"a": "3",
+				"b": "2",
+				"k": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Neuvièmes",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"c": "7",
+				"a": "3",
+				"b": "2",
+				"k": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En posant la division, on ne s'arrête jamais : ce nombre n'a pas d'écriture décimale exacte."
+			}
+		},
+		{
+			"description": "Septièmes",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"c": "7",
+				"a": "3",
+				"b": "2",
+				"k": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En posant la division, on ne s'arrête jamais : ce nombre n'a pas d'écriture décimale exacte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "250",
+				"a": "3",
+				"u": "12",
+				"c": "5",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sixièmes",
+			"variationIndex": 2,
+			"variables": {
+				"n": "250",
+				"a": "3",
+				"u": "12",
+				"c": "5",
+				"b": "5"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En posant la division, on ne s'arrête jamais : ce nombre n'a pas d'écriture décimale exacte."
+			}
+		}
+	]
+}

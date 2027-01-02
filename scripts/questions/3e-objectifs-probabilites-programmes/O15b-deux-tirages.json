@@ -1,0 +1,282 @@
+{
+	"id": "317ccfe9-12b9-40f6-b7cb-7f6e88e52ba5",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Scratch : trouver l'expérience simulée par un programme, cas 2",
+	"description": "Deux tirages.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [a v] à (nombre aléatoire entre (1) et ({{n}}))\nmettre [b v] à (nombre aléatoire entre (1) et ({{n}}))\ndire ((a) + (b))\n```\n\nCe programme simule…\n\n```choix\n- le lancer de deux dés à ${{n}}$ faces, dont on ajoute les nombres\n- le lancer d'un dé à ${{eval:2*n}}$ faces\n- le lancer d'un dé à ${{n}}$ faces, dont on double le nombre\n- le lancer de ${{n}}$ dés, dont on ajoute les nombres\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Le programme fait deux tirages, pas un seul."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Les deux tirages sont différents : ils ne donnent pas toujours le même nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Compte les tirages au hasard : c'est le nombre de dés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme fait deux tirages entre $1$ et ${{n}}$ compris : ce sont deux dés à ${{n}}$ faces.",
+					"Il dit $a+b$, la somme des deux nombres."
+				]
+			},
+			"hint": "Combien de tirages au hasard y a-t-il ? Entre quels nombres ? Que dit le programme à la fin ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [a v] à (nombre aléatoire entre (1) et (2))\nmettre [b v] à (nombre aléatoire entre (1) et ({{n}}))\ndire (a) pendant (1) secondes\ndire (b) pendant (1) secondes\n```\n\nCe programme simule…\n\n```choix\n- le lancer d'une pièce, puis celui d'un dé à ${{n}}$ faces\n- le lancer de deux dés à ${{n}}$ faces\n- le lancer de deux pièces\n- le lancer d'un seul dé, à ${{eval:n+2}}$ faces\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Le premier tirage n'a que deux résultats possibles."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Le second tirage a plus de deux résultats possibles."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Le programme fait deux tirages et dit deux nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier tirage a deux résultats de même chance, comme une pièce.",
+					"Le second a ${{n}}$ résultats de même chance, comme un dé à ${{n}}$ faces."
+				]
+			},
+			"hint": "Combien de tirages au hasard y a-t-il ? Entre quels nombres ? Que dit le programme à la fin ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [a v] à (nombre aléatoire entre (1) et ({{n}}))\nmettre [b v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <(a) = (b)> alors\ndire [Gagné]\nsinon\ndire [Perdu]\nfin\n```\n\nCe programme simule le lancer de deux dés à ${{n}}$ faces. On gagne…\n\n```choix\n- si les deux dés donnent le même nombre\n- si la somme des deux dés est égale à $2$\n- si les deux dés donnent $1$\n- si les deux dés donnent des nombres différents\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La condition compare les deux dés : elle ne calcule pas leur somme."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "D'autres doubles conviennent aussi."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "C'est le contraire : regarde ce que dit le programme quand la condition est vraie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a$ et $b$ sont les nombres des deux dés.",
+					"La condition $a=b$ est vraie quand ils sont égaux : on gagne avec un double."
+				]
+			},
+			"hint": "Combien de tirages au hasard y a-t-il ? Entre quels nombres ? Que dit le programme à la fin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme fait deux tirages, pas un seul."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux tirages sont différents : ils ne donnent pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les tirages au hasard : c'est le nombre de dés."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier tirage n'a que deux résultats possibles."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second tirage a plus de deux résultats possibles."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme fait deux tirages et dit deux nombres."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition compare les deux dés : elle ne calcule pas leur somme."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "D'autres doubles conviennent aussi."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le contraire : regarde ce que dit le programme quand la condition est vraie."
+			}
+		}
+	]
+}

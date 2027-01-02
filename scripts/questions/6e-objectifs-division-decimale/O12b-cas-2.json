@@ -1,0 +1,150 @@
+{
+	"id": "6c49e418-0cf6-4e5d-a52a-211d648f9022",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Diviser un nombre décimal par un nombre entier : cas 2",
+	"description": "Un zéro au quotient.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pose et effectue la division. Continue après la virgule jusqu'à ce que le reste soit nul.\n\n```operation\ncalcul: {{eval:d*Q/100;d}} ÷ {{d}}\nquotient: décimal\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "Q",
+					"expression": "eval:100*a+c"
+				}
+			],
+			"conditions": ["d*c >= 10", "mod(d*Q,10) != 0"],
+			"correction": {
+				"steps": [
+					"${{d}}$ ne tient pas dans le chiffre des dixièmes : on écrit $0$ au quotient, puis on abaisse le chiffre des centièmes.",
+					"${{eval:d*Q/100;d}}\\div{{d}}={{eval:Q/100;d}}$",
+					"On vérifie : ${{d}}\\times{{eval:Q/100;d}}={{eval:d*Q/100;d}}$."
+				]
+			},
+			"hint": "Divise d'abord la partie entière ; place la virgule au quotient quand tu abaisses le chiffre des dixièmes.",
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+c/10;d}}",
+							"label": "Zéro oublié",
+							"message": "Il manque un zéro au quotient : quand ${{d}}$ ne tient pas dans le nombre, on écrit $0$ avant d'abaisser le chiffre suivant."
+						}
+					]
+				}
+			]
+		},
+		{
+			"statement": "Pose et effectue la division. Continue après la virgule jusqu'à ce que le reste soit nul.\n\n```operation\ncalcul: {{eval:d*Q/100;d}} ÷ {{d}}\nquotient: décimal\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "Q",
+					"expression": "23..98!m(10)"
+				}
+			],
+			"conditions": ["mod(d*Q,10) != 0", "d*Q >= 100"],
+			"correction": {
+				"steps": [
+					"${{d}}$ ne tient pas dans la partie entière : le quotient commence par $0$, puis la virgule.",
+					"${{eval:d*Q/100;d}}\\div{{d}}={{eval:Q/100;d}}$",
+					"On vérifie : ${{d}}\\times{{eval:Q/100;d}}={{eval:d*Q/100;d}}$."
+				]
+			},
+			"hint": "Combien de fois ${{d}}$ tient-il dans la partie entière ? Écris ce chiffre au quotient.",
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:Q/10;d}}",
+							"label": "Zéro des unités oublié",
+							"message": "Le quotient est plus petit que $1$. Il commence par un zéro."
+						}
+					]
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"a": "2",
+				"c": "9",
+				"Q": "209"
+			},
+			"answers": ["2.09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"a": "2",
+				"c": "9",
+				"Q": "209"
+			},
+			"answers": ["2.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un zéro au quotient : quand $9$ ne tient pas dans le nombre, on écrit $0$ avant d'abaisser le chiffre suivant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "9",
+				"Q": "96"
+			},
+			"answers": ["0.96"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro des unités oublié",
+			"variationIndex": 1,
+			"variables": {
+				"d": "9",
+				"Q": "96"
+			},
+			"answers": ["9.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est plus petit que $1$. Il commence par un zéro."
+			}
+		}
+	]
+}

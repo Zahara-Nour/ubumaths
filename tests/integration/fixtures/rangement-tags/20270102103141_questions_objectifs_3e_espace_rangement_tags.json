@@ -1,0 +1,340 @@
+{
+	"migration": "supabase/migrations/20270102103141_questions_objectifs_3e_espace_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "b4a96839-bf8a-47bd-b9ba-eea45b7aff7d",
+			"title": "Distinguer une sphère d'une boule : cas 1",
+			"fichier": "3-objectifs-espace-sphere/O1a-objets.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-018"]
+		},
+		{
+			"id": "ad3dd3be-7297-4444-b865-389dbf811f20",
+			"title": "Distinguer une sphère d'une boule : cas 2",
+			"fichier": "3-objectifs-espace-sphere/O1b-ensembles-de-points.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-018"]
+		},
+		{
+			"id": "d0ddc1d0-bb44-48b2-bea2-057b586caa71",
+			"title": "Situer un point par rapport à une sphère : cas 1",
+			"fichier": "3-objectifs-espace-sphere/O2a-rayon-donne.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-018"]
+		},
+		{
+			"id": "ed194951-55d2-4e32-9af2-e35fe809695a",
+			"title": "Situer un point par rapport à une sphère : cas 2",
+			"fichier": "3-objectifs-espace-sphere/O2b-diametre-donne.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-018"]
+		},
+		{
+			"id": "ac55f074-888e-4a1f-8a06-fc60fa1b75f0",
+			"title": "Reconnaître un rayon, un diamètre et un grand cercle : cas 1",
+			"fichier": "3-objectifs-espace-sphere/O3a-segment.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-019"]
+		},
+		{
+			"id": "2db9b7a3-7f7f-462d-9449-013fac00cc83",
+			"title": "Reconnaître un rayon, un diamètre et un grand cercle : cas 2",
+			"fichier": "3-objectifs-espace-sphere/O3b-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-019"]
+		},
+		{
+			"id": "39a7cc6f-f6eb-4f8d-8b47-ee3efa58080d",
+			"title": "Calculer la longueur d'un grand cercle : cas 1",
+			"fichier": "3-objectifs-espace-sphere/O4a-rayon-donne.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-019"]
+		},
+		{
+			"id": "fb111ab0-91e1-4928-b1e3-36e33b95a843",
+			"title": "Calculer la longueur d'un grand cercle : cas 2",
+			"fichier": "3-objectifs-espace-sphere/O4b-diametre-donne.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-019"]
+		},
+		{
+			"id": "f61d471f-f0cf-42a0-afc4-0407283c2db4",
+			"title": "Reconnaître la forme d'une section de pavé ou de cylindre : cas 1",
+			"fichier": "3-objectifs-espace-pave-cylindre/O5a-pave.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "9e533093-1b7b-4cc9-949e-89b9438bacbf",
+			"title": "Reconnaître la forme d'une section de pavé ou de cylindre : cas 2",
+			"fichier": "3-objectifs-espace-pave-cylindre/O5b-cylindre-perpendiculaire.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "e542797c-2f86-46a3-beb7-bac54d3c9fd6",
+			"title": "Reconnaître la forme d'une section de pavé ou de cylindre : cas 3",
+			"fichier": "3-objectifs-espace-pave-cylindre/O5c-cylindre-parallele.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "6ce993d9-ffc4-4de4-bdfb-3e183796d560",
+			"title": "Donner les dimensions d'une section de pavé ou de cylindre : cas 1",
+			"fichier": "3-objectifs-espace-pave-cylindre/O6a-pave.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "8a55942f-8bdb-48bd-b799-07463360e98a",
+			"title": "Donner les dimensions d'une section de pavé ou de cylindre : cas 2",
+			"fichier": "3-objectifs-espace-pave-cylindre/O6b-cylindre-perpendiculaire.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "5044fab1-693e-42b4-a9a1-0892c02c23cd",
+			"title": "Donner les dimensions d'une section de pavé ou de cylindre : cas 3",
+			"fichier": "3-objectifs-espace-pave-cylindre/O6c-cylindre-par-l-axe.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "e022ca5c-fdf3-468d-b683-26ff67227b94",
+			"title": "Calculer l'aire d'une section de pavé ou de cylindre : cas 1",
+			"fichier": "3-objectifs-espace-pave-cylindre/O7a-pave.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "fa92744d-5d74-44f8-a6a0-2fa752718ed1",
+			"title": "Calculer l'aire d'une section de pavé ou de cylindre : cas 2",
+			"fichier": "3-objectifs-espace-pave-cylindre/O7b-cylindre-perpendiculaire.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "ff6de5c9-9cd7-465f-83e1-da66eca9f6d4",
+			"title": "Calculer l'aire d'une section de pavé ou de cylindre : cas 3",
+			"fichier": "3-objectifs-espace-pave-cylindre/O7c-cylindre-par-l-axe.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "f122dc0b-03b3-4849-bfe1-5c7374bd1f7c",
+			"title": "Calculer la largeur d'une section parallèle à l'axe d'un cylindre : cas 1",
+			"fichier": "3-objectifs-espace-pave-cylindre/O8a-rayon-donne.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "ebf511d6-1875-4ff4-a983-0ee91bce244f",
+			"title": "Calculer la largeur d'une section parallèle à l'axe d'un cylindre : cas 2",
+			"fichier": "3-objectifs-espace-pave-cylindre/O8b-diametre-donne.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "047dafff-883f-4b1a-b5f6-9f150bc1313f",
+			"title": "Calculer le rayon de la section d'une boule : cas 1",
+			"fichier": "3-objectifs-espace-couper-boule/O10a-rayon-donne.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "2644cedc-5344-4204-9232-34d1fae34ecb",
+			"title": "Calculer le rayon de la section d'une boule : cas 2",
+			"fichier": "3-objectifs-espace-couper-boule/O10b-diametre-donne.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "739ceffb-1b92-45e8-b0c6-28dc7008d3ae",
+			"title": "Calculer la distance du centre d'une boule au plan de coupe : cas 1",
+			"fichier": "3-objectifs-espace-couper-boule/O11a-rayons-donnes.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "fd6a8c8c-43f1-4ef4-8337-a96668474bcb",
+			"title": "Calculer la distance du centre d'une boule au plan de coupe : cas 2",
+			"fichier": "3-objectifs-espace-couper-boule/O11b-diametre-de-la-section.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "f356d796-918a-444e-912c-61481f005eb9",
+			"title": "Résoudre un problème avec la section d'une boule : cas 1",
+			"fichier": "3-objectifs-espace-couper-boule/O12a-hauteur-d-eau.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "9feab091-9413-488e-8dbb-50eea4041267",
+			"title": "Résoudre un problème avec la section d'une boule : cas 2",
+			"fichier": "3-objectifs-espace-couper-boule/O12b-aire-d-une-tranche.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "2e019a12-6efb-469f-ac12-2a2449c7a770",
+			"title": "Résoudre un problème avec la section d'une boule : cas 3",
+			"fichier": "3-objectifs-espace-couper-boule/O12c-rayon-de-la-boule.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "3fea6e43-bf02-4746-844e-a571de3a7553",
+			"title": "Reconnaître la section d'une boule par un plan : cas 1",
+			"fichier": "3-objectifs-espace-couper-boule/O9a-section-disque.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "8774e224-8314-4be6-81ea-587e77447f12",
+			"title": "Reconnaître la section d'une boule par un plan : cas 2",
+			"fichier": "3-objectifs-espace-couper-boule/O9b-section-point-ou-vide.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "69554fb8-97ad-4797-8efa-14fa9c39c764",
+			"title": "Calculer le volume d'une boule : cas 1",
+			"fichier": "3-objectifs-espace-volume-boule/O13a-rayon-valeur-exacte.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "d739b3bd-f587-4390-b234-e479193061c0",
+			"title": "Calculer le volume d'une boule : cas 2",
+			"fichier": "3-objectifs-espace-volume-boule/O13b-diametre-arrondi.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "2e790fa0-0a0e-472a-b20f-4abde9fa30d7",
+			"title": "Calculer un volume avec une demi-boule : cas 1",
+			"fichier": "3-objectifs-espace-volume-boule/O14a-demi-boule.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "818f0065-018d-4f6f-8bec-f15d1137e28d",
+			"title": "Calculer un volume avec une demi-boule : cas 2",
+			"fichier": "3-objectifs-espace-volume-boule/O14b-solide-compose.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "79a2058b-6928-42f0-a0a2-d94e51541e68",
+			"title": "Calculer un volume de boule en litres : cas 1",
+			"fichier": "3-objectifs-espace-volume-boule/O15a-centimetres.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "b41de445-793b-4190-9027-cbad0067b62e",
+			"title": "Calculer un volume de boule en litres : cas 2",
+			"fichier": "3-objectifs-espace-volume-boule/O15b-metres.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "724cfb15-fca2-44af-bffa-ee8ab6bcaa80",
+			"title": "Résoudre un problème avec le volume d'une boule : cas 1",
+			"fichier": "3-objectifs-espace-volume-boule/O16a-nombre-de-billes.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "343909c7-e9d2-4d3b-9a93-5e0a6a935a8e",
+			"title": "Résoudre un problème avec le volume d'une boule : cas 2",
+			"fichier": "3-objectifs-espace-volume-boule/O16b-masse.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "0c3cd658-6fd5-4984-9d66-aeff0cfb5e8a",
+			"title": "Résoudre un problème avec le volume d'une boule : cas 3",
+			"fichier": "3-objectifs-espace-volume-boule/O16c-place-dans-un-tube.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

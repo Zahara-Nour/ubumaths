@@ -1,0 +1,353 @@
+{
+	"id": "278cb65f-ee3b-45ae-b8fc-07ff8e485a9f",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > décomposition",
+		"point": "6-101"
+	},
+	"title": "Écrire en chiffres un nombre décimal donné en lettres : cas 2",
+	"description": "Nombre avec « mille », lu avec le mot « virgule ».",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "En chiffres, « {{if:m==2|deux|{{if:m==3|trois|{{if:m==4|quatre|{{if:m==5|cinq|{{if:m==6|six|{{if:m==8|huit|neuf}}}}}}}}}}}}-mille-{{if:c==12|douze|{{if:c==15|quinze|{{if:c==30|trente|{{if:c==40|quarante|{{if:c==50|cinquante|soixante}}}}}}}}}} virgule zéro {{if:b==2|deux|{{if:b==3|trois|{{if:b==4|quatre|{{if:b==5|cinq|{{if:b==6|six|{{if:b==7|sept|{{if:b==8|huit|neuf}}}}}}}}}}}}}} » s'écrit $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3|4|5|6|8|9"
+				},
+				{
+					"name": "c",
+					"expression": "12|15|30|40|50|60"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(1000*m+c+b/100) - (100*m+c+b/100) != 0",
+				"(1000*m+c+b/100) - (1000*m+c+b/10) != 0",
+				"(1000*m+c+b/100) - (100*m+c+b/10) != 0",
+				"(100*m+c+b/100) - (1000*m+c+b/10) != 0",
+				"(100*m+c+b/100) - (100*m+c+b/10) != 0",
+				"(1000*m+c+b/10) - (100*m+c+b/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000*m+c+b/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*m+c+b/100;d}}",
+							"label": "Zéro de la partie entière oublié",
+							"message": "Après les milliers, il faut trois chiffres avant la virgule : complète avec des zéros."
+						},
+						{
+							"answer": "{{eval:1000*m+c+b/10;d}}",
+							"label": "Zéro oublié après la virgule",
+							"message": "Écris après la virgule tous les zéros que tu entends."
+						},
+						{
+							"answer": "{{eval:100*m+c+b/10;d}}",
+							"label": "Tous les zéros oubliés",
+							"message": "Après les milliers, il faut trois chiffres avant la virgule : complète avec des zéros. Écris après la virgule tous les zéros que tu entends."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ milliers et ${{c}}$ unités : il n'y a pas de centaine, la partie entière est ${{eval:1000*m+c}}$.",
+					"On ajoute la partie décimale : ${{eval:1000*m+c+b/100;d}}$."
+				]
+			},
+			"hint": "Après le mot « mille », il faut toujours trois chiffres avant la virgule."
+		},
+		{
+			"statement": "En chiffres, « {{if:m==2|deux|{{if:m==3|trois|{{if:m==4|quatre|{{if:m==5|cinq|{{if:m==6|six|{{if:m==8|huit|neuf}}}}}}}}}}}}-mille-{{if:c==2|deux|{{if:c==3|trois|{{if:c==4|quatre|{{if:c==5|cinq|{{if:c==6|six|{{if:c==7|sept|{{if:c==8|huit|neuf}}}}}}}}}}}}}} virgule zéro zéro {{if:b==2|deux|{{if:b==3|trois|{{if:b==4|quatre|{{if:b==5|cinq|{{if:b==6|six|{{if:b==7|sept|{{if:b==8|huit|neuf}}}}}}}}}}}}}} » s'écrit $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3|4|5|6|8|9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(1000*m+c+b/1000) - (10*m+c+b/1000) != 0",
+				"(1000*m+c+b/1000) - (100*m+c+b/1000) != 0",
+				"(1000*m+c+b/1000) - (1000*m+c+b/100) != 0",
+				"(10*m+c+b/1000) - (100*m+c+b/1000) != 0",
+				"(10*m+c+b/1000) - (1000*m+c+b/100) != 0",
+				"(100*m+c+b/1000) - (1000*m+c+b/100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000*m+c+b/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*m+c+b/1000;d}}",
+							"label": "Zéros de la partie entière oubliés",
+							"message": "Après les milliers, il faut trois chiffres avant la virgule : complète avec des zéros."
+						},
+						{
+							"answer": "{{eval:100*m+c+b/1000;d}}",
+							"label": "Un zéro oublié dans la partie entière",
+							"message": "Après les milliers, il faut trois chiffres avant la virgule : complète avec des zéros."
+						},
+						{
+							"answer": "{{eval:1000*m+c+b/100;d}}",
+							"label": "Un zéro oublié après la virgule",
+							"message": "Écris après la virgule tous les zéros que tu entends."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ milliers et ${{c}}$ unités : ni centaine, ni dizaine, la partie entière est ${{eval:1000*m+c}}$.",
+					"On ajoute la partie décimale : ${{eval:1000*m+c+b/1000;d}}$."
+				]
+			},
+			"hint": "Après le mot « mille », il faut toujours trois chiffres avant la virgule."
+		},
+		{
+			"statement": "En chiffres, « {{if:m==12|douze|{{if:m==20|vingt|{{if:m==34|trente-quatre|{{if:m==40|quarante|{{if:m==56|cinquante-six|soixante}}}}}}}}}}-mille-{{if:c==2|deux|{{if:c==3|trois|{{if:c==4|quatre|{{if:c==5|cinq|{{if:c==6|six|{{if:c==7|sept|{{if:c==8|huit|neuf}}}}}}}}}}}}}}-cents virgule {{if:b==2|deux|{{if:b==3|trois|{{if:b==4|quatre|{{if:b==5|cinq|{{if:b==6|six|{{if:b==7|sept|{{if:b==8|huit|neuf}}}}}}}}}}}}}} » s'écrit $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "12|20|34|40|56|60"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(1000*m+100*c+b/10) - (1000*m+c+b/10) != 0",
+				"(1000*m+100*c+b/10) - (1000000*m+100*c+b/10) != 0",
+				"(1000*m+100*c+b/10) - (1000*m+100*c+b/100) != 0",
+				"(1000*m+c+b/10) - (1000000*m+100*c+b/10) != 0",
+				"(1000*m+c+b/10) - (1000*m+100*c+b/100) != 0",
+				"(1000000*m+100*c+b/10) - (1000*m+100*c+b/100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000*m+100*c+b/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1000*m+c+b/10;d}}",
+							"label": "Centaines lues comme des unités",
+							"message": "Le mot « cents » donne des centaines, pas des unités."
+						},
+						{
+							"answer": "{{eval:1000000*m+100*c+b/10;d}}",
+							"label": "Mille écrit avec ses trois zéros",
+							"message": "Tu as écrit trois zéros pour « mille », puis la suite. Ces trois places sont celles des centaines, des dizaines et des unités."
+						},
+						{
+							"answer": "{{eval:1000*m+100*c+b/100;d}}",
+							"label": "Zéro ajouté après la virgule",
+							"message": "On n'entend pas de zéro après la virgule : ce chiffre est au rang des dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ milliers et ${{c}}$ centaines : la partie entière est ${{eval:1000*m+100*c}}$.",
+					"On ajoute la partie décimale : ${{eval:1000*m+100*c+b/10;d}}$."
+				]
+			},
+			"hint": "Après le mot « mille », il faut toujours trois chiffres avant la virgule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"c": "40",
+				"b": "7"
+			},
+			"answers": ["3040.07"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro de la partie entière oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"c": "40",
+				"b": "7"
+			},
+			"answers": ["340.07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après les milliers, il faut trois chiffres avant la virgule : complète avec des zéros."
+			}
+		},
+		{
+			"description": "Zéro oublié après la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"c": "40",
+				"b": "7"
+			},
+			"answers": ["3040.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris après la virgule tous les zéros que tu entends."
+			}
+		},
+		{
+			"description": "Tous les zéros oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"c": "40",
+				"b": "7"
+			},
+			"answers": ["340.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après les milliers, il faut trois chiffres avant la virgule : complète avec des zéros. Écris après la virgule tous les zéros que tu entends."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "5",
+				"b": "4"
+			},
+			"answers": ["2005.004"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéros de la partie entière oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "5",
+				"b": "4"
+			},
+			"answers": ["25.004"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après les milliers, il faut trois chiffres avant la virgule : complète avec des zéros."
+			}
+		},
+		{
+			"description": "Un zéro oublié dans la partie entière",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "5",
+				"b": "4"
+			},
+			"answers": ["205.004"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après les milliers, il faut trois chiffres avant la virgule : complète avec des zéros."
+			}
+		},
+		{
+			"description": "Un zéro oublié après la virgule",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "5",
+				"b": "4"
+			},
+			"answers": ["2005.04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris après la virgule tous les zéros que tu entends."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "40",
+				"c": "6",
+				"b": "5"
+			},
+			"answers": ["40600.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Centaines lues comme des unités",
+			"variationIndex": 2,
+			"variables": {
+				"m": "40",
+				"c": "6",
+				"b": "5"
+			},
+			"answers": ["40006.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le mot « cents » donne des centaines, pas des unités."
+			}
+		},
+		{
+			"description": "Mille écrit avec ses trois zéros",
+			"variationIndex": 2,
+			"variables": {
+				"m": "40",
+				"c": "6",
+				"b": "5"
+			},
+			"answers": ["40000600.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit trois zéros pour « mille », puis la suite. Ces trois places sont celles des centaines, des dizaines et des unités."
+			}
+		},
+		{
+			"description": "Zéro ajouté après la virgule",
+			"variationIndex": 2,
+			"variables": {
+				"m": "40",
+				"c": "6",
+				"b": "5"
+			},
+			"answers": ["40600.05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'entend pas de zéro après la virgule : ce chiffre est au rang des dixièmes."
+			}
+		}
+	]
+}

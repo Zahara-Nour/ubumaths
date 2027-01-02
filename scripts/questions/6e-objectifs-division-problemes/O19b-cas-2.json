@@ -1,0 +1,146 @@
+{
+	"id": "de4d5f8e-b544-487f-876a-afcd4bd7442a",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Arrondir le résultat d'un partage : cas 2",
+	"description": "Au-dessous, pour ne pas dépasser.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un ruban de ${{n}}~\\unit{cm}$, on coupe ${{d}}$ morceaux de même longueur, les plus longs possible. Leur longueur est un nombre entier de centimètres.\n\nUn morceau mesure $?$ centimètres.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "n",
+					"expression": "50..250"
+				}
+			],
+			"conditions": [
+				"mod(1000*n,d) != 0",
+				"mod(floor(10*n/d),10) >= 5",
+				"mod(floor(1*n/d),10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(1*n/d)/1;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(floor(1*n/d)+1)/1;d}}",
+							"label": "Ruban trop court",
+							"message": "Avec cette longueur, le ruban est trop court : multiplie par ${{d}}$ pour le voir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\div{{d}}={{eval:floor(100*n/d)/100;d}}\\ldots$",
+					"Un centimètre de plus par morceau, et le ruban serait trop court : on garde la partie entière.",
+					"Un morceau mesure ${{eval:(floor(1*n/d))/1;d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Avec la longueur que tu choisis, le ruban suffit-il ?"
+		},
+		{
+			"statement": "Un club a ${{n}}~\\unit{€}$ pour acheter ${{d}}$ ballons au même prix.\n\nUn ballon peut coûter au plus $?~\\unit{€}$ (au centime près).",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "n",
+					"expression": "40..140"
+				}
+			],
+			"conditions": [
+				"mod(1000*n,d) != 0",
+				"mod(floor(1000*n/d),10) >= 5",
+				"mod(floor(100*n/d),10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(100*n/d)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(floor(100*n/d)+1)/100;d}}",
+							"label": "Budget dépassé",
+							"message": "À ce prix, le club dépasse son budget : multiplie par ${{d}}$ pour le voir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\div{{d}}={{eval:floor(10000*n/d)/10000;d}}\\ldots$",
+					"Un centime de plus par ballon, et le club dépasserait son budget : on garde deux chiffres après la virgule, sans arrondir au-dessus.",
+					"Un ballon peut coûter au plus ${{eval:(floor(100*n/d))/100;d2}}~\\unit{€}$."
+				]
+			},
+			"hint": "Avec le prix que tu choisis, le club a-t-il assez d'argent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"n": "131"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ruban trop court",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"n": "131"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette longueur, le ruban est trop court : multiplie par $7$ pour le voir."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"n": "44"
+			},
+			"answers": ["6.28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Budget dépassé",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"n": "44"
+			},
+			"answers": ["6.29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce prix, le club dépasse son budget : multiplie par $7$ pour le voir."
+			}
+		}
+	]
+}

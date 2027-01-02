@@ -1,0 +1,154 @@
+{
+	"id": "1bcd20bd-2726-4700-b860-f83bf3f7b3b3",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > ordre",
+		"point": "6-109"
+	},
+	"title": "Comparer pour répondre à un problème : cas 2",
+	"description": "Classer les résultats d'une course ou d'un lancer.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Voici les temps de quatre élèves à la course. Range les élèves du premier arrivé au dernier.\n\n```ranger\nsigne: aucun\n- {{if:mod(r+0,4)==0|Léa|{{if:mod(r+0,4)==1|Tom|{{if:mod(r+0,4)==2|Inès|Noé}}}}}} : ${{u}}{,}0{{b}}$ secondes\n- {{if:mod(r+1,4)==0|Léa|{{if:mod(r+1,4)==1|Tom|{{if:mod(r+1,4)==2|Inès|Noé}}}}}} : ${{u}}{,}{{a}}$ secondes\n- {{if:mod(r+2,4)==0|Léa|{{if:mod(r+2,4)==1|Tom|{{if:mod(r+2,4)==2|Inès|Noé}}}}}} : ${{u}}{,}{{a}}{{c}}$ secondes\n- {{if:mod(r+3,4)==0|Léa|{{if:mod(r+3,4)==1|Tom|{{if:mod(r+3,4)==2|Inès|Noé}}}}}} : ${{eval:u+1}}{,}1$ secondes\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "0..3"
+				},
+				{
+					"name": "u",
+					"expression": "12..18"
+				},
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le premier arrivé a mis le moins de temps : on range les temps du plus petit au plus grand.",
+					"${{u}}{,}0{{b}}<{{u}}{,}{{a}}<{{u}}{,}{{a}}{{c}}<{{eval:u+1}}{,}1$.",
+					"L'ordre d'arrivée est {{if:mod(r+0,4)==0|Léa|{{if:mod(r+0,4)==1|Tom|{{if:mod(r+0,4)==2|Inès|Noé}}}}}}, {{if:mod(r+1,4)==0|Léa|{{if:mod(r+1,4)==1|Tom|{{if:mod(r+1,4)==2|Inès|Noé}}}}}}, {{if:mod(r+2,4)==0|Léa|{{if:mod(r+2,4)==1|Tom|{{if:mod(r+2,4)==2|Inès|Noé}}}}}}, {{if:mod(r+3,4)==0|Léa|{{if:mod(r+3,4)==1|Tom|{{if:mod(r+3,4)==2|Inès|Noé}}}}}}."
+				]
+			},
+			"hint": "Le premier arrivé a-t-il mis le plus de temps ou le moins de temps ?"
+		},
+		{
+			"statement": "Voici les lancers de quatre élèves. Range les élèves du lancer le plus long au plus court.\n\n```ranger\nsigne: aucun\n- {{if:mod(r+0,4)==0|Léa|{{if:mod(r+0,4)==1|Tom|{{if:mod(r+0,4)==2|Inès|Noé}}}}}} : ${{eval:u+1}}{,}1$ mètres\n- {{if:mod(r+1,4)==0|Léa|{{if:mod(r+1,4)==1|Tom|{{if:mod(r+1,4)==2|Inès|Noé}}}}}} : ${{u}}{,}{{a}}{{c}}$ mètres\n- {{if:mod(r+2,4)==0|Léa|{{if:mod(r+2,4)==1|Tom|{{if:mod(r+2,4)==2|Inès|Noé}}}}}} : ${{u}}{,}{{a}}$ mètres\n- {{if:mod(r+3,4)==0|Léa|{{if:mod(r+3,4)==1|Tom|{{if:mod(r+3,4)==2|Inès|Noé}}}}}} : ${{u}}{,}0{{b}}$ mètres\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "0..3"
+				},
+				{
+					"name": "u",
+					"expression": "12..18"
+				},
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On range les longueurs de la plus grande à la plus petite.",
+					"${{eval:u+1}}{,}1>{{u}}{,}{{a}}{{c}}>{{u}}{,}{{a}}>{{u}}{,}0{{b}}$.",
+					"L'ordre est {{if:mod(r+0,4)==0|Léa|{{if:mod(r+0,4)==1|Tom|{{if:mod(r+0,4)==2|Inès|Noé}}}}}}, {{if:mod(r+1,4)==0|Léa|{{if:mod(r+1,4)==1|Tom|{{if:mod(r+1,4)==2|Inès|Noé}}}}}}, {{if:mod(r+2,4)==0|Léa|{{if:mod(r+2,4)==1|Tom|{{if:mod(r+2,4)==2|Inès|Noé}}}}}}, {{if:mod(r+3,4)==0|Léa|{{if:mod(r+3,4)==1|Tom|{{if:mod(r+3,4)==2|Inès|Noé}}}}}}."
+				]
+			},
+			"hint": "Compare d'abord les parties entières, puis les dixièmes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1",
+				"u": "14",
+				"a": "3",
+				"b": "9",
+				"c": "5"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre inverse",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1",
+				"u": "14",
+				"a": "3",
+				"b": "9",
+				"c": "5"
+			},
+			"answers": ["2", "1", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "1",
+				"u": "14",
+				"a": "3",
+				"b": "9",
+				"c": "5"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre inverse",
+			"variationIndex": 1,
+			"variables": {
+				"r": "1",
+				"u": "14",
+				"a": "3",
+				"b": "9",
+				"c": "5"
+			},
+			"answers": ["2", "1", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,384 @@
+{
+	"id": "97004306-5497-4032-bdc3-c1e7fc3740aa",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > décomposition",
+		"point": "6-101"
+	},
+	"title": "Donner le chiffre d'un rang : cas 1",
+	"description": "Nombre décimal, des centaines aux millièmes.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans ${{eval:N/1000;d}}$, le chiffre des {{if:t==2|dixièmes|centièmes}} est $?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "100000..999999"
+				},
+				{
+					"name": "t",
+					"expression": "2|1"
+				}
+			],
+			"conditions": [
+				"(mod(floor((N)/10^(t)),10)) - (mod(floor((N)/10^(6-t)),10)) != 0",
+				"(mod(floor((N)/10^(t)),10)) - (mod(floor((N)/10^(t-1)),10)) != 0",
+				"(mod(floor((N)/10^(t)),10)) - (mod(floor((N)/10^(t+1)),10)) != 0",
+				"(mod(floor((N)/10^(6-t)),10)) - (mod(floor((N)/10^(t-1)),10)) != 0",
+				"(mod(floor((N)/10^(6-t)),10)) - (mod(floor((N)/10^(t+1)),10)) != 0",
+				"(mod(floor((N)/10^(t-1)),10)) - (mod(floor((N)/10^(t+1)),10)) != 0",
+				"mod(N,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:mod(floor((N)/10^(t)),10);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(floor((N)/10^(6-t)),10);d}}",
+							"label": "Côté de la virgule",
+							"message": "Tu as confondu les deux côtés de la virgule : les dizaines et les centaines sont avant, les dixièmes et les centièmes après."
+						},
+						{
+							"answer": "{{eval:mod(floor((N)/10^(t-1)),10);d}}",
+							"label": "Rang de droite",
+							"message": "Tu as pris le chiffre juste à droite. Après la virgule, on lit dans l'ordre : dixièmes, centièmes, millièmes."
+						},
+						{
+							"answer": "{{eval:mod(floor((N)/10^(t+1)),10);d}}",
+							"label": "Rang de gauche",
+							"message": "Tu as pris le chiffre juste à gauche. Après la virgule, on lit dans l'ordre : dixièmes, centièmes, millièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après la virgule, on lit dans l'ordre : dixièmes, centièmes, millièmes.",
+					"Le chiffre des {{if:t==2|dixièmes|centièmes}} de ${{eval:N/1000;d}}$ est ${{eval:mod(floor((N)/10^(t)),10)}}$."
+				]
+			},
+			"hint": "Repère la virgule. Juste à gauche, ce sont les unités ; juste à droite, les dixièmes."
+		},
+		{
+			"statement": "Dans ${{eval:N/1000;d}}$, le chiffre des {{if:t==4|dizaines|centaines}} est $?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "100000..999999"
+				},
+				{
+					"name": "t",
+					"expression": "4|5"
+				}
+			],
+			"conditions": [
+				"(mod(floor((N)/10^(t)),10)) - (mod(floor((N)/10^(6-t)),10)) != 0",
+				"(mod(floor((N)/10^(t)),10)) - (mod(floor((N)/10^(t-1)),10)) != 0",
+				"(mod(floor((N)/10^(6-t)),10)) - (mod(floor((N)/10^(t-1)),10)) != 0",
+				"mod(N,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:mod(floor((N)/10^(t)),10);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(floor((N)/10^(6-t)),10);d}}",
+							"label": "Côté de la virgule",
+							"message": "Tu as confondu les deux côtés de la virgule : les dizaines et les centaines sont avant, les dixièmes et les centièmes après."
+						},
+						{
+							"answer": "{{eval:mod(floor((N)/10^(t-1)),10);d}}",
+							"label": "Rang de droite",
+							"message": "Tu as pris le chiffre juste à droite. Avant la virgule, on lit de droite à gauche : unités, dizaines, centaines."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avant la virgule, on lit de droite à gauche : unités, dizaines, centaines.",
+					"Le chiffre des {{if:t==4|dizaines|centaines}} de ${{eval:N/1000;d}}$ est ${{eval:mod(floor((N)/10^(t)),10)}}$."
+				]
+			},
+			"hint": "Repère la virgule. Juste à gauche, ce sont les unités ; juste à droite, les dixièmes."
+		},
+		{
+			"statement": "Dans ${{eval:N/1000;d}}$, le chiffre des {{if:t==0|millièmes|unités}} est $?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "100000..999999"
+				},
+				{
+					"name": "t",
+					"expression": "0|3"
+				}
+			],
+			"conditions": [
+				"(mod(floor((N)/10^(t)),10)) - (mod(floor((N)/10^(t+1)),10)) != 0",
+				"mod(N,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:mod(floor((N)/10^(t)),10);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(floor((N)/10^(t+1)),10);d}}",
+							"label": "Rang de gauche",
+							"message": "Tu as pris le chiffre juste à gauche. Les unités sont juste avant la virgule, les millièmes sont le troisième chiffre après."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:t==0|Après la virgule, on lit dans l'ordre : dixièmes, centièmes, millièmes.|Avant la virgule, on lit de droite à gauche : unités, dizaines, centaines.}}",
+					"Le chiffre des {{if:t==0|millièmes|unités}} de ${{eval:N/1000;d}}$ est ${{eval:mod(floor((N)/10^(t)),10)}}$."
+				]
+			},
+			"hint": "Repère la virgule. Juste à gauche, ce sont les unités ; juste à droite, les dixièmes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "352147",
+				"t": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté de la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"N": "352147",
+				"t": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu les deux côtés de la virgule : les dizaines et les centaines sont avant, les dixièmes et les centièmes après."
+			}
+		},
+		{
+			"description": "Rang de droite",
+			"variationIndex": 0,
+			"variables": {
+				"N": "352147",
+				"t": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le chiffre juste à droite. Après la virgule, on lit dans l'ordre : dixièmes, centièmes, millièmes."
+			}
+		},
+		{
+			"description": "Rang de gauche",
+			"variationIndex": 0,
+			"variables": {
+				"N": "352147",
+				"t": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le chiffre juste à gauche. Après la virgule, on lit dans l'ordre : dixièmes, centièmes, millièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "352147",
+				"t": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté de la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"N": "352147",
+				"t": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu les deux côtés de la virgule : les dizaines et les centaines sont avant, les dixièmes et les centièmes après."
+			}
+		},
+		{
+			"description": "Rang de droite",
+			"variationIndex": 0,
+			"variables": {
+				"N": "352147",
+				"t": "1"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le chiffre juste à droite. Après la virgule, on lit dans l'ordre : dixièmes, centièmes, millièmes."
+			}
+		},
+		{
+			"description": "Rang de gauche",
+			"variationIndex": 0,
+			"variables": {
+				"N": "352147",
+				"t": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le chiffre juste à gauche. Après la virgule, on lit dans l'ordre : dixièmes, centièmes, millièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "352147",
+				"t": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté de la virgule",
+			"variationIndex": 1,
+			"variables": {
+				"N": "352147",
+				"t": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu les deux côtés de la virgule : les dizaines et les centaines sont avant, les dixièmes et les centièmes après."
+			}
+		},
+		{
+			"description": "Rang de droite",
+			"variationIndex": 1,
+			"variables": {
+				"N": "352147",
+				"t": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le chiffre juste à droite. Avant la virgule, on lit de droite à gauche : unités, dizaines, centaines."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "352147",
+				"t": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté de la virgule",
+			"variationIndex": 1,
+			"variables": {
+				"N": "352147",
+				"t": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu les deux côtés de la virgule : les dizaines et les centaines sont avant, les dixièmes et les centièmes après."
+			}
+		},
+		{
+			"description": "Rang de droite",
+			"variationIndex": 1,
+			"variables": {
+				"N": "352147",
+				"t": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le chiffre juste à droite. Avant la virgule, on lit de droite à gauche : unités, dizaines, centaines."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"N": "352147",
+				"t": "0"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang de gauche",
+			"variationIndex": 2,
+			"variables": {
+				"N": "352147",
+				"t": "0"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le chiffre juste à gauche. Les unités sont juste avant la virgule, les millièmes sont le troisième chiffre après."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"N": "352147",
+				"t": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang de gauche",
+			"variationIndex": 2,
+			"variables": {
+				"N": "352147",
+				"t": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le chiffre juste à gauche. Les unités sont juste avant la virgule, les millièmes sont le troisième chiffre après."
+			}
+		}
+	]
+}

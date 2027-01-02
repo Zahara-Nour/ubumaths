@@ -1,0 +1,255 @@
+{
+	"id": "da8e1068-2625-46ce-b150-e65563f2fca6",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > ordre",
+		"point": "6-109"
+	},
+	"title": "Comparer deux nombres décimaux : cas 2",
+	"description": "Zéros à la fin ou juste après la virgule.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète avec le signe qui convient.",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{u}}{,}{{a}}~\\ldots~{{u}}{,}{{a}}0$$\n\n```choix\nmelanger: non\n- $<$\n- $=$\n- $>$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..19"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Zéro final compté",
+							"message": "Un zéro à la fin de la partie décimale ne change pas le nombre : compare les dixièmes."
+						},
+						{
+							"answer": "2",
+							"label": "Le plus court cru le plus grand",
+							"message": "Un zéro à la fin de la partie décimale ne change pas le nombre : compare les dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ dixièmes, c'est ${{a}}0$ centièmes : le zéro final ne change rien.",
+					"${{u}}{,}{{a}}={{u}}{,}{{a}}0$."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, puis les centièmes… Arrête-toi au premier rang différent."
+		},
+		{
+			"statement": "$${{u}}{,}{{a}}~\\ldots~{{u}}{,}0{{a}}$$\n\n```choix\nmelanger: non\n- $<$\n- $=$\n- $>$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..19"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Le plus long cru le plus grand",
+							"message": "Le nombre de chiffres après la virgule ne dit pas lequel est le plus grand : compare les dixièmes."
+						},
+						{
+							"answer": "1",
+							"label": "Zéro ignoré",
+							"message": "Ce zéro est entre la virgule et le chiffre : il compte, il dit qu'il n'y a pas de dixième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parties entières sont égales. On compare les dixièmes : ${{a}}>0$.",
+					"${{u}}{,}{{a}}>{{u}}{,}0{{a}}$."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, puis les centièmes… Arrête-toi au premier rang différent."
+		},
+		{
+			"statement": "$${{u}}{,}0{{a}}~\\ldots~{{u}}{,}{{a}}0$$\n\n```choix\nmelanger: non\n- $<$\n- $=$\n- $>$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..19"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Zéro ignoré",
+							"message": "Ce zéro est entre la virgule et le chiffre : il compte, il dit qu'il n'y a pas de dixième."
+						},
+						{
+							"answer": "2",
+							"label": "Zéros échangés",
+							"message": "Ce zéro est entre la virgule et le chiffre : il compte, il dit qu'il n'y a pas de dixième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parties entières sont égales. On compare les dixièmes : $0<{{a}}$.",
+					"${{u}}{,}0{{a}}<{{u}}{,}{{a}}0$."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, puis les centièmes… Arrête-toi au premier rang différent."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro final compté",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un zéro à la fin de la partie décimale ne change pas le nombre : compare les dixièmes."
+			}
+		},
+		{
+			"description": "Le plus court cru le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un zéro à la fin de la partie décimale ne change pas le nombre : compare les dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le plus long cru le plus grand",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de chiffres après la virgule ne dit pas lequel est le plus grand : compare les dixièmes."
+			}
+		},
+		{
+			"description": "Zéro ignoré",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce zéro est entre la virgule et le chiffre : il compte, il dit qu'il n'y a pas de dixième."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro ignoré",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce zéro est entre la virgule et le chiffre : il compte, il dit qu'il n'y a pas de dixième."
+			}
+		},
+		{
+			"description": "Zéros échangés",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce zéro est entre la virgule et le chiffre : il compte, il dit qu'il n'y a pas de dixième."
+			}
+		}
+	]
+}

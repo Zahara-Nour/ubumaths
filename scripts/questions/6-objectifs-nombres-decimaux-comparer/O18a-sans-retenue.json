@@ -1,0 +1,350 @@
+{
+	"id": "57ea4876-12b1-4916-8d0a-21a378835533",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > encadrement",
+		"point": "6-113"
+	},
+	"title": "Encadrer un nombre décimal au rang demandé : cas 1",
+	"description": "À l'unité, au dixième ou au centième, sans retenue.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Encadre ${{eval:N/1000;d}}$ {{if:k==0|à l'unité|{{if:k==1|au dixième|au centième}}}} près.\n\n$$?<{{eval:N/1000;d}}<?$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "1101..29899"
+				},
+				{
+					"name": "k",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [
+				"(floor(N/10^(3-k))/10^k) - (floor(N/10^(3-(k+1)))/10^(k+1)) != 0",
+				"(floor(N/10^(3-k))/10^k) - (N/1000-1/10^k) != 0",
+				"(floor(N/10^(3-(k+1)))/10^(k+1)) - (N/1000-1/10^k) != 0",
+				"(floor(N/10^(3-k))/10^k+1/10^k) - (floor(N/10^(3-(k+1)))/10^(k+1)+1/10^(k+1)) != 0",
+				"(floor(N/10^(3-k))/10^k+1/10^k) - (N/1000+1/10^k) != 0",
+				"(floor(N/10^(3-(k+1)))/10^(k+1)+1/10^(k+1)) - (N/1000+1/10^k) != 0",
+				"mod(N,10) != 0",
+				"mod(floor(N/10),10) != 0",
+				"mod(floor(N/10),10) != 9",
+				"mod(floor(N/100),10) != 0",
+				"mod(floor(N/100),10) != 9",
+				"mod(floor(N/1000),10) != 9"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(N/10^(3-k))/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(N/10^(3-(k+1)))/10^(k+1);d}}",
+							"label": "Mauvais rang",
+							"message": "Ce n'est pas le rang demandé : relis la consigne."
+						},
+						{
+							"answer": "{{eval:N/1000-1/10^k;d}}",
+							"label": "Un enlevé sans couper",
+							"message": "Tu as enlevé un au rang demandé, mais il faut couper le nombre à ce rang."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:floor(N/10^(3-k))/10^k+1/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(N/10^(3-(k+1)))/10^(k+1)+1/10^(k+1);d}}",
+							"label": "Mauvais rang",
+							"message": "Ce n'est pas le rang demandé : relis la consigne."
+						},
+						{
+							"answer": "{{eval:N/1000+1/10^k;d}}",
+							"label": "Un ajouté sans couper",
+							"message": "Tu as ajouté un au rang demandé, mais il faut d'abord couper le nombre à ce rang."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On coupe ${{eval:N/1000;d}}$ {{if:k==0|à l'unité|{{if:k==1|au dixième|au centième}}}} : ${{eval:floor(N/10^(3-k))/10^k;d}}$.",
+					"On ajoute $1$ {{if:k==0|unité|{{if:k==1|dixième|centième}}}} : ${{eval:floor(N/10^(3-k))/10^k+1/10^k;d}}$."
+				]
+			},
+			"hint": "Coupe le nombre au rang demandé, puis ajoute un à ce rang."
+		},
+		{
+			"statement": "Encadre ${{eval:N/1000;d}}$ {{if:k==0|à l'unité|{{if:k==1|au dixième|au centième}}}} près.\n\n$$?<{{eval:N/1000;d}}<?$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "1101..29899"
+				},
+				{
+					"name": "k",
+					"expression": "2"
+				}
+			],
+			"conditions": [
+				"(floor(N/10^(3-k))/10^k) - (floor(N/10^(3-1))/10^1) != 0",
+				"(floor(N/10^(3-k))/10^k) - (N/1000-1/10^k) != 0",
+				"(floor(N/10^(3-1))/10^1) - (N/1000-1/10^k) != 0",
+				"(floor(N/10^(3-k))/10^k+1/10^k) - (floor(N/10^(3-1))/10^1+1/10^1) != 0",
+				"(floor(N/10^(3-k))/10^k+1/10^k) - (N/1000+1/10^k) != 0",
+				"(floor(N/10^(3-1))/10^1+1/10^1) - (N/1000+1/10^k) != 0",
+				"mod(N,10) != 0",
+				"mod(floor(N/10),10) != 0",
+				"mod(floor(N/10),10) != 9",
+				"mod(floor(N/100),10) != 0",
+				"mod(floor(N/100),10) != 9",
+				"mod(floor(N/1000),10) != 9"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(N/10^(3-k))/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(N/10^(3-1))/10^1;d}}",
+							"label": "Mauvais rang",
+							"message": "Ce n'est pas le rang demandé : relis la consigne."
+						},
+						{
+							"answer": "{{eval:N/1000-1/10^k;d}}",
+							"label": "Un enlevé sans couper",
+							"message": "Tu as enlevé un au rang demandé, mais il faut couper le nombre à ce rang."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:floor(N/10^(3-k))/10^k+1/10^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(N/10^(3-1))/10^1+1/10^1;d}}",
+							"label": "Mauvais rang",
+							"message": "Ce n'est pas le rang demandé : relis la consigne."
+						},
+						{
+							"answer": "{{eval:N/1000+1/10^k;d}}",
+							"label": "Un ajouté sans couper",
+							"message": "Tu as ajouté un au rang demandé, mais il faut d'abord couper le nombre à ce rang."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On coupe ${{eval:N/1000;d}}$ {{if:k==0|à l'unité|{{if:k==1|au dixième|au centième}}}} : ${{eval:floor(N/10^(3-k))/10^k;d}}$.",
+					"On ajoute $1$ {{if:k==0|unité|{{if:k==1|dixième|centième}}}} : ${{eval:floor(N/10^(3-k))/10^k+1/10^k;d}}$."
+				]
+			},
+			"hint": "Coupe le nombre au rang demandé, puis ajoute un à ce rang."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "0"
+			},
+			"answers": ["3", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "0"
+			},
+			"answers": ["3.4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Un enlevé sans couper",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "0"
+			},
+			"answers": ["2.478", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé un au rang demandé, mais il faut couper le nombre à ce rang."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "0"
+			},
+			"answers": ["3", "3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Un ajouté sans couper",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "0"
+			},
+			"answers": ["3", "4.478"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un au rang demandé, mais il faut d'abord couper le nombre à ce rang."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "1"
+			},
+			"answers": ["3.4", "3.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "1"
+			},
+			"answers": ["3.47", "3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Un enlevé sans couper",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "1"
+			},
+			"answers": ["3.378", "3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé un au rang demandé, mais il faut couper le nombre à ce rang."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "1"
+			},
+			"answers": ["3.4", "3.48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Un ajouté sans couper",
+			"variationIndex": 0,
+			"variables": {
+				"N": "3478",
+				"k": "1"
+			},
+			"answers": ["3.4", "3.578"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un au rang demandé, mais il faut d'abord couper le nombre à ce rang."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3478",
+				"k": "2"
+			},
+			"answers": ["3.47", "3.48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3478",
+				"k": "2"
+			},
+			"answers": ["3.4", "3.48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Un enlevé sans couper",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3478",
+				"k": "2"
+			},
+			"answers": ["3.468", "3.48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé un au rang demandé, mais il faut couper le nombre à ce rang."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3478",
+				"k": "2"
+			},
+			"answers": ["3.47", "3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Un ajouté sans couper",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3478",
+				"k": "2"
+			},
+			"answers": ["3.47", "3.488"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté un au rang demandé, mais il faut d'abord couper le nombre à ce rang."
+			}
+		}
+	]
+}

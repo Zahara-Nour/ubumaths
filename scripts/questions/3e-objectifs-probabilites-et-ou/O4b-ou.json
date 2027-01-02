@@ -1,0 +1,455 @@
+{
+	"id": "77cd6f55-60d8-4acb-a52c-f90a8fdbc1f0",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Compter les issues de « A et B » ou de « A ou B » : cas 2",
+	"description": "« A ou B » : au moins une des deux conditions.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité d'obtenir un nombre pair **ou** supérieur ou égal à ${{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "4|5|6|10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:2*h"
+				},
+				{
+					"name": "s",
+					"expression": "3..14"
+				},
+				{
+					"name": "a",
+					"expression": "eval:h"
+				},
+				{
+					"name": "b",
+					"expression": "eval:n-s+1"
+				},
+				{
+					"name": "c",
+					"expression": "eval:h-floor((s-1)/2)"
+				}
+			],
+			"conditions": [
+				"b > 2",
+				"c > 1",
+				"c < h",
+				"(a+b-c) - (a+b) != 0",
+				"(a+b-c) - (c) != 0",
+				"(a+b-c) - (a+b-2*c) != 0",
+				"(a+b) - (c) != 0",
+				"(a+b) - (a+b-2*c) != 0",
+				"(c) - (a+b-2*c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b-c)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/n}}",
+							"label": "Issues communes comptées deux fois",
+							"message": "Tu as compté deux fois les issues qui réalisent les deux conditions."
+						},
+						{
+							"answer": "{{eval:c/n}}",
+							"label": "« et » au lieu de « ou »",
+							"message": "Tu as compté les issues qui réalisent les deux à la fois : avec « ou », une seule condition suffit."
+						},
+						{
+							"answer": "{{eval:(a+b-2*c)/n}}",
+							"label": "« ou » exclusif",
+							"message": "Tu as écarté les issues qui réalisent les deux conditions : avec « ou », elles conviennent aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{h}}$ nombres pairs, et ${{b}}$ nombres de ${{s}}$ à ${{n}}$.",
+					"Parmi eux, ${{c}}$ sont dans les deux listes : on ne les compte qu'une fois.",
+					"${{a}}+{{b}}-{{c}}={{eval:a+b-c}}$ faces conviennent.",
+					"La probabilité est $\\dfrac{ {{eval:a+b-c}} }{ {{eval:n}} }{{if:gcd(a+b-c,n)>1|={{eval:(a+b-c)/(n)}}|}}$."
+				]
+			},
+			"hint": "« Ou » : au moins une des deux conditions doit être vraie. Compte chaque issue une seule fois."
+		},
+		{
+			"statement": "On tire au hasard une carte parmi ${{n}}$ cartes numérotées de $1$ à ${{n}}$. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité que le numéro soit un multiple de ${{p}}$ **ou** un multiple de ${{q}}$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..40"
+				},
+				{
+					"name": "p",
+					"expression": "2|3"
+				},
+				{
+					"name": "q",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:floor(n/p)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:floor(n/q)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:floor(n/(p*q))"
+				}
+			],
+			"conditions": [
+				"p != q",
+				"c > 0",
+				"(a+b-c) - (a+b) != 0",
+				"(a+b-c) - (c) != 0",
+				"(a+b-c) - (a+b-2*c) != 0",
+				"(a+b) - (c) != 0",
+				"(a+b) - (a+b-2*c) != 0",
+				"(c) - (a+b-2*c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b-c)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/n}}",
+							"label": "Issues communes comptées deux fois",
+							"message": "Tu as compté deux fois les issues qui réalisent les deux conditions."
+						},
+						{
+							"answer": "{{eval:c/n}}",
+							"label": "« et » au lieu de « ou »",
+							"message": "Tu as compté les issues qui réalisent les deux à la fois : avec « ou », une seule condition suffit."
+						},
+						{
+							"answer": "{{eval:(a+b-2*c)/n}}",
+							"label": "« ou » exclusif",
+							"message": "Tu as écarté les issues qui réalisent les deux conditions : avec « ou », elles conviennent aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les ${{n}}$ cartes, ${{a}}$ portent un multiple de ${{p}}$ et ${{b}}$ un multiple de ${{q}}$.",
+					"{{if:c==1|Une seule carte porte|${{c}}$ cartes portent}} un multiple des deux à la fois{{if:c==1| (le numéro ${{eval:p*q}}$)|}}.",
+					"${{a}}+{{b}}-{{c}}={{eval:a+b-c}}$ cartes conviennent.",
+					"La probabilité est $\\dfrac{ {{eval:a+b-c}} }{ {{eval:n}} }{{if:gcd(a+b-c,n)>1|={{eval:(a+b-c)/(n)}}|}}$."
+				]
+			},
+			"hint": "« Ou » : au moins une des deux conditions doit être vraie. Compte chaque issue une seule fois."
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges, numérotées de $1$ à ${{r}}$, et ${{v}}$ boules vertes, numérotées de $1$ à ${{v}}$. On tire une boule au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité qu'elle soit rouge **ou** porte un numéro pair est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "5..12"
+				},
+				{
+					"name": "v",
+					"expression": "5..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				},
+				{
+					"name": "a",
+					"expression": "eval:r"
+				},
+				{
+					"name": "c",
+					"expression": "eval:floor(r/2)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:floor(r/2)+floor(v/2)"
+				}
+			],
+			"conditions": [
+				"r != v",
+				"(a+b-c) - (a+b) != 0",
+				"(a+b-c) - (c) != 0",
+				"(a+b-c) - (a+b-2*c) != 0",
+				"(a+b) - (c) != 0",
+				"(a+b) - (a+b-2*c) != 0",
+				"(c) - (a+b-2*c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b-c)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/n}}",
+							"label": "Issues communes comptées deux fois",
+							"message": "Tu as compté deux fois les issues qui réalisent les deux conditions."
+						},
+						{
+							"answer": "{{eval:c/n}}",
+							"label": "« et » au lieu de « ou »",
+							"message": "Tu as compté les issues qui réalisent les deux à la fois : avec « ou », une seule condition suffit."
+						},
+						{
+							"answer": "{{eval:(a+b-2*c)/n}}",
+							"label": "« ou » exclusif",
+							"message": "Tu as écarté les issues qui réalisent les deux conditions : avec « ou », elles conviennent aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Toutes les boules rouges conviennent : il y en a ${{r}}$.",
+					"Il faut ajouter les boules vertes à numéro pair : il y en a ${{eval:b-c}}$.",
+					"Cela fait ${{r}}+{{eval:b-c}}={{eval:a+b-c}}$ boules sur ${{n}}$.",
+					"La probabilité est $\\dfrac{ {{eval:a+b-c}} }{ {{eval:n}} }{{if:gcd(a+b-c,n)>1|={{eval:(a+b-c)/(n)}}|}}$."
+				]
+			},
+			"hint": "« Ou » : au moins une des deux conditions doit être vraie. Compte chaque issue une seule fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"s": "8",
+				"n": "12",
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Issues communes comptées deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"s": "8",
+				"n": "12",
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{11}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux fois les issues qui réalisent les deux conditions."
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"s": "8",
+				"n": "12",
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les issues qui réalisent les deux à la fois : avec « ou », une seule condition suffit."
+			}
+		},
+		{
+			"description": "« ou » exclusif",
+			"variationIndex": 0,
+			"variables": {
+				"h": "6",
+				"s": "8",
+				"n": "12",
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{5}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écarté les issues qui réalisent les deux conditions : avec « ou », elles conviennent aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "5",
+				"a": "15",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "5",
+				"a": "15",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Issues communes comptées deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "5",
+				"a": "15",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux fois les issues qui réalisent les deux conditions."
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "5",
+				"a": "15",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les issues qui réalisent les deux à la fois : avec « ou », une seule condition suffit."
+			}
+		},
+		{
+			"description": "« ou » exclusif",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"p": "2",
+				"q": "5",
+				"a": "15",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écarté les issues qui réalisent les deux conditions : avec « ou », elles conviennent aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{11}{14}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Issues communes comptées deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{15}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux fois les issues qui réalisent les deux conditions."
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 2,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les issues qui réalisent les deux à la fois : avec « ou », une seule condition suffit."
+			}
+		},
+		{
+			"description": "« ou » exclusif",
+			"variationIndex": 2,
+			"variables": {
+				"r": "8",
+				"v": "6",
+				"n": "14",
+				"a": "8",
+				"c": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écarté les issues qui réalisent les deux conditions : avec « ou », elles conviennent aussi."
+			}
+		}
+	]
+}

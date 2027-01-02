@@ -1,0 +1,243 @@
+{
+	"id": "84c09fe2-aebe-4462-a9a5-123bed5b8460",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > ordre",
+		"point": "6-109"
+	},
+	"title": "Comparer deux nombres décimaux : cas 1",
+	"description": "Pas le même nombre de chiffres après la virgule.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète avec le signe qui convient.",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{u}}{,}{{a}}~\\ldots~{{u}}{,}{{b}}{{c}}$$\n\n```choix\nmelanger: non\n- $<$\n- $=$\n- $>$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0..19"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a > b"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Le plus long cru le plus grand",
+							"message": "Le nombre de chiffres après la virgule ne dit pas lequel est le plus grand : compare les dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parties entières sont égales. On compare les dixièmes : ${{a}}>{{b}}$.",
+					"${{u}}{,}{{a}}>{{u}}{,}{{b}}{{c}}$."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, puis les centièmes… Arrête-toi au premier rang différent."
+		},
+		{
+			"statement": "$${{u}}{,}{{a}}{{c}}{{k}}~\\ldots~{{u}}{,}{{b}}$$\n\n```choix\nmelanger: non\n- $<$\n- $=$\n- $>$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0..19"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a < b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Le plus long cru le plus grand",
+							"message": "Le nombre de chiffres après la virgule ne dit pas lequel est le plus grand : compare les dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parties entières sont égales. On compare les dixièmes : ${{a}}<{{b}}$.",
+					"${{u}}{,}{{a}}{{c}}{{k}}<{{u}}{,}{{b}}$."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, puis les centièmes… Arrête-toi au premier rang différent."
+		},
+		{
+			"statement": "$${{u}}{,}{{a}}~\\ldots~{{u}}{,}{{b}}{{c}}$$\n\n```choix\nmelanger: non\n- $<$\n- $=$\n- $>$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0..19"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a < b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Le plus court cru le plus grand",
+							"message": "Le nombre de chiffres après la virgule ne dit pas lequel est le plus grand : compare les dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parties entières sont égales. On compare les dixièmes : ${{a}}<{{b}}$.",
+					"${{u}}{,}{{a}}<{{u}}{,}{{b}}{{c}}$."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, puis les centièmes… Arrête-toi au premier rang différent."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"a": "7",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le plus long cru le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"a": "7",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de chiffres après la virgule ne dit pas lequel est le plus grand : compare les dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"a": "1",
+				"b": "3",
+				"c": "2",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le plus long cru le plus grand",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"a": "1",
+				"b": "3",
+				"c": "2",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de chiffres après la virgule ne dit pas lequel est le plus grand : compare les dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"a": "3",
+				"b": "5",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le plus court cru le plus grand",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"a": "3",
+				"b": "5",
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de chiffres après la virgule ne dit pas lequel est le plus grand : compare les dixièmes."
+			}
+		}
+	]
+}
