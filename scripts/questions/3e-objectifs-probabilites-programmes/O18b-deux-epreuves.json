@@ -1,0 +1,181 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Écrire un programme qui simule une expérience aléatoire : cas 2",
+	"description": "Deux épreuves : somme, nombre de Pile, double.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Écris un programme qui simule le lancer de deux dés équilibrés à ${{n}}$ faces, numérotées de $1$ à ${{n}}$, et qui affiche la somme des deux nombres.\n\n```calcul\nniveau: 3e\nattendu: afficher nombre aléatoire entre 1 et {{n}} + nombre aléatoire entre 1 et {{n}}\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Il y a deux dés : il faut deux nombres aléatoires entre $1$ et ${{n}}$",
+					"On affiche leur somme",
+					"Un seul nombre aléatoire entre $2$ et ${{eval:2*n}}$ ne convient pas : toutes les sommes auraient la même chance"
+				]
+			},
+			"hint": "Il y a deux épreuves : il faut deux tirages au hasard. Que fait-on ensuite des deux nombres ?"
+		},
+		{
+			"statement": "On lance deux pièces équilibrées. Écris un programme qui simule cette expérience et qui affiche le nombre de Pile obtenus.\n\n```calcul\nniveau: 3e\nattendu: afficher nombre aléatoire entre 0 et 1 + nombre aléatoire entre 0 et 1\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Chaque pièce se simule par un nombre aléatoire entre $0$ et $1$, où $1$ veut dire Pile",
+					"On affiche la somme des deux nombres : c'est le nombre de Pile",
+					"Un seul nombre aléatoire entre $0$ et $2$ ne convient pas : obtenir un seul Pile est plus fréquent que d'en obtenir deux"
+				]
+			},
+			"hint": "Il y a deux épreuves : il faut deux tirages au hasard. Que fait-on ensuite des deux nombres ?"
+		},
+		{
+			"statement": "On lance deux dés équilibrés à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. Écris un programme qui simule cette expérience : il affiche $1$ si les deux dés donnent le même nombre, et $0$ sinon.\n\n```calcul\nniveau: 3e\nattendu: si nombre aléatoire entre 1 et {{n}} = nombre aléatoire entre 1 et {{n}} alors [ afficher 1 ] sinon [ afficher 0 ]\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Il y a deux dés : il faut deux nombres aléatoires entre $1$ et ${{n}}$",
+					"Si les deux nombres sont égaux, alors on affiche $1$, sinon on affiche $0$"
+				]
+			},
+			"hint": "Il y a deux épreuves : il faut deux tirages au hasard. Que fait-on ensuite des deux nombres ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "référence",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["afficher nombre aléatoire entre 1 et 6 + nombre aléatoire entre 1 et 6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "avec deux variables",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": [
+				"mettre a à nombre aléatoire entre 1 et 6 ; mettre b à nombre aléatoire entre 1 et 6 ; afficher b + a"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "un seul tirage",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["afficher nombre aléatoire entre 2 et 12"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "un dé doublé",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["afficher nombre aléatoire entre 1 et 6 × 2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "référence",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["afficher nombre aléatoire entre 0 et 1 + nombre aléatoire entre 0 et 1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "avec 1 et 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["afficher nombre aléatoire entre 1 et 2 + nombre aléatoire entre 1 et 2 − 2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "un seul tirage",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["afficher nombre aléatoire entre 0 et 2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "référence",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": [
+				"si nombre aléatoire entre 1 et 6 = nombre aléatoire entre 1 et 6 alors [ afficher 1 ] sinon [ afficher 0 ]"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "une chance sur six",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["si nombre aléatoire entre 1 et 6 = 1 alors [ afficher 1 ] sinon [ afficher 0 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "inversé",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": [
+				"si nombre aléatoire entre 1 et 6 = nombre aléatoire entre 1 et 6 alors [ afficher 0 ] sinon [ afficher 1 ]"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

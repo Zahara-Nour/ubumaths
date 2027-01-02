@@ -1,0 +1,305 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Scratch : compléter un programme de simulation, cas 1",
+	"description": "Un seul tirage à chaque tour.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une archère touche la cible avec la probabilité $0{,}{{p}}$. Ce programme simule $1\\,000$ tirs et compte les tirs réussis.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [tir v] à (nombre aléatoire entre (1) et (10))\nsi <> alors\najouter (1) à [compteur v]\nfin\nfin\ndire (compteur)\n```\n\nLa condition à écrire après « si » est…\n\n```choix\n- tir $<{{eval:p+1}}$\n- tir $<{{p}}$\n- tir $={{p}}$\n- tir $>{{p}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|4|6|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Il manque un entier : la borne n'est pas comptée."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Un seul entier ferait réussir le tir."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Compte les entiers qui conviennent : c'est la probabilité de rater."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut ${{p}}$ entiers sur $10$ : ceux de $1$ à ${{p}}$.",
+					"Ce sont les entiers strictement plus petits que ${{eval:p+1}}$."
+				]
+			},
+			"hint": "Combien d'entiers, sur dix, doivent faire réussir le tir ?"
+		},
+		{
+			"statement": "Ce programme simule le tirage d'une boule dans une urne de ${{r}}$ boules rouges et ${{v}}$ boules vertes.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [boule v] à (nombre aléatoire entre () et ())\nsi <(boule) < [{{eval:r+1}}]> alors\ndire [Rouge]\nsinon\ndire [Verte]\nfin\n```\n\nLes deux nombres à écrire après « nombre aléatoire » sont…\n\n```choix\n- $1$ et ${{n}}$\n- $0$ et ${{n}}$\n- $1$ et ${{v}}$\n- $1$ et $2$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "v",
+					"expression": "3..8"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": ["r != v"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "De zéro à ce nombre, il y a un entier de trop."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Il faut autant d'entiers que de boules en tout, rouges comprises."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Le programme dirait toujours « Rouge »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'urne contient ${{r}}+{{v}}={{n}}$ boules : il faut ${{n}}$ entiers, de $1$ à ${{n}}$.",
+					"Les entiers de $1$ à ${{r}}$ donnent une boule rouge, les ${{v}}$ autres une verte."
+				]
+			},
+			"hint": "Combien de boules y a-t-il en tout ?"
+		},
+		{
+			"statement": "Ce programme simule ${{if:k==0|1\\,000|5\\,000}}$ tours d'une roue à ${{n}}$ secteurs et compte les parties gagnées. À la fin, il doit dire la **fréquence** des parties gagnées.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|5000}}) fois\nsi <(nombre aléatoire entre (1) et ({{n}})) = [1]> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ()\n```\n\nIl faut écrire dans le dernier bloc…\n\n```choix\n- compteur $/$ ${{if:k==0|1000|5000}}$\n- compteur\n- ${{if:k==0|1000|5000}}$ $/$ compteur\n- compteur $/$ ${{n}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "n",
+					"expression": "4..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "C'est le nombre de parties gagnées, pas leur fréquence."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La fraction est à l'envers."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "On divise par le nombre de parties jouées, pas par le nombre de secteurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fréquence est le nombre de parties gagnées divisé par le nombre de parties jouées.",
+					"Le compteur donne les parties gagnées, et on en a joué ${{if:k==0|1\\,000|5\\,000}}$."
+				]
+			},
+			"hint": "Comment calcule-t-on une fréquence ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un entier : la borne n'est pas comptée."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul entier ferait réussir le tir."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les entiers qui conviennent : c'est la probabilité de rater."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"n": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De zéro à ce nombre, il y a un entier de trop."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"n": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut autant d'entiers que de boules en tout, rouges comprises."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"n": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme dirait toujours « Rouge »."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"n": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de parties gagnées, pas leur fréquence."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"n": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fraction est à l'envers."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"n": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le nombre de parties jouées, pas par le nombre de secteurs."
+			}
+		}
+	]
+}

@@ -1,0 +1,245 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Écrire un programme qui simule une expérience aléatoire : cas 1",
+	"description": "Une seule épreuve, avec un « si ».",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une roue équilibrée a ${{n}}$ secteurs égaux, dont ${{g}}$ sont gagnants. Écris un programme qui simule un tour de roue : il affiche $1$ si on gagne et $0$ si on perd.\n\n```calcul\nniveau: 3e\nattendu: si nombre aléatoire entre 1 et {{n}} ≤ {{g}} alors [ afficher 1 ] sinon [ afficher 0 ]\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "g",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["g < n-1", "2*g != n"],
+			"correction": {
+				"steps": [
+					"On tire un nombre aléatoire entre $1$ et ${{n}}$ : un entier pour chaque secteur",
+					"On décide que les entiers de $1$ à ${{g}}$ sont gagnants : il y en a bien ${{g}}$",
+					"Si le nombre est inférieur ou égal à ${{g}}$, alors on affiche $1$, sinon on affiche $0$"
+				]
+			},
+			"hint": "Commence par le tirage au hasard : entre quels nombres ? Puis demande-toi pour lesquels on affiche $1$."
+		},
+		{
+			"statement": "Une joueuse de basket réussit un lancer franc avec la probabilité $0{,}{{p}}$. Écris un programme qui simule un lancer : il affiche $1$ si elle réussit et $0$ si elle rate.\n\n```calcul\nniveau: 3e\nattendu: si nombre aléatoire entre 1 et 10 ≤ {{p}} alors [ afficher 1 ] sinon [ afficher 0 ]\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|4|6|7|8"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$0{,}{{p}}$, c'est ${{p}}$ chances sur $10$ : on tire un nombre aléatoire entre $1$ et $10$",
+					"On décide que les entiers de $1$ à ${{p}}$ sont réussis",
+					"Si le nombre est inférieur ou égal à ${{p}}$, alors on affiche $1$, sinon on affiche $0$"
+				]
+			},
+			"hint": "Écris la probabilité comme une fraction de dénominateur dix. Entre quels nombres faut-il tirer ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges, ${{v}}$ vertes et ${{b}}$ bleues. Écris un programme qui simule le tirage d'une boule : il affiche $1$ pour une rouge, $2$ pour une verte et $3$ pour une bleue.\n\n```calcul\nniveau: 3e\nattendu: mettre x à nombre aléatoire entre 1 et {{eval:r+v+b}} ; si x ≤ {{r}} alors [ afficher 1 ] sinon [ si x ≤ {{eval:r+v}} alors [ afficher 2 ] sinon [ afficher 3 ] ]\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..4"
+				},
+				{
+					"name": "v",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["r != v", "v != b"],
+			"correction": {
+				"steps": [
+					"Il y a ${{eval:r+v+b}}$ boules : on range dans une variable $x$ un nombre aléatoire entre $1$ et ${{eval:r+v+b}}$",
+					"Si $x$ est inférieur ou égal à ${{r}}$, alors on affiche $1$",
+					"Sinon, si $x$ est inférieur ou égal à ${{eval:r+v}}$, alors on affiche $2$, sinon on affiche $3$"
+				]
+			},
+			"hint": "Range d'abord le nombre tiré dans une variable : tu auras besoin de le comparer deux fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "référence",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": ["si nombre aléatoire entre 1 et 8 ≤ 3 alors [ afficher 1 ] sinon [ afficher 0 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "avec une variable",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": [
+				"mettre x à nombre aléatoire entre 1 et 8 ; si x < 4 alors [ afficher 1 ] sinon [ afficher 0 ]"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "par les perdants",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": ["si nombre aléatoire entre 1 et 8 > 3 alors [ afficher 0 ] sinon [ afficher 1 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": ["si nombre aléatoire entre 1 et 8 < 3 alors [ afficher 1 ] sinon [ afficher 0 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "une chance sur deux",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": ["afficher nombre aléatoire entre 0 et 1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "un seul gagnant",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": ["si nombre aléatoire entre 1 et 8 = 3 alors [ afficher 1 ] sinon [ afficher 0 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "référence",
+			"variationIndex": 1,
+			"variables": {
+				"p": "7"
+			},
+			"answers": [
+				"si nombre aléatoire entre 1 et 10 ≤ 7 alors [ afficher 1 ] sinon [ afficher 0 ]"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "sur cent",
+			"variationIndex": 1,
+			"variables": {
+				"p": "7"
+			},
+			"answers": [
+				"si nombre aléatoire entre 1 et 100 ≤ 70 alors [ afficher 1 ] sinon [ afficher 0 ]"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "de 0 à 10",
+			"variationIndex": 1,
+			"variables": {
+				"p": "7"
+			},
+			"answers": [
+				"si nombre aléatoire entre 0 et 10 ≤ 7 alors [ afficher 1 ] sinon [ afficher 0 ]"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "référence",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"b": "4"
+			},
+			"answers": [
+				"mettre x à nombre aléatoire entre 1 et 9 ; si x ≤ 3 alors [ afficher 1 ] sinon [ si x ≤ 5 alors [ afficher 2 ] sinon [ afficher 3 ] ]"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "trois couleurs de même chance",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"b": "4"
+			},
+			"answers": ["afficher nombre aléatoire entre 1 et 3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "un second tirage",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"b": "4"
+			},
+			"answers": [
+				"si nombre aléatoire entre 1 et 9 ≤ 3 alors [ afficher 1 ] sinon [ si nombre aléatoire entre 1 et 9 ≤ 5 alors [ afficher 2 ] sinon [ afficher 3 ] ]"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

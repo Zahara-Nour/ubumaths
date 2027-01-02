@@ -1,0 +1,354 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Scratch : trouver la probabilité dont s'approche une fréquence, cas 1",
+	"description": "Un seul tirage à chaque tour.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|{{if:k==1|5000|10000}}}}) fois\nmettre [résultat v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <(résultat) < [{{m}}]> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / ({{if:k==0|1000|{{if:k==1|5000|10000}}}}))\n```\n\nLe nombre que dit ce programme est proche d'une probabilité. Cette probabilité est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "5|6|8|10|12"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["m < n", "2*m != n+2", "2*m != n+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(m-1)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/n}}",
+							"label": "Borne comptée",
+							"message": "Le signe est strict : la borne ne fait pas augmenter le compteur."
+						},
+						{
+							"answer": "{{eval:(n-m+1)/n}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité que le compteur n'augmente pas."
+						},
+						{
+							"answer": "{{eval:1/n}}",
+							"label": "Un seul entier",
+							"message": "Plusieurs entiers font augmenter le compteur : compte-les tous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme fait ${{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}}$ tours et dit la **fréquence** des tours où la condition est vraie. Sur autant de tours, elle est proche de la probabilité que la condition soit vraie.",
+					"Les entiers strictement plus petits que ${{m}}$ vont de $1$ à ${{eval:m-1}}$ : il y en a ${{eval:m-1}}$ sur ${{n}}$.",
+					"La probabilité est $\\dfrac{ {{eval:m-1}} }{ {{eval:n}} }{{if:gcd(m-1,n)>1|={{eval:(m-1)/(n)}}|}}$."
+				]
+			},
+			"hint": "Quand le compteur augmente-t-il ? Cherche la probabilité que cela arrive en un tour."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|{{if:k==1|5000|10000}}}}) fois\nmettre [résultat v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <(résultat) > [{{m}}]> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / ({{if:k==0|1000|{{if:k==1|5000|10000}}}}))\n```\n\nLe nombre que dit ce programme est proche d'une probabilité. Cette probabilité est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "5|6|8|10|12"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["m < n-1", "2*m != n", "2*m != n+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n-m)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n-m+1)/n}}",
+							"label": "Borne comptée",
+							"message": "Le signe est strict : la borne ne fait pas augmenter le compteur."
+						},
+						{
+							"answer": "{{eval:m/n}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité que le compteur n'augmente pas."
+						},
+						{
+							"answer": "{{eval:1/n}}",
+							"label": "Un seul entier",
+							"message": "Plusieurs entiers font augmenter le compteur : compte-les tous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme fait ${{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}}$ tours et dit la **fréquence** des tours où la condition est vraie. Sur autant de tours, elle est proche de la probabilité que la condition soit vraie.",
+					"Les entiers strictement plus grands que ${{m}}$ vont de ${{eval:m+1}}$ à ${{n}}$ : il y en a ${{eval:n-m}}$ sur ${{n}}$.",
+					"La probabilité est $\\dfrac{ {{eval:n-m}} }{ {{eval:n}} }{{if:gcd(n-m,n)>1|={{eval:(n-m)/(n)}}|}}$."
+				]
+			},
+			"hint": "Quand le compteur augmente-t-il ? Cherche la probabilité que cela arrive en un tour."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|{{if:k==1|5000|10000}}}}) fois\nmettre [résultat v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <<(résultat) = [1]> ou <(résultat) = [{{n}}]>> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / ({{if:k==0|1000|{{if:k==1|5000|10000}}}}))\n```\n\nLe nombre que dit ce programme est proche d'une probabilité. Cette probabilité est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "5|6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/n}}",
+							"label": "Un seul entier",
+							"message": "Plusieurs entiers font augmenter le compteur : compte-les tous."
+						},
+						{
+							"answer": "{{eval:1/(n*n)}}",
+							"label": "Probabilités multipliées",
+							"message": "Il y a un seul tirage à chaque tour : compte les entiers qui conviennent."
+						},
+						{
+							"answer": "{{eval:(n-2)/n}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité que le compteur n'augmente pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme fait ${{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}}$ tours et dit la **fréquence** des tours où la condition est vraie. Sur autant de tours, elle est proche de la probabilité que la condition soit vraie.",
+					"Deux entiers conviennent, $1$ et ${{n}}$, sur ${{n}}$ entiers de même chance.",
+					"La probabilité est $\\dfrac{ {{eval:2}} }{ {{eval:n}} }{{if:gcd(2,n)>1|={{eval:(2)/(n)}}|}}$."
+				]
+			},
+			"hint": "Quand le compteur augmente-t-il ? Cherche la probabilité que cela arrive en un tour."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "8",
+				"m": "4"
+			},
+			"answers": ["\\frac{3}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "8",
+				"m": "4"
+			},
+			"answers": ["0{,}375"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne comptée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "8",
+				"m": "4"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe est strict : la borne ne fait pas augmenter le compteur."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "8",
+				"m": "4"
+			},
+			"answers": ["\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que le compteur n'augmente pas."
+			}
+		},
+		{
+			"description": "Un seul entier",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "8",
+				"m": "4"
+			},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs entiers font augmenter le compteur : compte-les tous."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "10",
+				"m": "7"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "10",
+				"m": "7"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne comptée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "10",
+				"m": "7"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe est strict : la borne ne fait pas augmenter le compteur."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "10",
+				"m": "7"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que le compteur n'augmente pas."
+			}
+		},
+		{
+			"description": "Un seul entier",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "10",
+				"m": "7"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs entiers font augmenter le compteur : compte-les tous."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"n": "6"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul entier",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"n": "6"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs entiers font augmenter le compteur : compte-les tous."
+			}
+		},
+		{
+			"description": "Probabilités multipliées",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"n": "6"
+			},
+			"answers": ["\\frac{1}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un seul tirage à chaque tour : compte les entiers qui conviennent."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"n": "6"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que le compteur n'augmente pas."
+			}
+		}
+	]
+}
