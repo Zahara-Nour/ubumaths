@@ -12,6 +12,7 @@ import {
 	estUnManifeste,
 	estUnResultat,
 	FiltreDeTables,
+	jetonLu,
 	lignesDeRequete,
 	lireLesArguments,
 	lireLesRepetitions,
@@ -400,6 +401,18 @@ describe('restauration de répétition', () => {
 });
 
 describe('lectures', () => {
+	it('lit le jeton Supabase derrière sa marque, malgré ce que `.zshrc` affiche', () => {
+		expect(jetonLu('JETON=jeton-fictif\n')).toBe('jeton-fictif');
+		expect(jetonLu('Bonjour\n\u001b[0mJETON=jeton-fictif\nau revoir\n')).toBe('jeton-fictif');
+	});
+
+	it('dit qu’il n’y a pas de jeton : vide, absent, ou sortie sans marque', () => {
+		expect(jetonLu('JETON=\n')).toBeNull();
+		expect(jetonLu('JETON=\nautre ligne\n')).toBeNull();
+		expect(jetonLu('jeton-fictif\n')).toBeNull();
+		expect(jetonLu('')).toBeNull();
+	});
+
 	it('lit les lignes d’une requête, sous ses deux formes', () => {
 		expect(lignesDeRequete('{"boundary":"x","rows":[{"sql":"a"}]}')).toEqual([{ sql: 'a' }]);
 		expect(lignesDeRequete('[{"sql":"a"}]')).toEqual([{ sql: 'a' }]);

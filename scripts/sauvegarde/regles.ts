@@ -520,6 +520,20 @@ function estUnObjet(valeur: unknown): valeur is Record<string, unknown> {
 	return typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur);
 }
 
+/** Devant le jeton dans la sortie de zsh : `.zshrc` peut afficher autre chose avant ou après. */
+export const MARQUE_DU_JETON = 'JETON=';
+
+/** Le jeton Supabase dans la sortie de zsh, ou `null` s'il n'y est pas. */
+export function jetonLu(sortie: string): string | null {
+	const debut = sortie.lastIndexOf(MARQUE_DU_JETON);
+	if (debut === -1) return null;
+	const jeton = sortie
+		.slice(debut + MARQUE_DU_JETON.length)
+		.split('\n')[0]
+		.trim();
+	return jeton === '' ? null : jeton;
+}
+
 /** Les lignes d'un `supabase db query --output-format json` : `{ rows: […] }`, ou le tableau seul. */
 export function lignesDeRequete(sortie: string): Record<string, unknown>[] | null {
 	let valeur: unknown;
