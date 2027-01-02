@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 21 objectifs en 4 groupes validée le 2027-01-02. Étape 2 en cours.
-- **Prochaine action** : dès le groupe « Chiffres et rangs » validé, paquets de « Lire et écrire les nombres ».
-- **En attente de David** : la validation des paquets de « Chiffres et rangs ».
+- **Prochaine action** : étape 2, paquets de « Lire et écrire les nombres ».
+- **En attente de David** : rien.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
@@ -86,7 +86,7 @@ Les 11 points sont couverts.
 
 Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
 
-### Chiffres et rangs (proposés le 2027-01-02, pas encore validés)
+### Chiffres et rangs (validés par David le 2027-01-02, reprise de `25b269de` de CM2 comprise)
 
 1. Chiffre d'un rang
    - M'entraîner : `4d825d44`, `9e3a862a` (labyrinthe), `b7d28fdd` (nombre mystère), et les deux modèles neufs.
