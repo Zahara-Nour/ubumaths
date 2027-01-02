@@ -10,11 +10,9 @@ status: en cours
 
 - **État** : liste et paquets validés ; les 34 modèles neufs sont en brouillon en prod, rangés et tagués (PR #5005,
   migration `20270102103103` appliquée le 2027-01-02).
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger, simuler la publication des
-  quatre dossiers et lui donner la commande ; puis étape 4 (fichier des objectifs).
-- **En attente de David** : la relecture dans `/dev/modeles`, deux adresses :
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=6~c1718129-d89c-4291-8015-905e41307b0d` (24 modèles) et
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=6~8bd9867e-2828-4155-9027-31de2bedffe8` (10 modèles).
+- **Relecture** : les 34 modèles validés par David le 2027-01-02, dans la conversation (aucun verdict en base).
+- **Prochaine action** : vérifier en base les 34 publiés, puis étape 4 (fichier des objectifs généré depuis les paquets).
+- **En attente de David** : la publication des quatre dossiers (`publier-lot.ts --publier`), simulation verte (9, 8, 7, 10).
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
