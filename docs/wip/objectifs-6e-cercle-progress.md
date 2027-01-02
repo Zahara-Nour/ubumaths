@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 18 objectifs validée par David le 2027-01-02. Aucun modèle écrit.
-- **Prochaine action** : étape 2, après la validation du groupe 1, les paquets du groupe « Décrire et tracer un cercle ».
-- **En attente de David** : la validation des paquets du groupe 1.
+- **Prochaine action** : étape 2, après la validation du groupe 2, les paquets du groupe « Utiliser un cercle ou un disque… ».
+- **En attente de David** : la validation des paquets du groupe 2 (le groupe 1 est validé).
 - **Pièges** : modèle de chapitre en brouillon, lié à aucune classe.
 - **Worktree** : `ubumaths-wt-objectifs-6e-cercle`, branche `feat/objectifs-6e-cercle`.
 
@@ -75,7 +75,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 publiés servent à des séries (`3ec74bbc` aussi en 5e et en 4e) et mélangent plusieurs objectifs : ni découpés ni modifiés, « M'entraîner »
 seulement. Aucun objectif d'un autre chapitre ne les emploie.
 
-**Utiliser les distances et les milieux : proposé le 2027-01-02, non validé.** 13 modèles à créer.
+**Utiliser les distances et les milieux : validé par David le 2027-01-02.** 13 modèles à créer.
 
 1. Calculer une longueur quand un point est sur un segment
    - M'entraîner : `4a86db27`, O1a, O1b.
@@ -102,3 +102,30 @@ seulement. Aucun objectif d'un autre chapitre ne les emploie.
    - Me tester, à créer, l'élève place le point : O6a, à la règle graduée, longueur avec des millimètres ; O6b, sur quadrillage, segment en biais.
 
 Pas pris : `4ad75841` (milieu au compas, avec la médiatrice : autre chapitre), cartes et vrai ou faux de cours.
+
+**Décrire et tracer un cercle : proposé le 2027-01-02, non validé.** 13 modèles à créer.
+
+7. Reconnaître un rayon, un diamètre, une corde sur une figure
+   - M'entraîner : `b8939937`, O7a à O7c.
+   - Me tester, à créer, même figure (cinq ou six segments) et même énoncé, « coche tous les segments qui sont… » : O7a, des rayons (piège : un
+     segment qui part du centre sans atteindre le cercle) ; O7b, des diamètres (piège : une corde proche du centre) ; O7c, des cordes (piège :
+     oublier que le diamètre en est une).
+8. Calculer le diamètre quand on connaît le rayon, et inversement
+   - M'entraîner : `b8939937`, O8a, O8b.
+   - Me tester, à créer, sans figure : O8a, le rayon donné ; O8b, le diamètre donné (moitié avec des millimètres).
+9. Tracer un cercle dont on connaît le centre et le rayon ou le diamètre
+   - M'entraîner : `40b6689d` (méthode), `c9bc598a`, O9a, O9b.
+   - Me tester, à créer, l'élève trace : O9a, le rayon donné ; O9b, le diamètre donné (piège : ouvrir le compas du diamètre).
+10. Tracer un cercle dont un segment donné est un diamètre
+    - M'entraîner : `2ba9aca2` (méthode), `c9bc598a`, O10a.
+    - Me tester, à créer, l'élève trace : O10a, segment en biais (piège : piquer le compas sur une extrémité).
+11. Retrouver la description d'un cercle déjà tracé
+    - M'entraîner : `10d20825`, O11a, O11b.
+    - Me tester, à créer, « coche toutes les phrases qui décrivent ce cercle » : O11a, par son centre et un point, ou par un diamètre ; O11b, par une
+      longueur écrite sur la figure (piège : rayon et diamètre échangés).
+12. Suivre un programme de construction avec plusieurs cercles
+    - M'entraîner : `c9bc598a`, O12a à O12c.
+    - Me tester, à créer, l'élève trace : O12a, deux cercles de rayons donnés ou passant par un point ; O12b, un cercle de diamètre donné par un
+      segment, puis un second cercle. O12c, choisir la figure qui suit le programme : à créer, « M'entraîner » seulement.
+
+`2e15c33a` (tracer un cercle de rayon donné) est de CM1-CM2 et sert à la Préparation : pas pris, O9a demande une ouverture au millimètre.
