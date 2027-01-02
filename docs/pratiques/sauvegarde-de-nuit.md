@@ -2,7 +2,7 @@
 rubrique: claude
 couvre:
   - 'scripts/sauvegarde/**'
-verifie: 2026-12-31
+verifie: 2027-01-02
 ---
 
 # La sauvegarde de nuit de la base
@@ -133,7 +133,14 @@ installer : la tâche de nuit (`pnpm surveillance:installer`) lance la sauvegard
 avec l'ancien seulement. Le noter avant de le changer.
 
 Besoins de la machine : `gpg` (Homebrew), Docker démarré, la CLI Supabase connectée et le dépôt
-principal lié au projet (`pnpm exec supabase login`, `pnpm db:link`), le `.env` du dépôt principal.
+principal lié au projet (`pnpm exec supabase login`, `pnpm db:link`), le `.env` du dépôt principal,
+et `SUPABASE_ACCESS_TOKEN` exporté par `~/.zshrc`.
+
+⚠️ **Le jeton Supabase ne se lit jamais dans le trousseau la nuit** : launchd ne lit pas `~/.zshrc`,
+la CLI le cherche alors dans le trousseau, macOS demande une autorisation à l'écran et la lecture
+attend jusqu'à son délai (nuits des 2027-01-01 et 02, « arrêtée au bout de 20 minutes », aucune
+sauvegarde). La commande le demande donc à un zsh interactif (`envDeLaCli`, `jetonLu`) et ne le donne
+qu'à la CLI Supabase ; sans jeton, elle échoue aussitôt en le disant.
 
 ## Ce que contient une sauvegarde
 
@@ -265,5 +272,5 @@ typecheck), tests `scripts/__tests__/sauvegarde.test.ts` (règles) et `scripts/_
 (étape de la nuit).
 
 _Vérifié le 2026-12-31 contre `scripts/sauvegarde/` et `scripts/nuit/`, par un essai complet sur la
-base locale puis sur la prod en lecture seule. Non vérifié : le lancement par launchd (trousseau et
-`gpg` hors d'une session de terminal), et une vraie nuit._
+base locale puis sur la prod en lecture seule. Le 2027-01-02, sous launchd : lecture du jeton, puis
+de la structure de la base. Non vérifié : une nuit entière réussie sous launchd._

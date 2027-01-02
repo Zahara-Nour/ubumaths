@@ -60,7 +60,9 @@ import {
 	FICHIER_STRUCTURE,
 	FICHIER_TACHES,
 	JOURS_GARDES,
+	jetonLu,
 	lignesDeRequete,
+	MARQUE_DU_JETON,
 	lireLesArguments,
 	lireLesRepetitions,
 	masquerLaValeur,
@@ -128,16 +130,23 @@ const TAMPON = 64 * 1024 * 1024;
 const APRES_LA_SORTIE_MS = 2000;
 const REQUETE_MINUTES = 2;
 const FICHIERS_MINUTES = 20;
+const JETON_SECONDES = 20;
 const VERROU = 'verrou';
+/** Le jeton Supabase, une fois lu (`envDeLaCli`). */
+let jeton: string | null = null;
 /** Ce que le ménage de ce lancement a supprimé : dit dans le bilan même si la suite échoue. */
 let lignesDuMenage: string[] = [];
 /** Posé avant une répétition, retiré quand la pile de test est reconstruite. */
 const REPETITION_EN_COURS = 'repetition-en-cours';
 /** Mot de passe tiré au hasard d'un essai, dans son dossier d'essai (effacé avec lui). */
 const SECRET_D_ESSAI = 'mot-de-passe-d-essai';
-/** launchd part d'un `PATH` minimal : gpg (Homebrew) et docker n'y sont pas. */
-const ENV = {
-	...process.env,
+/**
+ * launchd part d'un `PATH` minimal : gpg (Homebrew) et docker n'y sont pas. Le jeton Supabase du
+ * terminal en est retiré : seule la CLI le reçoit (`envDeLaCli`).
+ */
+const { SUPABASE_ACCESS_TOKEN: JETON_DU_TERMINAL, ...SANS_JETON } = process.env;
+const ENV: NodeJS.ProcessEnv = {
+	...SANS_JETON,
 	PATH: `${process.env.PATH ?? '/usr/bin:/bin'}:/opt/homebrew/bin:/usr/local/bin`
 };
 
@@ -170,7 +179,9 @@ function cause(sortie: string): string {
 		.split('\n')
 		.map((l) => l.trim())
 		.filter((l) => l !== '' && !/new version|recommend updating/i.test(l));
-	return (lignes.at(-1) ?? 'aucune sortie').slice(0, 300);
+	const derniere = lignes.at(-1) ?? 'aucune sortie';
+	// Le bilan et son JSON sont gardés : si la CLI citait son jeton, il n'y passerait pas.
+	return (jeton === null ? derniere : derniere.replaceAll(jeton, '…')).slice(0, 300);
 }
 
 /**
@@ -385,6 +396,40 @@ async function empreinteDe(fichier: string): Promise<string> {
 // ============================================================================
 
 /**
+ * L'environnement de la CLI Supabase. Lire la prod demande `SUPABASE_ACCESS_TOKEN`, qui vit dans
+ * `~/.zshrc`, que launchd ne lit pas. Sans lui, la CLI cherche son jeton dans le trousseau : la
+ * nuit, macOS affiche une demande d'autorisation et la CLI attend un clic sans fin (nuits des
+ * 2027-01-01 et 02). On le lit donc par un zsh interactif, et sans jeton on s'arrête aussitôt.
+ */
+function envDeLaCli(): NodeJS.ProcessEnv {
+	if (SOURCE === 'local') return ENV;
+	jeton ??= JETON_DU_TERMINAL?.trim() || jetonDeZsh();
+	if (jeton === null) {
+		throw new Echec(
+			'jeton Supabase absent (SUPABASE_ACCESS_TOKEN dans ~/.zshrc) : ' +
+				'voir docs/pratiques/sauvegarde-de-nuit.md § Installation'
+		);
+	}
+	return { ...ENV, SUPABASE_ACCESS_TOKEN: jeton };
+}
+
+/** Le jeton ne passe que par la sortie de zsh, jamais par des arguments ni par un journal. */
+function jetonDeZsh(): string | null {
+	const r = spawnSync(
+		'/bin/zsh',
+		['-ic', `print -r -- "${MARQUE_DU_JETON}$SUPABASE_ACCESS_TOKEN"`],
+		{
+			encoding: 'utf8',
+			stdio: ['ignore', 'pipe', 'ignore'],
+			timeout: JETON_SECONDES * 1000,
+			killSignal: 'SIGKILL',
+			env: ENV
+		}
+	);
+	return jetonLu(r.stdout ?? '');
+}
+
+/**
  * Un `supabase db dump`, chiffré au fil de l'eau. Le dump doit aller à sa ligne de fin : un flux
  * coupé (réseau, délai) ne devient jamais une sauvegarde.
  */
@@ -401,7 +446,7 @@ async function dumper(
 		cwd: CODE,
 		detached: true,
 		stdio: ['ignore', 'pipe', 'pipe'],
-		env: ENV
+		env: envDeLaCli()
 	});
 	let erreurs = '';
 	enfant.stderr.on('data', (morceau: Buffer) => {
@@ -475,7 +520,7 @@ function requete(sql: string): Record<string, unknown>[] {
 		maxBuffer: TAMPON,
 		timeout: REQUETE_MINUTES * MINUTE,
 		killSignal: 'SIGKILL',
-		env: ENV
+		env: envDeLaCli()
 	});
 	if (r.status !== 0) throw new Echec(`requête en échec : ${cause(`${r.stdout}\n${r.stderr}`)}`);
 	const lignes = lignesDeRequete(r.stdout);
@@ -694,8 +739,11 @@ async function lancer(essai: boolean): Promise<Resultat> {
 		// Le ménage d'abord, et quoi qu'il arrive ensuite (mot de passe absent, prod injoignable) :
 		// la politique de confidentialité promet 30 jours, pas « 30 jours si tout va bien ».
 		if (!essai) lignesDuMenage = faireLeMenage(date);
-		const secret = motDePasse(essai);
+		// Avant ce qui peut manquer (mot de passe, jeton) : des données réelles ne restent pas dans la
+		// pile de test parce que la sauvegarde du jour ne peut pas se faire.
 		const reste = await effacerUnReste();
+		const secret = motDePasse(essai);
+		envDeLaCli();
 		travail = essai ? mkdtempSync(join(RACINE, ESSAI)) : `${final}${EN_COURS}`;
 		if (!essai) mkdirSync(travail, { mode: 0o700 });
 
