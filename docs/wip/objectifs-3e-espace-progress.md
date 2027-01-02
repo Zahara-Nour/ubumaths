@@ -8,14 +8,17 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées le 2027-01-02. Étape 3 : les 37 modèles sont en prod, en brouillon (ids dans les JSON) ;
-  migration de rangement `20270102103141` prouvée (rouge sans, verte avec) et auditée sans finding bloquant.
-- **Prochaine action** : PR de rangement mergée → `db:migrate` (lister avant : les lots de 6e et de probabilités migrent en même
-  temps), contrôle en prod, puis adresses de relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant la relecture (validation 3), puis `publier-lot.ts --publier`.
+- **État** : étapes 1 et 2 validées le 2027-01-02. Étape 3 : les 37 modèles sont en prod, en brouillon, rangés (PR #5008,
+  migration `20270102103141` appliquée et contrôlée le 2027-01-02).
+- **Prochaine action** : après la relecture, corrections éventuelles, simulation de `publier-lot.ts` sur les 4 dossiers, puis étape 4
+  (fichier des objectifs).
+- **En attente de David** : relire les 37 modèles (validation 3), puis les publier :
+  - propriétés (8) : `https://www.chiph.re/dev/modeles?noeud=3~ae67e98f-5588-45e0-a23e-cd6eece43dc8&statut=draft`
+  - sections planes (20) : `https://www.chiph.re/dev/modeles?noeud=3~79a5ec75-b67e-4787-87e1-d76e9facf094&statut=draft`
+  - boule (9) : `https://www.chiph.re/dev/modeles?noeud=3~17e866a3-f184-4d42-99f1-b928fda1129d&statut=draft`
 - **À dire à la relecture** : deux choix reformulés, « une ellipse aplatie » et « un parallélogramme sans angle droit ».
 - **Pièges** : `7bb95104` mélange les sections du pavé, du cylindre et de la boule, et sert aux séries : ne pas le découper.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace-rangement`.
+- **Worktree** : aucun (retiré au merge de #5008) ; en rouvrir un depuis `origin/main` pour la suite.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit : trigonométrie, `docs/archive/wip/objectifs-3e-trigonometrie-progress.md`.
 
