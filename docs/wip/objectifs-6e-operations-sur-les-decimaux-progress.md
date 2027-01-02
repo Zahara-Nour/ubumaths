@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste des 21 objectifs validée (2027-01-02) ; paquets du groupe 1 proposés.
-- **Prochaine action** : après validation du groupe 1, proposer les paquets du groupe 2 (Multiplier).
-- **En attente de David** : valider les paquets du groupe 1, « Additionner et soustraire » (étape 2).
+- **État** : liste des 21 objectifs validée (2027-01-02) ; paquets du groupe 1 validés, groupe 2 proposés.
+- **Prochaine action** : après validation du groupe 2, proposer les paquets du groupe 3 (Contrôler et résoudre).
+- **En attente de David** : valider les paquets du groupe 2, « Multiplier » (étape 2).
 - **Pièges** : chapitres voisins pris par d'autres sessions (`6e-nombres-decimaux`, `6e-division`, `6e-cercle`) : ne
   modifier aucun modèle publié sans regarder s'ils s'en servent.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-operations-sur-les-decimaux`, branche
@@ -67,7 +67,7 @@ nombre de départ d'un programme (chapitre `6e-nombre-cache-schemas-et-motifs`) 
 
 E = « M'entraîner », T = « Me tester ».
 
-### Additionner et soustraire — proposé le 2027-01-02, à valider
+### Additionner et soustraire — validé par David (2027-01-02)
 
 | Objectif | Modèle                                                                                   | Paquets | État     |
 | -------- | ---------------------------------------------------------------------------------------- | ------- | -------- |
@@ -99,3 +99,39 @@ E = « M'entraîner », T = « Me tester ».
 13 modèles à créer. `b586bdf8` et `4b0b03b7` mélangent trois cas : pas dans T. Écartés : `6a16303a` (proche de `7d57fb3b`),
 `08bbf1c6` (sert au Grand Prix), les grilles à rayer `92c614f3` et `967b47ac` (jeu de recherche). Les modèles de problèmes
 additifs du CM2 (`f0f354c8`, `fd017309`, `960e6a84`) n'ont pas la 6e dans leurs niveaux et mêlent fractions et grands nombres.
+
+### Multiplier — proposé le 2027-01-02, à valider
+
+| Objectif | Modèle                                                                                             | Paquets | État     |
+| -------- | -------------------------------------------------------------------------------------------------- | ------- | -------- |
+| 6        | `f2b6a2bc` Méthode : multiplier un décimal par 0,01 ou par 0,001                                   | E       | existe   |
+| 6        | `7c1f54d2`, `d3348c15` (0,1), `bac3e110` (0,01), `4a097db2` (0,001), `e1b540fa` (les trois)        | E       | existent |
+| 6        | O6a : cas 1, sans zéro à écrire (374,5 × 0,01)                                                     | E, T    | à créer  |
+| 6        | O6b : cas 2, même énoncé, zéros à écrire (3,2 × 0,001)                                             | E, T    | à créer  |
+| 7        | `e3d87166` Multiplier par 0,1, c'est diviser par 10                                                | E       | existe   |
+| 7        | O7a : cas 1, compléter 47,3 × 0,01 = 47,3 ÷ ?                                                      | E, T    | à créer  |
+| 7        | O7b : cas 2, même énoncé, 47,3 ÷ 1 000 = 47,3 × ?                                                  | E, T    | à créer  |
+| 8        | `44d352a2` Compléter une multiplication par 0,1, 0,01 ou 0,001                                     | E       | existe   |
+| 8        | O8a : cas 1, trouver le nombre de départ (? × 0,01 = 3,47)                                         | E, T    | à créer  |
+| 8        | O8b : cas 2, même énoncé, trouver 0,1, 0,01 ou 0,001 (52,6 × ? = 0,526)                            | E, T    | à créer  |
+| 9        | `f5651c7d` Un produit de décimaux par l'aire (en deux étapes guidées)                              | E       | existe   |
+| 9        | O9a : cas 1, côtés plus grands que 1 (3,4 m sur 2,5 m)                                             | E, T    | à créer  |
+| 9        | O9b : cas 2, même énoncé, côtés plus petits que 1 (0,8 m sur 0,6 m)                                | E, T    | à créer  |
+| 10       | `33ff7000` Dernier chiffre et décimales d'un produit de décimaux                                   | E       | existe   |
+| 10       | `6268eb21` Placer la virgule dans le produit                                                       | E       | existe   |
+| 10       | `571ca739` Calculer un produit à partir d'un produit connu                                         | E       | existe   |
+| 10       | O10a : cas 1, « Sachant que 23 × 14 = 322, calcule 2,3 × 1,4 »                                     | E, T    | à créer  |
+| 10       | O10b : cas 2, même énoncé, zéros à écrire (0,3 × 0,12)                                             | E, T    | à créer  |
+| 10       | O10c : cas 3, même énoncé, le produit des entiers finit par 0 (2,5 × 1,4)                          | E, T    | à créer  |
+| 11       | `a77e20d1` Méthode : les étapes du calcul d'un produit de deux décimaux                            | E       | existe   |
+| 11       | `814a46a9` (entier × décimal), `3c40e59b`, `ddbce820` calculer un produit                          | E       | existent |
+| 11       | `a29bf7c7` Poser la multiplication de deux nombres décimaux                                        | E       | existe   |
+| 11       | `341cdac0`, `04586513` (0,5), `e8db6091` (1,5), `7607426e` (2,5)                                   | E       | existent |
+| 11       | O11a : cas 1, avec les tables (0,6 × 0,07)                                                         | E, T    | à créer  |
+| 11       | O11b : cas 2, même énoncé, à poser au brouillon (3,4 × 1,6)                                        | E, T    | à créer  |
+| 12       | `77948f7d` Méthode : choisir les facteurs à regrouper dans un produit                              | E       | existe   |
+| 12       | `918598f5`, `9826af8b`, `4b543657` Calculer astucieusement un produit                              | E       | existent |
+| 12       | O12a : dans un produit de trois nombres, trouver les deux à multiplier en premier (0,25 × 7,3 × 4) | E, T    | à créer  |
+
+14 modèles à créer. `e3d87166` et `44d352a2` mélangent les deux cas : pas dans T. L'aire d'un rectangle sert aussi au chapitre
+`6e-perimetres-et-aires` : `fdd849f5` n'est pas repris, il mêle entiers, conversions et lectures de figures.
