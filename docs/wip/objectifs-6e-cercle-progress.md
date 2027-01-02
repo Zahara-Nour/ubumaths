@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées ; étape 3, les 39 modèles sont écrits, vus et joués à l'écran (PR des modèles).
-- **Prochaine action** : PR mergée → rouvrir un worktree, simuler, puis David crée les 39 brouillons (trois dossiers
-  `scripts/questions/6e-objectifs-cercle-{distances,tracer,problemes}`) ; ensuite commiter les `id`, migration de rangement.
-- **En attente de David** : rien avant le merge ; ensuite, la création des brouillons.
+- **État** : étape 3, les 39 modèles sont mergés (#5011). Aucun brouillon en base pour l'instant.
+- **Prochaine action** : une fois les brouillons créés, commiter les `id` écrits dans les JSON, puis `migration-rangement.ts`, PR,
+  `db:migrate`, relecture dans `/dev/modeles`.
+- **En attente de David** : créer les 39 brouillons (`create-questions.ts --publier` sur les trois dossiers, depuis ce worktree).
 - **Pièges** : modèle de chapitre en brouillon, lié à aucune classe. Une fois les `id` écrits, ne plus relancer `g1.py` à `g3.py`.
-- **Worktree** : `ubumaths-wt-objectifs-6e-cercle`, branche `feat/objectifs-6e-cercle`.
+- **Worktree** : `ubumaths-wt-objectifs-6e-cercle`, branche `feat/objectifs-6e-cercle-rangement`.
 
 Démarche : skill `/objectifs-chapitre`.
 
