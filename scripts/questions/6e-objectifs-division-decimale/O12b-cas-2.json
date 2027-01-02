@@ -83,7 +83,7 @@
 						{
 							"answer": "{{eval:Q/10;d}}",
 							"label": "Zéro des unités oublié",
-							"message": "Le quotient est plus petit que $1$ : il commence par un zéro."
+							"message": "Le quotient est plus petit que $1$. Il commence par un zéro."
 						}
 					]
 				}
@@ -142,7 +142,7 @@
 			"answers": ["9.6"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le quotient est plus petit que $1$ : il commence par un zéro."
+				"expectedErrorMessage": "Le quotient est plus petit que $1$. Il commence par un zéro."
 			}
 		}
 	]

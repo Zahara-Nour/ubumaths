@@ -53,7 +53,7 @@
 			"hint": "Écris d'abord la quantité dans l'unité demandée."
 		},
 		{
-			"statement": "On coupe un ruban de ${{eval:X/10;d}}~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nUn morceau mesure $?~\\unit{cm}$.",
+			"statement": "On coupe un ruban de ${{eval:X/10;d}}~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nUn morceau mesure $?$ centimètres.",
 			"variables": [
 				{
 					"name": "n",

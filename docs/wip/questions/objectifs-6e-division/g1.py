@@ -24,7 +24,7 @@ def chiffres(n, erreurs, q, bornes, d, r0=0):
     m = {10: '10', 100: '100', 1000: '1\\,000', 10000: '10\\,000', 1: '1'}
     return pb('Dans la division euclidienne de ${{N}}$ par ${{d}}$, le nombre de chiffres du quotient est $?$.',
               [(str(n), [(str(x), *e) for x, e in erreurs])], vs(d=d, q=q, r='%d..{{eval:d-1}}' % r0, N='eval:d*q+r'),
-              ['On encadre ${{N}}$ : ${{d}}\\times%s=%s$ et ${{d}}\\times%s=%s$.' % (m[bas], fois(bas), m[haut], fois(haut)),
+              ['On encadre ${{N}}$ entre deux produits : ${{d}}\\times%s=%s$ et ${{d}}\\times%s=%s$.' % (m[bas], fois(bas), m[haut], fois(haut)),
                '${{N}}$ est entre les deux : le quotient est au moins $%s$ et plus petit que $%s$.' % (m[bas], m[haut]),
                'Le quotient a donc $%d$ chiffre%s.' % (n, 's' if n > 1 else '')],
               'Compare ${{N}}$ à ${{d}}\\times10$, à ${{d}}\\times100$, à ${{d}}\\times1\\,000$.', ['N >= %d' % bornes[0], 'N <= %d' % bornes[1]])

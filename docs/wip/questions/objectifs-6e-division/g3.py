@@ -33,7 +33,7 @@ def verifier(x, q):
 
 modele('O11a-cas-1', T11 % 1, 'Le dividende est plus grand que le diviseur.',
        [posee(POSE, '{{N}}', [(d('N/d'), [(ev('floor(N/d)'), 'Quotient entier', 'Il reste quelque chose : place la virgule et continue.'), (d('floor(N/d)+mod(N,d)/10'), 'Reste écrit après la virgule', 'Le reste n\'est pas la partie décimale : change-le en dixièmes et continue.')])],
-              vs(d='4|5|8', N='21..199'), ['Après le chiffre des unités, il reste ${{r}}$ : on place la virgule au quotient, on ajoute un zéro au dividende et on continue.'.replace('{{r}}', ev('mod(N,d)')), '${{N}}\\div{{d}}=%s$' % d('N/d'), verifier('{{N}}', d('N/d'))],
+              vs(d='4|5|8', N='21..99'), ['Après le chiffre des unités, il reste ${{r}}$ : on place la virgule au quotient, on ajoute un zéro au dividende et on continue.'.replace('{{r}}', ev('mod(N,d)')), '${{N}}\\div{{d}}=%s$' % d('N/d'), verifier('{{N}}', d('N/d'))],
               'Le reste n\'est pas nul : combien de dixièmes cela fait-il ?', ['mod(N,d) != 0'], decimal=True)], delay=180)
 modele('O11b-cas-2', T11 % 2, 'Le dividende est plus petit que le diviseur.',
        [posee(POSE, '{{N}}', [(d('N/d'), [(d('10*N/d'), 'Zéro des unités oublié', 'Le quotient est plus petit que $1$ : il commence par un zéro.')])],

@@ -28,7 +28,7 @@
 			"conditions": ["mod(T,d) != 0", "mod(100*T,d) == 0"],
 			"correction": {
 				"steps": [
-					"Après les dixièmes, il reste ${{eval:mod(T,d)}}$ : on ajoute un zéro au dividende et on continue.",
+					"Après les dixièmes, il reste ${{eval:mod(T,d)}}$. On ajoute un zéro au dividende et on continue.",
 					"${{eval:T/10;d}}\\div{{d}}={{eval:T/d/10;d}}$",
 					"On vérifie : ${{d}}\\times{{eval:T/d/10;d}}={{eval:T/10;d}}$."
 				]

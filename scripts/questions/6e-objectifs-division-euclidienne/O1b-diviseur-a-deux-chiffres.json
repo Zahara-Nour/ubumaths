@@ -53,7 +53,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On encadre ${{N}}$ : ${{d}}\\times10={{eval:d*10}}$ et ${{d}}\\times100={{eval:d*100}}$.",
+					"On encadre ${{N}}$ entre deux produits : ${{d}}\\times10={{eval:d*10}}$ et ${{d}}\\times100={{eval:d*100}}$.",
 					"${{N}}$ est entre les deux : le quotient est au moins $10$ et plus petit que $100$.",
 					"Le quotient a donc $2$ chiffres."
 				]
@@ -100,7 +100,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On encadre ${{N}}$ : ${{d}}\\times1={{eval:d*1}}$ et ${{d}}\\times10={{eval:d*10}}$.",
+					"On encadre ${{N}}$ entre deux produits : ${{d}}\\times1={{eval:d*1}}$ et ${{d}}\\times10={{eval:d*10}}$.",
 					"${{N}}$ est entre les deux : le quotient est au moins $1$ et plus petit que $10$.",
 					"Le quotient a donc $1$ chiffre."
 				]
@@ -147,7 +147,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On encadre ${{N}}$ : ${{d}}\\times100={{eval:d*100}}$ et ${{d}}\\times1\\,000={{d}}\\,000$.",
+					"On encadre ${{N}}$ entre deux produits : ${{d}}\\times100={{eval:d*100}}$ et ${{d}}\\times1\\,000={{d}}\\,000$.",
 					"${{N}}$ est entre les deux : le quotient est au moins $100$ et plus petit que $1\\,000$.",
 					"Le quotient a donc $3$ chiffres."
 				]
@@ -194,7 +194,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On encadre ${{N}}$ : ${{d}}\\times10={{eval:d*10}}$ et ${{d}}\\times100={{eval:d*100}}$.",
+					"On encadre ${{N}}$ entre deux produits : ${{d}}\\times10={{eval:d*10}}$ et ${{d}}\\times100={{eval:d*100}}$.",
 					"${{N}}$ est entre les deux : le quotient est au moins $10$ et plus petit que $100$.",
 					"Le quotient a donc $2$ chiffres."
 				]

@@ -23,10 +23,17 @@ DECIMALE = 'Nombres et calculs > Décimaux : calculs > division'
 P_DECIMALE, P_PB_DECIMALE, P_EUCLIDIENNE, P_PB_EUCLIDIENNE = '6-121', '6-122', '6-123', '6-124'
 
 
+def _sans_deux_points(x):
+    """« … que $8$ : on divise » → « … que $8$. On divise » : après une formule, même insécable, le « : » passe à la ligne."""
+    def point(m):
+        return m[1] + '. ' + m[2].upper() if x[:m.start()].count('$') % 2 == 0 else m[0]
+    return re.sub(r"(?<=[\w°'] )(\$[^$]*\$) : (\w)", point, x)
+
+
 def insecable(x):
     """Espace insécable devant « : », sinon il passe seul à la ligne sur téléphone."""
     if isinstance(x, str):
-        return x.replace(' :', '\u00a0:')
+        return _sans_deux_points(x).replace(' :', '\u00a0:')
     if isinstance(x, list):
         return [insecable(y) for y in x]
     return {k: insecable(v) for k, v in x.items()} if isinstance(x, dict) else x

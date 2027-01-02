@@ -65,7 +65,7 @@
 						{
 							"answer": "{{eval:q+1}}",
 							"label": "Quotient trop grand",
-							"message": "Multiplie ton quotient par ${{d}}$ : tu dépasses ${{N}}$."
+							"message": "Multiplie ton quotient par ${{d}}$. Tu dépasses ${{N}}$."
 						}
 					]
 				},
@@ -126,7 +126,7 @@
 			"answers": ["286", "0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Multiplie ton quotient par $9$ : tu dépasses $2565$."
+				"expectedErrorMessage": "Multiplie ton quotient par $9$. Tu dépasses $2565$."
 			}
 		}
 	]

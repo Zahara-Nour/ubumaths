@@ -33,12 +33,12 @@
 						{
 							"answer": "0",
 							"label": "Première couleur",
-							"message": "Le reste est $0$ : le dernier motif est terminé, on n'en commence pas un autre."
+							"message": "Le reste est $0$. Le dernier motif est terminé, on n'en commence pas un autre."
 						},
 						{
 							"answer": "2",
 							"label": "Avant-dernière couleur",
-							"message": "Le reste est $0$ : c'est la dernière couleur du motif."
+							"message": "Le reste est $0$. C'est la dernière couleur du motif."
 						}
 					]
 				}
@@ -46,7 +46,7 @@
 			"correction": {
 				"steps": [
 					"Le motif compte $4$ perles : ${{N}}=4\\times{{q}}$, le reste est $0$.",
-					"Cette place termine le motif n° ${{q}}$ : c'est la dernière couleur, jaune."
+					"Cette place termine le motif n° ${{q}}$. C'est la dernière couleur, jaune."
 				]
 			},
 			"hint": "Combien de perles compte le motif qui se répète ? Combien de motifs entiers avant celle que tu cherches ?"
@@ -71,12 +71,12 @@
 						{
 							"answer": "0",
 							"label": "Première couleur",
-							"message": "Le reste est $0$ : le dernier motif est terminé, on n'en commence pas un autre."
+							"message": "Le reste est $0$. Le dernier motif est terminé, on n'en commence pas un autre."
 						},
 						{
 							"answer": "3",
 							"label": "Avant-dernière couleur",
-							"message": "Le reste est $0$ : c'est la dernière couleur du motif."
+							"message": "Le reste est $0$. C'est la dernière couleur du motif."
 						}
 					]
 				}
@@ -84,7 +84,7 @@
 			"correction": {
 				"steps": [
 					"Le motif compte $5$ lampes : ${{N}}=5\\times{{q}}$, le reste est $0$.",
-					"Cette place termine le motif n° ${{q}}$ : c'est la dernière couleur, bleue."
+					"Cette place termine le motif n° ${{q}}$. C'est la dernière couleur, bleue."
 				]
 			},
 			"hint": "Combien de lampes compte le motif qui se répète ? Combien de motifs entiers avant celle que tu cherches ?"
@@ -113,7 +113,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le reste est $0$ : le dernier motif est terminé, on n'en commence pas un autre."
+				"expectedErrorMessage": "Le reste est $0$. Le dernier motif est terminé, on n'en commence pas un autre."
 			}
 		},
 		{
@@ -126,7 +126,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le reste est $0$ : c'est la dernière couleur du motif."
+				"expectedErrorMessage": "Le reste est $0$. C'est la dernière couleur du motif."
 			}
 		},
 		{
@@ -151,7 +151,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le reste est $0$ : le dernier motif est terminé, on n'en commence pas un autre."
+				"expectedErrorMessage": "Le reste est $0$. Le dernier motif est terminé, on n'en commence pas un autre."
 			}
 		},
 		{
@@ -164,7 +164,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le reste est $0$ : c'est la dernière couleur du motif."
+				"expectedErrorMessage": "Le reste est $0$. C'est la dernière couleur du motif."
 			}
 		}
 	]

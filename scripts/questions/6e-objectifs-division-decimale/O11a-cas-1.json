@@ -22,13 +22,13 @@
 				},
 				{
 					"name": "N",
-					"expression": "21..199"
+					"expression": "21..99"
 				}
 			],
 			"conditions": ["mod(N,d) != 0"],
 			"correction": {
 				"steps": [
-					"Après le chiffre des unités, il reste ${{eval:mod(N,d)}}$ : on place la virgule au quotient, on ajoute un zéro au dividende et on continue.",
+					"Après le chiffre des unités, il reste ${{eval:mod(N,d)}}$. On place la virgule au quotient, on ajoute un zéro au dividende et on continue.",
 					"${{N}}\\div{{d}}={{eval:N/d;d}}$",
 					"On vérifie : ${{d}}\\times{{eval:N/d;d}}={{N}}$."
 				]
@@ -59,9 +59,9 @@
 			"variationIndex": 0,
 			"variables": {
 				"d": "8",
-				"N": "41"
+				"N": "31"
 			},
-			"answers": ["5.125"],
+			"answers": ["3.875"],
 			"expected": {
 				"status": "correct"
 			}
@@ -71,9 +71,9 @@
 			"variationIndex": 0,
 			"variables": {
 				"d": "8",
-				"N": "41"
+				"N": "31"
 			},
-			"answers": ["5"],
+			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Il reste quelque chose : place la virgule et continue."
@@ -84,9 +84,9 @@
 			"variationIndex": 0,
 			"variables": {
 				"d": "8",
-				"N": "41"
+				"N": "31"
 			},
-			"answers": ["5.1"],
+			"answers": ["3.7"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Le reste n'est pas la partie décimale : change-le en dixièmes et continue."

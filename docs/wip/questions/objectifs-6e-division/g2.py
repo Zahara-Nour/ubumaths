@@ -86,8 +86,8 @@ modele('O7b-en-trois-questions', T7 + ', étape par étape', 'Trois questions qu
 T8 = 'Convertir une durée avec une division : cas %d'
 
 
-def duree(petit, grand, d, faux, message, q, r, hint, rappel, nom):
-    return pb('$${{N}}~%s=?~%s~?~%s$$' % (petit, grand, petit), [('{{q}}', [(ev('floor(N/%d)' % faux), 'Mauvais diviseur', message)]), ('{{r}}', [(ev('mod(N,%d)' % faux), 'Mauvais diviseur', message), (ev('%d-r' % d), 'Ce qui manque', 'Tu as compté ce qui manque pour %s de plus : on demande ce qui reste.' % nom)])],
+def duree(petit, grand, d, faux, message, q, r, hint, rappel, nom, enonce=None):
+    return pb(enonce or '$${{N}}~%s=?~%s~?~%s$$' % (petit, grand, petit), [('{{q}}', [(ev('floor(N/%d)' % faux), 'Mauvais diviseur', message)]), ('{{r}}', [(ev('mod(N,%d)' % faux), 'Mauvais diviseur', message), (ev('%d-r' % d), 'Ce qui manque', 'Tu as compté ce qui manque pour %s de plus : on demande ce qui reste.' % nom)])],
               vs(q=q, r=r, N='eval:%d*q+r' % d), ['%s : on divise ${{N}}$ par $%d$.' % (rappel, d), '${{N}}=(%d\\times{{q}})+{{r}}$' % d, 'Le quotient donne ${{q}}~%s$ et le reste ${{r}}~%s$.' % (grand, petit)], hint,
               distinctes('q', 'floor(N/%d)' % faux) + distinctes('r', 'mod(N,%d)' % faux, '%d-r' % d))
 
@@ -98,8 +98,8 @@ modele('O8a-minutes-et-secondes', T8 % 1, 'Des minutes en heures et minutes, des
        [duree(MIN, H, 60, 100, 'Une heure compte $60$ minutes, pas $100$.', '2..9', '5..55', 'Combien de fois $60$ minutes dans ${{N}}$ minutes ?', 'Une heure compte $60$ minutes', 'une heure'),
         duree(S, MIN, 60, 100, 'Une minute compte $60$ secondes, pas $100$.', '2..9', '5..55', 'Combien de fois $60$ secondes dans ${{N}}$ secondes ?', 'Une minute compte $60$ secondes', 'une minute')], consigne='Convertis.', options=Z)
 modele('O8b-jours-et-semaines', T8 % 2, 'Des heures en jours et heures, des jours en semaines et jours.',
-       [duree(HE, J, 24, 12, 'Un jour compte $24$ heures, pas $12$.', '2..9', '2..22', 'Combien de fois $24$ heures dans ${{N}}$ heures ?', 'Un jour compte $24$ heures', 'un jour'),
-        duree(J, SEM, 7, 10, 'Une semaine compte $7$ jours, pas $10$.', '6..30', '2..5', 'Combien de fois $7$ jours dans ${{N}}$ jours ?', 'Une semaine compte $7$ jours', 'une semaine')], consigne='Convertis.', options=Z)
+       [duree(HE, J, 24, 12, 'Un jour compte $24$ heures, pas $12$.', '2..9', '2..22', 'Combien de fois $24$ heures dans ${{N}}$ heures ?', 'Un jour compte $24$ heures', 'un jour', '${{N}}$ heures, c\'est $?$ jours et $?$ heures.'),
+        duree(J, SEM, 7, 10, 'Une semaine compte $7$ jours, pas $10$.', '6..30', '2..5', 'Combien de fois $7$ jours dans ${{N}}$ jours ?', 'Une semaine compte $7$ jours', 'une semaine', '${{N}}$ jours, c\'est $?$ semaines et $?$ jours.')], consigne='Convertis.', options=Z)
 
 # --- Objectif 9 : répétitions --------------------------------------------------------------------------------------------------------
 JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']

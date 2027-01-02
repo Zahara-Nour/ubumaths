@@ -39,7 +39,7 @@
 						{
 							"answer": "{{eval:(floor(1*n/d)+1)/1;d}}",
 							"label": "Arrondi au-dessus",
-							"message": "Le chiffre des dixièmes est plus petit que $5$ : on n'arrondit pas au-dessus."
+							"message": "Le chiffre des dixièmes est plus petit que $5$. On n'arrondit pas au-dessus."
 						},
 						{
 							"answer": "{{eval:floor(10*n/d)/10;d}}",
@@ -52,7 +52,7 @@
 			"correction": {
 				"steps": [
 					"On calcule jusqu'aux dixièmes : ${{n}}\\div{{d}}={{eval:floor(10*n/d)/10;d}}\\ldots$",
-					"Le chiffre des dixièmes est ${{eval:mod(floor(10*n/d),10)}}$ : on arrondit au-dessous.",
+					"Le chiffre des dixièmes est ${{eval:mod(floor(10*n/d),10)}}$. On arrondit au-dessous.",
 					"La valeur arrondie à l'unité est ${{eval:floor(1*n/d)/1;d}}$."
 				]
 			},
@@ -84,7 +84,7 @@
 						{
 							"answer": "{{eval:(floor(10*n/d)+1)/10;d}}",
 							"label": "Arrondi au-dessus",
-							"message": "Le chiffre des centièmes est plus petit que $5$ : on n'arrondit pas au-dessus."
+							"message": "Le chiffre des centièmes est plus petit que $5$. On n'arrondit pas au-dessus."
 						},
 						{
 							"answer": "{{eval:floor(100*n/d)/100;d}}",
@@ -97,7 +97,7 @@
 			"correction": {
 				"steps": [
 					"On calcule jusqu'aux centièmes : ${{n}}\\div{{d}}={{eval:floor(100*n/d)/100;d}}\\ldots$",
-					"Le chiffre des centièmes est ${{eval:mod(floor(100*n/d),10)}}$ : on arrondit au-dessous.",
+					"Le chiffre des centièmes est ${{eval:mod(floor(100*n/d),10)}}$. On arrondit au-dessous.",
 					"La valeur arrondie au dixième est ${{eval:floor(10*n/d)/10;d}}$."
 				]
 			},
@@ -129,7 +129,7 @@
 						{
 							"answer": "{{eval:(floor(100*n/d)+1)/100;d}}",
 							"label": "Arrondi au-dessus",
-							"message": "Le chiffre des millièmes est plus petit que $5$ : on n'arrondit pas au-dessus."
+							"message": "Le chiffre des millièmes est plus petit que $5$. On n'arrondit pas au-dessus."
 						},
 						{
 							"answer": "{{eval:floor(1000*n/d)/1000;d}}",
@@ -142,7 +142,7 @@
 			"correction": {
 				"steps": [
 					"On calcule jusqu'aux millièmes : ${{n}}\\div{{d}}={{eval:floor(1000*n/d)/1000;d}}\\ldots$",
-					"Le chiffre des millièmes est ${{eval:mod(floor(1000*n/d),10)}}$ : on arrondit au-dessous.",
+					"Le chiffre des millièmes est ${{eval:mod(floor(1000*n/d),10)}}$. On arrondit au-dessous.",
 					"La valeur arrondie au centième est ${{eval:floor(100*n/d)/100;d}}$."
 				]
 			},
@@ -172,7 +172,7 @@
 			"answers": ["5"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le chiffre des dixièmes est plus petit que $5$ : on n'arrondit pas au-dessus."
+				"expectedErrorMessage": "Le chiffre des dixièmes est plus petit que $5$. On n'arrondit pas au-dessus."
 			}
 		},
 		{
@@ -210,7 +210,7 @@
 			"answers": ["24.4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le chiffre des centièmes est plus petit que $5$ : on n'arrondit pas au-dessus."
+				"expectedErrorMessage": "Le chiffre des centièmes est plus petit que $5$. On n'arrondit pas au-dessus."
 			}
 		},
 		{
@@ -248,7 +248,7 @@
 			"answers": ["4.34"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le chiffre des millièmes est plus petit que $5$ : on n'arrondit pas au-dessus."
+				"expectedErrorMessage": "Le chiffre des millièmes est plus petit que $5$. On n'arrondit pas au-dessus."
 			}
 		},
 		{

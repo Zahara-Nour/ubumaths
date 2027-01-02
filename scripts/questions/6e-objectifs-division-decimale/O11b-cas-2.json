@@ -28,7 +28,7 @@
 			"conditions": ["N < d", "mod(N,d) != 0"],
 			"correction": {
 				"steps": [
-					"${{N}}$ est plus petit que ${{d}}$ : le quotient commence par $0$, puis la virgule.",
+					"${{N}}$ est plus petit que ${{d}}$. Le quotient commence par $0$, puis la virgule.",
 					"${{N}}\\div{{d}}={{eval:N/d;d}}$",
 					"On vérifie : ${{d}}\\times{{eval:N/d;d}}={{N}}$."
 				]
@@ -41,7 +41,7 @@
 						{
 							"answer": "{{eval:10*N/d;d}}",
 							"label": "Zéro des unités oublié",
-							"message": "Le quotient est plus petit que $1$ : il commence par un zéro."
+							"message": "Le quotient est plus petit que $1$. Il commence par un zéro."
 						}
 					]
 				}
@@ -71,7 +71,7 @@
 			"answers": ["8.75"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le quotient est plus petit que $1$ : il commence par un zéro."
+				"expectedErrorMessage": "Le quotient est plus petit que $1$. Il commence par un zéro."
 			}
 		}
 	]

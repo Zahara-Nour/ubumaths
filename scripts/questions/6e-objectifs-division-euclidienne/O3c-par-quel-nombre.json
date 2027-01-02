@@ -41,7 +41,7 @@
 						{
 							"answer": "1",
 							"label": "Deuxième nombre",
-							"message": "Compare le reste ${{r}}$ à ${{b}}$ : il doit être plus petit que le diviseur."
+							"message": "Compare le reste ${{r}}$ à ${{b}}$. Il doit être plus petit que le diviseur."
 						},
 						{
 							"answer": "2",
@@ -59,7 +59,7 @@
 			"correction": {
 				"steps": [
 					"Le reste doit être plus petit que le diviseur.",
-					"${{r}}$ est plus petit que ${{a}}$, mais pas que ${{b}}$ : on a divisé par ${{a}}$."
+					"${{r}}$ est plus petit que ${{a}}$, mais pas que ${{b}}$. On a divisé par ${{a}}$."
 				]
 			},
 			"hint": "Quel nombre peut être le diviseur ? Le reste doit être plus petit que lui."
@@ -110,7 +110,7 @@
 			"correction": {
 				"steps": [
 					"Le reste doit être plus petit que le diviseur.",
-					"${{r}}$ est plus petit que ${{b}}$, mais pas que ${{a}}$ : on a divisé par ${{b}}$."
+					"${{r}}$ est plus petit que ${{b}}$, mais pas que ${{a}}$. On a divisé par ${{b}}$."
 				]
 			},
 			"hint": "Quel nombre peut être le diviseur ? Le reste doit être plus petit que lui."
@@ -148,7 +148,7 @@
 						{
 							"answer": "1",
 							"label": "Deuxième nombre",
-							"message": "Compare le reste ${{r}}$ à ${{b}}$ : il doit être plus petit que le diviseur."
+							"message": "Compare le reste ${{r}}$ à ${{b}}$. Il doit être plus petit que le diviseur."
 						},
 						{
 							"answer": "3",
@@ -161,7 +161,7 @@
 			"correction": {
 				"steps": [
 					"Le reste doit être plus petit que le diviseur.",
-					"${{r}}$ est plus petit que ${{a}}$ et que ${{b}}$ : l'égalité convient pour les deux divisions."
+					"${{r}}$ est plus petit que ${{a}}$ et que ${{b}}$. L'égalité convient pour les deux divisions."
 				]
 			},
 			"hint": "Quel nombre peut être le diviseur ? Le reste doit être plus petit que lui."
@@ -199,7 +199,7 @@
 						{
 							"answer": "1",
 							"label": "Deuxième nombre",
-							"message": "Compare le reste ${{r}}$ à ${{b}}$ : il doit être plus petit que le diviseur."
+							"message": "Compare le reste ${{r}}$ à ${{b}}$. Il doit être plus petit que le diviseur."
 						},
 						{
 							"answer": "2",
@@ -212,7 +212,7 @@
 			"correction": {
 				"steps": [
 					"Le reste doit être plus petit que le diviseur.",
-					"${{r}}$ n'est plus petit ni que ${{a}}$, ni que ${{b}}$ : ce n'est l'égalité d'aucune des deux divisions."
+					"${{r}}$ n'est plus petit ni que ${{a}}$, ni que ${{b}}$. Ce n'est l'égalité d'aucune des deux divisions."
 				]
 			},
 			"hint": "Quel nombre peut être le diviseur ? Le reste doit être plus petit que lui."
@@ -245,7 +245,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Compare le reste $10$ à $8$ : il doit être plus petit que le diviseur."
+				"expectedErrorMessage": "Compare le reste $10$ à $8$. Il doit être plus petit que le diviseur."
 			}
 		},
 		{
@@ -378,7 +378,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Compare le reste $3$ à $19$ : il doit être plus petit que le diviseur."
+				"expectedErrorMessage": "Compare le reste $3$ à $19$. Il doit être plus petit que le diviseur."
 			}
 		},
 		{
@@ -437,7 +437,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Compare le reste $17$ à $10$ : il doit être plus petit que le diviseur."
+				"expectedErrorMessage": "Compare le reste $17$ à $10$. Il doit être plus petit que le diviseur."
 			}
 		},
 		{

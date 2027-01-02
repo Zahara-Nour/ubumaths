@@ -54,7 +54,7 @@
 			"correction": {
 				"steps": [
 					"Le motif compte $4$ perles : ${{N}}=(4\\times{{q}})+{{r}}$.",
-					"Après ${{q}}$ motifs entiers, on avance encore de ${{r}}$ : on tombe sur la couleur n° ${{r}}$ du motif, {{if:k==0|rouge|{{if:k==1|bleue|{{if:k==2|verte|jaune}}}}}}."
+					"Après ${{q}}$ motifs entiers, on avance encore de ${{r}}$. On tombe sur la couleur n° ${{r}}$ du motif, {{if:k==0|rouge|{{if:k==1|bleue|{{if:k==2|verte|jaune}}}}}}."
 				]
 			},
 			"hint": "Combien de perles compte le motif qui se répète ? Combien de motifs entiers avant celle que tu cherches ?"
@@ -100,7 +100,7 @@
 			"correction": {
 				"steps": [
 					"Le motif compte $5$ lampes : ${{N}}=(5\\times{{q}})+{{r}}$.",
-					"Après ${{q}}$ motifs entiers, on avance encore de ${{r}}$ : on tombe sur la couleur n° ${{r}}$ du motif, {{if:k==0|blanche|{{if:k==1|rouge|{{if:k==2|verte|{{if:k==3|orange|bleue}}}}}}}}."
+					"Après ${{q}}$ motifs entiers, on avance encore de ${{r}}$. On tombe sur la couleur n° ${{r}}$ du motif, {{if:k==0|blanche|{{if:k==1|rouge|{{if:k==2|verte|{{if:k==3|orange|bleue}}}}}}}}."
 				]
 			},
 			"hint": "Combien de lampes compte le motif qui se répète ? Combien de motifs entiers avant celle que tu cherches ?"

@@ -57,7 +57,7 @@
 						{
 							"answer": "{{d}}",
 							"label": "Un groupe entier",
-							"message": "Il en reste déjà ${{r}}$ : il n'en manque pas ${{d}}$."
+							"message": "Il en reste déjà ${{r}}$. Il n'en manque pas ${{d}}$."
 						},
 						{
 							"answer": "{{eval:q+1}}",
@@ -119,7 +119,7 @@
 						{
 							"answer": "{{d}}",
 							"label": "Un groupe entier",
-							"message": "Il en reste déjà ${{r}}$ : il n'en manque pas ${{d}}$."
+							"message": "Il en reste déjà ${{r}}$. Il n'en manque pas ${{d}}$."
 						},
 						{
 							"answer": "{{eval:q+1}}",
@@ -181,7 +181,7 @@
 						{
 							"answer": "{{d}}",
 							"label": "Un groupe entier",
-							"message": "Il en reste déjà ${{r}}$ : il n'en manque pas ${{d}}$."
+							"message": "Il en reste déjà ${{r}}$. Il n'en manque pas ${{d}}$."
 						},
 						{
 							"answer": "{{eval:q+1}}",
@@ -242,7 +242,7 @@
 			"answers": ["9"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Il en reste déjà $4$ : il n'en manque pas $9$."
+				"expectedErrorMessage": "Il en reste déjà $4$. Il n'en manque pas $9$."
 			}
 		},
 		{
@@ -301,7 +301,7 @@
 			"answers": ["6"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Il en reste déjà $2$ : il n'en manque pas $6$."
+				"expectedErrorMessage": "Il en reste déjà $2$. Il n'en manque pas $6$."
 			}
 		},
 		{
@@ -360,7 +360,7 @@
 			"answers": ["11"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Il en reste déjà $9$ : il n'en manque pas $11$."
+				"expectedErrorMessage": "Il en reste déjà $9$. Il n'en manque pas $11$."
 			}
 		},
 		{

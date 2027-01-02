@@ -20,7 +20,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$${{N}}~\\text{heures}=?~\\text{jours}~?~\\text{heures}$$",
+			"statement": "${{N}}$ heures, c'est $?$ jours et $?$ heures.",
 			"variables": [
 				{
 					"name": "q",
@@ -78,7 +78,7 @@
 			"hint": "Combien de fois $24$ heures dans ${{N}}$ heures ?"
 		},
 		{
-			"statement": "$${{N}}~\\text{jours}=?~\\text{semaines}~?~\\text{jours}$$",
+			"statement": "${{N}}$ jours, c'est $?$ semaines et $?$ jours.",
 			"variables": [
 				{
 					"name": "q",

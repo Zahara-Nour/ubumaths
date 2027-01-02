@@ -52,7 +52,7 @@
 			"correction": {
 				"steps": [
 					"On calcule jusqu'aux dixièmes : ${{n}}\\div{{d}}={{eval:floor(10*n/d)/10;d}}\\ldots$",
-					"Le chiffre des dixièmes est ${{eval:mod(floor(10*n/d),10)}}$ : on arrondit au-dessus.",
+					"Le chiffre des dixièmes est ${{eval:mod(floor(10*n/d),10)}}$. On arrondit au-dessus.",
 					"La valeur arrondie à l'unité est ${{eval:(floor(1*n/d)+1)/1;d}}$."
 				]
 			},
@@ -97,7 +97,7 @@
 			"correction": {
 				"steps": [
 					"On calcule jusqu'aux centièmes : ${{n}}\\div{{d}}={{eval:floor(100*n/d)/100;d}}\\ldots$",
-					"Le chiffre des centièmes est ${{eval:mod(floor(100*n/d),10)}}$ : on arrondit au-dessus.",
+					"Le chiffre des centièmes est ${{eval:mod(floor(100*n/d),10)}}$. On arrondit au-dessus.",
 					"La valeur arrondie au dixième est ${{eval:(floor(10*n/d)+1)/10;d}}$."
 				]
 			},
@@ -142,7 +142,7 @@
 			"correction": {
 				"steps": [
 					"On calcule jusqu'aux millièmes : ${{n}}\\div{{d}}={{eval:floor(1000*n/d)/1000;d}}\\ldots$",
-					"Le chiffre des millièmes est ${{eval:mod(floor(1000*n/d),10)}}$ : on arrondit au-dessus.",
+					"Le chiffre des millièmes est ${{eval:mod(floor(1000*n/d),10)}}$. On arrondit au-dessus.",
 					"La valeur arrondie au centième est ${{eval:(floor(100*n/d)+1)/100;d}}$."
 				]
 			},

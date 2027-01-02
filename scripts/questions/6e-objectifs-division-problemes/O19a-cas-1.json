@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un paquet de ${{d}}$ biscuits identiques pèse ${{n}}~\\unit{g}$.\n\nLa masse d'un biscuit, arrondie au gramme, est $?~\\unit{g}$.",
+			"statement": "Un paquet de ${{d}}$ biscuits identiques pèse ${{n}}~\\unit{g}$.\n\nLa masse d'un biscuit, arrondie au gramme, est $?$ grammes.",
 			"variables": [
 				{
 					"name": "d",
@@ -45,7 +45,7 @@
 			"correction": {
 				"steps": [
 					"${{n}}\\div{{d}}={{eval:floor(100*n/d)/100;d}}\\ldots$",
-					"Le chiffre des dixièmes est au moins $5$ : la valeur la plus proche est au-dessus.",
+					"Le chiffre des dixièmes est au moins $5$. La valeur la plus proche est au-dessus.",
 					"Un biscuit pèse environ ${{eval:(floor(1*n/d)+1)/1;d}}~\\unit{g}$."
 				]
 			},
@@ -83,7 +83,7 @@
 			"correction": {
 				"steps": [
 					"${{n}}\\div{{d}}={{eval:floor(1000*n/d)/1000;d}}\\ldots$",
-					"Le chiffre des centièmes est plus petit que $5$ : la valeur la plus proche est au-dessous.",
+					"Le chiffre des centièmes est plus petit que $5$. La valeur la plus proche est au-dessous.",
 					"Elle a grandi d'environ ${{eval:(floor(10*n/d))/10;d}}~\\unit{mm}$ chaque jour."
 				]
 			},

@@ -51,7 +51,7 @@
 						{
 							"answer": "{{eval:r+1*d}}",
 							"label": "Reste recopié",
-							"message": "Ce reste est plus grand que le diviseur ${{d}}$ : on peut encore enlever ${{d}}$."
+							"message": "Ce reste est plus grand que le diviseur ${{d}}$. On peut encore enlever ${{d}}$."
 						}
 					]
 				}
@@ -59,7 +59,7 @@
 			"correction": {
 				"steps": [
 					"Dans ${{eval:r+1*d}}$, le diviseur ${{d}}$ tient encore une fois.",
-					"Le quotient augmente de $1$ : il vaut ${{q}}$. Le reste vaut ${{eval:r+1*d}}-{{eval:1*d}}={{r}}$.",
+					"Le quotient augmente de $1$. Il vaut ${{q}}$. Le reste vaut ${{eval:r+1*d}}-{{eval:1*d}}={{r}}$.",
 					"${{N}}=({{d}}\\times{{q}})+{{r}}$ et ${{r}}$ est plus petit que ${{d}}$."
 				]
 			},
@@ -98,7 +98,7 @@
 						{
 							"answer": "{{eval:q-1}}",
 							"label": "Diviseur enlevé une seule fois",
-							"message": "Le reste est encore plus grand que ${{d}}$ : on peut mettre ${{d}}$ une fois de plus."
+							"message": "Le reste est encore plus grand que ${{d}}$. On peut mettre ${{d}}$ une fois de plus."
 						}
 					]
 				},
@@ -108,12 +108,12 @@
 						{
 							"answer": "{{eval:r+2*d}}",
 							"label": "Reste recopié",
-							"message": "Ce reste est plus grand que le diviseur ${{d}}$ : on peut encore enlever ${{d}}$."
+							"message": "Ce reste est plus grand que le diviseur ${{d}}$. On peut encore enlever ${{d}}$."
 						},
 						{
 							"answer": "{{eval:r+d}}",
 							"label": "Diviseur enlevé une seule fois",
-							"message": "Ce reste est encore plus grand que ${{d}}$ : enlève ${{d}}$ une fois de plus."
+							"message": "Ce reste est encore plus grand que ${{d}}$. Enlève ${{d}}$ une fois de plus."
 						}
 					]
 				}
@@ -121,7 +121,7 @@
 			"correction": {
 				"steps": [
 					"Dans ${{eval:r+2*d}}$, le diviseur ${{d}}$ tient encore deux fois.",
-					"Le quotient augmente de $2$ : il vaut ${{q}}$. Le reste vaut ${{eval:r+2*d}}-{{eval:2*d}}={{r}}$.",
+					"Le quotient augmente de $2$. Il vaut ${{q}}$. Le reste vaut ${{eval:r+2*d}}-{{eval:2*d}}={{r}}$.",
 					"${{N}}=({{d}}\\times{{q}})+{{r}}$ et ${{r}}$ est plus petit que ${{d}}$."
 				]
 			},
@@ -170,7 +170,7 @@
 			"answers": ["13", "22"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce reste est plus grand que le diviseur $15$ : on peut encore enlever $15$."
+				"expectedErrorMessage": "Ce reste est plus grand que le diviseur $15$. On peut encore enlever $15$."
 			}
 		},
 		{
@@ -214,7 +214,7 @@
 			"answers": ["12", "7"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le reste est encore plus grand que $15$ : on peut mettre $15$ une fois de plus."
+				"expectedErrorMessage": "Le reste est encore plus grand que $15$. On peut mettre $15$ une fois de plus."
 			}
 		},
 		{
@@ -229,7 +229,7 @@
 			"answers": ["13", "37"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce reste est plus grand que le diviseur $15$ : on peut encore enlever $15$."
+				"expectedErrorMessage": "Ce reste est plus grand que le diviseur $15$. On peut encore enlever $15$."
 			}
 		},
 		{
@@ -244,7 +244,7 @@
 			"answers": ["13", "22"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce reste est encore plus grand que $15$ : enlève $15$ une fois de plus."
+				"expectedErrorMessage": "Ce reste est encore plus grand que $15$. Enlève $15$ une fois de plus."
 			}
 		}
 	]

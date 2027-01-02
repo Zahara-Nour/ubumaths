@@ -93,8 +93,8 @@ def part(enonce, conclusion, prix=False):
 
 
 modele('O17a-cas-1', T17 % 1, 'Tout est dans la même unité.',
-       [part('${{n}}$ places de cinéma au même prix coûtent $§' + E + '$.\n\nUne place coûte $?' + E + '$.', 'Une place coûte $%s' + E + '$.', True),
-        part('On coupe une corde de $§~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nUn morceau mesure $?~\\unit{m}$.', 'Un morceau mesure $%s~\\unit{m}$.'),
+       [part('${{n}}$ places de cinéma au même prix coûtent $§' + E + '$.\n\nUne place coûte $?$ euros.', 'Une place coûte $%s' + E + '$.', True),
+        part('On coupe une corde de $§~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nUn morceau mesure $?$ mètres.', 'Un morceau mesure $%s~\\unit{m}$.'),
         part('On partage $§~\\unit{kg}$ de farine dans ${{n}}$ sacs, autant dans chacun.\n\nUn sac contient $?~\\unit{kg}$ de farine.', 'Un sac contient $%s~\\unit{kg}$ de farine.')], delay=150)
 
 
@@ -107,7 +107,7 @@ def convertie(enonce, grand, petit, k, conclusion, n, X):
 
 modele('O17b-cas-2', T17 % 2, 'Une conversion avant de partager.',
        [convertie('On verse $%s~\\unit{L}$ de jus dans ${{n}}$ verres, autant dans chacun.\n\nUn verre contient $?~\\unit{cL}$ de jus.' % d('X/10'), 'L', 'cL', 100, 'Un verre contient $%s~\\unit{cL}$ de jus.', '4|5|8', '11..25'),
-        convertie('On coupe un ruban de $%s~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nUn morceau mesure $?~\\unit{cm}$.' % d('X/10'), 'm', 'cm', 100, 'Un morceau mesure $%s~\\unit{cm}$.', '4|5|8', '12..48'),
+        convertie('On coupe un ruban de $%s~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nUn morceau mesure $?$ centimètres.' % d('X/10'), 'm', 'cm', 100, 'Un morceau mesure $%s~\\unit{cm}$.', '4|5|8', '12..48'),
         convertie('On partage $%s~\\unit{kg}$ de sucre dans ${{n}}$ bocaux, autant dans chacun.\n\nUn bocal contient $?~\\unit{g}$ de sucre.' % d('X/10'), 'kg', 'g', 1000, 'Un bocal contient $%s~\\unit{g}$ de sucre.', '4|5|8', '12..38')], delay=150)
 
 # --- Objectif 18 : nombre de parts ----------------------------------------------------------------------------------------------------
@@ -159,10 +159,10 @@ def situation(enonce, k, haut, signe, nom, message, etape, conclusion, hint, n, 
 PROCHE = 'Regarde le chiffre juste après celui qu\'on garde : à partir de $5$, on arrondit au-dessus.'
 HP = 'On cherche la valeur la plus proche : quel chiffre faut-il regarder ?'
 modele('O19a-cas-1', T19 % 1, 'Au plus proche.',
-       [situation('Un paquet de ${{d}}$ biscuits identiques pèse ${{n}}~\\unit{g}$.\n\nLa masse d\'un biscuit, arrondie au gramme, est $?~\\unit{g}$.', 1, True, '>= 5', 'Chiffres coupés', PROCHE, 'Le chiffre des dixièmes est au moins $5$ : la valeur la plus proche est au-dessus.', 'Un biscuit pèse environ $%s~\\unit{g}$.', HP, '60..200'),
+       [situation('Un paquet de ${{d}}$ biscuits identiques pèse ${{n}}~\\unit{g}$.\n\nLa masse d\'un biscuit, arrondie au gramme, est $?$ grammes.', 1, True, '>= 5', 'Chiffres coupés', PROCHE, 'Le chiffre des dixièmes est au moins $5$ : la valeur la plus proche est au-dessus.', 'Un biscuit pèse environ $%s~\\unit{g}$.', HP, '60..200'),
         situation('En ${{d}}$ jours, une plante a grandi de ${{n}}~\\unit{mm}$, autant chaque jour.\n\nElle a grandi chaque jour de $?~\\unit{mm}$ (arrondi au dixième).', 10, False, '< 5', 'Arrondi au-dessus', PROCHE, 'Le chiffre des centièmes est plus petit que $5$ : la valeur la plus proche est au-dessous.', 'Elle a grandi d\'environ $%s~\\unit{mm}$ chaque jour.', HP, '11..80')], delay=150)
 modele('O19b-cas-2', T19 % 2, 'Au-dessous, pour ne pas dépasser.',
-       [situation('Dans un ruban de ${{n}}~\\unit{cm}$, on coupe ${{d}}$ morceaux de même longueur, les plus longs possible. Leur longueur est un nombre entier de centimètres.\n\nUn morceau mesure $?~\\unit{cm}$.', 1, False, '>= 5', 'Ruban trop court', 'Avec cette longueur, le ruban est trop court : multiplie par ${{d}}$ pour le voir.', 'Un centimètre de plus par morceau, et le ruban serait trop court : on garde la partie entière.', 'Un morceau mesure $%s~\\unit{cm}$.', 'Avec la longueur que tu choisis, le ruban suffit-il ?', '50..250'),
+       [situation('Dans un ruban de ${{n}}~\\unit{cm}$, on coupe ${{d}}$ morceaux de même longueur, les plus longs possible. Leur longueur est un nombre entier de centimètres.\n\nUn morceau mesure $?$ centimètres.', 1, False, '>= 5', 'Ruban trop court', 'Avec cette longueur, le ruban est trop court : multiplie par ${{d}}$ pour le voir.', 'Un centimètre de plus par morceau, et le ruban serait trop court : on garde la partie entière.', 'Un morceau mesure $%s~\\unit{cm}$.', 'Avec la longueur que tu choisis, le ruban suffit-il ?', '50..250'),
         situation('Un club a ${{n}}' + E + '$ pour acheter ${{d}}$ ballons au même prix.\n\nUn ballon peut coûter au plus $?' + E + '$ (au centime près).', 100, False, '>= 5', 'Budget dépassé', 'À ce prix, le club dépasse son budget : multiplie par ${{d}}$ pour le voir.', 'Un centime de plus par ballon, et le club dépasserait son budget : on garde deux chiffres après la virgule, sans arrondir au-dessus.', 'Un ballon peut coûter au plus $%s' + E + '$.', 'Avec le prix que tu choisis, le club a-t-il assez d\'argent ?', '40..140', prix=True)], delay=150)
 modele('O19c-cas-3', T19 % 3, 'Au-dessus, pour qu\'il ne manque rien.',
        [situation('${{d}}$ amis achètent un cadeau à ${{n}}' + E + '$. Chacun donne la même somme.\n\nPour payer le cadeau, chacun doit donner au moins $?' + E + '$ (au centime près).', 100, True, '< 5', 'Il manque des centimes', 'Avec cette somme, il manque quelques centimes : multiplie par ${{d}}$ pour le voir.', 'En gardant seulement deux chiffres après la virgule, il manquerait des centimes : on ajoute un centime.', 'Chacun doit donner au moins $%s' + E + '$.', 'Avec la somme que tu choisis, le cadeau est-il payé ?', '20..95', prix=True),

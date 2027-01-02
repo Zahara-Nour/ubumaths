@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Dans un ruban de ${{n}}~\\unit{cm}$, on coupe ${{d}}$ morceaux de même longueur, les plus longs possible. Leur longueur est un nombre entier de centimètres.\n\nUn morceau mesure $?~\\unit{cm}$.",
+			"statement": "Dans un ruban de ${{n}}~\\unit{cm}$, on coupe ${{d}}$ morceaux de même longueur, les plus longs possible. Leur longueur est un nombre entier de centimètres.\n\nUn morceau mesure $?$ centimètres.",
 			"variables": [
 				{
 					"name": "d",

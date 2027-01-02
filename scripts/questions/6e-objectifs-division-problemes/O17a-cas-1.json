@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "${{n}}$ places de cinéma au même prix coûtent ${{eval:n*Q/100;d2}}~\\unit{€}$.\n\nUne place coûte $?~\\unit{€}$.",
+			"statement": "${{n}}$ places de cinéma au même prix coûtent ${{eval:n*Q/100;d2}}~\\unit{€}$.\n\nUne place coûte $?$ euros.",
 			"variables": [
 				{
 					"name": "n",
@@ -53,7 +53,7 @@
 			"hint": "On partage en ${{n}}$ parts égales : quelle opération donne une part ?"
 		},
 		{
-			"statement": "On coupe une corde de ${{eval:n*Q/100;d}}~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nUn morceau mesure $?~\\unit{m}$.",
+			"statement": "On coupe une corde de ${{eval:n*Q/100;d}}~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nUn morceau mesure $?$ mètres.",
 			"variables": [
 				{
 					"name": "n",
