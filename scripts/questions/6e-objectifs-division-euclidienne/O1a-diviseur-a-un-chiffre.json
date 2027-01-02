@@ -1,0 +1,384 @@
+{
+	"id": "39c7511e-45e3-42a5-bb54-550d2df1b5eb",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-123"
+	},
+	"title": "Prévoir le nombre de chiffres d'un quotient : cas 1",
+	"description": "Diviseur à un chiffre.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans la division euclidienne de ${{N}}$ par ${{d}}$, le nombre de chiffres du quotient est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..8"
+				},
+				{
+					"name": "q",
+					"expression": "112..330"
+				},
+				{
+					"name": "r",
+					"expression": "0..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N >= 100", "N <= 999"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Un chiffre de moins",
+							"message": "Le diviseur tient déjà dans le premier chiffre du dividende : le quotient a autant de chiffres que lui."
+						},
+						{
+							"answer": "1",
+							"label": "Autant de chiffres que le diviseur",
+							"message": "Ne compte pas les chiffres du diviseur : cherche entre quels nombres se trouve le quotient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On encadre ${{N}}$ entre deux produits : ${{d}}\\times100={{eval:d*100}}$ et ${{d}}\\times1\\,000={{d}}\\,000$.",
+					"${{N}}$ est entre les deux : le quotient est au moins $100$ et plus petit que $1\\,000$.",
+					"Le quotient a donc $3$ chiffres."
+				]
+			},
+			"hint": "Compare ${{N}}$ à ${{d}}\\times10$, à ${{d}}\\times100$, à ${{d}}\\times1\\,000$."
+		},
+		{
+			"statement": "Dans la division euclidienne de ${{N}}$ par ${{d}}$, le nombre de chiffres du quotient est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "13..98"
+				},
+				{
+					"name": "r",
+					"expression": "0..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N >= 100", "N <= 999"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Autant de chiffres que le dividende",
+							"message": "Le diviseur ne tient pas dans le premier chiffre du dividende : le quotient a moins de chiffres que lui."
+						},
+						{
+							"answer": "1",
+							"label": "Autant de chiffres que le diviseur",
+							"message": "Ne compte pas les chiffres du diviseur : cherche entre quels nombres se trouve le quotient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On encadre ${{N}}$ entre deux produits : ${{d}}\\times10={{eval:d*10}}$ et ${{d}}\\times100={{eval:d*100}}$.",
+					"${{N}}$ est entre les deux : le quotient est au moins $10$ et plus petit que $100$.",
+					"Le quotient a donc $2$ chiffres."
+				]
+			},
+			"hint": "Compare ${{N}}$ à ${{d}}\\times10$, à ${{d}}\\times100$, à ${{d}}\\times1\\,000$."
+		},
+		{
+			"statement": "Dans la division euclidienne de ${{N}}$ par ${{d}}$, le nombre de chiffres du quotient est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..8"
+				},
+				{
+					"name": "q",
+					"expression": "1112..3300"
+				},
+				{
+					"name": "r",
+					"expression": "0..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N >= 1000", "N <= 9999"],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Un chiffre de moins",
+							"message": "Le diviseur tient déjà dans le premier chiffre du dividende : le quotient a autant de chiffres que lui."
+						},
+						{
+							"answer": "1",
+							"label": "Autant de chiffres que le diviseur",
+							"message": "Ne compte pas les chiffres du diviseur : cherche entre quels nombres se trouve le quotient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On encadre ${{N}}$ entre deux produits : ${{d}}\\times1\\,000={{d}}\\,000$ et ${{d}}\\times10\\,000={{d}}0\\,000$.",
+					"${{N}}$ est entre les deux : le quotient est au moins $1\\,000$ et plus petit que $10\\,000$.",
+					"Le quotient a donc $4$ chiffres."
+				]
+			},
+			"hint": "Compare ${{N}}$ à ${{d}}\\times10$, à ${{d}}\\times100$, à ${{d}}\\times1\\,000$."
+		},
+		{
+			"statement": "Dans la division euclidienne de ${{N}}$ par ${{d}}$, le nombre de chiffres du quotient est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "112..998"
+				},
+				{
+					"name": "r",
+					"expression": "0..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N >= 1000", "N <= 9999"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Autant de chiffres que le dividende",
+							"message": "Le diviseur ne tient pas dans le premier chiffre du dividende : le quotient a moins de chiffres que lui."
+						},
+						{
+							"answer": "1",
+							"label": "Autant de chiffres que le diviseur",
+							"message": "Ne compte pas les chiffres du diviseur : cherche entre quels nombres se trouve le quotient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On encadre ${{N}}$ entre deux produits : ${{d}}\\times100={{eval:d*100}}$ et ${{d}}\\times1\\,000={{d}}\\,000$.",
+					"${{N}}$ est entre les deux : le quotient est au moins $100$ et plus petit que $1\\,000$.",
+					"Le quotient a donc $3$ chiffres."
+				]
+			},
+			"hint": "Compare ${{N}}$ à ${{d}}\\times10$, à ${{d}}\\times100$, à ${{d}}\\times1\\,000$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"q": "112",
+				"r": "0",
+				"N": "336"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un chiffre de moins",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"q": "112",
+				"r": "0",
+				"N": "336"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le diviseur tient déjà dans le premier chiffre du dividende : le quotient a autant de chiffres que lui."
+			}
+		},
+		{
+			"description": "Autant de chiffres que le diviseur",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"q": "112",
+				"r": "0",
+				"N": "336"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ne compte pas les chiffres du diviseur : cherche entre quels nombres se trouve le quotient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "9",
+				"q": "86",
+				"r": "1",
+				"N": "775"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autant de chiffres que le dividende",
+			"variationIndex": 1,
+			"variables": {
+				"d": "9",
+				"q": "86",
+				"r": "1",
+				"N": "775"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le diviseur ne tient pas dans le premier chiffre du dividende : le quotient a moins de chiffres que lui."
+			}
+		},
+		{
+			"description": "Autant de chiffres que le diviseur",
+			"variationIndex": 1,
+			"variables": {
+				"d": "9",
+				"q": "86",
+				"r": "1",
+				"N": "775"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ne compte pas les chiffres du diviseur : cherche entre quels nombres se trouve le quotient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"d": "5",
+				"q": "1262",
+				"r": "0",
+				"N": "6310"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un chiffre de moins",
+			"variationIndex": 2,
+			"variables": {
+				"d": "5",
+				"q": "1262",
+				"r": "0",
+				"N": "6310"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le diviseur tient déjà dans le premier chiffre du dividende : le quotient a autant de chiffres que lui."
+			}
+		},
+		{
+			"description": "Autant de chiffres que le diviseur",
+			"variationIndex": 2,
+			"variables": {
+				"d": "5",
+				"q": "1262",
+				"r": "0",
+				"N": "6310"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ne compte pas les chiffres du diviseur : cherche entre quels nombres se trouve le quotient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"d": "9",
+				"q": "699",
+				"r": "1",
+				"N": "6292"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autant de chiffres que le dividende",
+			"variationIndex": 3,
+			"variables": {
+				"d": "9",
+				"q": "699",
+				"r": "1",
+				"N": "6292"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le diviseur ne tient pas dans le premier chiffre du dividende : le quotient a moins de chiffres que lui."
+			}
+		},
+		{
+			"description": "Autant de chiffres que le diviseur",
+			"variationIndex": 3,
+			"variables": {
+				"d": "9",
+				"q": "699",
+				"r": "1",
+				"N": "6292"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ne compte pas les chiffres du diviseur : cherche entre quels nombres se trouve le quotient."
+			}
+		}
+	]
+}

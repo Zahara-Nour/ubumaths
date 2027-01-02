@@ -1,0 +1,331 @@
+{
+	"id": "88522d50-2365-4403-b2f2-12d69a052a20",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > forme fractionnaire",
+		"point": "6-106"
+	},
+	"title": "Fraction décimale et écriture à virgule : cas 2",
+	"description": "De l'écriture à virgule à la fraction décimale.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{u}}{,}0{{b}}=\\frac{?}{100}$$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(100*u+b) - (10*u+b) != 0",
+				"(100*u+b) - (b) != 0",
+				"(100*u+b) - (1000*u+10*b) != 0",
+				"(10*u+b) - (b) != 0",
+				"(10*u+b) - (1000*u+10*b) != 0",
+				"(b) - (1000*u+10*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*u+b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*u+b;d}}",
+							"label": "Zéro oublié",
+							"message": "Tu as oublié le zéro des dixièmes : il compte."
+						},
+						{
+							"answer": "{{eval:b;d}}",
+							"label": "Partie décimale seule",
+							"message": "Tu n'as compté que les chiffres après la virgule : la partie entière compte aussi."
+						},
+						{
+							"answer": "{{eval:1000*u+10*b;d}}",
+							"label": "Un zéro de trop",
+							"message": "Ce nombre est trop grand : compte les zéros du dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte en centièmes : dans ${{u}}{,}0{{b}}$, il y en a ${{eval:100*u+b}}$.",
+					"Le numérateur est ${{eval:100*u+b}}$."
+				]
+			},
+			"hint": "Quel est le rang du dernier chiffre demandé par le dénominateur ? Compte tout le nombre à ce rang, partie entière comprise."
+		},
+		{
+			"statement": "$${{u}}{,}{{b}}=\\frac{?}{100}$$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(100*u+10*b) - (10*u+b) != 0",
+				"(100*u+10*b) - (100*u+b) != 0",
+				"(100*u+10*b) - (10*b) != 0",
+				"(10*u+b) - (100*u+b) != 0",
+				"(10*u+b) - (10*b) != 0",
+				"(100*u+b) - (10*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*u+10*b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*u+b;d}}",
+							"label": "Dixièmes au lieu de centièmes",
+							"message": "Tu as compté des dixièmes : le dénominateur demande des centièmes."
+						},
+						{
+							"answer": "{{eval:100*u+b;d}}",
+							"label": "Dixièmes comptés comme des centièmes",
+							"message": "Le chiffre après la virgule compte des dixièmes : un dixième, c'est dix centièmes."
+						},
+						{
+							"answer": "{{eval:10*b;d}}",
+							"label": "Partie décimale seule",
+							"message": "Tu n'as compté que les chiffres après la virgule : la partie entière compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte en centièmes : dans ${{u}}{,}{{b}}$, il y en a ${{eval:100*u+10*b}}$.",
+					"Le numérateur est ${{eval:100*u+10*b}}$."
+				]
+			},
+			"hint": "Quel est le rang du dernier chiffre demandé par le dénominateur ? Compte tout le nombre à ce rang, partie entière comprise."
+		},
+		{
+			"statement": "$${{u}}{,}0{{b}}=\\frac{?}{1000}$$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(1000*u+10*b) - (100*u+b) != 0",
+				"(1000*u+10*b) - (1000*u+b) != 0",
+				"(1000*u+10*b) - (10*b) != 0",
+				"(100*u+b) - (1000*u+b) != 0",
+				"(100*u+b) - (10*b) != 0",
+				"(1000*u+b) - (10*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000*u+10*b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*u+b;d}}",
+							"label": "Centièmes au lieu de millièmes",
+							"message": "Ce nombre est trop petit : compte les zéros du dénominateur."
+						},
+						{
+							"answer": "{{eval:1000*u+b;d}}",
+							"label": "Centièmes comptés comme des millièmes",
+							"message": "Le dernier chiffre compte des centièmes : un centième, c'est dix millièmes."
+						},
+						{
+							"answer": "{{eval:10*b;d}}",
+							"label": "Partie décimale seule",
+							"message": "Tu n'as compté que les chiffres après la virgule : la partie entière compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte en millièmes : dans ${{u}}{,}0{{b}}$, il y en a ${{eval:1000*u+10*b}}$.",
+					"Le numérateur est ${{eval:1000*u+10*b}}$."
+				]
+			},
+			"hint": "Quel est le rang du dernier chiffre demandé par le dénominateur ? Compte tout le nombre à ce rang, partie entière comprise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["407"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le zéro des dixièmes : il compte."
+			}
+		},
+		{
+			"description": "Partie décimale seule",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les chiffres après la virgule : la partie entière compte aussi."
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["4070"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est trop grand : compte les zéros du dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["470"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dixièmes au lieu de centièmes",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté des dixièmes : le dénominateur demande des centièmes."
+			}
+		},
+		{
+			"description": "Dixièmes comptés comme des centièmes",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["407"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre après la virgule compte des dixièmes : un dixième, c'est dix centièmes."
+			}
+		},
+		{
+			"description": "Partie décimale seule",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les chiffres après la virgule : la partie entière compte aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["4070"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Centièmes au lieu de millièmes",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["407"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est trop petit : compte les zéros du dénominateur."
+			}
+		},
+		{
+			"description": "Centièmes comptés comme des millièmes",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["4007"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier chiffre compte des centièmes : un centième, c'est dix millièmes."
+			}
+		},
+		{
+			"description": "Partie décimale seule",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"b": "7"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les chiffres après la virgule : la partie entière compte aussi."
+			}
+		}
+	]
+}

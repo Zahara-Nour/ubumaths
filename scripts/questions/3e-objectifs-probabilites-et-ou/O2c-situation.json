@@ -1,0 +1,304 @@
+{
+	"id": "3994a028-e0e7-4272-b0f6-3e3de985a58d",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Retrouver la probabilité de « A et B » ou de A : cas 3",
+	"description": "Une situation racontée : « au moins l'un des deux », « aucun des deux ».",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un collège, ${{a}}\\,\\%$ des élèves font du sport, ${{b}}\\,\\%$ font de la musique et ${{u}}\\,\\%$ font au moins l'un des deux. On choisit un élève au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité qu'il fasse du sport et de la musique est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..65"
+				},
+				{
+					"name": "b",
+					"expression": "20..65"
+				},
+				{
+					"name": "c",
+					"expression": "5..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a-3",
+				"c < b-3",
+				"u < 96",
+				"a != b",
+				"(c) - (a+b) != 0",
+				"(c) - (u-a) != 0",
+				"(a+b) - (u-a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/100}}",
+							"label": "Somme seule",
+							"message": "Tu as additionné les deux pourcentages : compare cette somme au pourcentage de ceux qui font au moins l'un des deux."
+						},
+						{
+							"answer": "{{eval:(u-a)/100}}",
+							"label": "Musique seulement",
+							"message": "Ce sont les élèves qui font de la musique sans faire de sport."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Nombre pour cent",
+							"message": "Tu as donné le nombre pour cent : une probabilité ne dépasse jamais 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En additionnant ${{a}}$ et ${{b}}$, on compte deux fois les élèves qui font les deux.",
+					"${{a}}+{{b}}-{{u}}={{c}}$, donc ${{c}}\\,\\%$ des élèves font les deux.",
+					"La probabilité est ${{eval:(c)/100;d}}$."
+				]
+			},
+			"hint": "Additionne les deux pourcentages. Pourquoi trouves-tu plus que le pourcentage de ceux qui font au moins l'un des deux ?"
+		},
+		{
+			"statement": "Dans un village, ${{a}}\\,\\%$ des familles ont un chien, ${{b}}\\,\\%$ ont un chat et ${{z}}\\,\\%$ n'ont ni chien ni chat. On choisit une famille au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité qu'elle ait un chien et un chat est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..65"
+				},
+				{
+					"name": "b",
+					"expression": "20..65"
+				},
+				{
+					"name": "c",
+					"expression": "5..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				},
+				{
+					"name": "z",
+					"expression": "eval:100-u"
+				}
+			],
+			"conditions": [
+				"c < a-3",
+				"c < b-3",
+				"u < 96",
+				"a != b",
+				"a+b-z > 0",
+				"(c) - (a+b-z) != 0",
+				"(c) - (u) != 0",
+				"(a+b-z) - (u) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b-z)/100}}",
+							"label": "Le pourcentage donné retiré",
+							"message": "Le dernier pourcentage est celui des familles qui n'ont aucun des deux : calcule d'abord celles qui ont au moins l'un des deux."
+						},
+						{
+							"answer": "{{eval:u/100}}",
+							"label": "Au moins l'un des deux",
+							"message": "C'est la probabilité que la famille ait au moins l'un des deux animaux."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Nombre pour cent",
+							"message": "Tu as donné le nombre pour cent : une probabilité ne dépasse jamais 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$100-{{z}}={{u}}$, donc ${{u}}\\,\\%$ des familles ont au moins l'un des deux animaux.",
+					"${{a}}+{{b}}-{{u}}={{c}}$, donc ${{c}}\\,\\%$ des familles ont les deux.",
+					"La probabilité est ${{eval:(c)/100;d}}$."
+				]
+			},
+			"hint": "Commence par trouver le pourcentage des familles qui ont au moins l'un des deux animaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "35",
+				"c": "15",
+				"u": "80"
+			},
+			"answers": ["\\frac{3}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "35",
+				"c": "15",
+				"u": "80"
+			},
+			"answers": ["0{,}15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "35",
+				"c": "15",
+				"u": "80"
+			},
+			"answers": ["\\frac{19}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : compare cette somme au pourcentage de ceux qui font au moins l'un des deux."
+			}
+		},
+		{
+			"description": "Musique seulement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "35",
+				"c": "15",
+				"u": "80"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les élèves qui font de la musique sans faire de sport."
+			}
+		},
+		{
+			"description": "Nombre pour cent",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "35",
+				"c": "15",
+				"u": "80"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre pour cent : une probabilité ne dépasse jamais 1."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "45",
+				"b": "40",
+				"c": "14",
+				"u": "71",
+				"z": "29"
+			},
+			"answers": ["\\frac{7}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "45",
+				"b": "40",
+				"c": "14",
+				"u": "71",
+				"z": "29"
+			},
+			"answers": ["0{,}14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le pourcentage donné retiré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "45",
+				"b": "40",
+				"c": "14",
+				"u": "71",
+				"z": "29"
+			},
+			"answers": ["\\frac{14}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier pourcentage est celui des familles qui n'ont aucun des deux : calcule d'abord celles qui ont au moins l'un des deux."
+			}
+		},
+		{
+			"description": "Au moins l'un des deux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "45",
+				"b": "40",
+				"c": "14",
+				"u": "71",
+				"z": "29"
+			},
+			"answers": ["\\frac{71}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que la famille ait au moins l'un des deux animaux."
+			}
+		},
+		{
+			"description": "Nombre pour cent",
+			"variationIndex": 1,
+			"variables": {
+				"a": "45",
+				"b": "40",
+				"c": "14",
+				"u": "71",
+				"z": "29"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre pour cent : une probabilité ne dépasse jamais 1."
+			}
+		}
+	]
+}

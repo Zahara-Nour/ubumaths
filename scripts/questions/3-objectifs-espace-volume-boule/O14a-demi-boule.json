@@ -1,0 +1,331 @@
+{
+	"id": "2e790fa0-0a0e-472a-b20f-4abde9fa30d7",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Calculer un volume avec une demi-boule : cas 1",
+	"description": "Une demi-boule seule.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un bol a la forme d'une demi-boule de rayon ${{r}}~\\unit{cm}$ exactement.\n\nCalcule le volume de cette demi-boule, arrondi à l'unité.\n\nVolume $\\approx ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..12"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [
+				"abs((2*\\pi*r^3/3)-round((2*\\pi*r^3/3))) < 0.4",
+				"abs((2*\\pi*r^3/3)-(4*\\pi*r^3/3)) > 1.1",
+				"abs((2*\\pi*r^3/3)-(\\pi*r^3/6)) > 1.1",
+				"abs((2*\\pi*r^3/3)-(2*\\pi*r^2/3)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(\\pi*r^3/6)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(2*\\pi*r^2/3)) > 1.1",
+				"abs((\\pi*r^3/6)-(2*\\pi*r^2/3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(2*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/3);d}}",
+							"label": "Boule entière",
+							"message": "C'est le volume de la boule entière. Il faut en prendre la moitié."
+						},
+						{
+							"answer": "{{eval:round(\\pi*r^3/6);d}}",
+							"label": "Rayon divisé par deux",
+							"message": "Tu as divisé le rayon par deux. C'est le volume de la boule qu'il faut diviser par deux."
+						},
+						{
+							"answer": "{{eval:round(2*\\pi*r^2/3);d}}",
+							"label": "Rayon au carré",
+							"message": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une demi-boule a la moitié du volume de la boule entière.",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\div 2\\approx {{eval:round(2*\\pi*r^3/3);d}}$$",
+					"Le volume de la demi-boule est d'environ ${{eval:round(2*\\pi*r^3/3);d}}~\\unit{cm^3}$ à l'unité près."
+				]
+			},
+			"hint": "Calcule d'abord le volume de la boule entière. Quelle partie de cette boule le solide occupe-t-il ?"
+		},
+		{
+			"statement": "Un igloo a la forme d'une demi-boule de diamètre ${{D}}~\\unit{m}$ exactement.\n\nCalcule le volume de cette demi-boule, arrondi à l'unité.\n\nVolume $\\approx ?~\\unit{m^3}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [
+				"abs((2*\\pi*r^3/3)-round((2*\\pi*r^3/3))) < 0.4",
+				"abs((2*\\pi*r^3/3)-(4*\\pi*r^3/3)) > 1.1",
+				"abs((2*\\pi*r^3/3)-(\\pi*r^3/6)) > 1.1",
+				"abs((2*\\pi*r^3/3)-(16*\\pi*r^3/3)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(\\pi*r^3/6)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(16*\\pi*r^3/3)) > 1.1",
+				"abs((\\pi*r^3/6)-(16*\\pi*r^3/3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(2*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/3);d}}",
+							"label": "Boule entière",
+							"message": "C'est le volume de la boule entière. Il faut en prendre la moitié."
+						},
+						{
+							"answer": "{{eval:round(\\pi*r^3/6);d}}",
+							"label": "Rayon divisé par deux",
+							"message": "Tu as divisé le rayon par deux. C'est le volume de la boule qu'il faut diviser par deux."
+						},
+						{
+							"answer": "{{eval:round(16*\\pi*r^3/3);d}}",
+							"label": "Diamètre au cube",
+							"message": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
+					"Une demi-boule a la moitié du volume de la boule entière.",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\div 2\\approx {{eval:round(2*\\pi*r^3/3);d}}$$",
+					"Le volume de la demi-boule est d'environ ${{eval:round(2*\\pi*r^3/3);d}}~\\unit{m^3}$ à l'unité près."
+				]
+			},
+			"hint": "Calcule d'abord le volume de la boule entière. Quelle partie de cette boule le solide occupe-t-il ?"
+		},
+		{
+			"statement": "Un moule à gâteau a la forme d'une demi-boule de diamètre ${{D}}~\\unit{cm}$ exactement.\n\nCalcule le volume de cette demi-boule, arrondi à l'unité.\n\nVolume $\\approx ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..11"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [
+				"abs((2*\\pi*r^3/3)-round((2*\\pi*r^3/3))) < 0.4",
+				"abs((2*\\pi*r^3/3)-(4*\\pi*r^3/3)) > 1.1",
+				"abs((2*\\pi*r^3/3)-(\\pi*r^3/6)) > 1.1",
+				"abs((2*\\pi*r^3/3)-(16*\\pi*r^3/3)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(\\pi*r^3/6)) > 1.1",
+				"abs((4*\\pi*r^3/3)-(16*\\pi*r^3/3)) > 1.1",
+				"abs((\\pi*r^3/6)-(16*\\pi*r^3/3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(2*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/3);d}}",
+							"label": "Boule entière",
+							"message": "C'est le volume de la boule entière. Il faut en prendre la moitié."
+						},
+						{
+							"answer": "{{eval:round(\\pi*r^3/6);d}}",
+							"label": "Rayon divisé par deux",
+							"message": "Tu as divisé le rayon par deux. C'est le volume de la boule qu'il faut diviser par deux."
+						},
+						{
+							"answer": "{{eval:round(16*\\pi*r^3/3);d}}",
+							"label": "Diamètre au cube",
+							"message": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
+					"Une demi-boule a la moitié du volume de la boule entière.",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\div 2\\approx {{eval:round(2*\\pi*r^3/3);d}}$$",
+					"Le volume de la demi-boule est d'environ ${{eval:round(2*\\pi*r^3/3);d}}~\\unit{cm^3}$ à l'unité près."
+				]
+			},
+			"hint": "Calcule d'abord le volume de la boule entière. Quelle partie de cette boule le solide occupe-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"D": "14"
+			},
+			"answers": ["718"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boule entière",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"D": "14"
+			},
+			"answers": ["1437"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume de la boule entière. Il faut en prendre la moitié."
+			}
+		},
+		{
+			"description": "Rayon divisé par deux",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"D": "14"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le rayon par deux. C'est le volume de la boule qu'il faut diviser par deux."
+			}
+		},
+		{
+			"description": "Rayon au carré",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"D": "14"
+			},
+			"answers": ["103"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le rayon au carré. Un volume se calcule avec le rayon au cube."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["452"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boule entière",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["905"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume de la boule entière. Il faut en prendre la moitié."
+			}
+		},
+		{
+			"description": "Rayon divisé par deux",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["113"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le rayon par deux. C'est le volume de la boule qu'il faut diviser par deux."
+			}
+		},
+		{
+			"description": "Diamètre au cube",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["3619"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["452"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boule entière",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["905"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume de la boule entière. Il faut en prendre la moitié."
+			}
+		},
+		{
+			"description": "Rayon divisé par deux",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["113"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le rayon par deux. C'est le volume de la boule qu'il faut diviser par deux."
+			}
+		},
+		{
+			"description": "Diamètre au cube",
+			"variationIndex": 2,
+			"variables": {
+				"r": "6",
+				"D": "12"
+			},
+			"answers": ["3619"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+			}
+		}
+	]
+}

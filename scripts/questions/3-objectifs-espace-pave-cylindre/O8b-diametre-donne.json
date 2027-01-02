@@ -1,0 +1,254 @@
+{
+	"id": "ebf511d6-1875-4ff4-a983-0ee91bce244f",
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Calculer la largeur d'une section parallèle à l'axe d'un cylindre : cas 2",
+	"description": "Le diamètre est donné, sans figure.",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un cylindre a pour diamètre ${{D}}~\\unit{cm}$. On le coupe par un plan parallèle à son axe, à ${{d}}~\\unit{cm}$ de cet axe.\n\nLa section est un rectangle. Calcule sa largeur, c'est-à-dire son côté dans la base, arrondie au dixième. Tu peux faire un schéma de la base.\n\nLargeur $\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "4..15"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*R"
+				},
+				{
+					"name": "d",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [
+				"d < R-1",
+				"abs(10*(2*sqrt(R^2-d^2))-round(10*(2*sqrt(R^2-d^2)))) < 0.4",
+				"mod(round(10*(2*sqrt(R^2-d^2))),10) != 0",
+				"abs(10*(2*sqrt(R^2-d^2))-round(10*(2*sqrt(R^2-d^2)))) > 0.001",
+				"abs((2*sqrt(R^2-d^2))-(sqrt(R^2-d^2))) > 0.11",
+				"abs((2*sqrt(R^2-d^2))-(2*sqrt(D^2-d^2))) > 0.11",
+				"abs((2*sqrt(R^2-d^2))-(2*sqrt(R^2+d^2))) > 0.11",
+				"abs((sqrt(R^2-d^2))-(2*sqrt(D^2-d^2))) > 0.11",
+				"abs((sqrt(R^2-d^2))-(2*sqrt(R^2+d^2))) > 0.11",
+				"abs((2*sqrt(D^2-d^2))-(2*sqrt(R^2+d^2))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(2*sqrt(R^2-d^2)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(sqrt(R^2-d^2)))/10;d}}",
+							"label": "Demi-largeur",
+							"message": "C'est la moitié de la largeur. Le théorème de Pythagore donne la distance du milieu de la corde à son extrémité : il faut la doubler."
+						},
+						{
+							"answer": "{{eval:round(10*(2*sqrt(D^2-d^2)))/10;d}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "Tu as pris le diamètre pour hypoténuse. L'hypoténuse du triangle rectangle est un rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(2*sqrt(R^2+d^2)))/10;d}}",
+							"label": "Carrés ajoutés",
+							"message": "Le rayon est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre : il mesure ${{R}}~\\unit{cm}$ exactement.",
+					"Le plan coupe la base suivant une corde, qui est la largeur du rectangle. On note $H$ le milieu de cette corde et $M$ une de ses extrémités.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Base du cylindre vue de dessus : cercle de centre O, corde à la distance OH du centre, triangle OHM rectangle en H.\n---\nO = point(5, 3.3, etiquette=\"bas\")\nH = point(5, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, etiquette=\"bas-gauche\")\nM = point({{eval:round(100*(5+2.7*sqrt(({{R}})^2-({{d}})^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, etiquette=\"droite\")\nN = point({{eval:round(100*(5-2.7*sqrt(({{R}})^2-({{d}})^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, visible=faux)\ncercle(O, 2.7)\nsegment(N, M)\nsegment(O, H)\nsegment(O, M)\nangle(O, H, M, marque=\"carre\")\n```",
+					"Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon.",
+					"$$HM^2=OM^2-OH^2={{R}}^2-{{d}}^2={{eval:R^2-d^2;d}}$$",
+					"La largeur est le double de la longueur $HM$ trouvée.",
+					"$$2\\times\\sqrt{{{eval:R^2-d^2;d}}}\\approx {{eval:round(10*(2*sqrt(R^2-d^2)))/10;d}}$$"
+				]
+			},
+			"hint": "Regarde la base vue de dessus : le centre, le milieu de la corde et une extrémité forment un triangle rectangle."
+		},
+		{
+			"statement": "Un fromage a la forme d'un cylindre de diamètre ${{D}}~\\unit{cm}$. On le coupe par un plan parallèle à son axe, à ${{d}}~\\unit{cm}$ de cet axe.\n\nLa section est un rectangle. Calcule sa largeur, c'est-à-dire son côté dans la base, arrondie au dixième. Tu peux faire un schéma de la base.\n\nLargeur $\\approx ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "4..15"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*R"
+				},
+				{
+					"name": "d",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [
+				"d < R-1",
+				"abs(10*(2*sqrt(R^2-d^2))-round(10*(2*sqrt(R^2-d^2)))) < 0.4",
+				"mod(round(10*(2*sqrt(R^2-d^2))),10) != 0",
+				"abs(10*(2*sqrt(R^2-d^2))-round(10*(2*sqrt(R^2-d^2)))) > 0.001",
+				"abs((2*sqrt(R^2-d^2))-(sqrt(R^2-d^2))) > 0.11",
+				"abs((2*sqrt(R^2-d^2))-(2*sqrt(D^2-d^2))) > 0.11",
+				"abs((2*sqrt(R^2-d^2))-(2*sqrt(R^2+d^2))) > 0.11",
+				"abs((sqrt(R^2-d^2))-(2*sqrt(D^2-d^2))) > 0.11",
+				"abs((sqrt(R^2-d^2))-(2*sqrt(R^2+d^2))) > 0.11",
+				"abs((2*sqrt(D^2-d^2))-(2*sqrt(R^2+d^2))) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(2*sqrt(R^2-d^2)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(sqrt(R^2-d^2)))/10;d}}",
+							"label": "Demi-largeur",
+							"message": "C'est la moitié de la largeur. Le théorème de Pythagore donne la distance du milieu de la corde à son extrémité : il faut la doubler."
+						},
+						{
+							"answer": "{{eval:round(10*(2*sqrt(D^2-d^2)))/10;d}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "Tu as pris le diamètre pour hypoténuse. L'hypoténuse du triangle rectangle est un rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(2*sqrt(R^2+d^2)))/10;d}}",
+							"label": "Carrés ajoutés",
+							"message": "Le rayon est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre : il mesure ${{R}}~\\unit{cm}$ exactement.",
+					"Le plan coupe la base suivant une corde, qui est la largeur du rectangle. On note $H$ le milieu de cette corde et $M$ une de ses extrémités.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Base du cylindre vue de dessus : cercle de centre O, corde à la distance OH du centre, triangle OHM rectangle en H.\n---\nO = point(5, 3.3, etiquette=\"bas\")\nH = point(5, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, etiquette=\"bas-gauche\")\nM = point({{eval:round(100*(5+2.7*sqrt(({{R}})^2-({{d}})^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, etiquette=\"droite\")\nN = point({{eval:round(100*(5-2.7*sqrt(({{R}})^2-({{d}})^2)/({{R}})))/100;d}}, {{eval:round(100*(3.3+2.7*({{d}})/({{R}})))/100;d}}, visible=faux)\ncercle(O, 2.7)\nsegment(N, M)\nsegment(O, H)\nsegment(O, M)\nangle(O, H, M, marque=\"carre\")\n```",
+					"Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon.",
+					"$$HM^2=OM^2-OH^2={{R}}^2-{{d}}^2={{eval:R^2-d^2;d}}$$",
+					"La largeur est le double de la longueur $HM$ trouvée.",
+					"$$2\\times\\sqrt{{{eval:R^2-d^2;d}}}\\approx {{eval:round(10*(2*sqrt(R^2-d^2)))/10;d}}$$"
+				]
+			},
+			"hint": "Regarde la base vue de dessus : le centre, le milieu de la corde et une extrémité forment un triangle rectangle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "12",
+				"d": "4",
+				"D": "24"
+			},
+			"answers": ["22.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-largeur",
+			"variationIndex": 0,
+			"variables": {
+				"R": "12",
+				"d": "4",
+				"D": "24"
+			},
+			"answers": ["11.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la largeur. Le théorème de Pythagore donne la distance du milieu de la corde à son extrémité : il faut la doubler."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 0,
+			"variables": {
+				"R": "12",
+				"d": "4",
+				"D": "24"
+			},
+			"answers": ["47.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour hypoténuse. L'hypoténuse du triangle rectangle est un rayon."
+			}
+		},
+		{
+			"description": "Carrés ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"R": "12",
+				"d": "4",
+				"D": "24"
+			},
+			"answers": ["25.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rayon est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "12",
+				"d": "4",
+				"D": "24"
+			},
+			"answers": ["22.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-largeur",
+			"variationIndex": 1,
+			"variables": {
+				"R": "12",
+				"d": "4",
+				"D": "24"
+			},
+			"answers": ["11.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la largeur. Le théorème de Pythagore donne la distance du milieu de la corde à son extrémité : il faut la doubler."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 1,
+			"variables": {
+				"R": "12",
+				"d": "4",
+				"D": "24"
+			},
+			"answers": ["47.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour hypoténuse. L'hypoténuse du triangle rectangle est un rayon."
+			}
+		},
+		{
+			"description": "Carrés ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"R": "12",
+				"d": "4",
+				"D": "24"
+			},
+			"answers": ["25.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rayon est l'hypoténuse du triangle rectangle : on soustrait les carrés, on ne les ajoute pas."
+			}
+		}
+	]
+}

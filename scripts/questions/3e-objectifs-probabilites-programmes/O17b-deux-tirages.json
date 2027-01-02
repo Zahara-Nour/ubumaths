@@ -1,0 +1,444 @@
+{
+	"id": "5c83ae5d-1604-4898-b22f-94e831f42c33",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Scratch : trouver la probabilité dont s'approche une fréquence, cas 2",
+	"description": "Deux tirages à chaque tour.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|{{if:k==1|5000|10000}}}}) fois\nmettre [a v] à (nombre aléatoire entre (1) et ({{n}}))\nmettre [b v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <((a) + (b)) = [{{s}}]> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / ({{if:k==0|1000|{{if:k==1|5000|10000}}}}))\n```\n\nLe nombre que dit ce programme est proche d'une probabilité. Cette probabilité est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "4|6|8"
+				},
+				{
+					"name": "s",
+					"expression": "3..15"
+				},
+				{
+					"name": "m",
+					"expression": "eval:min(s-1,2*n+1-s)"
+				}
+			],
+			"conditions": ["s < 2*n", "m > 1", "(m*(2*n-1)) - (n*n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/(n*n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/(2*n-1)}}",
+							"label": "Sommes de même chance",
+							"message": "Les sommes n'ont pas toutes la même chance : compte les couples."
+						},
+						{
+							"answer": "{{eval:m/(2*n)}}",
+							"label": "Total additionné",
+							"message": "Tu as additionné les deux nombres de résultats : il faut compter les couples."
+						},
+						{
+							"answer": "{{eval:1/(n*n)}}",
+							"label": "Un seul couple",
+							"message": "Plusieurs couples donnent cette somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme fait ${{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}}$ tours et dit la **fréquence** des tours où la condition est vraie. Sur autant de tours, elle est proche de la probabilité que la condition soit vraie.",
+					"Il y a ${{n}}\\times {{n}}={{eval:n*n}}$ couples $(a\\,;\\,b)$ de même chance.",
+					"La somme est égale à ${{s}}$ quand $a$ va de ${{eval:max(1,s-n)}}$ à ${{eval:min(n,s-1)}}$, avec $b$ qui donne ce qui manque. Cela fait ${{m}}$ couples.",
+					"La probabilité est $\\dfrac{ {{eval:m}} }{ {{eval:n*n}} }{{if:gcd(m,n*n)>1|={{eval:(m)/(n*n)}}|}}$."
+				]
+			},
+			"hint": "Quand le compteur augmente-t-il ? Cherche la probabilité que cela arrive en un tour."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|{{if:k==1|5000|10000}}}}) fois\nmettre [a v] à (nombre aléatoire entre (1) et ({{n}}))\nmettre [b v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <(a) = (b)> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / ({{if:k==0|1000|{{if:k==1|5000|10000}}}}))\n```\n\nLe nombre que dit ce programme est proche d'une probabilité. Cette probabilité est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/(n*n)}}",
+							"label": "Un seul couple",
+							"message": "Plusieurs couples conviennent : il y a un double pour chaque nombre."
+						},
+						{
+							"answer": "{{eval:2/n}}",
+							"label": "Deux tirages, deux chances",
+							"message": "Compte les couples où les deux nombres sont égaux."
+						},
+						{
+							"answer": "{{eval:(n-1)/n}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité que le compteur n'augmente pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme fait ${{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}}$ tours et dit la **fréquence** des tours où la condition est vraie. Sur autant de tours, elle est proche de la probabilité que la condition soit vraie.",
+					"Il y a ${{n}}\\times {{n}}={{eval:n*n}}$ couples $(a\\,;\\,b)$ de même chance.",
+					"Les deux nombres sont égaux dans ${{n}}$ couples, un pour chaque nombre.",
+					"La probabilité est $\\dfrac{ {{eval:n}} }{ {{eval:n*n}} }{{if:gcd(n,n*n)>1|={{eval:(n)/(n*n)}}|}}$."
+				]
+			},
+			"hint": "Quand le compteur augmente-t-il ? Cherche la probabilité que cela arrive en un tour."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|{{if:k==1|5000|10000}}}}) fois\nmettre [a v] à (nombre aléatoire entre (1) et ({{n}}))\nmettre [b v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <<(a) = [{{j}}]> et <(b) = [{{j}}]>> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / ({{if:k==0|1000|{{if:k==1|5000|10000}}}}))\n```\n\nLe nombre que dit ce programme est proche d'une probabilité. Cette probabilité est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				},
+				{
+					"name": "j",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/(n*n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/n}}",
+							"label": "Un seul tirage",
+							"message": "C'est la probabilité pour un seul des deux tirages."
+						},
+						{
+							"answer": "{{eval:2/n}}",
+							"label": "Probabilités additionnées",
+							"message": "Il faut les deux à la fois : c'est plus rare qu'un seul."
+						},
+						{
+							"answer": "{{eval:1/(2*n)}}",
+							"label": "Total additionné",
+							"message": "Tu as additionné les deux nombres de résultats : il faut compter les couples."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme fait ${{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}}$ tours et dit la **fréquence** des tours où la condition est vraie. Sur autant de tours, elle est proche de la probabilité que la condition soit vraie.",
+					"Il y a ${{n}}\\times {{n}}={{eval:n*n}}$ couples $(a\\,;\\,b)$ de même chance.",
+					"Un seul convient, $({{j}}\\,;\\,{{j}})$.",
+					"La probabilité est $\\dfrac{ {{eval:1}} }{ {{eval:n*n}} }$."
+				]
+			},
+			"hint": "Quand le compteur augmente-t-il ? Cherche la probabilité que cela arrive en un tour."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|{{if:k==1|5000|10000}}}}) fois\nmettre [a v] à (nombre aléatoire entre (1) et ({{n}}))\nmettre [b v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <<(a) = [{{j}}]> ou <(b) = [{{j}}]>> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / ({{if:k==0|1000|{{if:k==1|5000|10000}}}}))\n```\n\nLe nombre que dit ce programme est proche d'une probabilité. Cette probabilité est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				},
+				{
+					"name": "j",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(2*n-1)/(n*n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2/n}}",
+							"label": "Probabilités additionnées",
+							"message": "Le couple où les deux nombres conviennent est compté deux fois."
+						},
+						{
+							"answer": "{{eval:1/(n*n)}}",
+							"label": "Les deux à la fois",
+							"message": "Un seul des deux nombres suffit."
+						},
+						{
+							"answer": "{{eval:2*(n-1)/(n*n)}}",
+							"label": "Exactement un",
+							"message": "Le couple où les deux nombres conviennent compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme fait ${{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}}$ tours et dit la **fréquence** des tours où la condition est vraie. Sur autant de tours, elle est proche de la probabilité que la condition soit vraie.",
+					"Il y a ${{n}}\\times {{n}}={{eval:n*n}}$ couples $(a\\,;\\,b)$ de même chance.",
+					"Aucun des deux nombres n'est ${{j}}$ dans ${{eval:n-1}}\\times {{eval:n-1}}={{eval:(n-1)*(n-1)}}$ couples. Il en reste ${{eval:n*n}}-{{eval:(n-1)*(n-1)}}={{eval:2*n-1}}$.",
+					"La probabilité est $\\dfrac{ {{eval:2*n-1}} }{ {{eval:n*n}} }{{if:gcd(2*n-1,n*n)>1|={{eval:(2*n-1)/(n*n)}}|}}$."
+				]
+			},
+			"hint": "Quand le compteur augmente-t-il ? Cherche la probabilité que cela arrive en un tour."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "6",
+				"s": "5",
+				"m": "4"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sommes de même chance",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "6",
+				"s": "5",
+				"m": "4"
+			},
+			"answers": ["\\frac{1}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les sommes n'ont pas toutes la même chance : compte les couples."
+			}
+		},
+		{
+			"description": "Total additionné",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "6",
+				"s": "5",
+				"m": "4"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux nombres de résultats : il faut compter les couples."
+			}
+		},
+		{
+			"description": "Un seul couple",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "6",
+				"s": "5",
+				"m": "4"
+			},
+			"answers": ["\\frac{1}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs couples donnent cette somme."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "6"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul couple",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "6"
+			},
+			"answers": ["\\frac{1}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs couples conviennent : il y a un double pour chaque nombre."
+			}
+		},
+		{
+			"description": "Deux tirages, deux chances",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "6"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les couples où les deux nombres sont égaux."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "6"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que le compteur n'augmente pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"n": "6",
+				"j": "3"
+			},
+			"answers": ["\\frac{1}{36}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul tirage",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"n": "6",
+				"j": "3"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité pour un seul des deux tirages."
+			}
+		},
+		{
+			"description": "Probabilités additionnées",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"n": "6",
+				"j": "3"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut les deux à la fois : c'est plus rare qu'un seul."
+			}
+		},
+		{
+			"description": "Total additionné",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"n": "6",
+				"j": "3"
+			},
+			"answers": ["\\frac{1}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux nombres de résultats : il faut compter les couples."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"n": "6",
+				"j": "2"
+			},
+			"answers": ["\\frac{11}{36}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"n": "6",
+				"j": "2"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le couple où les deux nombres conviennent est compté deux fois."
+			}
+		},
+		{
+			"description": "Les deux à la fois",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"n": "6",
+				"j": "2"
+			},
+			"answers": ["\\frac{1}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul des deux nombres suffit."
+			}
+		},
+		{
+			"description": "Exactement un",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"n": "6",
+				"j": "2"
+			},
+			"answers": ["\\frac{5}{18}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le couple où les deux nombres conviennent compte aussi."
+			}
+		}
+	]
+}

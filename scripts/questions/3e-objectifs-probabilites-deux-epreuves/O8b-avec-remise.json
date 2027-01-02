@@ -1,0 +1,365 @@
+{
+	"id": "c4bf02c4-54e6-4ab5-831b-9014450e8540",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Calculer la probabilité d'obtenir « au moins un » en deux épreuves : cas 2",
+	"description": "Deux tirages avec remise, ou deux tours de roue.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard, on la remet dans l'urne, puis on en tire une seconde. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité de tirer au moins une boule rouge est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "v",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": ["r != v", "2*((n)-(r)) != (r)", "2*(r) != (n)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((n)*(n)-(((n)-(r))*((n)-(r))))/((n)*(n))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(r)/(n)}}",
+							"label": "Probabilités additionnées",
+							"message": "Tu as additionné les deux probabilités : le cas où cela arrive deux fois est compté deux fois."
+						},
+						{
+							"answer": "{{eval:2*(r)*((n)-(r))/((n)*(n))}}",
+							"label": "Exactement une fois",
+							"message": "Tu as compté « exactement une fois » : « au moins une fois » compte aussi les deux fois."
+						},
+						{
+							"answer": "{{eval:(r)*(r)/((n)*(n))}}",
+							"label": "Les deux fois",
+							"message": "C'est la probabilité que cela arrive les deux fois : une seule fois suffit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{n}}$ boules à chaque tirage, donc ${{n}}\\times {{n}}={{eval:n*n}}$ issues de même chance.",
+					"Aucune boule n'est rouge dans ${{v}}\\times {{v}}={{eval:v*v}}$ issues.",
+					"Il reste ${{eval:(n)*(n)}}-{{eval:(((n)-(r))*((n)-(r)))}}={{eval:(n)*(n)-(((n)-(r))*((n)-(r)))}}$ issues qui conviennent.",
+					"La probabilité est $\\dfrac{ {{eval:(n)*(n)-(((n)-(r))*((n)-(r)))}} }{ {{eval:(n)*(n)}} }{{if:gcd((n)*(n)-(((n)-(r))*((n)-(r))),(n)*(n))>1|={{eval:((n)*(n)-(((n)-(r))*((n)-(r))))/((n)*(n))}}|}}$."
+				]
+			},
+			"hint": "« Au moins un » veut dire : un seul, ou les deux. Le contraire est « aucun » : c'est souvent plus facile à compter."
+		},
+		{
+			"statement": "Une roue a ${{n}}$ secteurs égaux, dont ${{g}}$ sont gagnants. On la fait tourner deux fois. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité de gagner au moins une fois est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5|8|10|12"
+				},
+				{
+					"name": "g",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["g < n-1", "2*((n)-(g)) != (g)", "2*(g) != (n)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((n)*(n)-(((n)-(g))*((n)-(g))))/((n)*(n))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(g)/(n)}}",
+							"label": "Probabilités additionnées",
+							"message": "Tu as additionné les deux probabilités : le cas où cela arrive deux fois est compté deux fois."
+						},
+						{
+							"answer": "{{eval:2*(g)*((n)-(g))/((n)*(n))}}",
+							"label": "Exactement une fois",
+							"message": "Tu as compté « exactement une fois » : « au moins une fois » compte aussi les deux fois."
+						},
+						{
+							"answer": "{{eval:(g)*(g)/((n)*(n))}}",
+							"label": "Les deux fois",
+							"message": "C'est la probabilité que cela arrive les deux fois : une seule fois suffit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{n}}$ secteurs à chaque tour, donc ${{n}}\\times {{n}}={{eval:n*n}}$ issues de même chance.",
+					"On perd deux fois dans ${{eval:n-g}}\\times {{eval:n-g}}={{eval:(n-g)*(n-g)}}$ issues.",
+					"Il reste ${{eval:(n)*(n)}}-{{eval:(((n)-(g))*((n)-(g)))}}={{eval:(n)*(n)-(((n)-(g))*((n)-(g)))}}$ issues qui conviennent.",
+					"La probabilité est $\\dfrac{ {{eval:(n)*(n)-(((n)-(g))*((n)-(g)))}} }{ {{eval:(n)*(n)}} }{{if:gcd((n)*(n)-(((n)-(g))*((n)-(g))),(n)*(n))>1|={{eval:((n)*(n)-(((n)-(g))*((n)-(g))))/((n)*(n))}}|}}$."
+				]
+			},
+			"hint": "« Au moins un » veut dire : un seul, ou les deux. Le contraire est « aucun » : c'est souvent plus facile à compter."
+		},
+		{
+			"statement": "Un sac contient ${{r}}$ jetons rouges, ${{v}}$ verts et ${{b}}$ bleus. On tire un jeton au hasard, on le remet dans le sac, puis on en tire un second. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité de tirer au moins un jeton rouge est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v+b"
+				}
+			],
+			"conditions": ["2*((n)-(r)) != (r)", "2*(r) != (n)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((n)*(n)-(((n)-(r))*((n)-(r))))/((n)*(n))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(r)/(n)}}",
+							"label": "Probabilités additionnées",
+							"message": "Tu as additionné les deux probabilités : le cas où cela arrive deux fois est compté deux fois."
+						},
+						{
+							"answer": "{{eval:2*(r)*((n)-(r))/((n)*(n))}}",
+							"label": "Exactement une fois",
+							"message": "Tu as compté « exactement une fois » : « au moins une fois » compte aussi les deux fois."
+						},
+						{
+							"answer": "{{eval:(r)*(r)/((n)*(n))}}",
+							"label": "Les deux fois",
+							"message": "C'est la probabilité que cela arrive les deux fois : une seule fois suffit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{n}}$ jetons à chaque tirage, donc ${{n}}\\times {{n}}={{eval:n*n}}$ issues de même chance.",
+					"Aucun jeton n'est rouge dans ${{eval:v+b}}\\times {{eval:v+b}}={{eval:(v+b)*(v+b)}}$ issues.",
+					"Il reste ${{eval:(n)*(n)}}-{{eval:(((n)-(r))*((n)-(r)))}}={{eval:(n)*(n)-(((n)-(r))*((n)-(r)))}}$ issues qui conviennent.",
+					"La probabilité est $\\dfrac{ {{eval:(n)*(n)-(((n)-(r))*((n)-(r)))}} }{ {{eval:(n)*(n)}} }{{if:gcd((n)*(n)-(((n)-(r))*((n)-(r))),(n)*(n))>1|={{eval:((n)*(n)-(((n)-(r))*((n)-(r))))/((n)*(n))}}|}}$."
+				]
+			},
+			"hint": "« Au moins un » veut dire : un seul, ou les deux. Le contraire est « aucun » : c'est souvent plus facile à compter."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"v": "3",
+				"n": "5"
+			},
+			"answers": ["\\frac{16}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"v": "3",
+				"n": "5"
+			},
+			"answers": ["0{,}64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilités additionnées",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"v": "3",
+				"n": "5"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : le cas où cela arrive deux fois est compté deux fois."
+			}
+		},
+		{
+			"description": "Exactement une fois",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"v": "3",
+				"n": "5"
+			},
+			"answers": ["\\frac{12}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté « exactement une fois » : « au moins une fois » compte aussi les deux fois."
+			}
+		},
+		{
+			"description": "Les deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"v": "3",
+				"n": "5"
+			},
+			"answers": ["\\frac{4}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que cela arrive les deux fois : une seule fois suffit."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": ["\\frac{39}{64}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": ["0{,}609375"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilités additionnées",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : le cas où cela arrive deux fois est compté deux fois."
+			}
+		},
+		{
+			"description": "Exactement une fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": ["\\frac{15}{32}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté « exactement une fois » : « au moins une fois » compte aussi les deux fois."
+			}
+		},
+		{
+			"description": "Les deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3"
+			},
+			"answers": ["\\frac{9}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que cela arrive les deux fois : une seule fois suffit."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"b": "4",
+				"n": "9"
+			},
+			"answers": ["\\frac{5}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilités additionnées",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"b": "4",
+				"n": "9"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : le cas où cela arrive deux fois est compté deux fois."
+			}
+		},
+		{
+			"description": "Exactement une fois",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"b": "4",
+				"n": "9"
+			},
+			"answers": ["\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté « exactement une fois » : « au moins une fois » compte aussi les deux fois."
+			}
+		},
+		{
+			"description": "Les deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"b": "4",
+				"n": "9"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que cela arrive les deux fois : une seule fois suffit."
+			}
+		}
+	]
+}

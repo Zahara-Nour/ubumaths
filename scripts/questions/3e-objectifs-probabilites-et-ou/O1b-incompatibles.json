@@ -1,0 +1,349 @@
+{
+	"id": "294eefd7-b1db-423a-98bf-235d8de65a1e",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Calculer la probabilité de « A ou B » : cas 2",
+	"description": "Les deux évènements ne peuvent pas se réaliser en même temps.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements **incompatibles** tels que $P(A)={{eval:(a)/100;d}}$ et $P(B)={{eval:(b)/100;d}}$.\n\n$P(A\\cup B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "8..45"
+				},
+				{
+					"name": "b",
+					"expression": "8..45"
+				}
+			],
+			"conditions": ["a != b", "a+b != 50", "(100*(a+b)) - (a*b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((a+b))/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/10000}}",
+							"label": "Produit",
+							"message": "Tu as multiplié : pour « A ou B », on additionne les probabilités."
+						},
+						{
+							"answer": "0",
+							"label": "« et » au lieu de « ou »",
+							"message": "C'est la probabilité que les deux se réalisent en même temps : on demande celle que l'un ou l'autre se réalise."
+						},
+						{
+							"answer": "{{eval:1-(a+b)/100}}",
+							"label": "Évènement contraire",
+							"message": "C'est la probabilité que ni l'un ni l'autre ne se réalise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ sont incompatibles : ils n'ont aucune issue commune, donc $P(A\\cap B)=0$.",
+					"On additionne donc les deux probabilités, sans rien retirer.",
+					"${{eval:(a)/100;d}}+{{eval:(b)/100;d}}={{eval:(a+b)/100;d}}$."
+				]
+			},
+			"hint": "Deux évènements incompatibles ne se réalisent jamais en même temps. Que vaut alors $P(A\\cap B)$ ?"
+		},
+		{
+			"statement": "Une roue de loterie a des secteurs de plusieurs couleurs. Elle s'arrête sur le rouge avec la probabilité ${{eval:(a)/100;d}}$ et sur le bleu avec la probabilité ${{eval:(b)/100;d}}$.\n\nLa probabilité qu'elle s'arrête sur le rouge ou sur le bleu est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "8..45"
+				},
+				{
+					"name": "b",
+					"expression": "8..45"
+				}
+			],
+			"conditions": ["a != b", "a+b != 50", "(100*(a+b)) - (a*b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((a+b))/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/10000}}",
+							"label": "Produit",
+							"message": "Tu as multiplié : pour « A ou B », on additionne les probabilités."
+						},
+						{
+							"answer": "0",
+							"label": "« et » au lieu de « ou »",
+							"message": "C'est la probabilité que les deux se réalisent en même temps : on demande celle que l'un ou l'autre se réalise."
+						},
+						{
+							"answer": "{{eval:1-(a+b)/100}}",
+							"label": "Évènement contraire",
+							"message": "C'est la probabilité que ni l'un ni l'autre ne se réalise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La roue ne peut pas s'arrêter à la fois sur le rouge et sur le bleu : aucune issue n'est commune.",
+					"On additionne donc les deux probabilités, sans rien retirer.",
+					"${{eval:(a)/100;d}}+{{eval:(b)/100;d}}={{eval:(a+b)/100;d}}$."
+				]
+			},
+			"hint": "La roue peut-elle s'arrêter à la fois sur les deux couleurs ?"
+		},
+		{
+			"statement": "Un distributeur donne une boisson au hasard. Il donne un jus d'orange avec la probabilité ${{eval:(a)/100;d}}$ et un thé glacé avec la probabilité ${{eval:(b)/100;d}}$.\n\nLa probabilité qu'il donne un jus d'orange ou un thé glacé est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "8..45"
+				},
+				{
+					"name": "b",
+					"expression": "8..45"
+				}
+			],
+			"conditions": ["a != b", "a+b != 50", "(100*(a+b)) - (a*b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((a+b))/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/10000}}",
+							"label": "Produit",
+							"message": "Tu as multiplié : pour « A ou B », on additionne les probabilités."
+						},
+						{
+							"answer": "0",
+							"label": "« et » au lieu de « ou »",
+							"message": "C'est la probabilité que les deux se réalisent en même temps : on demande celle que l'un ou l'autre se réalise."
+						},
+						{
+							"answer": "{{eval:1-(a+b)/100}}",
+							"label": "Évènement contraire",
+							"message": "C'est la probabilité que ni l'un ni l'autre ne se réalise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une boisson n'est jamais à la fois un jus d'orange et un thé glacé : aucune issue n'est commune.",
+					"On additionne donc les deux probabilités, sans rien retirer.",
+					"${{eval:(a)/100;d}}+{{eval:(b)/100;d}}={{eval:(a+b)/100;d}}$."
+				]
+			},
+			"hint": "Une même boisson peut-elle être à la fois un jus d'orange et un thé glacé ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "32"
+			},
+			"answers": ["\\frac{57}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "32"
+			},
+			"answers": ["0{,}57"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "32"
+			},
+			"answers": ["\\frac{2}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : pour « A ou B », on additionne les probabilités."
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "32"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que les deux se réalisent en même temps : on demande celle que l'un ou l'autre se réalise."
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "32"
+			},
+			"answers": ["\\frac{43}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que ni l'un ni l'autre ne se réalise."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "35",
+				"b": "22"
+			},
+			"answers": ["\\frac{57}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "35",
+				"b": "22"
+			},
+			"answers": ["0{,}57"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "35",
+				"b": "22"
+			},
+			"answers": ["\\frac{77}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : pour « A ou B », on additionne les probabilités."
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 1,
+			"variables": {
+				"a": "35",
+				"b": "22"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que les deux se réalisent en même temps : on demande celle que l'un ou l'autre se réalise."
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "35",
+				"b": "22"
+			},
+			"answers": ["\\frac{43}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que ni l'un ni l'autre ne se réalise."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "15",
+				"b": "28"
+			},
+			"answers": ["\\frac{43}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"a": "15",
+				"b": "28"
+			},
+			"answers": ["0{,}43"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "15",
+				"b": "28"
+			},
+			"answers": ["\\frac{21}{500}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : pour « A ou B », on additionne les probabilités."
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 2,
+			"variables": {
+				"a": "15",
+				"b": "28"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que les deux se réalisent en même temps : on demande celle que l'un ou l'autre se réalise."
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "15",
+				"b": "28"
+			},
+			"answers": ["\\frac{57}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que ni l'un ni l'autre ne se réalise."
+			}
+		}
+	]
+}

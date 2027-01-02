@@ -1,0 +1,172 @@
+{
+	"id": "1cb0b2ad-8484-47e0-807f-dd93ad6f3ff6",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Trouver un élément lointain d'un motif qui se répète : cas 2",
+	"description": "Le reste est nul : la dernière couleur du motif.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un collier répète toujours les mêmes perles, dans le même ordre : rouge, bleue, verte, jaune, rouge, bleue, verte, jaune…\n\nLa perle n° ${{N}}$ est :\n\n```choix\nmelanger: non\n- rouge\n- bleue\n- verte\n- jaune\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "8..25"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Première couleur",
+							"message": "Le reste est $0$. Le dernier motif est terminé, on n'en commence pas un autre."
+						},
+						{
+							"answer": "2",
+							"label": "Avant-dernière couleur",
+							"message": "Le reste est $0$. C'est la dernière couleur du motif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le motif compte $4$ perles : ${{N}}=4\\times{{q}}$, le reste est $0$.",
+					"Cette place termine le motif n° ${{q}}$. C'est la dernière couleur, jaune."
+				]
+			},
+			"hint": "Combien de perles compte le motif qui se répète ? Combien de motifs entiers avant celle que tu cherches ?"
+		},
+		{
+			"statement": "Une guirlande répète toujours les mêmes lampes, dans le même ordre : blanche, rouge, verte, orange, bleue, blanche, rouge, verte, orange, bleue…\n\nLa lampe n° ${{N}}$ est :\n\n```choix\nmelanger: non\n- blanche\n- rouge\n- verte\n- orange\n- bleue\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "8..25"
+				},
+				{
+					"name": "N",
+					"expression": "eval:5*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Première couleur",
+							"message": "Le reste est $0$. Le dernier motif est terminé, on n'en commence pas un autre."
+						},
+						{
+							"answer": "3",
+							"label": "Avant-dernière couleur",
+							"message": "Le reste est $0$. C'est la dernière couleur du motif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le motif compte $5$ lampes : ${{N}}=5\\times{{q}}$, le reste est $0$.",
+					"Cette place termine le motif n° ${{q}}$. C'est la dernière couleur, bleue."
+				]
+			},
+			"hint": "Combien de lampes compte le motif qui se répète ? Combien de motifs entiers avant celle que tu cherches ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "10",
+				"N": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première couleur",
+			"variationIndex": 0,
+			"variables": {
+				"q": "10",
+				"N": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste est $0$. Le dernier motif est terminé, on n'en commence pas un autre."
+			}
+		},
+		{
+			"description": "Avant-dernière couleur",
+			"variationIndex": 0,
+			"variables": {
+				"q": "10",
+				"N": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste est $0$. C'est la dernière couleur du motif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "10",
+				"N": "50"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première couleur",
+			"variationIndex": 1,
+			"variables": {
+				"q": "10",
+				"N": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste est $0$. Le dernier motif est terminé, on n'en commence pas un autre."
+			}
+		},
+		{
+			"description": "Avant-dernière couleur",
+			"variationIndex": 1,
+			"variables": {
+				"q": "10",
+				"N": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste est $0$. C'est la dernière couleur du motif."
+			}
+		}
+	]
+}

@@ -1,0 +1,248 @@
+{
+	"id": "b428682c-da2b-4564-8569-e6565aa4e23e",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Calculer un nombre de parts ou une quantité achetée : cas 2",
+	"description": "Un nombre de parts, la dernière incomplète.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une bouteille contient ${{eval:c*K/2/100;d}}~\\unit{L}$ de jus. On remplit des verres de ${{c}}~\\unit{cL}$.\n\nLe jus remplit exactement $?$ verres (nombre décimal).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "20"
+				},
+				{
+					"name": "K",
+					"expression": "5..15"
+				}
+			],
+			"conditions": ["mod(K,2) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:K/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(K-1)/2}}",
+							"label": "Partie entière seulement",
+							"message": "Il en reste assez pour une partie de plus : continue la division après la virgule."
+						},
+						{
+							"answer": "{{eval:K/20;d}}",
+							"label": "Conversion fausse",
+							"message": "Vérifie ta conversion : un litre vaut cent centilitres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit : ${{eval:c*K/2/100;d}}~\\unit{L}={{eval:c*K/2}}~\\unit{cL}$.",
+					"${{eval:c*K/2}}\\div{{c}}={{eval:K/2;d}}$ : on obtient ${{eval:(K-1)/2}}$ verres pleins et la moitié d'un verre."
+				]
+			},
+			"hint": "Écris les deux quantités dans la même unité, puis cherche combien de fois l'une tient dans l'autre."
+		},
+		{
+			"statement": "Un rouleau contient ${{eval:c*K/2/100;d}}~\\unit{m}$ de ruban. Un nœud demande ${{c}}~\\unit{cm}$ de ruban.\n\nLe rouleau correspond exactement à $?$ nœuds (nombre décimal).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "20|40|60|80"
+				},
+				{
+					"name": "K",
+					"expression": "5..15"
+				}
+			],
+			"conditions": ["mod(K,2) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:K/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(K-1)/2}}",
+							"label": "Partie entière seulement",
+							"message": "Il en reste assez pour une partie de plus : continue la division après la virgule."
+						},
+						{
+							"answer": "{{eval:K/20;d}}",
+							"label": "Conversion fausse",
+							"message": "Vérifie ta conversion : un mètre vaut cent centimètres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit : ${{eval:c*K/2/100;d}}~\\unit{m}={{eval:c*K/2}}~\\unit{cm}$.",
+					"${{eval:c*K/2}}\\div{{c}}={{eval:K/2;d}}$ : on obtient ${{eval:(K-1)/2}}$ nœuds entiers et la moitié d'un nœud."
+				]
+			},
+			"hint": "Écris les deux quantités dans la même unité, puis cherche combien de fois l'une tient dans l'autre."
+		},
+		{
+			"statement": "Un sac contient ${{eval:c*K/2/1000;d}}~\\unit{kg}$ de farine. Un gâteau demande ${{c}}~\\unit{g}$ de farine.\n\nLe sac correspond exactement à $?$ gâteaux (nombre décimal).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "200|400"
+				},
+				{
+					"name": "K",
+					"expression": "5..15"
+				}
+			],
+			"conditions": ["mod(K,2) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:K/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(K-1)/2}}",
+							"label": "Partie entière seulement",
+							"message": "Il en reste assez pour une partie de plus : continue la division après la virgule."
+						},
+						{
+							"answer": "{{eval:K/20;d}}",
+							"label": "Conversion fausse",
+							"message": "Vérifie ta conversion : un kilogramme vaut mille grammes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit : ${{eval:c*K/2/1000;d}}~\\unit{kg}={{eval:c*K/2}}~\\unit{g}$.",
+					"${{eval:c*K/2}}\\div{{c}}={{eval:K/2;d}}$ : on obtient ${{eval:(K-1)/2}}$ gâteaux entiers et la moitié d'un gâteau."
+				]
+			},
+			"hint": "Écris les deux quantités dans la même unité, puis cherche combien de fois l'une tient dans l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "20",
+				"K": "5"
+			},
+			"answers": ["2.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie entière seulement",
+			"variationIndex": 0,
+			"variables": {
+				"c": "20",
+				"K": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il en reste assez pour une partie de plus : continue la division après la virgule."
+			}
+		},
+		{
+			"description": "Conversion fausse",
+			"variationIndex": 0,
+			"variables": {
+				"c": "20",
+				"K": "5"
+			},
+			"answers": ["0.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta conversion : un litre vaut cent centilitres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "60",
+				"K": "5"
+			},
+			"answers": ["2.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie entière seulement",
+			"variationIndex": 1,
+			"variables": {
+				"c": "60",
+				"K": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il en reste assez pour une partie de plus : continue la division après la virgule."
+			}
+		},
+		{
+			"description": "Conversion fausse",
+			"variationIndex": 1,
+			"variables": {
+				"c": "60",
+				"K": "5"
+			},
+			"answers": ["0.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta conversion : un mètre vaut cent centimètres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "400",
+				"K": "5"
+			},
+			"answers": ["2.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie entière seulement",
+			"variationIndex": 2,
+			"variables": {
+				"c": "400",
+				"K": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il en reste assez pour une partie de plus : continue la division après la virgule."
+			}
+		},
+		{
+			"description": "Conversion fausse",
+			"variationIndex": 2,
+			"variables": {
+				"c": "400",
+				"K": "5"
+			},
+			"answers": ["0.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta conversion : un kilogramme vaut mille grammes."
+			}
+		}
+	]
+}

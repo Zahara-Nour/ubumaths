@@ -1,0 +1,434 @@
+{
+	"id": "103d3278-7cab-41b3-bfed-5e5ac46cd7f1",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Retrouver la probabilité de « A et B » ou de A : cas 2",
+	"description": "On cherche la probabilité de A, ou celle de B.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(B)={{eval:(b)/100;d}}$\n- $P(A\\cap B)={{eval:(c)/100;d}}$\n- $P(A\\cup B)={{eval:(u)/100;d}}$\n\n$P(A)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..65"
+				},
+				{
+					"name": "b",
+					"expression": "20..65"
+				},
+				{
+					"name": "c",
+					"expression": "5..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a-3",
+				"c < b-3",
+				"u < 96",
+				"a != b",
+				"u-b-c > 0",
+				"(a) - (u-b) != 0",
+				"(a) - (u-b-c) != 0",
+				"(a) - (u+c) != 0",
+				"(u-b) - (u-b-c) != 0",
+				"(u-b) - (u+c) != 0",
+				"(u-b-c) - (u+c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(u-b)/100}}",
+							"label": "« A et B » oubliée",
+							"message": "Tu as oublié la probabilité de « A et B » : elle s'ajoute à celle de « A ou B » dans la relation."
+						},
+						{
+							"answer": "{{eval:(u-b-c)/100}}",
+							"label": "« A et B » retirée",
+							"message": "Tu as retiré la probabilité de « A et B » : il faut l'ajouter."
+						},
+						{
+							"answer": "{{eval:(u+c)/100}}",
+							"label": "B oublié",
+							"message": "Tu as oublié de retirer la probabilité de B."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
+					"$P(A)=P(A\\cup B)+P(A\\cap B)-P(B)$.",
+					"$P(A)={{eval:(u)/100;d}}+{{eval:(c)/100;d}}-{{eval:(b)/100;d}}={{eval:(a)/100;d}}$."
+				]
+			},
+			"hint": "Écris la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$, puis remplace ce que tu connais. Que manque-t-il ?"
+		},
+		{
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(A)={{eval:(a)/100;d}}$\n- $P(A\\cap B)={{eval:(c)/100;d}}$\n- $P(A\\cup B)={{eval:(u)/100;d}}$\n\n$P(B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..65"
+				},
+				{
+					"name": "b",
+					"expression": "20..65"
+				},
+				{
+					"name": "c",
+					"expression": "5..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a-3",
+				"c < b-3",
+				"u < 96",
+				"a != b",
+				"u-a-c > 0",
+				"(b) - (u-a) != 0",
+				"(b) - (u-a-c) != 0",
+				"(b) - (u+c) != 0",
+				"(u-a) - (u-a-c) != 0",
+				"(u-a) - (u+c) != 0",
+				"(u-a-c) - (u+c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(u-a)/100}}",
+							"label": "« A et B » oubliée",
+							"message": "Tu as oublié la probabilité de « A et B » : elle s'ajoute à celle de « A ou B » dans la relation."
+						},
+						{
+							"answer": "{{eval:(u-a-c)/100}}",
+							"label": "« A et B » retirée",
+							"message": "Tu as retiré la probabilité de « A et B » : il faut l'ajouter."
+						},
+						{
+							"answer": "{{eval:(u+c)/100}}",
+							"label": "A oublié",
+							"message": "Tu as oublié de retirer la probabilité de A."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
+					"$P(B)=P(A\\cup B)+P(A\\cap B)-P(A)$.",
+					"$P(B)={{eval:(u)/100;d}}+{{eval:(c)/100;d}}-{{eval:(a)/100;d}}={{eval:(b)/100;d}}$."
+				]
+			},
+			"hint": "Écris la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$, puis remplace ce que tu connais. Que manque-t-il ?"
+		},
+		{
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(B)=\\dfrac{ {{eval:b}} }{ {{eval:n}} }$\n- $P(A\\cap B)=\\dfrac{ {{eval:c}} }{ {{eval:n}} }$\n- $P(A\\cup B)=\\dfrac{ {{eval:u}} }{ {{eval:n}} }$\n\nRéponds par une fraction ou par un nombre décimal.\n\n$P(A)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..20"
+				},
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "b",
+					"expression": "2..12"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a",
+				"c < b",
+				"u < n",
+				"a != b",
+				"u-b-c > 0",
+				"(a) - (u-b) != 0",
+				"(a) - (u-b-c) != 0",
+				"(a) - (u+c) != 0",
+				"(u-b) - (u-b-c) != 0",
+				"(u-b) - (u+c) != 0",
+				"(u-b-c) - (u+c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(u-b)/n}}",
+							"label": "« A et B » oubliée",
+							"message": "Tu as oublié la probabilité de « A et B » : elle s'ajoute à celle de « A ou B » dans la relation."
+						},
+						{
+							"answer": "{{eval:(u-b-c)/n}}",
+							"label": "« A et B » retirée",
+							"message": "Tu as retiré la probabilité de « A et B » : il faut l'ajouter."
+						},
+						{
+							"answer": "{{eval:(u+c)/n}}",
+							"label": "B oublié",
+							"message": "Tu as oublié de retirer la probabilité de B."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
+					"$P(A)=P(A\\cup B)+P(A\\cap B)-P(B)$.",
+					"$P(A)=\\dfrac{ {{u}}+{{c}}-{{b}} }{ {{n}} }$.",
+					"$P(A)=\\dfrac{ {{eval:a}} }{ {{eval:n}} }{{if:gcd(a,n)>1|={{eval:(a)/(n)}}|}}$."
+				]
+			},
+			"hint": "Écris la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$, puis remplace ce que tu connais. Que manque-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["0{,}45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« A et B » oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{33}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la probabilité de « A et B » : elle s'ajoute à celle de « A ou B » dans la relation."
+			}
+		},
+		{
+			"description": "« A et B » retirée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{21}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré la probabilité de « A et B » : il faut l'ajouter."
+			}
+		},
+		{
+			"description": "B oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{83}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer la probabilité de B."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "47",
+				"c": "15",
+				"u": "64"
+			},
+			"answers": ["\\frac{47}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "47",
+				"c": "15",
+				"u": "64"
+			},
+			"answers": ["0{,}47"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« A et B » oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "47",
+				"c": "15",
+				"u": "64"
+			},
+			"answers": ["\\frac{8}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la probabilité de « A et B » : elle s'ajoute à celle de « A ou B » dans la relation."
+			}
+		},
+		{
+			"description": "« A et B » retirée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "47",
+				"c": "15",
+				"u": "64"
+			},
+			"answers": ["\\frac{17}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré la probabilité de « A et B » : il faut l'ajouter."
+			}
+		},
+		{
+			"description": "A oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "47",
+				"c": "15",
+				"u": "64"
+			},
+			"answers": ["\\frac{79}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer la probabilité de A."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "6",
+				"c": "2",
+				"u": "11"
+			},
+			"answers": ["\\frac{7}{15}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« A et B » oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "6",
+				"c": "2",
+				"u": "11"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la probabilité de « A et B » : elle s'ajoute à celle de « A ou B » dans la relation."
+			}
+		},
+		{
+			"description": "« A et B » retirée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "6",
+				"c": "2",
+				"u": "11"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré la probabilité de « A et B » : il faut l'ajouter."
+			}
+		},
+		{
+			"description": "B oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "6",
+				"c": "2",
+				"u": "11"
+			},
+			"answers": ["\\frac{13}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer la probabilité de B."
+			}
+		}
+	]
+}

@@ -1,0 +1,269 @@
+{
+	"id": "e9b9d1fa-76b4-47d4-925c-2168e35fd130",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Trouver combien il en faut pour que tout tienne : cas 2",
+	"description": "La division tombe juste.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "${{N}}$ élèves partent en sortie. Un bus a ${{d}}$ places.\n\nPour emmener tous les élèves, il faut au minimum $?$ bus.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "40|45|48|52|55"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Un de trop",
+							"message": "La division tombe juste : il ne reste pas d'élèves à placer."
+						},
+						{
+							"answer": "{{eval:q-1}}",
+							"label": "Un de moins",
+							"message": "Vérifie avec une multiplication : tous les élèves n'ont pas de place."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}={{d}}\\times{{q}}$ : la division tombe juste, le reste est $0$.",
+					"Il ne reste pas d'élèves à placer : il faut ${{q}}$ bus."
+				]
+			},
+			"hint": "Que deviennent les élèves qui ne sont pas dans les bus pleins ?"
+		},
+		{
+			"statement": "On range ${{N}}$ œufs dans des boîtes de ${{d}}$.\n\nPour ranger tous les œufs, il faut au minimum $?$ boîtes.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6|10|12"
+				},
+				{
+					"name": "q",
+					"expression": "8..25"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Un de trop",
+							"message": "La division tombe juste : il ne reste pas d'œufs à placer."
+						},
+						{
+							"answer": "{{eval:q-1}}",
+							"label": "Un de moins",
+							"message": "Vérifie avec une multiplication : tous les œufs n'ont pas de place."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}={{d}}\\times{{q}}$ : la division tombe juste, le reste est $0$.",
+					"Il ne reste pas d'œufs à placer : il faut ${{q}}$ boîtes."
+				]
+			},
+			"hint": "Que deviennent les œufs qui ne sont pas dans les boîtes pleines ?"
+		},
+		{
+			"statement": "${{N}}$ invités vont s'asseoir à des tables de ${{d}}$ places.\n\nPour que tous les invités soient assis, il faut au minimum $?$ tables.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6..9"
+				},
+				{
+					"name": "q",
+					"expression": "7..20"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Un de trop",
+							"message": "La division tombe juste : il ne reste pas d'invités à placer."
+						},
+						{
+							"answer": "{{eval:q-1}}",
+							"label": "Un de moins",
+							"message": "Vérifie avec une multiplication : tous les invités n'ont pas de place."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}={{d}}\\times{{q}}$ : la division tombe juste, le reste est $0$.",
+					"Il ne reste pas d'invités à placer : il faut ${{q}}$ tables."
+				]
+			},
+			"hint": "Que deviennent les invités qui ne sont pas aux tables pleines ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "55",
+				"q": "9",
+				"N": "495"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un de trop",
+			"variationIndex": 0,
+			"variables": {
+				"d": "55",
+				"q": "9",
+				"N": "495"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La division tombe juste : il ne reste pas d'élèves à placer."
+			}
+		},
+		{
+			"description": "Un de moins",
+			"variationIndex": 0,
+			"variables": {
+				"d": "55",
+				"q": "9",
+				"N": "495"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec une multiplication : tous les élèves n'ont pas de place."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "12",
+				"q": "10",
+				"N": "120"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un de trop",
+			"variationIndex": 1,
+			"variables": {
+				"d": "12",
+				"q": "10",
+				"N": "120"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La division tombe juste : il ne reste pas d'œufs à placer."
+			}
+		},
+		{
+			"description": "Un de moins",
+			"variationIndex": 1,
+			"variables": {
+				"d": "12",
+				"q": "10",
+				"N": "120"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec une multiplication : tous les œufs n'ont pas de place."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "14",
+				"N": "84"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un de trop",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "14",
+				"N": "84"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La division tombe juste : il ne reste pas d'invités à placer."
+			}
+		},
+		{
+			"description": "Un de moins",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "14",
+				"N": "84"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec une multiplication : tous les invités n'ont pas de place."
+			}
+		}
+	]
+}

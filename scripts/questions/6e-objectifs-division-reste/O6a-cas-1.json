@@ -1,0 +1,293 @@
+{
+	"id": "755a6c8e-06a8-4bc5-ab8e-8f1005bb5fb4",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Trouver combien il en faut pour que tout tienne : cas 1",
+	"description": "Il reste quelque chose à placer.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "${{N}}$ élèves partent en sortie. Un bus a ${{d}}$ places.\n\nPour emmener tous les élèves, il faut au minimum $?$ bus.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "40|45|48|52|55"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["(q) - (r) != 0", "(q) - (q+1) != 0", "(r) - (q+1) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Le reste oublié",
+							"message": "Il reste des élèves : où vont-ils ?"
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Reste donné",
+							"message": "Tu as donné le nombre d'élèves qui restent : on demande un nombre de bus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ : on remplit ${{q}}$ bus et il reste ${{r}}$ élèves.",
+					"Pour ces ${{r}}$ élèves, il faut compter un de plus : ${{q}}+1={{eval:q+1}}$.",
+					"Il faut ${{eval:q+1}}$ bus."
+				]
+			},
+			"hint": "Que deviennent les élèves qui ne sont pas dans les bus pleins ?"
+		},
+		{
+			"statement": "On range ${{N}}$ œufs dans des boîtes de ${{d}}$.\n\nPour ranger tous les œufs, il faut au minimum $?$ boîtes.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6|10|12"
+				},
+				{
+					"name": "q",
+					"expression": "8..25"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["(q) - (r) != 0", "(q) - (q+1) != 0", "(r) - (q+1) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Le reste oublié",
+							"message": "Il reste des œufs : où vont-ils ?"
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Reste donné",
+							"message": "Tu as donné le nombre d'œufs qui restent : on demande un nombre de boîtes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ : on remplit ${{q}}$ boîtes et il reste ${{r}}$ œufs.",
+					"Pour ces ${{r}}$ œufs, il faut compter un de plus : ${{q}}+1={{eval:q+1}}$.",
+					"Il faut ${{eval:q+1}}$ boîtes."
+				]
+			},
+			"hint": "Que deviennent les œufs qui ne sont pas dans les boîtes pleines ?"
+		},
+		{
+			"statement": "${{N}}$ invités vont s'asseoir à des tables de ${{d}}$ places.\n\nPour que tous les invités soient assis, il faut au minimum $?$ tables.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6..9"
+				},
+				{
+					"name": "q",
+					"expression": "7..20"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["(q) - (r) != 0", "(q) - (q+1) != 0", "(r) - (q+1) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Le reste oublié",
+							"message": "Il reste des invités : où vont-ils ?"
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Reste donné",
+							"message": "Tu as donné le nombre d'invités qui restent : on demande un nombre de tables."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ : on remplit ${{q}}$ tables et il reste ${{r}}$ invités.",
+					"Pour ces ${{r}}$ invités, il faut compter un de plus : ${{q}}+1={{eval:q+1}}$.",
+					"Il faut ${{eval:q+1}}$ tables."
+				]
+			},
+			"hint": "Que deviennent les invités qui ne sont pas aux tables pleines ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "55",
+				"q": "9",
+				"r": "7",
+				"N": "502"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le reste oublié",
+			"variationIndex": 0,
+			"variables": {
+				"d": "55",
+				"q": "9",
+				"r": "7",
+				"N": "502"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste des élèves : où vont-ils ?"
+			}
+		},
+		{
+			"description": "Reste donné",
+			"variationIndex": 0,
+			"variables": {
+				"d": "55",
+				"q": "9",
+				"r": "7",
+				"N": "502"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre d'élèves qui restent : on demande un nombre de bus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "12",
+				"q": "10",
+				"r": "9",
+				"N": "129"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le reste oublié",
+			"variationIndex": 1,
+			"variables": {
+				"d": "12",
+				"q": "10",
+				"r": "9",
+				"N": "129"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste des œufs : où vont-ils ?"
+			}
+		},
+		{
+			"description": "Reste donné",
+			"variationIndex": 1,
+			"variables": {
+				"d": "12",
+				"q": "10",
+				"r": "9",
+				"N": "129"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre d'œufs qui restent : on demande un nombre de boîtes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "14",
+				"r": "4",
+				"N": "88"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le reste oublié",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "14",
+				"r": "4",
+				"N": "88"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste des invités : où vont-ils ?"
+			}
+		},
+		{
+			"description": "Reste donné",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "14",
+				"r": "4",
+				"N": "88"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre d'invités qui restent : on demande un nombre de tables."
+			}
+		}
+	]
+}

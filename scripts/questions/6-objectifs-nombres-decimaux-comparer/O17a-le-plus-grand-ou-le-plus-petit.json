@@ -1,0 +1,314 @@
+{
+	"id": "ab22dffa-dd61-45a4-9722-a6d35b7f6f1c",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > ordre",
+		"point": "6-109"
+	},
+	"title": "Comparer pour répondre à un problème : cas 1",
+	"description": "Trouver le saut le plus long, le prix le plus bas.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Au saut en longueur, {{if:mod(r+0,3)==0|Léa|{{if:mod(r+0,3)==1|Tom|Inès}}}} a sauté ${{u}}{,}{{a}}$ mètres, {{if:mod(r+1,3)==0|Léa|{{if:mod(r+1,3)==1|Tom|Inès}}}} ${{u}}{,}{{eval:a-1}}{{b}}$ mètres et {{if:mod(r+2,3)==0|Léa|{{if:mod(r+2,3)==1|Tom|Inès}}}} ${{u}}{,}0{{b}}{{c}}$ mètres. Qui a sauté le plus loin ?\n\n```choix\n- {{if:mod(r+0,3)==0|Léa|{{if:mod(r+0,3)==1|Tom|Inès}}}}\n- {{if:mod(r+1,3)==0|Léa|{{if:mod(r+1,3)==1|Tom|Inès}}}}\n- {{if:mod(r+2,3)==0|Léa|{{if:mod(r+2,3)==1|Tom|Inès}}}}\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "0..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Deux chiffres plus grands qu'un",
+							"message": "Ce nombre a plus de chiffres après la virgule, mais ce n'est pas ce qui compte : regarde les dixièmes."
+						},
+						{
+							"answer": "2",
+							"label": "Le plus long cru le plus grand",
+							"message": "Ce nombre a plus de chiffres après la virgule, mais ce n'est pas ce qui compte : regarde les dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parties entières sont égales. On compare les dixièmes : ${{a}}$ pour {{if:mod(r+0,3)==0|Léa|{{if:mod(r+0,3)==1|Tom|Inès}}}}, ${{eval:a-1}}$ pour {{if:mod(r+1,3)==0|Léa|{{if:mod(r+1,3)==1|Tom|Inès}}}} et $0$ pour {{if:mod(r+2,3)==0|Léa|{{if:mod(r+2,3)==1|Tom|Inès}}}}.",
+					"{{if:mod(r+0,3)==0|Léa|{{if:mod(r+0,3)==1|Tom|Inès}}}} a sauté le plus loin."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, et seulement ensuite les centièmes."
+		},
+		{
+			"statement": "Un kilogramme de pommes coûte ${{u}}{,}{{a}}$ euros {{if:mod(r+0,3)==0|au marché|{{if:mod(r+0,3)==1|à l'épicerie|au supermarché}}}}, ${{u}}{,}{{eval:a-1}}{{b}}$ euros {{if:mod(r+1,3)==0|au marché|{{if:mod(r+1,3)==1|à l'épicerie|au supermarché}}}} et ${{u}}{,}0{{c}}$ euros {{if:mod(r+2,3)==0|au marché|{{if:mod(r+2,3)==1|à l'épicerie|au supermarché}}}}. Où est-il le moins cher ?\n\n```choix\n- {{if:mod(r+0,3)==0|Au marché|{{if:mod(r+0,3)==1|À l'épicerie|Au supermarché}}}}\n- {{if:mod(r+1,3)==0|Au marché|{{if:mod(r+1,3)==1|À l'épicerie|Au supermarché}}}}\n- {{if:mod(r+2,3)==0|Au marché|{{if:mod(r+2,3)==1|À l'épicerie|Au supermarché}}}}\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "0..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Le plus court cru le plus petit",
+							"message": "Ce nombre a moins de chiffres après la virgule, mais ce n'est pas ce qui compte : regarde les dixièmes."
+						},
+						{
+							"answer": "1",
+							"label": "Dixièmes mal comparés",
+							"message": "Compare les dixièmes des trois prix : l'un d'eux n'en a aucun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parties entières sont égales. On compare les dixièmes : ${{a}}$ {{if:mod(r+0,3)==0|au marché|{{if:mod(r+0,3)==1|à l'épicerie|au supermarché}}}}, ${{eval:a-1}}$ {{if:mod(r+1,3)==0|au marché|{{if:mod(r+1,3)==1|à l'épicerie|au supermarché}}}} et $0$ {{if:mod(r+2,3)==0|au marché|{{if:mod(r+2,3)==1|à l'épicerie|au supermarché}}}}.",
+					"Le prix le plus bas se trouve {{if:mod(r+2,3)==0|au marché|{{if:mod(r+2,3)==1|à l'épicerie|au supermarché}}}}."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, et seulement ensuite les centièmes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux chiffres plus grands qu'un",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre a plus de chiffres après la virgule, mais ce n'est pas ce qui compte : regarde les dixièmes."
+			}
+		},
+		{
+			"description": "Le plus long cru le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre a plus de chiffres après la virgule, mais ce n'est pas ce qui compte : regarde les dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux chiffres plus grands qu'un",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre a plus de chiffres après la virgule, mais ce n'est pas ce qui compte : regarde les dixièmes."
+			}
+		},
+		{
+			"description": "Le plus long cru le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre a plus de chiffres après la virgule, mais ce n'est pas ce qui compte : regarde les dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "0",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le plus court cru le plus petit",
+			"variationIndex": 1,
+			"variables": {
+				"r": "0",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre a moins de chiffres après la virgule, mais ce n'est pas ce qui compte : regarde les dixièmes."
+			}
+		},
+		{
+			"description": "Dixièmes mal comparés",
+			"variationIndex": 1,
+			"variables": {
+				"r": "0",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les dixièmes des trois prix : l'un d'eux n'en a aucun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "1",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le plus court cru le plus petit",
+			"variationIndex": 1,
+			"variables": {
+				"r": "1",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre a moins de chiffres après la virgule, mais ce n'est pas ce qui compte : regarde les dixièmes."
+			}
+		},
+		{
+			"description": "Dixièmes mal comparés",
+			"variationIndex": 1,
+			"variables": {
+				"r": "1",
+				"u": "3",
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les dixièmes des trois prix : l'un d'eux n'en a aucun."
+			}
+		}
+	]
+}

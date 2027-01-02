@@ -1,0 +1,331 @@
+{
+	"id": "d4de12ee-3370-45b7-912a-9abf8c3da2a8",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > décomposition",
+		"point": "6-101"
+	},
+	"title": "Trouver le nombre de dizaines, de dixièmes… : cas 2",
+	"description": "Dixièmes ou centièmes.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans ${{eval:(1000*u+c)/1000;d}}$, le nombre de dixièmes est $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..99"
+				},
+				{
+					"name": "c",
+					"expression": "101..999"
+				}
+			],
+			"conditions": [
+				"(floor((1000*u+c)/100)) - (floor(c/100)) != 0",
+				"(floor((1000*u+c)/100)) - (floor((1000*u+c)/10)) != 0",
+				"(floor((1000*u+c)/100)) - (u) != 0",
+				"(floor(c/100)) - (floor((1000*u+c)/10)) != 0",
+				"(floor(c/100)) - (u) != 0",
+				"(floor((1000*u+c)/10)) - (u) != 0",
+				"mod(c,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((1000*u+c)/100);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(c/100);d}}",
+							"label": "Partie décimale seule",
+							"message": "Tu n'as compté que les chiffres après la virgule : chaque unité contient aussi des dixièmes."
+						},
+						{
+							"answer": "{{eval:floor((1000*u+c)/10);d}}",
+							"label": "Un rang trop loin",
+							"message": "Tu es allé un rang trop loin : arrête-toi au rang demandé."
+						},
+						{
+							"answer": "{{eval:u;d}}",
+							"label": "Un rang trop tôt",
+							"message": "Tu t'es arrêté un rang trop tôt : va jusqu'au rang demandé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ unités, c'est ${{eval:10*u}}$ dixièmes, et il y en a encore ${{eval:floor(c/100)}}$ après la virgule.",
+					"Dans ${{eval:(1000*u+c)/1000;d}}$, il y a ${{eval:floor((1000*u+c)/100)}}$ dixièmes."
+				]
+			},
+			"hint": "Une unité, c'est dix dixièmes ou cent centièmes. Compte aussi ceux des unités."
+		},
+		{
+			"statement": "Dans ${{eval:(1000*u+c)/1000;d}}$, le nombre de centièmes est $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..99"
+				},
+				{
+					"name": "c",
+					"expression": "101..999"
+				}
+			],
+			"conditions": [
+				"(floor((1000*u+c)/10)) - (floor(c/10)) != 0",
+				"(floor((1000*u+c)/10)) - (mod(floor(c/10),10)) != 0",
+				"(floor((1000*u+c)/10)) - (floor((1000*u+c)/100)) != 0",
+				"(floor(c/10)) - (mod(floor(c/10),10)) != 0",
+				"(floor(c/10)) - (floor((1000*u+c)/100)) != 0",
+				"(mod(floor(c/10),10)) - (floor((1000*u+c)/100)) != 0",
+				"mod(c,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((1000*u+c)/10);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(c/10);d}}",
+							"label": "Partie décimale seule",
+							"message": "Tu n'as compté que les chiffres après la virgule : chaque unité contient aussi des centièmes."
+						},
+						{
+							"answer": "{{eval:mod(floor(c/10),10);d}}",
+							"label": "Chiffre seul",
+							"message": "Tu as donné un seul chiffre : il faut compter aussi tous ceux qui sont à sa gauche."
+						},
+						{
+							"answer": "{{eval:floor((1000*u+c)/100);d}}",
+							"label": "Un rang trop tôt",
+							"message": "Tu t'es arrêté un rang trop tôt : va jusqu'au rang demandé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ unités, c'est ${{eval:100*u}}$ centièmes, et il y en a encore ${{eval:floor(c/10)}}$ après la virgule.",
+					"Dans ${{eval:(1000*u+c)/1000;d}}$, il y a ${{eval:floor((1000*u+c)/10)}}$ centièmes."
+				]
+			},
+			"hint": "Une unité, c'est dix dixièmes ou cent centièmes. Compte aussi ceux des unités."
+		},
+		{
+			"statement": "Dans ${{u}}{,}{{c}}$, le nombre de centièmes est $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..99"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(100*u+10*c) - (10*u+c) != 0",
+				"(100*u+10*c) - (10*c) != 0",
+				"(100*u+10*c) - (c) != 0",
+				"(10*u+c) - (10*c) != 0",
+				"(10*u+c) - (c) != 0",
+				"(10*c) - (c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*u+10*c;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*u+c;d}}",
+							"label": "Un rang trop tôt",
+							"message": "Tu t'es arrêté un rang trop tôt : va jusqu'au rang demandé."
+						},
+						{
+							"answer": "{{eval:10*c;d}}",
+							"label": "Partie décimale seule",
+							"message": "Tu n'as compté que les chiffres après la virgule : chaque unité contient aussi des centièmes."
+						},
+						{
+							"answer": "{{eval:c;d}}",
+							"label": "Chiffre après la virgule",
+							"message": "Ce chiffre compte des dixièmes, et chaque unité contient aussi des centièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ unités, c'est ${{eval:100*u}}$ centièmes. ${{c}}$ dixième{{if:c>1|s}}, c'est ${{eval:10*c}}$ centièmes.",
+					"Dans ${{u}}{,}{{c}}$, il y a ${{eval:100*u+10*c}}$ centièmes."
+				]
+			},
+			"hint": "Une unité, c'est dix dixièmes ou cent centièmes. Compte aussi ceux des unités."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"c": "347"
+			},
+			"answers": ["123"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie décimale seule",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"c": "347"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les chiffres après la virgule : chaque unité contient aussi des dixièmes."
+			}
+		},
+		{
+			"description": "Un rang trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"c": "347"
+			},
+			"answers": ["1234"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé un rang trop loin : arrête-toi au rang demandé."
+			}
+		},
+		{
+			"description": "Un rang trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"c": "347"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté un rang trop tôt : va jusqu'au rang demandé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "12",
+				"c": "347"
+			},
+			"answers": ["1234"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie décimale seule",
+			"variationIndex": 1,
+			"variables": {
+				"u": "12",
+				"c": "347"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les chiffres après la virgule : chaque unité contient aussi des centièmes."
+			}
+		},
+		{
+			"description": "Chiffre seul",
+			"variationIndex": 1,
+			"variables": {
+				"u": "12",
+				"c": "347"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un seul chiffre : il faut compter aussi tous ceux qui sont à sa gauche."
+			}
+		},
+		{
+			"description": "Un rang trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"u": "12",
+				"c": "347"
+			},
+			"answers": ["123"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté un rang trop tôt : va jusqu'au rang demandé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"c": "4"
+			},
+			"answers": ["340"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop tôt",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"c": "4"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté un rang trop tôt : va jusqu'au rang demandé."
+			}
+		},
+		{
+			"description": "Partie décimale seule",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"c": "4"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les chiffres après la virgule : chaque unité contient aussi des centièmes."
+			}
+		},
+		{
+			"description": "Chiffre après la virgule",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce chiffre compte des dixièmes, et chaque unité contient aussi des centièmes."
+			}
+		}
+	]
+}

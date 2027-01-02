@@ -1,0 +1,239 @@
+{
+	"id": "b41de445-793b-4190-9027-cbad0067b62e",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Calculer un volume de boule en litres : cas 2",
+	"description": "La longueur est en mètres.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une cuve a la forme d'une boule de rayon ${{eval:r;d}}~\\unit{m}$ exactement.\n\nCalcule son volume en litres, arrondi à l'unité.\n\nVolume $\\approx ?~\\unit{L}$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..14"
+				},
+				{
+					"name": "r",
+					"expression": "eval:n/10"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [
+				"mod(n,10) != 0",
+				"abs((4000*\\pi*r^3/3)-round((4000*\\pi*r^3/3))) < 0.4",
+				"abs((4000*\\pi*r^3/3)-(400*\\pi*r^3/3)) > 1.1",
+				"abs((4000*\\pi*r^3/3)-(1000*\\pi*r^3)) > 1.1",
+				"abs((400*\\pi*r^3/3)-(1000*\\pi*r^3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(4000*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(400*\\pi*r^3/3);d}}",
+							"label": "Multiplié par 100",
+							"message": "Un mètre cube contient 1000 litres, pas 100. Il faut multiplier par 1000."
+						},
+						{
+							"answer": "{{eval:round(1000*\\pi*r^3);d}}",
+							"label": "Quatre tiers oublié",
+							"message": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						},
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r^3/3))/10;d}}",
+							"label": "Conversion oubliée",
+							"message": "C'est le volume en mètres cubes. Il reste à le convertir en litres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord le volume en mètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(10000*4*\\pi*r^3/3)/10000;d}}$$",
+					"Un mètre cube contient 1000 litres : on multiplie par 1000 sans arrondir avant.",
+					"Le volume est d'environ ${{eval:round(4000*\\pi*r^3/3);d}}~\\unit{L}$ à l'unité près."
+				]
+			},
+			"hint": "Calcule d'abord le volume avec la formule. Combien de litres contient un cube de dix centimètres de côté ? et un cube d'un mètre de côté ?"
+		},
+		{
+			"statement": "Un réservoir a la forme d'une boule de diamètre ${{eval:D;d}}~\\unit{m}$ exactement.\n\nCalcule son volume en litres, arrondi à l'unité.\n\nVolume $\\approx ?~\\unit{L}$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..13"
+				},
+				{
+					"name": "r",
+					"expression": "eval:n/10"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [
+				"mod(n,10) != 0",
+				"abs((4000*\\pi*r^3/3)-round((4000*\\pi*r^3/3))) < 0.4",
+				"abs((4000*\\pi*r^3/3)-(400*\\pi*r^3/3)) > 1.1",
+				"abs((4000*\\pi*r^3/3)-(32000*\\pi*r^3/3)) > 1.1",
+				"abs((400*\\pi*r^3/3)-(32000*\\pi*r^3/3)) > 1.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(4000*\\pi*r^3/3);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(400*\\pi*r^3/3);d}}",
+							"label": "Multiplié par 100",
+							"message": "Un mètre cube contient 1000 litres, pas 100. Il faut multiplier par 1000."
+						},
+						{
+							"answer": "{{eval:round(32000*\\pi*r^3/3);d}}",
+							"label": "Diamètre au cube",
+							"message": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+						},
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r^3/3))/10;d}}",
+							"label": "Conversion oubliée",
+							"message": "C'est le volume en mètres cubes. Il reste à le convertir en litres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre :\n\n$${{eval:D;d}}\\div 2={{eval:r;d}}$$",
+					"On calcule d'abord le volume en mètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(10000*4*\\pi*r^3/3)/10000;d}}$$",
+					"Un mètre cube contient 1000 litres : on multiplie par 1000 sans arrondir avant.",
+					"Le volume est d'environ ${{eval:round(4000*\\pi*r^3/3);d}}~\\unit{L}$ à l'unité près."
+				]
+			},
+			"hint": "Calcule d'abord le volume avec la formule. Combien de litres contient un cube de dix centimètres de côté ? et un cube d'un mètre de côté ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"r": "0.7",
+				"D": "1.4"
+			},
+			"answers": ["1437"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplié par 100",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"r": "0.7",
+				"D": "1.4"
+			},
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre cube contient 1000 litres, pas 100. Il faut multiplier par 1000."
+			}
+		},
+		{
+			"description": "Quatre tiers oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"r": "0.7",
+				"D": "1.4"
+			},
+			"answers": ["1078"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "Conversion oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"r": "0.7",
+				"D": "1.4"
+			},
+			"answers": ["1.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume en mètres cubes. Il reste à le convertir en litres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"r": "0.7",
+				"D": "1.4"
+			},
+			"answers": ["1437"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplié par 100",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"r": "0.7",
+				"D": "1.4"
+			},
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre cube contient 1000 litres, pas 100. Il faut multiplier par 1000."
+			}
+		},
+		{
+			"description": "Diamètre au cube",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"r": "0.7",
+				"D": "1.4"
+			},
+			"answers": ["11494"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+			}
+		},
+		{
+			"description": "Conversion oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"r": "0.7",
+				"D": "1.4"
+			},
+			"answers": ["1.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume en mètres cubes. Il reste à le convertir en litres."
+			}
+		}
+	]
+}

@@ -1,0 +1,231 @@
+{
+	"id": "79a2058b-6928-42f0-a0a2-d94e51541e68",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Calculer un volume de boule en litres : cas 1",
+	"description": "La longueur est en centimètres.",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un ballon a la forme d'une boule de rayon ${{r}}~\\unit{cm}$ exactement.\n\nCalcule son volume en litres, arrondi au dixième.\n\nVolume $\\approx ?~\\unit{L}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "9..20"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [
+				"abs(10*(4*\\pi*r^3/3000)-round(10*(4*\\pi*r^3/3000))) < 0.4",
+				"mod(round(10*(4*\\pi*r^3/3000)),10) != 0",
+				"abs(10*(4*\\pi*r^3/3000)-round(10*(4*\\pi*r^3/3000))) > 0.001",
+				"abs((4*\\pi*r^3/3000)-(4*\\pi*r^3/300)) > 0.11",
+				"abs((4*\\pi*r^3/3000)-(4*\\pi*r^3/3)) > 0.11",
+				"abs((4*\\pi*r^3/3000)-(\\pi*r^3/1000)) > 0.11",
+				"abs((4*\\pi*r^3/300)-(4*\\pi*r^3/3)) > 0.11",
+				"abs((4*\\pi*r^3/300)-(\\pi*r^3/1000)) > 0.11",
+				"abs((4*\\pi*r^3/3)-(\\pi*r^3/1000)) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(4*\\pi*r^3/3000))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r^3/300))/10;d}}",
+							"label": "Divisé par 100",
+							"message": "Un litre contient 1000 centimètres cubes, pas 100. Il faut diviser par 1000."
+						},
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r^3/3))/10;d}}",
+							"label": "Conversion oubliée",
+							"message": "C'est le volume en centimètres cubes. Il reste à le convertir en litres."
+						},
+						{
+							"answer": "{{eval:round(10*(\\pi*r^3/1000))/10;d}}",
+							"label": "Quatre tiers oublié",
+							"message": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord le volume en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(4*\\pi*r^3/3);d}}$$",
+					"Un litre contient 1000 centimètres cubes : on divise par 1000.",
+					"Le volume est d'environ ${{eval:round(10*(4*\\pi*r^3/3000))/10;d}}~\\unit{L}$ au dixième près."
+				]
+			},
+			"hint": "Calcule d'abord le volume avec la formule. Combien de litres contient un cube de dix centimètres de côté ? et un cube d'un mètre de côté ?"
+		},
+		{
+			"statement": "Un aquarium a la forme d'une boule de diamètre ${{D}}~\\unit{cm}$ exactement.\n\nCalcule son volume en litres, arrondi au dixième.\n\nVolume $\\approx ?~\\unit{L}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "10..25"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [
+				"abs(10*(4*\\pi*r^3/3000)-round(10*(4*\\pi*r^3/3000))) < 0.4",
+				"mod(round(10*(4*\\pi*r^3/3000)),10) != 0",
+				"abs(10*(4*\\pi*r^3/3000)-round(10*(4*\\pi*r^3/3000))) > 0.001",
+				"abs((4*\\pi*r^3/3000)-(4*\\pi*r^3/300)) > 0.11",
+				"abs((4*\\pi*r^3/3000)-(4*\\pi*r^3/3)) > 0.11",
+				"abs((4*\\pi*r^3/3000)-(32*\\pi*r^3/3000)) > 0.11",
+				"abs((4*\\pi*r^3/300)-(4*\\pi*r^3/3)) > 0.11",
+				"abs((4*\\pi*r^3/300)-(32*\\pi*r^3/3000)) > 0.11",
+				"abs((4*\\pi*r^3/3)-(32*\\pi*r^3/3000)) > 0.11"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(4*\\pi*r^3/3000))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r^3/300))/10;d}}",
+							"label": "Divisé par 100",
+							"message": "Un litre contient 1000 centimètres cubes, pas 100. Il faut diviser par 1000."
+						},
+						{
+							"answer": "{{eval:round(10*(4*\\pi*r^3/3))/10;d}}",
+							"label": "Conversion oubliée",
+							"message": "C'est le volume en centimètres cubes. Il reste à le convertir en litres."
+						},
+						{
+							"answer": "{{eval:round(10*(32*\\pi*r^3/3000))/10;d}}",
+							"label": "Diamètre au cube",
+							"message": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
+					"On calcule d'abord le volume en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(4*\\pi*r^3/3);d}}$$",
+					"Un litre contient 1000 centimètres cubes : on divise par 1000.",
+					"Le volume est d'environ ${{eval:round(10*(4*\\pi*r^3/3000))/10;d}}~\\unit{L}$ au dixième près."
+				]
+			},
+			"hint": "Calcule d'abord le volume avec la formule. Combien de litres contient un cube de dix centimètres de côté ? et un cube d'un mètre de côté ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "12",
+				"D": "24"
+			},
+			"answers": ["7.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par 100",
+			"variationIndex": 0,
+			"variables": {
+				"r": "12",
+				"D": "24"
+			},
+			"answers": ["72.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un litre contient 1000 centimètres cubes, pas 100. Il faut diviser par 1000."
+			}
+		},
+		{
+			"description": "Conversion oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "12",
+				"D": "24"
+			},
+			"answers": ["7238.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume en centimètres cubes. Il reste à le convertir en litres."
+			}
+		},
+		{
+			"description": "Quatre tiers oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "12",
+				"D": "24"
+			},
+			"answers": ["5.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par quatre tiers : le volume d'une boule est égal à quatre tiers de pi fois le cube du rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "17",
+				"D": "34"
+			},
+			"answers": ["20.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par 100",
+			"variationIndex": 1,
+			"variables": {
+				"r": "17",
+				"D": "34"
+			},
+			"answers": ["205.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un litre contient 1000 centimètres cubes, pas 100. Il faut diviser par 1000."
+			}
+		},
+		{
+			"description": "Conversion oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "17",
+				"D": "34"
+			},
+			"answers": ["20579.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume en centimètres cubes. Il reste à le convertir en litres."
+			}
+		},
+		{
+			"description": "Diamètre au cube",
+			"variationIndex": 1,
+			"variables": {
+				"r": "17",
+				"D": "34"
+			},
+			"answers": ["164.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube. La formule utilise le rayon, la moitié du diamètre."
+			}
+		}
+	]
+}

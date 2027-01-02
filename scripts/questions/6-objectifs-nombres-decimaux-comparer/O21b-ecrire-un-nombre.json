@@ -1,0 +1,264 @@
+{
+	"id": "40cdff75-f2c1-4eb2-885c-73f24b829019",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-111"
+	},
+	"title": "Retrouver un nombre à partir de son arrondi : cas 2",
+	"description": "Écrire un nombre qui a l'arrondi donné ; toute réponse juste est acceptée.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un nombre différent de ${{eval:u+a/10;d}}$ et dont l'arrondi au dixième est ${{eval:u+a/10;d}}$ : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..28"
+				},
+				{
+					"name": "a",
+					"expression": "1..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+a/10+2/100;d}}",
+					"rulesSuffice": true,
+					"validationRules": [
+						{
+							"type": "ensemble",
+							"ensemble": "[{{eval:u+a/10-5/100;d}};{{eval:u+a/10+5/100;d}}[ \\setminus \\{{{eval:u+a/10;d}}\\}",
+							"description": "L'arrondi de ce nombre n'est pas celui demandé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les nombres de ${{eval:u+a/10-5/100;d}}$ compris à ${{eval:u+a/10+5/100;d}}$ non compris ont cet arrondi.",
+					"Par exemple, ${{eval:u+a/10+2/100;d}}$ convient, et ${{eval:u+a/10-3/100;d}}$ aussi."
+				]
+			},
+			"hint": "Entre quels nombres se trouvent tous ceux qui donnent cet arrondi ? Il y en a aussi en dessous."
+		},
+		{
+			"statement": "Un nombre différent de ${{eval:u;d}}$ et dont l'arrondi à l'unité est ${{eval:u;d}}$ : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..28"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+2/10;d}}",
+					"rulesSuffice": true,
+					"validationRules": [
+						{
+							"type": "ensemble",
+							"ensemble": "[{{eval:u-5/10;d}};{{eval:u+5/10;d}}[ \\setminus \\{{{eval:u;d}}\\}",
+							"description": "L'arrondi de ce nombre n'est pas celui demandé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les nombres de ${{eval:u-5/10;d}}$ compris à ${{eval:u+5/10;d}}$ non compris ont cet arrondi.",
+					"Par exemple, ${{eval:u+2/10;d}}$ convient, et ${{eval:u-3/10;d}}$ aussi."
+				]
+			},
+			"hint": "Entre quels nombres se trouvent tous ceux qui donnent cet arrondi ? Il y en a aussi en dessous."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["3.52"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7"
+			},
+			"answers": ["7.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste : 3,45",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["3,45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste : 3,47",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["3,47"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste : 3,54",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["3,54"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste : 3,549",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["3,549"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "faux : 3,44",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["3,44"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "faux : 3,5",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["3,5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "faux : 3,55",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["3,55"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "faux : 3,6",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"a": "5"
+			},
+			"answers": ["3,6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste : 6,5",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7"
+			},
+			"answers": ["6,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste : 7,49",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7"
+			},
+			"answers": ["7,49"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "faux : 6,4",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7"
+			},
+			"answers": ["6,4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "faux : 7",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "faux : 7,5",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7"
+			},
+			"answers": ["7,5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

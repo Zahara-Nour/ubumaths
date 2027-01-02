@@ -1,0 +1,298 @@
+{
+	"id": "2c0a66e4-612a-4cac-a631-89f2aceac60d",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Scratch : trouver l'expérience simulée par un programme, cas 1",
+	"description": "Un seul tirage, puis un « si ».",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [résultat v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <(résultat) < [{{eval:r+1}}]> alors\ndire [Rouge]\nsinon\ndire [Verte]\nfin\n```\n\nCe programme simule…\n\n```choix\n- le tirage d'une boule dans une urne de ${{r}}$ rouges et ${{eval:n-r}}$ vertes\n- le tirage d'une boule dans une urne de ${{r}}$ rouges et ${{n}}$ vertes\n- le tirage d'une boule dans une urne de ${{eval:n-r}}$ rouges et ${{r}}$ vertes\n- le tirage d'une boule dans une urne de ${{eval:r+1}}$ rouges et ${{eval:n-r-1}}$ vertes\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..12"
+				},
+				{
+					"name": "r",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["r < n-2", "2*r != n", "2*r+1 != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Il y a autant de boules en tout que d'entiers possibles."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Tu as échangé les deux couleurs."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Le signe est « strictement plus petit » : la borne ne donne pas une boule rouge."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme tire un entier entre $1$ et ${{n}}$ compris : l'urne contient ${{n}}$ boules.",
+					"Il dit « Rouge » pour les entiers de $1$ à ${{r}}$ compris : il y a ${{r}}$ boules rouges, et ${{n}}-{{r}}={{eval:n-r}}$ vertes."
+				]
+			},
+			"hint": "Combien de tirages au hasard y a-t-il ? Entre quels nombres ? Que dit le programme à la fin ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [résultat v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <(résultat) = [1]> alors\ndire [Gagné]\nsinon\ndire [Perdu]\nfin\n```\n\nCe programme simule…\n\n```choix\n- un tour d'une roue à ${{n}}$ secteurs égaux, dont un seul est gagnant\n- un jeu où l'on a une chance sur deux de gagner\n- un tour d'une roue à ${{n}}$ secteurs égaux, dont un seul est perdant\n- un tour d'une roue à ${{eval:n+1}}$ secteurs égaux, dont un seul est gagnant\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Il y a deux fins possibles, mais pas la même chance pour les deux."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Regarde quand le programme dit « Gagné » : pour un seul entier."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Compte les entiers possibles : il y en a autant que de secteurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme tire un entier entre $1$ et ${{n}}$ compris : il y a ${{n}}$ secteurs.",
+					"Il dit « Gagné » pour un seul d'entre eux, le $1$."
+				]
+			},
+			"hint": "Combien de tirages au hasard y a-t-il ? Entre quels nombres ? Que dit le programme à la fin ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [dé v] à (nombre aléatoire entre (1) et ({{n}}))\nsi <(dé) > [{{m}}]> alors\ndire [Gagné]\nsinon\ndire [Perdu]\nfin\n```\n\nCe programme simule le lancer d'un dé à ${{n}}$ faces. On gagne…\n\n```choix\n- si le nombre est au moins égal à ${{eval:m+1}}$\n- si le nombre est au moins égal à ${{m}}$\n- si le nombre est au plus égal à ${{m}}$\n- si le nombre est exactement ${{eval:m+1}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6|8|10|12"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["m < n-1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Le signe est « strictement plus grand » : la borne ne fait pas gagner."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Tu as pris le signe dans l'autre sens."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "D'autres nombres, plus grands, font gagner aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme dit « Gagné » quand le dé est strictement plus grand que ${{m}}$.",
+					"Les nombres gagnants vont de ${{eval:m+1}}$ à ${{n}}$."
+				]
+			},
+			"hint": "Combien de tirages au hasard y a-t-il ? Entre quels nombres ? Que dit le programme à la fin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a autant de boules en tout que d'entiers possibles."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux couleurs."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"r": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe est « strictement plus petit » : la borne ne donne pas une boule rouge."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux fins possibles, mais pas la même chance pour les deux."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde quand le programme dit « Gagné » : pour un seul entier."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les entiers possibles : il y en a autant que de secteurs."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe est « strictement plus grand » : la borne ne fait pas gagner."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le signe dans l'autre sens."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "D'autres nombres, plus grands, font gagner aussi."
+			}
+		}
+	]
+}

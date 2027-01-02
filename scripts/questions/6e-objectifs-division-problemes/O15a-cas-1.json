@@ -1,0 +1,323 @@
+{
+	"id": "56ee9a2f-f536-48f4-ba34-14468d5d1202",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Choisir entre multiplier et diviser : cas 1",
+	"description": "Le prix d'un seul objet.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "${{n}}$ cahiers identiques coûtent ${{eval:T/100;d2}}~\\unit{€}$.\n\nLe calcul qui donne le prix d'un cahier est :\n\n```choix\nmelanger: non\n- ${{eval:T/100;d2}}\\div{{n}}$\n- ${{eval:T/100;d2}}\\times{{n}}$\n- ${{n}}\\div{{eval:T/100;d2}}$\n- ${{eval:T/100;d2}}+{{n}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "p",
+					"expression": "105..495!m(10)"
+				},
+				{
+					"name": "T",
+					"expression": "eval:n*p"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Multiplication",
+							"message": "Multiplier donnerait un prix plus grand que le prix total."
+						},
+						{
+							"answer": "2",
+							"label": "Division dans le mauvais sens",
+							"message": "On partage le prix total : c'est lui que l'on divise."
+						},
+						{
+							"answer": "3",
+							"label": "Addition",
+							"message": "Ajouter un prix et une quantité n'a pas de sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage le prix total en ${{n}}$ parts égales : ${{eval:T/100;d2}}\\div{{n}}={{eval:p/100;d2}}$."
+				]
+			},
+			"hint": "Le résultat sera-t-il plus grand ou plus petit que le prix donné ?"
+		},
+		{
+			"statement": "Léa paie ${{eval:T/100;d2}}~\\unit{€}$ pour ${{n}}$ tickets de bus au même prix.\n\nLe calcul qui donne le prix d'un ticket est :\n\n```choix\nmelanger: non\n- ${{eval:T/100;d2}}\\div{{n}}$\n- ${{eval:T/100;d2}}\\times{{n}}$\n- ${{n}}\\div{{eval:T/100;d2}}$\n- ${{eval:T/100;d2}}+{{n}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "p",
+					"expression": "105..495!m(10)"
+				},
+				{
+					"name": "T",
+					"expression": "eval:n*p"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Multiplication",
+							"message": "Multiplier donnerait un prix plus grand que le prix total."
+						},
+						{
+							"answer": "2",
+							"label": "Division dans le mauvais sens",
+							"message": "On partage le prix total : c'est lui que l'on divise."
+						},
+						{
+							"answer": "3",
+							"label": "Addition",
+							"message": "Ajouter un prix et une quantité n'a pas de sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage le prix total en ${{n}}$ parts égales : ${{eval:T/100;d2}}\\div{{n}}={{eval:p/100;d2}}$."
+				]
+			},
+			"hint": "Le résultat sera-t-il plus grand ou plus petit que le prix donné ?"
+		},
+		{
+			"statement": "Un lot de ${{n}}$ yaourts identiques coûte ${{eval:T/100;d2}}~\\unit{€}$.\n\nLe calcul qui donne le prix d'un yaourt est :\n\n```choix\nmelanger: non\n- ${{eval:T/100;d2}}\\div{{n}}$\n- ${{eval:T/100;d2}}\\times{{n}}$\n- ${{n}}\\div{{eval:T/100;d2}}$\n- ${{eval:T/100;d2}}+{{n}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "p",
+					"expression": "105..495!m(10)"
+				},
+				{
+					"name": "T",
+					"expression": "eval:n*p"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Multiplication",
+							"message": "Multiplier donnerait un prix plus grand que le prix total."
+						},
+						{
+							"answer": "2",
+							"label": "Division dans le mauvais sens",
+							"message": "On partage le prix total : c'est lui que l'on divise."
+						},
+						{
+							"answer": "3",
+							"label": "Addition",
+							"message": "Ajouter un prix et une quantité n'a pas de sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage le prix total en ${{n}}$ parts égales : ${{eval:T/100;d2}}\\div{{n}}={{eval:p/100;d2}}$."
+				]
+			},
+			"hint": "Le résultat sera-t-il plus grand ou plus petit que le prix donné ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier donnerait un prix plus grand que le prix total."
+			}
+		},
+		{
+			"description": "Division dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On partage le prix total : c'est lui que l'on divise."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter un prix et une quantité n'a pas de sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier donnerait un prix plus grand que le prix total."
+			}
+		},
+		{
+			"description": "Division dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On partage le prix total : c'est lui que l'on divise."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter un prix et une quantité n'a pas de sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier donnerait un prix plus grand que le prix total."
+			}
+		},
+		{
+			"description": "Division dans le mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On partage le prix total : c'est lui que l'on divise."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"p": "146",
+				"T": "1022"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter un prix et une quantité n'a pas de sens."
+			}
+		}
+	]
+}

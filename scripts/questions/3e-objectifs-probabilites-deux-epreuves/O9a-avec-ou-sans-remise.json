@@ -1,0 +1,322 @@
+{
+	"id": "56db4bf2-2883-4949-a5ec-d3f3d47679f5",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-034"
+	},
+	"title": "Dire si deux épreuves sont indépendantes : cas 1",
+	"description": "Avec ou sans remise, même objet ou objets différents.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une seule de ces expériences, les deux épreuves **ne sont pas** indépendantes. Laquelle ?\n\n```choix\n- On tire une boule, on la garde, puis on en tire une autre dans la même urne.\n- On lance une pièce, puis un dé.\n- On lance deux fois le même dé.\n- On tire une boule, on la remet, puis on en tire une autre dans la même urne.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La pièce ne change rien au dé."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Le dé n'a pas de mémoire : le premier lancer ne change rien au second."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Ici, la seconde épreuve se fait dans les mêmes conditions, quel que soit le résultat de la première."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux épreuves sont indépendantes quand le résultat de la première ne change pas les chances de la seconde.",
+					"Quand on garde la première boule, l'urne n'est plus la même au second tirage : les deux tirages ne sont pas indépendants."
+				]
+			},
+			"hint": "Le résultat de la première épreuve change-t-il les chances de la seconde ?"
+		},
+		{
+			"statement": "Dans une seule de ces expériences, les deux épreuves sont indépendantes. Laquelle ?\n\n```choix\n- On tire une carte, on la remet, on mélange, puis on en tire une autre.\n- On tire une carte, on la garde, puis on en tire une autre.\n- On mange un bonbon pris au hasard dans un sachet, puis on en prend un autre.\n- On choisit au hasard un délégué dans la classe, puis un suppléant parmi les autres élèves.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Ici, la première épreuve change ce qui reste pour la seconde."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Ici, la première épreuve change ce qui reste pour la seconde."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Ici, la première épreuve change ce qui reste pour la seconde."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux épreuves sont indépendantes quand le résultat de la première ne change pas les chances de la seconde.",
+					"Quand on remet la carte et qu'on mélange, le paquet est le même aux deux tirages : ils sont indépendants."
+				]
+			},
+			"hint": "Le résultat de la première épreuve change-t-il les chances de la seconde ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard, on la garde, puis on en tire une seconde.\n\nCes deux tirages sont…\n\n```choix\n- pas indépendants, car le contenu de l'urne a changé\n- indépendants, car on tire au hasard à chaque fois\n- indépendants, car c'est la même urne\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "v",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Le hasard ne suffit pas : il reste une boule de moins au second tirage."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "C'est la même urne, mais il y manque une boule au second tirage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux épreuves sont indépendantes quand le résultat de la première ne change pas les chances de la seconde.",
+					"Après le premier tirage, il reste ${{eval:r+v-1}}$ boules, et leurs couleurs dépendent de la boule gardée. Les tirages ne sont pas indépendants."
+				]
+			},
+			"hint": "Le résultat de la première épreuve change-t-il les chances de la seconde ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard, on la remet dans l'urne, puis on en tire une seconde.\n\nCes deux tirages sont…\n\n```choix\n- indépendants, car le contenu de l'urne est le même aux deux tirages\n- pas indépendants, car la première boule peut ressortir\n- pas indépendants, car on tire dans la même urne\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "v",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Elle peut ressortir, avec les mêmes chances que les autres : le premier tirage n'a rien changé."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "C'est la même urne, avec le même contenu : le premier tirage n'a rien changé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux épreuves sont indépendantes quand le résultat de la première ne change pas les chances de la seconde.",
+					"La boule est remise : au second tirage, il y a encore ${{r}}$ rouges et ${{v}}$ vertes. Les tirages sont indépendants."
+				]
+			},
+			"hint": "Le résultat de la première épreuve change-t-il les chances de la seconde ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pièce ne change rien au dé."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé n'a pas de mémoire : le premier lancer ne change rien au second."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, la seconde épreuve se fait dans les mêmes conditions, quel que soit le résultat de la première."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, la première épreuve change ce qui reste pour la seconde."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, la première épreuve change ce qui reste pour la seconde."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, la première épreuve change ce qui reste pour la seconde."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le hasard ne suffit pas : il reste une boule de moins au second tirage."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la même urne, mais il y manque une boule au second tirage."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"r": "4",
+				"v": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 3,
+			"variables": {
+				"r": "4",
+				"v": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle peut ressortir, avec les mêmes chances que les autres : le premier tirage n'a rien changé."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 3,
+			"variables": {
+				"r": "4",
+				"v": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la même urne, avec le même contenu : le premier tirage n'a rien changé."
+			}
+		}
+	]
+}

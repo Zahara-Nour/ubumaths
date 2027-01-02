@@ -1,0 +1,337 @@
+{
+	"id": "89e7a675-33e9-45a1-bee5-b375b26a06af",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > écritures",
+		"point": "6-103"
+	},
+	"title": "Grands nombres en chiffres et en lettres : cas 1",
+	"description": "Des lettres aux chiffres, avec une classe vide ou incomplète.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "En chiffres, « {{if:M==12|douze|{{if:M==25|vingt-cinq|{{if:M==34|trente-quatre|{{if:M==46|quarante-six|{{if:M==58|cinquante-huit|soixante-trois}}}}}}}}}} millions {{if:U==12|douze|{{if:U==25|vingt-cinq|{{if:U==34|trente-quatre|{{if:U==46|quarante-six|{{if:U==58|cinquante-huit|soixante-trois}}}}}}}}}} » s'écrit $?$.",
+			"variables": [
+				{
+					"name": "M",
+					"expression": "12|25|34|46|58|63"
+				},
+				{
+					"name": "U",
+					"expression": "12|25|34|46|58|63"
+				}
+			],
+			"conditions": [
+				"(1000000*M+U) - (1000*M+U) != 0",
+				"(1000000*M+U) - (100000*M+U) != 0",
+				"(1000000*M+U) - (1000000*M+1000*U) != 0",
+				"(1000*M+U) - (100000*M+U) != 0",
+				"(1000*M+U) - (1000000*M+1000*U) != 0",
+				"(100000*M+U) - (1000000*M+1000*U) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000000*M+U;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1000*M+U;d}}",
+							"label": "Classe vide oubliée",
+							"message": "Il manque la classe des mille. Une classe absente s'écrit avec trois zéros."
+						},
+						{
+							"answer": "{{eval:100000*M+U;d}}",
+							"label": "Classe incomplète",
+							"message": "Une classe de moins de trois chiffres se complète par des zéros à gauche."
+						},
+						{
+							"answer": "{{eval:1000000*M+1000*U;d}}",
+							"label": "Mauvaise classe",
+							"message": "Tu as écrit les unités dans la classe des mille."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans l'ordre des classes : ${{M}}$ millions, $000$ mille, $0{{U}}$ unités.",
+					"Le nombre s'écrit ${{eval:1000000*M+U}}$."
+				]
+			},
+			"hint": "Écris les classes dans l'ordre : milliards, millions, mille, unités. Chacune a trois chiffres, même vide ; seule la première peut en avoir moins."
+		},
+		{
+			"statement": "En chiffres, « {{if:G==2|deux|{{if:G==3|trois|{{if:G==4|quatre|{{if:G==5|cinq|{{if:G==6|six|{{if:G==7|sept|{{if:G==8|huit|neuf}}}}}}}}}}}}}} milliards {{if:K==12|douze|{{if:K==25|vingt-cinq|{{if:K==34|trente-quatre|{{if:K==46|quarante-six|{{if:K==58|cinquante-huit|soixante-trois}}}}}}}}}}-mille » s'écrit $?$.",
+			"variables": [
+				{
+					"name": "G",
+					"expression": "2..9"
+				},
+				{
+					"name": "K",
+					"expression": "12|25|34|46|58|63"
+				}
+			],
+			"conditions": [
+				"(1000000000*G+1000*K) - (1000000*G+1000*K) != 0",
+				"(1000000000*G+1000*K) - (1000000000*G+1000000*K) != 0",
+				"(1000000000*G+1000*K) - (1000000000*G+K) != 0",
+				"(1000000*G+1000*K) - (1000000000*G+1000000*K) != 0",
+				"(1000000*G+1000*K) - (1000000000*G+K) != 0",
+				"(1000000000*G+1000000*K) - (1000000000*G+K) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000000000*G+1000*K;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1000000*G+1000*K;d}}",
+							"label": "Classe vide oubliée",
+							"message": "Il manque la classe des millions. Une classe absente s'écrit avec trois zéros."
+						},
+						{
+							"answer": "{{eval:1000000000*G+1000000*K;d}}",
+							"label": "Mauvaise classe",
+							"message": "Tu as écrit les mille dans la classe des millions."
+						},
+						{
+							"answer": "{{eval:1000000000*G+K;d}}",
+							"label": "Mille oublié",
+							"message": "Ce nombre se termine par « mille » : il reste une classe à écrire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans l'ordre des classes : ${{G}}$ milliards, $000$ million, $0{{K}}$ mille, $000$ unité.",
+					"Le nombre s'écrit ${{eval:1000000000*G+1000*K}}$."
+				]
+			},
+			"hint": "Écris les classes dans l'ordre : milliards, millions, mille, unités. Chacune a trois chiffres, même vide ; seule la première peut en avoir moins."
+		},
+		{
+			"statement": "En chiffres, « {{if:M==12|douze|{{if:M==25|vingt-cinq|{{if:M==34|trente-quatre|{{if:M==46|quarante-six|{{if:M==58|cinquante-huit|soixante-trois}}}}}}}}}} millions {{if:K==2|deux|{{if:K==3|trois|{{if:K==4|quatre|{{if:K==5|cinq|{{if:K==6|six|{{if:K==7|sept|{{if:K==8|huit|neuf}}}}}}}}}}}}}}-mille-{{if:U==12|douze|{{if:U==25|vingt-cinq|{{if:U==34|trente-quatre|{{if:U==46|quarante-six|{{if:U==58|cinquante-huit|soixante-trois}}}}}}}}}} » s'écrit $?$.",
+			"variables": [
+				{
+					"name": "M",
+					"expression": "12|25|34|46|58|63"
+				},
+				{
+					"name": "K",
+					"expression": "2..9"
+				},
+				{
+					"name": "U",
+					"expression": "12|25|34|46|58|63"
+				}
+			],
+			"conditions": [
+				"(1000000*M+1000*K+U) - (10000*M+1000*K+U) != 0",
+				"(1000000*M+1000*K+U) - (100000*M+100*K+U) != 0",
+				"(1000000*M+1000*K+U) - (1000*M+100*K+U) != 0",
+				"(10000*M+1000*K+U) - (100000*M+100*K+U) != 0",
+				"(10000*M+1000*K+U) - (1000*M+100*K+U) != 0",
+				"(100000*M+100*K+U) - (1000*M+100*K+U) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000000*M+1000*K+U;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10000*M+1000*K+U;d}}",
+							"label": "Classe des mille incomplète",
+							"message": "Regarde la classe des mille. Une classe de moins de trois chiffres se complète par des zéros à gauche."
+						},
+						{
+							"answer": "{{eval:100000*M+100*K+U;d}}",
+							"label": "Classe des unités incomplète",
+							"message": "Regarde la classe des unités. Une classe de moins de trois chiffres se complète par des zéros à gauche."
+						},
+						{
+							"answer": "{{eval:1000*M+100*K+U;d}}",
+							"label": "Deux classes incomplètes",
+							"message": "Une classe de moins de trois chiffres se complète par des zéros à gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans l'ordre des classes : ${{M}}$ millions, $00{{K}}$ mille, $0{{U}}$ unités.",
+					"Le nombre s'écrit ${{eval:1000000*M+1000*K+U}}$."
+				]
+			},
+			"hint": "Écris les classes dans l'ordre : milliards, millions, mille, unités. Chacune a trois chiffres, même vide ; seule la première peut en avoir moins."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"M": "25",
+				"U": "12"
+			},
+			"answers": ["25000012"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Classe vide oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"M": "25",
+				"U": "12"
+			},
+			"answers": ["25012"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la classe des mille. Une classe absente s'écrit avec trois zéros."
+			}
+		},
+		{
+			"description": "Classe incomplète",
+			"variationIndex": 0,
+			"variables": {
+				"M": "25",
+				"U": "12"
+			},
+			"answers": ["2500012"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une classe de moins de trois chiffres se complète par des zéros à gauche."
+			}
+		},
+		{
+			"description": "Mauvaise classe",
+			"variationIndex": 0,
+			"variables": {
+				"M": "25",
+				"U": "12"
+			},
+			"answers": ["25012000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit les unités dans la classe des mille."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"G": "4",
+				"K": "34"
+			},
+			"answers": ["4000034000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Classe vide oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"G": "4",
+				"K": "34"
+			},
+			"answers": ["4034000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la classe des millions. Une classe absente s'écrit avec trois zéros."
+			}
+		},
+		{
+			"description": "Mauvaise classe",
+			"variationIndex": 1,
+			"variables": {
+				"G": "4",
+				"K": "34"
+			},
+			"answers": ["4034000000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit les mille dans la classe des millions."
+			}
+		},
+		{
+			"description": "Mille oublié",
+			"variationIndex": 1,
+			"variables": {
+				"G": "4",
+				"K": "34"
+			},
+			"answers": ["4000000034"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre se termine par « mille » : il reste une classe à écrire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"M": "25",
+				"K": "3",
+				"U": "46"
+			},
+			"answers": ["25003046"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Classe des mille incomplète",
+			"variationIndex": 2,
+			"variables": {
+				"M": "25",
+				"K": "3",
+				"U": "46"
+			},
+			"answers": ["253046"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la classe des mille. Une classe de moins de trois chiffres se complète par des zéros à gauche."
+			}
+		},
+		{
+			"description": "Classe des unités incomplète",
+			"variationIndex": 2,
+			"variables": {
+				"M": "25",
+				"K": "3",
+				"U": "46"
+			},
+			"answers": ["2500346"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la classe des unités. Une classe de moins de trois chiffres se complète par des zéros à gauche."
+			}
+		},
+		{
+			"description": "Deux classes incomplètes",
+			"variationIndex": 2,
+			"variables": {
+				"M": "25",
+				"K": "3",
+				"U": "46"
+			},
+			"answers": ["25346"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une classe de moins de trois chiffres se complète par des zéros à gauche."
+			}
+		}
+	]
+}

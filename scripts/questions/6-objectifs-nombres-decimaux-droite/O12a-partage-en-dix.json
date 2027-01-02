@@ -1,0 +1,194 @@
+{
+	"id": "b9b8858b-db79-41f1-b888-237acc057631",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > droite graduée",
+		"point": "6-108"
+	},
+	"title": "Lire l'abscisse d'un point : cas 1",
+	"description": "Partage en dix, lecture au dixième ou au centième.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "L'abscisse du point $A$, en écriture décimale, est $?$.\n\n```line\nstart: {{eval:n/10^p;d}}\nend: {{eval:(10*n+14)/(10*10^p);d}}\nstep: {{eval:1/(10*10^p);d}}\nmajor: 10\nlabels: {{eval:(n+0)/10^p;d}}, {{eval:(n+1)/10^p;d}}\npoints: A={{eval:n/10^p+j/(10*10^p);d}}\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0|1"
+				},
+				{
+					"name": "n",
+					"expression": "2..48"
+				},
+				{
+					"name": "j",
+					"expression": "1..13"
+				}
+			],
+			"conditions": [
+				"(n/10^p+j/(10*10^p)) - (n/10^p+j/(100*10^p)) != 0",
+				"(n/10^p+j/(10*10^p)) - (n/10^p+j/10^p) != 0",
+				"(n/10^p+j/(10*10^p)) - (n/10^p+(j+1)/(10*10^p)) != 0",
+				"(n/10^p+j/(100*10^p)) - (n/10^p+j/10^p) != 0",
+				"(n/10^p+j/(100*10^p)) - (n/10^p+(j+1)/(10*10^p)) != 0",
+				"(n/10^p+j/10^p) - (n/10^p+(j+1)/(10*10^p)) != 0",
+				"mod(n,10) != 0",
+				"mod(n,10) < 8",
+				"j != 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10^p+j/(10*10^p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/10^p+j/(100*10^p);d}}",
+							"label": "Un rang trop petit",
+							"message": "Un petit intervalle vaut dix fois plus : regarde les deux nombres écrits."
+						},
+						{
+							"answer": "{{eval:n/10^p+j/10^p;d}}",
+							"label": "Un rang trop grand",
+							"message": "Un petit intervalle ne vaut pas l'écart entre deux nombres écrits : cet écart est partagé."
+						},
+						{
+							"answer": "{{eval:n/10^p+(j+1)/(10*10^p);d}}",
+							"label": "Traits comptés",
+							"message": "Tu as compté le trait de départ : compte les petits intervalles, d'un trait au suivant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un petit intervalle vaut ${{eval:1/(10*10^p);d}}$.",
+					"Le point est à ${{eval:j}}$ petit{{if:j>1|s}} intervalle{{if:j>1|s}} de ${{eval:n/10^p;d}}$.",
+					"${{eval:n/10^p;d}}+{{eval:(j)/(10*10^p);d}}={{eval:n/10^p+j/(10*10^p);d}}$."
+				]
+			},
+			"hint": "Cherche d'abord ce que vaut un petit intervalle, puis avance depuis le nombre écrit à gauche du point."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"n": "7",
+				"j": "4"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop petit",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"n": "7",
+				"j": "4"
+			},
+			"answers": ["7.04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un petit intervalle vaut dix fois plus : regarde les deux nombres écrits."
+			}
+		},
+		{
+			"description": "Un rang trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"n": "7",
+				"j": "4"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un petit intervalle ne vaut pas l'écart entre deux nombres écrits : cet écart est partagé."
+			}
+		},
+		{
+			"description": "Traits comptés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"n": "7",
+				"j": "4"
+			},
+			"answers": ["7.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le trait de départ : compte les petits intervalles, d'un trait au suivant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"n": "34",
+				"j": "12"
+			},
+			"answers": ["3.52"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop petit",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"n": "34",
+				"j": "12"
+			},
+			"answers": ["3.412"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un petit intervalle vaut dix fois plus : regarde les deux nombres écrits."
+			}
+		},
+		{
+			"description": "Un rang trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"n": "34",
+				"j": "12"
+			},
+			"answers": ["4.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un petit intervalle ne vaut pas l'écart entre deux nombres écrits : cet écart est partagé."
+			}
+		},
+		{
+			"description": "Traits comptés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"n": "34",
+				"j": "12"
+			},
+			"answers": ["3.53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le trait de départ : compte les petits intervalles, d'un trait au suivant."
+			}
+		}
+	]
+}

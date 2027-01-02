@@ -1,0 +1,297 @@
+{
+	"id": "9e533093-1b7b-4cc9-949e-89b9438bacbf",
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Reconnaître la forme d'une section de pavé ou de cylindre : cas 2",
+	"description": "Un cylindre coupé perpendiculairement à son axe.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un cylindre est coupé par un plan perpendiculaire à son axe $(OO')$ entre les deux bases.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsommets: O O'\nsection: perpendiculaire {{k}}\n```\n\nEn vraie grandeur, la section est :\n\n```choix\nmelanger: non\n- un rectangle\n- un disque\n- une ellipse aplatie\n- un parallélogramme sans angle droit\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..5"
+				},
+				{
+					"name": "h",
+					"expression": "6..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rectangle à tort",
+							"message": "La coupe est perpendiculaire à l'axe : elle a la même forme que la base du cylindre, qui n'a pas de côtés droits."
+						},
+						{
+							"answer": "2",
+							"label": "Ellipse vue en perspective",
+							"message": "C'est ce qu'on voit sur un dessin en perspective. En vraie grandeur, la coupe a la même forme que la base."
+						},
+						{
+							"answer": "3",
+							"label": "Parallélogramme vu en perspective",
+							"message": "Le bord de la coupe est arrondi : il n'a pas de côtés droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plan est parallèle aux bases du cylindre. La section est superposable à une base.",
+					"La base d'un cylindre est un disque : la section est un disque."
+				]
+			},
+			"hint": "Le dessin en perspective déforme les angles et les cercles. Imagine la coupe vue de face."
+		},
+		{
+			"statement": "Un cylindre est coupé par un plan parallèle à ses bases.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsommets: O O'\nsection: perpendiculaire {{k}}\n```\n\nEn vraie grandeur, la section est :\n\n```choix\nmelanger: non\n- un rectangle\n- un disque\n- une ellipse aplatie\n- un parallélogramme sans angle droit\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..5"
+				},
+				{
+					"name": "h",
+					"expression": "6..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rectangle à tort",
+							"message": "La coupe est perpendiculaire à l'axe : elle a la même forme que la base du cylindre, qui n'a pas de côtés droits."
+						},
+						{
+							"answer": "2",
+							"label": "Ellipse vue en perspective",
+							"message": "C'est ce qu'on voit sur un dessin en perspective. En vraie grandeur, la coupe a la même forme que la base."
+						},
+						{
+							"answer": "3",
+							"label": "Parallélogramme vu en perspective",
+							"message": "Le bord de la coupe est arrondi : il n'a pas de côtés droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plan est parallèle aux bases du cylindre. La section est superposable à une base.",
+					"La base d'un cylindre est un disque : la section est un disque."
+				]
+			},
+			"hint": "Le dessin en perspective déforme les angles et les cercles. Imagine la coupe vue de face."
+		},
+		{
+			"statement": "Un saucisson a la forme d'un cylindre. On coupe une rondelle : la lame du couteau est perpendiculaire à l'axe du saucisson.\n\nEn vraie grandeur, la section est :\n\n```choix\nmelanger: non\n- un rectangle\n- un disque\n- une ellipse aplatie\n- un parallélogramme sans angle droit\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rectangle à tort",
+							"message": "La coupe est perpendiculaire à l'axe : elle a la même forme que la base du cylindre, qui n'a pas de côtés droits."
+						},
+						{
+							"answer": "2",
+							"label": "Ellipse vue en perspective",
+							"message": "C'est ce qu'on voit sur un dessin en perspective. En vraie grandeur, la coupe a la même forme que la base."
+						},
+						{
+							"answer": "3",
+							"label": "Parallélogramme vu en perspective",
+							"message": "Le bord de la coupe est arrondi : il n'a pas de côtés droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plan est parallèle aux bases du cylindre. La section est superposable à une base.",
+					"La base d'un cylindre est un disque : la section est un disque."
+				]
+			},
+			"hint": "Le dessin en perspective déforme les angles et les cercles. Imagine la coupe vue de face."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"h": "10",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rectangle à tort",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"h": "10",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La coupe est perpendiculaire à l'axe : elle a la même forme que la base du cylindre, qui n'a pas de côtés droits."
+			}
+		},
+		{
+			"description": "Ellipse vue en perspective",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"h": "10",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qu'on voit sur un dessin en perspective. En vraie grandeur, la coupe a la même forme que la base."
+			}
+		},
+		{
+			"description": "Parallélogramme vu en perspective",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"h": "10",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bord de la coupe est arrondi : il n'a pas de côtés droits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"h": "10",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rectangle à tort",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"h": "10",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La coupe est perpendiculaire à l'axe : elle a la même forme que la base du cylindre, qui n'a pas de côtés droits."
+			}
+		},
+		{
+			"description": "Ellipse vue en perspective",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"h": "10",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qu'on voit sur un dessin en perspective. En vraie grandeur, la coupe a la même forme que la base."
+			}
+		},
+		{
+			"description": "Parallélogramme vu en perspective",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"h": "10",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bord de la coupe est arrondi : il n'a pas de côtés droits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rectangle à tort",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La coupe est perpendiculaire à l'axe : elle a la même forme que la base du cylindre, qui n'a pas de côtés droits."
+			}
+		},
+		{
+			"description": "Ellipse vue en perspective",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qu'on voit sur un dessin en perspective. En vraie grandeur, la coupe a la même forme que la base."
+			}
+		},
+		{
+			"description": "Parallélogramme vu en perspective",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bord de la coupe est arrondi : il n'a pas de côtés droits."
+			}
+		}
+	]
+}

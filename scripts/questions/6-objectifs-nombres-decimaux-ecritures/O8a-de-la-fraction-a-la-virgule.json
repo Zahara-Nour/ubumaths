@@ -1,0 +1,435 @@
+{
+	"id": "23ff108f-b593-4c41-9aed-7494da5dc0cd",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > forme fractionnaire",
+		"point": "6-106"
+	},
+	"title": "Fraction décimale et écriture à virgule : cas 1",
+	"description": "De la fraction décimale à l'écriture à virgule.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne l'écriture décimale.",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$$\\frac{{{n}}}{{{eval:10^p}}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "101..999"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [
+				"(n/10^p) - (n/10^(p-1)) != 0",
+				"(n/10^p) - (n/10^(p+1)) != 0",
+				"(n/10^p) - (n+1/10) != 0",
+				"(n/10^(p-1)) - (n/10^(p+1)) != 0",
+				"(n/10^(p-1)) - (n+1/10) != 0",
+				"(n/10^(p+1)) - (n+1/10) != 0",
+				"mod(n,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10^p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/10^(p-1);d}}",
+							"label": "Un rang trop à gauche",
+							"message": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+						},
+						{
+							"answer": "{{eval:n/10^(p+1);d}}",
+							"label": "Un rang trop à droite",
+							"message": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+						},
+						{
+							"answer": "{{eval:n+1/10;d}}",
+							"label": "Trait remplacé par une virgule",
+							"message": "Tu as remplacé le trait de fraction par une virgule : il indique un partage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dernier chiffre de ${{n}}$ va au rang des {{if:p==1|dixièmes|{{if:p==2|centièmes|millièmes}}}}.",
+					"L'écriture décimale est ${{eval:n/10^p;d}}$."
+				]
+			},
+			"hint": "Le dénominateur donne le rang du dernier chiffre du numérateur : dixièmes, centièmes ou millièmes."
+		},
+		{
+			"statement": "$$\\frac{{{n}}}{{{eval:10^p}}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [
+				"(n/10^p) - (n/10^(p-1)) != 0",
+				"(n/10^p) - (n/10^(p+1)) != 0",
+				"(n/10^p) - (n+1/10) != 0",
+				"(n/10^(p-1)) - (n/10^(p+1)) != 0",
+				"(n/10^(p-1)) - (n+1/10) != 0",
+				"(n/10^(p+1)) - (n+1/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10^p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/10^(p-1);d}}",
+							"label": "Un rang trop à gauche",
+							"message": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+						},
+						{
+							"answer": "{{eval:n/10^(p+1);d}}",
+							"label": "Un rang trop à droite",
+							"message": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+						},
+						{
+							"answer": "{{eval:n+1/10;d}}",
+							"label": "Trait remplacé par une virgule",
+							"message": "Tu as remplacé le trait de fraction par une virgule : il indique un partage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dernier chiffre de ${{n}}$ va au rang des {{if:p==1|dixièmes|{{if:p==2|centièmes|millièmes}}}}.",
+					"L'écriture décimale est ${{eval:n/10^p;d}}$."
+				]
+			},
+			"hint": "Le dénominateur donne le rang du dernier chiffre du numérateur : dixièmes, centièmes ou millièmes."
+		},
+		{
+			"statement": "$$\\frac{{{n}}}{{{eval:10^p}}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1001..9999"
+				},
+				{
+					"name": "p",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [
+				"(n/10^p) - (n/10^(p-1)) != 0",
+				"(n/10^p) - (n/10^(p+1)) != 0",
+				"(n/10^p) - (n+1/10) != 0",
+				"(n/10^(p-1)) - (n/10^(p+1)) != 0",
+				"(n/10^(p-1)) - (n+1/10) != 0",
+				"(n/10^(p+1)) - (n+1/10) != 0",
+				"mod(n,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10^p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/10^(p-1);d}}",
+							"label": "Un rang trop à gauche",
+							"message": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+						},
+						{
+							"answer": "{{eval:n/10^(p+1);d}}",
+							"label": "Un rang trop à droite",
+							"message": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+						},
+						{
+							"answer": "{{eval:n+1/10;d}}",
+							"label": "Trait remplacé par une virgule",
+							"message": "Tu as remplacé le trait de fraction par une virgule : il indique un partage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dernier chiffre de ${{n}}$ va au rang des {{if:p==1|dixièmes|{{if:p==2|centièmes|millièmes}}}}.",
+					"L'écriture décimale est ${{eval:n/10^p;d}}$."
+				]
+			},
+			"hint": "Le dénominateur donne le rang du dernier chiffre du numérateur : dixièmes, centièmes ou millièmes."
+		},
+		{
+			"statement": "$$\\frac{{{n}}}{{{eval:10^p}}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..99"
+				},
+				{
+					"name": "p",
+					"expression": "3"
+				}
+			],
+			"conditions": [
+				"(n/10^p) - (n/10^(p-1)) != 0",
+				"(n/10^p) - (n/10^(p+1)) != 0",
+				"(n/10^p) - (n+1/10) != 0",
+				"(n/10^(p-1)) - (n/10^(p+1)) != 0",
+				"(n/10^(p-1)) - (n+1/10) != 0",
+				"(n/10^(p+1)) - (n+1/10) != 0",
+				"mod(n,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10^p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/10^(p-1);d}}",
+							"label": "Un rang trop à gauche",
+							"message": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+						},
+						{
+							"answer": "{{eval:n/10^(p+1);d}}",
+							"label": "Un rang trop à droite",
+							"message": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+						},
+						{
+							"answer": "{{eval:n+1/10;d}}",
+							"label": "Trait remplacé par une virgule",
+							"message": "Tu as remplacé le trait de fraction par une virgule : il indique un partage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dernier chiffre de ${{n}}$ va au rang des {{if:p==1|dixièmes|{{if:p==2|centièmes|millièmes}}}}.",
+					"L'écriture décimale est ${{eval:n/10^p;d}}$."
+				]
+			},
+			"hint": "Le dénominateur donne le rang du dernier chiffre du numérateur : dixièmes, centièmes ou millièmes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "407",
+				"p": "2"
+			},
+			"answers": ["4.07"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop à gauche",
+			"variationIndex": 0,
+			"variables": {
+				"n": "407",
+				"p": "2"
+			},
+			"answers": ["40.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+			}
+		},
+		{
+			"description": "Un rang trop à droite",
+			"variationIndex": 0,
+			"variables": {
+				"n": "407",
+				"p": "2"
+			},
+			"answers": ["0.407"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+			}
+		},
+		{
+			"description": "Trait remplacé par une virgule",
+			"variationIndex": 0,
+			"variables": {
+				"n": "407",
+				"p": "2"
+			},
+			"answers": ["407.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé le trait de fraction par une virgule : il indique un partage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"p": "2"
+			},
+			"answers": ["0.07"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop à gauche",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"p": "2"
+			},
+			"answers": ["0.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+			}
+		},
+		{
+			"description": "Un rang trop à droite",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"p": "2"
+			},
+			"answers": ["0.007"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+			}
+		},
+		{
+			"description": "Trait remplacé par une virgule",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"p": "2"
+			},
+			"answers": ["7.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé le trait de fraction par une virgule : il indique un partage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2053",
+				"p": "3"
+			},
+			"answers": ["2.053"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop à gauche",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2053",
+				"p": "3"
+			},
+			"answers": ["20.53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+			}
+		},
+		{
+			"description": "Un rang trop à droite",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2053",
+				"p": "3"
+			},
+			"answers": ["0.2053"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+			}
+		},
+		{
+			"description": "Trait remplacé par une virgule",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2053",
+				"p": "3"
+			},
+			"answers": ["2053.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé le trait de fraction par une virgule : il indique un partage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "45",
+				"p": "3"
+			},
+			"answers": ["0.045"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop à gauche",
+			"variationIndex": 3,
+			"variables": {
+				"n": "45",
+				"p": "3"
+			},
+			"answers": ["0.45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+			}
+		},
+		{
+			"description": "Un rang trop à droite",
+			"variationIndex": 3,
+			"variables": {
+				"n": "45",
+				"p": "3"
+			},
+			"answers": ["0.0045"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier chiffre n'est pas au bon rang : compte les zéros du dénominateur."
+			}
+		},
+		{
+			"description": "Trait remplacé par une virgule",
+			"variationIndex": 3,
+			"variables": {
+				"n": "45",
+				"p": "3"
+			},
+			"answers": ["45.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé le trait de fraction par une virgule : il indique un partage."
+			}
+		}
+	]
+}

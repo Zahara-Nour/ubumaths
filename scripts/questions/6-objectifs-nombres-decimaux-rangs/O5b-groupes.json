@@ -1,0 +1,332 @@
+{
+	"id": "8bf78f0d-f3b6-48d1-b07c-12bd77ea85a6",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > décomposition",
+		"point": "6-101"
+	},
+	"title": "Recomposer un nombre décimal : cas 2",
+	"description": "Plus de dix dixièmes, plus de cent centièmes.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le nombre formé de ${{n}}$ dixièmes et ${{b}}$ millièmes s'écrit, en écriture décimale, $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..99"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(n/10+b/1000) - (n/100+b/1000) != 0",
+				"(n/10+b/1000) - (n+b/1000) != 0",
+				"(n/10+b/1000) - (n/10+b/100) != 0",
+				"(n/100+b/1000) - (n+b/1000) != 0",
+				"(n/100+b/1000) - (n/10+b/100) != 0",
+				"(n+b/1000) - (n/10+b/100) != 0",
+				"mod(n,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10+b/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/100+b/1000;d}}",
+							"label": "Tout après la virgule",
+							"message": "Tu as écrit tout le premier groupe après la virgule : il contient déjà des unités."
+						},
+						{
+							"answer": "{{eval:n+b/1000;d}}",
+							"label": "Groupe compté en unités",
+							"message": "Tu as compté le premier groupe comme des unités."
+						},
+						{
+							"answer": "{{eval:n/10+b/100;d}}",
+							"label": "Rang vide oublié",
+							"message": "Il n'y a pas de centième : ce rang s'écrit avec un zéro."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ dixièmes, c'est ${{eval:n/10;d}}$. ${{b}}$ millièmes, c'est ${{eval:b/1000;d}}$.",
+					"${{eval:n/10;d}}+{{eval:b/1000;d}}={{eval:n/10+b/1000;d}}$."
+				]
+			},
+			"hint": "Dix dixièmes font une unité, cent centièmes aussi. Écris chaque groupe comme un nombre décimal, puis ajoute."
+		},
+		{
+			"statement": "Le nombre formé de ${{n}}$ dixièmes et ${{b}}$ centièmes s'écrit, en écriture décimale, $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..99"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(n/10+b/100) - (n/100+b/1000) != 0",
+				"(n/10+b/100) - (n+b/100) != 0",
+				"(n/10+b/100) - ((n+b)/10) != 0",
+				"(n/100+b/1000) - (n+b/100) != 0",
+				"(n/100+b/1000) - ((n+b)/10) != 0",
+				"(n+b/100) - ((n+b)/10) != 0",
+				"mod(n,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10+b/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/100+b/1000;d}}",
+							"label": "Tout après la virgule",
+							"message": "Tu as écrit tout le premier groupe après la virgule : il contient déjà des unités."
+						},
+						{
+							"answer": "{{eval:n+b/100;d}}",
+							"label": "Groupe compté en unités",
+							"message": "Tu as compté le premier groupe comme des unités."
+						},
+						{
+							"answer": "{{eval:(n+b)/10;d}}",
+							"label": "Centièmes comptés en dixièmes",
+							"message": "Un centième est dix fois plus petit qu'un dixième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ dixièmes, c'est ${{eval:n/10;d}}$. ${{b}}$ centièmes, c'est ${{eval:b/100;d}}$.",
+					"${{eval:n/10;d}}+{{eval:b/100;d}}={{eval:n/10+b/100;d}}$."
+				]
+			},
+			"hint": "Dix dixièmes font une unité, cent centièmes aussi. Écris chaque groupe comme un nombre décimal, puis ajoute."
+		},
+		{
+			"statement": "Le nombre formé de ${{n}}$ centièmes et ${{b}}$ millièmes s'écrit, en écriture décimale, $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "101..999"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(n/100+b/1000) - (n/1000+b/10000) != 0",
+				"(n/100+b/1000) - (n+b/1000) != 0",
+				"(n/100+b/1000) - ((n+b)/100) != 0",
+				"(n/1000+b/10000) - (n+b/1000) != 0",
+				"(n/1000+b/10000) - ((n+b)/100) != 0",
+				"(n+b/1000) - ((n+b)/100) != 0",
+				"mod(n,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/100+b/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/1000+b/10000;d}}",
+							"label": "Tout après la virgule",
+							"message": "Tu as écrit tout le premier groupe après la virgule : il contient déjà des unités."
+						},
+						{
+							"answer": "{{eval:n+b/1000;d}}",
+							"label": "Groupe compté en unités",
+							"message": "Tu as compté le premier groupe comme des unités."
+						},
+						{
+							"answer": "{{eval:(n+b)/100;d}}",
+							"label": "Millièmes comptés en centièmes",
+							"message": "Un millième est dix fois plus petit qu'un centième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ centièmes, c'est ${{eval:n/100;d}}$. ${{b}}$ millièmes, c'est ${{eval:b/1000;d}}$.",
+					"${{eval:n/100;d}}+{{eval:b/1000;d}}={{eval:n/100+b/1000;d}}$."
+				]
+			},
+			"hint": "Dix dixièmes font une unité, cent centièmes aussi. Écris chaque groupe comme un nombre décimal, puis ajoute."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "34",
+				"b": "5"
+			},
+			"answers": ["3.405"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout après la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"n": "34",
+				"b": "5"
+			},
+			"answers": ["0.345"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit tout le premier groupe après la virgule : il contient déjà des unités."
+			}
+		},
+		{
+			"description": "Groupe compté en unités",
+			"variationIndex": 0,
+			"variables": {
+				"n": "34",
+				"b": "5"
+			},
+			"answers": ["34.005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le premier groupe comme des unités."
+			}
+		},
+		{
+			"description": "Rang vide oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "34",
+				"b": "5"
+			},
+			"answers": ["3.45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de centième : ce rang s'écrit avec un zéro."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "34",
+				"b": "5"
+			},
+			"answers": ["3.45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout après la virgule",
+			"variationIndex": 1,
+			"variables": {
+				"n": "34",
+				"b": "5"
+			},
+			"answers": ["0.345"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit tout le premier groupe après la virgule : il contient déjà des unités."
+			}
+		},
+		{
+			"description": "Groupe compté en unités",
+			"variationIndex": 1,
+			"variables": {
+				"n": "34",
+				"b": "5"
+			},
+			"answers": ["34.05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le premier groupe comme des unités."
+			}
+		},
+		{
+			"description": "Centièmes comptés en dixièmes",
+			"variationIndex": 1,
+			"variables": {
+				"n": "34",
+				"b": "5"
+			},
+			"answers": ["3.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centième est dix fois plus petit qu'un dixième."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "327",
+				"b": "5"
+			},
+			"answers": ["3.275"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout après la virgule",
+			"variationIndex": 2,
+			"variables": {
+				"n": "327",
+				"b": "5"
+			},
+			"answers": ["0.3275"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit tout le premier groupe après la virgule : il contient déjà des unités."
+			}
+		},
+		{
+			"description": "Groupe compté en unités",
+			"variationIndex": 2,
+			"variables": {
+				"n": "327",
+				"b": "5"
+			},
+			"answers": ["327.005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le premier groupe comme des unités."
+			}
+		},
+		{
+			"description": "Millièmes comptés en centièmes",
+			"variationIndex": 2,
+			"variables": {
+				"n": "327",
+				"b": "5"
+			},
+			"answers": ["3.32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un millième est dix fois plus petit qu'un centième."
+			}
+		}
+	]
+}

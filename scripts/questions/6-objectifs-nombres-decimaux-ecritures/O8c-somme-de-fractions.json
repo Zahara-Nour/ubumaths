@@ -1,0 +1,347 @@
+{
+	"id": "b2c9038d-8fa1-41e4-a1ea-bc6e719054ac",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > forme fractionnaire",
+		"point": "6-106"
+	},
+	"title": "Fraction décimale et écriture à virgule : cas 3",
+	"description": "Somme d'un entier et de fractions décimales.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne l'écriture décimale.",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{a}}+\\frac{{{b}}}{10}+\\frac{{{c}}}{1000}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(a+b/10+c/1000) - (a+b/10+c/100) != 0",
+				"(a+b/10+c/1000) - (a+b/100+c/1000) != 0",
+				"(a+b/10+c/1000) - (a+(b+c)/10) != 0",
+				"(a+b/10+c/100) - (a+b/100+c/1000) != 0",
+				"(a+b/10+c/100) - (a+(b+c)/10) != 0",
+				"(a+b/100+c/1000) - (a+(b+c)/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b/10+c/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b/10+c/100;d}}",
+							"label": "Rang vide oublié",
+							"message": "Un rang est vide : il s'écrit avec un zéro."
+						},
+						{
+							"answer": "{{eval:a+b/100+c/1000;d}}",
+							"label": "Mauvais rang",
+							"message": "Regarde le premier dénominateur : ce chiffre est juste après la virgule."
+						},
+						{
+							"answer": "{{eval:a+(b+c)/10;d}}",
+							"label": "Numérateurs ajoutés",
+							"message": "Ces deux chiffres ne sont pas au même rang : on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}}$ va au rang des dixièmes et ${{c}}$ au rang des millièmes. Il n'y a pas de centième : on écrit $0$.",
+					"L'écriture décimale est ${{eval:a+b/10+c/1000;d}}$."
+				]
+			},
+			"hint": "Chaque fraction donne un chiffre et son rang. Y a-t-il un rang vide ?"
+		},
+		{
+			"statement": "$${{a}}+\\frac{{{b}}}{100}+\\frac{{{c}}}{1000}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(a+b/100+c/1000) - (a+b/10+c/100) != 0",
+				"(a+b/100+c/1000) - (a+b/10+c/1000) != 0",
+				"(a+b/100+c/1000) - (a+(b+c)/100) != 0",
+				"(a+b/10+c/100) - (a+b/10+c/1000) != 0",
+				"(a+b/10+c/100) - (a+(b+c)/100) != 0",
+				"(a+b/10+c/1000) - (a+(b+c)/100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b/100+c/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b/10+c/100;d}}",
+							"label": "Rang vide oublié",
+							"message": "Un rang est vide : il s'écrit avec un zéro."
+						},
+						{
+							"answer": "{{eval:a+b/10+c/1000;d}}",
+							"label": "Mauvais rang",
+							"message": "Regarde le premier dénominateur : ce chiffre n'est pas au rang des dixièmes."
+						},
+						{
+							"answer": "{{eval:a+(b+c)/100;d}}",
+							"label": "Numérateurs ajoutés",
+							"message": "Ces deux chiffres ne sont pas au même rang : on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}}$ va au rang des centièmes et ${{c}}$ au rang des millièmes. Il n'y a pas de dixième : on écrit $0$.",
+					"L'écriture décimale est ${{eval:a+b/100+c/1000;d}}$."
+				]
+			},
+			"hint": "Chaque fraction donne un chiffre et son rang. Y a-t-il un rang vide ?"
+		},
+		{
+			"statement": "$${{a}}+\\frac{{{b}}}{100}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(a+b/100) - (a+b/10) != 0",
+				"(a+b/100) - (a+b/1000) != 0",
+				"(a+b/100) - (a+b) != 0",
+				"(a+b/10) - (a+b/1000) != 0",
+				"(a+b/10) - (a+b) != 0",
+				"(a+b/1000) - (a+b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b/10;d}}",
+							"label": "Rang vide oublié",
+							"message": "Un rang est vide : il s'écrit avec un zéro."
+						},
+						{
+							"answer": "{{eval:a+b/1000;d}}",
+							"label": "Un zéro de trop",
+							"message": "Chaque chiffre est écrit un rang trop à droite : les dixièmes sont juste après la virgule."
+						},
+						{
+							"answer": "{{eval:a+b;d}}",
+							"label": "Dénominateur oublié",
+							"message": "Tu as ajouté le numérateur : regarde le dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}}$ va au rang des centièmes. Il n'y a pas de dixième : on écrit $0$.",
+					"L'écriture décimale est ${{eval:a+b/100;d}}$."
+				]
+			},
+			"hint": "Chaque fraction donne un chiffre et son rang. Y a-t-il un rang vide ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"c": "7"
+			},
+			"answers": ["4.107"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang vide oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"c": "7"
+			},
+			"answers": ["4.17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang est vide : il s'écrit avec un zéro."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"c": "7"
+			},
+			"answers": ["4.017"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le premier dénominateur : ce chiffre est juste après la virgule."
+			}
+		},
+		{
+			"description": "Numérateurs ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"c": "7"
+			},
+			"answers": ["4.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux chiffres ne sont pas au même rang : on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"c": "7"
+			},
+			"answers": ["4.017"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang vide oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"c": "7"
+			},
+			"answers": ["4.17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang est vide : il s'écrit avec un zéro."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"c": "7"
+			},
+			"answers": ["4.107"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le premier dénominateur : ce chiffre n'est pas au rang des dixièmes."
+			}
+		},
+		{
+			"description": "Numérateurs ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"c": "7"
+			},
+			"answers": ["4.08"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux chiffres ne sont pas au même rang : on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["4.03"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang vide oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["4.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang est vide : il s'écrit avec un zéro."
+			}
+		},
+		{
+			"description": "Un zéro de trop",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["4.003"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque chiffre est écrit un rang trop à droite : les dixièmes sont juste après la virgule."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le numérateur : regarde le dénominateur."
+			}
+		}
+	]
+}

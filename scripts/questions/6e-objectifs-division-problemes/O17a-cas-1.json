@@ -1,0 +1,251 @@
+{
+	"id": "c08ca781-a9a0-4496-85e5-775485ff8938",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Calculer la valeur d'une part : cas 1",
+	"description": "Tout est dans la même unité.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "${{n}}$ places de cinéma au même prix coûtent ${{eval:n*Q/100;d2}}~\\unit{€}$.\n\nUne place coûte $?$ euros.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "Q",
+					"expression": "112..695!m(10)"
+				}
+			],
+			"conditions": ["mod(n*Q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Q/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:Q/10;d}}",
+							"label": "Virgule décalée",
+							"message": "Ta virgule est décalée d'un rang : multiplie ton résultat par ${{n}}$ pour vérifier."
+						},
+						{
+							"answer": "{{eval:n*n*Q/100;d}}",
+							"label": "Multiplication",
+							"message": "Tu as multiplié : une part est plus petite que le tout, on divise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage en ${{n}}$ parts égales : on divise par ${{n}}$.",
+					"${{eval:n*Q/100;d2}}\\div{{n}}={{eval:Q/100;d2}}$",
+					"Une place coûte ${{eval:Q/100;d2}}~\\unit{€}$."
+				]
+			},
+			"hint": "On partage en ${{n}}$ parts égales : quelle opération donne une part ?"
+		},
+		{
+			"statement": "On coupe une corde de ${{eval:n*Q/100;d}}~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nUn morceau mesure $?$ mètres.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "Q",
+					"expression": "112..695!m(10)"
+				}
+			],
+			"conditions": ["mod(n*Q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Q/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:Q/10;d}}",
+							"label": "Virgule décalée",
+							"message": "Ta virgule est décalée d'un rang : multiplie ton résultat par ${{n}}$ pour vérifier."
+						},
+						{
+							"answer": "{{eval:n*n*Q/100;d}}",
+							"label": "Multiplication",
+							"message": "Tu as multiplié : une part est plus petite que le tout, on divise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage en ${{n}}$ parts égales : on divise par ${{n}}$.",
+					"${{eval:n*Q/100;d}}\\div{{n}}={{eval:Q/100;d}}$",
+					"Un morceau mesure ${{eval:Q/100;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "On partage en ${{n}}$ parts égales : quelle opération donne une part ?"
+		},
+		{
+			"statement": "On partage ${{eval:n*Q/100;d}}~\\unit{kg}$ de farine dans ${{n}}$ sacs, autant dans chacun.\n\nUn sac contient $?~\\unit{kg}$ de farine.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "Q",
+					"expression": "112..695!m(10)"
+				}
+			],
+			"conditions": ["mod(n*Q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Q/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:Q/10;d}}",
+							"label": "Virgule décalée",
+							"message": "Ta virgule est décalée d'un rang : multiplie ton résultat par ${{n}}$ pour vérifier."
+						},
+						{
+							"answer": "{{eval:n*n*Q/100;d}}",
+							"label": "Multiplication",
+							"message": "Tu as multiplié : une part est plus petite que le tout, on divise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage en ${{n}}$ parts égales : on divise par ${{n}}$.",
+					"${{eval:n*Q/100;d}}\\div{{n}}={{eval:Q/100;d}}$",
+					"Un sac contient ${{eval:Q/100;d}}~\\unit{kg}$ de farine."
+				]
+			},
+			"hint": "On partage en ${{n}}$ parts égales : quelle opération donne une part ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"Q": "194"
+			},
+			"answers": ["1.94"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule décalée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"Q": "194"
+			},
+			"answers": ["19.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta virgule est décalée d'un rang : multiplie ton résultat par $9$ pour vérifier."
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"Q": "194"
+			},
+			"answers": ["157.14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : une part est plus petite que le tout, on divise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"Q": "194"
+			},
+			"answers": ["1.94"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule décalée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"Q": "194"
+			},
+			"answers": ["19.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta virgule est décalée d'un rang : multiplie ton résultat par $9$ pour vérifier."
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"Q": "194"
+			},
+			"answers": ["157.14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : une part est plus petite que le tout, on divise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9",
+				"Q": "194"
+			},
+			"answers": ["1.94"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule décalée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9",
+				"Q": "194"
+			},
+			"answers": ["19.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta virgule est décalée d'un rang : multiplie ton résultat par $9$ pour vérifier."
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9",
+				"Q": "194"
+			},
+			"answers": ["157.14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : une part est plus petite que le tout, on divise."
+			}
+		}
+	]
+}

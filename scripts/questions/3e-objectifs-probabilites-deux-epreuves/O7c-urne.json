@@ -1,0 +1,370 @@
+{
+	"id": "62fd9f3c-7edf-4196-8081-cbb45cd70ef9",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Calculer une probabilité avec deux épreuves : cas 3",
+	"description": "Une urne avec plusieurs boules de la même couleur, avec remise.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard, on la remet dans l'urne, puis on en tire une seconde. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité de tirer deux boules rouges est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "v",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": ["r != v", "(4*r*(r-1)) - (n*(n-1)) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*r/(n*n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/n}}",
+							"label": "Un seul tirage",
+							"message": "C'est la probabilité d'une boule rouge à un seul tirage : il en faut deux."
+						},
+						{
+							"answer": "1/4",
+							"label": "Couleurs de même chance",
+							"message": "Les couleurs n'ont pas la même chance : il n'y a pas autant de boules rouges que de vertes."
+						},
+						{
+							"answer": "{{eval:r*(r-1)/(n*(n-1))}}",
+							"label": "Sans remise",
+							"message": "Tu as compté comme si la première boule n'était pas remise : elle l'est, donc elle peut ressortir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{n}}$ boules à chaque tirage, donc ${{n}}\\times {{n}}={{eval:n*n}}$ issues de même chance.",
+					"Pour deux boules rouges, il y a ${{r}}\\times {{r}}={{eval:r*r}}$ issues.",
+					"La probabilité est $\\dfrac{ {{eval:r*r}} }{ {{eval:n*n}} }{{if:gcd(r*r,n*n)>1|={{eval:(r*r)/(n*n)}}|}}$."
+				]
+			},
+			"hint": "Numérote les boules et imagine le tableau des deux tirages : combien de cases en tout ? Combien conviennent ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard, on la remet dans l'urne, puis on en tire une seconde. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité de tirer une boule de chaque couleur est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "v",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": ["r != v", "(4*r*v) - (n*(n-1)) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*r*v/(n*n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*v/(n*n)}}",
+							"label": "Un seul ordre",
+							"message": "Tu as oublié un ordre : rouge puis verte, ou verte puis rouge."
+						},
+						{
+							"answer": "1/2",
+							"label": "Couleurs de même chance",
+							"message": "Les couleurs n'ont pas la même chance : il n'y a pas autant de boules rouges que de vertes."
+						},
+						{
+							"answer": "{{eval:2*r*v/(n*(n-1))}}",
+							"label": "Sans remise",
+							"message": "Tu as compté comme si la première boule n'était pas remise : elle l'est, donc elle peut ressortir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{n}}$ boules à chaque tirage, donc ${{n}}\\times {{n}}={{eval:n*n}}$ issues de même chance.",
+					"Rouge puis verte, il y a ${{r}}\\times {{v}}={{eval:r*v}}$ issues. Verte puis rouge, il y en a autant.",
+					"Cela fait $2\\times {{eval:r*v}}={{eval:2*r*v}}$ issues.",
+					"La probabilité est $\\dfrac{ {{eval:2*r*v}} }{ {{eval:n*n}} }{{if:gcd(2*r*v,n*n)>1|={{eval:(2*r*v)/(n*n)}}|}}$."
+				]
+			},
+			"hint": "Numérote les boules et imagine le tableau des deux tirages : combien de cases en tout ? Combien conviennent ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard, on la remet dans l'urne, puis on en tire une seconde. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité de tirer deux boules de la même couleur est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "v",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": [
+				"r != v",
+				"2*r*r != n*n",
+				"(2*(r*(r-1)+v*(v-1))) - (n*(n-1)) != 0",
+				"r*r*(n-1) - n*(r*(r-1)+v*(v-1)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(r*r+v*v)/(n*n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*r/(n*n)}}",
+							"label": "Rouges seulement",
+							"message": "Tu as compté deux rouges : deux vertes conviennent aussi."
+						},
+						{
+							"answer": "1/2",
+							"label": "Couleurs de même chance",
+							"message": "Les couleurs n'ont pas la même chance : il n'y a pas autant de boules rouges que de vertes."
+						},
+						{
+							"answer": "{{eval:(r*(r-1)+v*(v-1))/(n*(n-1))}}",
+							"label": "Sans remise",
+							"message": "Tu as compté comme si la première boule n'était pas remise : elle l'est, donc elle peut ressortir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{n}}$ boules à chaque tirage, donc ${{n}}\\times {{n}}={{eval:n*n}}$ issues de même chance.",
+					"Deux rouges, il y a ${{r}}\\times {{r}}={{eval:r*r}}$ issues. Deux vertes, il y en a ${{v}}\\times {{v}}={{eval:v*v}}$.",
+					"Cela fait ${{eval:r*r}}+{{eval:v*v}}={{eval:r*r+v*v}}$ issues.",
+					"La probabilité est $\\dfrac{ {{eval:r*r+v*v}} }{ {{eval:n*n}} }{{if:gcd(r*r+v*v,n*n)>1|={{eval:(r*r+v*v)/(n*n)}}|}}$."
+				]
+			},
+			"hint": "Numérote les boules et imagine le tableau des deux tirages : combien de cases en tout ? Combien conviennent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"n": "5"
+			},
+			"answers": ["\\frac{9}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"n": "5"
+			},
+			"answers": ["0{,}36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul tirage",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"n": "5"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'une boule rouge à un seul tirage : il en faut deux."
+			}
+		},
+		{
+			"description": "Couleurs de même chance",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"n": "5"
+			},
+			"answers": ["1/4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les couleurs n'ont pas la même chance : il n'y a pas autant de boules rouges que de vertes."
+			}
+		},
+		{
+			"description": "Sans remise",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "2",
+				"n": "5"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté comme si la première boule n'était pas remise : elle l'est, donc elle peut ressortir."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"n": "8"
+			},
+			"answers": ["\\frac{15}{32}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"n": "8"
+			},
+			"answers": ["0{,}46875"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul ordre",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"n": "8"
+			},
+			"answers": ["\\frac{15}{64}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un ordre : rouge puis verte, ou verte puis rouge."
+			}
+		},
+		{
+			"description": "Couleurs de même chance",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"n": "8"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les couleurs n'ont pas la même chance : il n'y a pas autant de boules rouges que de vertes."
+			}
+		},
+		{
+			"description": "Sans remise",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "5",
+				"n": "8"
+			},
+			"answers": ["\\frac{15}{28}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté comme si la première boule n'était pas remise : elle l'est, donc elle peut ressortir."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "2",
+				"n": "6"
+			},
+			"answers": ["\\frac{5}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rouges seulement",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "2",
+				"n": "6"
+			},
+			"answers": ["\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux rouges : deux vertes conviennent aussi."
+			}
+		},
+		{
+			"description": "Couleurs de même chance",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "2",
+				"n": "6"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les couleurs n'ont pas la même chance : il n'y a pas autant de boules rouges que de vertes."
+			}
+		},
+		{
+			"description": "Sans remise",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "2",
+				"n": "6"
+			},
+			"answers": ["\\frac{7}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté comme si la première boule n'était pas remise : elle l'est, donc elle peut ressortir."
+			}
+		}
+	]
+}

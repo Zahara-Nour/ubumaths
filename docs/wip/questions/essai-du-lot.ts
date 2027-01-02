@@ -2,7 +2,7 @@
  * Joue chaque modèle d'un lot créé en base LOCALE : une réponse juste puis une fausse, dans la carte
  * « Contrôle blanc » de l'aperçu admin (la même que l'élève). Choix, cases à remplir, flèche à tracer, étapes à
  * ranger, signes et flèches d'un tableau, étiquettes à associer, boîte à moustaches à construire, termes à placer
- * sur un escalier, points à placer dans un repère et droite passant par l'origine à tracer.
+ * sur un escalier, points à placer dans un repère, droite passant par l'origine à tracer et division posée.
  *
  *   pnpm exec tsx docs/wip/questions/essai-du-lot.ts <dossier avec ids locaux> <sortie> <port> [filtre]
  */
@@ -155,6 +155,16 @@ async function repondre(page: Page, cases: Case[], juste: boolean): Promise<void
 			continue;
 		}
 		if (c.construire) throw new Error(`geste ${c.construire}`);
+		const quotient = cadre.locator('[data-operation-cell="quotient"]');
+		if (await quotient.count()) {
+			// Division posée : le quotient de gauche à droite, virgule comprise ; le reste à partir de la droite
+			const texte = juste || i ? c.expectedAnswer.replace('.', ',') : '77';
+			if (!i) await quotient.first().pressSequentially(texte[0]);
+			else await cadre.locator('[data-operation-cell="reste"]').last().focus();
+			const suite = i ? [...texte].reverse().join('') : texte.slice(1);
+			await page.keyboard.type(suite, { delay: 30 });
+			continue;
+		}
 		if (c.choice) {
 			const bons = c.expectedAnswer.split(';').map(Number);
 			const pris = juste || i ? bons : [c.choice.choices.findIndex((_, n) => !bons.includes(n))];
