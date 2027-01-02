@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : étape 1 validée le 2027-01-02 (19 objectifs). Étape 2 : groupes 1 et 2 validés (21 modèles à créer), groupe 3 proposé.
-- **Prochaine action** : après la validation du groupe 3, les paquets de « Problèmes avec des nombres décimaux ».
-- **En attente de David** : valider les paquets du groupe 3 (étape 2, en bas).
+- **État** : étape 1 validée le 2027-01-02 (19 objectifs). Étape 2 : groupes 1 à 3 validés (32 modèles à créer), groupe 4, le dernier, proposé.
+- **Prochaine action** : après la validation du groupe 4, l'étape 3 : écrire les 44 modèles, groupe par groupe.
+- **En attente de David** : valider les paquets du groupe 4 (étape 2, en bas).
 - **Pièges** : `d6415687` et `dfb52584` (divisions décimales posées) sont des modèles de CM2, déjà dans les séries du
   chapitre ; à signaler avant de les prendre dans un paquet.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-division`, branche `feat/objectifs-6e-division`.
@@ -92,9 +92,9 @@ il reste dans le Bilan et n'entre dans aucun paquet.
    - Me tester, **à créer** : O9a le jour dans N jours ; O9b la couleur de la N-ième perle, reste non nul ; O9c même énoncé,
      reste nul (dernière perle du motif).
 
-**Diviser un nombre décimal : proposé le 2027-01-02, NON validé.** 11 modèles à créer. `26aceb03` mêle les objectifs 11 à
+**Diviser un nombre décimal : validé par David le 2027-01-02.** 11 modèles à créer. `26aceb03` mêle les objectifs 11 à
 13 : il reste dans le Bilan et n'entre dans aucun paquet. `dfb52584` et `d6415687` sont des modèles de CM2, pris
-seulement dans « M'entraîner » (à accepter par David).
+seulement dans « M'entraîner » (accepté par David).
 
 10. Diviser de tête
     - M'entraîner : `7f0fbff0` (2,4 ÷ 6), O10a, O10b.
@@ -109,3 +109,21 @@ seulement dans « M'entraîner » (à accepter par David).
     - M'entraîner et Me tester, **à créer**, même énoncé : O13a arrondi au-dessus ; O13b arrondi en dessous.
 14. Le nombre qui manque dans une division
     - M'entraîner et Me tester, **à créer** : O14a … ÷ 4 = 2,5 ; O14b 10 ÷ … = 2,5.
+
+**Problèmes avec des nombres décimaux : proposé le 2027-01-02, NON validé.** 12 modèles à créer. `87cfa41b` mêle les
+objectifs 17 et 19 : il reste dans le Bilan et n'entre dans aucun paquet.
+
+15. Choisir entre une multiplication et une division
+    - M'entraîner : `521c3ec8`, `607ad9c5` (chapitre des opérations), O15a, O15b.
+    - Me tester, **à créer**, mêmes choix partout : O15a le prix d'un objet (÷) ; O15b le prix de plusieurs (×) ; O15c la
+      quantité achetée (÷).
+16. Choisir entre une division avec un reste et une division qui continue après la virgule
+    - M'entraîner : `62178135`, O16a, O16b.
+    - Me tester, **à créer**, mêmes choix : O16a le reste a un sens ; O16b on peut partager le reste.
+17. La valeur d'une part ou le prix d'un objet
+    - M'entraîner et Me tester, **à créer** : O17a dans la même unité ; O17b avec une conversion (1,5 L dans 8 verres, en cL).
+18. Un nombre de parts ou une quantité achetée
+    - M'entraîner et Me tester, **à créer** : O18a 15,60 € à 3 € le mètre ; O18b des verres de 20 cL dans 1,5 L (7,5).
+19. Arrondir comme la situation le demande
+    - M'entraîner et Me tester, **à créer** : O19a au plus proche ; O19b en dessous (couper des morceaux) ; O19c au-dessus
+      (se cotiser pour payer).
