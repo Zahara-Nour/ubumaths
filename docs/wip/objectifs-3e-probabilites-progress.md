@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2027-01-02._
 
-- **État** : liste de 17 objectifs validée le 2027-01-02 ; paquets (étape 2) en cours, groupe par groupe.
-- **Prochaine action** : groupes 1 à 3 validés ; après le groupe 4, écrire les modèles (étape 3), en commençant par le groupe 1.
-- **En attente de David** : la validation du groupe 4, « Simuler avec un programme », et de l'objectif 18 (neuf).
+- **État** : 18 objectifs et tous les paquets validés le 2027-01-02 ; 35 modèles à créer (étape 3).
+- **Prochaine action** : écrire les modèles du groupe 1 (13) dans `scripts/questions/3e-objectifs-probabilites-et-ou/`, puis les groupes 2 à 4.
+- **En attente de David** : rien avant la création des brouillons.
 - **Pièges** : `b28ed4fa` (Deux épreuves) et `abd1eeb7` (Contraire, réunion, intersection) sont des modèles de 4e, partagés :
   créer à côté, jamais découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-probabilites`, branche `feat/objectifs-3e-probabilites`.
@@ -57,6 +57,7 @@ Démarche : skill `/objectifs-chapitre`. Voisin : [probabilités de 2de](../arch
 15. Dire quelle expérience simule un programme Scratch
 16. Compléter un programme Scratch qui simule une expérience et compte un évènement
 17. Trouver de quelle probabilité s'approche la fréquence affichée par une simulation
+18. Écrire un programme qui simule une expérience aléatoire (ajouté à l'étape 2, validé le 2027-01-02)
 
 ### Points du programme
 
@@ -66,7 +67,7 @@ Démarche : skill `/objectifs-chapitre`. Voisin : [probabilités de 2de](../arch
 | 6, 7, 8        | 033 (livret : deux épreuves, arbres et tableaux) |
 | 9, 14          | 034                                              |
 | 10, 11, 12, 13 | 035                                              |
-| 15, 16         | 034, 051                                         |
+| 15, 16, 18     | 034, 051                                         |
 | 17             | 034, 035                                         |
 
 Les 4 points sont couverts. Hors de la liste : écrire un évènement comme un ensemble d'issues, évènement contraire, probabilité à
@@ -74,7 +75,7 @@ une seule épreuve (4e, dans « Préparation ») ; écrire en entier un programm
 
 Vérifié le 2027-01-02 : le bloc `calcul` (`niveau: 3e`, outil 125) **corrige** un programme à assembler avec « nombre aléatoire », en
 comparant les résultats et leurs chances. Un 18e objectif, « Écrire un programme qui simule une expérience aléatoire », est donc
-possible : à demander à David avec le groupe 4.
+possible : validé par David le 2027-01-02.
 
 ## Étape 2 : les deux paquets
 
@@ -138,7 +139,7 @@ seulement, à dire à David ; énoncés sans Python ni notion de 2de, coup de po
 Écartés : `6f76aeac` (mêle 10 et 12), `15cb3a83` (2de, mêle 9, 11 et 13), `bb4dc318` et `17a469bb` (4e, dans Préparation),
 `b13443bb` (cours).
 
-**Simuler avec un programme : PROPOSÉ, à valider par David.** 11 modèles à créer, et un objectif de plus (18).
+**Simuler avec un programme : validé par David le 2027-01-02, objectif 18 compris.** 11 modèles à créer.
 
 14. Choisir le tirage au hasard
     - M'entraîner : `57d6c759`.
@@ -154,7 +155,7 @@ seulement, à dire à David ; énoncés sans Python ni notion de 2de, coup de po
 17. De quelle probabilité s'approche la fréquence
     - M'entraîner : `10e7dfde`.
     - Me tester, à créer : O17a un tirage par tour ; O17b deux tirages par tour. Erreurs : contraire, face cherchée recopiée.
-18. Écrire un programme qui simule une expérience aléatoire (objectif NEUF, pas encore validé)
+18. Écrire un programme qui simule une expérience aléatoire (ajouté le 2027-01-02)
     - Me tester, à créer, bloc `calcul` `niveau: 3e` : O18a une épreuve, avec « si » ; O18b deux épreuves ; O18c compter un
       évènement, nombre de lancers choisi. `essai-du-lot.ts` ne sait pas les jouer : David les essaie à la relecture.
 
