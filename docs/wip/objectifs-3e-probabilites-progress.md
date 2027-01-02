@@ -10,16 +10,16 @@ status: en cours
 
 _Mis à jour le 2027-01-02._
 
-- **État** : 18 objectifs et tous les paquets validés le 2027-01-02 ; les 35 modèles neufs sont sur `main` (PR #5003).
-- **Prochaine action** : une fois les brouillons créés par David, commiter les `id` écrits dans les JSON, générer la migration de
-  rangement, puis relecture dans `/dev/modeles`.
-- **En attente de David** : créer les 35 brouillons en prod (`create-questions.ts --dir … --publier`, 4 dossiers
-  `scripts/questions/3e-objectifs-probabilites-*`), lancé depuis le worktree ci-dessous.
+- **État** : 18 objectifs et paquets validés le 2027-01-02 ; 35 modèles neufs sur `main` (PR #5003), créés en brouillon en prod
+  par David le 2027-01-02, `id` dans les JSON ; migration de rangement `20270102103136` écrite (test vert, rouge sans elle, revue sans blocage).
+- **Prochaine action** : PR de rangement mergée, `db:migrate` (lister avant : 3 autres sessions en ont une du même jour), contrôle en
+  prod, puis adresses `/dev/modeles` à David.
+- **En attente de David** : rien avant le rangement ; ensuite la relecture, puis la publication.
 - **Vérifié** : specs vertes, 32 modèles joués en local (juste et faux), 35 vus au format iPhone. **Pas joué** : les 3
   programmes en blocs à assembler (O18a à O18c), à essayer par David.
 - **Pièges** : `b28ed4fa` (Deux épreuves) et `abd1eeb7` (Contraire, réunion, intersection) sont des modèles de 4e, partagés :
   créer à côté, jamais découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-probabilites`, branche `feat/objectifs-3e-probabilites-rangement` (les `id` y sont écrits).
+- **Worktree** : `../ubumaths-wt-objectifs-3e-probabilites`, branche `feat/objectifs-3e-probabilites-rangement`, retiré au merge.
 
 Démarche : skill `/objectifs-chapitre`. Voisin : [probabilités de 2de](../archive/wip/objectifs-2de-probabilites-progress.md).
 
