@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste des 21 objectifs validée (2027-01-02) ; paquets des groupes 1 à 3 validés, groupe 4 proposés.
-- **Prochaine action** : après validation du groupe 4, étape 3 : écrire les 47 modèles, groupe 1 d'abord.
-- **En attente de David** : valider les paquets du groupe 4, « Programmes de calcul » (étape 2).
+- **État** : liste des 21 objectifs validée (2027-01-02) ; paquets des 4 groupes validés (2027-01-02), 47 modèles à créer.
+- **Prochaine action** : étape 3 : écrire les 47 modèles, groupe 1 d'abord.
+- **En attente de David** : rien.
 - **Pièges** : chapitres voisins pris par d'autres sessions (`6e-nombres-decimaux`, `6e-division`, `6e-cercle`) : ne
   modifier aucun modèle publié sans regarder s'ils s'en servent.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-operations-sur-les-decimaux`, branche
@@ -167,7 +167,7 @@ additifs du CM2 (`f0f354c8`, `fd017309`, `960e6a84`) n'ont pas la 6e dans leurs 
 `32b7a9bc` mélangent les cas : pas dans T. `60ad8893` et `2aae946c` servent aussi en 5e, `521c3ec8` au chapitre
 `6e-division` (session en cours) : ne pas les modifier.
 
-### Programmes de calcul — proposé le 2027-01-02, à valider
+### Programmes de calcul — validé par David (2027-01-02)
 
 | Objectif | Modèle                                                                                           | Paquets | État    |
 | -------- | ------------------------------------------------------------------------------------------------ | ------- | ------- |
