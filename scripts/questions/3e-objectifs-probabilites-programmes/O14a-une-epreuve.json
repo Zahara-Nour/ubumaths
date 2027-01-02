@@ -1,0 +1,296 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-034"
+	},
+	"title": "Choisir le tirage au hasard qui simule une expérience : cas 1",
+	"description": "Une seule épreuve.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une roue équilibrée est partagée en ${{n}}$ secteurs, numérotés de $1$ à ${{n}}$. Pour simuler un tour de roue, on tire au hasard…\n\n```choix\n- un entier entre $1$ et ${{n}}$\n- un entier entre $0$ et ${{n}}$\n- un entier entre $1$ et ${{eval:n+1}}$\n- un entier entre $1$ et $2$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5|7|8|9|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Compte les entiers possibles : il n'y en a pas autant que de résultats dans l'expérience."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Compte les entiers possibles : il n'y en a pas autant que de résultats dans l'expérience."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Compte les entiers possibles : il n'y en a pas autant que de résultats dans l'expérience."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La roue a ${{n}}$ résultats de même chance. De $1$ à ${{n}}$, il y a bien ${{n}}$ entiers, tous de même chance."
+				]
+			},
+			"hint": "Combien de résultats de même chance y a-t-il dans l'expérience ? Il en faut autant dans le tirage."
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. Pour simuler le tirage d'une boule, on tire au hasard…\n\n```choix\n- un entier entre $1$ et ${{n}}$ : rouge s'il est inférieur ou égal à ${{r}}$, verte sinon\n- un entier entre $1$ et $2$ : rouge pour $1$, verte pour $2$\n- un entier entre $1$ et ${{n}}$ : rouge s'il est égal à ${{r}}$, verte sinon\n- un entier entre $1$ et ${{n}}$ : rouge s'il est inférieur ou égal à ${{v}}$, verte sinon\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "v",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": ["r != v"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Les deux couleurs auraient la même chance, alors qu'il n'y a pas autant de rouges que de vertes."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Un seul entier donnerait une boule rouge : il en faut autant que de boules rouges."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Tu as échangé les deux couleurs : compte les entiers qui donnent une boule rouge."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{r}}+{{v}}={{n}}$ boules de même chance : il faut ${{n}}$ entiers.",
+					"Il y a ${{r}}$ boules rouges : il faut que ${{r}}$ de ces entiers donnent « rouge », par exemple de $1$ à ${{r}}$."
+				]
+			},
+			"hint": "Combien de résultats de même chance y a-t-il dans l'expérience ? Il en faut autant dans le tirage."
+		},
+		{
+			"statement": "Une archère touche la cible avec la probabilité $0{,}{{p}}$. Pour simuler un tir, on tire au hasard…\n\n```choix\n- un entier entre $1$ et $10$ : touché s'il est inférieur ou égal à ${{p}}$\n- un entier entre $1$ et $10$ : touché s'il est strictement inférieur à ${{p}}$\n- un entier entre $1$ et $2$ : touché pour $1$\n- un entier entre $1$ et ${{p}}$ : touché pour $1$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|4|6|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Compte les entiers strictement inférieurs : il en manque un."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Cela ferait une chance sur deux."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Un seul entier donnerait « touché » : compare la probabilité obtenue à celle de l'énoncé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0{,}{{p}}=\\dfrac{ {{p}} }{10}$ : sur $10$ entiers de même chance, il faut que ${{p}}$ donnent « touché ».",
+					"Les entiers de $1$ à ${{p}}$ conviennent : il y en a ${{p}}$."
+				]
+			},
+			"hint": "Écris la probabilité comme une fraction de dénominateur dix."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les entiers possibles : il n'y en a pas autant que de résultats dans l'expérience."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les entiers possibles : il n'y en a pas autant que de résultats dans l'expérience."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les entiers possibles : il n'y en a pas autant que de résultats dans l'expérience."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "6",
+				"n": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "6",
+				"n": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux couleurs auraient la même chance, alors qu'il n'y a pas autant de rouges que de vertes."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "6",
+				"n": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul entier donnerait une boule rouge : il en faut autant que de boules rouges."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "6",
+				"n": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux couleurs : compte les entiers qui donnent une boule rouge."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les entiers strictement inférieurs : il en manque un."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela ferait une chance sur deux."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul entier donnerait « touché » : compare la probabilité obtenue à celle de l'énoncé."
+			}
+		}
+	]
+}

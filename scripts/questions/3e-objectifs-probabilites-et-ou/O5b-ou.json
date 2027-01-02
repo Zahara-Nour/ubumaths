@@ -1,0 +1,429 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 2",
+	"description": "« A ou B » : trois cases conviennent.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On a relevé comment les élèves d'un club viennent à l'entrainement.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Vélo ; Bus\nFilles = {{p}} ; {{q}}\nGarçons = {{r}} ; {{s}}\n```\n\nOn choisit un élève du club au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité que ce soit une fille **ou** un élève qui vient à vélo est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "8..40"
+				},
+				{
+					"name": "q",
+					"expression": "8..40"
+				},
+				{
+					"name": "r",
+					"expression": "8..40"
+				},
+				{
+					"name": "s",
+					"expression": "8..40"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+q+r+s"
+				}
+			],
+			"conditions": ["p != q+r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p+q+r)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*p+q+r)/n}}",
+							"label": "Case commune comptée deux fois",
+							"message": "Tu as additionné deux totaux : les filles qui viennent à vélo sont comptées deux fois."
+						},
+						{
+							"answer": "{{eval:p/n}}",
+							"label": "« et » au lieu de « ou »",
+							"message": "Tu as compté seulement les filles qui viennent à vélo : avec « ou », une seule condition suffit."
+						},
+						{
+							"answer": "{{eval:(q+r)/n}}",
+							"label": "« ou » exclusif",
+							"message": "Tu as oublié les filles qui viennent à vélo : avec « ou », ceux qui remplissent les deux conditions conviennent aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend toute la ligne « Filles », puis l'autre case de la colonne « Vélo ».",
+					"${{p}}+{{q}}+{{r}}={{eval:p+q+r}}$, et le total général est ${{n}}$.",
+					"La probabilité est $\\dfrac{ {{eval:p+q+r}} }{ {{eval:n}} }{{if:gcd(p+q+r,n)>1|={{eval:(p+q+r)/(n)}}|}}$."
+				]
+			},
+			"hint": "Entoure toutes les cases qui remplissent au moins une des deux conditions, chacune une seule fois."
+		},
+		{
+			"statement": "Une bibliothèque a classé ses livres selon leur genre et leur format.\n\n```tableau-croise\nlignes: Romans ; BD\ncolonnes: Poche ; Grand\nRomans = {{p}} ; {{q}}\nBD = {{r}} ; {{s}}\n```\n\nOn choisit un livre au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité que ce soit un roman **ou** un livre de poche est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "8..40"
+				},
+				{
+					"name": "q",
+					"expression": "8..40"
+				},
+				{
+					"name": "r",
+					"expression": "8..40"
+				},
+				{
+					"name": "s",
+					"expression": "8..40"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+q+r+s"
+				}
+			],
+			"conditions": ["p != q+r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p+q+r)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*p+q+r)/n}}",
+							"label": "Case commune comptée deux fois",
+							"message": "Tu as additionné deux totaux : les romans de poche sont comptés deux fois."
+						},
+						{
+							"answer": "{{eval:p/n}}",
+							"label": "« et » au lieu de « ou »",
+							"message": "Tu as compté seulement les romans de poche : avec « ou », une seule condition suffit."
+						},
+						{
+							"answer": "{{eval:(q+r)/n}}",
+							"label": "« ou » exclusif",
+							"message": "Tu as oublié les romans de poche : avec « ou », ceux qui remplissent les deux conditions conviennent aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend toute la ligne « Romans », puis l'autre case de la colonne « Poche ».",
+					"${{p}}+{{q}}+{{r}}={{eval:p+q+r}}$, et le total général est ${{n}}$.",
+					"La probabilité est $\\dfrac{ {{eval:p+q+r}} }{ {{eval:n}} }{{if:gcd(p+q+r,n)>1|={{eval:(p+q+r)/(n)}}|}}$."
+				]
+			},
+			"hint": "Entoure toutes les cases qui remplissent au moins une des deux conditions, chacune une seule fois."
+		},
+		{
+			"statement": "Un magasin a relevé le type et l'état de ses vélos.\n\n```tableau-croise\nlignes: Ville ; VTT\ncolonnes: Neufs ; Occasion\nVille = {{p}} ; {{q}}\nVTT = {{r}} ; {{s}}\n```\n\nOn choisit un vélo du magasin au hasard. Réponds par une fraction ou par un nombre décimal.\n\nLa probabilité que ce soit un vélo de ville **ou** un vélo neuf est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "8..40"
+				},
+				{
+					"name": "q",
+					"expression": "8..40"
+				},
+				{
+					"name": "r",
+					"expression": "8..40"
+				},
+				{
+					"name": "s",
+					"expression": "8..40"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+q+r+s"
+				}
+			],
+			"conditions": ["p != q+r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p+q+r)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*p+q+r)/n}}",
+							"label": "Case commune comptée deux fois",
+							"message": "Tu as additionné deux totaux : les vélos de ville neufs sont comptés deux fois."
+						},
+						{
+							"answer": "{{eval:p/n}}",
+							"label": "« et » au lieu de « ou »",
+							"message": "Tu as compté seulement les vélos de ville neufs : avec « ou », une seule condition suffit."
+						},
+						{
+							"answer": "{{eval:(q+r)/n}}",
+							"label": "« ou » exclusif",
+							"message": "Tu as oublié les vélos de ville neufs : avec « ou », ceux qui remplissent les deux conditions conviennent aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend toute la ligne « Ville », puis l'autre case de la colonne « Neufs ».",
+					"${{p}}+{{q}}+{{r}}={{eval:p+q+r}}$, et le total général est ${{n}}$.",
+					"La probabilité est $\\dfrac{ {{eval:p+q+r}} }{ {{eval:n}} }{{if:gcd(p+q+r,n)>1|={{eval:(p+q+r)/(n)}}|}}$."
+				]
+			},
+			"hint": "Entoure toutes les cases qui remplissent au moins une des deux conditions, chacune une seule fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"q": "15",
+				"r": "18",
+				"s": "15",
+				"n": "60"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"q": "15",
+				"r": "18",
+				"s": "15",
+				"n": "60"
+			},
+			"answers": ["0{,}75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case commune comptée deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"q": "15",
+				"r": "18",
+				"s": "15",
+				"n": "60"
+			},
+			"answers": ["\\frac{19}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné deux totaux : les filles qui viennent à vélo sont comptées deux fois."
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"q": "15",
+				"r": "18",
+				"s": "15",
+				"n": "60"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les filles qui viennent à vélo : avec « ou », une seule condition suffit."
+			}
+		},
+		{
+			"description": "« ou » exclusif",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"q": "15",
+				"r": "18",
+				"s": "15",
+				"n": "60"
+			},
+			"answers": ["\\frac{11}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les filles qui viennent à vélo : avec « ou », ceux qui remplissent les deux conditions conviennent aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "16",
+				"r": "24",
+				"s": "20",
+				"n": "80"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "16",
+				"r": "24",
+				"s": "20",
+				"n": "80"
+			},
+			"answers": ["0{,}75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case commune comptée deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "16",
+				"r": "24",
+				"s": "20",
+				"n": "80"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné deux totaux : les romans de poche sont comptés deux fois."
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "16",
+				"r": "24",
+				"s": "20",
+				"n": "80"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les romans de poche : avec « ou », une seule condition suffit."
+			}
+		},
+		{
+			"description": "« ou » exclusif",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "16",
+				"r": "24",
+				"s": "20",
+				"n": "80"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les romans de poche : avec « ou », ceux qui remplissent les deux conditions conviennent aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "25",
+				"r": "15",
+				"s": "30",
+				"n": "80"
+			},
+			"answers": ["\\frac{5}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "25",
+				"r": "15",
+				"s": "30",
+				"n": "80"
+			},
+			"answers": ["0{,}625"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case commune comptée deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "25",
+				"r": "15",
+				"s": "30",
+				"n": "80"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné deux totaux : les vélos de ville neufs sont comptés deux fois."
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "25",
+				"r": "15",
+				"s": "30",
+				"n": "80"
+			},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les vélos de ville neufs : avec « ou », une seule condition suffit."
+			}
+		},
+		{
+			"description": "« ou » exclusif",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "25",
+				"r": "15",
+				"s": "30",
+				"n": "80"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les vélos de ville neufs : avec « ou », ceux qui remplissent les deux conditions conviennent aussi."
+			}
+		}
+	]
+}

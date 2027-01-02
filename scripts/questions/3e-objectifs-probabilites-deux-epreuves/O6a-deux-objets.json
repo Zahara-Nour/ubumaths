@@ -1,0 +1,248 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "3-033"
+	},
+	"title": "Trouver le nombre d'issues de deux épreuves : cas 1",
+	"description": "Deux objets différents.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance une pièce, puis un dé à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. On note le côté de la pièce et le nombre du dé.\n\nLe nombre d'issues de cette expérience est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12|20"
+				}
+			],
+			"conditions": ["(2*n) - (2+n) != 0", "(2*n) - (n) != 0", "(2+n) - (n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2+n}}",
+							"label": "Nombres additionnés",
+							"message": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+						},
+						{
+							"answer": "{{eval:n}}",
+							"label": "Une seule épreuve",
+							"message": "Tu as compté les résultats d'une seule épreuve."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pièce a $2$ résultats possibles. Pour chacun, le dé en a ${{n}}$.",
+					"Il y a donc ${{eval:2}}\\times {{eval:n}}={{eval:2*n}}$ issues."
+				]
+			},
+			"hint": "Imagine un tableau : les résultats de la première épreuve en lignes, ceux de la seconde en colonnes. Combien a-t-il de cases ?"
+		},
+		{
+			"statement": "À la cantine, un plateau surprise contient une entrée choisie au hasard parmi ${{e1}}$, et un dessert choisi au hasard parmi ${{n}}$.\n\nLe nombre d'issues de cette expérience est $?$.",
+			"variables": [
+				{
+					"name": "e1",
+					"expression": "3..7"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				}
+			],
+			"conditions": ["e1 != n", "(e1*n) - (e1+n) != 0", "(e1*n) - (n) != 0", "(e1+n) - (n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:e1*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:e1+n}}",
+							"label": "Nombres additionnés",
+							"message": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+						},
+						{
+							"answer": "{{eval:n}}",
+							"label": "Une seule épreuve",
+							"message": "Tu as compté les résultats d'une seule épreuve."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{e1}}$ entrées possibles. Avec chacune, il y a ${{n}}$ desserts possibles.",
+					"Il y a donc ${{eval:e1}}\\times {{eval:n}}={{eval:e1*n}}$ issues."
+				]
+			},
+			"hint": "Imagine un tableau : les résultats de la première épreuve en lignes, ceux de la seconde en colonnes. Combien a-t-il de cases ?"
+		},
+		{
+			"statement": "On tire une boule dans une urne qui contient ${{k}}$ boules numérotées, puis on fait tourner une roue partagée en ${{n}}$ secteurs numérotés. On note les deux numéros.\n\nLe nombre d'issues de cette expérience est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "4..10"
+				}
+			],
+			"conditions": ["k != n", "(k*n) - (k+n) != 0", "(k*n) - (n) != 0", "(k+n) - (n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k+n}}",
+							"label": "Nombres additionnés",
+							"message": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+						},
+						{
+							"answer": "{{eval:n}}",
+							"label": "Une seule épreuve",
+							"message": "Tu as compté les résultats d'une seule épreuve."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'urne donne ${{k}}$ numéros possibles. Pour chacun, la roue en donne ${{n}}$.",
+					"Il y a donc ${{eval:k}}\\times {{eval:n}}={{eval:k*n}}$ issues."
+				]
+			},
+			"hint": "Imagine un tableau : les résultats de la première épreuve en lignes, ceux de la seconde en colonnes. Combien a-t-il de cases ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les résultats d'une seule épreuve."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"e1": "4",
+				"n": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"e1": "4",
+				"n": "5"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 1,
+			"variables": {
+				"e1": "4",
+				"n": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les résultats d'une seule épreuve."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"n": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"n": "4"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : chaque résultat de la première épreuve peut aller avec tous ceux de la seconde."
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"n": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les résultats d'une seule épreuve."
+			}
+		}
+	]
+}
