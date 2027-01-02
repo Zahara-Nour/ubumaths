@@ -9,7 +9,7 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 validée le 2027-01-02 (16 objectifs). Étape 2 en cours : les deux paquets, groupe par groupe.
-- **Prochaine action** : paquets du groupe 3 proposés ; ensuite le groupe 4.
+- **Prochaine action** : paquets du groupe 4 (le dernier) proposés ; ensuite étape 3, écrire les 37 modèles.
 - **En attente de David** : la validation des paquets (validation 2), un groupe à la fois.
 - **Pièges** : `7bb95104` mélange les sections du pavé, du cylindre et de la boule, et sert aux séries : ne pas le découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace`.
@@ -116,7 +116,7 @@ sur une boule : les points de O2 et de O3a sont décrits par l'énoncé.
 
 Pas pris : `9018bbe4` (carte de cours), `c727b4b7` (vrai ou faux de cours) : ils restent dans leur série.
 
-**Couper une boule : proposé le 2027-01-02, à valider.** 9 modèles à créer.
+**Couper une boule : validé par David le 2027-01-02.** 9 modèles à créer.
 
 9. Reconnaître la section d'une boule par un plan
    - M'entraîner et me tester, à créer, mêmes quatre choix (un disque de même rayon que la boule, un disque plus petit, un seul point,
@@ -137,3 +137,27 @@ Pas pris : `9018bbe4` (carte de cours), `c727b4b7` (vrai ou faux de cours) : ils
       on connaît l'ouverture (piège : carrés soustraits).
 
 Pas pris : `2db8bbd2` (carte de cours), `1ab02b1e` (vrai ou faux de cours) : ils restent dans leur série.
+
+**Calculer le volume d'une boule : proposé le 2027-01-02, à valider.** 9 modèles à créer.
+
+13. Calculer le volume d'une boule
+    - M'entraîner : `bc10dc8d`, `87f79961`, O13a, O13b.
+    - Me tester, à créer : O13a, rayon donné, valeur exacte (pièges : 4/3 oublié, rayon au carré) ; O13b, diamètre donné, arrondi à
+      l'unité (piège : le diamètre au cube).
+14. Calculer le volume d'une demi-boule ou d'un solide qui en contient une
+    - M'entraîner : `bc10dc8d`, `87f79961`, O14a, O14b.
+    - Me tester, à créer, arrondi à l'unité : O14a, demi-boule seule (piège : la boule entière) ; O14b, cylindre ou cône surmonté d'une
+      demi-boule (pièges : la boule entière, un des deux solides oublié).
+15. Calculer un volume de boule en litres
+    - M'entraîner : `bc10dc8d`, `936f5f36`, O15a, O15b.
+    - Me tester, à créer : O15a, longueur en centimètres ; O15b, longueur en mètres (piège : 1 m³ = 1 000 L).
+16. Résoudre un problème avec le volume d'une boule
+    - M'entraîner : `85da741b` (boules de glace), `3a22f8b7` (l'eau monte), `87f79961`, O16a, O16b, O16c.
+    - Me tester, à créer, une seule réponse, la dernière : O16a, nombre de billes fabriquées avec un bloc de métal fondu (piège :
+      arrondir au-dessus) ; O16b, masse d'une boule dont on connaît la masse d'un cm³ ; O16c, volume laissé libre par plusieurs balles
+      dans un tube (piège : compter une seule balle).
+
+Pas pris : `338d8581` (carte de cours), `39b74e3b` (cours : la formule) : ils restent dans leur série.
+`87f79961` et `bc10dc8d` mélangent boule, demi-boule et litres, et servent aux séries : pas découpés.
+
+Total des quatre groupes : 37 modèles à créer.
