@@ -1,0 +1,294 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Calculer la probabilité de « A ou B » : cas 1",
+	"description": "Les probabilités de A, de B et de « A et B » sont données.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(A)={{eval:(a)/100;d}}$\n- $P(B)={{eval:(b)/100;d}}$\n- $P(A\\cap B)={{eval:(c)/100;d}}$\n\n$P(A\\cup B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..65"
+				},
+				{
+					"name": "b",
+					"expression": "20..65"
+				},
+				{
+					"name": "c",
+					"expression": "5..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a-3",
+				"c < b-3",
+				"u < 96",
+				"a != b",
+				"(u) - (a+b) != 0",
+				"(u) - (a+b+c) != 0",
+				"(u) - (a+b-2*c) != 0",
+				"(a+b) - (a+b+c) != 0",
+				"(a+b) - (a+b-2*c) != 0",
+				"(a+b+c) - (a+b-2*c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(u)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/100}}",
+							"label": "Issues communes comptées deux fois",
+							"message": "Les issues communes à A et à B sont comptées deux fois : il faut les retirer une fois."
+						},
+						{
+							"answer": "{{eval:(a+b+c)/100}}",
+							"label": "« A et B » ajoutée",
+							"message": "Tu as ajouté la probabilité de « A et B » : elle est déjà comptée deux fois, il faut la retirer."
+						},
+						{
+							"answer": "{{eval:(a+b-2*c)/100}}",
+							"label": "« A et B » retirée deux fois",
+							"message": "Tu as retiré « A et B » deux fois : ces issues réalisent « A ou B », on ne les retire qu'une fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
+					"$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.",
+					"$P(A\\cup B)={{eval:(a)/100;d}}+{{eval:(b)/100;d}}-{{eval:(c)/100;d}}={{eval:(u)/100;d}}$."
+				]
+			},
+			"hint": "Les issues communes à $A$ et à $B$ sont comptées dans $P(A)$ et aussi dans $P(B)$. Que faut-il en faire ?"
+		},
+		{
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(A)=\\dfrac{ {{eval:a}} }{ {{eval:n}} }$\n- $P(B)=\\dfrac{ {{eval:b}} }{ {{eval:n}} }$\n- $P(A\\cap B)=\\dfrac{ {{eval:c}} }{ {{eval:n}} }$\n\nRéponds par une fraction ou par un nombre décimal.\n\n$P(A\\cup B)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..20"
+				},
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "b",
+					"expression": "2..12"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c < a",
+				"c < b",
+				"u < n",
+				"a != b",
+				"(u) - (a+b) != 0",
+				"(u) - (a+b+c) != 0",
+				"(u) - (a+b-2*c) != 0",
+				"(a+b) - (a+b+c) != 0",
+				"(a+b) - (a+b-2*c) != 0",
+				"(a+b+c) - (a+b-2*c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/n}}",
+							"label": "Issues communes comptées deux fois",
+							"message": "Les issues communes à A et à B sont comptées deux fois : il faut les retirer une fois."
+						},
+						{
+							"answer": "{{eval:(a+b+c)/n}}",
+							"label": "« A et B » ajoutée",
+							"message": "Tu as ajouté la probabilité de « A et B » : elle est déjà comptée deux fois, il faut la retirer."
+						},
+						{
+							"answer": "{{eval:(a+b-2*c)/n}}",
+							"label": "« A et B » retirée deux fois",
+							"message": "Tu as retiré « A et B » deux fois : ces issues réalisent « A ou B », on ne les retire qu'une fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
+					"$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.",
+					"$P(A\\cup B)=\\dfrac{ {{a}}+{{b}}-{{c}} }{ {{eval:n}} }$.",
+					"$P(A\\cup B)=\\dfrac{ {{eval:u}} }{ {{eval:n}} }{{if:gcd(u,n)>1|={{eval:(u)/(n)}}|}}$."
+				]
+			},
+			"hint": "Les issues communes à $A$ et à $B$ sont comptées dans $P(A)$ et aussi dans $P(B)$. Que faut-il en faire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{71}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["0{,}71"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Issues communes comptées deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{83}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues communes à A et à B sont comptées deux fois : il faut les retirer une fois."
+			}
+		},
+		{
+			"description": "« A et B » ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{19}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la probabilité de « A et B » : elle est déjà comptée deux fois, il faut la retirer."
+			}
+		},
+		{
+			"description": "« A et B » retirée deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "38",
+				"c": "12",
+				"u": "71"
+			},
+			"answers": ["\\frac{59}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré « A et B » deux fois : ces issues réalisent « A ou B », on ne les retire qu'une fois."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "5",
+				"c": "2",
+				"u": "10"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Issues communes comptées deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "5",
+				"c": "2",
+				"u": "10"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues communes à A et à B sont comptées deux fois : il faut les retirer une fois."
+			}
+		},
+		{
+			"description": "« A et B » ajoutée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "5",
+				"c": "2",
+				"u": "10"
+			},
+			"answers": ["\\frac{14}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la probabilité de « A et B » : elle est déjà comptée deux fois, il faut la retirer."
+			}
+		},
+		{
+			"description": "« A et B » retirée deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"a": "7",
+				"b": "5",
+				"c": "2",
+				"u": "10"
+			},
+			"answers": ["\\frac{8}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré « A et B » deux fois : ces issues réalisent « A ou B », on ne les retire qu'une fois."
+			}
+		}
+	]
+}

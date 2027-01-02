@@ -188,6 +188,9 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Solutions d'une inéquation en vert sur l'axe (`sur [… ; …]`) : faire dépasser l'intervalle de la fenêtre, sinon un point plein au bord
   laisse croire que les solutions s'y arrêtent. Nombre calculé par `eval` dans un énoncé à décimaux : `;d`, sinon il sort en fraction.
 - Briques Python du lot : un nom de fichier propre au lot (pas `commun.py`), sinon l'import d'un autre lot prend le mauvais module.
+- Droite graduée au pas de 0,05 ou 0,01 : sans `labels:`, ses nombres s'affichent en fractions (17/5), specs vertes ; écrire les étiquettes.
+  Point à placer : `essai-du-lot.ts` ne joue pas ce geste ; `docs/wip/questions/objectifs-6e-nombres-decimaux/placer.ts` le joue.
+- Problème à prénoms ou à lieux : tirer aussi les noms, sinon la bonne réponse est toujours la même personne.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une

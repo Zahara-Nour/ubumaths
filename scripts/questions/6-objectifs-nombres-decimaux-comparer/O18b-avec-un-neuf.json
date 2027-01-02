@@ -1,0 +1,407 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > encadrement",
+		"point": "6-113"
+	},
+	"title": "Encadrer un nombre décimal au rang demandé : cas 2",
+	"description": "Avec un 9 au rang demandé.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off",
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Encadre ${{eval:u+9/10+c/100;d}}$ au dixième près.\n\n$$?<{{eval:u+9/10+c/100;d}}<?$$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..28"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(u+9/10) - (u+8/10) != 0",
+				"(u+9/10) - (u) != 0",
+				"(u+8/10) - (u) != 0",
+				"(u+1) - (u+1/10) != 0",
+				"(u+1) - (u+1+c/100) != 0",
+				"(u+1/10) - (u+1+c/100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+9/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+8/10;d}}",
+							"label": "Un enlevé",
+							"message": "Tu as enlevé un au rang demandé, mais il suffit de couper le nombre à ce rang."
+						},
+						{
+							"answer": "{{eval:u;d}}",
+							"label": "Mauvais rang",
+							"message": "Ce n'est pas le rang demandé : relis la consigne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:u+1;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+1/10;d}}",
+							"label": "Retenue oubliée",
+							"message": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+						},
+						{
+							"answer": "{{eval:u+1+c/100;d}}",
+							"label": "Un ajouté sans couper",
+							"message": "Coupe d'abord le nombre au rang demandé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On coupe au rang demandé : ${{eval:u+9/10;d}}$.",
+					"On ajoute $1$ dixième. Comme il y en a déjà $9$, on passe au rang de gauche : ${{eval:u+1;d}}$."
+				]
+			},
+			"hint": "Coupe le nombre au rang demandé, puis ajoute un à ce rang."
+		},
+		{
+			"statement": "Encadre ${{eval:u+a/10+9/100+c/1000;d}}$ au centième près.\n\n$$?<{{eval:u+a/10+9/100+c/1000;d}}<?$$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..28"
+				},
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(u+a/10+9/100) - (u+a/10+8/100) != 0",
+				"(u+a/10+9/100) - (u+a/10) != 0",
+				"(u+a/10+8/100) - (u+a/10) != 0",
+				"(u+(a+1)/10) - (u+a/10+1/100) != 0",
+				"(u+(a+1)/10) - (u+(a+1)/10+c/1000) != 0",
+				"(u+a/10+1/100) - (u+(a+1)/10+c/1000) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+a/10+9/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+a/10+8/100;d}}",
+							"label": "Un enlevé",
+							"message": "Tu as enlevé un au rang demandé, mais il suffit de couper le nombre à ce rang."
+						},
+						{
+							"answer": "{{eval:u+a/10;d}}",
+							"label": "Mauvais rang",
+							"message": "Ce n'est pas le rang demandé : relis la consigne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:u+(a+1)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+a/10+1/100;d}}",
+							"label": "Retenue oubliée",
+							"message": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+						},
+						{
+							"answer": "{{eval:u+(a+1)/10+c/1000;d}}",
+							"label": "Un ajouté sans couper",
+							"message": "Coupe d'abord le nombre au rang demandé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On coupe au rang demandé : ${{eval:u+a/10+9/100;d}}$.",
+					"On ajoute $1$ centième. Comme il y en a déjà $9$, on passe au rang de gauche : ${{eval:u+(a+1)/10;d}}$."
+				]
+			},
+			"hint": "Coupe le nombre au rang demandé, puis ajoute un à ce rang."
+		},
+		{
+			"statement": "Encadre ${{eval:10*t+9+c/10;d}}$ à l'unité près.\n\n$$?<{{eval:10*t+9+c/10;d}}<?$$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..18"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(10*t+9) - (10*t+8) != 0",
+				"(10*t+9) - (10*t) != 0",
+				"(10*t+8) - (10*t) != 0",
+				"(10*t+10) - (10*t) != 0",
+				"(10*t+10) - (10*t+10+c/10) != 0",
+				"(10*t) - (10*t+10+c/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*t+9;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*t+8;d}}",
+							"label": "Un enlevé",
+							"message": "Tu as enlevé un au rang demandé, mais il suffit de couper le nombre à ce rang."
+						},
+						{
+							"answer": "{{eval:10*t;d}}",
+							"label": "Encadré à la dizaine",
+							"message": "Ce n'est pas le rang demandé : relis la consigne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:10*t+10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*t;d}}",
+							"label": "Retenue oubliée",
+							"message": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+						},
+						{
+							"answer": "{{eval:10*t+10+c/10;d}}",
+							"label": "Un ajouté sans couper",
+							"message": "Coupe d'abord le nombre au rang demandé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On coupe au rang demandé : ${{eval:10*t+9}}$.",
+					"On ajoute $1$ unité. Comme il y en a déjà $9$, on passe au rang de gauche : ${{eval:10*t+10}}$."
+				]
+			},
+			"hint": "Coupe le nombre au rang demandé, puis ajoute un à ce rang."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"c": "7"
+			},
+			"answers": ["5.9", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un enlevé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"c": "7"
+			},
+			"answers": ["5.8", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé un au rang demandé, mais il suffit de couper le nombre à ce rang."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"c": "7"
+			},
+			"answers": ["5", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"c": "7"
+			},
+			"answers": ["5.9", "5.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+			}
+		},
+		{
+			"description": "Un ajouté sans couper",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"c": "7"
+			},
+			"answers": ["5.9", "6.07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Coupe d'abord le nombre au rang demandé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"a": "3",
+				"c": "7"
+			},
+			"answers": ["5.39", "5.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un enlevé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"a": "3",
+				"c": "7"
+			},
+			"answers": ["5.38", "5.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé un au rang demandé, mais il suffit de couper le nombre à ce rang."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"a": "3",
+				"c": "7"
+			},
+			"answers": ["5.3", "5.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"a": "3",
+				"c": "7"
+			},
+			"answers": ["5.39", "5.31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+			}
+		},
+		{
+			"description": "Un ajouté sans couper",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"a": "3",
+				"c": "7"
+			},
+			"answers": ["5.39", "5.407"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Coupe d'abord le nombre au rang demandé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"c": "6"
+			},
+			"answers": ["39", "40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un enlevé",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"c": "6"
+			},
+			"answers": ["38", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé un au rang demandé, mais il suffit de couper le nombre à ce rang."
+			}
+		},
+		{
+			"description": "Encadré à la dizaine",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"c": "6"
+			},
+			"answers": ["30", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le rang demandé : relis la consigne."
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"c": "6"
+			},
+			"answers": ["39", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après neuf, on passe à dix : il faut ajouter un au rang de gauche."
+			}
+		},
+		{
+			"description": "Un ajouté sans couper",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"c": "6"
+			},
+			"answers": ["39", "40.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Coupe d'abord le nombre au rang demandé."
+			}
+		}
+	]
+}

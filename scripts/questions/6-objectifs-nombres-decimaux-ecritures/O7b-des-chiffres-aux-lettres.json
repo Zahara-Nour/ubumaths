@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > écritures",
+		"point": "6-103"
+	},
+	"title": "Grands nombres en chiffres et en lettres : cas 2",
+	"description": "Des chiffres aux lettres, choisir la bonne écriture.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true,
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le nombre ${{G}}\\,0{{M}}\\,000\\,0{{U}}$ se lit :\n\n```choix\n- {{if:G==2|deux|{{if:G==3|trois|{{if:G==4|quatre|{{if:G==5|cinq|{{if:G==6|six|{{if:G==7|sept|{{if:G==8|huit|neuf}}}}}}}}}}}}}} milliards {{if:M==12|douze|{{if:M==25|vingt-cinq|{{if:M==34|trente-quatre|{{if:M==46|quarante-six|{{if:M==58|cinquante-huit|soixante-trois}}}}}}}}}} millions {{if:U==12|douze|{{if:U==25|vingt-cinq|{{if:U==34|trente-quatre|{{if:U==46|quarante-six|{{if:U==58|cinquante-huit|soixante-trois}}}}}}}}}}\n- {{if:G==2|deux|{{if:G==3|trois|{{if:G==4|quatre|{{if:G==5|cinq|{{if:G==6|six|{{if:G==7|sept|{{if:G==8|huit|neuf}}}}}}}}}}}}}} millions {{if:M==12|douze|{{if:M==25|vingt-cinq|{{if:M==34|trente-quatre|{{if:M==46|quarante-six|{{if:M==58|cinquante-huit|soixante-trois}}}}}}}}}}-mille-{{if:U==12|douze|{{if:U==25|vingt-cinq|{{if:U==34|trente-quatre|{{if:U==46|quarante-six|{{if:U==58|cinquante-huit|soixante-trois}}}}}}}}}}\n- {{if:G==2|deux|{{if:G==3|trois|{{if:G==4|quatre|{{if:G==5|cinq|{{if:G==6|six|{{if:G==7|sept|{{if:G==8|huit|neuf}}}}}}}}}}}}}} milliards {{if:M==12|douze|{{if:M==25|vingt-cinq|{{if:M==34|trente-quatre|{{if:M==46|quarante-six|{{if:M==58|cinquante-huit|soixante-trois}}}}}}}}}}-mille-{{if:U==12|douze|{{if:U==25|vingt-cinq|{{if:U==34|trente-quatre|{{if:U==46|quarante-six|{{if:U==58|cinquante-huit|soixante-trois}}}}}}}}}}\n- {{if:G==2|deux|{{if:G==3|trois|{{if:G==4|quatre|{{if:G==5|cinq|{{if:G==6|six|{{if:G==7|sept|{{if:G==8|huit|neuf}}}}}}}}}}}}}} milliards {{if:M==12|cent-vingt|{{if:M==25|deux-cent-cinquante|{{if:M==34|trois-cent-quarante|{{if:M==46|quatre-cent-soixante|{{if:M==58|cinq-cent-quatre-vingts|six-cent-trente}}}}}}}}}} millions {{if:U==12|douze|{{if:U==25|vingt-cinq|{{if:U==34|trente-quatre|{{if:U==46|quarante-six|{{if:U==58|cinquante-huit|soixante-trois}}}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "G",
+					"expression": "2..9"
+				},
+				{
+					"name": "M",
+					"expression": "12|25|34|46|58|63"
+				},
+				{
+					"name": "U",
+					"expression": "12|25|34|46|58|63"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Classe vide oubliée",
+							"message": "Tu as décalé les classes : de droite à gauche, unités, mille, millions, milliards."
+						},
+						{
+							"answer": "2",
+							"label": "Millions et mille confondus",
+							"message": "Tu as décalé les classes : de droite à gauche, unités, mille, millions, milliards."
+						},
+						{
+							"answer": "3",
+							"label": "Zéro mal lu",
+							"message": "Tu as lu un zéro au mauvais endroit : il est devant ces deux chiffres, pas derrière."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans l'ordre des classes : ${{G}}$ milliards, ${{M}}$ millions, aucun millier, ${{U}}$ unités.",
+					"On lit : {{if:G==2|deux|{{if:G==3|trois|{{if:G==4|quatre|{{if:G==5|cinq|{{if:G==6|six|{{if:G==7|sept|{{if:G==8|huit|neuf}}}}}}}}}}}}}} milliards {{if:M==12|douze|{{if:M==25|vingt-cinq|{{if:M==34|trente-quatre|{{if:M==46|quarante-six|{{if:M==58|cinquante-huit|soixante-trois}}}}}}}}}} millions {{if:U==12|douze|{{if:U==25|vingt-cinq|{{if:U==34|trente-quatre|{{if:U==46|quarante-six|{{if:U==58|cinquante-huit|soixante-trois}}}}}}}}}}."
+				]
+			},
+			"hint": "Coupe le nombre en groupes de trois chiffres depuis la droite et nomme chaque groupe."
+		},
+		{
+			"statement": "Le nombre ${{M}}\\,0{{K}}\\,{{c}}00$ se lit :\n\n```choix\n- {{if:M==2|deux|{{if:M==3|trois|{{if:M==4|quatre|{{if:M==5|cinq|{{if:M==6|six|{{if:M==7|sept|{{if:M==8|huit|neuf}}}}}}}}}}}}}} millions {{if:K==12|douze|{{if:K==25|vingt-cinq|{{if:K==34|trente-quatre|{{if:K==46|quarante-six|{{if:K==58|cinquante-huit|soixante-trois}}}}}}}}}}-mille-{{if:c==2|deux|{{if:c==3|trois|{{if:c==4|quatre|{{if:c==5|cinq|{{if:c==6|six|{{if:c==7|sept|{{if:c==8|huit|neuf}}}}}}}}}}}}}}-cents\n- {{if:M==2|deux|{{if:M==3|trois|{{if:M==4|quatre|{{if:M==5|cinq|{{if:M==6|six|{{if:M==7|sept|{{if:M==8|huit|neuf}}}}}}}}}}}}}} milliards {{if:K==12|douze|{{if:K==25|vingt-cinq|{{if:K==34|trente-quatre|{{if:K==46|quarante-six|{{if:K==58|cinquante-huit|soixante-trois}}}}}}}}}} millions {{if:c==2|deux|{{if:c==3|trois|{{if:c==4|quatre|{{if:c==5|cinq|{{if:c==6|six|{{if:c==7|sept|{{if:c==8|huit|neuf}}}}}}}}}}}}}}-cents\n- {{if:M==2|deux|{{if:M==3|trois|{{if:M==4|quatre|{{if:M==5|cinq|{{if:M==6|six|{{if:M==7|sept|{{if:M==8|huit|neuf}}}}}}}}}}}}}} millions {{if:K==12|cent-vingt|{{if:K==25|deux-cent-cinquante|{{if:K==34|trois-cent-quarante|{{if:K==46|quatre-cent-soixante|{{if:K==58|cinq-cent-quatre-vingt|six-cent-trente}}}}}}}}}}-mille-{{if:c==2|deux|{{if:c==3|trois|{{if:c==4|quatre|{{if:c==5|cinq|{{if:c==6|six|{{if:c==7|sept|{{if:c==8|huit|neuf}}}}}}}}}}}}}}-cents\n- {{if:M==2|deux|{{if:M==3|trois|{{if:M==4|quatre|{{if:M==5|cinq|{{if:M==6|six|{{if:M==7|sept|{{if:M==8|huit|neuf}}}}}}}}}}}}}} millions {{if:K==12|douze|{{if:K==25|vingt-cinq|{{if:K==34|trente-quatre|{{if:K==46|quarante-six|{{if:K==58|cinquante-huit|soixante-trois}}}}}}}}}}-mille-{{if:c==2|deux|{{if:c==3|trois|{{if:c==4|quatre|{{if:c==5|cinq|{{if:c==6|six|{{if:c==7|sept|{{if:c==8|huit|neuf}}}}}}}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "M",
+					"expression": "2..9"
+				},
+				{
+					"name": "K",
+					"expression": "12|25|34|46|58|63"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Classes décalées",
+							"message": "Tu as décalé les classes : de droite à gauche, unités, mille, millions, milliards."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro mal lu",
+							"message": "Tu as lu un zéro au mauvais endroit : il est devant ces deux chiffres, pas derrière."
+						},
+						{
+							"answer": "3",
+							"label": "Centaines lues comme des unités",
+							"message": "Le premier chiffre de la classe des unités compte des centaines."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans l'ordre des classes : ${{M}}$ millions, ${{K}}$ mille, ${{c}}00$ unités.",
+					"On lit : {{if:M==2|deux|{{if:M==3|trois|{{if:M==4|quatre|{{if:M==5|cinq|{{if:M==6|six|{{if:M==7|sept|{{if:M==8|huit|neuf}}}}}}}}}}}}}} millions {{if:K==12|douze|{{if:K==25|vingt-cinq|{{if:K==34|trente-quatre|{{if:K==46|quarante-six|{{if:K==58|cinquante-huit|soixante-trois}}}}}}}}}}-mille-{{if:c==2|deux|{{if:c==3|trois|{{if:c==4|quatre|{{if:c==5|cinq|{{if:c==6|six|{{if:c==7|sept|{{if:c==8|huit|neuf}}}}}}}}}}}}}}-cents."
+				]
+			},
+			"hint": "Coupe le nombre en groupes de trois chiffres depuis la droite et nomme chaque groupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"G": "4",
+				"M": "25",
+				"U": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Classe vide oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"G": "4",
+				"M": "25",
+				"U": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décalé les classes : de droite à gauche, unités, mille, millions, milliards."
+			}
+		},
+		{
+			"description": "Millions et mille confondus",
+			"variationIndex": 0,
+			"variables": {
+				"G": "4",
+				"M": "25",
+				"U": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décalé les classes : de droite à gauche, unités, mille, millions, milliards."
+			}
+		},
+		{
+			"description": "Zéro mal lu",
+			"variationIndex": 0,
+			"variables": {
+				"G": "4",
+				"M": "25",
+				"U": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un zéro au mauvais endroit : il est devant ces deux chiffres, pas derrière."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"M": "7",
+				"K": "46",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Classes décalées",
+			"variationIndex": 1,
+			"variables": {
+				"M": "7",
+				"K": "46",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décalé les classes : de droite à gauche, unités, mille, millions, milliards."
+			}
+		},
+		{
+			"description": "Zéro mal lu",
+			"variationIndex": 1,
+			"variables": {
+				"M": "7",
+				"K": "46",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un zéro au mauvais endroit : il est devant ces deux chiffres, pas derrière."
+			}
+		},
+		{
+			"description": "Centaines lues comme des unités",
+			"variationIndex": 1,
+			"variables": {
+				"M": "7",
+				"K": "46",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier chiffre de la classe des unités compte des centaines."
+			}
+		}
+	]
+}
