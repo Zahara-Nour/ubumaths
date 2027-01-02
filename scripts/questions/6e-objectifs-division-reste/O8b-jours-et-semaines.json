@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Convertir une durée avec une division : cas 2",
+	"description": "Des heures en jours et heures, des jours en semaines et jours.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Convertis.",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "${{N}}$ heures, c'est $?$ jours et $?$ heures.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..22"
+				},
+				{
+					"name": "N",
+					"expression": "eval:24*q+r"
+				}
+			],
+			"conditions": [
+				"(q) - (floor(N/12)) != 0",
+				"(r) - (mod(N,12)) != 0",
+				"(r) - (24-r) != 0",
+				"(mod(N,12)) - (24-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(N/12)}}",
+							"label": "Mauvais diviseur",
+							"message": "Un jour compte $24$ heures, pas $12$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(N,12)}}",
+							"label": "Mauvais diviseur",
+							"message": "Un jour compte $24$ heures, pas $12$."
+						},
+						{
+							"answer": "{{eval:24-r}}",
+							"label": "Ce qui manque",
+							"message": "Tu as compté ce qui manque pour un jour de plus : on demande ce qui reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un jour compte $24$ heures : on divise ${{N}}$ par $24$.",
+					"${{N}}=(24\\times{{q}})+{{r}}$",
+					"Le quotient donne ${{q}}~\\text{jours}$ et le reste ${{r}}~\\text{heures}$."
+				]
+			},
+			"hint": "Combien de fois $24$ heures dans ${{N}}$ heures ?"
+		},
+		{
+			"statement": "${{N}}$ jours, c'est $?$ semaines et $?$ jours.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "6..30"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "N",
+					"expression": "eval:7*q+r"
+				}
+			],
+			"conditions": [
+				"(q) - (floor(N/10)) != 0",
+				"(r) - (mod(N,10)) != 0",
+				"(r) - (7-r) != 0",
+				"(mod(N,10)) - (7-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(N/10)}}",
+							"label": "Mauvais diviseur",
+							"message": "Une semaine compte $7$ jours, pas $10$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(N,10)}}",
+							"label": "Mauvais diviseur",
+							"message": "Une semaine compte $7$ jours, pas $10$."
+						},
+						{
+							"answer": "{{eval:7-r}}",
+							"label": "Ce qui manque",
+							"message": "Tu as compté ce qui manque pour une semaine de plus : on demande ce qui reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une semaine compte $7$ jours : on divise ${{N}}$ par $7$.",
+					"${{N}}=(7\\times{{q}})+{{r}}$",
+					"Le quotient donne ${{q}}~\\text{semaines}$ et le reste ${{r}}~\\text{jours}$."
+				]
+			},
+			"hint": "Combien de fois $7$ jours dans ${{N}}$ jours ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"r": "17",
+				"N": "89"
+			},
+			"answers": ["3", "17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais diviseur",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"r": "17",
+				"N": "89"
+			},
+			"answers": ["7", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un jour compte $24$ heures, pas $12$."
+			}
+		},
+		{
+			"description": "Mauvais diviseur",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"r": "17",
+				"N": "89"
+			},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un jour compte $24$ heures, pas $12$."
+			}
+		},
+		{
+			"description": "Ce qui manque",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"r": "17",
+				"N": "89"
+			},
+			"answers": ["3", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté ce qui manque pour un jour de plus : on demande ce qui reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "24",
+				"r": "2",
+				"N": "170"
+			},
+			"answers": ["24", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais diviseur",
+			"variationIndex": 1,
+			"variables": {
+				"q": "24",
+				"r": "2",
+				"N": "170"
+			},
+			"answers": ["17", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une semaine compte $7$ jours, pas $10$."
+			}
+		},
+		{
+			"description": "Mauvais diviseur",
+			"variationIndex": 1,
+			"variables": {
+				"q": "24",
+				"r": "2",
+				"N": "170"
+			},
+			"answers": ["24", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une semaine compte $7$ jours, pas $10$."
+			}
+		},
+		{
+			"description": "Ce qui manque",
+			"variationIndex": 1,
+			"variables": {
+				"q": "24",
+				"r": "2",
+				"N": "170"
+			},
+			"answers": ["24", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté ce qui manque pour une semaine de plus : on demande ce qui reste."
+			}
+		}
+	]
+}

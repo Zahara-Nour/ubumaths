@@ -1,0 +1,173 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Calculer un nombre de parts ou une quantité achetée : cas 1",
+	"description": "Une quantité achetée à partir du prix payé.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un tissu coûte ${{p}}~\\unit{€}$ le mètre. Léo en achète pour ${{eval:p*Q/10;d2}}~\\unit{€}$.\n\nIl achète $?~\\unit{m}$ de tissu.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "Q",
+					"expression": "12..68!m(10)"
+				}
+			],
+			"conditions": ["mod(p*Q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Q/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{Q}}",
+							"label": "Virgule oubliée",
+							"message": "Tu as oublié la virgule : multiplie ton résultat par ${{p}}$ pour vérifier."
+						},
+						{
+							"answer": "{{eval:p*p*Q/10;d}}",
+							"label": "Multiplication",
+							"message": "Tu as multiplié : on cherche combien de fois ${{p}}$ euros tiennent dans le prix payé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche combien de fois ${{p}}$ euros tiennent dans ${{eval:p*Q/10;d2}}$ euros : on divise.",
+					"${{eval:p*Q/10;d2}}\\div{{p}}={{eval:Q/10;d}}$",
+					"Il achète ${{eval:Q/10;d}}~\\unit{m}$ de tissu."
+				]
+			},
+			"hint": "Combien de fois le prix d'un mètre tient-il dans le prix payé ?"
+		},
+		{
+			"statement": "Un fromage coûte ${{p}}~\\unit{€}$ le kilogramme. Inès en achète pour ${{eval:p*Q/10;d2}}~\\unit{€}$.\n\nElle achète $?~\\unit{kg}$ de fromage.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "Q",
+					"expression": "12..68!m(10)"
+				}
+			],
+			"conditions": ["mod(p*Q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Q/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{Q}}",
+							"label": "Virgule oubliée",
+							"message": "Tu as oublié la virgule : multiplie ton résultat par ${{p}}$ pour vérifier."
+						},
+						{
+							"answer": "{{eval:p*p*Q/10;d}}",
+							"label": "Multiplication",
+							"message": "Tu as multiplié : on cherche combien de fois ${{p}}$ euros tiennent dans le prix payé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche combien de fois ${{p}}$ euros tiennent dans ${{eval:p*Q/10;d2}}$ euros : on divise.",
+					"${{eval:p*Q/10;d2}}\\div{{p}}={{eval:Q/10;d}}$",
+					"Elle achète ${{eval:Q/10;d}}~\\unit{kg}$ de fromage."
+				]
+			},
+			"hint": "Combien de fois le prix d'un kilogramme tient-il dans le prix payé ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "9",
+				"Q": "48"
+			},
+			"answers": ["4.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "9",
+				"Q": "48"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule : multiplie ton résultat par $9$ pour vérifier."
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"p": "9",
+				"Q": "48"
+			},
+			"answers": ["388.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : on cherche combien de fois $9$ euros tiennent dans le prix payé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"Q": "48"
+			},
+			"answers": ["4.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"Q": "48"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule : multiplie ton résultat par $9$ pour vérifier."
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"Q": "48"
+			},
+			"answers": ["388.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : on cherche combien de fois $9$ euros tiennent dans le prix payé."
+			}
+		}
+	]
+}

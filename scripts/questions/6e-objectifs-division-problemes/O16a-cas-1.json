@@ -1,0 +1,301 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Choisir la division qui convient à la situation : cas 1",
+	"description": "Ce qui reste ne se partage pas.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "${{S}}$ élèves forment des équipes de ${{n}}$.\n\nPour trouver le nombre d'équipes complètes, on choisit :\n\n```choix\n- la division euclidienne, car ce qui reste ne se partage pas\n- la division décimale, car ce qui reste se partage encore\n- la division euclidienne, car la division décimale ne s'arrête pas\n- la division décimale, car on ne garde jamais de reste\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "S",
+					"expression": "21..79"
+				}
+			],
+			"conditions": ["mod(S,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décimale, reste partageable",
+							"message": "On ne coupe pas un élève en morceaux."
+						},
+						{
+							"answer": "2",
+							"label": "Euclidienne, mauvaise raison",
+							"message": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+						},
+						{
+							"answer": "3",
+							"label": "Décimale, mauvaise raison",
+							"message": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne coupe pas un élève : on garde un reste, avec la division euclidienne.",
+					"${{S}}=({{n}}\\times{{eval:floor(S/n)}})+{{eval:mod(S,n)}}$ : ${{eval:floor(S/n)}}$ équipes complètes."
+				]
+			},
+			"hint": "Imagine ce qui reste après la division : peut-on encore le couper en parts égales ?"
+		},
+		{
+			"statement": "On distribue ${{S}}$ cartes à ${{n}}$ joueurs, autant à chacun.\n\nPour trouver le nombre de cartes de chaque joueur, on choisit :\n\n```choix\n- la division euclidienne, car ce qui reste ne se partage pas\n- la division décimale, car ce qui reste se partage encore\n- la division euclidienne, car la division décimale ne s'arrête pas\n- la division décimale, car on ne garde jamais de reste\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "S",
+					"expression": "21..79"
+				}
+			],
+			"conditions": ["mod(S,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décimale, reste partageable",
+							"message": "On ne coupe pas une carte en morceaux."
+						},
+						{
+							"answer": "2",
+							"label": "Euclidienne, mauvaise raison",
+							"message": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+						},
+						{
+							"answer": "3",
+							"label": "Décimale, mauvaise raison",
+							"message": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne coupe pas une carte : on garde un reste, avec la division euclidienne.",
+					"${{S}}=({{n}}\\times{{eval:floor(S/n)}})+{{eval:mod(S,n)}}$ : chaque joueur reçoit ${{eval:floor(S/n)}}$ cartes."
+				]
+			},
+			"hint": "Imagine ce qui reste après la division : peut-on encore le couper en parts égales ?"
+		},
+		{
+			"statement": "${{S}}$ livres sont rangés dans des cartons de ${{n}}$ livres.\n\nPour trouver le nombre de cartons pleins, on choisit :\n\n```choix\n- la division euclidienne, car ce qui reste ne se partage pas\n- la division décimale, car ce qui reste se partage encore\n- la division euclidienne, car la division décimale ne s'arrête pas\n- la division décimale, car on ne garde jamais de reste\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "S",
+					"expression": "21..79"
+				}
+			],
+			"conditions": ["mod(S,n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décimale, reste partageable",
+							"message": "On ne coupe pas un livre en morceaux."
+						},
+						{
+							"answer": "2",
+							"label": "Euclidienne, mauvaise raison",
+							"message": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+						},
+						{
+							"answer": "3",
+							"label": "Décimale, mauvaise raison",
+							"message": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne coupe pas un livre : on garde un reste, avec la division euclidienne.",
+					"${{S}}=({{n}}\\times{{eval:floor(S/n)}})+{{eval:mod(S,n)}}$ : ${{eval:floor(S/n)}}$ cartons pleins."
+				]
+			},
+			"hint": "Imagine ce qui reste après la division : peut-on encore le couper en parts égales ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimale, reste partageable",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne coupe pas un élève en morceaux."
+			}
+		},
+		{
+			"description": "Euclidienne, mauvaise raison",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+			}
+		},
+		{
+			"description": "Décimale, mauvaise raison",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimale, reste partageable",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne coupe pas une carte en morceaux."
+			}
+		},
+		{
+			"description": "Euclidienne, mauvaise raison",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+			}
+		},
+		{
+			"description": "Décimale, mauvaise raison",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimale, reste partageable",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne coupe pas un livre en morceaux."
+			}
+		},
+		{
+			"description": "Euclidienne, mauvaise raison",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici la division décimale s'arrête. Regarde plutôt si ce qui reste peut se partager."
+			}
+		},
+		{
+			"description": "Décimale, mauvaise raison",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"S": "73"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans certaines situations on garde un reste. Regarde plutôt si celui-ci peut se partager."
+			}
+		}
+	]
+}

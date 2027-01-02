@@ -1,0 +1,96 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Diviser un nombre entier et continuer après la virgule : cas 1",
+	"description": "Le dividende est plus grand que le diviseur.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pose et effectue la division. Continue après la virgule jusqu'à ce que le reste soit nul.\n\n```operation\ncalcul: {{N}} ÷ {{d}}\nquotient: décimal\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "N",
+					"expression": "21..99"
+				}
+			],
+			"conditions": ["mod(N,d) != 0"],
+			"correction": {
+				"steps": [
+					"Après le chiffre des unités, il reste ${{eval:mod(N,d)}}$. On place la virgule au quotient, on ajoute un zéro au dividende et on continue.",
+					"${{N}}\\div{{d}}={{eval:N/d;d}}$",
+					"On vérifie : ${{d}}\\times{{eval:N/d;d}}={{N}}$."
+				]
+			},
+			"hint": "Le reste n'est pas nul : combien de dixièmes cela fait-il ?",
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(N/d)}}",
+							"label": "Quotient entier",
+							"message": "Il reste quelque chose : place la virgule et continue."
+						},
+						{
+							"answer": "{{eval:floor(N/d)+mod(N,d)/10;d}}",
+							"label": "Reste écrit après la virgule",
+							"message": "Le reste n'est pas la partie décimale : change-le en dixièmes et continue."
+						}
+					]
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"N": "31"
+			},
+			"answers": ["3.875"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient entier",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"N": "31"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste quelque chose : place la virgule et continue."
+			}
+		},
+		{
+			"description": "Reste écrit après la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"N": "31"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste n'est pas la partie décimale : change-le en dixièmes et continue."
+			}
+		}
+	]
+}

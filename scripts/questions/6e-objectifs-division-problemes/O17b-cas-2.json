@@ -1,0 +1,250 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Calculer la valeur d'une part : cas 2",
+	"description": "Une conversion avant de partager.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On verse ${{eval:X/10;d}}~\\unit{L}$ de jus dans ${{n}}$ verres, autant dans chacun.\n\nUn verre contient $?~\\unit{cL}$ de jus.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "X",
+					"expression": "11..25"
+				}
+			],
+			"conditions": ["mod(X*1000,n) == 0", "mod(X,10) != 0", "mod(1000*X,n) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:X*100/10/n;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:X/10/n;d}}",
+							"label": "Pas de conversion",
+							"message": "Tu as gardé l'unité de l'énoncé : convertis avant de diviser."
+						},
+						{
+							"answer": "{{eval:X*100/100/n;d}}",
+							"label": "Conversion fausse",
+							"message": "Vérifie ta conversion : un litre vaut cent centilitres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit d'abord : ${{eval:X/10;d}}~\\unit{L}={{eval:X*10}}~\\unit{cL}$.",
+					"On partage en ${{n}}$ parts égales : ${{eval:X*10}}\\div{{n}}={{eval:X*100/10/n;d}}$.",
+					"Un verre contient ${{eval:X*100/10/n;d}}~\\unit{cL}$ de jus."
+				]
+			},
+			"hint": "Écris d'abord la quantité dans l'unité demandée."
+		},
+		{
+			"statement": "On coupe un ruban de ${{eval:X/10;d}}~\\unit{m}$ en ${{n}}$ morceaux de même longueur.\n\nUn morceau mesure $?$ centimètres.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "X",
+					"expression": "12..48"
+				}
+			],
+			"conditions": ["mod(X*1000,n) == 0", "mod(X,10) != 0", "mod(1000*X,n) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:X*100/10/n;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:X/10/n;d}}",
+							"label": "Pas de conversion",
+							"message": "Tu as gardé l'unité de l'énoncé : convertis avant de diviser."
+						},
+						{
+							"answer": "{{eval:X*100/100/n;d}}",
+							"label": "Conversion fausse",
+							"message": "Vérifie ta conversion : un mètre vaut cent centimètres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit d'abord : ${{eval:X/10;d}}~\\unit{m}={{eval:X*10}}~\\unit{cm}$.",
+					"On partage en ${{n}}$ parts égales : ${{eval:X*10}}\\div{{n}}={{eval:X*100/10/n;d}}$.",
+					"Un morceau mesure ${{eval:X*100/10/n;d}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Écris d'abord la quantité dans l'unité demandée."
+		},
+		{
+			"statement": "On partage ${{eval:X/10;d}}~\\unit{kg}$ de sucre dans ${{n}}$ bocaux, autant dans chacun.\n\nUn bocal contient $?~\\unit{g}$ de sucre.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "X",
+					"expression": "12..38"
+				}
+			],
+			"conditions": ["mod(X*10000,n) == 0", "mod(X,10) != 0", "mod(1000*X,n) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:X*1000/10/n;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:X/10/n;d}}",
+							"label": "Pas de conversion",
+							"message": "Tu as gardé l'unité de l'énoncé : convertis avant de diviser."
+						},
+						{
+							"answer": "{{eval:X*1000/100/n;d}}",
+							"label": "Conversion fausse",
+							"message": "Vérifie ta conversion : un kilogramme vaut mille grammes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit d'abord : ${{eval:X/10;d}}~\\unit{kg}={{eval:X*100}}~\\unit{g}$.",
+					"On partage en ${{n}}$ parts égales : ${{eval:X*100}}\\div{{n}}={{eval:X*1000/10/n;d}}$.",
+					"Un bocal contient ${{eval:X*1000/10/n;d}}~\\unit{g}$ de sucre."
+				]
+			},
+			"hint": "Écris d'abord la quantité dans l'unité demandée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"X": "24"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas de conversion",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"X": "24"
+			},
+			"answers": ["0.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé l'unité de l'énoncé : convertis avant de diviser."
+			}
+		},
+		{
+			"description": "Conversion fausse",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"X": "24"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta conversion : un litre vaut cent centilitres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"X": "17"
+			},
+			"answers": ["21.25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas de conversion",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"X": "17"
+			},
+			"answers": ["0.2125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé l'unité de l'énoncé : convertis avant de diviser."
+			}
+		},
+		{
+			"description": "Conversion fausse",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"X": "17"
+			},
+			"answers": ["2.125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta conversion : un mètre vaut cent centimètres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"X": "38"
+			},
+			"answers": ["475"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas de conversion",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"X": "38"
+			},
+			"answers": ["0.475"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé l'unité de l'énoncé : convertis avant de diviser."
+			}
+		},
+		{
+			"description": "Conversion fausse",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"X": "38"
+			},
+			"answers": ["47.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta conversion : un kilogramme vaut mille grammes."
+			}
+		}
+	]
+}

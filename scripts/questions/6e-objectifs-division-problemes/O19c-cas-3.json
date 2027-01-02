@@ -1,0 +1,145 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Arrondir le résultat d'un partage : cas 3",
+	"description": "Au-dessus, pour qu'il ne manque rien.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "${{d}}$ amis achètent un cadeau à ${{n}}~\\unit{€}$. Chacun donne la même somme.\n\nPour payer le cadeau, chacun doit donner au moins $?~\\unit{€}$ (au centime près).",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "n",
+					"expression": "20..95"
+				}
+			],
+			"conditions": [
+				"mod(1000*n,d) != 0",
+				"mod(floor(1000*n/d),10) < 5",
+				"mod(floor(100*n/d)+1,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(floor(100*n/d)+1)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(100*n/d)/100;d}}",
+							"label": "Il manque des centimes",
+							"message": "Avec cette somme, il manque quelques centimes : multiplie par ${{d}}$ pour le voir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\div{{d}}={{eval:floor(10000*n/d)/10000;d}}\\ldots$",
+					"En gardant seulement deux chiffres après la virgule, il manquerait des centimes : on ajoute un centime.",
+					"Chacun doit donner au moins ${{eval:(floor(100*n/d)+1)/100;d2}}~\\unit{€}$."
+				]
+			},
+			"hint": "Avec la somme que tu choisis, le cadeau est-il payé ?"
+		},
+		{
+			"statement": "Noé veut finir un livre de ${{n}}$ pages en ${{d}}$ jours. Il lit chaque jour le même nombre entier de pages.\n\nIl doit lire au moins $?$ pages par jour.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "n",
+					"expression": "80..250"
+				}
+			],
+			"conditions": [
+				"mod(1000*n,d) != 0",
+				"mod(floor(10*n/d),10) < 5",
+				"mod(floor(1*n/d)+1,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(floor(1*n/d)+1)/1;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(1*n/d)/1;d}}",
+							"label": "Livre pas fini",
+							"message": "À ce rythme, le livre n'est pas fini : multiplie par ${{d}}$ pour le voir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\div{{d}}={{eval:floor(100*n/d)/100;d}}\\ldots$",
+					"Avec seulement la partie entière, il resterait des pages à lire : on ajoute une page par jour.",
+					"Il doit lire au moins ${{eval:(floor(1*n/d)+1)/1;d}}$ pages par jour."
+				]
+			},
+			"hint": "Avec le nombre de pages que tu choisis, le livre est-il fini ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"n": "82"
+			},
+			"answers": ["27.34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il manque des centimes",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"n": "82"
+			},
+			"answers": ["27.33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette somme, il manque quelques centimes : multiplie par $3$ pour le voir."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"n": "85"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Livre pas fini",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"n": "85"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rythme, le livre n'est pas fini : multiplie par $7$ pour le voir."
+			}
+		}
+	]
+}

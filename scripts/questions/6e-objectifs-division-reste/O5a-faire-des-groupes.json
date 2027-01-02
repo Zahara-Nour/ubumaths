@@ -1,0 +1,448 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Trouver un nombre de parts et ce qui reste : cas 1",
+	"description": "Former des groupes de taille connue.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un fleuriste a ${{N}}$ roses. Il fait des bouquets de ${{d}}$ roses.\n\nIl peut faire $?$ bouquets complets et il lui reste $?$ roses.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "11..25!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "8..25"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [
+				"(q) - (r) != 0",
+				"(q) - (q+1) != 0",
+				"(q) - (d-r) != 0",
+				"(r) - (q+1) != 0",
+				"(r) - (d-r) != 0",
+				"(q+1) - (d-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Une part de trop",
+							"message": "Le dernier bouquet n'est pas complet : ne le compte pas."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Quotient et reste échangés",
+							"message": "Tu as échangé le quotient et le reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-r}}",
+							"label": "Ce qui manque au lieu du reste",
+							"message": "Tu as compté les roses qui manquent pour un bouquet de plus : on demande celles qui restent."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Quotient et reste échangés",
+							"message": "Tu as échangé le quotient et le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On fait la division euclidienne de ${{N}}$ par ${{d}}$.",
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$, et ${{r}}$ est plus petit que ${{d}}$.",
+					"Il peut faire ${{q}}$ bouquets complets et il lui reste ${{r}}$ roses."
+				]
+			},
+			"hint": "Combien de fois ${{d}}$ roses tiennent-elles dans ${{N}}$ roses ?"
+		},
+		{
+			"statement": "Une libraire range ${{N}}$ livres dans des cartons de ${{d}}$ livres.\n\nElle remplit $?$ cartons et il reste $?$ livres.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "12..35!m(10)"
+				},
+				{
+					"name": "q",
+					"expression": "6..20"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [
+				"(q) - (r) != 0",
+				"(q) - (q+1) != 0",
+				"(q) - (d-r) != 0",
+				"(r) - (q+1) != 0",
+				"(r) - (d-r) != 0",
+				"(q+1) - (d-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Une part de trop",
+							"message": "Le dernier carton n'est pas plein : ne le compte pas."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Quotient et reste échangés",
+							"message": "Tu as échangé le quotient et le reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-r}}",
+							"label": "Ce qui manque au lieu du reste",
+							"message": "Tu as compté les livres qui manquent pour un carton de plus : on demande ceux qui restent."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Quotient et reste échangés",
+							"message": "Tu as échangé le quotient et le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On fait la division euclidienne de ${{N}}$ par ${{d}}$.",
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$, et ${{r}}$ est plus petit que ${{d}}$.",
+					"Elle remplit ${{q}}$ cartons et il reste ${{r}}$ livres."
+				]
+			},
+			"hint": "Combien de fois ${{d}}$ livres tiennent-ils dans ${{N}}$ livres ?"
+		},
+		{
+			"statement": "On range ${{N}}$ photos dans un album. Chaque page reçoit ${{d}}$ photos.\n\nOn remplit $?$ pages et il reste $?$ photos.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6..9"
+				},
+				{
+					"name": "q",
+					"expression": "12..40"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [
+				"(q) - (r) != 0",
+				"(q) - (q+1) != 0",
+				"(q) - (d-r) != 0",
+				"(r) - (q+1) != 0",
+				"(r) - (d-r) != 0",
+				"(q+1) - (d-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Une part de trop",
+							"message": "La dernière page n'est pas pleine : ne la compte pas."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Quotient et reste échangés",
+							"message": "Tu as échangé le quotient et le reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-r}}",
+							"label": "Ce qui manque au lieu du reste",
+							"message": "Tu as compté les photos qui manquent pour une page de plus : on demande celles qui restent."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Quotient et reste échangés",
+							"message": "Tu as échangé le quotient et le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On fait la division euclidienne de ${{N}}$ par ${{d}}$.",
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$, et ${{r}}$ est plus petit que ${{d}}$.",
+					"On remplit ${{q}}$ pages et il reste ${{r}}$ photos."
+				]
+			},
+			"hint": "Combien de fois ${{d}}$ photos tiennent-elles dans ${{N}}$ photos ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "23",
+				"q": "10",
+				"r": "17",
+				"N": "247"
+			},
+			"answers": ["10", "17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une part de trop",
+			"variationIndex": 0,
+			"variables": {
+				"d": "23",
+				"q": "10",
+				"r": "17",
+				"N": "247"
+			},
+			"answers": ["11", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier bouquet n'est pas complet : ne le compte pas."
+			}
+		},
+		{
+			"description": "Quotient et reste échangés",
+			"variationIndex": 0,
+			"variables": {
+				"d": "23",
+				"q": "10",
+				"r": "17",
+				"N": "247"
+			},
+			"answers": ["17", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le quotient et le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque au lieu du reste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "23",
+				"q": "10",
+				"r": "17",
+				"N": "247"
+			},
+			"answers": ["10", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les roses qui manquent pour un bouquet de plus : on demande celles qui restent."
+			}
+		},
+		{
+			"description": "Quotient et reste échangés",
+			"variationIndex": 0,
+			"variables": {
+				"d": "23",
+				"q": "10",
+				"r": "17",
+				"N": "247"
+			},
+			"answers": ["10", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le quotient et le reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "14",
+				"q": "13",
+				"r": "6",
+				"N": "188"
+			},
+			"answers": ["13", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une part de trop",
+			"variationIndex": 1,
+			"variables": {
+				"d": "14",
+				"q": "13",
+				"r": "6",
+				"N": "188"
+			},
+			"answers": ["14", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier carton n'est pas plein : ne le compte pas."
+			}
+		},
+		{
+			"description": "Quotient et reste échangés",
+			"variationIndex": 1,
+			"variables": {
+				"d": "14",
+				"q": "13",
+				"r": "6",
+				"N": "188"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le quotient et le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque au lieu du reste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "14",
+				"q": "13",
+				"r": "6",
+				"N": "188"
+			},
+			"answers": ["13", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les livres qui manquent pour un carton de plus : on demande ceux qui restent."
+			}
+		},
+		{
+			"description": "Quotient et reste échangés",
+			"variationIndex": 1,
+			"variables": {
+				"d": "14",
+				"q": "13",
+				"r": "6",
+				"N": "188"
+			},
+			"answers": ["13", "13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le quotient et le reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "27",
+				"r": "4",
+				"N": "166"
+			},
+			"answers": ["27", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une part de trop",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "27",
+				"r": "4",
+				"N": "166"
+			},
+			"answers": ["28", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière page n'est pas pleine : ne la compte pas."
+			}
+		},
+		{
+			"description": "Quotient et reste échangés",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "27",
+				"r": "4",
+				"N": "166"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le quotient et le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque au lieu du reste",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "27",
+				"r": "4",
+				"N": "166"
+			},
+			"answers": ["27", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les photos qui manquent pour une page de plus : on demande celles qui restent."
+			}
+		},
+		{
+			"description": "Quotient et reste échangés",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "27",
+				"r": "4",
+				"N": "166"
+			},
+			"answers": ["27", "27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le quotient et le reste."
+			}
+		}
+	]
+}

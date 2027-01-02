@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-123"
+	},
+	"title": "Retrouver le nombre de départ d'une division : cas 1",
+	"description": "Le diviseur, le quotient et le reste sont donnés.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On divise un nombre par ${{d}}$. Le quotient est ${{q}}$ et le reste est ${{r}}$.\n\nCe nombre est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6..15"
+				},
+				{
+					"name": "q",
+					"expression": "11..45"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N <= 999"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*q}}",
+							"label": "Reste oublié",
+							"message": "Tu as oublié d'ajouter le reste."
+						},
+						{
+							"answer": "{{eval:d*q-r}}",
+							"label": "Reste soustrait",
+							"message": "Le reste s'ajoute : il fait partie du nombre de départ."
+						},
+						{
+							"answer": "{{eval:d*(q+r)}}",
+							"label": "Reste ajouté trop tôt",
+							"message": "Multiplie d'abord, puis ajoute le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le diviseur par le quotient, puis on ajoute le reste.",
+					"$({{d}}\\times{{q}})+{{r}}={{eval:d*q}}+{{r}}={{N}}$"
+				]
+			},
+			"hint": "Écris l'égalité de la division euclidienne : le diviseur, le quotient et le reste y sont, il manque le nombre divisé."
+		},
+		{
+			"statement": "Dans une division euclidienne, le reste est ${{r}}$, le quotient est ${{q}}$ et le diviseur est ${{d}}$.\n\nLe dividende est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "6..15"
+				},
+				{
+					"name": "q",
+					"expression": "11..45"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N <= 999"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*q}}",
+							"label": "Reste oublié",
+							"message": "Tu as oublié d'ajouter le reste."
+						},
+						{
+							"answer": "{{eval:d*q-r}}",
+							"label": "Reste soustrait",
+							"message": "Le reste s'ajoute : il fait partie du nombre de départ."
+						},
+						{
+							"answer": "{{eval:d*(q+r)}}",
+							"label": "Reste ajouté trop tôt",
+							"message": "Multiplie d'abord, puis ajoute le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le diviseur par le quotient, puis on ajoute le reste.",
+					"$({{d}}\\times{{q}})+{{r}}={{eval:d*q}}+{{r}}={{N}}$"
+				]
+			},
+			"hint": "Écris l'égalité de la division euclidienne : le diviseur, le quotient et le reste y sont, il manque le nombre divisé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "16",
+				"r": "9",
+				"N": "249"
+			},
+			"answers": ["249"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste oublié",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "16",
+				"r": "9",
+				"N": "249"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter le reste."
+			}
+		},
+		{
+			"description": "Reste soustrait",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "16",
+				"r": "9",
+				"N": "249"
+			},
+			"answers": ["231"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste s'ajoute : il fait partie du nombre de départ."
+			}
+		},
+		{
+			"description": "Reste ajouté trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"d": "15",
+				"q": "16",
+				"r": "9",
+				"N": "249"
+			},
+			"answers": ["375"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie d'abord, puis ajoute le reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "15",
+				"q": "16",
+				"r": "9",
+				"N": "249"
+			},
+			"answers": ["249"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste oublié",
+			"variationIndex": 1,
+			"variables": {
+				"d": "15",
+				"q": "16",
+				"r": "9",
+				"N": "249"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter le reste."
+			}
+		},
+		{
+			"description": "Reste soustrait",
+			"variationIndex": 1,
+			"variables": {
+				"d": "15",
+				"q": "16",
+				"r": "9",
+				"N": "249"
+			},
+			"answers": ["231"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le reste s'ajoute : il fait partie du nombre de départ."
+			}
+		},
+		{
+			"description": "Reste ajouté trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"d": "15",
+				"q": "16",
+				"r": "9",
+				"N": "249"
+			},
+			"answers": ["375"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie d'abord, puis ajoute le reste."
+			}
+		}
+	]
+}

@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Donner la valeur arrondie d'un quotient : cas 2",
+	"description": "On arrondit au-dessous.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La valeur de ${{n}}\\div{{d}}$ arrondie à l'unité est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "n",
+					"expression": "20..199"
+				}
+			],
+			"conditions": [
+				"mod(1000*n,d) != 0",
+				"mod(floor(10*n/d),10) < 5",
+				"mod(floor(1*n/d),10) != 0",
+				"mod(floor(10*n/d),10) != 0",
+				"n > d"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(1*n/d)/1;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(floor(1*n/d)+1)/1;d}}",
+							"label": "Arrondi au-dessus",
+							"message": "Le chiffre des dixièmes est plus petit que $5$. On n'arrondit pas au-dessus."
+						},
+						{
+							"answer": "{{eval:floor(10*n/d)/10;d}}",
+							"label": "Un chiffre de trop",
+							"message": "Ce nombre a un chiffre de trop : on demande une valeur arrondie à l'unité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule jusqu'aux dixièmes : ${{n}}\\div{{d}}={{eval:floor(10*n/d)/10;d}}\\ldots$",
+					"Le chiffre des dixièmes est ${{eval:mod(floor(10*n/d),10)}}$. On arrondit au-dessous.",
+					"La valeur arrondie à l'unité est ${{eval:floor(1*n/d)/1;d}}$."
+				]
+			},
+			"hint": "Calcule un chiffre de plus que demandé : c'est lui qui dit comment arrondir."
+		},
+		{
+			"statement": "La valeur de ${{n}}\\div{{d}}$ arrondie au dixième est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "n",
+					"expression": "11..99"
+				}
+			],
+			"conditions": [
+				"mod(1000*n,d) != 0",
+				"mod(floor(100*n/d),10) < 5",
+				"mod(floor(10*n/d),10) != 0",
+				"mod(floor(100*n/d),10) != 0",
+				"n > d"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(10*n/d)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(floor(10*n/d)+1)/10;d}}",
+							"label": "Arrondi au-dessus",
+							"message": "Le chiffre des centièmes est plus petit que $5$. On n'arrondit pas au-dessus."
+						},
+						{
+							"answer": "{{eval:floor(100*n/d)/100;d}}",
+							"label": "Un chiffre de trop",
+							"message": "Ce nombre a un chiffre de trop : on demande une valeur arrondie au dixième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule jusqu'aux centièmes : ${{n}}\\div{{d}}={{eval:floor(100*n/d)/100;d}}\\ldots$",
+					"Le chiffre des centièmes est ${{eval:mod(floor(100*n/d),10)}}$. On arrondit au-dessous.",
+					"La valeur arrondie au dixième est ${{eval:floor(10*n/d)/10;d}}$."
+				]
+			},
+			"hint": "Calcule un chiffre de plus que demandé : c'est lui qui dit comment arrondir."
+		},
+		{
+			"statement": "La valeur de ${{n}}\\div{{d}}$ arrondie au centième est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "n",
+					"expression": "4..59"
+				}
+			],
+			"conditions": [
+				"mod(1000*n,d) != 0",
+				"mod(floor(1000*n/d),10) < 5",
+				"mod(floor(100*n/d),10) != 0",
+				"mod(floor(1000*n/d),10) != 0",
+				"n > d"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(100*n/d)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(floor(100*n/d)+1)/100;d}}",
+							"label": "Arrondi au-dessus",
+							"message": "Le chiffre des millièmes est plus petit que $5$. On n'arrondit pas au-dessus."
+						},
+						{
+							"answer": "{{eval:floor(1000*n/d)/1000;d}}",
+							"label": "Un chiffre de trop",
+							"message": "Ce nombre a un chiffre de trop : on demande une valeur arrondie au centième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule jusqu'aux millièmes : ${{n}}\\div{{d}}={{eval:floor(1000*n/d)/1000;d}}\\ldots$",
+					"Le chiffre des millièmes est ${{eval:mod(floor(1000*n/d),10)}}$. On arrondit au-dessous.",
+					"La valeur arrondie au centième est ${{eval:floor(100*n/d)/100;d}}$."
+				]
+			},
+			"hint": "Calcule un chiffre de plus que demandé : c'est lui qui dit comment arrondir."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"n": "29"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"n": "29"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre des dixièmes est plus petit que $5$. On n'arrondit pas au-dessus."
+			}
+		},
+		{
+			"description": "Un chiffre de trop",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"n": "29"
+			},
+			"answers": ["4.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre a un chiffre de trop : on demande une valeur arrondie à l'unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"n": "73"
+			},
+			"answers": ["24.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"n": "73"
+			},
+			"answers": ["24.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre des centièmes est plus petit que $5$. On n'arrondit pas au-dessus."
+			}
+		},
+		{
+			"description": "Un chiffre de trop",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"n": "73"
+			},
+			"answers": ["24.33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre a un chiffre de trop : on demande une valeur arrondie au dixième."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"d": "3",
+				"n": "13"
+			},
+			"answers": ["4.33"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 2,
+			"variables": {
+				"d": "3",
+				"n": "13"
+			},
+			"answers": ["4.34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre des millièmes est plus petit que $5$. On n'arrondit pas au-dessus."
+			}
+		},
+		{
+			"description": "Un chiffre de trop",
+			"variationIndex": 2,
+			"variables": {
+				"d": "3",
+				"n": "13"
+			},
+			"answers": ["4.333"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre a un chiffre de trop : on demande une valeur arrondie au centième."
+			}
+		}
+	]
+}

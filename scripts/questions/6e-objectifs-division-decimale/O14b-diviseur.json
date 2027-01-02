@@ -1,0 +1,103 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Trouver le nombre qui manque dans une division : cas 2",
+	"description": "Le diviseur manque.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"variations": [
+		{
+			"statement": "$${{x}}\\div?={{eval:Q/10;d}}$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..8"
+				},
+				{
+					"name": "Q",
+					"expression": "11..65!m(10)"
+				},
+				{
+					"name": "x",
+					"expression": "eval:d*Q/10"
+				}
+			],
+			"conditions": ["mod(d*Q,10) == 0", "(d) - (x-Q/10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x*Q/10;d}}",
+							"label": "Multiplication",
+							"message": "Le nombre cherché multiplié par le quotient doit redonner ${{x}}$."
+						},
+						{
+							"answer": "{{eval:x-Q/10;d}}",
+							"label": "Soustraction",
+							"message": "On cherche combien de fois le quotient tient dans ${{x}}$, pas une différence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche par quel nombre multiplier ${{eval:Q/10;d}}$ pour obtenir ${{x}}$.",
+					"${{eval:Q/10;d}}\\times{{d}}={{x}}$, donc ${{x}}\\div{{d}}={{eval:Q/10;d}}$."
+				]
+			},
+			"hint": "Combien de fois ${{eval:Q/10;d}}$ tient-il dans ${{x}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"Q": "45",
+				"x": "27"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"Q": "45",
+				"x": "27"
+			},
+			"answers": ["121.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre cherché multiplié par le quotient doit redonner $27$."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"Q": "45",
+				"x": "27"
+			},
+			"answers": ["22.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche combien de fois le quotient tient dans $27$, pas une différence."
+			}
+		}
+	]
+}
