@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2027-01-02._
 
 - **État** : liste de 17 objectifs validée le 2027-01-02 ; paquets (étape 2) en cours, groupe par groupe.
-- **Prochaine action** : groupes 1 et 2 validés ; après le groupe 3, proposer les paquets du groupe 4.
-- **En attente de David** : la validation des paquets du groupe 3, « Fréquence et probabilité ».
+- **Prochaine action** : groupes 1 à 3 validés ; après le groupe 4, écrire les modèles (étape 3), en commençant par le groupe 1.
+- **En attente de David** : la validation du groupe 4, « Simuler avec un programme », et de l'objectif 18 (neuf).
 - **Pièges** : `b28ed4fa` (Deux épreuves) et `abd1eeb7` (Contraire, réunion, intersection) sont des modèles de 4e, partagés :
   créer à côté, jamais découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-probabilites`, branche `feat/objectifs-3e-probabilites`.
@@ -120,7 +120,7 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
 
 Écarté : `bfb21166` (mêle 7 et 8, « et », « ou » ; difficile ; reste dans le Bilan).
 
-**Fréquence et probabilité : PROPOSÉ, à valider par David.** 2 modèles à créer ; 5 modèles de 2de repris tels quels (`grades` = 2
+**Fréquence et probabilité : validé par David le 2027-01-02, modèles de 2de repris tels quels compris.** 2 modèles à créer ; 5 modèles de 2de repris tels quels (`grades` = 2
 seulement, à dire à David ; énoncés sans Python ni notion de 2de, coup de pouce déjà là).
 
 10. Estimer une probabilité
@@ -137,3 +137,25 @@ seulement, à dire à David ; énoncés sans Python ni notion de 2de, coup de po
 
 Écartés : `6f76aeac` (mêle 10 et 12), `15cb3a83` (2de, mêle 9, 11 et 13), `bb4dc318` et `17a469bb` (4e, dans Préparation),
 `b13443bb` (cours).
+
+**Simuler avec un programme : PROPOSÉ, à valider par David.** 11 modèles à créer, et un objectif de plus (18).
+
+14. Choisir le tirage au hasard
+    - M'entraîner : `57d6c759`.
+    - Me tester, à créer : O14a une épreuve (roue, urne, évènement de probabilité donnée) ; O14b deux épreuves. Erreurs : une borne
+      de trop, issues de chances différentes, un seul tirage de 2 à 12 pour deux dés.
+15. Quelle expérience simule un programme Scratch
+    - M'entraîner : `9f4ddef8`.
+    - Me tester, à créer : O15a un tirage et un « si » ; O15b deux tirages. Erreurs : somme de deux dés et double d'un dé confondus.
+16. Compléter un programme Scratch
+    - M'entraîner : `2e131398`, `982e0271` (4e).
+    - Me tester, à créer : O16a un tirage (bornes ou condition) ; O16b deux tirages (condition). Erreurs : « au moins » lu
+      « plus de », condition sur un seul dé.
+17. De quelle probabilité s'approche la fréquence
+    - M'entraîner : `10e7dfde`.
+    - Me tester, à créer : O17a un tirage par tour ; O17b deux tirages par tour. Erreurs : contraire, face cherchée recopiée.
+18. Écrire un programme qui simule une expérience aléatoire (objectif NEUF, pas encore validé)
+    - Me tester, à créer, bloc `calcul` `niveau: 3e` : O18a une épreuve, avec « si » ; O18b deux épreuves ; O18c compter un
+      évènement, nombre de lancers choisi. `essai-du-lot.ts` ne sait pas les jouer : David les essaie à la relecture.
+
+Écartés : `c7928fc7` (mêle 14 et 17), `017bb29c` et `f5fad2c2` (4e).
