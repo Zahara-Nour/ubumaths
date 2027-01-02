@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2027-01-01._
+_Mis à jour le 2027-01-02._
 
-- **État** : relevé fait ; liste de 17 objectifs proposée (étape 1), pas encore validée.
-- **Prochaine action** : après la validation, les paquets du groupe « A et B, A ou B » (étape 2).
-- **En attente de David** : la validation de la liste.
+- **État** : liste de 17 objectifs validée le 2027-01-02 ; paquets (étape 2) en cours, groupe par groupe.
+- **Prochaine action** : les paquets du groupe « A et B, A ou B ».
+- **En attente de David** : la validation des paquets du premier groupe.
 - **Pièges** : `b28ed4fa` (Deux épreuves) et `abd1eeb7` (Contraire, réunion, intersection) sont des modèles de 4e, partagés :
   créer à côté, jamais découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-probabilites`, branche `feat/objectifs-3e-probabilites`.
@@ -27,7 +27,7 @@ Démarche : skill `/objectifs-chapitre`. Voisin : [probabilités de 2de](../arch
 - Livret d'accompagnement du cycle 4 (p. 38) : en 3e, « ou », « et », « ou exclusif » ; expériences à deux épreuves
   indépendantes avec un arbre de dénombrement ou un tableau.
 
-## Étape 1 : la liste (PROPOSÉE, à valider par David)
+## Étape 1 : la liste (validée par David le 2027-01-02, telle quelle)
 
 **« A et B », « A ou B »**
 
@@ -72,3 +72,28 @@ Démarche : skill `/objectifs-chapitre`. Voisin : [probabilités de 2de](../arch
 Les 4 points sont couverts. Hors de la liste : écrire un évènement comme un ensemble d'issues, évènement contraire, probabilité à
 une seule épreuve (4e, dans « Préparation ») ; écrire en entier un programme de simulation (le site ne corrige pas un programme
 Scratch qui utilise le hasard : à vérifier à l'étape 2).
+
+## Étape 2 : les deux paquets
+
+Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
+
+**« A et B », « A ou B » : PROPOSÉ, à valider par David.** 13 modèles à créer.
+
+1. « A ou B », les trois autres connues
+   - Me tester, à créer : O1a probabilités données ; O1b évènements incompatibles ; O1c situation racontée, en pourcentages.
+     Erreurs : « A et B » non retirée, ajoutée, ou retirée deux fois ; produit.
+2. « A et B », ou A, les autres connues
+   - Me tester, à créer : O2a P(A et B) ; O2b P(A) ; O2c situation racontée (« au moins un des deux »). Erreurs : une seule
+     probabilité retirée, soustraction à l'envers, « A et B » oubliée.
+3. « A ou B, mais pas les deux »
+   - Me tester, à créer : O3a probabilités données ; O3b issues à compter. Erreurs : « A ou B » ordinaire, un seul côté compté.
+4. En comptant les issues
+   - M'entraîner : `bbbb824e` (les étapes).
+   - Me tester, à créer : O4a « A et B » ; O4b « A ou B ». Erreurs : « et » et « ou » confondus, issues communes comptées deux fois.
+5. Dans un tableau d'effectifs
+   - M'entraîner : `d6143143` (quelles cases additionner).
+   - Me tester, à créer : O5a « A et B » ; O5b « A ou B » ; O5c une case à retrouver d'abord. Erreurs : division par le total de
+     la ligne ou de la colonne, case commune comptée deux fois.
+
+Écartés, ils restent dans leurs séries : `cd2ffd9b` (mêle 1, 2, 3 et 4 ; sert aussi en 2de et 1re G), `2c0bc696` (mêle 3 et 5 ; idem),
+`ff9aafea` (mêle 1 et 2), `51eae167` (4e), `abd1eeb7` (4e, écrire un ensemble). `bfb21166` : à voir avec le groupe 2.
