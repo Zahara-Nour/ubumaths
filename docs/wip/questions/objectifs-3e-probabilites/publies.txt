@@ -1,0 +1,18 @@
+bbbb824e-4827-402f-b142-69705dc934ea|Méthode : les étapes pour calculer P(A ∪ B)
+d6143143-a7c9-444e-85c0-4c5aaf6ab839|Méthode : compter les issues de « A ou B » dans un tableau
+b28ed4fa-8a9c-4aaa-986f-00da7fde2215|Deux épreuves
+805fc434-f46c-4830-97c9-243d1de1daf5|Méthode : organiser les issues de deux épreuves
+56a8a031-4d22-41fa-a156-1962f2c7e903|Cours : vrai ou faux sur les épreuves indépendantes (3e)
+d6d14b59-b4a7-4193-8b74-557c04f95d20|Estimer une probabilité à partir de résultats observés : cas 1
+8b97db2e-d2a4-4ec8-9e3e-d9134ab51035|Estimer une probabilité à partir de résultats observés : cas 2
+302655b9-3be3-485c-9d68-0a5fcf49dad4|Stabilisation des fréquences
+84f79eda-d97f-4b24-975e-c4dd25f62dbc|Méthode : estimer une probabilité par une fréquence
+a3952700-081a-468c-8c18-30513143a62c|Dire ce qu'on peut prévoir quand on répète une expérience : cas 1
+5015bd66-641a-4b30-bbbc-921e14dc50c5|Prévoir combien de fois un évènement se produira : cas 1
+a57e03f2-9faf-4672-96b4-84e14942919d|Prévoir combien de fois un évènement se produira : cas 2
+818ef381-a38a-40a5-8760-7fe5f59f6ada|Méthode : le dé est-il truqué ?
+57d6c759-5886-4ff9-845b-718967a5b3f2|Méthode : quel tirage au hasard pour simuler l'expérience ?
+9f4ddef8-eac7-4aba-8789-0365acb0c435|Scratch : que simule ce programme ?
+2e131398-4d34-41a0-862c-b189b94c6e1d|Scratch : compléter une simulation de deux dés
+982e0271-f2b4-4f32-9803-02bb7dc0ed60|Scratch : compléter une simulation
+10e7dfde-ad18-4a69-8d1c-c1a7e01573df|Scratch : la fréquence affichée par une simulation

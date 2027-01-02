@@ -1,0 +1,543 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Simuler pour prévoir : les probabilités",
+		"id": "6ea00eac-5232-417d-8c4e-86231fa6843c"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "1aa73e42-df8a-4d25-baf3-37786884552f",
+			"titre": "3e · A ou B, A et B · Applications"
+		},
+		{
+			"id": "15fb2015-1fdc-4f03-a51c-f85568f88a47",
+			"titre": "3e · A ou B, A et B · Problèmes"
+		},
+		{
+			"id": "6a750170-82ba-4229-9972-b64134a84bec",
+			"titre": "3e · Stabilisation des fréquences · Applications"
+		},
+		{
+			"id": "de64fe55-95cc-4961-b71a-2b5d0687528b",
+			"titre": "3e · Simuler des épreuves indépendantes · Applications"
+		},
+		{
+			"id": "93a0fa43-39af-4ee4-b5c0-a28bc876418c",
+			"titre": "3e · Simuler avec un programme · Algorithmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer la probabilité de « A ou B » quand je connais celles de A, de B et de « A et B »",
+			"group_name": "« A et B », « A ou B »",
+			"entrainer": [
+				{
+					"templateId": "db205d95-93be-40fd-90d6-a3110a68910e",
+					"modele": "Calculer la probabilité de « A ou B » : cas 1"
+				},
+				{
+					"templateId": "294eefd7-b1db-423a-98bf-235d8de65a1e",
+					"modele": "Calculer la probabilité de « A ou B » : cas 2"
+				},
+				{
+					"templateId": "7ceb9c13-6d6a-4e6c-a21b-5abf53660e3d",
+					"modele": "Calculer la probabilité de « A ou B » : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db205d95-93be-40fd-90d6-a3110a68910e",
+					"modele": "Calculer la probabilité de « A ou B » : cas 1"
+				},
+				{
+					"templateId": "294eefd7-b1db-423a-98bf-235d8de65a1e",
+					"modele": "Calculer la probabilité de « A ou B » : cas 2"
+				},
+				{
+					"templateId": "7ceb9c13-6d6a-4e6c-a21b-5abf53660e3d",
+					"modele": "Calculer la probabilité de « A ou B » : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Retrouver la probabilité de « A et B », ou celle de A, quand je connais les autres",
+			"group_name": "« A et B », « A ou B »",
+			"entrainer": [
+				{
+					"templateId": "62a0c6df-df20-45f6-8d32-0fef9c3528a2",
+					"modele": "Retrouver la probabilité de « A et B » ou de A : cas 1"
+				},
+				{
+					"templateId": "103d3278-7cab-41b3-bfed-5e5ac46cd7f1",
+					"modele": "Retrouver la probabilité de « A et B » ou de A : cas 2"
+				},
+				{
+					"templateId": "3994a028-e0e7-4272-b0f6-3e3de985a58d",
+					"modele": "Retrouver la probabilité de « A et B » ou de A : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "62a0c6df-df20-45f6-8d32-0fef9c3528a2",
+					"modele": "Retrouver la probabilité de « A et B » ou de A : cas 1"
+				},
+				{
+					"templateId": "103d3278-7cab-41b3-bfed-5e5ac46cd7f1",
+					"modele": "Retrouver la probabilité de « A et B » ou de A : cas 2"
+				},
+				{
+					"templateId": "3994a028-e0e7-4272-b0f6-3e3de985a58d",
+					"modele": "Retrouver la probabilité de « A et B » ou de A : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de « A ou B, mais pas les deux »",
+			"group_name": "« A et B », « A ou B »",
+			"entrainer": [
+				{
+					"templateId": "aa8b9272-0d61-4270-bce5-535141d44ff5",
+					"modele": "Calculer la probabilité de « A ou B, mais pas les deux » : cas 1"
+				},
+				{
+					"templateId": "ee522cd0-78dd-4c78-8fe4-908d72694e56",
+					"modele": "Calculer la probabilité de « A ou B, mais pas les deux » : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "aa8b9272-0d61-4270-bce5-535141d44ff5",
+					"modele": "Calculer la probabilité de « A ou B, mais pas les deux » : cas 1"
+				},
+				{
+					"templateId": "ee522cd0-78dd-4c78-8fe4-908d72694e56",
+					"modele": "Calculer la probabilité de « A ou B, mais pas les deux » : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de « A et B » ou de « A ou B » en comptant les issues",
+			"group_name": "« A et B », « A ou B »",
+			"entrainer": [
+				{
+					"templateId": "bbbb824e-4827-402f-b142-69705dc934ea",
+					"modele": "Méthode : les étapes pour calculer P(A ∪ B)"
+				},
+				{
+					"templateId": "fb33fa8f-bd3a-4aa4-b0f2-80d35870e73a",
+					"modele": "Compter les issues de « A et B » ou de « A ou B » : cas 1"
+				},
+				{
+					"templateId": "77cd6f55-60d8-4acb-a52c-f90a8fdbc1f0",
+					"modele": "Compter les issues de « A et B » ou de « A ou B » : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fb33fa8f-bd3a-4aa4-b0f2-80d35870e73a",
+					"modele": "Compter les issues de « A et B » ou de « A ou B » : cas 1"
+				},
+				{
+					"templateId": "77cd6f55-60d8-4acb-a52c-f90a8fdbc1f0",
+					"modele": "Compter les issues de « A et B » ou de « A ou B » : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de « A et B » ou de « A ou B » dans un tableau d'effectifs",
+			"group_name": "« A et B », « A ou B »",
+			"entrainer": [
+				{
+					"templateId": "d6143143-a7c9-444e-85c0-4c5aaf6ab839",
+					"modele": "Méthode : compter les issues de « A ou B » dans un tableau"
+				},
+				{
+					"templateId": "e93d275f-731d-45d5-affd-caf231312562",
+					"modele": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 1"
+				},
+				{
+					"templateId": "3bb2ea06-1d1b-48ce-a465-57e2d8abce24",
+					"modele": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 2"
+				},
+				{
+					"templateId": "95df1779-43be-447f-ae5c-fa3219557281",
+					"modele": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e93d275f-731d-45d5-affd-caf231312562",
+					"modele": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 1"
+				},
+				{
+					"templateId": "3bb2ea06-1d1b-48ce-a465-57e2d8abce24",
+					"modele": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 2"
+				},
+				{
+					"templateId": "95df1779-43be-447f-ae5c-fa3219557281",
+					"modele": "Lire la probabilité de « A et B » ou de « A ou B » dans un tableau : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver le nombre d'issues d'une expérience à deux épreuves",
+			"group_name": "Deux épreuves à la suite",
+			"entrainer": [
+				{
+					"templateId": "53351ea1-f9ab-4a7d-92c5-0cedea1469f4",
+					"modele": "Trouver le nombre d'issues de deux épreuves : cas 1"
+				},
+				{
+					"templateId": "407e0580-c129-4030-bb7f-8b4d2f7e989c",
+					"modele": "Trouver le nombre d'issues de deux épreuves : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "53351ea1-f9ab-4a7d-92c5-0cedea1469f4",
+					"modele": "Trouver le nombre d'issues de deux épreuves : cas 1"
+				},
+				{
+					"templateId": "407e0580-c129-4030-bb7f-8b4d2f7e989c",
+					"modele": "Trouver le nombre d'issues de deux épreuves : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité dans une expérience à deux épreuves",
+			"group_name": "Deux épreuves à la suite",
+			"entrainer": [
+				{
+					"templateId": "b28ed4fa-8a9c-4aaa-986f-00da7fde2215",
+					"modele": "Deux épreuves"
+				},
+				{
+					"templateId": "805fc434-f46c-4830-97c9-243d1de1daf5",
+					"modele": "Méthode : organiser les issues de deux épreuves"
+				},
+				{
+					"templateId": "ef9226a1-eeca-4a30-88e8-d6d83626c60c",
+					"modele": "Calculer une probabilité avec deux épreuves : cas 1"
+				},
+				{
+					"templateId": "62b4acfd-055a-4158-83b8-f4f3de1e866c",
+					"modele": "Calculer une probabilité avec deux épreuves : cas 2"
+				},
+				{
+					"templateId": "62fd9f3c-7edf-4196-8081-cbb45cd70ef9",
+					"modele": "Calculer une probabilité avec deux épreuves : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ef9226a1-eeca-4a30-88e8-d6d83626c60c",
+					"modele": "Calculer une probabilité avec deux épreuves : cas 1"
+				},
+				{
+					"templateId": "62b4acfd-055a-4158-83b8-f4f3de1e866c",
+					"modele": "Calculer une probabilité avec deux épreuves : cas 2"
+				},
+				{
+					"templateId": "62fd9f3c-7edf-4196-8081-cbb45cd70ef9",
+					"modele": "Calculer une probabilité avec deux épreuves : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'obtenir « au moins un… » en deux épreuves",
+			"group_name": "Deux épreuves à la suite",
+			"entrainer": [
+				{
+					"templateId": "8444c314-0d6e-47a1-8bd2-42b9b8bfd4ce",
+					"modele": "Calculer la probabilité d'obtenir « au moins un » en deux épreuves : cas 1"
+				},
+				{
+					"templateId": "c4bf02c4-54e6-4ab5-831b-9014450e8540",
+					"modele": "Calculer la probabilité d'obtenir « au moins un » en deux épreuves : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8444c314-0d6e-47a1-8bd2-42b9b8bfd4ce",
+					"modele": "Calculer la probabilité d'obtenir « au moins un » en deux épreuves : cas 1"
+				},
+				{
+					"templateId": "c4bf02c4-54e6-4ab5-831b-9014450e8540",
+					"modele": "Calculer la probabilité d'obtenir « au moins un » en deux épreuves : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux épreuves sont indépendantes",
+			"group_name": "Deux épreuves à la suite",
+			"entrainer": [
+				{
+					"templateId": "56a8a031-4d22-41fa-a156-1962f2c7e903",
+					"modele": "Cours : vrai ou faux sur les épreuves indépendantes (3e)"
+				},
+				{
+					"templateId": "56db4bf2-2883-4949-a5ec-d3f3d47679f5",
+					"modele": "Dire si deux épreuves sont indépendantes : cas 1"
+				},
+				{
+					"templateId": "008aca64-4879-43c8-bfde-b4674a65dee7",
+					"modele": "Dire si deux épreuves sont indépendantes : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "56db4bf2-2883-4949-a5ec-d3f3d47679f5",
+					"modele": "Dire si deux épreuves sont indépendantes : cas 1"
+				},
+				{
+					"templateId": "008aca64-4879-43c8-bfde-b4674a65dee7",
+					"modele": "Dire si deux épreuves sont indépendantes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Estimer une probabilité à partir de résultats observés",
+			"group_name": "Fréquence et probabilité",
+			"entrainer": [
+				{
+					"templateId": "d6d14b59-b4a7-4193-8b74-557c04f95d20",
+					"modele": "Estimer une probabilité à partir de résultats observés : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d6d14b59-b4a7-4193-8b74-557c04f95d20",
+					"modele": "Estimer une probabilité à partir de résultats observés : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Choisir l'estimation la plus fiable",
+			"group_name": "Fréquence et probabilité",
+			"entrainer": [
+				{
+					"templateId": "302655b9-3be3-485c-9d68-0a5fcf49dad4",
+					"modele": "Stabilisation des fréquences"
+				},
+				{
+					"templateId": "84f79eda-d97f-4b24-975e-c4dd25f62dbc",
+					"modele": "Méthode : estimer une probabilité par une fréquence"
+				},
+				{
+					"templateId": "a3952700-081a-468c-8c18-30513143a62c",
+					"modele": "Dire ce qu'on peut prévoir quand on répète une expérience : cas 1"
+				},
+				{
+					"templateId": "8b97db2e-d2a4-4ec8-9e3e-d9134ab51035",
+					"modele": "Estimer une probabilité à partir de résultats observés : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8b97db2e-d2a4-4ec8-9e3e-d9134ab51035",
+					"modele": "Estimer une probabilité à partir de résultats observés : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Prévoir environ combien de fois un évènement se produira",
+			"group_name": "Fréquence et probabilité",
+			"entrainer": [
+				{
+					"templateId": "5015bd66-641a-4b30-bbbc-921e14dc50c5",
+					"modele": "Prévoir combien de fois un évènement se produira : cas 1"
+				},
+				{
+					"templateId": "a57e03f2-9faf-4672-96b4-84e14942919d",
+					"modele": "Prévoir combien de fois un évènement se produira : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5015bd66-641a-4b30-bbbc-921e14dc50c5",
+					"modele": "Prévoir combien de fois un évènement se produira : cas 1"
+				},
+				{
+					"templateId": "a57e03f2-9faf-4672-96b4-84e14942919d",
+					"modele": "Prévoir combien de fois un évènement se produira : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si des résultats observés font douter d'une probabilité annoncée",
+			"group_name": "Fréquence et probabilité",
+			"entrainer": [
+				{
+					"templateId": "818ef381-a38a-40a5-8760-7fe5f59f6ada",
+					"modele": "Méthode : le dé est-il truqué ?"
+				},
+				{
+					"templateId": "1b358dd1-285c-4097-b798-86aff2461e23",
+					"modele": "Dire si des résultats observés font douter d'une probabilité : cas 1"
+				},
+				{
+					"templateId": "56c9df08-1117-4f4e-a4a8-8c15990f7b90",
+					"modele": "Dire si des résultats observés font douter d'une probabilité : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1b358dd1-285c-4097-b798-86aff2461e23",
+					"modele": "Dire si des résultats observés font douter d'une probabilité : cas 1"
+				},
+				{
+					"templateId": "56c9df08-1117-4f4e-a4a8-8c15990f7b90",
+					"modele": "Dire si des résultats observés font douter d'une probabilité : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir le tirage au hasard qui simule une expérience",
+			"group_name": "Simuler avec un programme",
+			"entrainer": [
+				{
+					"templateId": "57d6c759-5886-4ff9-845b-718967a5b3f2",
+					"modele": "Méthode : quel tirage au hasard pour simuler l'expérience ?"
+				},
+				{
+					"templateId": "426f71c6-d0ca-4532-9008-e75a24288a73",
+					"modele": "Choisir le tirage au hasard qui simule une expérience : cas 1"
+				},
+				{
+					"templateId": "f43ee362-eee6-48f3-9e7f-95b95bfc8f33",
+					"modele": "Choisir le tirage au hasard qui simule une expérience : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "426f71c6-d0ca-4532-9008-e75a24288a73",
+					"modele": "Choisir le tirage au hasard qui simule une expérience : cas 1"
+				},
+				{
+					"templateId": "f43ee362-eee6-48f3-9e7f-95b95bfc8f33",
+					"modele": "Choisir le tirage au hasard qui simule une expérience : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire quelle expérience simule un programme Scratch",
+			"group_name": "Simuler avec un programme",
+			"entrainer": [
+				{
+					"templateId": "9f4ddef8-eac7-4aba-8789-0365acb0c435",
+					"modele": "Scratch : que simule ce programme ?"
+				},
+				{
+					"templateId": "2c0a66e4-612a-4cac-a631-89f2aceac60d",
+					"modele": "Scratch : trouver l'expérience simulée par un programme, cas 1"
+				},
+				{
+					"templateId": "317ccfe9-12b9-40f6-b7cb-7f6e88e52ba5",
+					"modele": "Scratch : trouver l'expérience simulée par un programme, cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2c0a66e4-612a-4cac-a631-89f2aceac60d",
+					"modele": "Scratch : trouver l'expérience simulée par un programme, cas 1"
+				},
+				{
+					"templateId": "317ccfe9-12b9-40f6-b7cb-7f6e88e52ba5",
+					"modele": "Scratch : trouver l'expérience simulée par un programme, cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compléter un programme Scratch qui simule une expérience et compte un évènement",
+			"group_name": "Simuler avec un programme",
+			"entrainer": [
+				{
+					"templateId": "2e131398-4d34-41a0-862c-b189b94c6e1d",
+					"modele": "Scratch : compléter une simulation de deux dés"
+				},
+				{
+					"templateId": "982e0271-f2b4-4f32-9803-02bb7dc0ed60",
+					"modele": "Scratch : compléter une simulation"
+				},
+				{
+					"templateId": "5731dfb0-be18-430f-bf13-7383dcaac704",
+					"modele": "Scratch : compléter un programme de simulation, cas 1"
+				},
+				{
+					"templateId": "fd041190-ded1-461d-8035-4de1d5d9153d",
+					"modele": "Scratch : compléter un programme de simulation, cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5731dfb0-be18-430f-bf13-7383dcaac704",
+					"modele": "Scratch : compléter un programme de simulation, cas 1"
+				},
+				{
+					"templateId": "fd041190-ded1-461d-8035-4de1d5d9153d",
+					"modele": "Scratch : compléter un programme de simulation, cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver de quelle probabilité s'approche la fréquence affichée par une simulation",
+			"group_name": "Simuler avec un programme",
+			"entrainer": [
+				{
+					"templateId": "10e7dfde-ad18-4a69-8d1c-c1a7e01573df",
+					"modele": "Scratch : la fréquence affichée par une simulation"
+				},
+				{
+					"templateId": "eff1ab2e-34a2-4619-91c5-9c5d2c350b49",
+					"modele": "Scratch : trouver la probabilité dont s'approche une fréquence, cas 1"
+				},
+				{
+					"templateId": "5c83ae5d-1604-4898-b22f-94e831f42c33",
+					"modele": "Scratch : trouver la probabilité dont s'approche une fréquence, cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "eff1ab2e-34a2-4619-91c5-9c5d2c350b49",
+					"modele": "Scratch : trouver la probabilité dont s'approche une fréquence, cas 1"
+				},
+				{
+					"templateId": "5c83ae5d-1604-4898-b22f-94e831f42c33",
+					"modele": "Scratch : trouver la probabilité dont s'approche une fréquence, cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire un programme qui simule une expérience aléatoire",
+			"group_name": "Simuler avec un programme",
+			"entrainer": [
+				{
+					"templateId": "09f2ea9f-7b04-433d-b999-7fd64379bf87",
+					"modele": "Écrire un programme qui simule une expérience aléatoire : cas 1"
+				},
+				{
+					"templateId": "5c71aa35-5718-4010-a8c0-957d3cf6475a",
+					"modele": "Écrire un programme qui simule une expérience aléatoire : cas 2"
+				},
+				{
+					"templateId": "daffc804-b786-4c77-b10e-ab65c2d8f73e",
+					"modele": "Écrire un programme qui simule une expérience aléatoire : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "09f2ea9f-7b04-433d-b999-7fd64379bf87",
+					"modele": "Écrire un programme qui simule une expérience aléatoire : cas 1"
+				},
+				{
+					"templateId": "5c71aa35-5718-4010-a8c0-957d3cf6475a",
+					"modele": "Écrire un programme qui simule une expérience aléatoire : cas 2"
+				},
+				{
+					"templateId": "daffc804-b786-4c77-b10e-ab65c2d8f73e",
+					"modele": "Écrire un programme qui simule une expérience aléatoire : cas 3"
+				}
+			]
+		}
+	]
+}

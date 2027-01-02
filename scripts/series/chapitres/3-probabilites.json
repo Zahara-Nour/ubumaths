@@ -76,58 +76,6 @@
 			]
 		},
 		{
-			"id": "1aa73e42-df8a-4d25-baf3-37786884552f",
-			"title": "3e · A ou B, A et B · Applications",
-			"series_type": "applications",
-			"notion": "événements",
-			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
-			"group_name": "A ou B, A et B",
-			"part_name": "Réunion et intersection",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Contraire, réunion, intersection",
-					"templateId": "abd1eeb7-24dd-4f51-bb29-0c85223cd553",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1, 2]
-				},
-				{
-					"modele": "Probabilité de A ou B, de A et B",
-					"templateId": "cd2ffd9b-287b-4409-9384-9060b5ad3fe0",
-					"quantity": 6,
-					"delay": 0,
-					"variations": [0, 1, 2, 3, 4, 5, 6]
-				}
-			]
-		},
-		{
-			"id": "15fb2015-1fdc-4f03-a51c-f85568f88a47",
-			"title": "3e · A ou B, A et B · Problèmes",
-			"series_type": "problems",
-			"notion": "événements",
-			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
-			"group_name": "A ou B, A et B",
-			"part_name": "Réunion et intersection",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Probabilités dans un tableau d'effectifs",
-					"templateId": "2c0bc696-a8ad-4fd0-be34-b61637a6b620",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 2, 3]
-				},
-				{
-					"modele": "Jeux à deux épreuves : évènements « et », « ou »",
-					"templateId": "bfb21166-6482-4f30-b2e5-b5f86f5de0e0",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 2, 3]
-				}
-			]
-		},
-		{
 			"id": "e3610ef7-4f57-4e37-8075-7c1ee34c01a7",
 			"title": "3e · Réunion et intersection · Bilan",
 			"series_type": "review",
@@ -234,31 +182,6 @@
 			]
 		},
 		{
-			"id": "6a750170-82ba-4229-9972-b64134a84bec",
-			"title": "3e · Stabilisation des fréquences · Applications",
-			"series_type": "applications",
-			"notion": "fréquences",
-			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
-			"group_name": "Stabilisation des fréquences",
-			"part_name": "Fréquences et simulation",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Stabilisation des fréquences",
-					"templateId": "302655b9-3be3-485c-9d68-0a5fcf49dad4",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 2]
-				},
-				{
-					"modele": "Se servir d'une probabilité estimée par une fréquence",
-					"templateId": "6f76aeac-4b39-484b-9d2d-56512002dab8",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "fbd96f07-16e7-40b0-99aa-c34a848d6d00",
 			"title": "3e · Simuler des épreuves indépendantes · Cours",
 			"series_type": "course",
@@ -298,32 +221,6 @@
 					"quantity": 1,
 					"delay": 0,
 					"variations": [0]
-				}
-			]
-		},
-		{
-			"id": "de64fe55-95cc-4961-b71a-2b5d0687528b",
-			"title": "3e · Simuler des épreuves indépendantes · Applications",
-			"series_type": "applications",
-			"notion": "fréquences",
-			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
-			"group_name": "Simuler des épreuves indépendantes",
-			"part_name": "Fréquences et simulation",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Simuler deux épreuves indépendantes",
-					"templateId": "c7928fc7-836c-4422-9972-ec3d0b567af1",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [1, 2]
-				},
-				{
-					"modele": "Deux épreuves",
-					"templateId": "b28ed4fa-8a9c-4aaa-986f-00da7fde2215",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [2, 6]
 				}
 			]
 		},
@@ -379,36 +276,6 @@
 					"modele": "Méthode : quel tirage au hasard pour simuler l'expérience ?",
 					"templateId": "57d6c759-5886-4ff9-845b-718967a5b3f2",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "93a0fa43-39af-4ee4-b5c0-a28bc876418c",
-			"title": "3e · Simuler avec un programme · Algorithmes",
-			"series_type": "algorithms",
-			"notion": "Variables et instructions",
-			"notion_node_id": "506c3771-9751-41eb-9608-6a318fc7c280",
-			"group_name": "Simuler avec un programme",
-			"part_name": "Programmer une simulation",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Scratch : que simule ce programme ?",
-					"templateId": "9f4ddef8-eac7-4aba-8789-0365acb0c435",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Scratch : la fréquence affichée par une simulation",
-					"templateId": "10e7dfde-ad18-4a69-8d1c-c1a7e01573df",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Scratch : compléter une simulation de deux dés",
-					"templateId": "2e131398-4d34-41a0-862c-b189b94c6e1d",
-					"quantity": 2,
 					"delay": 0
 				}
 			]
