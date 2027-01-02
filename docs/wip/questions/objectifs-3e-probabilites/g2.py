@@ -7,7 +7,7 @@ import sys
 from briques_probas_3e import EVENEMENTS, FORME, FREQUENCES, case, distinctes, dossier, err, f, qcm, simplifiee, var, variation
 
 modele = dossier(sys.argv[1])
-EQUI = 'Probabilités > Expériences aléatoires > équiprobabilité'
+EQUI = 'Probabilités > Expériences aléatoires > événements'
 
 # --- Objectif 6 : nombre d'issues ---------------------------------------------------------------------------------------------
 T6 = 'Trouver le nombre d\'issues de deux épreuves : cas %d'
