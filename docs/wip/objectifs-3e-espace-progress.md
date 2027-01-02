@@ -67,3 +67,28 @@ Démarche : skill `/objectifs-chapitre`. Gabarit : trigonométrie, `docs/archive
   dimensions, il ne la dessine pas.
 - Pas d'objectif, faute de point du programme de 3e : aire d'une sphère ; retrouver le rayon à partir du volume (racine cubique) ;
   effet d'un agrandissement sur un volume.
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
+
+**Reconnaître une sphère et une boule : proposé le 2027-01-02, à valider.** 8 modèles à créer.
+
+1. Distinguer une sphère d'une boule
+   - M'entraîner et me tester, à créer, mêmes deux choix (« une sphère », « une boule ») : O1a, des objets (bulle de savon, balle de
+     ping-pong, bille d'acier, orange) ; O1b, un ensemble de points décrit par une phrase ou par OM = r, OM ⩽ r.
+2. Dire si un point est sur une sphère, à l'intérieur ou à l'extérieur
+   - M'entraîner : `6bcb3535`, O2a, O2b.
+   - Me tester, à créer, mêmes trois choix : O2a, le rayon est donné ; O2b, le diamètre est donné (piège : comparer OM au diamètre).
+3. Reconnaître un rayon, un diamètre et un grand cercle d'une sphère
+   - M'entraîner : `cd756e21`, O3a, O3b.
+   - Me tester, à créer : O3a, un segment est un rayon, un diamètre ou ni l'un ni l'autre (piège : deux points de la sphère non alignés
+     avec le centre) ; O3b, un cercle tracé sur la sphère est un grand cercle ou non (piège : tout cercle de la sphère).
+4. Calculer la longueur d'un grand cercle
+   - M'entraîner : `3d996f57`, O4a, O4b.
+   - Me tester, à créer, même énoncé, arrondie au dixième : O4a, le rayon est donné ; O4b, le diamètre est donné (pièges : 2π × diamètre,
+     aire du disque).
+
+Pas pris : `d9609e00` (carte de cours), `a8ce09fb` (vrai ou faux de cours) : ils restent dans leur série.
+`6bcb3535` et `cd756e21` mélangent plusieurs questions et servent aux séries : pas découpés. Le bloc `solide` ne place pas de point
+sur une boule : les points de O2 et de O3a sont décrits par l'énoncé.
