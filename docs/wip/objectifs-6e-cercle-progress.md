@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1, liste de 18 objectifs proposée à David, pas encore validée. Aucun modèle écrit.
-- **Prochaine action** : après la validation, étape 2, les paquets du groupe « Utiliser les distances et les milieux ».
-- **En attente de David** : la validation de la liste.
+- **État** : étape 1 finie, liste de 18 objectifs validée par David le 2027-01-02. Aucun modèle écrit.
+- **Prochaine action** : étape 2, après la validation du groupe 1, les paquets du groupe « Décrire et tracer un cercle ».
+- **En attente de David** : la validation des paquets du groupe 1.
 - **Pièges** : modèle de chapitre en brouillon, lié à aucune classe.
 - **Worktree** : `ubumaths-wt-objectifs-6e-cercle`, branche `feat/objectifs-6e-cercle`.
 
@@ -26,7 +26,7 @@ Démarche : skill `/objectifs-chapitre`.
   souvent plusieurs objectifs.
 - Gestes déjà employés : tracer un cercle au compas, placer un milieu à la règle graduée.
 
-## Étape 1 : la liste (proposée le 2027-01-02, non validée)
+## Étape 1 : la liste (validée par David le 2027-01-02, telle quelle)
 
 **Utiliser les distances et les milieux**
 
@@ -68,3 +68,37 @@ Démarche : skill `/objectifs-chapitre`.
 - Les 5 points sont couverts.
 - Hors liste : médiatrice, cercle circonscrit, périmètre du disque (autres chapitres de 6e) ; « une corde peut-elle mesurer… ? »
   (`b8939937`), conséquence non citée par le programme.
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce. Les sept modèles d'exercices
+publiés servent à des séries (`3ec74bbc` aussi en 5e et en 4e) et mélangent plusieurs objectifs : ni découpés ni modifiés, « M'entraîner »
+seulement. Aucun objectif d'un autre chapitre ne les emploie.
+
+**Utiliser les distances et les milieux : proposé le 2027-01-02, non validé.** 13 modèles à créer.
+
+1. Calculer une longueur quand un point est sur un segment
+   - M'entraîner : `4a86db27`, O1a, O1b.
+   - Me tester, à créer, sans figure : O1a, les deux morceaux donnés, trouver le tout ; O1b, le tout et un morceau donnés, trouver l'autre
+     (piège : additionner).
+2. Comparer un trajet direct et un trajet qui fait un détour
+   - M'entraîner : `4a86db27`, O2a, O2b.
+   - Me tester, à créer : O2a, sur une figure, comparer AC + CB et AB, C sur le segment ou non ; O2b, AC et CB donnés, C hors du segment, « coche
+     toutes les longueurs possibles pour AB » (piège : la somme elle-même).
+3. Dire si un point est sur un segment quand on connaît trois longueurs
+   - M'entraîner : `bdad4a19` (méthode), `4a86db27`, O3a, O3b.
+   - Me tester, à créer : O3a, distances de quatre points à A et à B, « coche tous les points du segment [AB] » (piège : point aligné, mais hors du
+     segment) ; O3b, trois longueurs, « quel point est entre les deux autres ? », « aucun » compris.
+4. Calculer une longueur grâce au milieu d'un segment
+   - M'entraîner : `3ec74bbc`, O4a à O4c.
+   - Me tester, à créer, sans figure : O4a, le segment donné, trouver sa moitié ; O4b, la moitié donnée, trouver le segment. O4c, milieu d'une
+     moitié (deux étapes) : à créer, « M'entraîner » seulement.
+5. Dire si un point est le milieu d'un segment
+   - M'entraîner : `2a37e79d` (méthode), `3ec74bbc`, O5a, O5b.
+   - Me tester, à créer : O5a, quatre figures codées ou cotées, « coche toutes les figures où I est le milieu de [AB] » ; O5b, sans figure, oui, non ou
+     « on ne peut pas savoir » (piège : IA = IB seulement).
+6. Placer le milieu d'un segment
+   - M'entraîner : `30122acc` (méthode), O6a, O6b.
+   - Me tester, à créer, l'élève place le point : O6a, à la règle graduée, longueur avec des millimètres ; O6b, sur quadrillage, segment en biais.
+
+Pas pris : `4ad75841` (milieu au compas, avec la médiatrice : autre chapitre), cartes et vrai ou faux de cours.
