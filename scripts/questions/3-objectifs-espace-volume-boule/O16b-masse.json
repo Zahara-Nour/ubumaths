@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une bille pleine en acier a pour rayon ${{r}}~\\unit{cm}$ exactement. Un centimètre cube de cet acier a une masse de ${{m}}$ grammes.\n\nCalcule la masse de cette boule, arrondie au gramme.\n\nMasse $\\approx ?~\\unit{g}$",
+			"statement": "Une bille pleine en acier a pour rayon ${{eval:r;d}}~\\unit{cm}$ exactement. Un centimètre cube de cet acier a une masse de ${{eval:m;d}}$ grammes.\n\nCalcule la masse de cette boule, arrondie au gramme.\n\nMasse $\\approx ?~\\unit{g}$",
 			"variables": [
 				{
 					"name": "r",
@@ -62,16 +62,16 @@
 			],
 			"correction": {
 				"steps": [
-					"Volume de la boule, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
+					"Volume de la boule, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
 					"On multiplie le volume par la masse d'un centimètre cube, sans arrondir avant :",
-					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\times {{m}}\\approx {{eval:round(4*\\pi*r^3/3*m);d}}$$",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\times {{eval:m;d}}\\approx {{eval:round(4*\\pi*r^3/3*m);d}}$$",
 					"La masse de la boule est d'environ ${{eval:round(4*\\pi*r^3/3*m);d}}~\\unit{g}$ au gramme près."
 				]
 			},
 			"hint": "Calcule d'abord le volume. Si chaque centimètre cube a la même masse, comment trouver la masse totale ?"
 		},
 		{
-			"statement": "Une boule pleine en bois a pour diamètre ${{D}}~\\unit{cm}$ exactement. Un centimètre cube de ce bois a une masse de ${{m}}$ grammes.\n\nCalcule la masse de cette boule, arrondie au gramme.\n\nMasse $\\approx ?~\\unit{g}$",
+			"statement": "Une boule pleine en bois a pour diamètre ${{D}}~\\unit{cm}$ exactement. Un centimètre cube de ce bois a une masse de ${{eval:m;d}}$ grammes.\n\nCalcule la masse de cette boule, arrondie au gramme.\n\nMasse $\\approx ?~\\unit{g}$",
 			"variables": [
 				{
 					"name": "r",
@@ -122,14 +122,14 @@
 					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
 					"Volume de la boule, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
 					"On multiplie le volume par la masse d'un centimètre cube, sans arrondir avant :",
-					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\times {{m}}\\approx {{eval:round(4*\\pi*r^3/3*m);d}}$$",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\times {{eval:m;d}}\\approx {{eval:round(4*\\pi*r^3/3*m);d}}$$",
 					"La masse de la boule est d'environ ${{eval:round(4*\\pi*r^3/3*m);d}}~\\unit{g}$ au gramme près."
 				]
 			},
 			"hint": "Calcule d'abord le volume. Si chaque centimètre cube a la même masse, comment trouver la masse totale ?"
 		},
 		{
-			"statement": "Une boule pleine en verre a pour diamètre ${{D}}~\\unit{cm}$ exactement. Un centimètre cube de ce verre a une masse de ${{m}}$ grammes.\n\nCalcule la masse de cette boule, arrondie au gramme.\n\nMasse $\\approx ?~\\unit{g}$",
+			"statement": "Une boule pleine en verre a pour diamètre ${{D}}~\\unit{cm}$ exactement. Un centimètre cube de ce verre a une masse de ${{eval:m;d}}$ grammes.\n\nCalcule la masse de cette boule, arrondie au gramme.\n\nMasse $\\approx ?~\\unit{g}$",
 			"variables": [
 				{
 					"name": "r",
@@ -180,7 +180,7 @@
 					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
 					"Volume de la boule, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
 					"On multiplie le volume par la masse d'un centimètre cube, sans arrondir avant :",
-					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\times {{m}}\\approx {{eval:round(4*\\pi*r^3/3*m);d}}$$",
+					"$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\times {{eval:m;d}}\\approx {{eval:round(4*\\pi*r^3/3*m);d}}$$",
 					"La masse de la boule est d'environ ${{eval:round(4*\\pi*r^3/3*m);d}}~\\unit{g}$ au gramme près."
 				]
 			},

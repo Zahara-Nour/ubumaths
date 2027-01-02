@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Trois balles de tennis de rayon ${{r}}~\\unit{cm}$ sont rangées dans un tube. Le tube est un cylindre de même rayon que les balles. Elles sont empilées et touchent le fond et le couvercle.\n\nCalcule le volume laissé libre dans le tube, arrondi à l'unité.\n\nVolume libre $\\approx ?~\\unit{cm^3}$",
+			"statement": "Trois balles de tennis de rayon ${{eval:r;d}}~\\unit{cm}$ sont rangées dans un tube. Le tube est un cylindre de même rayon que les balles. Elles sont empilées et touchent le fond et le couvercle.\n\nCalcule le volume laissé libre dans le tube, arrondi à l'unité.\n\nVolume libre $\\approx ?~\\unit{cm^3}$",
 			"variables": [
 				{
 					"name": "r",
@@ -54,16 +54,16 @@
 			],
 			"correction": {
 				"steps": [
-					"La hauteur du tube est égale à trois diamètres :\n\n$$3\\times 2\\times {{r}}={{eval:6*r;d}}$$",
-					"Volume du tube :\n\n$$\\pi\\times {{r}}^2\\times {{eval:6*r;d}}\\approx {{eval:round(10*(6*\\pi*r^3))/10;d}}$$",
-					"Volume des trois balles :\n\n$$3\\times \\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(10*(12*\\pi*r^3/3))/10;d}}$$",
+					"La hauteur du tube est égale à trois diamètres :\n\n$$3\\times 2\\times {{eval:r;d}}={{eval:6*r;d}}$$",
+					"Volume du tube :\n\n$$\\pi\\times {{eval:r;d}}^2\\times {{eval:6*r;d}}\\approx {{eval:round(10*(6*\\pi*r^3))/10;d}}$$",
+					"Volume des trois balles :\n\n$$3\\times \\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(10*(12*\\pi*r^3/3))/10;d}}$$",
 					"On soustrait avec les valeurs exactes : il reste environ ${{eval:round(6*\\pi*r^3-12*\\pi*r^3/3);d}}~\\unit{cm^3}$ à l'unité près."
 				]
 			},
 			"hint": "Le volume libre est celui du tube moins celui de toutes les balles. Quelle est la hauteur du tube ?"
 		},
 		{
-			"statement": "Quatre balles en mousse de rayon ${{r}}~\\unit{cm}$ sont rangées dans un tube. Le tube est un cylindre de même rayon que les balles. Elles sont empilées et touchent le fond et le couvercle.\n\nCalcule le volume laissé libre dans le tube, arrondi à l'unité.\n\nVolume libre $\\approx ?~\\unit{cm^3}$",
+			"statement": "Quatre balles en mousse de rayon ${{eval:r;d}}~\\unit{cm}$ sont rangées dans un tube. Le tube est un cylindre de même rayon que les balles. Elles sont empilées et touchent le fond et le couvercle.\n\nCalcule le volume laissé libre dans le tube, arrondi à l'unité.\n\nVolume libre $\\approx ?~\\unit{cm^3}$",
 			"variables": [
 				{
 					"name": "r",
@@ -103,16 +103,16 @@
 			],
 			"correction": {
 				"steps": [
-					"La hauteur du tube est égale à quatre diamètres :\n\n$$4\\times 2\\times {{r}}={{eval:8*r;d}}$$",
-					"Volume du tube :\n\n$$\\pi\\times {{r}}^2\\times {{eval:8*r;d}}\\approx {{eval:round(10*(8*\\pi*r^3))/10;d}}$$",
-					"Volume des quatre balles :\n\n$$4\\times \\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(10*(16*\\pi*r^3/3))/10;d}}$$",
+					"La hauteur du tube est égale à quatre diamètres :\n\n$$4\\times 2\\times {{eval:r;d}}={{eval:8*r;d}}$$",
+					"Volume du tube :\n\n$$\\pi\\times {{eval:r;d}}^2\\times {{eval:8*r;d}}\\approx {{eval:round(10*(8*\\pi*r^3))/10;d}}$$",
+					"Volume des quatre balles :\n\n$$4\\times \\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(10*(16*\\pi*r^3/3))/10;d}}$$",
 					"On soustrait avec les valeurs exactes : il reste environ ${{eval:round(8*\\pi*r^3-16*\\pi*r^3/3);d}}~\\unit{cm^3}$ à l'unité près."
 				]
 			},
 			"hint": "Le volume libre est celui du tube moins celui de toutes les balles. Quelle est la hauteur du tube ?"
 		},
 		{
-			"statement": "Cinq balles de golf de rayon ${{r}}~\\unit{cm}$ sont rangées dans un tube. Le tube est un cylindre de même rayon que les balles. Elles sont empilées et touchent le fond et le couvercle.\n\nCalcule le volume laissé libre dans le tube, arrondi à l'unité.\n\nVolume libre $\\approx ?~\\unit{cm^3}$",
+			"statement": "Cinq balles de golf de rayon ${{eval:r;d}}~\\unit{cm}$ sont rangées dans un tube. Le tube est un cylindre de même rayon que les balles. Elles sont empilées et touchent le fond et le couvercle.\n\nCalcule le volume laissé libre dans le tube, arrondi à l'unité.\n\nVolume libre $\\approx ?~\\unit{cm^3}$",
 			"variables": [
 				{
 					"name": "r",
@@ -152,9 +152,9 @@
 			],
 			"correction": {
 				"steps": [
-					"La hauteur du tube est égale à cinq diamètres :\n\n$$5\\times 2\\times {{r}}={{eval:10*r;d}}$$",
-					"Volume du tube :\n\n$$\\pi\\times {{r}}^2\\times {{eval:10*r;d}}\\approx {{eval:round(10*(10*\\pi*r^3))/10;d}}$$",
-					"Volume des cinq balles :\n\n$$5\\times \\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(10*(20*\\pi*r^3/3))/10;d}}$$",
+					"La hauteur du tube est égale à cinq diamètres :\n\n$$5\\times 2\\times {{eval:r;d}}={{eval:10*r;d}}$$",
+					"Volume du tube :\n\n$$\\pi\\times {{eval:r;d}}^2\\times {{eval:10*r;d}}\\approx {{eval:round(10*(10*\\pi*r^3))/10;d}}$$",
+					"Volume des cinq balles :\n\n$$5\\times \\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(10*(20*\\pi*r^3/3))/10;d}}$$",
 					"On soustrait avec les valeurs exactes : il reste environ ${{eval:round(10*\\pi*r^3-20*\\pi*r^3/3);d}}~\\unit{cm^3}$ à l'unité près."
 				]
 			},

@@ -34,7 +34,7 @@ def exact(valeurs, texte, entier):
 
 
 modele('O13a-rayon-valeur-exacte', 'Calculer le volume d\'une boule : cas 1', 'Le rayon est donné, valeur exacte.', '3-021', [
-    exact('3|6|9|12', f'Une boule a pour {donnee("r")} exactement.', True), exact('2|4|5|7|8|10', f'Une boule a pour {donnee("r")} exactement.', False)], delay=90)
+    exact('3|6|9|12', f'Une boule a pour {donnee("r")} exactement.', True), exact('2|4|5|7|8|10', f'Une boule a pour {donnee("r")} exactement.', False)], delay=90, options={'constraints': {'form': 'off', 'spaces': 'off', 'products': 'off'}})  # « π × 32/3 » est juste : aucune forme n'est demandée
 
 
 def arrondi_diametre(texte, d, unite='cm'):
@@ -132,7 +132,7 @@ def billes(texte, bloc_v, calcul, variables, donne):
             (f'floor({quotient}/8)', *CUBE_D) if donne == 'D' else (f'floor(3*{bloc_v}/(4*\\pi*r^2))', *CARRE)]
     return variation(f'{texte} On fond tout le métal pour fabriquer des billes pleines de {donnee(donne)} chacune.\n\nCalcule le nombre de billes entières qu\'on peut fabriquer.\n\nNombre de billes $= ?$', variables, [exacte(x, faux)],
                      [*([MOITIE] if donne == 'D' else []), f'Volume du bloc de métal, en centimètres cubes :\n\n{calcul}', f'Volume d\'une bille, en centimètres cubes :\n\n$${QT}{{{{r}}}}^3\\approx {E("round(100*4*" + chr(92) + "pi*r^3/3)/100")}$$',
-                      f'On divise le volume du bloc par celui d\'une bille : on trouve environ {E(f"round(100*{quotient})/100")} billes.', f'On ne garde que les billes entières : on peut en fabriquer {E(x)} au plus.'], H16A,
+                      f'On divise le volume du bloc par celui d\'une bille : on trouve environ ${E(f"round(100*{quotient})/100")}$ billes.', f'On ne garde que les billes entières : on peut en fabriquer {E(x)} au plus.'], H16A,
                      [f'{quotient}-floor({quotient}) > 0.1', f'{quotient}-floor({quotient}) < 0.95', f'{quotient} > 9', f'{quotient} < 900', *differents(x, *(f[0] for f in faux))])
 
 

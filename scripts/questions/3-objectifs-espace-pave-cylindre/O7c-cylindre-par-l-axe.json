@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un cylindre a pour rayon ${{r}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. On le coupe par un plan qui contient son axe.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsommets: O O'\nsection: parallele 0\n```\n\nCalcule l'aire de la section en vraie grandeur.\n\nAire $= ?~\\unit{cm^2}$",
+			"statement": "Un cylindre a pour rayon ${{r}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. On le coupe par un plan qui contient son axe.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsection: parallele 0\n```\n\nCalcule l'aire de la section en vraie grandeur.\n\nAire $= ?~\\unit{cm^2}$",
 			"variables": [
 				{
 					"name": "r",
@@ -30,6 +30,7 @@
 				}
 			],
 			"conditions": [
+				"h <= 4*r",
 				"abs((D*h)-(r*h)) > 0.04",
 				"abs((D*h)-(4*r*h)) > 0.04",
 				"abs((D*h)-(2*(D+h))) > 0.04",
@@ -70,7 +71,7 @@
 			"hint": "Quelle est la forme de la section, et quelles sont ses dimensions ? Calcule ensuite l'aire de cette figure plane."
 		},
 		{
-			"statement": "Un cylindre a pour diamètre ${{D}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. On le coupe par un plan qui contient son axe.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsommets: O O'\nsection: parallele 0\n```\n\nCalcule l'aire de la section en vraie grandeur.\n\nAire $= ?~\\unit{cm^2}$",
+			"statement": "Un cylindre a pour diamètre ${{D}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. On le coupe par un plan qui contient son axe.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsection: parallele 0\n```\n\nCalcule l'aire de la section en vraie grandeur.\n\nAire $= ?~\\unit{cm^2}$",
 			"variables": [
 				{
 					"name": "r",
@@ -86,6 +87,7 @@
 				}
 			],
 			"conditions": [
+				"h <= 4*r",
 				"abs((D*h)-(r*h)) > 0.04",
 				"abs((D*h)-(4*r*h)) > 0.04",
 				"abs((D*h)-(2*(D+h))) > 0.04",
@@ -141,6 +143,7 @@
 				}
 			],
 			"conditions": [
+				"h <= 4*r",
 				"abs((D*h)-(r*h)) > 0.04",
 				"abs((D*h)-(4*r*h)) > 0.04",
 				"abs((D*h)-(2*(D+h))) > 0.04",

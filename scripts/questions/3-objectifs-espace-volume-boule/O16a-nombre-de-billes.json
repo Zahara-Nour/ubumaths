@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un bloc de métal est un cube de côté ${{a}}~\\unit{cm}$ exactement. On fond tout le métal pour fabriquer des billes pleines de rayon ${{r}}~\\unit{cm}$ chacune.\n\nCalcule le nombre de billes entières qu'on peut fabriquer.\n\nNombre de billes $= ?$",
+			"statement": "Un bloc de métal est un cube de côté ${{a}}~\\unit{cm}$ exactement. On fond tout le métal pour fabriquer des billes pleines de rayon ${{eval:r;d}}~\\unit{cm}$ chacune.\n\nCalcule le nombre de billes entières qu'on peut fabriquer.\n\nNombre de billes $= ?$",
 			"variables": [
 				{
 					"name": "a",
@@ -62,8 +62,8 @@
 			"correction": {
 				"steps": [
 					"Volume du bloc de métal, en centimètres cubes :\n\n$${{a}}^3={{eval:a^3;d}}$$",
-					"Volume d'une bille, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
-					"On divise le volume du bloc par celui d'une bille : on trouve environ {{eval:round(100*3*a^3/(4*\\pi*r^3))/100;d}} billes.",
+					"Volume d'une bille, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
+					"On divise le volume du bloc par celui d'une bille : on trouve environ ${{eval:round(100*3*a^3/(4*\\pi*r^3))/100;d}}$ billes.",
 					"On ne garde que les billes entières : on peut en fabriquer {{eval:floor(3*a^3/(4*\\pi*r^3));d}} au plus."
 				]
 			},
@@ -129,10 +129,10 @@
 			],
 			"correction": {
 				"steps": [
-					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
+					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{eval:r;d}}$$",
 					"Volume du bloc de métal, en centimètres cubes :\n\n$${{a}}\\times {{b}}\\times {{c}}={{eval:a*b*c;d}}$$",
-					"Volume d'une bille, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{r}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
-					"On divise le volume du bloc par celui d'une bille : on trouve environ {{eval:round(100*3*a*b*c/(4*\\pi*r^3))/100;d}} billes.",
+					"Volume d'une bille, en centimètres cubes :\n\n$$\\dfrac{4}{3}\\times\\pi\\times {{eval:r;d}}^3\\approx {{eval:round(100*4*\\pi*r^3/3)/100;d}}$$",
+					"On divise le volume du bloc par celui d'une bille : on trouve environ ${{eval:round(100*3*a*b*c/(4*\\pi*r^3))/100;d}}$ billes.",
 					"On ne garde que les billes entières : on peut en fabriquer {{eval:floor(3*a*b*c/(4*\\pi*r^3));d}} au plus."
 				]
 			},

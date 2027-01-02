@@ -96,7 +96,7 @@
 			"hint": "Un rayon joint le centre à un point de la sphère. Un diamètre joint deux points de la sphère en passant par le centre."
 		},
 		{
-			"statement": "Les points $A$ et $B$ sont sur une sphère de centre $O$ de rayon ${{r}}~\\unit{cm}$ et $AB={{D}}~\\unit{cm}$.\n\nLe segment $[AB]$ est :\n\n```choix\nmelanger: non\n- un rayon de la sphère\n- un diamètre de la sphère\n- ni l'un ni l'autre\n```",
+			"statement": "Les points $A$ et $B$ sont sur une sphère de centre $O$ et de rayon ${{r}}~\\unit{cm}$. On donne $AB={{D}}~\\unit{cm}$.\n\nLe segment $[AB]$ est :\n\n```choix\nmelanger: non\n- un rayon de la sphère\n- un diamètre de la sphère\n- ni l'un ni l'autre\n```",
 			"variables": [
 				{
 					"name": "r",
@@ -133,7 +133,7 @@
 			"hint": "Un rayon joint le centre à un point de la sphère. Un diamètre joint deux points de la sphère en passant par le centre."
 		},
 		{
-			"statement": "Les points $A$ et $B$ sont sur une sphère de centre $O$ de rayon ${{r}}~\\unit{cm}$ et $AB={{r}}~\\unit{cm}$.\n\nLe segment $[AB]$ est :\n\n```choix\nmelanger: non\n- un rayon de la sphère\n- un diamètre de la sphère\n- ni l'un ni l'autre\n```",
+			"statement": "Les points $A$ et $B$ sont sur une sphère de centre $O$ et de rayon ${{r}}~\\unit{cm}$. On donne $AB={{r}}~\\unit{cm}$.\n\nLe segment $[AB]$ est :\n\n```choix\nmelanger: non\n- un rayon de la sphère\n- un diamètre de la sphère\n- ni l'un ni l'autre\n```",
 			"variables": [
 				{
 					"name": "r",

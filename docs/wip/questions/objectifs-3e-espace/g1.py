@@ -85,8 +85,8 @@ modele('O3a-segment', 'Reconnaître un rayon, un diamètre et un grand cercle : 
     segment(f'{AB}. Le point $O$ est le milieu du segment $[AB]$.', 'AB', 1, 'Le segment joint deux points de la sphère et il passe par le centre : c\'est un diamètre.'),
     segment(f'{AB} et $O$ n\'est pas sur le segment $[AB]$.', 'AB', 2, 'Le segment joint deux points de la sphère, mais il ne passe pas par le centre : ce n\'est pas un diamètre. Aucune extrémité n\'est le centre : ce n\'est pas un rayon.'),
     segment('Le point $A$ est sur une sphère de centre $O$.', 'OA', 0, 'Le segment joint le centre à un point de la sphère : c\'est un rayon.'),
-    segment(f'{AB} de rayon {cm("{{r}}")} et $AB={{{{D}}}}~\\unit{{cm}}$.', 'AB', 1, 'La longueur $AB$ est le double du rayon : le segment passe par le centre, c\'est un diamètre.', L),
-    segment(f'{AB} de rayon {cm("{{r}}")} et $AB={{{{r}}}}~\\unit{{cm}}$.', 'AB', 2, 'Le segment a la même longueur qu\'un rayon, mais aucune de ses extrémités n\'est le centre : ce n\'est pas un rayon. Il est trop court pour être un diamètre.', L[:1]),
+    segment(f'{AB} et de rayon {cm("{{r}}")}. On donne $AB={{{{D}}}}~\\unit{{cm}}$.', 'AB', 1, 'La longueur $AB$ est le double du rayon : le segment passe par le centre, c\'est un diamètre.', L),
+    segment(f'{AB} et de rayon {cm("{{r}}")}. On donne $AB={{{{r}}}}~\\unit{{cm}}$.', 'AB', 2, 'Le segment a la même longueur qu\'un rayon, mais aucune de ses extrémités n\'est le centre : ce n\'est pas un rayon. Il est trop court pour être un diamètre.', L[:1]),
     segment('Le point $M$ est à l\'intérieur d\'une sphère de centre $O$.', 'OM', 2, 'Le point $M$ n\'est pas sur la sphère : le segment s\'arrête avant la surface. Ce n\'est ni un rayon ni un diamètre.')], delay=45)
 GC = ['un grand cercle', 'un cercle qui n\'est pas un grand cercle']
 H3B = 'Un grand cercle a le même centre et le même rayon que la sphère.'

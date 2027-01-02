@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une sphère de centre $O$ a pour diamètre ${{D}}~\\unit{cm}$. Le point $M$ est à ${{d}}~\\unit{cm}$ du centre $O$.\n\nLe point $M$ est :\n\n```choix\nmelanger: non\n- à l'intérieur de la sphère\n- sur la sphère\n- à l'extérieur de la sphère\n```",
+			"statement": "Une sphère de centre $O$ a pour diamètre ${{D}}~\\unit{cm}$. Le point $M$ est à ${{eval:d;d}}~\\unit{cm}$ du centre $O$.\n\nLe point $M$ est :\n\n```choix\nmelanger: non\n- à l'intérieur de la sphère\n- sur la sphère\n- à l'extérieur de la sphère\n```",
 			"variables": [
 				{
 					"name": "r",
@@ -54,7 +54,7 @@
 			"correction": {
 				"steps": [
 					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
-					"On compare la distance au rayon :\n\n$${{d}} > {{r}}$$",
+					"On compare la distance au rayon :\n\n$${{eval:d;d}} > {{r}}$$",
 					"La distance du point $M$ au centre est plus grande que le rayon : il est à l'extérieur de la sphère."
 				]
 			},
@@ -100,7 +100,7 @@
 			"hint": "Compare la distance du point au centre avec le rayon. Vérifie que les deux longueurs ont la même unité."
 		},
 		{
-			"statement": "Une sphère de centre $O$ a pour diamètre ${{D}}~\\unit{cm}$. Le point $M$ est à ${{d}}~\\unit{cm}$ du centre $O$.\n\nLe point $M$ est :\n\n```choix\nmelanger: non\n- à l'intérieur de la sphère\n- sur la sphère\n- à l'extérieur de la sphère\n```",
+			"statement": "Une sphère de centre $O$ a pour diamètre ${{D}}~\\unit{cm}$. Le point $M$ est à ${{eval:d;d}}~\\unit{cm}$ du centre $O$.\n\nLe point $M$ est :\n\n```choix\nmelanger: non\n- à l'intérieur de la sphère\n- sur la sphère\n- à l'extérieur de la sphère\n```",
 			"variables": [
 				{
 					"name": "r",
@@ -140,7 +140,7 @@
 			"correction": {
 				"steps": [
 					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{r}}$$",
-					"On compare la distance au rayon :\n\n$${{d}} < {{r}}$$",
+					"On compare la distance au rayon :\n\n$${{eval:d;d}} < {{r}}$$",
 					"La distance du point $M$ au centre est plus petite que le rayon : il est à l'intérieur de la sphère."
 				]
 			},

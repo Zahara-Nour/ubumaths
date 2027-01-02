@@ -4,12 +4,14 @@ Paquets : docs/wip/objectifs-3e-espace-progress.md. Le calcul des tirages, des a
 Aucune formule n'est suivie d'une ponctuation en fin de ligne : la phrase finit par un mot, ou la formule est seule sur sa ligne.
 """
 import os
+import re
 import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '../objectifs-3e-trigonometrie'))
 
-from commun import E, arrondi, bloc, case, conditions, ecrire_modeles, err, groupe, puces, q, qcm, reponse, var, variation  # noqa: E402,F401
+from commun import E, arrondi, bloc, case, conditions, err, groupe, puces, q, qcm, reponse, var, variation  # noqa: E402,F401
+from commun import ecrire_modeles as _ecrire_modeles  # noqa: E402
 
 G = ('3',)
 PROP, SECT, VOL = 'Géométrie > Solides > propriétés', 'Géométrie > Solides > sections planes', 'Grandeurs et mesures > Volumes > boule'
@@ -33,18 +35,20 @@ def boule(R, d):
 
 
 def cylindre(r, h, coupe):
-    return solide(f'forme: cylindre {r} {h}', "sommets: O O'", f'section: {coupe}')
+    # Un plan qui contient l'axe passe par O et O' : le bord de la section barrerait les deux lettres
+    lettres = [] if coupe == 'parallele 0' else ["sommets: O O'"]
+    return solide(f'forme: cylindre {r} {h}', *lettres, f'section: {coupe}')
 
 
 def pave(l, p, h, face, k):
     return solide(f'forme: pave {l} {p} {h}', 'sommets: A B C D E F G H', f'section: parallele {face} {k}')
 
 
-def profil(R, d, texte):
+def profil(R, d, texte, bas=False):
     """Coupe plane : cercle de centre O, corde à la distance d, triangle OHM rectangle en H."""
     y = E(f'round(100*(3.3+2.7*({d})/({R})))/100')
     demi = f'2.7*sqrt(({R})^2-({d})^2)/({R})'
-    return bloc(['O = point(5, 3.3, etiquette="bas")', f'H = point(5, {y}, etiquette="haut-gauche")', f'M = point({E(f"round(100*(5+{demi}))/100")}, {y}, etiquette="droite")',
+    return bloc([f'O = point(5, 3.3, etiquette="{"haut" if bas else "bas"}")', f'H = point(5, {y}, etiquette="{"haut" if bas else "bas"}-gauche")', f'M = point({E(f"round(100*(5+{demi}))/100")}, {y}, etiquette="droite")',
                  f'N = point({E(f"round(100*(5-{demi}))/100")}, {y}, visible=faux)', 'cercle(O, 2.7)', 'segment(N, M)', 'segment(O, H)', 'segment(O, M)', 'angle(O, H, M, marque="carre")'], texte, '6.6')
 
 
@@ -68,3 +72,24 @@ def en_pi(x, erreurs):
 TRIPLET = [var('R', '5|10|13|15|17|20'), var('d', '3|4|5|6|8|9|12|15|16')]
 T_COND = ['d < R', 'abs(sqrt(abs(R^2-d^2))-round(sqrt(abs(R^2-d^2)))) < 0.0001']
 C = var('c', 'eval:round(sqrt(abs(R^2-d^2)))')
+
+
+def decimales(v):
+    """Une variable non entière s'affiche en fraction (« 3/2 cm ») : on écrit sa valeur décimale partout dans les textes."""
+    noms = [x['name'] for x in v['variables'] if ('/' in x['expression'] if x['expression'].startswith('eval:') else re.search(r'\d\.\d', x['expression']))]
+
+    def f(t):
+        for n in noms:
+            t = t.replace('{{' + n + '}}', '{{eval:' + n + ';d}}')
+        return t
+    v['statement'], v['correction']['steps'] = f(v['statement']), [f(e) for e in v['correction']['steps']]
+
+
+def ecrire_modeles(modele):
+    suite = _ecrire_modeles(modele)
+
+    def m(nom, titre, description, point, variations, *reste, **autres):
+        for v in variations:
+            decimales(v)
+        return suite(nom, titre, description, point, variations, *reste, **autres)
+    return m

@@ -41,8 +41,8 @@ H10 = 'Le centre de la boule, le centre de la section et un point de son bord fo
 VUE = 'Boule vue de profil : cercle de centre O, section de centre H, triangle OHM rectangle en H.'
 
 
-def schema(R, d, suite=''):
-    return f'On note $H$ le centre de la section et $M$ un point de son bord. Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon de la boule.{suite}\n\n{profil(R, d, VUE)}'
+def schema(R, d, bas=False):
+    return f'On note $H$ le centre de la section et $M$ un point de son bord. Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon de la boule.\n\n{profil(R, d, VUE, bas)}'
 
 
 SOUS = ('Longueurs soustraites', 'On ne soustrait pas les longueurs : ce sont leurs carrés qui se soustraient, avec le théorème de Pythagore.')
@@ -117,7 +117,7 @@ def hauteur(texte, donne):
             ('R-c', *SOUS), ('R+d', 'Distance ajoutée', 'La surface de l\'eau est plus bas que le centre : on retire la distance du rayon, on ne l\'ajoute pas.')]
     return variation(f'{texte}\n\nCalcule la hauteur d\'eau au milieu du récipient.\n\n{trou("Hauteur")}', [*TRIPLET, C, var('S', 'eval:2*c')], [exacte('R-d', faux)],
                      ['La surface de l\'eau est une section de la boule dont le récipient est la moitié. Le centre $O$ de cette boule est au niveau du bord.',
-                      *([f'Le rayon de la surface est la moitié de son diamètre : il mesure {cm("{{c}}")} exactement.'] if donne == 'S' else []), schema('{{R}}', '(0-d)'),
+                      *([f'Le rayon de la surface est la moitié de son diamètre : il mesure {cm("{{c}}")} exactement.'] if donne == 'S' else []), schema('{{R}}', '(0-d)', True),
                       egalite('OH', 'HM', '{{R}}', '{{c}}', 'R^2-c^2'), racine('OH', 'R^2-c^2', '{{d}}'), 'Du centre au fond, il y a un rayon. La hauteur d\'eau est la différence :', '$${{R}}-{{d}}=' + E('R-d') + '$$'],
                      H12A, [*T_COND, *differents('R-d', 'd', 'R-c', 'R+d')])
 

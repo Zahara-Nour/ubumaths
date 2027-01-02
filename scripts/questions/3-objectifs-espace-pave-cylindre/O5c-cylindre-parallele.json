@@ -61,7 +61,7 @@
 			"hint": "Le dessin en perspective déforme les angles et les cercles. Imagine la coupe vue de face."
 		},
 		{
-			"statement": "Un cylindre est coupé par un plan qui contient son axe $(OO')$ tout entier.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsommets: O O'\nsection: parallele 0\n```\n\nEn vraie grandeur, la section est :\n\n```choix\nmelanger: non\n- un rectangle\n- un disque\n- une ellipse aplatie\n- un parallélogramme sans angle droit\n```",
+			"statement": "Un cylindre est coupé par un plan qui contient son axe tout entier.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsection: parallele 0\n```\n\nEn vraie grandeur, la section est :\n\n```choix\nmelanger: non\n- un rectangle\n- un disque\n- une ellipse aplatie\n- un parallélogramme sans angle droit\n```",
 			"variables": [
 				{
 					"name": "r",

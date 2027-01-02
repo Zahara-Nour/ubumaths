@@ -12,6 +12,13 @@
 	"shared": {
 		"cleanCoefficients": true
 	},
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off",
+			"products": "off"
+		}
+	},
 	"variations": [
 		{
 			"statement": "Une boule a pour rayon ${{r}}~\\unit{cm}$ exactement.\n\nCalcule le volume de cette boule. Donne la valeur exacte, avec $\\pi$ dans la réponse.\n\nVolume $= ?~\\unit{cm^3}$",

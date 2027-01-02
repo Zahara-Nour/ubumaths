@@ -46,7 +46,7 @@ modele('O5b-cylindre-perpendiculaire', 'Reconnaître la forme d\'une section de 
     forme('Un saucisson a la forme d\'un cylindre. On coupe une rondelle : la lame du couteau est perpendiculaire à l\'axe du saucisson.', 1, R_PERP)], delay=40)
 modele('O5c-cylindre-parallele', 'Reconnaître la forme d\'une section de pavé ou de cylindre : cas 3', 'Un cylindre coupé parallèlement à son axe.', '3-020', [
     forme(f'Un cylindre est coupé par un plan parallèle à son axe $(OO\')$ sans passer par cet axe.\n\n{cylindre("{{r}}", "{{h}}", "parallele {{k}}")}', 0, R_PARA, [var('r', '3..5'), var('h', '4..9'), var('k', '1..2')]),
-    forme(f'Un cylindre est coupé par un plan qui contient son axe $(OO\')$ tout entier.\n\n{cylindre("{{r}}", "{{h}}", "parallele 0")}', 0, R_PARA, CYL[:2]),
+    forme(f'Un cylindre est coupé par un plan qui contient son axe tout entier.\n\n{cylindre("{{r}}", "{{h}}", "parallele 0")}', 0, R_PARA, CYL[:2]),
     forme('Une bûche a la forme d\'un cylindre. On la fend dans le sens de la longueur : le plan de coupe est parallèle à son axe.', 0, R_PARA)], delay=40)
 
 # --- 6 : dimensions -----------------------------------------------------------------------------------------------------------------
@@ -93,7 +93,7 @@ def disque(donne, cherche):
                      f'{cylindre("{{r}}", "{{h}}", "perpendiculaire {{k}}")}\n\nLa section est un disque. Donne son {nom[cherche]} en vraie grandeur.\n\n{trou(nom[cherche].capitalize())}',
                      [var('r', '3..8'), D2, var('h', '7..19'), var('k', '1..6')], [exacte(cherche, faux)],
                      ['La section est un disque superposable à la base du cylindre.', f'Elle a donc pour rayon {cm("{{r}}")} et pour diamètre {cm("{{D}}")} en vraie grandeur.'], H6,
-                     ['k < h-1', *differents('r', 'D', 'k', 'h')])
+                     ['k < h-1', 'h <= 3*r', *differents('r', 'D', 'k', 'h')])
 
 
 modele('O6b-cylindre-perpendiculaire', 'Donner les dimensions d\'une section de pavé ou de cylindre : cas 2', 'Un cylindre coupé perpendiculairement à son axe.', '3-020', [
@@ -108,7 +108,7 @@ def axial(donne):
     return variation(f'Un cylindre a pour {nom} {cm("{{" + donne + "}}")} et pour hauteur {cm("{{h}}")}. On le coupe par un plan qui contient son axe.\n\n{cylindre("{{r}}", "{{h}}", "parallele 0")}\n\n'
                      f'La section est un rectangle. Donne ses dimensions.\n\n{trou("Hauteur")}\n\n{trou("Largeur")}', [var('r', '2..7'), D2, var('h', '5..15')], [exacte('h', haut), exacte('D', large)],
                      ['La hauteur du rectangle est celle du cylindre.', 'Le plan passe par le centre de chaque base : la largeur du rectangle est un diamètre de la base.',
-                      (f'$${{{{D}}}}=2\\times {{{{r}}}}$$' if donne == 'r' else 'Le diamètre est donné : il n\'y a pas de calcul à faire.')], H6C, differents('h', 'D', 'r', '4*r', '2*h'))
+                      (f'$$2\\times {{{{r}}}}={{{{D}}}}$$' if donne == 'r' else 'Le diamètre est donné : il n\'y a pas de calcul à faire.')], H6C, ['h <= 4*r', *differents('h', 'D', 'r', '4*r', '2*h')])
 
 
 modele('O6c-cylindre-par-l-axe', 'Donner les dimensions d\'une section de pavé ou de cylindre : cas 3', 'Un cylindre coupé par un plan qui contient l\'axe.', '3-020', [axial('r'), axial('D')], level=2, delay=60)
@@ -140,7 +140,7 @@ def aire_disque(donne, texte, unite='cm', figure=True):
     return variation(f'{texte.format(nom=nom, val=cm("{{" + donne + "}}", unite), h=cm("{{h}}", unite))}\n\n' + (cylindre('{{r}}', '{{h}}', 'perpendiculaire {{k}}') + '\n\n' if figure else '')
                      + f'Calcule l\'aire de la section, arrondie au dixième.\n\n{trou("Aire", unite + "^2", True)}', [var('r', '2..9'), D2, var('h', '5..18'), var('k', '2..4')], [reponse(x, faux)],
                      [f'La section est un disque superposable à la base du cylindre : son rayon est de {cm("{{r}}", unite)} exactement.', 'L\'aire d\'un disque est égale à pi fois le carré de son rayon.',
-                      f'$$\\pi\\times {{{{r}}}}^2\\approx {E(arrondi(x))}$$', f'L\'aire de la section est d\'environ {cm(E(arrondi(x)), unite + "^2")} au dixième près.'], H7, conditions(x, faux))
+                      f'$$\\pi\\times {{{{r}}}}^2\\approx {E(arrondi(x))}$$', f'L\'aire de la section est d\'environ {cm(E(arrondi(x)), unite + "^2")} au dixième près.'], H7, [*conditions(x, faux), *(['h <= 3*r'] if figure else [])])
 
 
 modele('O7b-cylindre-perpendiculaire', 'Calculer l\'aire d\'une section de pavé ou de cylindre : cas 2', 'Un cylindre coupé perpendiculairement à son axe.', '3-020', [
@@ -157,7 +157,7 @@ def aire_axiale(donne, texte, figure=True):
     return variation(f'{texte.format(nom=nom, val=cm("{{" + donne + "}}"), h=cm("{{h}}"))}\n\n' + (cylindre('{{r}}', '{{h}}', 'parallele 0') + '\n\n' if figure else '') + f'Calcule l\'aire de la section en vraie grandeur.\n\n{trou("Aire", "cm^2")}',
                      [var('r', '2..9'), D2, var('h', '5..16')], [exacte('D*h', faux)],
                      ['La section est un rectangle. Sa hauteur est celle du cylindre et sa largeur est le diamètre de la base.', *(['$$2\\times {{r}}={{D}}$$'] if donne == 'r' else []),
-                      f'$${{{{D}}}}\\times {{{{h}}}}={E("D*h")}$$', f'L\'aire de la section est de {cm(E("D*h"), "cm^2")} en vraie grandeur.'], H7, differents('D*h', 'r*h', '4*r*h', '2*(D+h)'))
+                      f'$${{{{D}}}}\\times {{{{h}}}}={E("D*h")}$$', f'L\'aire de la section est de {cm(E("D*h"), "cm^2")} en vraie grandeur.'], H7, ['h <= 4*r', *differents('D*h', 'r*h', '4*r*h', '2*(D+h)')])
 
 
 modele('O7c-cylindre-par-l-axe', 'Calculer l\'aire d\'une section de pavé ou de cylindre : cas 3', 'Un cylindre coupé par un plan qui contient l\'axe.', '3-020', [

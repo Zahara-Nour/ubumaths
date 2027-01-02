@@ -65,7 +65,7 @@
 			"hint": "Un grand cercle a le même rayon que la sphère. Comment calcule-t-on la longueur d'un cercle ?"
 		},
 		{
-			"statement": "Un globe terrestre est une sphère de rayon ${{r}}~\\unit{cm}$ exactement.\n\nCalcule la longueur d'un grand cercle de cette sphère, arrondie au dixième.\n\nLongueur $\\approx ?~\\unit{cm}$",
+			"statement": "Un globe terrestre est une sphère de rayon ${{eval:r;d}}~\\unit{cm}$ exactement.\n\nCalcule la longueur d'un grand cercle de cette sphère, arrondie au dixième.\n\nLongueur $\\approx ?~\\unit{cm}$",
 			"variables": [
 				{
 					"name": "n",
@@ -113,7 +113,7 @@
 				"steps": [
 					"Un grand cercle a le même rayon que la sphère.",
 					"La longueur d'un cercle est égale à deux fois pi fois son rayon.",
-					"$$2\\times\\pi\\times {{r}}\\approx {{eval:round(10*(2*\\pi*r))/10;d}}$$",
+					"$$2\\times\\pi\\times {{eval:r;d}}\\approx {{eval:round(10*(2*\\pi*r))/10;d}}$$",
 					"La longueur d'un grand cercle est d'environ ${{eval:round(10*(2*\\pi*r))/10;d}}~\\unit{cm}$ au dixième près."
 				]
 			},

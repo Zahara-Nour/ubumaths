@@ -69,7 +69,7 @@
 			"hint": "Un grand cercle a le même rayon que la sphère. Comment calcule-t-on la longueur d'un cercle ?"
 		},
 		{
-			"statement": "Un ballon de basket est une sphère de diamètre ${{D}}~\\unit{cm}$ exactement.\n\nCalcule la longueur d'un grand cercle de cette sphère, arrondie au dixième.\n\nLongueur $\\approx ?~\\unit{cm}$",
+			"statement": "Un ballon de basket est une sphère de diamètre ${{eval:D;d}}~\\unit{cm}$ exactement.\n\nCalcule la longueur d'un grand cercle de cette sphère, arrondie au dixième.\n\nLongueur $\\approx ?~\\unit{cm}$",
 			"variables": [
 				{
 					"name": "n",
@@ -121,7 +121,7 @@
 				"steps": [
 					"Un grand cercle a le même diamètre que la sphère.",
 					"La longueur d'un cercle est égale à pi fois son diamètre.",
-					"$$\\pi\\times {{D}}\\approx {{eval:round(10*(2*\\pi*r))/10;d}}$$",
+					"$$\\pi\\times {{eval:D;d}}\\approx {{eval:round(10*(2*\\pi*r))/10;d}}$$",
 					"La longueur d'un grand cercle est d'environ ${{eval:round(10*(2*\\pi*r))/10;d}}~\\unit{cm}$ au dixième près."
 				]
 			},

@@ -52,7 +52,7 @@
 			"hint": "Compare la distance du centre au plan avec le rayon de la boule."
 		},
 		{
-			"statement": "Une boule de centre $O$ a pour rayon ${{R}}~\\unit{cm}$. Un plan est à ${{d}}~\\unit{cm}$ du point $O$.\n\nLa section de la boule par ce plan est :\n\n```choix\nmelanger: non\n- un disque de même rayon que la boule\n- un disque plus petit\n- un seul point\n- vide : le plan ne coupe pas la boule\n```",
+			"statement": "Une boule de centre $O$ a pour rayon ${{R}}~\\unit{cm}$. Un plan est à ${{eval:d;d}}~\\unit{cm}$ du point $O$.\n\nLa section de la boule par ce plan est :\n\n```choix\nmelanger: non\n- un disque de même rayon que la boule\n- un disque plus petit\n- un seul point\n- vide : le plan ne coupe pas la boule\n```",
 			"variables": [
 				{
 					"name": "R",
@@ -92,14 +92,14 @@
 			],
 			"correction": {
 				"steps": [
-					"On compare la distance au rayon :\n\n$${{d}} < {{R}}$$",
+					"On compare la distance au rayon :\n\n$${{eval:d;d}} < {{R}}$$",
 					"La distance est plus petite que le rayon : la section est un disque, plus petit que celui qui passe par le centre."
 				]
 			},
 			"hint": "Compare la distance du centre au plan avec le rayon de la boule."
 		},
 		{
-			"statement": "Une boule de centre $O$ a pour diamètre ${{D}}~\\unit{cm}$. Un plan est à ${{d}}~\\unit{cm}$ du point $O$.\n\nLa section de la boule par ce plan est :\n\n```choix\nmelanger: non\n- un disque de même rayon que la boule\n- un disque plus petit\n- un seul point\n- vide : le plan ne coupe pas la boule\n```",
+			"statement": "Une boule de centre $O$ a pour diamètre ${{D}}~\\unit{cm}$. Un plan est à ${{eval:d;d}}~\\unit{cm}$ du point $O$.\n\nLa section de la boule par ce plan est :\n\n```choix\nmelanger: non\n- un disque de même rayon que la boule\n- un disque plus petit\n- un seul point\n- vide : le plan ne coupe pas la boule\n```",
 			"variables": [
 				{
 					"name": "R",
@@ -144,7 +144,7 @@
 			"correction": {
 				"steps": [
 					"Le rayon est la moitié du diamètre :\n\n$${{D}}\\div 2={{R}}$$",
-					"On compare la distance au rayon :\n\n$${{d}} < {{R}}$$",
+					"On compare la distance au rayon :\n\n$${{eval:d;d}} < {{R}}$$",
 					"La distance est plus petite que le rayon : la section est un disque, plus petit que celui qui passe par le centre."
 				]
 			},

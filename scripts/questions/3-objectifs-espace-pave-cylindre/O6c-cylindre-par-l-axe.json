@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un cylindre a pour rayon ${{r}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. On le coupe par un plan qui contient son axe.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsommets: O O'\nsection: parallele 0\n```\n\nLa section est un rectangle. Donne ses dimensions.\n\nHauteur $= ?~\\unit{cm}$\n\nLargeur $= ?~\\unit{cm}$",
+			"statement": "Un cylindre a pour rayon ${{r}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. On le coupe par un plan qui contient son axe.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsection: parallele 0\n```\n\nLa section est un rectangle. Donne ses dimensions.\n\nHauteur $= ?~\\unit{cm}$\n\nLargeur $= ?~\\unit{cm}$",
 			"variables": [
 				{
 					"name": "r",
@@ -30,6 +30,7 @@
 				}
 			],
 			"conditions": [
+				"h <= 4*r",
 				"abs((h)-(D)) > 0.04",
 				"abs((h)-(r)) > 0.04",
 				"abs((h)-(4*r)) > 0.04",
@@ -82,13 +83,13 @@
 				"steps": [
 					"La hauteur du rectangle est celle du cylindre.",
 					"Le plan passe par le centre de chaque base : la largeur du rectangle est un diamètre de la base.",
-					"$${{D}}=2\\times {{r}}$$"
+					"$$2\\times {{r}}={{D}}$$"
 				]
 			},
 			"hint": "Le plan passe par le centre de chaque base. Quelle longueur de la base voit-on sur la section ?"
 		},
 		{
-			"statement": "Un cylindre a pour diamètre ${{D}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. On le coupe par un plan qui contient son axe.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsommets: O O'\nsection: parallele 0\n```\n\nLa section est un rectangle. Donne ses dimensions.\n\nHauteur $= ?~\\unit{cm}$\n\nLargeur $= ?~\\unit{cm}$",
+			"statement": "Un cylindre a pour diamètre ${{D}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. On le coupe par un plan qui contient son axe.\n\n```solide\nforme: cylindre {{r}} {{h}}\nsection: parallele 0\n```\n\nLa section est un rectangle. Donne ses dimensions.\n\nHauteur $= ?~\\unit{cm}$\n\nLargeur $= ?~\\unit{cm}$",
 			"variables": [
 				{
 					"name": "r",
@@ -104,6 +105,7 @@
 				}
 			],
 			"conditions": [
+				"h <= 4*r",
 				"abs((h)-(D)) > 0.04",
 				"abs((h)-(r)) > 0.04",
 				"abs((h)-(4*r)) > 0.04",
@@ -167,11 +169,11 @@
 			"description": "juste",
 			"variationIndex": 0,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["14", "6"],
+			"answers": ["7", "12"],
 			"expected": {
 				"status": "correct"
 			}
@@ -180,11 +182,11 @@
 			"description": "Dimensions échangées",
 			"variationIndex": 0,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["6", "6"],
+			"answers": ["12", "12"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as échangé la hauteur et la largeur du rectangle."
@@ -194,11 +196,11 @@
 			"description": "Hauteur doublée",
 			"variationIndex": 0,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["28", "6"],
+			"answers": ["14", "12"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "La hauteur ne se double pas : la section a la même hauteur que le cylindre."
@@ -208,11 +210,11 @@
 			"description": "Rayon et diamètre confondus",
 			"variationIndex": 0,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["14", "3"],
+			"answers": ["7", "6"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as confondu le rayon et le diamètre : le diamètre est le double du rayon."
@@ -222,11 +224,11 @@
 			"description": "Dimensions échangées",
 			"variationIndex": 0,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["14", "14"],
+			"answers": ["7", "7"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as échangé la hauteur et la largeur du rectangle."
@@ -236,11 +238,11 @@
 			"description": "Doublé une fois de trop",
 			"variationIndex": 0,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["14", "12"],
+			"answers": ["7", "24"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as doublé une fois de trop : la largeur est égale au diamètre, le double du rayon."
@@ -250,11 +252,11 @@
 			"description": "juste",
 			"variationIndex": 1,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["14", "6"],
+			"answers": ["7", "12"],
 			"expected": {
 				"status": "correct"
 			}
@@ -263,11 +265,11 @@
 			"description": "Dimensions échangées",
 			"variationIndex": 1,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["6", "6"],
+			"answers": ["12", "12"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as échangé la hauteur et la largeur du rectangle."
@@ -277,11 +279,11 @@
 			"description": "Hauteur doublée",
 			"variationIndex": 1,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["28", "6"],
+			"answers": ["14", "12"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "La hauteur ne se double pas : la section a la même hauteur que le cylindre."
@@ -291,11 +293,11 @@
 			"description": "Rayon et diamètre confondus",
 			"variationIndex": 1,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["14", "3"],
+			"answers": ["7", "6"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as confondu le rayon et le diamètre : le diamètre est le double du rayon."
@@ -305,11 +307,11 @@
 			"description": "Dimensions échangées",
 			"variationIndex": 1,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["14", "14"],
+			"answers": ["7", "7"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as échangé la hauteur et la largeur du rectangle."
@@ -319,11 +321,11 @@
 			"description": "Doublé une fois de trop",
 			"variationIndex": 1,
 			"variables": {
-				"r": "3",
-				"h": "14",
-				"D": "6"
+				"r": "6",
+				"h": "7",
+				"D": "12"
 			},
-			"answers": ["14", "12"],
+			"answers": ["7", "24"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as doublé une fois de trop : la largeur est égale au diamètre, le double du rayon."
