@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2027-01-02._
 
 - **État** : liste de 17 objectifs validée le 2027-01-02 ; paquets (étape 2) en cours, groupe par groupe.
-- **Prochaine action** : groupe 1 validé ; après le groupe 2, proposer les paquets des groupes 3 et 4.
-- **En attente de David** : la validation des paquets du groupe 2, « Deux épreuves à la suite ».
+- **Prochaine action** : groupes 1 et 2 validés ; après le groupe 3, proposer les paquets du groupe 4.
+- **En attente de David** : la validation des paquets du groupe 3, « Fréquence et probabilité ».
 - **Pièges** : `b28ed4fa` (Deux épreuves) et `abd1eeb7` (Contraire, réunion, intersection) sont des modèles de 4e, partagés :
   créer à côté, jamais découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-probabilites`, branche `feat/objectifs-3e-probabilites`.
@@ -70,8 +70,11 @@ Démarche : skill `/objectifs-chapitre`. Voisin : [probabilités de 2de](../arch
 | 17             | 034, 035                                         |
 
 Les 4 points sont couverts. Hors de la liste : écrire un évènement comme un ensemble d'issues, évènement contraire, probabilité à
-une seule épreuve (4e, dans « Préparation ») ; écrire en entier un programme de simulation (le site ne corrige pas un programme
-Scratch qui utilise le hasard : à vérifier à l'étape 2).
+une seule épreuve (4e, dans « Préparation ») ; écrire en entier un programme de simulation.
+
+Vérifié le 2027-01-02 : le bloc `calcul` (`niveau: 3e`, outil 125) **corrige** un programme à assembler avec « nombre aléatoire », en
+comparant les résultats et leurs chances. Un 18e objectif, « Écrire un programme qui simule une expérience aléatoire », est donc
+possible : à demander à David avec le groupe 4.
 
 ## Étape 2 : les deux paquets
 
@@ -98,7 +101,7 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
 Écartés, ils restent dans leurs séries : `cd2ffd9b` (mêle 1, 2, 3 et 4 ; sert aussi en 2de et 1re G), `2c0bc696` (mêle 3 et 5 ; idem),
 `ff9aafea` (mêle 1 et 2), `51eae167` (4e), `abd1eeb7` (4e, écrire un ensemble).
 
-**Deux épreuves à la suite : PROPOSÉ, à valider par David.** 9 modèles à créer. Toujours des épreuves indépendantes (avec remise).
+**Deux épreuves à la suite : validé par David le 2027-01-02.** 9 modèles à créer. Toujours des épreuves indépendantes (avec remise).
 
 6. Nombre d'issues
    - Me tester, à créer : O6a deux objets différents (pièce et dé, menu) ; O6b deux fois le même objet. Erreurs : nombres
@@ -116,3 +119,21 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
      la pièce « se rattrape »).
 
 Écarté : `bfb21166` (mêle 7 et 8, « et », « ou » ; difficile ; reste dans le Bilan).
+
+**Fréquence et probabilité : PROPOSÉ, à valider par David.** 2 modèles à créer ; 5 modèles de 2de repris tels quels (`grades` = 2
+seulement, à dire à David ; énoncés sans Python ni notion de 2de, coup de pouce déjà là).
+
+10. Estimer une probabilité
+    - Les deux paquets : `d6d14b59` (2de, cas 1). Erreurs : effectif recopié, une chance sur deux.
+11. L'estimation la plus fiable
+    - M'entraîner : `302655b9`, `84f79eda` (3e), `a3952700` (2de, quelle fréquence vient de la plus longue série), et le suivant.
+    - Me tester : `8b97db2e` (2de, cas 2).
+12. Prévoir environ combien de fois
+    - Les deux paquets : `5015bd66` (probabilité à calculer), `a57e03f2` (à estimer d'abord), tous deux de 2de.
+13. Des résultats qui font douter
+    - M'entraîner : `818ef381` (6e).
+    - Me tester, à créer : O13a pièce, roue ou urne, effectif donné, trois conclusions possibles (trop peu d'essais, rien ne montre,
+      sans doute faux) ; O13b deux dés, lequel est suspect. Erreurs : conclure sur une série courte, attendre l'égalité exacte.
+
+Écartés : `6f76aeac` (mêle 10 et 12), `15cb3a83` (2de, mêle 9, 11 et 13), `bb4dc318` et `17a469bb` (4e, dans Préparation),
+`b13443bb` (cours).
