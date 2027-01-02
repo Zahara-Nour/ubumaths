@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées le 2027-01-02. Étape 3 : les 44 modèles sont en prod, en brouillon, rangés et tagués
-  (PR #5006 mergée, migration `20270102103146` appliquée). Publication simulée : 44 sur 44. Étape 4 préparée :
-  `scripts/objectifs/chapitres/6-division.json` (19 objectifs, section « Les exercices »), refusé tant que les 44 sont en brouillon.
-- **Prochaine action** : une fois les 4 lots publiés, simuler les objectifs (0 refus), PR, merge, puis David lance
-  `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/6-division.json --publier` ; vérifier en base ; étape 5.
-- **En attente de David** : publier les 4 lots (`publier-lot.ts --dir <chemin absolu> --publier`). Relecture des 44 modèles
-  validée par David le 2027-01-02. Retrait des 4 séries : à valider à l'étape 5.
+- **État** : étapes 1 à 3 finies, 44 modèles publiés par David le 2027-01-02. Étape 4 : fichier des 19 objectifs simulé sans
+  refus ; les 4 séries en double sont ôtées de `scripts/series/chapitres/6-division.json` (9 restent).
+- **Prochaine action** : PR mergée, David écrit les objectifs ; vérifier en base (19, 4 groupes, une section) ; étape 5 (retrait
+  des 4 séries : `retirer-series-remplacees.ts`, simulation puis accord de David) ; étape 6.
+- **En attente de David** : depuis le dépôt principal, `creer-objectifs-chapitre.ts --fichier
+scripts/objectifs/chapitres/6-division.json --publier` ; puis son accord pour le retrait.
 - **Pièges** : une fois les ids écrits, ne plus relancer `g1.py` à `g4.py` (ils les effacent). Division posée sur téléphone :
   la grille défile à droite dès que le dividende a 4 chiffres ou des décimales.
 - **Worktree** : `../ubumaths-wt-objectifs-6e-division`, branche `feat/objectifs-6e-division-objectifs`.
