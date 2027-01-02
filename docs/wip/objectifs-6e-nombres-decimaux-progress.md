@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : les 34 modèles neufs sont relus et publiés (2027-01-02) ; le fichier des 21 objectifs est mergé (PR #5009),
-  `scripts/objectifs/chapitres/6-nombres-decimaux.json`, simulation verte (68 modèles).
-- **Prochaine action** : vérifier en base les 21 objectifs, puis demander l'accord pour retirer les 6 séries en double
-  (5 Applications, et Comparer et ranger · Problèmes ; rattachées à ce seul chapitre, aucune évaluation ni devoir).
-- **En attente de David** : `creer-objectifs-chapitre.ts --fichier … --publier`, puis l'accord sur les séries.
+- **État** : 34 modèles neufs publiés ; 21 objectifs écrits en prod et relus, conformes au fichier (2027-01-02, PR #5009).
+- **Prochaine action** : après le retrait, vérifier en base les 12 séries restantes, puis étape 6 (aperçu,
+  `objectifs-lots.md`, archivage).
+- **En attente de David** : son accord pour retirer 6 séries en double (5 Applications, et Comparer et ranger ·
+  Problèmes ; aucun autre usage), simulation verte ; il lance `retirer-series-remplacees.ts --publier`.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
