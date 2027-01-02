@@ -197,6 +197,9 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - `pr:merger` peut finir sans merger (coupure réseau, « Rien n'est mergé ») : lire l'état `MERGED` avant d'écrire la suite au journal
   sur `main`, sinon conflit avec la PR.
 - Programme en blocs à assembler : `essai-du-lot.ts` ne sait pas le jouer ; le demander à David à la relecture.
+- Image d'un point ou d'une figure à construire : `docs/wip/questions/objectifs-3e-vecteurs/essai-translation.ts` ; `essai-du-lot.ts` joue le point
+  seul et la flèche à tracer depuis un point imposé.
+- Photos et essais en parallèle : deux navigateurs au plus par serveur de dev ; à huit, les pages ne répondent plus et tout échoue à tort.
 - `pr:merger` retire le worktree : en rouvrir un pour que David crée les brouillons, les `id` s'écrivent dans les JSON.
 - Titre déjà pris à la même difficulté, même pour une autre année (modèle voisin de Tle spé) : `create-questions.ts` refuse tout
   le lot ; choisir un autre titre dès l'écriture.

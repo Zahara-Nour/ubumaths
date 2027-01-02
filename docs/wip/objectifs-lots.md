@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 63 faits
+status: 111 chapitres, 64 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -86,7 +86,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `3e-statistiques`                   | 3      | Résumer une série : médiane et quartiles                                                           | fait (#4963, 2026-12-31)               | `3-statistiques` · `927de39e`                         |
 | `3e-fonctions-lineaires`            | 3      | Modéliser la proportionnalité : les fonctions linéaires                                            | fait (#4995, 2027-01-01)               | `3-fonctions-lineaires` · `71427326`                  |
 | `3e-equations`                      | 3      | Trouver toutes les solutions : équations et inéquations                                            | fait (#4996, 2027-01-01)               | `3-equations` · `d5d46267`                            |
-| `3e-vecteurs`                       | 3      | Décrire un glissement : translations et vecteurs                                                   | objectifs-3e-vecteurs (2027-01-01)     | `3-vecteurs` · `8a50c265`                             |
+| `3e-vecteurs`                       | 3      | Décrire un glissement : translations et vecteurs                                                   | fait (#4997, 2027-01-02)               | `3-vecteurs` · `8a50c265`                             |
 | `3e-fonctions-affines`              | 3      | Lire une droite : les fonctions affines                                                            | fait (#4988, 2027-01-01)               | `3-fonctions-affines` · `112d8ebb`                    |
 | `3e-trigonometrie`                  | 3      | Relier angles et longueurs : la trigonométrie                                                      | fait (#4994, 2027-01-01)               | `3-trigonometrie` · `79ca9a2d`                        |
 | `3e-racine-carree`                  | 3      | Résoudre x² = a : racine carrée et fonction carré                                                  | fait (#4985, 2027-01-01)               | `3-racine-carree` · `4cdc72a5`                        |

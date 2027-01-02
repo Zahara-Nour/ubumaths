@@ -1,19 +1,16 @@
 ---
 title: Objectifs de « Décrire un glissement : translations et vecteurs » (3e)
 date: 2027-01-01
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Décrire un glissement : translations et vecteurs » (3e)
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies, 35 modèles publiés. Étape 4 : fichier des 20 objectifs mergé (#4997), simulation verte.
-- **Prochaine action** : David lance l'écriture des objectifs et le retrait des séries ; vérifier les deux en base, puis étape 6.
-- **En attente de David** : ces deux commandes. Retrait des 6 séries (4 Applications, 2 Problèmes) accordé le 2027-01-01 (validation 4).
-- **Pièges** : les modèles de 4e sur la translation (`e7ef2835`, `0150ef82`…) n'ont pas le niveau 3e ; `1191f8d2`, `d157dfb2`,
-  `787cc937`, `ff3bd841`, `fd7b5085`, `c30aba98` servent aussi au chapitre de 2de : ne pas les modifier.
-- **Worktree** : aucun (retiré au merge de la #4997).
+- **État** : chantier fini le 2027-01-02. 20 objectifs en base (#4997), 35 modèles neufs publiés (#4986, #4992), 6 séries en double
+  retirées du modèle de chapitre. Relu en base par les scripts : objectifs conformes au fichier, 11 séries restantes.
+- **Reste à David** : publier le modèle de chapitre, en brouillon et lié à aucune classe.
 
 Démarche : skill `/objectifs-chapitre`.
 
@@ -187,4 +184,4 @@ Total des quatre groupes : 35 modèles à créer.
   tirages de chaque : `objectifs-3e-vecteurs/essai-translation.ts <dossier local> <sortie> <port>`.
 - `tirages.py <dossier>` mesure la part de tirages valides (17 % au moins ici).
 - La sonde des écritures ne prouve rien pour ce lot : toutes les réponses à taper sont des entiers.
-- Pas plus de quatre navigateurs à la fois sur un même serveur de dev : au-delà, les pages ne répondent plus et les photos échouent.
+- Huit navigateurs à la fois sur un même serveur de dev : les pages ne répondent plus, les photos échouent ; à deux, aucun échec.

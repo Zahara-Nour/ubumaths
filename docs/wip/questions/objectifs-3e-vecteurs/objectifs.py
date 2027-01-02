@@ -93,7 +93,7 @@ for groupe, lignes in GROUPES.items():
                               entrainer=paquet(seul.split() + deux.split() + FIN_ENTRAINER.get(content, [])),
                               tester=paquet(deux.split())))
 assert len(neufs) == 35 and len(objectifs) == 20 and set(tous) == vus, set(tous) - vus
-journal = " ".join(open("docs/wip/objectifs-3e-vecteurs-progress.md").read().split())
+journal = " ".join(open("docs/archive/wip/objectifs-3e-vecteurs-progress.md").read().split())
 for n, o in enumerate(objectifs, 1):
     assert f"{n}. {o['content']} " in journal, o["content"]
     print(n, len(o["entrainer"]), len(o["tester"]), o["content"])
