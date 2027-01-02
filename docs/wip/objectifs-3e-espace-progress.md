@@ -8,14 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées le 2027-01-02. Étape 3 : les 37 modèles sont écrits, vérifiés (specs, sondes, simulation),
-  photographiés et joués en local (une réponse juste, une fausse). PR des fichiers seuls.
-- **Prochaine action** : PR mergée → rouvrir un worktree ; David crée les brouillons (`create-questions.ts --publier`) ; puis ids
-  dans les JSON, migration de rangement, relecture dans `/dev/modeles`.
+- **État** : étapes 1 et 2 validées le 2027-01-02. Étape 3 : les 37 modèles sont sur `main` (PR #5001, mergée le 2027-01-02),
+  vérifiés et joués en local ; pas encore créés en prod.
+- **Prochaine action** : brouillons créés → commiter les ids écrits dans les JSON, migration de rangement, puis relecture dans
+  `/dev/modeles`.
+- **En attente de David** : créer les brouillons, `create-questions.ts --dir <dossier> --publier` sur les 4 dossiers
+  `scripts/questions/3-objectifs-espace-*`, depuis le worktree.
 - **À dire à la relecture** : deux choix reformulés, « une ellipse aplatie » et « un parallélogramme sans angle droit ».
-- **En attente de David** : rien.
 - **Pièges** : `7bb95104` mélange les sections du pavé, du cylindre et de la boule, et sert aux séries : ne pas le découper.
-- **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace`.
+- **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit : trigonométrie, `docs/archive/wip/objectifs-3e-trigonometrie-progress.md`.
 
