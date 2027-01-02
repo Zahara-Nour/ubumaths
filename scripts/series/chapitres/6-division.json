@@ -64,31 +64,6 @@
 			]
 		},
 		{
-			"id": "4c0b69b8-b2f5-4364-a407-d731d1d975d1",
-			"title": "6e · Division euclidienne · Applications",
-			"series_type": "applications",
-			"notion": "division euclidienne",
-			"notion_node_id": "52e22cd5-41f6-42fc-b5b7-024e84a89e9e",
-			"group_name": "Division euclidienne",
-			"part_name": "Division euclidienne",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "L'égalité de la division euclidienne",
-					"templateId": "c04b78f8-04ab-46e9-b8c9-cc330fb84b19",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1]
-				},
-				{
-					"modele": "Poser une division euclidienne",
-					"templateId": "3c9284c5-2277-4b95-956e-c2d287b9d077",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "ef4deee2-fb41-4329-9c8f-9e77c8f43d9e",
 			"title": "6e · Problèmes de division euclidienne · Méthodes",
 			"series_type": "methods",
@@ -108,24 +83,6 @@
 					"modele": "Méthode : reconnaître une division euclidienne dans un problème",
 					"templateId": "c98c7039-53fb-42bf-bfe8-f0a46461dbba",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "943a2312-4390-4cf0-b4a6-ef2a5e52edff",
-			"title": "6e · Problèmes de division euclidienne · Problèmes",
-			"series_type": "problems",
-			"notion": "division euclidienne",
-			"notion_node_id": "52e22cd5-41f6-42fc-b5b7-024e84a89e9e",
-			"group_name": "Problèmes de division euclidienne",
-			"part_name": "Division euclidienne",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problèmes de division euclidienne",
-					"templateId": "3f4bacc6-2ee4-48c7-8ea4-e5ac52af62d4",
-					"quantity": 6,
 					"delay": 0
 				}
 			]
@@ -248,42 +205,6 @@
 			]
 		},
 		{
-			"id": "ea8f1bdb-24e0-4376-9ae4-b3781c74fc2c",
-			"title": "6e · Diviser un décimal par un entier · Applications",
-			"series_type": "applications",
-			"notion": "division",
-			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
-			"group_name": "Diviser un décimal par un entier",
-			"part_name": "Division décimale",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Calculer un quotient",
-					"templateId": "7f0fbff0-88ee-41b7-962c-8ddeb3880a9d",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Diviser un décimal par un entier",
-					"templateId": "26aceb03-fb1c-4088-9bf3-f4754fc2d1aa",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Poser une division décimale : dividende décimal",
-					"templateId": "d6415687-a82d-40dc-affd-1ef7f0ac37c1",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Poser une division décimale : dividende entier",
-					"templateId": "dfb52584-0f74-460e-acd3-7a6c6c6007f7",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "1ae197f2-64e9-4d32-a0ce-5f3302102274",
 			"title": "6e · Problèmes de division décimale · Méthodes",
 			"series_type": "methods",
@@ -303,24 +224,6 @@
 					"modele": "Méthode : diviser ou multiplier dans un problème de prix",
 					"templateId": "521c3ec8-d21c-4dde-b156-8436ab7d4038",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "cee203de-aebd-4c25-8e8f-6029fd1751e5",
-			"title": "6e · Problèmes de division décimale · Problèmes",
-			"series_type": "problems",
-			"notion": "division",
-			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
-			"group_name": "Problèmes de division décimale",
-			"part_name": "Division décimale",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problèmes de partage décimal",
-					"templateId": "87cfa41b-cd8c-4b53-9150-78f91dd71702",
-					"quantity": 5,
 					"delay": 0
 				}
 			]

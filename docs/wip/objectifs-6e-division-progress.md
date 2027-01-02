@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées le 2027-01-02. Étape 3 : les 44 modèles sont en prod, en brouillon (créés par David le
-  2027-01-02), ids dans les JSON. Migration de rangement `20270102103146` : test vert, rouge sans elle, audit sans blocage.
-- **Prochaine action** : merger la PR de rangement, `db:migrate` (lister avant), relecture dans `/dev/modeles`, publication
-  lot par lot par David, puis étape 4 (fichier d'objectifs).
-- **En attente de David** : rien avant la relecture.
+- **État** : étapes 1 à 3 finies, 44 modèles publiés par David le 2027-01-02. Étape 4 : fichier des 19 objectifs simulé sans
+  refus ; les 4 séries en double sont ôtées de `scripts/series/chapitres/6-division.json` (9 restent).
+- **Prochaine action** : PR mergée, David écrit les objectifs ; vérifier en base (19, 4 groupes, une section) ; étape 5 (retrait
+  des 4 séries : `retirer-series-remplacees.ts`, simulation puis accord de David) ; étape 6.
+- **En attente de David** : depuis le dépôt principal, `creer-objectifs-chapitre.ts --fichier
+scripts/objectifs/chapitres/6-division.json --publier` ; puis son accord pour le retrait.
 - **Pièges** : une fois les ids écrits, ne plus relancer `g1.py` à `g4.py` (ils les effacent). Division posée sur téléphone :
   la grille défile à droite dès que le dividende a 4 chiffres ou des décimales.
-- **Worktree** : `../ubumaths-wt-objectifs-6e-division`, branche `feat/objectifs-6e-division-rangement`.
+- **Worktree** : `../ubumaths-wt-objectifs-6e-division`, branche `feat/objectifs-6e-division-objectifs`.
 
 ## Le modèle de chapitre
 
