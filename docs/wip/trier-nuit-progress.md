@@ -6,14 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-31, tri de la nuit du 2026-12-31, journal seul (pas de PR)._
+_Mis à jour le 2027-01-02, tri de la nuit du 2027-01-02, journal seul (pas de PR)._
 
-- **État** : nuit du 2026-12-31 triée : 6 rouges nouveaux, deux sujets. `pages-paquet7` #2575 « Supprimer » un brouillon = E128, désormais sur les cinq navigateurs ; `atelier-paquet9` #3007 (deux tests, Chrome) = rouge de charge. Aucun test changé.
-- **Prochaine action** : à la prochaine nuit, regarder si l'Atelier tarde encore à s'ouvrir (18 essais rouges cette nuit sur « Chargement de l'atelier… ») ; si oui, chercher la cause au lieu de reclasser « charge ». E107, E127 et E128 se prennent par `/prendre-lot` ; E128 rougit à chaque nuit tant que la base locale garde autant de brouillons.
+- **État** : nuit du 2027-01-02 triée : 1 rouge nouveau, `cahier-pastilles-auto` sous Chrome = E107, déjà inscrit. Aucun test changé.
+- **Prochaine action** : reprendre E107 (lot `cahier-2`, en veille jusqu'à un rouge de nuit avec « Entrée : … » dans le message : il est là, nuits du 29, du 30 et du 2). E107, E127 et E128 se prennent par `/prendre-lot` ; E128 rougit à chaque nuit tant que la base locale garde autant de brouillons.
 - **En attente de David** : rien.
 - **Rouges à ne pas retrier** : E107 (`cahier-pastilles`, `cahier-pastilles-auto`), E127 (`pages-prof-admin` #1764/#1767), E128 (`pages-paquet7` #2575 « Supprimer » un brouillon), `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-31` et `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne servent plus : à retirer par David.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2027-01-02`, `../ubumaths-wt-trier-nuit-2026-12-31` et `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne servent plus : à retirer par David.
 - **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -30,6 +30,22 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2027-01-02
+
+_Main joué : 61fa5caf98. 1 rouge nouveau, 0 preuve cassée ; 6552 verts, 12 rouges, 9 instables,
+655 sautés. La nuit a ouvert le tri. Rejoué sur 61fa5caf98 (Chrome seul ; WebKit jamais de jour).
+Aucun test changé, pas de PR._
+
+- **cahier-pastilles-auto › une série citée** (Chrome, deux essais ; Android au premier) : **vrai
+  défaut connu, E107** (`Entrée` en fin de texte sans ligne dix secondes durant, éditeur modifiable,
+  focus dedans, curseur à la fin). Même relevé que les nuits du 29 et du 30 : sous Chrome, chaque
+  `Entrée` est « empêchée » en fin de course ; sur Android, elle ne l'est pas ; dans les deux cas,
+  ni `beforeinput` ni `input`. `cahier-pastilles` `[[point:` a échoué de la même façon sous Chrome au
+  premier essai. Vert seul 6 fois. Rien ajouté au registre ; test laissé rouge.
+- **Suivi de la nuit du 31** : l'Atelier s'ouvre de nouveau à temps, aucun essai rouge dans ses tests.
+- **Hors tri** : sauvegarde de la base en échec deux nuits de suite (1er et 2 janvier), « lecture de la
+  base arrêtée au bout de 20 minutes ». Cause non cherchée.
 
 ## Nuit du 2026-12-31
 
