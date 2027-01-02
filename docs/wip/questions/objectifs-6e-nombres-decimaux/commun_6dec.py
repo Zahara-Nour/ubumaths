@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g4.py (objectifs du chapitre des nombres décimaux, 6e).
 
-Paquets validés : docs/wip/objectifs-6e-nombres-decimaux-progress.md, étape 2. Le calcul des specs vient du lot de 2de.
+Paquets validés : docs/archive/wip/objectifs-6e-nombres-decimaux-progress.md, étape 2. Le calcul des specs vient du lot de 2de.
 Une fois les `id` écrits dans les JSON, relancer un script les garde (`dossier`), mais pas une correction faite à la main.
 """
 import importlib.util

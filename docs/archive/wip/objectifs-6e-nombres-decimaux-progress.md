@@ -1,22 +1,17 @@
 ---
 title: Objectifs de « Écrire plus précis que l'unité : les nombres décimaux » (6e)
 date: 2027-01-02
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Écrire plus précis que l'unité : les nombres décimaux » (6e)
 
-## Reprendre ici
+## Bilan (2027-01-02)
 
-- **État** : 34 modèles neufs publiés ; 21 objectifs écrits en prod et relus, conformes au fichier (2027-01-02, PR #5009).
-- **Prochaine action** : après le retrait, vérifier en base les 12 séries restantes, puis étape 6 (aperçu,
-  `objectifs-lots.md`, archivage).
-- **En attente de David** : son accord pour retirer 6 séries en double (5 Applications, et Comparer et ranger ·
-  Problèmes ; aucun autre usage), simulation verte ; il lance `retirer-series-remplacees.ts --publier`.
-- **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
-  (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
-  la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
-- **Worktree** : aucun (retiré au merge) ; en rouvrir un s'il y a des corrections.
+Chapitre fait : 21 objectifs en quatre groupes, 68 modèles de questions dont 34 neufs (#5004, #5005, #5009), 6 séries en
+double retirées (5 Applications, et Comparer et ranger · Problèmes), 12 gardées. Objectifs relus en base, conformes au
+fichier `scripts/objectifs/chapitres/6-nombres-decimaux.json`. Modèle de chapitre en brouillon, lié à aucune classe.
+Ponctuation de quelques corrections retouchée après les photos : pas toutes revues à l'écran.
 
 Démarche : skill `/objectifs-chapitre`.
 
@@ -25,7 +20,7 @@ Démarche : skill `/objectifs-chapitre`.
 - Un seul modèle de chapitre : `43097a09-d04c-47d1-b52d-becd26386393`, en brouillon, aucune classe liée, aucun objectif.
   Section « Les exercices » présente.
 - 11 points du programme, tous attendus, aucun approfondissement.
-- Séries : [`6-nombres-decimaux.json`](../../scripts/series/chapitres/6-nombres-decimaux.json).
+- Séries : [`6-nombres-decimaux.json`](../../../scripts/series/chapitres/6-nombres-decimaux.json).
 
 ## Étape 1 : la liste (validée par David le 2027-01-02, telle quelle)
 

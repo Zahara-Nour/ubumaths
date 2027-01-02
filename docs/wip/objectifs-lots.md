@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 64 faits
+status: 111 chapitres, 65 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -122,7 +122,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `5e-equations`                      | 5      | Trouver le nombre inconnu : les équations                                                          |                                                       | `5-equations` · `808c66f8`                            |
 | `5e-fonctions`                      | 5      | Relier deux grandeurs : la notion de fonction                                                      |                                                       | `5-fonctions` · `8637466b`                            |
 | `5e-volumes`                        | 5      | Mesurer ce que contient un solide : les volumes                                                    |                                                       | `5-volumes` · `e8148409`                              |
-| `6e-nombres-decimaux`               | 6      | Écrire plus précis que l'unité : les nombres décimaux                                              | objectifs-6e-nombres-decimaux (2027-01-02)            | `6-nombres-decimaux` · `43097a09`                     |
+| `6e-nombres-decimaux`               | 6      | Écrire plus précis que l'unité : les nombres décimaux                                              | fait (#5009, 2027-01-02)                              | `6-nombres-decimaux` · `43097a09`                     |
 | `6e-operations-sur-les-decimaux`    | 6      | Prévoir avant de calculer : opérations sur les décimaux                                            | objectifs-6e-operations-sur-les-decimaux (2027-01-02) | `6-operations-sur-les-decimaux` · `e4e551f6`          |
 | `6e-cercle`                         | 6      | Tracer à distance égale : le cercle                                                                | objectifs-6e-cercle (2027-01-02)                      | `6-cercle` · `8f1859d2`                               |
 | `6e-division`                       | 6      | Faire des parts égales : la division                                                               | objectifs-6e-division (2027-01-02)                    | `6-division` · `b4817adc`                             |
