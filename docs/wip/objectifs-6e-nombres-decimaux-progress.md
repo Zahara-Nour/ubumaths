@@ -8,14 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste et paquets validés ; les 34 modèles neufs sont écrits (étape 3), joués en base locale et vus à l'écran.
-- **Prochaine action** : PR des modèles mergée → rouvrir un worktree, David crée les brouillons, commiter les `id`, puis la
-  migration de rangement et la relecture dans `/dev/modeles`.
-- **En attente de David** : la création des brouillons en prod (après le merge), quatre dossiers.
+- **État** : liste et paquets validés ; les 34 modèles neufs sont mergés (PR #5004, 2027-01-02), pas encore en base.
+- **Prochaine action** : une fois les brouillons créés, commiter les `id`, générer la migration de rangement (test,
+  `security-auditor`, `db:migrate`), puis donner les adresses de relecture dans `/dev/modeles`.
+- **En attente de David** : lancer la création des 34 brouillons en prod (`create-questions.ts --publier`, quatre dossiers),
+  depuis le worktree ci-dessous.
 - **Pièges** : l'objectif 8 touche au point 6-106, relié au chapitre « Calculer une part : fractions et pourcentages »
   (lot `6e-fractions-et-pourcentages`). Le lot `6e-operations-sur-les-decimaux` est en cours dans une autre session :
   la multiplication par 10, 100, 1 000 et par 0,1 est chez lui.
-- **Worktree** : `../ubumaths-wt-objectifs-6e-nombres-decimaux`, branche `feat/objectifs-6e-nombres-decimaux`.
+- **Worktree** : `../ubumaths-wt-objectifs-6e-nombres-decimaux`, branche `feat/objectifs-6e-nombres-decimaux-rangement`.
 
 Démarche : skill `/objectifs-chapitre`.
 
