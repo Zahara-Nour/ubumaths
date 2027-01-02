@@ -54,8 +54,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Le programme tire un entier entre $1$ et ${{n}}$ : l'urne contient ${{n}}$ boules.",
-					"Il dit « Rouge » pour les entiers de $1$ à ${{r}}$ : il y a ${{r}}$ boules rouges, et ${{n}}-{{r}}={{eval:n-r}}$ vertes."
+					"Le programme tire un entier entre $1$ et ${{n}}$ compris : l'urne contient ${{n}}$ boules.",
+					"Il dit « Rouge » pour les entiers de $1$ à ${{r}}$ compris : il y a ${{r}}$ boules rouges, et ${{n}}-{{r}}={{eval:n-r}}$ vertes."
 				]
 			},
 			"hint": "Combien de tirages au hasard y a-t-il ? Entre quels nombres ? Que dit le programme à la fin ?"
@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le programme tire un entier entre $1$ et ${{n}}$ : il y a ${{n}}$ secteurs.",
+					"Le programme tire un entier entre $1$ et ${{n}}$ compris : il y a ${{n}}$ secteurs.",
 					"Il dit « Gagné » pour un seul d'entre eux, le $1$."
 				]
 			},

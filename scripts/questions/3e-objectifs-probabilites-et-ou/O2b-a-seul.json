@@ -22,7 +22,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(B)={{eval:(b)/100;d}}$, $P(A\\cap B)={{eval:(c)/100;d}}$ et $P(A\\cup B)={{eval:(u)/100;d}}$.\n\n$P(A)=?$",
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(B)={{eval:(b)/100;d}}$\n- $P(A\\cap B)={{eval:(c)/100;d}}$\n- $P(A\\cup B)={{eval:(u)/100;d}}$\n\n$P(A)=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -79,14 +79,14 @@
 			"correction": {
 				"steps": [
 					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
-					"Donc $P(A)=P(A\\cup B)+P(A\\cap B)-P(B)$.",
+					"$P(A)=P(A\\cup B)+P(A\\cap B)-P(B)$.",
 					"$P(A)={{eval:(u)/100;d}}+{{eval:(c)/100;d}}-{{eval:(b)/100;d}}={{eval:(a)/100;d}}$."
 				]
 			},
 			"hint": "Écris la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$, puis remplace ce que tu connais. Que manque-t-il ?"
 		},
 		{
-			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(A)={{eval:(a)/100;d}}$, $P(A\\cap B)={{eval:(c)/100;d}}$ et $P(A\\cup B)={{eval:(u)/100;d}}$.\n\n$P(B)=?$",
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(A)={{eval:(a)/100;d}}$\n- $P(A\\cap B)={{eval:(c)/100;d}}$\n- $P(A\\cup B)={{eval:(u)/100;d}}$\n\n$P(B)=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -143,14 +143,14 @@
 			"correction": {
 				"steps": [
 					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
-					"Donc $P(B)=P(A\\cup B)+P(A\\cap B)-P(A)$.",
+					"$P(B)=P(A\\cup B)+P(A\\cap B)-P(A)$.",
 					"$P(B)={{eval:(u)/100;d}}+{{eval:(c)/100;d}}-{{eval:(a)/100;d}}={{eval:(b)/100;d}}$."
 				]
 			},
 			"hint": "Écris la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$, puis remplace ce que tu connais. Que manque-t-il ?"
 		},
 		{
-			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(B)=\\dfrac{ {{eval:b}} }{ {{eval:n}} }$, $P(A\\cap B)=\\dfrac{ {{eval:c}} }{ {{eval:n}} }$ et $P(A\\cup B)=\\dfrac{ {{eval:u}} }{ {{eval:n}} }$. Réponds par une fraction ou par un nombre décimal.\n\n$P(A)=?$",
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(B)=\\dfrac{ {{eval:b}} }{ {{eval:n}} }$\n- $P(A\\cap B)=\\dfrac{ {{eval:c}} }{ {{eval:n}} }$\n- $P(A\\cup B)=\\dfrac{ {{eval:u}} }{ {{eval:n}} }$\n\nRéponds par une fraction ou par un nombre décimal.\n\n$P(A)=?$",
 			"variables": [
 				{
 					"name": "n",
@@ -211,7 +211,7 @@
 			"correction": {
 				"steps": [
 					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
-					"Donc $P(A)=P(A\\cup B)+P(A\\cap B)-P(B)$.",
+					"$P(A)=P(A\\cup B)+P(A\\cap B)-P(B)$.",
 					"$P(A)=\\dfrac{ {{u}}+{{c}}-{{b}} }{ {{n}} }$.",
 					"$P(A)=\\dfrac{ {{eval:a}} }{ {{eval:n}} }{{if:gcd(a,n)>1|={{eval:(a)/(n)}}|}}$."
 				]

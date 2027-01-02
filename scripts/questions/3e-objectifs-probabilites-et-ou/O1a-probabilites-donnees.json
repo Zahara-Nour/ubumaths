@@ -22,7 +22,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(A)={{eval:(a)/100;d}}$, $P(B)={{eval:(b)/100;d}}$ et $P(A\\cap B)={{eval:(c)/100;d}}$.\n\n$P(A\\cup B)=?$",
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(A)={{eval:(a)/100;d}}$\n- $P(B)={{eval:(b)/100;d}}$\n- $P(A\\cap B)={{eval:(c)/100;d}}$\n\n$P(A\\cup B)=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -78,14 +78,14 @@
 			"correction": {
 				"steps": [
 					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
-					"Donc $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.",
+					"$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.",
 					"$P(A\\cup B)={{eval:(a)/100;d}}+{{eval:(b)/100;d}}-{{eval:(c)/100;d}}={{eval:(u)/100;d}}$."
 				]
 			},
 			"hint": "Les issues communes à $A$ et à $B$ sont comptées dans $P(A)$ et aussi dans $P(B)$. Que faut-il en faire ?"
 		},
 		{
-			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(A)=\\dfrac{ {{eval:a}} }{ {{eval:n}} }$, $P(B)=\\dfrac{ {{eval:b}} }{ {{eval:n}} }$ et $P(A\\cap B)=\\dfrac{ {{eval:c}} }{ {{eval:n}} }$. Réponds par une fraction ou par un nombre décimal.\n\n$P(A\\cup B)=?$",
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que\n\n- $P(A)=\\dfrac{ {{eval:a}} }{ {{eval:n}} }$\n- $P(B)=\\dfrac{ {{eval:b}} }{ {{eval:n}} }$\n- $P(A\\cap B)=\\dfrac{ {{eval:c}} }{ {{eval:n}} }$\n\nRéponds par une fraction ou par un nombre décimal.\n\n$P(A\\cup B)=?$",
 			"variables": [
 				{
 					"name": "n",
@@ -145,7 +145,7 @@
 			"correction": {
 				"steps": [
 					"On utilise la relation $P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$.",
-					"Donc $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.",
+					"$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.",
 					"$P(A\\cup B)=\\dfrac{ {{a}}+{{b}}-{{c}} }{ {{eval:n}} }$.",
 					"$P(A\\cup B)=\\dfrac{ {{eval:u}} }{ {{eval:n}} }{{if:gcd(u,n)>1|={{eval:(u)/(n)}}|}}$."
 				]

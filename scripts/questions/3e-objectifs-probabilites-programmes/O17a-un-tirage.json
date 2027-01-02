@@ -63,7 +63,7 @@
 			"correction": {
 				"steps": [
 					"Le programme fait ${{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}}$ tours et dit la **fréquence** des tours où la condition est vraie. Sur autant de tours, elle est proche de la probabilité que la condition soit vraie.",
-					"Les entiers strictement plus petits que ${{m}}$ vont de $1$ à ${{eval:m-1}}$ : il y en a ${{eval:m-1}}$ sur ${{n}}$.",
+					"Les entiers strictement plus petits que ${{m}}$ vont de $1$ à ${{eval:m-1}}$ compris : il y en a ${{eval:m-1}}$ sur ${{n}}$.",
 					"La probabilité est $\\dfrac{ {{eval:m-1}} }{ {{eval:n}} }{{if:gcd(m-1,n)>1|={{eval:(m-1)/(n)}}|}}$."
 				]
 			},
@@ -111,7 +111,7 @@
 			"correction": {
 				"steps": [
 					"Le programme fait ${{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}}$ tours et dit la **fréquence** des tours où la condition est vraie. Sur autant de tours, elle est proche de la probabilité que la condition soit vraie.",
-					"Les entiers strictement plus grands que ${{m}}$ vont de ${{eval:m+1}}$ à ${{n}}$ : il y en a ${{eval:n-m}}$ sur ${{n}}$.",
+					"Les entiers strictement plus grands que ${{m}}$ vont de ${{eval:m+1}}$ à ${{n}}$ compris : il y en a ${{eval:n-m}}$ sur ${{n}}$.",
 					"La probabilité est $\\dfrac{ {{eval:n-m}} }{ {{eval:n}} }{{if:gcd(n-m,n)>1|={{eval:(n-m)/(n)}}|}}$."
 				]
 			},

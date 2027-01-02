@@ -143,7 +143,7 @@
 			"correction": {
 				"steps": [
 					"Le tableau des deux dés a ${{n}}\\times {{n}}={{eval:n*n}}$ cases, toutes de même chance.",
-					"Les paires de nombres qui se suivent vont de $1$ et $2$ à ${{eval:n-1}}$ et ${{n}}$ : il y en a ${{eval:n-1}}$. Chacune peut sortir dans deux ordres, ce qui fait ${{eval:2*(n-1)}}$ cases.",
+					"Il y a ${{eval:n-1}}$ paires de nombres qui se suivent : la plus petite est $1$ et $2$, la plus grande ${{eval:n-1}}$ et ${{n}}$. Chacune peut sortir dans deux ordres, ce qui fait ${{eval:2*(n-1)}}$ cases.",
 					"La probabilité est $\\dfrac{ {{eval:2*(n-1)}} }{ {{eval:n*n}} }{{if:gcd(2*(n-1),n*n)>1|={{eval:(2*(n-1))/(n*n)}}|}}$."
 				]
 			},

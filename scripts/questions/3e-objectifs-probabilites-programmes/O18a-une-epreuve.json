@@ -32,7 +32,7 @@
 			"conditions": ["g < n-1", "2*g != n"],
 			"correction": {
 				"steps": [
-					"On tire un nombre aléatoire entre $1$ et ${{n}}$ : un entier pour chaque secteur",
+					"On tire un nombre aléatoire entre $1$ et ${{n}}$ compris : un entier pour chaque secteur",
 					"On décide que les entiers de $1$ à ${{g}}$ sont gagnants : il y en a bien ${{g}}$",
 					"Si le nombre est inférieur ou égal à ${{g}}$, alors on affiche $1$, sinon on affiche $0$"
 				]

@@ -71,25 +71,26 @@ modele('O7a-deux-des', T7 % 1, 'Deux dés : somme, double, écart.', EQUI, '3-03
         variation(DES + 'La probabilité que les deux nombres se suivent ($3$ et $4$, ou $4$ et $3$, par exemple) est $?$.', [var('n', '4|6|8|10')],
                   [case('{{eval:2*(n-1)/(n*n)}}', [err('{{eval:(n-1)/(n*n)}}', 'Un seul ordre', 'Tu as oublié un ordre : le plus petit nombre peut sortir sur le premier dé ou sur le second.'), err('{{eval:(n-1)/n}}', 'Total additionné', TOTAL),
                                                    err('{{eval:2/(n*n)}}', 'Une seule paire', 'Il y a d\'autres paires de nombres qui se suivent que celle de l\'exemple.')])],
-                  [NN, 'Les paires de nombres qui se suivent vont de $1$ et $2$ à ${{eval:n-1}}$ et ${{n}}$ : il y en a ${{eval:n-1}}$. Chacune peut sortir dans deux ordres, ce qui fait ${{eval:2*(n-1)}}$ cases.', fin('2*(n-1)', 'n*n')], H7)],
+                  [NN, 'Il y a ${{eval:n-1}}$ paires de nombres qui se suivent : la plus petite est $1$ et $2$, la plus grande ${{eval:n-1}}$ et ${{n}}$. Chacune peut sortir dans deux ordres, ce qui fait ${{eval:2*(n-1)}}$ cases.', fin('2*(n-1)', 'n*n')], H7)],
        [{'n': 6, 's': 5}, {'n': 6}, {'n': 6}], delay=120)
 
 
 def arbre(seconds):
+    """Sans la colonne des résultats (`outcomes`) : 120 px de plus, et le bout des branches sort de l'écran d'un téléphone."""
     k = len(seconds)
-    return '```probtree\noutcomes: true\n\n' + '\n'.join('%s:1/2\n' % p + '\n'.join('  %s:1/%d, %s%s' % (s, k, p[0], s[0]) for s in seconds) for p in ('Pile', 'Face')) + '\n```'
+    return '```probtree\n' + '\n'.join('%s:1/2\n' % p + '\n'.join('  %s:1/%d' % (s, k) for s in seconds) for p in ('Pile', 'Face')) + '\n```'
 
 
 COTE = '{{if:p==0|Pile|Face}}'
 COUL = '{{if:c==0|rouge|{{if:c==1|verte|bleue}}}}'
-URNE3 = 'On lance une pièce équilibrée, puis on tire une boule au hasard dans une urne qui contient une boule rouge, une boule verte et une boule bleue. L\'arbre donne toutes les issues.\n\n' + arbre(['Rouge', 'Verte', 'Bleue']) + '\n\n' + FORME + '\n\n'
+URNE3 = 'On lance une pièce équilibrée, puis on tire une boule au hasard dans une urne qui contient une boule rouge (R), une boule verte (V) et une boule bleue (B). L\'arbre donne toutes les issues.\n\n' + arbre(['R', 'V', 'B']) + '\n\n' + FORME + '\n\n'
 DE4 = 'On lance une pièce équilibrée, puis un dé équilibré à quatre faces, numérotées de $1$ à $4$. L\'arbre donne toutes les issues.\n\n' + arbre(['1', '2', '3', '4']) + '\n\n' + FORME + '\n\n'
 HA = 'Chaque chemin de l\'arbre est une issue. Combien y a-t-il de chemins en tout ? Combien conviennent ?'
 BOUTS = 'Compte les chemins de l\'arbre, un par un : le nombre total d\'issues n\'est pas une somme.'
 PIECE = 'Tu as oublié la condition sur la pièce : les deux conditions doivent être vraies.'
 SIX = 'L\'arbre a $6$ chemins, tous de même chance.'
 modele('O7b-arbre', T7 % 2, 'Une pièce, puis une urne ou un dé : l\'arbre est donné.', EQUI, '3-033',
-       [variation(URNE3 + 'La probabilité d\'obtenir ' + COTE + ' et une boule qui n\'est pas ' + COUL + ' est $?$.', [var('p', '0..1'), var('c', '0..2')],
+       [variation(URNE3 + 'La probabilité d\'obtenir ' + COTE + ' et une boule qui n\'est pas ' + COUL + ' est égale à $?$.', [var('p', '0..1'), var('c', '0..2')],
                   [case('1/3', [err('2/3', 'Pièce oubliée', PIECE), err('1/6', 'Une seule issue', 'Deux boules conviennent, pas une seule.'), err('2/5', 'Total additionné', BOUTS)])],
                   [SIX, 'Il faut ' + COTE + ', puis l\'une des deux autres couleurs : $2$ chemins conviennent.', 'La probabilité est $\\dfrac{2}{6}=\\dfrac{1}{3}$.'], HA),
         variation(DE4 + 'La probabilité d\'obtenir ' + COTE + ' et un nombre strictement plus grand que ${{m}}$ est $?$.', [var('p', '0..1'), var('m', '1..2')],

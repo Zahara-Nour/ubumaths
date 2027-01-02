@@ -8,7 +8,7 @@ from briques_probas_3e import EVENEMENTS, FORME, case, d, distinctes, dossier, e
 
 modele = dossier(sys.argv[1])
 REL = '$P(A\\cup B)+P(A\\cap B)=P(A)+P(B)$'
-AB = 'Lors d\'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que '
+AB = 'Lors d\'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que'
 DOUBLE = 'Les issues communes à A et à B sont comptées deux fois : il faut les retirer une fois.'
 AJOUTEE = 'Tu as ajouté la probabilité de « A et B » : elle est déjà comptée deux fois, il faut la retirer.'
 DEUX_RETRAITS = 'Tu as retiré « A et B » deux fois : ces issues réalisent « A ou B », on ne les retire qu\'une fois.'
@@ -27,7 +27,7 @@ def modele1(nom, n, description, variations, tirages, **kw):
 
 # --- Objectif 1 : « A ou B », les trois autres connues -------------------------------------------------------------------
 H1 = 'Les issues communes à $A$ et à $B$ sont comptées dans $P(A)$ et aussi dans $P(B)$. Que faut-il en faire ?'
-E1 = ['On utilise la relation ' + REL + '.', 'Donc $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.']
+E1 = ['On utilise la relation ' + REL + '.', '$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.']
 
 
 def union(diviseur):
@@ -38,9 +38,9 @@ def union(diviseur):
 
 D1 = distinctes('u', 'a+b', 'a+b+c', 'a+b-2*c')
 modele1('O1a-probabilites-donnees', 1, 'Les probabilités de A, de B et de « A et B » sont données.',
-        [variation(AB + '$P(A)=%s$, $P(B)=%s$ et $P(A\\cap B)=%s$.\n\n$P(A\\cup B)=?$' % (d('a'), d('b'), d('c')), V,
+        [variation(AB + '\n\n- $P(A)=%s$\n- $P(B)=%s$\n- $P(A\\cap B)=%s$\n\n$P(A\\cup B)=?$' % (d('a'), d('b'), d('c')), V,
                    [case('{{eval:(u)/100}}', union('100'))], E1 + ['$P(A\\cup B)=%s+%s-%s=%s$.' % (d('a'), d('b'), d('c'), d('u'))], H1, C + D1),
-         variation(AB + '$P(A)=%s$, $P(B)=%s$ et $P(A\\cap B)=%s$. %s\n\n$P(A\\cup B)=?$' % (f('a', 'n'), f('b', 'n'), f('c', 'n'), FORME), VN,
+         variation(AB + '\n\n- $P(A)=%s$\n- $P(B)=%s$\n- $P(A\\cap B)=%s$\n\n%s\n\n$P(A\\cup B)=?$' % (f('a', 'n'), f('b', 'n'), f('c', 'n'), FORME), VN,
                    [case('{{eval:u/n}}', union('n'))], E1 + ['$P(A\\cup B)=%s$.' % f('a+b-c', 'n').replace('{{eval:a+b-c}}', '{{a}}+{{b}}-{{c}}'), '$P(A\\cup B)=%s%s$.' % (f('u', 'n'), simplifiee('u', 'n'))], H1, CN + D1)],
         [{'a': 45, 'b': 38, 'c': 12}, {'n': 15, 'a': 7, 'b': 5, 'c': 2}], delay=60)
 
@@ -101,12 +101,12 @@ def inter(q):
     return [err('{{eval:(a+b)/%s}}' % q, 'Somme seule', SOMME), err('{{eval:(u-a)/%s}}' % q, 'B oublié', UNE_SEULE), err('{{eval:-c/%s}}' % q, 'Soustraction à l\'envers', ENVERS)]
 
 
-E2 = ['On utilise la relation ' + REL + '.', 'Donc $P(A\\cap B)=P(A)+P(B)-P(A\\cup B)$.']
+E2 = ['On utilise la relation ' + REL + '.', '$P(A\\cap B)=P(A)+P(B)-P(A\\cup B)$.']
 D2 = distinctes('c', 'a+b', 'u-a')
 modele2('O2a-a-et-b', 1, 'On cherche la probabilité de « A et B ».',
-        [variation(AB + '$P(A)=%s$, $P(B)=%s$ et $P(A\\cup B)=%s$.\n\n$P(A\\cap B)=?$' % (d('a'), d('b'), d('u')), V,
+        [variation(AB + '\n\n- $P(A)=%s$\n- $P(B)=%s$\n- $P(A\\cup B)=%s$\n\n$P(A\\cap B)=?$' % (d('a'), d('b'), d('u')), V,
                    [case('{{eval:(c)/100}}', inter('100'))], E2 + ['$P(A\\cap B)=%s+%s-%s=%s$.' % (d('a'), d('b'), d('u'), d('c'))], H2, C + D2),
-         variation(AB + '$P(A)=%s$, $P(B)=%s$ et $P(A\\cup B)=%s$. %s\n\n$P(A\\cap B)=?$' % (f('a', 'n'), f('b', 'n'), f('u', 'n'), FORME), VN,
+         variation(AB + '\n\n- $P(A)=%s$\n- $P(B)=%s$\n- $P(A\\cup B)=%s$\n\n%s\n\n$P(A\\cap B)=?$' % (f('a', 'n'), f('b', 'n'), f('u', 'n'), FORME), VN,
                    [case('{{eval:c/n}}', inter('n'))], E2 + ['$P(A\\cap B)=\\dfrac{ {{a}}+{{b}}-{{u}} }{ {{n}} }$.', '$P(A\\cap B)=%s%s$.' % (f('c', 'n'), simplifiee('c', 'n'))], H2, CN + D2)],
         [{'a': 45, 'b': 38, 'c': 12}, {'n': 15, 'a': 7, 'b': 6, 'c': 2}], delay=60)
 
@@ -123,8 +123,8 @@ def cherche(x, y, X, Y, centi=True):
     q = '100' if centi else 'n'
     e = d if centi else (lambda t: f(t, 'n'))
     fin = ['$P(%s)=%s+%s-%s=%s$.' % (X, d('u'), d('c'), d(y), d(x))] if centi else ['$P(%s)=\\dfrac{ {{u}}+{{c}}-{{%s}} }{ {{n}} }$.' % (X, y), '$P(%s)=%s%s$.' % (X, f(x, 'n'), simplifiee(x, 'n'))]
-    return variation(AB + '$P(%s)=%s$, $P(A\\cap B)=%s$ et $P(A\\cup B)=%s$.%s\n\n$P(%s)=?$' % (Y, e(y), e('c'), e('u'), '' if centi else ' ' + FORME, X), vs,
-                     [case('{{eval:%s/%s}}' % (x, q), seule(x, y, X, Y, q))], ['On utilise la relation ' + REL + '.', 'Donc $P(%s)=P(A\\cup B)+P(A\\cap B)-P(%s)$.' % (X, Y)] + fin, H2,
+    return variation(AB + '\n\n- $P(%s)=%s$\n- $P(A\\cap B)=%s$\n- $P(A\\cup B)=%s$%s\n\n$P(%s)=?$' % (Y, e(y), e('c'), e('u'), '' if centi else '\n\n' + FORME, X), vs,
+                     [case('{{eval:%s/%s}}' % (x, q), seule(x, y, X, Y, q))], ['On utilise la relation ' + REL + '.', '$P(%s)=P(A\\cup B)+P(A\\cap B)-P(%s)$.' % (X, Y)] + fin, H2,
                      cs + ['u-%s-c > 0' % y] + distinctes(x, 'u-' + y, 'u-%s-c' % y, 'u+c'))
 
 
@@ -164,12 +164,12 @@ def exclusif(q):
 
 DX = distinctes('a+b-2*c', 'a+b-c', 'a+b', 'a-c')
 modele3('O3a-probabilites-donnees', 1, 'Les probabilités de A, de B et de « A et B » sont données.',
-        [variation(AB + '$P(A)=%s$, $P(B)=%s$ et $P(A\\cap B)=%s$.\n\nLa probabilité que $A$ ou $B$ se réalise, **mais pas les deux**, est $?$.' % (d('a'), d('b'), d('c')), V,
+        [variation(AB + '\n\n- $P(A)=%s$\n- $P(B)=%s$\n- $P(A\\cap B)=%s$\n\nLa probabilité que $A$ ou $B$ se réalise, **mais pas les deux**, est égale à $?$.' % (d('a'), d('b'), d('c')), V,
                    [case('{{eval:((a+b-2*c))/100}}', exclusif('100'))], ['$A$ se réalise sans $B$ avec la probabilité $%s-%s=%s$.' % (d('a'), d('c'), d('a-c')), '$B$ se réalise sans $A$ avec la probabilité $%s-%s=%s$.' % (d('b'), d('c'), d('b-c')),
                                                                        'On additionne les deux résultats, ce qui donne $%s+%s=%s$.' % (d('a-c'), d('b-c'), d('a+b-2*c'))], H3, C + DX),
          variation('Parmi les clients d\'un café, ${{a}}\\,\\%$ prennent une boisson chaude, ${{b}}\\,\\%$ prennent une pâtisserie et ${{c}}\\,\\%$ prennent les deux. On choisit un client au hasard. ' + FORME
                    + '\n\nLa probabilité qu\'il prenne une boisson chaude ou une pâtisserie, **mais pas les deux**, est $?$.', V,
-                   [case('{{eval:((a+b-2*c))/100}}', exclusif('100'))], ['Clients qui prennent seulement une boisson chaude, en pourcentage : ${{a}}-{{c}}={{eval:a-c}}$.', 'Clients qui prennent seulement une pâtisserie, en pourcentage : ${{b}}-{{c}}={{eval:b-c}}$.',
+                   [case('{{eval:((a+b-2*c))/100}}', exclusif('100'))], ['Clients qui prennent seulement une boisson chaude : ${{a}}-{{c}}={{eval:a-c}}$, en pourcentage.', 'Clients qui prennent seulement une pâtisserie : ${{b}}-{{c}}={{eval:b-c}}$, en pourcentage.',
                                                                        '${{eval:a-c}}+{{eval:b-c}}={{eval:a+b-2*c}}$, donc la probabilité est $%s$.' % d('a+b-2*c')],
                    'Combien de clients, sur cent, prennent seulement une boisson chaude ? Et seulement une pâtisserie ?', C + DX)],
         [{'a': 45, 'b': 38, 'c': 12}, {'a': 55, 'b': 32, 'c': 17}], delay=75)
@@ -182,7 +182,7 @@ CM = ['p != q', 'c > 0']
 VB = [var('r', '5..12'), var('v', '5..12'), var('n', 'eval:r+v'), var('a', 'eval:r'), var('c', 'eval:floor(r/2)'), var('b', 'eval:floor(r/2)+floor(v/2)')]
 CB = ['r != v']
 M6 = 'Parmi les ${{n}}$ cartes, ${{a}}$ portent un multiple de ${{p}}$ et ${{b}}$ un multiple de ${{q}}$.'
-MC = '{{if:c==1|Une seule carte porte|{{c}} cartes portent}} un multiple des deux à la fois{{if:c==1| (le numéro ${{eval:p*q}}$)|}}.'
+MC = '{{if:c==1|Une seule carte porte|${{c}}$ cartes portent}} un multiple des deux à la fois{{if:c==1| (le numéro ${{eval:p*q}}$)|}}.'
 B6 = 'Il y a ${{n}}$ boules en tout : ${{r}}$ sont rouges et ${{b}}$ portent un numéro pair.'
 BC = 'Parmi les boules rouges, ${{c}}$ portent un numéro pair.'
 
@@ -230,11 +230,11 @@ HE = '« Et » : les deux conditions doivent être vraies en même temps. Écris
 HO = '« Ou » : au moins une des deux conditions doit être vraie. Compte chaque issue une seule fois.'
 modele4('O4a-et', 1, '« A et B » : les deux conditions à la fois.',
         [variation(DEP + 'La probabilité d\'obtenir un nombre pair **et** supérieur ou égal à ${{s}}$ est $?$.', VD, et(),
-                   ['On cherche les nombres pairs, de ${{s}}$ à ${{n}}$ : le plus petit est ${{eval:n-2*c+2}}$ et le plus grand est ${{n}}$.', 'Il y en a ${{c}}$ sur ${{n}}$ faces.', fin('c')], HE, CD + DE),
+                   ['On cherche les nombres pairs, de ${{s}}$ à ${{n}}$ compris : le plus petit est ${{eval:n-2*c+2}}$ et le plus grand est ${{n}}$.', 'Il y en a ${{c}}$ sur ${{n}}$ faces.', fin('c')], HE, CD + DE),
          variation(CARTES + 'La probabilité que le numéro soit un multiple de ${{p}}$ **et** un multiple de ${{q}}$ est $?$.', VM, et(),
                    ['Un multiple de ${{p}}$ et de ${{q}}$ est un multiple de ${{eval:p*q}}$.', 'De $1$ à ${{n}}$, il y en a ${{c}}$, {{if:c==1|et c\'est ${{eval:p*q}}$|et le plus grand est ${{eval:p*q*c}}$}}.', fin('c')], HE, CM + DE),
          variation(BOULES + 'La probabilité qu\'elle soit rouge **et** porte un numéro pair est $?$.', VB, et(),
-                   ['Parmi les ${{r}}$ boules rouges, celles à numéro pair vont de $2$ à ${{eval:2*c}}$ : il y en a ${{c}}$.', 'Il y a ${{r}}+{{v}}={{n}}$ boules en tout.', fin('c')], HE, CB + DE)],
+                   ['Parmi les ${{r}}$ boules rouges, celles à numéro pair vont de $2$ à ${{eval:2*c}}$ compris : il y en a ${{c}}$.', 'Il y a ${{r}}+{{v}}={{n}}$ boules en tout.', fin('c')], HE, CB + DE)],
         [{'h': 6, 's': 8}, {'n': 30, 'p': 2, 'q': 5}, {'r': 8, 'v': 6}], delay=75)
 modele4('O4b-ou', 2, '« A ou B » : au moins une des deux conditions.',
         [variation(DEP + 'La probabilité d\'obtenir un nombre pair **ou** supérieur ou égal à ${{s}}$ est $?$.', VD, ou(),

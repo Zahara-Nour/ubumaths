@@ -50,7 +50,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le programme fait deux tirages entre $1$ et ${{n}}$ : ce sont deux dés à ${{n}}$ faces.",
+					"Le programme fait deux tirages entre $1$ et ${{n}}$ compris : ce sont deux dés à ${{n}}$ faces.",
 					"Il dit $a+b$, la somme des deux nombres."
 				]
 			},

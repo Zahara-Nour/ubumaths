@@ -104,7 +104,7 @@
 			"hint": "Combien de boules y a-t-il en tout ?"
 		},
 		{
-			"statement": "Ce programme simule ${{if:k==0|1\\,000|5\\,000}}$ tours d'une roue à ${{n}}$ secteurs et compte les parties gagnées. À la fin, il doit dire la **fréquence** des parties gagnées.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|5000}}) fois\nsi <(nombre aléatoire entre (1) et ({{n}})) = [1]> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ()\n```\n\nIl faut écrire dans le dernier bloc…\n\n```choix\n- compteur $/$ ${{if:k==0|1000|5000}}$\n- compteur\n- ${{if:k==0|1000|5000}}$ $/$ compteur\n- compteur $/$ ${{n}}$\n```",
+			"statement": "Ce programme simule ${{if:k==0|1\\,000|5\\,000}}$ tours d'une roue à ${{n}}$ secteurs et compte les parties gagnées. À la fin, il doit dire la **fréquence** des parties gagnées.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|5000}}) fois\nsi <(nombre aléatoire entre (1) et ({{n}})) = [1]> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ()\n```\n\nIl faut écrire dans le dernier bloc…\n\n```choix\n- compteur divisé par ${{if:k==0|1000|5000}}$\n- compteur\n- ${{if:k==0|1000|5000}}$ divisé par compteur\n- compteur divisé par ${{n}}$\n```",
 			"variables": [
 				{
 					"name": "k",

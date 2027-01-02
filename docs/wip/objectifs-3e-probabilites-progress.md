@@ -10,10 +10,11 @@ status: en cours
 
 _Mis à jour le 2027-01-02._
 
-- **État** : 18 objectifs et tous les paquets validés le 2027-01-02 ; 35 modèles à créer (étape 3).
-- **Prochaine action** : essai en base locale et photos iPhone des 35 modèles, puis PR. Les 35 sont écrits, specs vertes
-  (`scripts/questions/3e-objectifs-probabilites-{et-ou,deux-epreuves,frequences,programmes}/`, générateurs `g1.py` à `g4.py`) ;
-  pas encore vus à l'écran.
+- **État** : 18 objectifs et tous les paquets validés le 2027-01-02 ; 35 modèles écrits (étape 3).
+- **Prochaine action** : PR des 35 modèles, puis David crée les brouillons (depuis un worktree rouvert), migration de
+  rangement, relecture dans `/dev/modeles`. Dossiers `scripts/questions/3e-objectifs-probabilites-{et-ou,deux-epreuves,frequences,programmes}/`.
+- **Vérifié** : specs vertes, 32 modèles joués en local (juste et faux), 35 vus au format iPhone. **Pas joué** : les 3
+  programmes en blocs à assembler (O18a à O18c), à essayer par David.
 - **En attente de David** : rien avant la création des brouillons.
 - **Pièges** : `b28ed4fa` (Deux épreuves) et `abd1eeb7` (Contraire, réunion, intersection) sont des modèles de 4e, partagés :
   créer à côté, jamais découper sur place.

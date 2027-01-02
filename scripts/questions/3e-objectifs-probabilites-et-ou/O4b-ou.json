@@ -155,7 +155,7 @@
 			"correction": {
 				"steps": [
 					"Parmi les ${{n}}$ cartes, ${{a}}$ portent un multiple de ${{p}}$ et ${{b}}$ un multiple de ${{q}}$.",
-					"{{if:c==1|Une seule carte porte|{{c}} cartes portent}} un multiple des deux à la fois{{if:c==1| (le numéro ${{eval:p*q}}$)|}}.",
+					"{{if:c==1|Une seule carte porte|${{c}}$ cartes portent}} un multiple des deux à la fois{{if:c==1| (le numéro ${{eval:p*q}}$)|}}.",
 					"${{a}}+{{b}}-{{c}}={{eval:a+b-c}}$ cartes conviennent.",
 					"La probabilité est $\\dfrac{ {{eval:a+b-c}} }{ {{eval:n}} }{{if:gcd(a+b-c,n)>1|={{eval:(a+b-c)/(n)}}|}}$."
 				]

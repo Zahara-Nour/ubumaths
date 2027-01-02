@@ -84,7 +84,7 @@
 			"correction": {
 				"steps": [
 					"Parmi les ${{n}}$ cartes, ${{a}}$ portent un multiple de ${{p}}$ et ${{b}}$ un multiple de ${{q}}$.",
-					"{{if:c==1|Une seule carte porte|{{c}} cartes portent}} un multiple des deux à la fois{{if:c==1| (le numéro ${{eval:p*q}}$)|}}.",
+					"{{if:c==1|Une seule carte porte|${{c}}$ cartes portent}} un multiple des deux à la fois{{if:c==1| (le numéro ${{eval:p*q}}$)|}}.",
 					"On les retire des deux côtés, et il reste $({{a}}-{{c}})+({{b}}-{{c}})={{eval:a+b-2*c}}$ cartes.",
 					"La probabilité est $\\dfrac{ {{eval:a+b-2*c}} }{ {{eval:n}} }{{if:gcd(a+b-2*c,n)>1|={{eval:(a+b-2*c)/(n)}}|}}$."
 				]

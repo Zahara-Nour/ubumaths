@@ -84,7 +84,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On cherche les nombres pairs, de ${{s}}$ à ${{n}}$ : le plus petit est ${{eval:n-2*c+2}}$ et le plus grand est ${{n}}$.",
+					"On cherche les nombres pairs, de ${{s}}$ à ${{n}}$ compris : le plus petit est ${{eval:n-2*c+2}}$ et le plus grand est ${{n}}$.",
 					"Il y en a ${{c}}$ sur ${{n}}$ faces.",
 					"La probabilité est $\\dfrac{ {{eval:c}} }{ {{eval:n}} }{{if:gcd(c,n)>1|={{eval:(c)/(n)}}|}}$."
 				]
@@ -221,7 +221,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Parmi les ${{r}}$ boules rouges, celles à numéro pair vont de $2$ à ${{eval:2*c}}$ : il y en a ${{c}}$.",
+					"Parmi les ${{r}}$ boules rouges, celles à numéro pair vont de $2$ à ${{eval:2*c}}$ compris : il y en a ${{c}}$.",
 					"Il y a ${{r}}+{{v}}={{n}}$ boules en tout.",
 					"La probabilité est $\\dfrac{ {{eval:c}} }{ {{eval:n}} }{{if:gcd(c,n)>1|={{eval:(c)/(n)}}|}}$."
 				]
