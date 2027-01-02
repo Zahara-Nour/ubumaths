@@ -9,7 +9,7 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 validée le 2027-01-02 (16 objectifs). Étape 2 en cours : les deux paquets, groupe par groupe.
-- **Prochaine action** : proposer les paquets du groupe 1, puis des suivants.
+- **Prochaine action** : paquets du groupe 2 proposés ; ensuite les groupes 3 et 4.
 - **En attente de David** : la validation des paquets (validation 2), un groupe à la fois.
 - **Pièges** : `7bb95104` mélange les sections du pavé, du cylindre et de la boule, et sert aux séries : ne pas le découper.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-espace`, branche `feat/objectifs-3e-espace`.
@@ -72,7 +72,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarit : trigonométrie, `docs/archive
 
 Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
 
-**Reconnaître une sphère et une boule : proposé le 2027-01-02, à valider.** 8 modèles à créer.
+**Reconnaître une sphère et une boule : validé par David le 2027-01-02.** 8 modèles à créer.
 
 1. Distinguer une sphère d'une boule
    - M'entraîner et me tester, à créer, mêmes deux choix (« une sphère », « une boule ») : O1a, des objets (bulle de savon, balle de
@@ -92,3 +92,26 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 Pas pris : `d9609e00` (carte de cours), `a8ce09fb` (vrai ou faux de cours) : ils restent dans leur série.
 `6bcb3535` et `cd756e21` mélangent plusieurs questions et servent aux séries : pas découpés. Le bloc `solide` ne place pas de point
 sur une boule : les points de O2 et de O3a sont décrits par l'énoncé.
+
+**Couper un pavé droit ou un cylindre : proposé le 2027-01-02, à valider.** 11 modèles à créer. Figure donnée, sauf O8b.
+
+5. Reconnaître la forme de la section d'un pavé droit ou d'un cylindre
+   - M'entraîner : `7bb95104`, O5a, O5b, O5c.
+   - Me tester, à créer, mêmes choix (rectangle, disque, ellipse, parallélogramme) : O5a, pavé coupé parallèlement à une face (piège :
+     le parallélogramme vu en perspective) ; O5b, cylindre coupé perpendiculairement à son axe (piège : l'ellipse vue en perspective) ;
+     O5c, cylindre coupé parallèlement à son axe.
+6. Donner les dimensions de la section d'un pavé droit ou d'un cylindre
+   - M'entraîner : `7bb95104`, `6bffab1b`, O6a, O6b, O6c.
+   - Me tester, à créer : O6a, pavé, longueur et largeur (pièges : une autre face, la distance du plan) ; O6b, cylindre coupé
+     perpendiculairement à l'axe, rayon ; O6c, cylindre coupé par un plan qui contient l'axe, hauteur et largeur (piège : rayon au lieu
+     du diamètre).
+7. Calculer l'aire d'une section
+   - M'entraîner : `56ea5a2b`, O7a, O7b, O7c.
+   - Me tester, à créer, mêmes trois coupes : O7a, pavé ; O7b, disque, arrondie au dixième (piège : longueur du cercle) ; O7c,
+     rectangle qui contient l'axe (piège : rayon × hauteur).
+8. Calculer la largeur de la section d'un cylindre coupé parallèlement à son axe
+   - M'entraîner : `6bffab1b`, `33d2af21`, O8a, O8b.
+   - Me tester, à créer : O8a, figure et rayon donnés, résultat entier (piège : la demi-largeur) ; O8b, sans figure, diamètre donné,
+     arrondie au dixième.
+
+Pas pris : `9018bbe4` (carte de cours), `c727b4b7` (vrai ou faux de cours) : ils restent dans leur série.
