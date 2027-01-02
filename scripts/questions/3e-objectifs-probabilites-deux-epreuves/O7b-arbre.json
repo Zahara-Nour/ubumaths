@@ -1,6 +1,7 @@
 {
+	"id": "62b4acfd-055a-4158-83b8-f4f3de1e866c",
 	"rangement": {
-		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"noeud": "Probabilités > Expériences aléatoires > événements",
 		"point": "3-033"
 	},
 	"title": "Calculer une probabilité avec deux épreuves : cas 2",

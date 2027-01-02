@@ -1,6 +1,7 @@
 {
+	"id": "53351ea1-f9ab-4a7d-92c5-0cedea1469f4",
 	"rangement": {
-		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"noeud": "Probabilités > Expériences aléatoires > événements",
 		"point": "3-033"
 	},
 	"title": "Trouver le nombre d'issues de deux épreuves : cas 1",
